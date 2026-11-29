@@ -1,0 +1,974 @@
+{
+  "locale": "id",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moveBefore",
+      "source": "Choose the row to insert this page before.",
+      "translation": "Pilih baris tempat halaman ini akan disisipkan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "Pencarian publik Wikimedia Commons, tanpa akun atau kata kunci. Kata kunci pencarian Anda dikirim ke Wikimedia; memilih gambar akan memuatnya dari server mereka.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination26",
+      "source": "Family activity",
+      "translation": "Aktivitas keluarga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination36",
+      "source": "About",
+      "translation": "Tentang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination40",
+      "source": "Bible versions",
+      "translation": "Versi Alkitab",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.automaticAccent",
+      "source": "Automatic · theme or image",
+      "translation": "Otomatis · tema atau gambar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_verse",
+      "source": "Whole verse",
+      "translation": "Seluruh ayat",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardBack",
+      "source": "Back · Check your recall",
+      "translation": "Kembali · Periksa penarikan kembali Anda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.palettes",
+      "source": "Interface palette",
+      "translation": "Palet antarmuka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "Tidak ada tema yang cocok dengan pencarian ini.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewEvents_one",
+      "source": "{{count, worldInteger}} recorded review",
+      "translation": "{{count, worldInteger}} ulasan yang direkam",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.challengeProgress",
+      "source": "{{done}} of {{total}} participants have finished",
+      "translation": "Peserta {{done}} dari {{total}} telah selesai.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityEmpty",
+      "source": "Your shared story begins here. Family activity will appear as you take part in challenges.",
+      "translation": "Kisah bersama Anda dimulai di sini. Aktivitas keluarga akan muncul saat Anda berpartisipasi dalam tantangan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.verseNumber",
+      "source": "Verse {{number}}",
+      "translation": "Ayat {{number}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.individualRating",
+      "source": "In this exercise, a rating applies only to the displayed verse. Choose another verse to continue the passage.",
+      "translation": "Dalam latihan ini, penilaian hanya berlaku untuk ayat yang ditampilkan. Pilih ayat lain untuk melanjutkan bacaan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.ratingSaved",
+      "source": "Your rating was saved for this verse.",
+      "translation": "Penilaian Anda telah disimpan untuk ayat ini.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.openVerse",
+      "source": "Open verse {{verse}}",
+      "translation": "Ayat terbuka {{verse}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chapterReadError",
+      "source": "The text could not be read. Passages already opened remain available.",
+      "translation": "Teks tidak dapat dibaca. Bagian yang sudah dibuka tetap tersedia.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.openCalendar",
+      "source": "View my review calendar",
+      "translation": "Lihat kalender ulasan saya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.passageUnavailable",
+      "source": "This passage is unavailable",
+      "translation": "Bagian ini tidak tersedia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.nextReviewLabel",
+      "source": "Next review",
+      "translation": "Ulasan selanjutnya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays_one",
+      "source": "In {{days}} day",
+      "translation": "Pada hari {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.suggestedLanguages",
+      "source": "Start here",
+      "translation": "Mulai dari sini",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noLanguage",
+      "source": "No language found. Try its name or language code.",
+      "translation": "Tidak ditemukan bahasa. Coba nama atau kode bahasanya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noBible",
+      "source": "No translation is bundled on this device. An available translation is needed to continue.",
+      "translation": "Tidak ada terjemahan yang disertakan pada perangkat ini. Terjemahan yang tersedia diperlukan untuk melanjutkan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.fsrsTitle",
+      "source": "Return at the right time",
+      "translation": "Kembalilah di waktu yang tepat",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Desc",
+      "source": "No time wasted on what you already know. Focus on what still needs your attention.",
+      "translation": "Jangan buang waktu untuk hal-hal yang sudah Anda ketahui. Fokuslah pada hal-hal yang masih membutuhkan perhatian Anda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.newVerseDesc",
+      "source": "New verse",
+      "translation": "Ayat baru",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.memorizeDesc",
+      "source": "New verse",
+      "translation": "Ayat baru",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.enterFocus",
+      "source": "Read without distractions",
+      "translation": "Bacalah tanpa gangguan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.noResults",
+      "source": "No results for",
+      "translation": "Tidak ada hasil untuk",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteredSingle",
+      "source": "Mastered",
+      "translation": "Dikuasai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.themePreset",
+      "source": "Colour preset",
+      "translation": "Pengaturan warna awal",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.uiFont",
+      "source": "Interface font",
+      "translation": "Font antarmuka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.preview",
+      "source": "{{count}} passage(s) validated in this file.",
+      "translation": "Bagian {{count}} divalidasi dalam berkas ini.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.partial",
+      "source": "Import stopped: {{count}} passage(s) added, {{skipped}} skipped. Existing progress was not replaced. Select the file again to resume.",
+      "translation": "Impor dihentikan: Bagian {{count}} ditambahkan, {{skipped}} dilewati. Kemajuan yang ada tidak diganti. Pilih file lagi untuk melanjutkan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.accountRequired",
+      "source": "Sign in to a local account to export or import passages.",
+      "translation": "Masuk ke akun lokal untuk mengekspor atau mengimpor bagian teks.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSeasonal",
+      "source": "Free seasonal edition",
+      "translation": "Edisi musiman gratis",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.cosmos",
+      "source": "Cosmos, Moon & Stained Glass",
+      "translation": "Kosmos, Bulan & Kaca Patri",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.versions",
+      "source": "Bible versions",
+      "translation": "Versi Alkitab",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.copied",
+      "source": "Copied",
+      "translation": "Disalin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tag",
+      "source": "Tag",
+      "translation": "Menandai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagHint",
+      "source": "Added immediately to your semantic tree",
+      "translation": "Langsung ditambahkan ke pohon semantik Anda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.activitiesSection",
+      "source": "Activities & Personal Data",
+      "translation": "Aktivitas & Data Pribadi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotInBuildHint",
+      "source": "This version is not included in this build.",
+      "translation": "Versi ini tidak termasuk dalam build ini.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.brandHome",
+      "source": "VersyFlow — Home",
+      "translation": "VersyFlow — Beranda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wrongCount",
+      "source": "to review",
+      "translation": "untuk ditinjau",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceWrong",
+      "source": "Reference wrong",
+      "translation": "Referensi salah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notifications.loading",
+      "source": "Loading notifications…",
+      "translation": "Memuat notifikasi…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.unavailable",
+      "source": "Achievements unavailable right now",
+      "translation": "Prestasi saat ini tidak tersedia.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.emptyDesc",
+      "source": "Your review sessions will appear here chronologically after your first review.",
+      "translation": "Sesi tinjauan Anda akan muncul di sini secara kronologis setelah tinjauan pertama Anda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.avgStability",
+      "source": "Avg. stability",
+      "translation": "Stabilitas rata-rata",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.conceptMissing",
+      "source": "This concept was not found",
+      "translation": "Konsep ini tidak ditemukan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readError",
+      "source": "This content could not be read",
+      "translation": "Konten ini tidak dapat dibaca.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.expand",
+      "source": "Expand",
+      "translation": "Memperluas",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.recallBeforeReveal",
+      "source": "Take a moment to recall the passage, then show the text to compare with the original.",
+      "translation": "Luangkan waktu sejenak untuk mengingat kembali bagian tersebut, lalu tunjukkan teks tersebut untuk dibandingkan dengan aslinya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeKicker",
+      "source": "A journey of faith, one verse at a time.",
+      "translation": "Perjalanan iman, satu ayat demi satu ayat.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeTitle",
+      "source": "Keep the Word close to your heart.",
+      "translation": "Simpan Firman itu dekat di hatimu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signUpDesc",
+      "source": "Create an account to prepare your personal space.",
+      "translation": "Buat akun untuk mempersiapkan ruang pribadi Anda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.confirmEmail",
+      "source": "Check your email to confirm your account, then sign in.",
+      "translation": "Periksa email Anda untuk mengkonfirmasi akun Anda, lalu masuk.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introDesc",
+      "source": "Discover how VersyFlow supports you, then create a space that feels like yours.",
+      "translation": "Temukan bagaimana VersyFlow mendukung Anda, lalu ciptakan ruang yang terasa seperti milik Anda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleDesc",
+      "source": "Explore the books and find the passages that accompany you.",
+      "translation": "Jelajahi buku-buku tersebut dan temukan bagian-bagian yang sesuai dengan Anda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeDesc",
+      "source": "Personalize your profile and the colors of your space.",
+      "translation": "Personalisasikan profil Anda dan warna ruang Anda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.profileTitle",
+      "source": "Your space, your story",
+      "translation": "Ruangmu, kisahmu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryFuture",
+      "source": "In 14 days, without another review",
+      "translation": "Dalam 14 hari, tanpa ulasan lain.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryHistory",
+      "source": "Estimate based on your reviews",
+      "translation": "Perkiraan berdasarkan ulasan Anda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.again",
+      "source": "Again",
+      "translation": "Lagi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "translation": "Ulasan per hari",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisConsistency",
+      "source": "Consistency",
+      "translation": "Konsistensi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistency",
+      "source": "Consistency",
+      "translation": "Konsistensi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardSameAsYesterday",
+      "source": "Same as yesterday",
+      "translation": "Sama seperti kemarin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardToday",
+      "source": "Reviews today",
+      "translation": "Ulasan hari ini",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.easy",
+      "source": "Easy",
+      "translation": "Mudah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeTitle",
+      "source": "Consistency over 30 days",
+      "translation": "Konsistensi selama 30 hari",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.good",
+      "source": "Good",
+      "translation": "Bagus",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mastered",
+      "source": "Mastered",
+      "translation": "Dikuasai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.stabilityTitle",
+      "source": "Average stability per period",
+      "translation": "Stabilitas rata-rata per periode",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.totalReviews",
+      "source": "Reviews",
+      "translation": "Ulasan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySubtitle",
+      "source": "Where your practice concentrates",
+      "translation": "Di mana praktik Anda berfokus",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdayTitle",
+      "source": "Activity by day",
+      "translation": "Aktivitas per hari",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyKicker",
+      "source": "Demo space",
+      "translation": "Ruang demonstrasi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeReady",
+      "source": "Ready to memorize together?",
+      "translation": "Siap menghafal bersama?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enter",
+      "source": "View demo",
+      "translation": "Lihat demo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.panelTitle",
+      "source": "Demo mode",
+      "translation": "Mode demo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveTitle",
+      "source": "You are on your real data",
+      "translation": "Anda menggunakan data asli Anda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.activeBody",
+      "source": "Demo in progress: some data is fictional and stored separately. Full isolation across all journeys remains unverified; avoid using personal data while testing.",
+      "translation": "Demo sedang berlangsung: beberapa data bersifat fiktif dan disimpan secara terpisah. Isolasi penuh di seluruh alur kerja masih belum terverifikasi; hindari penggunaan data pribadi selama pengujian.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveBody",
+      "source": "The demo is off. Returning to live mode activates configured real services and data.",
+      "translation": "Demo telah dimatikan. Kembali ke mode live akan mengaktifkan layanan dan data nyata yang telah dikonfigurasi.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitHint",
+      "source": "Leaving the demo reloads the app on your real data. To come back: open /settings/data and choose “View demo”, or add ?data=mock to the address.",
+      "translation": "Keluar dari mode demo akan memuat ulang aplikasi dengan data asli Anda. Untuk kembali: buka /settings/data dan pilih “Lihat demo”, atau tambahkan ?data=mock ke alamat tersebut.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.time",
+      "source": "Time",
+      "translation": "Waktu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.timeline",
+      "source": "Activity for this day",
+      "translation": "Aktivitas untuk hari ini",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "translation": "Belum ada ulasan yang tercatat.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.openHistory",
+      "source": "Open full history",
+      "translation": "Buka riwayat lengkap",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_veilAlpha",
+      "source": "Veil",
+      "translation": "Kerudung",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreview",
+      "source": "Reading surface preview",
+      "translation": "Pratinjau permukaan baca",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.themeFont",
+      "source": "Theme font",
+      "translation": "Font tema",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-vie",
+      "source": "Photos · Life & Leisure",
+      "translation": "Foto · Kehidupan & Hiburan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-victoire-croix",
+      "source": "Victory at the Cross",
+      "translation": "Kemenangan di Salib",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-arche-jerusalem",
+      "source": "Stones of Jerusalem",
+      "translation": "Batu-batu Yerusalem",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.reviewHint",
+      "source": "Review queue",
+      "translation": "Antrian ulasan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.sessionHint",
+      "source": "Goal and duration",
+      "translation": "Tujuan dan durasi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localTieNote",
+      "source": "Same score: ties are sorted by completed challenges, started challenges, then name. {{name}} appears first.",
+      "translation": "Skor sama: hasil seri diurutkan berdasarkan tantangan yang diselesaikan, tantangan yang dimulai, lalu nama. {{name}} muncul pertama.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.formRequirements",
+      "source": "Choose a title, a positive whole-number target and at least one loaded participant. Missing profiles or identical names cannot be selected. This challenge stays local; no remote badge is awarded.",
+      "translation": "Pilih judul, target bilangan bulat positif, dan setidaknya satu peserta yang memiliki profil yang valid. Profil yang hilang atau nama yang identik tidak dapat dipilih. Tantangan ini bersifat lokal; tidak ada lencana jarak jauh yang diberikan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconStar",
+      "source": "Star",
+      "translation": "Bintang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconMoon",
+      "source": "Moon",
+      "translation": "Bulan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noParticipantsHint",
+      "source": "This session’s points appear as soon as a member finishes their part.",
+      "translation": "Poin untuk sesi ini akan muncul segera setelah seorang anggota menyelesaikan bagiannya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sections",
+      "source": "Family sections",
+      "translation": "Bagian keluarga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familyStreak",
+      "source": "Family streak",
+      "translation": "Garis keturunan keluarga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activeProfile",
+      "source": "Active",
+      "translation": "Aktif",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.advance",
+      "source": "Advance by one",
+      "translation": "Maju satu langkah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.allUpToDate",
+      "source": "Everything is up to date",
+      "translation": "Semuanya sudah diperbarui",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.badges",
+      "source": "Badges",
+      "translation": "Lencana",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDetailTitle",
+      "source": "Challenge",
+      "translation": "Tantangan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeSuccess",
+      "source": "Challenge complete!",
+      "translation": "Tantangan selesai!",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.hoursAgo",
+      "source": "{{count}} h ago",
+      "translation": "{{count}} h lalu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.later",
+      "source": "Later",
+      "translation": "Nanti",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.mastered",
+      "source": "Mastered",
+      "translation": "Dikuasai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nameRequired",
+      "source": "Give your family a name to continue.",
+      "translation": "Berikan nama kepada keluarga Anda untuk diteruskan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noActivityDesc",
+      "source": "Start a challenge or a session: what each member does will show up here.",
+      "translation": "Mulailah tantangan atau sesi: apa yang dilakukan setiap anggota akan ditampilkan di sini.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembersDesc",
+      "source": "Invite a member to see family participants. This ranking uses only challenges saved on this device.",
+      "translation": "Undang anggota untuk melihat peserta keluarga. Peringkat ini hanya menggunakan tantangan yang tersimpan di perangkat ini.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notInvited",
+      "source": "Not invited",
+      "translation": "Tidak diundang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notMeasured",
+      "source": "not measured",
+      "translation": "tidak terukur",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notSyncedYet",
+      "source": "Not synced yet",
+      "translation": "Belum disinkronkan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passages",
+      "source": "Passages",
+      "translation": "Bagian",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodWeek",
+      "source": "Week",
+      "translation": "Pekan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsTitle",
+      "source": "Points and levels",
+      "translation": "Poin dan level",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resultsTitle",
+      "source": "Results",
+      "translation": "Hasil",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviews",
+      "source": "Reviews",
+      "translation": "Ulasan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionNotFound",
+      "source": "Session not found",
+      "translation": "Sesi tidak ditemukan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityDone",
+      "source": "finished",
+      "translation": "selesai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addTags",
+      "source": "Add tags",
+      "translation": "Tambahkan tag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.baseEmpty",
+      "source": "The semantic base is not installed on this device: there is nothing to match against for now.",
+      "translation": "Basis semantik tidak terpasang pada perangkat ini: saat ini tidak ada yang dapat dicocokkan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branchOf",
+      "source": "Branch of your tree",
+      "translation": "Cabang pohonmu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptLanguages",
+      "source": "Concept languages",
+      "translation": "Bahasa konseptual",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.keepAsPersonal",
+      "source": "Keep as a personal concept",
+      "translation": "Pertahankan sebagai konsep pribadi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.multiTagHint",
+      "source": "A verse can have several tags. Base concepts (Love, Forgiveness…) ship with the app; your personal tags add to them.",
+      "translation": "Sebuah ayat dapat memiliki beberapa tag. Konsep dasar (Cinta, Pengampunan…) sudah tersedia di aplikasi; tag pribadi Anda akan menambahnya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.nodeTitle",
+      "source": "Node",
+      "translation": "Simpul",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.startSession",
+      "source": "Start the session",
+      "translation": "Mulai sesi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.subBranches",
+      "source": "Sub-branches",
+      "translation": "Cabang-cabang kecil",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

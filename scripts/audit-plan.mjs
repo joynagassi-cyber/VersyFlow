@@ -229,18 +229,20 @@ const record = (id, section, label, verdict, detail, proof) =>
     const init = (body.match(/initial-value:\s*([^;]+);/) ?? [])[1]?.trim();
     return !HEX.test(init ?? '') || luminance(init) < 0.02;
   });
-  const hasTransition = /transition:[\s\S]{0,400}--primary 0\.8s/.test(globals);
-  const hasCubic = /--primary 0\.8s cubic-bezier\(0\.22, 0\.61, 0\.36, 1\)/.test(globals);
-  const hasReduced = /prefers-reduced-motion: reduce/.test(globals);
+  // Current contract: atomic palettes (no intermediate contrast failures),
+  // with the shared 400 ms Motion clock for route/content transitions.
+  const motionTokens = read('src/design/motion-tokens.ts');
+  const routeMotion = read('src/shells/RouteContent.tsx');
+  const sharedClock = /durationMs:\s*400/.test(motionTokens) && /duration:\s*0\.4/.test(motionTokens) && /PAGE_MOTION/.test(routeMotion);
+  const motionLibrary = /from 'motion\/react'/.test(routeMotion);
+  const reduced = /useReducedMotion/.test(routeMotion) && /prefers-reduced-motion: reduce/.test(globals);
+  const atomicPalette = !/transition:[^;{}]*--primary/.test(globals);
   record(
-    'C05',
-    '§2.4',
-    'Fondu 0,8 s sur jetons typés, valeurs initiales crédibles, mouvement réduit respecté',
-    colorProps.length >= 4 && badInitial.length === 0 && hasTransition && hasCubic && hasReduced
-      ? 'PASS'
-      : 'FAIL',
-    `${colorProps.length} @property <color> · initiales invalides: ${badInitial.length} · transition 800ms: ${hasTransition} · courbe: ${hasCubic} · reduced-motion: ${hasReduced}`,
-    'grep -n "@property\\|--primary 0.8s" src/styles/globals.css',
+    'C05', '§2.4',
+    'Palette atomique et transitions de page Motion à 400 ms, mouvement réduit respecté',
+    colorProps.length >= 4 && badInitial.length === 0 && sharedClock && motionLibrary && reduced && atomicPalette ? 'PASS' : 'FAIL',
+    `${colorProps.length} jetons typés · initiales invalides: ${badInitial.length} · horloge 400ms: ${sharedClock} · Motion: ${motionLibrary} · palette atomique: ${atomicPalette} · reduced-motion: ${reduced}`,
+    'npx vitest run tests/design/motion*.test*',
   );
 }
 
@@ -313,14 +315,13 @@ const record = (id, section, label, verdict, detail, proof) =>
   // 1024 px = colonne de lecture. Le rail apparaît dès 768 px, donc c'est lui
   // qui conditionne le montage exclusif avec les navigations mobiles.
   const threshold =
-    /DESKTOP_MIN_WIDTH = 1100/.test(isDesktop) && /TABLET_MIN_WIDTH = 700/.test(isDesktop);
+    /DESKTOP_MIN_WIDTH = 1100/.test(isDesktop) && /TABLET_MIN_WIDTH = 768/.test(isDesktop);
   // Un seul shell monté : `AppShell` choisit MobileShell OU DesktopShell, et
   // chaque shell ne contient que SA navigation (pas de rail dans le mobile,
   // pas d'onglets bas dans le bureau).
   const exclusif =
     /kind === 'mobile' \? <MobileShell \/> : <DesktopShell \/>/.test(shellFiles) &&
     /<HamburgerMenu \/>/.test(shellFiles) &&
-    /<QuickDock \/>/.test(shellFiles) &&
     /<BottomTabs \/>/.test(shellFiles) &&
     /<DesktopRail \/>/.test(shellFiles) &&
     !/DesktopRail/.test(read('src/shells/MobileShell.tsx')) &&
@@ -329,7 +330,7 @@ const record = (id, section, label, verdict, detail, proof) =>
   record(
     'C09',
     '§6.1',
-    'Deux seuils, un rôle chacun (700 px rail, 1100 px bureau), une seule navigation montée',
+    'Deux seuils, un rôle chacun (768 px rail, 1100 px bureau), une seule navigation montée',
     threshold && exclusif && noPixels ? 'PASS' : 'FAIL',
     `seuils: ${threshold} · montage exclusif: ${exclusif} · zéro px en dur: ${noPixels} · shells: ${shellFiles ? 'lus' : 'absents'}`,
     'npx vitest run tests/design/desktop-shell.test.ts',
@@ -553,7 +554,7 @@ const unverifiable = [
     id: 'U01',
     section: '§11.3',
     label: 'Rendu visuel réel aux largeurs 390 / 768 / 1024 / 1440 px',
-    reason: 'Aucun navigateur ni outil de capture dans l’environnement de développement.',
+    reason: 'Ce script statique ne lance pas le navigateur. Les campagnes navigateur sont consignées séparément dans docs/design/validation/.',
     check: 'docs/plan/verification-manuelle.md §1 — ou `node scripts/visual-check.mjs` (Playwright)',
   },
   {
@@ -574,8 +575,8 @@ const unverifiable = [
     id: 'U04',
     section: '§7',
     label: 'Parcours métier complets (mémorisation, révisions) sur données réelles',
-    reason: 'Les jeux bibliques multi-traductions sont absents du poste (données non versionnées).',
-    check: 'docs/plan/verification-manuelle.md §4 — restaurer data/bible depuis l’historique puis jouer les 6 étapes',
+    reason: 'Le jeu LSG est embarqué ; ce script ne joue pas les parcours métier sur un backend réel et ne valide pas toutes les traductions.',
+    check: 'docs/plan/verification-manuelle.md §4 et scripts/design/audit-final-journeys.cjs ; compléter par une recette serveur réel',
   },
 ];
 
@@ -598,7 +599,7 @@ if (JSON_ONLY) {
     console.log(`${pad(r.id, 5)}${pad(r.section, 8)}${pad(r.verdict, 10)}${r.label}`);
     console.log(`${' '.repeat(23)}${r.detail}`);
   }
-  console.log('\nNon vérifiable dans cet environnement :');
+  console.log('\nNon mesuré par ce script statique :');
   for (const u of unverifiable) {
     console.log(`  ${u.id} ${u.section} ${u.label}\n     → ${u.reason}`);
     if (u.check) console.log(`     ↳ pour le vérifier : ${u.check}`);
@@ -621,7 +622,7 @@ if (!JSON_ONLY) {
     '| --- | --- | --- | --- | --- |',
     ...results.map((r) => `| ${r.id} | ${r.section} | **${r.verdict}** | ${r.label} | ${r.detail} |`),
     '',
-    '## Non vérifiable ici',
+    '## Non mesuré par ce script statique',
     '',
     '| ID | § | Élément | Raison | Comment le vérifier |',
     '| --- | --- | --- | --- | --- |',

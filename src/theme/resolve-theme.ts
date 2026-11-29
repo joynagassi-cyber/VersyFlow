@@ -17,7 +17,12 @@
  * La typographie de lecture (`--reading-*`) garde son propre écrivain
  * (`theme-fonts.applyReadingVars`) : c'est un réglage de lecture, pas un thème.
  */
-import { GRADIENTS, gradientSurfaceWash, translucentGradient } from './gradients';
+import { bestTextOn } from './image-accent';
+import {
+  GRADIENTS,
+  gradientSurfaceWash,
+  translucentGradient,
+} from './gradients';
 import { findFixedAccent } from './fixed-accents';
 import { DEFAULT_VENDORED_PRESET_ID } from './vendored-themes';
 import { themeLandscapeUrl, themePortraitUrl } from './theme-catalog';
@@ -53,7 +58,12 @@ export interface ThemeInput {
   gradientId: string | null;
   colorThemeId: string | null;
   isDark: boolean;
-  glassSettings?: { bgBlur: number; glassBlur: number; glassAlpha: number; veilAlpha: number };
+  glassSettings?: {
+    bgBlur: number;
+    glassBlur: number;
+    glassAlpha: number;
+    veilAlpha: number;
+  };
   reducedTransparency: boolean;
   highContrast: boolean;
   /** Famille de police d'interface déjà résolue (vide = ne pas toucher). */
@@ -89,6 +99,7 @@ export const ACCENT_VARS = [
   '--tint',
   '--primary-foreground',
   '--color-primary-foreground',
+  '--color-on-primary',
 ] as const;
 
 export function accentVars(values: ResolvedAccent): Record<string, string> {
@@ -108,6 +119,7 @@ export function accentVars(values: ResolvedAccent): Record<string, string> {
   if (values.primaryForeground) {
     vars['--primary-foreground'] = values.primaryForeground;
     vars['--color-primary-foreground'] = values.primaryForeground;
+    vars['--color-on-primary'] = values.primaryForeground;
   }
   return vars;
 }
@@ -119,23 +131,52 @@ export function resolveTheme(input: ThemeInput): ThemePlan {
   const attributes: Record<string, string> = {
     'data-preset': input.presetId ?? DEFAULT_PRESET_ID,
   };
-  const removedAttributes: string[] = ['data-app-bg', 'data-theme-image', 'data-theme-image-mode', 'data-bg', 'data-fixed-accent'];
-  const vars: Record<string, string> = input.glassSettings ? {
-    '--bg-blur': `${input.glassSettings.bgBlur}px`,
-    // `blur(0px)` crée tout de même une couche de composition : à 0 on pose
-    // `none`, et la légère saturation ne s'applique qu'avec l'image visible.
-    '--bg-filter':
-      input.glassSettings.bgBlur > 0
-        ? `blur(${input.glassSettings.bgBlur}px) saturate(1.06)`
-        : 'saturate(1.06)',
-    '--glass-blur': `${input.glassSettings.glassBlur}px`,
-    '--glass-alpha': String(input.glassSettings.glassAlpha / 100),
-    '--veil-alpha': String(input.glassSettings.veilAlpha / 100),
-  } : {};
-  const removedVars: string[] = [...ACCENT_VARS, '--app-bg-image', '--theme-image', '--fixed-accent', '--font-sans', '--gradient-wash-light', '--gradient-wash-dark', '--glass-gradient', '--bg-filter'];
+  const removedAttributes: string[] = [
+    'data-app-bg',
+    'data-theme-image',
+    'data-theme-image-mode',
+    'data-bg',
+    'data-fixed-accent',
+  ];
+  const vars: Record<string, string> = input.glassSettings
+    ? {
+        '--bg-blur': `${input.glassSettings.bgBlur}px`,
+        // `blur(0px)` crée tout de même une couche de composition : à 0 on pose
+        // `none`, et la légère saturation ne s'applique qu'avec l'image visible.
+        '--bg-filter':
+          input.glassSettings.bgBlur > 0
+            ? `blur(${input.glassSettings.bgBlur}px) saturate(1.06)`
+            : 'saturate(1.06)',
+        '--glass-blur': `${input.glassSettings.glassBlur}px`,
+        '--glass-alpha': String(input.glassSettings.glassAlpha / 100),
+        '--veil-alpha': String(input.glassSettings.veilAlpha / 100),
+      }
+    : {};
+  const removedVars: string[] = [
+    ...ACCENT_VARS,
+    '--app-bg-image',
+    '--theme-image',
+    '--fixed-accent',
+    '--font-sans',
+    '--gradient-wash-light',
+    '--gradient-wash-dark',
+    '--glass-gradient',
+    '--bg-filter',
+  ];
   const fixedAccent = findFixedAccent(input.fixedAccentId);
   if (fixedAccent) {
     attributes['data-fixed-accent'] = fixedAccent.id;
+    Object.assign(
+      vars,
+      accentVars({
+        primary: fixedAccent.color,
+        primaryLight: fixedAccent.color,
+        primaryDark: fixedAccent.color,
+        accent: fixedAccent.color,
+        accentLight: fixedAccent.color,
+        primaryForeground: bestTextOn(fixedAccent.color),
+      }),
+    );
     vars['--fixed-accent'] = fixedAccent.color;
     vars['--tint'] = fixedAccent.color;
   }
@@ -153,22 +194,33 @@ export function resolveTheme(input: ThemeInput): ThemePlan {
   //    les préférences de couleur conservées pour les autres fonds.
   if (input.backgroundType === 'gradient' && input.gradientId) {
     attributes['data-app-bg'] = 'gradient';
-    delete attributes['data-fixed-accent'];
-    delete vars['--fixed-accent'];
-    delete vars['--tint'];
     removedAttributes.push('data-theme-image', 'data-theme-image-mode');
     const gradient = GRADIENTS.find((g) => g.id === input.gradientId);
     if (gradient) {
       const stops = gradient.css.match(/#[0-9a-fA-F]{6}\b/g) ?? [];
       const first = stops[0];
       const last = stops[stops.length - 1];
-      if (first && last) {
-        Object.assign(vars, accentVars({ primary: first, primaryLight: last, primaryDark: first, accent: last, accentLight: last, accentSecondary: last, tint: first, primaryForeground: 'var(--tx)' }));
+      if (first && last && !fixedAccent) {
+        Object.assign(
+          vars,
+          accentVars({
+            primary: first,
+            primaryLight: last,
+            primaryDark: first,
+            accent: last,
+            accentLight: last,
+            accentSecondary: last,
+            tint: first,
+            primaryForeground: bestTextOn(first),
+          }),
+        );
       }
       vars['--app-bg-image'] = gradient.css;
       vars['--glass-gradient'] = translucentGradient(gradient.css);
-      vars['--gradient-wash-light'] = `${gradientSurfaceWash(gradient.css, false)}%`;
-      vars['--gradient-wash-dark'] = `${gradientSurfaceWash(gradient.css, true)}%`;
+      vars['--gradient-wash-light'] =
+        `${gradientSurfaceWash(gradient.css, false)}%`;
+      vars['--gradient-wash-dark'] =
+        `${gradientSurfaceWash(gradient.css, true)}%`;
     }
     return finalize({ attributes, removedAttributes, vars, removedVars });
   }
@@ -184,9 +236,8 @@ export function resolveTheme(input: ThemeInput): ThemePlan {
   // décision synchrone : il est toujours posé. Les accents, eux, restent
   // optionnels et se posent quand ils arrivent.
   if (input.backgroundType === 'image' && input.colorThemeId) {
-    if (input.accentValues) {
+    if (input.accentValues && !fixedAccent) {
       Object.assign(vars, accentVars(input.accentValues));
-      if (fixedAccent) vars['--tint'] = fixedAccent.color;
     }
     vars['--theme-image'] = `url(${imagePath(input.colorThemeId, input.wide)})`;
     attributes['data-theme-image'] = 'on';
@@ -228,13 +279,22 @@ function finalize(plan: ThemePlan): ThemePlan {
  * qu'une valeur remplacée ne soit jamais effacée par son propre nettoyage.
  */
 export function applyThemePlan(
-  root: { setAttribute: (k: string, v: string) => void; removeAttribute: (k: string) => void; style: { setProperty: (k: string, v: string) => void; removeProperty: (k: string) => void } },
+  root: {
+    setAttribute: (k: string, v: string) => void;
+    removeAttribute: (k: string) => void;
+    style: {
+      setProperty: (k: string, v: string) => void;
+      removeProperty: (k: string) => void;
+    };
+  },
   plan: ThemePlan,
 ): void {
   for (const key of plan.removedVars) root.style.removeProperty(key);
   for (const key of plan.removedAttributes) root.removeAttribute(key);
-  for (const [key, value] of Object.entries(plan.attributes)) root.setAttribute(key, value);
-  for (const [key, value] of Object.entries(plan.vars)) root.style.setProperty(key, value);
+  for (const [key, value] of Object.entries(plan.attributes))
+    root.setAttribute(key, value);
+  for (const [key, value] of Object.entries(plan.vars))
+    root.style.setProperty(key, value);
 }
 
 /** Applique un plan au document courant (no-op hors navigateur). */
@@ -246,7 +306,9 @@ export function applyThemeToDocument(plan: ThemePlan): void {
   // a forcé une autre police. La mesure est faite avant le prochain rendu.
   const override = root.style.getPropertyValue('--font-sans');
   if (override) root.style.removeProperty('--font-sans');
-  const presetFont = getComputedStyle(root).getPropertyValue('--font-sans').trim();
+  const presetFont = getComputedStyle(root)
+    .getPropertyValue('--font-sans')
+    .trim();
   if (override) root.style.setProperty('--font-sans', override);
   if (presetFont) root.style.setProperty('--theme-font-sans', presetFont);
   else root.style.removeProperty('--theme-font-sans');

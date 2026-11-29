@@ -1,0 +1,52 @@
+[
+  {
+    "width": 390,
+    "route": "/tabs/home",
+    "shell": true
+  },
+  {
+    "width": 390,
+    "route": "/notes",
+    "shell": true
+  },
+  {
+    "width": 390,
+    "route": "/review/queue",
+    "shell": true
+  },
+  {
+    "width": 390,
+    "route": "/settings/appearance",
+    "shell": true
+  },
+  {
+    "width": 390,
+    "route": "/bible/explorer/joh/3",
+    "shell": true
+  },
+  {
+    "width": 1440,
+    "route": "/tabs/home",
+    "shell": true
+  },
+  {
+    "width": 1440,
+    "route": "/notes",
+    "shell": true
+  },
+  {
+    "width": 1440,
+    "route": "/review/queue",
+    "shell": true
+  },
+  {
+    "width": 1440,
+    "route": "/settings/appearance",
+    "shell": true
+  },
+  {
+    "width": 1440,
+    "route": "/bible/explorer/joh/3",
+    "shell": true
+  }
+]

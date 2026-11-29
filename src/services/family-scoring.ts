@@ -71,19 +71,32 @@ export function pointsForRecords(
 }
 
 /** Points d'un défi : bonus fixe s'il est réussi, sinon proportionnel. */
-export function pointsForChallenge(challenge: {
-  status: 'active' | 'done';
-  target: number;
-  progress: Record<string, number>;
-}, participant: string): number {
+export function pointsForChallenge(
+  challenge: {
+    status: 'active' | 'done';
+    participants: readonly string[];
+    target: number;
+    progress: Record<string, number>;
+  },
+  participant: string,
+): number {
+  if (!challenge.participants.includes(participant)) return 0;
   if (challenge.status === 'done') return FAMILY_POINTS.challenge;
   const value = challenge.progress[participant] ?? 0;
-  if (challenge.target <= 0) return 0;
+  if (
+    !Number.isFinite(challenge.target) ||
+    challenge.target <= 0 ||
+    !Number.isFinite(value) ||
+    value < 0
+  )
+    return 0;
   const ratio = Math.min(1, value / challenge.target);
   // Pro rata du bonus complet, plafonné à la moitié tant que le défi n'est pas
   // clos : 5/10 sur un objectif de 10 vaut donc 25, et 20/10 reste à 25.
   // (Un 20/10 non plafonné vaudrait 50, soit le bonus d'un défi terminé.)
-  return Math.round(Math.min(FAMILY_POINTS.challenge / 2, FAMILY_POINTS.challenge * ratio));
+  return Math.round(
+    Math.min(FAMILY_POINTS.challenge / 2, FAMILY_POINTS.challenge * ratio),
+  );
 }
 
 /** Applique le plafond quotidien : renvoie les points réellement crédités. */

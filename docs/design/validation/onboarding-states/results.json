@@ -1,0 +1,218 @@
+[
+  {
+    "locale": "fr",
+    "width": 390,
+    "mode": "light",
+    "steps": [
+      {
+        "name": "welcome",
+        "path": "/onboarding/welcome",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "language",
+        "path": "/onboarding/language-select",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "translation",
+        "path": "/onboarding/translation-select",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "profile",
+        "path": "/onboarding/journey/profile",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "session",
+        "path": "/onboarding/session-config",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "fsrs",
+        "path": "/onboarding/fsrs-introduction",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "reminder",
+        "path": "/onboarding/reminder-config",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "ready",
+        "path": "/onboarding/journey/success",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      }
+    ],
+    "emptySearch": true,
+    "invalidName": true,
+    "resume": true,
+    "disabledReminderExplained": true,
+    "completionWriteFailure": true,
+    "completionSurvivesReload": true,
+    "returningLoginSkipsSetup": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "mode": "dark",
+    "steps": [
+      {
+        "name": "welcome",
+        "path": "/onboarding/welcome",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "language",
+        "path": "/onboarding/language-select",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "translation",
+        "path": "/onboarding/translation-select",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "profile",
+        "path": "/onboarding/journey/profile",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "session",
+        "path": "/onboarding/session-config",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "fsrs",
+        "path": "/onboarding/fsrs-introduction",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "reminder",
+        "path": "/onboarding/reminder-config",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      },
+      {
+        "name": "ready",
+        "path": "/onboarding/journey/success",
+        "overflow": false,
+        "dir": "ltr",
+        "h1": 1
+      }
+    ],
+    "emptySearch": true,
+    "invalidName": true,
+    "resume": true,
+    "disabledReminderExplained": true,
+    "completionWriteFailure": true,
+    "completionSurvivesReload": true,
+    "returningLoginSkipsSetup": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "width": 320,
+    "mode": "dark",
+    "steps": [
+      {
+        "name": "welcome",
+        "path": "/onboarding/welcome",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      },
+      {
+        "name": "language",
+        "path": "/onboarding/language-select",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      },
+      {
+        "name": "translation",
+        "path": "/onboarding/translation-select",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      },
+      {
+        "name": "profile",
+        "path": "/onboarding/journey/profile",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      },
+      {
+        "name": "session",
+        "path": "/onboarding/session-config",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      },
+      {
+        "name": "fsrs",
+        "path": "/onboarding/fsrs-introduction",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      },
+      {
+        "name": "reminder",
+        "path": "/onboarding/reminder-config",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      },
+      {
+        "name": "ready",
+        "path": "/onboarding/journey/success",
+        "overflow": false,
+        "dir": "rtl",
+        "h1": 1
+      }
+    ],
+    "emptySearch": true,
+    "invalidName": true,
+    "resume": true,
+    "disabledReminderExplained": true,
+    "completionWriteFailure": true,
+    "completionSurvivesReload": true,
+    "returningLoginSkipsSetup": true,
+    "errors": [],
+    "passed": true
+  }
+]

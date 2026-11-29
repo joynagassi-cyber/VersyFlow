@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "light",
+    "width": 320,
+    "passed": true
+  },
+  {
+    "mode": "light",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "mode": "light",
+    "width": 893,
+    "passed": true
+  },
+  {
+    "mode": "light",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "mode": "dark",
+    "width": 320,
+    "passed": true
+  },
+  {
+    "mode": "dark",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "mode": "dark",
+    "width": 893,
+    "passed": true
+  },
+  {
+    "mode": "dark",
+    "width": 1440,
+    "passed": true
+  }
+]

@@ -1,0 +1,1009 @@
+{
+  "locale": "sw",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moveToEnd",
+      "source": "Move to the end",
+      "translation": "Sogeza hadi mwisho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination18",
+      "source": "Discover family",
+      "translation": "Gundua familia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination30",
+      "source": "Choose a profile",
+      "translation": "Chagua wasifu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination48",
+      "source": "Semantic review",
+      "translation": "Mapitio ya Kimantiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination49",
+      "source": "Semantic data",
+      "translation": "Data ya kisemantiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewHint",
+      "source": "Text adjustments appear here without leaving this page.",
+      "translation": "Marekebisho ya maandishi yanaonekana hapa bila kutoka kwenye ukurasa huu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.dataTools",
+      "source": "Manage my data",
+      "translation": "Dhibiti data yangu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_phrase",
+      "source": "By phrase",
+      "translation": "Kwa kifungu cha maneno",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_other",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "{{count, worldInteger}} mistari iliyopitiwa leo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.challenge",
+      "source": "Current challenge",
+      "translation": "Changamoto ya sasa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.create",
+      "source": "Create a family",
+      "translation": "Unda familia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-done",
+      "source": "completed",
+      "translation": "imekamilika",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.localErrorHint",
+      "source": "Local data could not be read. No changes were made. Please try again.",
+      "translation": "Data ya ndani haikuweza kusomwa. Hakuna mabadiliko yaliyofanywa. Tafadhali jaribu tena.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.choosePassage",
+      "source": "Choose a passage",
+      "translation": "Chagua kifungu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.resumeReview",
+      "source": "Resume my review",
+      "translation": "Endelea na ukaguzi wangu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.plannedReviews",
+      "source": "On your schedule",
+      "translation": "Kwenye ratiba yako",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleIntro",
+      "source": "Choose a book, then a chapter.",
+      "translation": "Chagua kitabu, kisha sura.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.chooseTranslation",
+      "source": "Choose a translation",
+      "translation": "Chagua tafsiri",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.noSession",
+      "source": "No session to display",
+      "translation": "Hakuna kipindi cha kuonyesha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.globalStatsHint",
+      "source": "These figures cover all your saved passages, not just the session you have left.",
+      "translation": "Takwimu hizi zinashughulikia vifungu vyote ulivyohifadhi, si kipindi ulichobakiza tu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionPosition",
+      "source": "Position in the session",
+      "translation": "Nafasi katika kikao",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.previousPage",
+      "source": "Previous",
+      "translation": "Iliyotangulia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeKeep",
+      "source": "Learn it a few words at a time.",
+      "translation": "Jifunze maneno machache kwa wakati mmoja.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileDescription",
+      "source": "A name to recognise your personal space. No public profile to curate.",
+      "translation": "Jina la kutambua nafasi yako binafsi. Hakuna wasifu wa umma wa kupangilia.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1VerseRef",
+      "source": "Psalm 119:105 · KJV",
+      "translation": "Zaburi 119:105 · KJV",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakUnavailable",
+      "source": "Streak unavailable",
+      "translation": "Mstari haupatikani",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakDays",
+      "source": "{{count}} consecutive days",
+      "translation": "{{count}} siku mfululizo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.clearSearch",
+      "source": "Clear the search",
+      "translation": "Futa utafutaji",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightClear",
+      "source": "Remove",
+      "translation": "Ondoa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.masteredCount",
+      "source": "mastered",
+      "translation": "ujuzi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.inProgressSingle",
+      "source": "In progress",
+      "translation": "Inaendelea",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.aboutSection",
+      "source": "About VersyFlow",
+      "translation": "Kuhusu VersyFlow",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.background",
+      "source": "Background",
+      "translation": "Mandharinyuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.scope",
+      "source": "Export the memorized passages for this local account, including their saved progress. Notes, settings and detailed review history are not included.",
+      "translation": "Hamisha vifungu vilivyokumbukwa kwa akaunti hii ya karibu, ikijumuisha maendeleo yake yaliyohifadhiwa. Madokezo, mipangilio na historia ya ukaguzi wa kina hazijajumuishwa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.preserve",
+      "source": "Only missing passages will be added to the current account. Existing passages and their progress will not be replaced. An interrupted import can be resumed by selecting the same file again.",
+      "translation": "Vifungu vinavyokosekana pekee ndivyo vitaongezwa kwenye akaunti ya sasa. Vifungu vilivyopo na maendeleo yake hayatabadilishwa. Uingizaji uliokatizwa unaweza kuendelea tena kwa kuchagua faili ile ile tena.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineLength",
+      "source": "Column width",
+      "translation": "Upana wa safu wima",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotAvailable",
+      "source": "Stats unavailable",
+      "translation": "Takwimu hazipatikani",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.newFeaturesSection",
+      "source": "What's New",
+      "translation": "Kipi Kipya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationSection",
+      "source": "Navigation & Pages",
+      "translation": "Urambazaji na Kurasa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "Kikumbusho kimepangwa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.compare",
+      "source": "Compare",
+      "translation": "Linganisha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataRow",
+      "source": "My activities, tags & highlights",
+      "translation": "Shughuli zangu, lebo na mambo muhimu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataReviewHistory",
+      "source": "Review history",
+      "translation": "Historia ya mapitio",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navMenuToggleHint",
+      "source": "Choose which hamburger menu pages stay visible.",
+      "translation": "Chagua ni kurasa zipi za menyu ya hamburger zinazoendelea kuonekana.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswers",
+      "source": "Answers on this device",
+      "translation": "Majibu kwenye kifaa hiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "semantic.translationUnavailable",
+      "source": "This translation is not shipped on this device; semantic cues are still shown.",
+      "translation": "Tafsiri hii haijatumwa kwenye kifaa hiki; dalili za kisemantiki bado zinaonyeshwa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.newSession",
+      "source": "New session",
+      "translation": "Kipindi kipya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualHint",
+      "source": "Tap a visible word to mask it.",
+      "translation": "Gusa neno linaloonekana ili kulificha.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.decreaseMask",
+      "source": "Mask fewer words",
+      "translation": "Barakoa maneno machache",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.flipBack",
+      "source": "Back to the reference",
+      "translation": "Rudi kwenye marejeleo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceFromMemory",
+      "source": "THE REFERENCE, FROM MEMORY",
+      "translation": "MAREJEO, KUTOKA KWENYE KUMBUKUMBU",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.avatarHint",
+      "source": "Without a photo, an illustration is chosen automatically from your name.",
+      "translation": "Bila picha, kielelezo huchaguliwa kiotomatiki kutoka kwa jina lako.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "analytics.reload",
+      "source": "Refresh",
+      "translation": "Onyesha upya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncrementalDesc",
+      "source": "The verse comes back in small groups of words.",
+      "translation": "Mstari unarudi katika vikundi vidogo vya maneno.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.chooseVerse",
+      "source": "Pick a verse",
+      "translation": "Chagua mstari",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.chronologicalSubtitle",
+      "source": "Timeline and full list",
+      "translation": "Orodha kamili na ratiba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.sessionsCount",
+      "source": "Sessions",
+      "translation": "Vipindi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionsIntro",
+      "source": "Gather passages by theme. Your collections are stored on this device.",
+      "translation": "Kusanya vifungu kwa mada. Mikusanyiko yako imehifadhiwa kwenye kifaa hiki.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collapse",
+      "source": "Collapse",
+      "translation": "Kunja",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_reveal",
+      "source": "Reveal",
+      "translation": "Fichua",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.password",
+      "source": "Password",
+      "translation": "Nenosiri",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.alreadyAccount",
+      "source": "Already have an account? Sign in",
+      "translation": "Tayari una akaunti? Ingia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introTitle",
+      "source": "A journey that begins with you",
+      "translation": "Safari inayoanza na wewe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.familyTitle",
+      "source": "Grow together",
+      "translation": "Kukua pamoja",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.familyDesc",
+      "source": "Explore the Family demo and imagine memorizing with loved ones. Real invitations are still being finalized.",
+      "translation": "Chunguza onyesho la Familia na fikiria ukikariri na wapendwa. Mialiko halisi bado inakamilishwa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryTitle",
+      "source": "Understand your memory",
+      "translation": "Elewa kumbukumbu yako",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryPlot",
+      "source": "Estimated recall from 0 to 100%, with recorded reviews and a 14-day projection.",
+      "translation": "Makadirio ya urejeshaji kutoka 0 hadi 100%, pamoja na mapitio yaliyorekodiwa na makadirio ya siku 14.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryReview",
+      "source": "Recorded review",
+      "translation": "Uhakiki uliorekodiwa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activeDaysHint",
+      "source": "{{active}} days out of {{days}}",
+      "translation": "Siku za {{active}} nje ya {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeekUp",
+      "source": "+{{count}} % vs last week",
+      "translation": "+{{count}} % ikilinganishwa na wiki iliyopita",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "translation": "Mapitio ya {{count}} katika wiki 26 zilizopita",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.inProgress",
+      "source": "In progress",
+      "translation": "Inaendelea",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.lastWeekShort",
+      "source": "Previous",
+      "translation": "Iliyotangulia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.masteredShort",
+      "source": "mastered",
+      "translation": "ujuzi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSummary",
+      "source": "{{mastered}} mastered, {{learning}} in progress, {{fresh}} new.",
+      "translation": "{{mastered}} imebobea, {{learning}} inaendelea, {{fresh}} mpya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakSummary",
+      "source": "Matrix of active days across the analysed window.",
+      "translation": "Matrix ya siku zenye shughuli nyingi katika dirisha lililochambuliwa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyTitle",
+      "source": "Family · demo",
+      "translation": "Familia · onyesho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyResetChallenge",
+      "source": "Reset challenge",
+      "translation": "Rudisha changamoto",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.badgeAria",
+      "source": "Demo mode: fictional data, isolated from your real data. Open the demo panel.",
+      "translation": "Hali ya onyesho: data ya kubuni, iliyotengwa kutoka kwa data yako halisi. Fungua paneli ya onyesho.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statStorage",
+      "source": "Demo storage",
+      "translation": "Hifadhi ya onyesho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.reset",
+      "source": "Reset demo",
+      "translation": "Weka upya onyesho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_other",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "Funguo za onyesho la {{count}} zimefutwa, hifadhidata imepandwa tena.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.intro",
+      "source": "Choose days and times for each activity. This schedule is separate from the daily reminders above.",
+      "translation": "Chagua siku na nyakati kwa kila shughuli. Ratiba hii ni tofauti na vikumbusho vya kila siku vilivyo hapo juu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewed",
+      "source": "Last review",
+      "translation": "Uhakiki wa mwisho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.unknownVerse",
+      "source": "Verse",
+      "translation": "Mstari",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassLowReadability",
+      "source": "Reduced readability",
+      "translation": "Kupungua kwa usomaji",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.psalmText",
+      "source": "The Lord is my shepherd; I shall not want.",
+      "translation": "Bwana ndiye mchungaji wangu; sitapungukiwa na kitu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.background",
+      "source": "Background",
+      "translation": "Mandharinyuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.text",
+      "source": "Text",
+      "translation": "Maandishi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_objets",
+      "source": "Objects",
+      "translation": "Vitu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_saisons",
+      "source": "Seasons",
+      "translation": "Misimu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-vitrail-grace",
+      "source": "Rose Window & Stained Glass",
+      "translation": "Dirisha la Waridi na Kioo chenye Madoa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.multipleLearners",
+      "source": "Multiple learners",
+      "translation": "Wanafunzi wengi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.historyHint",
+      "source": "Past reviews",
+      "translation": "Mapitio ya awali",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.localBackup",
+      "source": "Local backup",
+      "translation": "Hifadhi nakala rudufu ya ndani",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordInProgress",
+      "source": "Verse being memorized",
+      "translation": "Mstari unakaririwa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsScopeUnavailable",
+      "source": "Calculation unavailable: sign in and select a profile and family. Loading or a read error can also make data temporarily unavailable.",
+      "translation": "Hesabu haipatikani: ingia na uchague wasifu na familia. Hitilafu ya kupakia au kusoma pia inaweza kufanya data isipatikane kwa muda.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "Pointi hizi huhesabiwa kwenye kifaa hiki kutokana na maendeleo yaliyohifadhiwa. Hakuna beji au salio la pointi za mbali linalotolewa hapa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "Vihesabu hivi hubaki kwenye kifaa hiki. Hakuna matokeo au majibu ya maandishi huru yanayotumwa kwa seva.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.rankingLabel",
+      "source": "Rank and points",
+      "translation": "Cheo na pointi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.todayRatio",
+      "source": "{{done}} of {{total}} members reviewed today",
+      "translation": "{{done}} ya wanachama wa {{total}} waliopitiwa leo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.weeklyLeaderboard",
+      "source": "This week’s leaderboard",
+      "translation": "Ubao wa wanaoongoza wa wiki hii",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.recentFamilies",
+      "source": "Recent families",
+      "translation": "Familia za hivi karibuni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfiles",
+      "source": "Profiles on this device",
+      "translation": "Wasifu kwenye kifaa hiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.selectorHint",
+      "source": "A profile can only be switched if it exists on this device: each person’s memorisation stays local. Other members open read-only.",
+      "translation": "Wasifu unaweza kubadilishwa tu ikiwa upo kwenye kifaa hiki: kumbukumbu ya kila mtu inabaki ndani. Wajumbe wengine hufunguliwa kwa ajili ya kusoma pekee.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.behind",
+      "source": "Behind",
+      "translation": "Nyuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.bonusEach",
+      "source": "Bonus for everyone: +{{points}} pts",
+      "translation": "Bonasi kwa kila mtu: +{{points}} pointi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.cardsKnown",
+      "source": "Cards known",
+      "translation": "Kadi zinazojulikana",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDone",
+      "source": "Completed",
+      "translation": "Imekamilika",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "Changamoto haipatikani",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFoundDesc",
+      "source": "It may have been removed along with this device’s family data.",
+      "translation": "Huenda imeondolewa pamoja na data ya familia ya kifaa hiki.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesHint",
+      "source": "Challenge progress is saved on this device; it is not synchronized with other devices.",
+      "translation": "Maendeleo ya changamoto yamehifadhiwa kwenye kifaa hiki; hayajasawazishwa na vifaa vingine.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesInCommon",
+      "source": "Shared challenges",
+      "translation": "Changamoto zinazoshirikiwa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnPassage",
+      "source": "Passage completed",
+      "translation": "Kifungu kimekamilika",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassage",
+      "source": "Shared passage",
+      "translation": "Kifungu kilichoshirikiwa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.known",
+      "source": "Knew it",
+      "translation": "Niliijua",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.lastSync",
+      "source": "Last sync",
+      "translation": "Usawazishaji wa mwisho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.launchNewChallenge",
+      "source": "Start a new challenge",
+      "translation": "Anza changamoto mpya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.liveTitle",
+      "source": "Live session",
+      "translation": "Kipindi cha moja kwa moja",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.markDone",
+      "source": "Mark as completed",
+      "translation": "Weka alama kama imekamilika",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfileTitle",
+      "source": "My profile",
+      "translation": "Wasifu wangu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nameLabel",
+      "source": "Family name",
+      "translation": "Jina la familia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.newSession",
+      "source": "New session",
+      "translation": "Kipindi kipya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nextTier",
+      "source": "Next tier: {{points}}",
+      "translation": "Daraja linalofuata: {{points}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noActivity",
+      "source": "No activity yet",
+      "translation": "Hakuna shughuli bado",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passagePlaceholder",
+      "source": "Psalms 23:1-6",
+      "translation": "Zaburi 23:1-6",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationTitle",
+      "source": "The family",
+      "translation": "Familia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.previewHint",
+      "source": "This is how your family will appear.",
+      "translation": "Hivi ndivyo familia yako itakavyoonekana.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetMonday",
+      "source": "Every Monday",
+      "translation": "Kila Jumatatu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleAdmin",
+      "source": "Admin",
+      "translation": "Msimamizi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionHint",
+      "source": "Everyone memorises on their own device. Answers stay here: there is no remote server to send them to.",
+      "translation": "Kila mtu hukariri kwenye kifaa chake mwenyewe. Majibu yanabaki hapa: hakuna seva ya mbali ya kuyatumia.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncError",
+      "source": "Sync failed",
+      "translation": "Usawazishaji umeshindwa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabActive",
+      "source": "Running",
+      "translation": "Kukimbia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabSoon",
+      "source": "Upcoming",
+      "translation": "Ijayo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactCourage",
+      "source": "Keep going",
+      "translation": "Endelea",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.communities",
+      "source": "Communities",
+      "translation": "Jumuiya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataTitle",
+      "source": "Semantic data",
+      "translation": "Data ya kisemantiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installedVersion",
+      "source": "Local base status",
+      "translation": "Hali ya msingi wa eneo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noRelations",
+      "source": "This tag has no branch yet: add other concepts to the same verse to link it.",
+      "translation": "Lebo hii haina tawi bado: ongeza dhana zingine kwenye mstari huo huo ili kuiunganisha.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestionsDesc",
+      "source": "Suggestions come from the local semantic base. Until it is installed, your own tags remain the only source.",
+      "translation": "Mapendekezo yanatoka kwenye msingi wa kisemantiki wa ndani. Hadi itakaposakinishwa, lebo zako mwenyewe zinabaki kuwa chanzo pekee.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.offlineNote",
+      "source": "The semantic base is local: it works offline and makes no network call when it opens.",
+      "translation": "Msingi wa kisemantiki ni wa ndani: hufanya kazi nje ya mtandao na haitoi simu ya mtandao inapofunguliwa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseNode",
+      "source": "Review this node",
+      "translation": "Kagua nodi hii",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRef",
+      "source": "Verse reference",
+      "translation": "Marejeleo ya mstari",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

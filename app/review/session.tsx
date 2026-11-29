@@ -56,6 +56,11 @@ export default function ReviewSessionScreen() {
   const [showRating, setShowRating] = useState(false);
   const [selected, setSelected] = useState<Rating | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [feedback, setFeedback] = useState<{ scheduledDays: number; label: string } | null>(null);
   const [ratingsAccum, setRatingsAccum] = useState<{ again: number; hard: number; good: number; easy: number }>({ again: 0, hard: 0, good: 0, easy: 0 });
   /** F-005-C — countdown seconds to the auto-reveal (null once revealed/rated). */
@@ -108,6 +113,12 @@ export default function ReviewSessionScreen() {
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
+      setLoading(true);
+      setLoadFailed(false);
+      setIndex(0);
+      setRevealed(false);
+      setShowRating(false);
+      setFeedback(null);
       try {
         const service = getMemorizationService(profileId);
         const queue = new ReviewQueueService(service, getFsrsEngine(), profileId);
@@ -142,7 +153,7 @@ export default function ReviewSessionScreen() {
         });
       } catch (error) {
         console.error('[ReviewSession] load failed:', error);
-        if (!cancelled) setItems([]);
+        if (!cancelled) { setItems([]); setLoadFailed(true); }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -151,13 +162,14 @@ export default function ReviewSessionScreen() {
     return () => {
       cancelled = true;
     };
-}, [profileId]);
+  }, [profileId, params, attempt]);
 
   const resetCard = () => {
     setRevealed(false);
     setShowRating(false);
     setSelected(null);
     setFeedback(null);
+    setSaveFailed(false);
   };
 
   const goNext = () => {
@@ -183,7 +195,10 @@ export default function ReviewSessionScreen() {
   };
 
   const rate = async (rating: Rating) => {
-    if (!current) return;
+    if (!current || savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
+    setSaveFailed(false);
     cancelAutoReveal();
     setSelected(rating);
     setShowRating(true);
@@ -200,7 +215,13 @@ export default function ReviewSessionScreen() {
       setFeedback({ scheduledDays: review.scheduledDays, label: ratingLabel(rating) });
     } catch (error) {
       console.error('[ReviewSession] rating failed:', error);
-      setFeedback({ scheduledDays: 1, label: ratingLabel(rating) });
+      setFeedback(null);
+      setShowRating(false);
+      setSelected(null);
+      setSaveFailed(true);
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
   };
 
@@ -221,10 +242,10 @@ export default function ReviewSessionScreen() {
 
   const ratingOptions = useMemo(
     () => [
-      { rating: Rating.AGAIN, icon: <DuoIcon icon={RotateCcw} size={20} />, cls: 'bg-error text-on-status' },
-      { rating: Rating.HARD, icon: <DuoIcon icon={X} size={20} />, cls: 'bg-warning text-on-status' },
-      { rating: Rating.GOOD, icon: <DuoIcon icon={Check} size={20} />, cls: 'bg-success text-on-status' },
-      { rating: Rating.EASY, icon: <DuoIcon icon={Star} size={20} />, cls: 'bg-info text-on-status' },
+      { rating: Rating.AGAIN, icon: <DuoIcon icon={RotateCcw} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
+      { rating: Rating.HARD, icon: <DuoIcon icon={X} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
+      { rating: Rating.GOOD, icon: <DuoIcon icon={Check} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
+      { rating: Rating.EASY, icon: <DuoIcon icon={Star} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
     ],
     [],
   );
@@ -233,6 +254,14 @@ export default function ReviewSessionScreen() {
     return (
       <FullScreenPage title={t('review.startReview', 'Révision')} backPath="/review/queue">
         <ReviewSessionSkeleton label={t('common.loading', 'Chargement de la session...')} />
+      </FullScreenPage>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/review/queue">
+        <EmptyState tone="inline" title={t('editorial.reviewError')} description={t('editorial.localErrorHint')} actionLabel={t('common.retry')} onAction={() => setAttempt((value) => value + 1)} />
       </FullScreenPage>
     );
   }
@@ -257,16 +286,17 @@ export default function ReviewSessionScreen() {
       showBack={false}
       right={
         <button
-          onClick={() => (index > 0 ? setIndex((i) => i - 1) : navigate('/review/queue'))}
-          className="rounded-full bg-surface px-4 py-1.5 text-sm font-semibold text-text-secondary shadow-sm"
+          disabled={saving}
+          onClick={() => navigate('/review/queue')}
+          className="touch-target rounded-full bg-surface px-4 py-1.5 text-sm font-semibold text-text-secondary shadow-sm"
         >
-          {index > 0 ? t('common.back', 'Précédent') : t('common.skip', 'Quitter')}
+          {t('common.close', 'Fermer')}
         </button>
       }
     >
       {/* Progress */}
       <div className="mb-4">
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tint">
+        <div role="progressbar" aria-label={t('practice.sessionPosition')} aria-valuemin={1} aria-valuemax={items.length} aria-valuenow={index + 1} className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tint">
           <div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} />
         </div>
         <p className="mt-2 text-center text-xs text-text-muted">
@@ -289,7 +319,7 @@ export default function ReviewSessionScreen() {
             }}
             className="flex w-full flex-col items-center gap-4 rounded-xl py-8"
           >
-            <div className="flex flex-wrap justify-center gap-2">
+            <div aria-hidden="true" className="flex flex-wrap justify-center gap-2">
               {current.words.map((_, i) => (
                 <span
                   key={i}
@@ -324,12 +354,13 @@ export default function ReviewSessionScreen() {
 
       {/* Rating */}
       {revealed && !showRating && (
-        <div className="mt-5 grid grid-cols-4 gap-2">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {ratingOptions.map(({ rating, icon, cls }) => (
             <button
               key={rating}
               onClick={() => fireAndForget(rate(rating), 'review:rate')}
-              className={cn('flex flex-col items-center gap-1 rounded-xl py-3 text-xs font-bold', cls)}
+              disabled={saving}
+              className={cn('touch-target flex min-h-12 flex-col items-center gap-2 rounded-xl px-2 py-4 text-sm', cls)}
             >
               {icon}
               {ratingLabel(rating)}
@@ -337,6 +368,9 @@ export default function ReviewSessionScreen() {
           ))}
         </div>
       )}
+
+      {saving && <p role="status" className="mt-4 text-sm text-text-secondary">{t('common.saving')}</p>}
+      {saveFailed && <p role="alert" className="mt-4 text-sm text-text-primary">{t('practice.ratingSaveError')}</p>}
 
       {/* Feedback */}
       {showRating && feedback && selected && (
@@ -350,7 +384,7 @@ export default function ReviewSessionScreen() {
               {t('session.nextReview', 'Prochain rappel')}
             </span>
             <span className="text-sm font-semibold text-text-primary">
-              {t('session.nextReview', { days: feedback.scheduledDays })}
+              {t('practice.reviewInDays', { count: feedback.scheduledDays, days: feedback.scheduledDays })}
             </span>
           </div>
           <Button className="mt-4 w-full" onClick={goNext}>

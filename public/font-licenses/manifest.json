@@ -1,0 +1,110 @@
+[
+  {
+    "package": "@fontsource/noto-sans-arabic",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-arabic.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-bengali",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-bengali.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-devanagari",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-devanagari.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-ethiopic",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-ethiopic.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-hebrew",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-hebrew.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-jp",
+    "versionRange": "^5.3.1",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-jp.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-khmer",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-khmer.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-kr",
+    "versionRange": "^5.3.1",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-kr.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-lao",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-lao.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-malayalam",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-malayalam.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-myanmar",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-myanmar.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-sc",
+    "versionRange": "^5.3.1",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-sc.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-sinhala",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-sinhala.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-tamil",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-tamil.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-tc",
+    "versionRange": "^5.3.1",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-tc.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-telugu",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-telugu.txt"
+  },
+  {
+    "package": "@fontsource/noto-sans-thai",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-sans-thai.txt"
+  },
+  {
+    "package": "@fontsource/noto-serif-tibetan",
+    "versionRange": "^5.3.0",
+    "license": "SIL Open Font License 1.1",
+    "notice": "noto-serif-tibetan.txt"
+  }
+]

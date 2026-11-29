@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'motion/react';
+import { PAGE_MOTION } from '@/design/motion-tokens';
 /**
  * Squelettes d'écran — la boîte exacte de ce qu'ils remplacent.
  *
@@ -24,6 +26,8 @@
  *    pavés numérotés si `bibleVerseLayout === 'blocks'`, un flot continu si
  *    `'flow'` (défaut réel du store).
  */
+import { BibleChapterHeading } from '@/components/bible/BibleChapterHeading';
+import { VerseTextSkeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/Skeleton';
 
@@ -42,13 +46,28 @@ export function SkeletonPage({
   /** Rythme vertical du flux (la marge réelle entre blocs de l'écran chargé). */
   gap?: string;
 }) {
+  const reduced = useReducedMotion();
   return (
-    <div className={cn(className)} role="status" aria-live="polite" aria-busy="true">
+    <motion.div
+      initial={reduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{
+        duration: reduced ? 0 : PAGE_MOTION.duration,
+        ease: PAGE_MOTION.ease,
+      }}
+      className={cn('data-skeleton', className)}
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
       {label ? <span className="sr-only">{label}</span> : null}
-      <div aria-hidden="true" className={cn('flex flex-col', gap, innerClassName)}>
+      <div
+        aria-hidden="true"
+        className={cn('flex flex-col', gap, innerClassName)}
+      >
         {children}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -150,30 +169,14 @@ function StatTiles({ count = 3 }: { count?: number }) {
   );
 }
 
-/** Carte de section du kit (`SectionCard`) : `g2 p-4` + micro-capitale. */
-function SectionCardSkeleton({
-  rows = 3,
-  title = true,
+/** Rangée de pastilles (filtres, tags, mots). */
+function Chips({
+  count = 3,
   className,
 }: {
-  rows?: number;
-  title?: boolean;
+  count?: number;
   className?: string;
 }) {
-  return (
-    <div className={cn('g2 flex flex-col gap-3 p-4', className)}>
-      {title && <SectionLabel className="w-28" />}
-      <div className="flex flex-col gap-2">
-        {Array.from({ length: rows }, (_, index) => (
-          <Line key={index} className={index % 3 === 2 ? 'w-3/5' : 'w-full'} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Rangée de pastilles (filtres, tags, mots). */
-function Chips({ count = 3, className }: { count?: number; className?: string }) {
   return (
     <div className={cn('flex flex-wrap gap-2', className)}>
       {Array.from({ length: count }, (_, index) => (
@@ -204,7 +207,9 @@ export function SemanticIndexSkeleton({ label }: { label: string }) {
     <SkeletonPage label={label} gap="gap-6">
       {[3, 3, 2].map((rows, section) => (
         <section key={section} className="flex flex-col gap-3">
-          <HeadingLg title={section === 0 ? 'w-32' : section === 1 ? 'w-24' : 'w-28'} />
+          <HeadingLg
+            title={section === 0 ? 'w-32' : section === 1 ? 'w-24' : 'w-28'}
+          />
           <div className="flex flex-col gap-2">
             {Array.from({ length: rows }, (_, index) => (
               <EntityRow key={index} pad="p-4" />
@@ -252,7 +257,10 @@ function TreeRelations() {
           <Skeleton className="ms-auto h-2.5 w-14 rounded-full" />
         </li>
         {['w-2/5', 'w-1/3', 'w-1/2', 'w-2/5'].map((width, index) => (
-          <li key={index} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2">
+          <li
+            key={index}
+            className="flex items-center gap-2 rounded-xl border border-border px-3 py-2"
+          >
             <Skeleton className="h-3.5 w-3.5 shrink-0 rounded-sm" />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <Line className={cn('h-3', width)} />
@@ -310,7 +318,10 @@ export function SemanticNodeSkeleton({ label }: { label: string }) {
         <SectionLabel className="w-28" />
         <div className="flex flex-col gap-1">
           {Array.from({ length: 4 }, (_, index) => (
-            <div key={index} className="flex items-center gap-2 rounded-lg px-2 py-2">
+            <div
+              key={index}
+              className="flex items-center gap-2 rounded-lg px-2 py-2"
+            >
               <Skeleton className="h-3.5 w-3.5 shrink-0 rounded-sm" />
               <Line className={index % 2 === 0 ? 'w-1/3' : 'w-2/5'} />
               <Skeleton className="ms-auto h-2.5 w-14 shrink-0 rounded-full" />
@@ -552,7 +563,10 @@ export function FamilySelectProfileSkeleton({ label }: { label: string }) {
         <SectionLabel className="w-48" />
         <ul className="flex flex-col gap-2">
           {Array.from({ length: 3 }, (_, index) => (
-            <li key={index} className="flex items-center gap-3 rounded-2xl border border-border p-3">
+            <li
+              key={index}
+              className="flex items-center gap-3 rounded-2xl border border-border p-3"
+            >
               <Skeleton className="h-11 w-11 shrink-0 rounded-full" />
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <Line className="h-3.5 w-1/3" />
@@ -639,7 +653,11 @@ function QueueRow() {
  */
 export function ReviewQueueSkeleton({ label }: { label: string }) {
   return (
-    <SkeletonPage label={label} className="min-h-full" innerClassName="min-h-full justify-between">
+    <SkeletonPage
+      label={label}
+      className="min-h-full"
+      innerClassName="min-h-full justify-between"
+    >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Skeleton className="h-8 w-28 rounded-full" />
@@ -837,27 +855,14 @@ export function MemorizationSessionSkeleton({ label }: { label: string }) {
 export function WorkspaceSkeleton({ label }: { label: string }) {
   return (
     <SkeletonPage label={label}>
-      <div className="mem-card flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-3">
-          <Skeleton className="h-7 w-28 rounded-[10px]" />
-          <Skeleton className="h-2.5 w-16 rounded-full" />
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Skeleton className="h-1.5 w-4 rounded-full" />
-          <Skeleton className="h-1.5 w-4 rounded-full" />
-          <Skeleton className="h-1.5 w-6 rounded-full" />
-          <Skeleton className="h-1.5 w-1.5 rounded-full" />
-          <Skeleton className="h-1.5 w-1.5 rounded-full" />
-          <Skeleton className="h-1.5 w-1.5 rounded-full" />
-        </div>
-        <div className="flex flex-col gap-2">
-          {[0, 1, 2, 3].map((index) => (
-            <Skeleton key={index} className="h-14 rounded-[14px]" />
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Skeleton className="h-10 w-28 rounded-full" />
-          <Skeleton className="h-12 min-w-36 flex-1 rounded-full" />
+      <div className="flex flex-col gap-6 py-8">
+        <Skeleton className="h-7 w-48 rounded-sm" />
+        <Skeleton className="h-4 w-3/4 rounded-sm" />
+        <div className="flex flex-col gap-3 border-t border-border pt-6">
+          <Skeleton className="h-4 w-24 rounded-sm" />
+          <Skeleton className="h-6 w-full rounded-sm" />
+          <Skeleton className="h-6 w-5/6 rounded-sm" />
+          <Skeleton className="h-6 w-2/3 rounded-sm" />
         </div>
       </div>
     </SkeletonPage>
@@ -871,7 +876,11 @@ export function WorkspaceSkeleton({ label }: { label: string }) {
  */
 export function FlashcardSkeleton({ label }: { label: string }) {
   return (
-    <SkeletonPage label={label} className="min-h-full" innerClassName="min-h-full">
+    <SkeletonPage
+      label={label}
+      className="min-h-full"
+      innerClassName="min-h-full"
+    >
       <div className="px-1">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tint">
           <Skeleton className="h-full w-1/3 rounded-full" />
@@ -879,8 +888,14 @@ export function FlashcardSkeleton({ label }: { label: string }) {
       </div>
 
       <div className="grid flex-1 grid-cols-1 grid-rows-1 place-items-center overflow-hidden px-2 py-6">
-        <div aria-hidden="true" className="g1 col-start-1 row-start-1 h-[380px] w-[min(92vw,520px)] scale-[0.92]" />
-        <div aria-hidden="true" className="g1 col-start-1 row-start-1 h-[380px] w-[min(92vw,520px)] scale-[0.96]" />
+        <div
+          aria-hidden="true"
+          className="g1 col-start-1 row-start-1 h-[380px] w-[min(92vw,520px)] scale-[0.92]"
+        />
+        <div
+          aria-hidden="true"
+          className="g1 col-start-1 row-start-1 h-[380px] w-[min(92vw,520px)] scale-[0.96]"
+        />
         <div className="g3 col-start-1 row-start-1 flex h-[380px] w-[min(92vw,520px)] flex-col justify-between gap-3 p-6">
           <Skeleton className="h-7 w-28 rounded-full" />
           <div className="flex flex-col gap-3">
@@ -949,91 +964,38 @@ export function NotesSkeleton({ label }: { label: string }) {
   );
 }
 
-/**
- * Tête de chapitre réelle (`reading-chapter-heading`) : ligne de métadonnées,
- * grand titre serif du livre, compteur de versets.
- */
-function ChapterHeadingSkeleton() {
-  return (
-    <div className="border-b border-border pb-4">
-      <Skeleton className="h-3 w-16 rounded-full" />
-      <Skeleton className="mt-3 h-9 w-44 rounded-md" />
-      <Line className="mt-2 h-2.5 w-28" />
-    </div>
-  );
-}
-
-/** Flot justifié du mode `flow` : la lettrine-chapitre + un paragraphe continu. */
-function ReaderFlow() {
-  const lines = [
-    'w-full', 'w-11/12', 'w-full', 'w-10/12', 'w-11/12', 'w-full',
-    'w-9/12', 'w-full', 'w-11/12', 'w-full', 'w-8/12', 'w-2/3',
-  ];
-  return (
-    <div className="mt-6">
-      <div className="flex gap-4">
-        {/* `.chapter-numeral` : le grand chiffre flottant dans la marge */}
-        <Skeleton className="h-14 w-10 shrink-0 rounded-md" />
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          {lines.slice(0, 3).map((width, index) => (
-            <Skeleton key={index} className={cn('h-4 rounded-md', width)} />
-          ))}
-        </div>
-      </div>
-      <div className="mt-4 flex flex-col gap-4">
-        {lines.slice(3).map((width, index) => (
-          <Skeleton key={index} className={cn('h-4 rounded-md', width)} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Blocs numérotés du mode `blocks` : une gouttière par verset. */
-function ReaderBlocks() {
-  const verses = [
-    ['w-full', 'w-11/12'],
-    ['w-full', 'w-full', 'w-3/4'],
-    ['w-11/12', 'w-2/3'],
-    ['w-full', 'w-10/12'],
-    ['w-full', 'w-11/12', 'w-1/2'],
-  ];
-  return (
-    <div className="mt-6 flex flex-col gap-4">
-      {verses.map((lines, index) => (
-        <div key={index} className="flex gap-2">
-          <Skeleton className="mt-0.5 h-3 w-4 shrink-0 rounded-sm" />
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            {lines.map((width, line) => (
-              <Skeleton key={line} className={cn('h-3.5 rounded-md', width)} />
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/**
- * Lecteur biblique : la vraie surface (`bible-card reading-card`), la vraie
- * tête de chapitre, puis le corps selon l'option d'apparition réelle
- * (`flow` = paragraphe continu avec lettrine, défaut du store ;
- * `blocks` = un pavé par verset).
- */
+/** Same open-page geometry as the chapter, with its real navigation context. */
 export function BibleReaderSkeleton({
   label,
   layout = 'flow',
+  bookName,
+  chapter,
+  translation,
+  showBookTitle = true,
 }: {
   label: string;
   layout?: 'flow' | 'blocks';
+  bookName?: string;
+  chapter?: number;
+  translation?: string;
+  showBookTitle?: boolean;
 }) {
   return (
-    <SkeletonPage label={label}>
-      <div className="bible-card reading-card w-full">
-        <ChapterHeadingSkeleton />
-        {layout === 'flow' ? <ReaderFlow /> : <ReaderBlocks />}
-      </div>
-    </SkeletonPage>
+    <section
+      className="reading-chapter mx-auto w-full max-w-prose py-8 md:py-12"
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <BibleChapterHeading
+        bookName={bookName}
+        chapter={chapter}
+        translation={translation}
+        showBookTitle={showBookTitle}
+      />
+      <p className="mb-6 text-sm text-text-secondary">{label}</p>
+      <VerseTextSkeleton paragraphs={layout === 'flow' ? 3 : 4} />
+    </section>
   );
 }
 
@@ -1057,7 +1019,10 @@ export function BibleExplorerSkeleton({
             </div>
             <div className="flex flex-col gap-2">
               {Array.from({ length: section === 0 ? 4 : 3 }, (_, index) => (
-                <div key={index} className="flex items-center justify-between rounded-xl bg-surface p-4 shadow-sm">
+                <div
+                  key={index}
+                  className="flex items-center justify-between rounded-xl bg-surface p-4 shadow-sm"
+                >
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
                     <Line className="h-4 w-2/5" />
                     <Line className="h-3 w-1/4" />
@@ -1071,7 +1036,10 @@ export function BibleExplorerSkeleton({
       ) : (
         <div className="grid grid-cols-5 gap-2">
           {Array.from({ length: 25 }, (_, index) => (
-            <div key={index} className="flex items-center justify-center rounded-xl bg-surface py-3 shadow-sm">
+            <div
+              key={index}
+              className="flex items-center justify-center rounded-xl bg-surface py-3 shadow-sm"
+            >
               <Skeleton className="h-4 w-5 rounded-full" />
             </div>
           ))}
@@ -1081,15 +1049,32 @@ export function BibleExplorerSkeleton({
   );
 }
 
-
 /** Barres de rétention : la silhouette du graphique à 14 colonnes. */
-const BAR_HEIGHTS = ['h-14', 'h-20', 'h-16', 'h-24', 'h-20', 'h-28', 'h-24', 'h-16', 'h-32', 'h-36', 'h-24', 'h-24', 'h-32', 'h-28'];
+const BAR_HEIGHTS = [
+  'h-14',
+  'h-20',
+  'h-16',
+  'h-24',
+  'h-20',
+  'h-28',
+  'h-24',
+  'h-16',
+  'h-32',
+  'h-36',
+  'h-24',
+  'h-24',
+  'h-32',
+  'h-28',
+];
 
 function RetentionBars() {
   return (
     <div className="flex h-40 items-end gap-1">
       {BAR_HEIGHTS.map((height, index) => (
-        <div key={index} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+        <div
+          key={index}
+          className="flex min-w-0 flex-1 flex-col items-center gap-1"
+        >
           <Skeleton className={cn('w-full rounded-t-md', height)} />
           <Skeleton className="h-2 w-4 rounded-sm" />
         </div>

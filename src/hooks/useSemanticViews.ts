@@ -28,11 +28,15 @@ export interface SemanticIndexData {
 export function useConceptView(conceptId: string | undefined): {
   data: ConceptViewData | null;
   loading: boolean;
+  error: boolean;
+  retry: () => void;
   notFound: boolean;
 } {
   const [data, setData] = useState<ConceptViewData | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const reqRef = useRef(0);
 
   useEffect(() => {
@@ -42,6 +46,7 @@ export function useConceptView(conceptId: string | undefined): {
       return;
     }
     setLoading(true);
+    setError(false);
     setNotFound(false);
 
     getSemanticService()
@@ -52,6 +57,7 @@ export function useConceptView(conceptId: string | undefined): {
         setData(result);
       })
       .catch(() => {
+        if (req === reqRef.current) setError(true);
         if (req !== reqRef.current) return;
         setNotFound(true);
         setData(null);
@@ -63,9 +69,9 @@ export function useConceptView(conceptId: string | undefined): {
     return () => {
       reqRef.current++;
     };
-  }, [conceptId]);
+  }, [conceptId, attempt]);
 
-  return { data, loading, notFound };
+  return { data, loading, notFound, error, retry: () => setAttempt((n) => n + 1) };
 }
 // ------------------------------------------------------------------
 // Verse view
@@ -74,9 +80,13 @@ export function useConceptView(conceptId: string | undefined): {
 export function useVerseView(verseKey: string | undefined): {
   cues: RecallCues | null;
   loading: boolean;
+  error: boolean;
+  retry: () => void;
 } {
   const [cues, setCues] = useState<RecallCues | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const reqRef = useRef(0);
 
   useEffect(() => {
@@ -86,6 +96,7 @@ export function useVerseView(verseKey: string | undefined): {
       return;
     }
     setLoading(true);
+    setError(false);
 
     getSemanticService()
       .verseView(verseKey)
@@ -93,6 +104,7 @@ export function useVerseView(verseKey: string | undefined): {
         if (req === reqRef.current) setCues(result);
       })
       .catch(() => {
+        if (req === reqRef.current) setError(true);
         if (req === reqRef.current) setCues(null);
       })
       .finally(() => {
@@ -102,9 +114,9 @@ export function useVerseView(verseKey: string | undefined): {
     return () => {
       reqRef.current++;
     };
-  }, [verseKey]);
+  }, [verseKey, attempt]);
 
-  return { cues, loading };
+  return { cues, loading, error, retry: () => setAttempt((n) => n + 1) };
 }
 
 // ------------------------------------------------------------------
@@ -114,11 +126,15 @@ export function useVerseView(verseKey: string | undefined): {
 export function useCommunityView(communityId: string | undefined): {
   data: CommunityViewData | null;
   loading: boolean;
+  error: boolean;
+  retry: () => void;
   notFound: boolean;
 } {
   const [data, setData] = useState<CommunityViewData | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const reqRef = useRef(0);
 
   useEffect(() => {
@@ -128,6 +144,7 @@ export function useCommunityView(communityId: string | undefined): {
       return;
     }
     setLoading(true);
+    setError(false);
     setNotFound(false);
 
     getSemanticService()
@@ -138,6 +155,7 @@ export function useCommunityView(communityId: string | undefined): {
         setData(result);
       })
       .catch(() => {
+        if (req === reqRef.current) setError(true);
         if (req !== reqRef.current) return;
         setNotFound(true);
         setData(null);
@@ -149,9 +167,9 @@ export function useCommunityView(communityId: string | undefined): {
     return () => {
       reqRef.current++;
     };
-  }, [communityId]);
+  }, [communityId, attempt]);
 
-  return { data, loading, notFound };
+  return { data, loading, notFound, error, retry: () => setAttempt((n) => n + 1) };
 }
 
 // ------------------------------------------------------------------
@@ -161,14 +179,19 @@ export function useCommunityView(communityId: string | undefined): {
 export function useSemanticIndex(): {
   data: SemanticIndexData | null;
   loading: boolean;
+  error: boolean;
+  retry: () => void;
 } {
   const [data, setData] = useState<SemanticIndexData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const reqRef = useRef(0);
 
   useEffect(() => {
     const req = ++reqRef.current;
     setLoading(true);
+    setError(false);
 
     getSemanticService()
       .indexView()
@@ -177,6 +200,7 @@ export function useSemanticIndex(): {
         setData(result);
       })
       .catch(() => {
+        if (req === reqRef.current) setError(true);
         if (req !== reqRef.current) return;
         setData({ communities: [], featuredConcepts: [] });
       })
@@ -187,9 +211,9 @@ export function useSemanticIndex(): {
     return () => {
       reqRef.current++;
     };
-  }, []);
+  }, [attempt]);
 
-  return { data, loading };
+  return { data, loading, error, retry: () => setAttempt((n) => n + 1) };
 }
 
 // ------------------------------------------------------------------
@@ -201,6 +225,7 @@ export type { MyConceptEntry } from '@/services/semantic-query-service';
 export function useMyConcepts(limit = 40): {
   entries: MyConceptEntry[];
   loading: boolean;
+  error: boolean;
   /** Bump to re-fetch (e.g. after a tag is saved). */
   refreshKey: number;
   refresh: () => void;
@@ -208,11 +233,13 @@ export function useMyConcepts(limit = 40): {
   const [entries, setEntries] = useState<MyConceptEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [error, setError] = useState(false);
   const reqRef = useRef(0);
 
   useEffect(() => {
     const req = ++reqRef.current;
     setLoading(true);
+    setError(false);
     getSemanticService()
       .myConcepts(limit)
       .then((result) => {
@@ -220,6 +247,7 @@ export function useMyConcepts(limit = 40): {
         setEntries(result);
       })
       .catch(() => {
+        if (req === reqRef.current) setError(true);
         if (req !== reqRef.current) return;
         setEntries([]);
       })
@@ -235,6 +263,7 @@ export function useMyConcepts(limit = 40): {
   return {
     entries,
     loading,
+    error,
     refreshKey,
     refresh: () => setRefreshKey((k) => k + 1),
   };

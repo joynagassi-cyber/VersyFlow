@@ -1,0 +1,876 @@
+{
+  "locale": "zh",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationHelp",
+      "source": "The first five pages appear in the bottom bar. The rest appear in More. Home and Bible are fixed. Tap a grip, then a destination, or drag the grip.",
+      "translation": "前五页显示在底部栏。其余页面显示在“更多”菜单中。“首页”和“圣经”页面位置固定。点击菜单项，然后选择目标位置，或者拖动菜单项。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.removePage",
+      "source": "Remove {{page}} from shortcuts",
+      "translation": "从快捷方式中移除 {{page}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.addPage",
+      "source": "Add {{page}} to shortcuts",
+      "translation": "将 {{page}} 添加到快捷方式",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverFileError",
+      "source": "Choose a JPEG, PNG or WebP image smaller than 8 MB.",
+      "translation": "选择小于 8 MB 的 JPEG、PNG 或 WebP 图像。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverCropped",
+      "source": "Cropped image",
+      "translation": "裁剪后的图像",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "公开的维基共享资源搜索，无需账号或关键词。您的搜索词将发送至维基媒体；选择图片后，图片将从其服务器加载。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localCovers",
+      "source": "Available offline",
+      "translation": "可离线使用",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverLoading",
+      "source": "Searching for images…",
+      "translation": "正在搜索图片……",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverEmpty",
+      "source": "No reusable landscape found. Try English keywords.",
+      "translation": "未找到可重用的景观。请尝试使用英文关键词。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination5",
+      "source": "Calendar",
+      "translation": "日历",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination33",
+      "source": "Appearance",
+      "translation": "外貌",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.plainBackground",
+      "source": "No background image",
+      "translation": "无背景图片",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "您的阅读记录、个人资料和活动记录均存储在本地应用中，不支持远程同步。更换设备前请务必导出备份。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.resources",
+      "source": "Resources",
+      "translation": "资源",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "没有找到符合此搜索条件的主题。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewEvents_other",
+      "source": "{{count, worldInteger}} recorded reviews",
+      "translation": "{{count, worldInteger}} 录制评论",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendar",
+      "source": "Calendar",
+      "translation": "日历",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "已发送鼓励信息",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.members",
+      "source": "Members",
+      "translation": "成员",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityAll",
+      "source": "All activity",
+      "translation": "所有活动",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.choosePassage",
+      "source": "Choose a passage",
+      "translation": "选择一段文字",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.noSession",
+      "source": "No session to display",
+      "translation": "没有要显示的会话",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleLater",
+      "source": "The interface language and Bible language are separate choices. You can change translations later.",
+      "translation": "界面语言和圣经语言是两个独立的选项。您可以稍后更改译文。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsDay7",
+      "source": "Day 7",
+      "translation": "第7天",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.naturalForgetting",
+      "source": "Natural forgetting without review",
+      "translation": "自然遗忘，无需回顾",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.day7",
+      "source": "Day 7",
+      "translation": "第7天",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noMemorizedYet",
+      "source": "No memorized verse yet",
+      "translation": "还没有背诵诗句",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.quickSettings",
+      "source": "Reading settings",
+      "translation": "阅读设置",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.nextChapter",
+      "source": "Next chapter",
+      "translation": "下一章",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteredSingle",
+      "source": "Mastered",
+      "translation": "精通",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.aboutSection",
+      "source": "About VersyFlow",
+      "translation": "关于 VersyFlow",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.background",
+      "source": "Background",
+      "translation": "背景",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.darkOnly",
+      "source": "Dark",
+      "translation": "黑暗的",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.import",
+      "source": "Import data",
+      "translation": "导入数据",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconTab",
+      "source": "Icon",
+      "translation": "图标",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconPremium",
+      "source": "Collection",
+      "translation": "收藏",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "复古、机甲和赛博朋克HUD",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.size",
+      "source": "Size",
+      "translation": "尺寸",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationMenu",
+      "source": "Menu pages (hamburger)",
+      "translation": "菜单页面（汉堡菜单）",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.compare",
+      "source": "Compare",
+      "translation": "比较",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.versionTypeBadge",
+      "source": "Version type",
+      "translation": "版本类型",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.newSession",
+      "source": "New session",
+      "translation": "新会议",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "准备搜索……",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskMode",
+      "source": "Masking mode",
+      "translation": "遮罩模式",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualHint",
+      "source": "Tap a visible word to mask it.",
+      "translation": "点击可见的文字即可将其隐藏。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.flipBack",
+      "source": "Back to the reference",
+      "translation": "回到参考资料",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.ready",
+      "source": "You're identified",
+      "translation": "你已被识别",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailable",
+      "source": "Mastery unavailable right now",
+      "translation": "目前无法获得精通技能",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncrementalDesc",
+      "source": "The verse comes back in small groups of words.",
+      "translation": "这句诗以小组形式反复出现。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCards",
+      "source": "Cards",
+      "translation": "牌",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "正面：开头几句话。背面：整首诗。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodSmartDesc",
+      "source": "Harder words stay hidden longer.",
+      "translation": "较难的词语隐藏时间更长。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.emptyTitle",
+      "source": "No reviews recorded",
+      "translation": "暂无评论",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailableDesc",
+      "source": "Reviews could not be read on this device. Nothing was erased.",
+      "translation": "此设备无法读取评论。数据未被删除。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_cards",
+      "source": "Cards",
+      "translation": "牌",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeDesc",
+      "source": "Memorize Scripture, grow at your own pace and pass on what matters, together.",
+      "translation": "背诵经文，按自己的节奏成长，并将重要的东西传承下去。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successTitle",
+      "source": "Congratulations, you have taken a big step!",
+      "translation": "恭喜你，你迈出了重要的一步！",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewLibrary",
+      "source": "Collection",
+      "translation": "收藏",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisStreak",
+      "source": "Streak",
+      "translation": "条纹",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardReviewsUnit",
+      "source": "rev.",
+      "translation": "修订版",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreak",
+      "source": "Streak",
+      "translation": "条纹",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mastered",
+      "source": "Mastered",
+      "translation": "精通",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noReviews",
+      "source": "No reviews recorded",
+      "translation": "暂无评论",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakSummary",
+      "source": "Matrix of active days across the analysed window.",
+      "translation": "分析窗口期内活跃天数的矩阵。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.verses",
+      "source": "verses",
+      "translation": "诗句",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews",
+      "source": "{{count}} simulated reviews",
+      "translation": "{{count}} 模拟评测",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_one",
+      "source": "{{count}} simulated review",
+      "translation": "{{count}} 模拟评测",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_other",
+      "source": "{{count}} simulated reviews",
+      "translation": "{{count}} 模拟评测",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeReady",
+      "source": "Ready to memorize together?",
+      "translation": "准备好一起背诵了吗？",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "正在重置……",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.entering",
+      "source": "Opening…",
+      "translation": "开场……",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_other",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "{{count}} 演示密钥已清除，数据库已重新初始化。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.intro",
+      "source": "Choose days and times for each activity. This schedule is separate from the daily reminders above.",
+      "translation": "请为每项活动选择日期和时间。此日程安排与上述每日提醒无关。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.web",
+      "source": "Schedule saved. Background notifications are not scheduled in the browser.",
+      "translation": "日程已保存。浏览器未设置后台通知日程。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.reviewBody",
+      "source": "Take a moment to review the verses you are learning.",
+      "translation": "请花点时间复习一下你正在学习的经文。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.createdCount",
+      "source": "{{count}} added",
+      "translation": "{{count}} 已添加",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.legacyReview",
+      "source": "Last known review ({{count}} total)",
+      "translation": "上次已知评论（{{count}} 总计）",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassCustom",
+      "source": "Custom",
+      "translation": "风俗",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "重置玻璃",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.psalmRef",
+      "source": "Psalm 23:1 · King James Version",
+      "translation": "诗篇 23:1 · 詹姆斯国王钦定版",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "活动选项卡",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.background",
+      "source": "Background",
+      "translation": "背景",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-vie",
+      "source": "Photos · Life & Leisure",
+      "translation": "照片 · 生活休闲",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.calculatedScale",
+      "source": "Local calculation scale",
+      "translation": "本地计算尺度",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionFormRequirements",
+      "source": "Choose a passage and at least one loaded participant. Missing profiles or identical names cannot be selected. The mode is a label for a local self-reported session, not a remote exercise.",
+      "translation": "选择一段内容，并至少选择一位已加载的参与者。无法选择缺失的个人资料或同名参与者。此模式指的是本地自述会话，而非远程练习。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalCount",
+      "source": "{{count}} answers on this device",
+      "translation": "{{count}} 在此设备上的答案",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLivePendingHint",
+      "source": "They are saved on this device.",
+      "translation": "它们保存在此设备上。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLabel",
+      "source": "Icon",
+      "translation": "图标",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.otherMembers",
+      "source": "Other family members",
+      "translation": "其他家庭成员",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "translation": "已审核 · {{when}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasPlaceholder",
+      "source": "Keeper of Psalm 23",
+      "translation": "诗篇23篇的守护者",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.allUpToDate",
+      "source": "Everything is up to date",
+      "translation": "一切都是最新的",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "每个人的进度都保存在他们自己的设备上。这里您只能看到在这个设备上输入的内容。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesInCommon",
+      "source": "Shared challenges",
+      "translation": "共同的挑战",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "当前颜色",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familyNameLabel",
+      "source": "Name",
+      "translation": "姓名",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassageDesc",
+      "source": "Everyone memorises the same passage",
+      "translation": "每个人都背诵同一段文字",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindSerieDesc",
+      "source": "No missed day",
+      "translation": "没有缺席",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "在此期间，{{name}} 领先。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.liveHint",
+      "source": "Snapshot shared · your answers are in the last upload to the local collector.",
+      "translation": "快照已共享 · 您的答案在上次上传到本地收集器的内容中。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.mastered",
+      "source": "Mastered",
+      "translation": "精通",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.members",
+      "source": "Members",
+      "translation": "成员",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "{{done}} 的 {{total}} 已完成",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.minutesAgo",
+      "source": "{{count}} min ago",
+      "translation": "{{count}} 分钟前",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeMasking",
+      "source": "Masking",
+      "translation": "掩蔽",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.newSession",
+      "source": "New session",
+      "translation": "新会议",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembersDesc",
+      "source": "Invite a member to see family participants. This ranking uses only challenges saved on this device.",
+      "translation": "邀请一位成员查看家庭成员的参与情况。此排名仅使用保存在此设备上的挑战。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.onlineReady",
+      "source": "Online · ready",
+      "translation": "在线 · 准备就绪",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodLabel",
+      "source": "Period",
+      "translation": "时期",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.rewardTitle",
+      "source": "Rewards",
+      "translation": "奖励",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOnline",
+      "source": "Online · ready",
+      "translation": "在线 · 准备就绪",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.streak",
+      "source": "Streak",
+      "translation": "条纹",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.thisPhone",
+      "source": "This phone",
+      "translation": "这款手机",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unitVerses",
+      "source": "verses",
+      "translation": "诗句",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addTags",
+      "source": "Add tags",
+      "translation": "添加标签",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.explore",
+      "source": "to explore",
+      "translation": "探索",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noAutoMerge",
+      "source": "No automatic matching: you choose.",
+      "translation": "没有自动匹配：由您选择。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "未记住",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "从标签中读取树状图：打开“我的标签”。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.searchConcept",
+      "source": "Search or create a concept",
+      "translation": "搜索或创建概念",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesNote",
+      "source": "These are the sources the domain can trace (per-concept provenance). Detailed credits (licences, URLs) live in the provenance manifest shipped with the datasets.",
+      "translation": "这些是该领域可以追溯的来源（按概念追溯）。详细的版权信息（许可证、URL）包含在随数据集一起提供的来源清单中。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.startSession",
+      "source": "Start the session",
+      "translation": "开始会话",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.tabVerse",
+      "source": "Label",
+      "translation": "标签",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.empty",
+      "source": "No notes yet",
+      "translation": "暂无笔记",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

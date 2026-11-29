@@ -1,0 +1,98 @@
+[
+  {
+    "width": 390,
+    "reduced": false,
+    "skeleton": {
+      "route": "/notes",
+      "sampled": "390",
+      "height": 814,
+      "shapes": 34,
+      "surfaces": 12
+    },
+    "measured": {
+      "nativeAnimations": [
+        {
+          "target": "route-page",
+          "duration": 400,
+          "at": 462.19999999552965
+        },
+        {
+          "target": "route-loading-layer",
+          "duration": 400,
+          "at": 552.3999999985099
+        },
+        {
+          "target": "route-loading-layer",
+          "duration": 400,
+          "at": 2597.10000000149
+        },
+        {
+          "target": "route-page",
+          "duration": 400,
+          "at": 2611.1999999955297
+        }
+      ],
+      "presenceMs": 2432,
+      "entryMs": 335.90000000596046,
+      "cls": 0.00015743589743589745
+    },
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "reduced": false,
+    "skeleton": {
+      "route": "/notes",
+      "sampled": "1440",
+      "height": 922,
+      "shapes": 29,
+      "surfaces": 12
+    },
+    "measured": {
+      "nativeAnimations": [
+        {
+          "target": "route-page",
+          "duration": 400,
+          "at": 460.1000000014901
+        },
+        {
+          "target": "route-loading-layer",
+          "duration": 400,
+          "at": 547.4000000059605
+        },
+        {
+          "target": "route-loading-layer",
+          "duration": 400,
+          "at": 5918.5
+        },
+        {
+          "target": "route-page",
+          "duration": 400,
+          "at": 5918.80000000447
+        }
+      ],
+      "presenceMs": 5760,
+      "entryMs": 336,
+      "cls": 0.00002705367476851852
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "reduced": true,
+    "skeleton": {
+      "route": "/notes",
+      "sampled": "390",
+      "height": 814,
+      "shapes": 34,
+      "surfaces": 12
+    },
+    "measured": {
+      "nativeAnimations": [],
+      "presenceMs": 1393,
+      "entryMs": 67.5,
+      "cls": 0.00015743589743589745
+    },
+    "errors": []
+  }
+]

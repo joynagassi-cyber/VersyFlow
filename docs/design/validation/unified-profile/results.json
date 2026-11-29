@@ -1,0 +1,18 @@
+[
+  {
+    "width": 390,
+    "route": "/tabs/settings?tab=profile",
+    "settingsAccess": true,
+    "coverPersists": true,
+    "oneH1": true,
+    "noPageerror": true
+  },
+  {
+    "width": 1440,
+    "route": "/tabs/settings?tab=profile",
+    "settingsAccess": true,
+    "coverPersists": true,
+    "oneH1": true,
+    "noPageerror": true
+  }
+]

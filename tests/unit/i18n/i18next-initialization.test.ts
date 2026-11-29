@@ -412,11 +412,10 @@ describe('i18next initialization', () => {
 
   it('should report RTL per the domain registry for Arabic', () => {
     // Delegate to the canonical domain function rather than re-implementing
-    // the RTL set locally — fa is intentionally LTR in this project
-    // (RTL_LANGUAGES = ['ar','he','ur','ps']), so a hard-coded check that
-    // includes fa would contradict the domain registry.
+    // Persian and the shipped Arabic-script Sindhi resource are RTL too.
     expect(isRTL('ar')).toBe(true);
-    expect(isRTL('fa')).toBe(false);
+    expect(isRTL('fa')).toBe(true);
+    expect(isRTL('sd')).toBe(true);
     expect(isRTL('en')).toBe(false);
   });
 });

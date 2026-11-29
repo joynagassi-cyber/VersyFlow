@@ -26,7 +26,7 @@ const globals = read('src/styles/globals.css').replace(/\/\*[\s\S]*?\*\//g, '');
 describe('échelle de titres — trois pas, pas davantage', () => {
   it('chaque pas est fluide (`clamp`) et vient de la serif du preset', () => {
     for (const step of ['display-title', 'page-title', 'page-title-lg']) {
-      const rule = new RegExp(`\\.${step}\\s*\\{[\\s\\S]{0,240}?\\}`);
+      const rule = new RegExp(`\\.${step}\\s*\\{[\\s\\S]{0,340}?\\}`);
       const block = globals.match(rule)?.[0] ?? '';
       expect(block, `.${step} existe`).not.toBe('');
       expect(block, `.${step} est fluide`).toContain('clamp(');
@@ -35,7 +35,7 @@ describe('échelle de titres — trois pas, pas davantage', () => {
   });
 
   it('`.display-title` ne sert qu’aux deux écrans qui nomment une personne', () => {
-    const users = ['app/(tabs)/index.tsx', 'app/profile/index.tsx'];
+    const users = ['app/(tabs)/index.tsx', 'src/components/profile/ProfileContent.tsx'];
     for (const path of users) expect(read(path), path).toContain('className="display-title');
     // Ailleurs, c'est `.page-title` : un écran ne monte pas à 52 px.
     for (const path of ['app/(tabs)/explore.tsx', 'app/(tabs)/progress.tsx', 'app/(tabs)/settings.tsx']) {
@@ -101,7 +101,8 @@ describe('lignes vides — une seule classe', () => {
 });
 
 describe('en-têtes d’onglet — un matériau, un padding, une eyebrow', () => {
-  const tabs = ['app/(tabs)/index.tsx', 'app/(tabs)/explore.tsx', 'app/(tabs)/progress.tsx', 'app/(tabs)/settings.tsx'];
+  // The supplied V2 home has its own unboxed, sans-serif greeting.
+  const tabs = ['app/(tabs)/explore.tsx', 'app/(tabs)/progress.tsx', 'app/(tabs)/settings.tsx'];
 
   it('les quatre onglets ouvrent sur le même matériau (`g1 tab-heading`)', () => {
     for (const path of tabs) {
@@ -109,7 +110,7 @@ describe('en-têtes d’onglet — un matériau, un padding, une eyebrow', () =>
       expect(text, path).toMatch(/className="g1 tab-heading \w+-\w+"/);
       expect(text, `${path} ne descend pas d’un cran de matériau`).not.toContain('g2 home-greeting');
     }
-    expect(globals, 'un seul padding d’en-tête').toMatch(/\.tab-heading\s*\{[^}]*padding:\s*24px/);
+    expect(globals, 'un seul padding d’en-tête').toMatch(/\.tab-heading\s*\{[^}]*@apply px-0 pb-8 pt-2/);
     for (const selector of ['.explore-heading {', '.progress-heading {', '.settings-heading {']) {
       expect(globals, `${selector} a disparu`).not.toContain(selector);
     }

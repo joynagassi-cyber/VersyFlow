@@ -1,0 +1,869 @@
+{
+  "locale": "am",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.findPage",
+      "source": "Find a page",
+      "translation": "ገጽ ያግኙ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverEmpty",
+      "source": "No reusable landscape found. Try English keywords.",
+      "translation": "እንደገና ጥቅም ላይ ሊውል የሚችል የመሬት ገጽታ አልተገኘም። የእንግሊዝኛ ቁልፍ ቃላትን ይሞክሩ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination9",
+      "source": "Notes",
+      "translation": "ማስታወሻዎች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination20",
+      "source": "Family profile",
+      "translation": "የቤተሰብ መገለጫ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.showPreview",
+      "source": "Show preview",
+      "translation": "ቅድመ እይታ አሳይ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.readingPreview",
+      "source": "Reading preview",
+      "translation": "የንባብ ቅድመ-እይታ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.liveAppearance",
+      "source": "Changes saved automatically",
+      "translation": "ለውጦች በራስ-ሰር ተቀምጠዋል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.appearanceIntro",
+      "source": "Choose a theme, then adjust your reading. Every change is immediately visible throughout the interface.",
+      "translation": "አንድ ገጽታ ይምረጡ፣ ከዚያም ንባብዎን ያስተካክሉ። እያንዳንዱ ለውጥ ወዲያውኑ በይነገጹ ውስጥ ይታያል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.languageHint",
+      "source": "Search for your language or browse a few at a time. This choice does not change your Bible translation.",
+      "translation": "ቋንቋዎን ይፈልጉ ወይም ጥቂት በአንድ ጊዜ ያስሱ። ይህ ምርጫ የመጽሐፍ ቅዱስ ትርጉምዎን አይለውጠውም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.allThemes",
+      "source": "Explore all {{count}} themes",
+      "translation": "ሁሉንም የ{{count}} ገጽታዎች ያስሱ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyStartHint",
+      "source": "Create your family or join your loved ones to share your passages.",
+      "translation": "ቤተሰብዎን ይፍጠሩ ወይም ከሚወዷቸው ሰዎች ጋር በመሆን ምንባቦችዎን ያጋሩ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.passageNavigation",
+      "source": "Verses to practice",
+      "translation": "ለመለማመድ የሚረዱ ጥቅሶች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.openingApp",
+      "source": "Opening your space…",
+      "translation": "ቦታዎን በመክፈት ላይ…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassage",
+      "source": "Your first passage",
+      "translation": "የመጀመሪያ መተላለፊያዎ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.readPassage",
+      "source": "Read this passage",
+      "translation": "ይህንን ክፍል ያንብቡ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.noSessionHint",
+      "source": "Open a passage from the Bible to begin a session.",
+      "translation": "ክፍለ ጊዜ ለመጀመር ከመጽሐፍ ቅዱስ ውስጥ አንድ ክፍል ይክፈቱ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionEnd",
+      "source": "End of session",
+      "translation": "የክፍለ ጊዜው መጨረሻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageHint",
+      "source": "Choose the interface language. You can change it later in settings.",
+      "translation": "የበይነገጽ ቋንቋውን ይምረጡ። በኋላ ላይ በቅንብሮች ውስጥ መቀየር ይችላሉ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.searchLanguageExample",
+      "source": "Français, English, العربية…",
+      "translation": "ፍራንሷ፣ እንግሊዘኛ፣ العربية…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeDescription",
+      "source": "Find the passages that accompany you and learn to keep them in memory, at your own pace.",
+      "translation": "አብረሃቸው የሚሄዱትን ምንባቦች ፈልግ እና በራስህ ፍጥነት በማስታወስ ውስጥ ማቆየትን ተማር።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.begin",
+      "source": "Prepare my space",
+      "translation": "ቦታዬን አዘጋጁ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileTitle",
+      "source": "What should we call you?",
+      "translation": "ምን ብለን ልንጠራህ ይገባል?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.unavailableBibles",
+      "source": "These translations are listed in the catalogue, but their text is not bundled here. They cannot be selected to begin.",
+      "translation": "እነዚህ ትርጉሞች በካታሎግ ውስጥ ተዘርዝረዋል፣ ነገር ግን ጽሑፋቸው እዚህ ላይ አልተጣመረም። ለመጀመር ሊመረጡ አይችሉም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.selectLanguageHint",
+      "source": "This language will be used for the interface and will filter suggested Bible translations.",
+      "translation": "ይህ ቋንቋ ለበይነ ገጹ ጥቅም ላይ ይውላል እና የተጠቆሙ የመጽሐፍ ቅዱስ ትርጉሞችን ያጣራል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.dataUnavailable",
+      "source": "Data unavailable",
+      "translation": "ውሂብ አይገኝም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.viewProgress",
+      "source": "View progress",
+      "translation": "ሂደትን ይመልከቱ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.fontSize",
+      "source": "Text size",
+      "translation": "የጽሑፍ መጠን",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterNotInTranslation",
+      "source": "This chapter is not present in this translation.",
+      "translation": "ይህ ምዕራፍ በዚህ ትርጉም ውስጥ የለም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseLayout",
+      "source": "Verse layout",
+      "translation": "የአንቀጽ አቀማመጥ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColor",
+      "source": "Highlight colour",
+      "translation": "የማድመቂያ ቀለም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.sky",
+      "source": "Sky",
+      "translation": "ሰማይ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.cardsUnavailableHint",
+      "source": "Verses could not be read on this device. Nothing was erased.",
+      "translation": "በዚህ መሳሪያ ላይ ጥቅሶች ሊነበቡ አልቻሉም። ምንም ነገር አልተሰረዘም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.due",
+      "source": "Reviews to do",
+      "translation": "የሚደረጉ ግምገማዎች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.summaryUnavailableHint",
+      "source": "Statistics could not be read. Your session is still recorded.",
+      "translation": "ስታቲስቲክስ ሊነበብ አልቻለም። ክፍለ ጊዜዎ አሁንም ተመዝግቧል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryExplanation",
+      "source": "Mastered verses out of all memorized verses",
+      "translation": "ከተሸመደዱት ጥቅሶች ሁሉ የተማሩ ጥቅሶችን ተምረዋል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNoneHint",
+      "source": "The theme background, with no image or gradient.",
+      "translation": "የገጽታ ዳራ፣ ምንም ምስል ወይም ቅልመት የለውም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.cloud",
+      "source": "Cloud sync",
+      "translation": "የደመና ማመሳሰል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exportFailed",
+      "source": "Export is not possible right now",
+      "translation": "ወደ ውጭ መላክ አሁን አይቻልም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSection",
+      "source": "App Icon",
+      "translation": "የመተግበሪያ አዶ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appSection",
+      "source": "App",
+      "translation": "መተግበሪያ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appearanceSection",
+      "source": "Appearance & Reading",
+      "translation": "መልክ እና ንባብ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationSettings",
+      "source": "Visible pages & menu",
+      "translation": "የሚታዩ ገጾች እና ምናሌ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataHighlights",
+      "source": "My highlights",
+      "translation": "የእኔ ድምቀቶች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataHighlightsCount",
+      "source": "{count} highlighted verse{plural}",
+      "translation": "{count} የደመቀ ቁጥር{plural}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.unknownLanguageGroup",
+      "source": "Other versions",
+      "translation": "ሌሎች ስሪቶች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.loadFailed",
+      "source": "Members unavailable",
+      "translation": "አባላት አይገኙም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.progressPage",
+      "source": "Statistics & progress",
+      "translation": "ስታቲስቲክስ እና እድገት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.expandRail",
+      "source": "Expand navigation",
+      "translation": "አሰሳን ዘርጋ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.autoFlipIn",
+      "source": "Auto-flip in {{seconds}}s",
+      "translation": "{{seconds}}s ውስጥ በራስ-ሰር ይግለጡ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualMaskHint",
+      "source": "Tap a word to mask or unmask it.",
+      "translation": "አንድ ቃል ለመሸፈን ወይም ለማላቀቅ መታ ያድርጉ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceExpected",
+      "source": "Expected reference: {{reference}}",
+      "translation": "የሚጠበቀው ማጣቀሻ፡ {{reference}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.changePhoto",
+      "source": "Change profile photo",
+      "translation": "የመገለጫ ፎቶ ቀይር",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.slogan",
+      "source": "Your slogan",
+      "translation": "የእርስዎ መፈክር",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.loading",
+      "source": "Loading mastery…",
+      "translation": "ማስተርስ በመጫን ላይ…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYetHint",
+      "source": "Start a memorization session: mastery appears after the first one.",
+      "translation": "የመታሰቢያ ክፍለ ጊዜ ይጀምሩ፡ ከመጀመሪያው በኋላ ችሎታ ይታያል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailableHint",
+      "source": "Levels could not be read. Nothing was erased.",
+      "translation": "ደረጃዎች ሊነበቡ አልቻሉም። ምንም ነገር አልተሰረዘም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.favoritesUnavailable",
+      "source": "Your favorites could not be read. Your data is intact.",
+      "translation": "ተወዳጆችህ ሊነበቡ አልቻሉም። ውሂብህ ሳይበላሽ ነው።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.revealFromMemory",
+      "source": "Recall the verse word by word, without reading it.",
+      "translation": "ጥቅሱን ቃል በቃል አስታውስ፣ ሳታነብ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosen",
+      "source": "No verse selected",
+      "translation": "ምንም ጥቅስ አልተመረጠም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.communityMissing",
+      "source": "This community was not found",
+      "translation": "ይህ ማህበረሰብ አልተገኘም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionDuplicate",
+      "source": "A collection already has this name.",
+      "translation": "አንድ ስብስብ አስቀድሞ ይህንን ስም ይዟል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.freeRecallHint",
+      "source": "Free practice to recall your passages. This view does not change your mastery level or review schedule.",
+      "translation": "ምንባቦችህን ለማስታወስ ነፃ ልምምድ። ይህ እይታ የችሎታ ደረጃህን ወይም የግምገማ መርሃ ግብርህን አይለውጥም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.freeRecallEnd",
+      "source": "You have gone through your passages. Find scheduled reviews in your queue.",
+      "translation": "ምንባቦችህን አልፈሃል። በተራህ ላይ የጊዜ ሰሌዳ የተሰጣቸውን ግምገማዎች አግኝ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.workspace",
+      "source": "Loading the verse…",
+      "translation": "ጥቅሱን በመጫን ላይ…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.dashboard",
+      "source": "Loading the numbers…",
+      "translation": "ቁጥሮቹን በመጫን ላይ…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.shareDesc",
+      "source": "Invitations and group learning are still in development.",
+      "translation": "ግብዣዎችና የቡድን ትምህርት አሁንም በመዘጋጀት ላይ ናቸው።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeTitle",
+      "source": "A space that feels like you",
+      "translation": "እንደ እርስዎ የሚሰማ ቦታ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successTitle",
+      "source": "Congratulations, you have taken a big step!",
+      "translation": "እንኳን ደስ አለህ፣ ትልቅ እርምጃ ወስደሃል!",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryVerse",
+      "source": "Verse analysed",
+      "translation": "ጥቅስ ተተነተነ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryDisclaimer",
+      "source": "Recall probability estimated by FSRS, not a measured result. Recorded reviews reset the curve using their calculated stability; a lapse may reduce stability.",
+      "translation": "የተገመተው የማስታወሻ ዕድል በFSRS ነው፣ በተለካ ውጤት አይደለም። የተመዘገቡ ግምገማዎች ኩርባውን በተሰላው መረጋጋት እንደገና ያስጀምራሉ፤ መዘግየት መረጋጋትን ሊቀንስ ይችላል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaSubtitle",
+      "source": "Over the last {{days}} days",
+      "translation": "ባለፉት {{days}} ቀናት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksSubtitle",
+      "source": "Your top six books",
+      "translation": "የእርስዎ ስድስት ምርጥ መጽሐፍት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardReviewsUnit",
+      "source": "rev.",
+      "translation": "ሬቭ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.loading",
+      "source": "Building charts…",
+      "translation": "ገበታዎችን መገንባት…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSummary",
+      "source": "{{easy}} easy, {{good}} good, {{hard}} hard, {{again}} again.",
+      "translation": "{{easy}} ቀላል፣ {{good}} ጥሩ፣ {{hard}} ጠንካራ፣ {{again}} እንደገና።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noVerses",
+      "source": "No verses memorised",
+      "translation": "ምንም ጥቅሶች አልተዘከሩም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.thisWeekShort",
+      "source": "This wk",
+      "translation": "በዚህ ሳምንት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyName",
+      "source": "Horizon family",
+      "translation": "የሆራይዘን ቤተሰብ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyMembers",
+      "source": "Fictional members",
+      "translation": "ልብ ወለድ አባላት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "translation": "ግምገማ አስመስል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_one",
+      "source": "{{count}} demo key cleared, database re-seeded.",
+      "translation": "የ{{count}} የማሳያ ቁልፍ ተሰርዟል፣ የውሂብ ጎታ እንደገና ተዘርቷል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.reviewBody",
+      "source": "Take a moment to review the verses you are learning.",
+      "translation": "የምትማራቸውን ጥቅሶች ለመገምገም ትንሽ ጊዜ ውሰድ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.dueCount",
+      "source": "{{count}} due",
+      "translation": "{{count}} የሚከፈልበት ጊዜ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewedCount",
+      "source": "{{count}} review(s)",
+      "translation": "የ{{count}} ግምገማ(ዎች)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewRated",
+      "source": "Review rated “{{rating}}”",
+      "translation": "\"{{rating}}\" የሚል ደረጃ የተሰጠው ግምገማ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.liveReading",
+      "source": "Reading preview",
+      "translation": "የንባብ ቅድመ-እይታ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_villes",
+      "source": "Cities",
+      "translation": "ከተሞች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_fraternite",
+      "source": "Fellowship",
+      "translation": "ፌሎውሺፕ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_lumieres",
+      "source": "Light",
+      "translation": "ብርሃን",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.collectionsHint",
+      "source": "Organize your verses",
+      "translation": "ጥቅሶችህን አደራጅ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.privacyHint",
+      "source": "Telemetry and data",
+      "translation": "ቴሌሜትሪ እና መረጃ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.calculatedScale",
+      "source": "Local calculation scale",
+      "translation": "የአካባቢ ስሌት ልኬት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.summaryLocalScoring",
+      "source": "These answers are reported locally. They do not award FSRS points, team bonuses or badges.",
+      "translation": "እነዚህ መልሶች በአካባቢው ሪፖርት ይደረጋሉ። የFSRS ነጥቦችን፣ የቡድን ጉርሻዎችን ወይም ባጆችን አይሰጡም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeActionHint",
+      "source": "Only participants can advance. The challenge can be completed once every participant reaches the target.",
+      "translation": "ተሳታፊዎች ብቻ ሊቀጥሉ ይችላሉ። እያንዳንዱ ተሳታፊ ግቡ ላይ ሲደርስ ፈተናውን ማጠናቀቅ ይቻላል።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconSun",
+      "source": "Sun",
+      "translation": "እሑድ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.change",
+      "source": "Change",
+      "translation": "ለውጥ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.otherMembers",
+      "source": "Other family members",
+      "translation": "ሌሎች የቤተሰብ አባላት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFilter",
+      "source": "Filter activity",
+      "translation": "የማጣሪያ እንቅስቃሴ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createFamilyCta",
+      "source": "Create my family",
+      "translation": "ቤተሰቤን ፍጠር",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createTitle",
+      "source": "Create my family",
+      "translation": "ቤተሰቤን ፍጠር",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistory",
+      "source": "No challenge points yet. Verse points add up from your very first memorisation.",
+      "translation": "እስካሁን ምንም የፈተና ነጥቦች የሉም። ከመጀመሪያው ትዝታህ የተወሰደው የጥቅስ ነጥቦች ድምር ውጤት ነው።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.invited",
+      "source": "Invited",
+      "translation": "ተጋብዘዋል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassageDesc",
+      "source": "Everyone memorises the same passage",
+      "translation": "ሁሉም ሰው ተመሳሳይ ምንባብ ያስታውሳል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembers",
+      "source": "No members yet",
+      "translation": "እስካሁን ምንም አባላት የሉም",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembersYet",
+      "source": "No members loaded: invite the family first.",
+      "translation": "ምንም አባላት አልተጫነም፦ መጀመሪያ ቤተሰቡን ይጋብዙ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.openSession",
+      "source": "Open the session",
+      "translation": "ክፍለ ጊዜውን ይክፈቱ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodLabel",
+      "source": "Period",
+      "translation": "ወቅት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.points",
+      "source": "points",
+      "translation": "ነጥቦች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactionsNote",
+      "source": "Preset reactions only, no free text: nobody can write something hurtful in the feed.",
+      "translation": "ቅድመ-ዝግጅት ምላሾች ብቻ፣ ነፃ ጽሑፍ የለም፡ ማንም ሰው በዜናው ውስጥ ጎጂ የሆነ ነገር መጻፍ አይችልም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionSummaryTitle",
+      "source": "Session finished",
+      "translation": "ክፍለ ጊዜ ተጠናቋል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step1of2",
+      "source": "Step 1 of 2",
+      "translation": "ደረጃ 1 ከ2",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unitDays",
+      "source": "days",
+      "translation": "ቀናት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorIndigo",
+      "source": "Indigo",
+      "translation": "ኢንዲጎ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorSky",
+      "source": "Sky",
+      "translation": "ሰማይ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactKeepGoing",
+      "source": "Continue",
+      "translation": "ቀጥል",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.createPersonalTag",
+      "source": "Create “{{name}}”",
+      "translation": "«{{name}}» ን ይፍጠሩ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.measured",
+      "source": "Measured",
+      "translation": "ተለካ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noProvenance",
+      "source": "The base provides no provenance for this node.",
+      "translation": "መሠረቱ ለዚህ ኖድ ምንም አይነት መነሻ አይሰጥም።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.searchConcept",
+      "source": "Search or create a concept",
+      "translation": "ጽንሰ-ሀሳብ ይፈልጉ ወይም ይፍጠሩ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.solidBranches",
+      "source": "Solid",
+      "translation": "ድፍን",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesNote",
+      "source": "These are the sources the domain can trace (per-concept provenance). Detailed credits (licences, URLs) live in the provenance manifest shipped with the datasets.",
+      "translation": "እነዚህ ጎራው ሊከታተላቸው የሚችላቸው ምንጮች ናቸው (በአንድ-ፅንሰ-ሀሳብ መነሻ)። ዝርዝር ክሬዲቶች (ፈቃዶች፣ ዩአርኤሎች) ከውሂቦች ጋር በተላከው የመነሻ ዝርዝር ውስጥ ይኖራሉ።",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.title",
+      "source": "Notes",
+      "translation": "ማስታወሻዎች",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.openVerse",
+      "source": "Open the chapter",
+      "translation": "ምዕራፉን ክፈት",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

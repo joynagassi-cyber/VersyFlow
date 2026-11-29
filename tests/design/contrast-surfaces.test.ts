@@ -144,17 +144,17 @@ describe('verre sur photo — contrastes composités', () => {
   const texDark = hexToRgb('#f3f3f3');
   const texDarkMuted = hexToRgb('#c3c3c3');
 
-  it('le plancher d’opacité du verre est déclaré et appliqué', () => {
+  it('les nouvelles surfaces opaques protègent le texte sur photo', () => {
     expect(floor).toBeGreaterThanOrEqual(0.8);
     // Les cartes g1/g2/g3 (dont la barre d'onglets et les cartes d'accueil)
     // sont les surfaces réellement utilisées : même plancher.
     for (const cls of ['g1', 'g2', 'g3']) {
       expect(globals).toContain(
-        `html[data-bg='image'] .${cls} { background: rgba(var(--gc-rgb), max(`,
+        `html[data-bg='image'] .${cls} { background: var(--gc); }`,
       );
     }
     expect(globals).toContain(
-      'html[data-bg=\'image\'] :is(.card-glass, .surface-glass, .bible-card) {\n  background: rgba(var(--glass-rgb), max(var(--glass-alpha), var(--glass-alpha-min)));',
+      "html[data-bg='image'] :is(.card-glass, .surface-glass, .bible-card) {\n  background: var(--gc);",
     );
   });
 

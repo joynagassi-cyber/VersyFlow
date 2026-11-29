@@ -1,0 +1,834 @@
+{
+  "locale": "fil",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.mobileOnly",
+      "source": "Bottom bar customisation is available on mobile. Desktop destinations remain in the sidebar.",
+      "translation": "Available ang pagpapasadya sa ilalim na bar sa mobile. Ang mga destinasyon sa desktop ay mananatili sa sidebar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.uploadCover",
+      "source": "Upload my own image",
+      "translation": "Mag-upload ng sarili kong larawan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination34",
+      "source": "Languages",
+      "translation": "Mga Wika",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination37",
+      "source": "Privacy",
+      "translation": "Pagkapribado",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination39",
+      "source": "Reminders",
+      "translation": "Mga Paalala",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.levelHint",
+      "source": "Choose how much each tap reveals. Changing the level restarts the exercise.",
+      "translation": "Piliin kung gaano karami ang ipinapakita ng bawat pag-tap. Ang pagbabago ng level ay magre-restart sa ehersisyo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity",
+      "source": "Activity",
+      "translation": "Aktibidad",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.joinChallenge",
+      "source": "View challenge",
+      "translation": "Tingnan ang hamon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "Ang espasyo ng iyong pamilya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_level-up",
+      "source": "reached a new level",
+      "translation": "umabot sa isang bagong antas",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealTitle",
+      "source": "Reveal the passage",
+      "translation": "Ibunyag ang sipi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryMask",
+      "source": "Try masking",
+      "translation": "Subukan ang pagmaskara",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleUnavailable",
+      "source": "This translation is not available on this device. Choose an available translation.",
+      "translation": "Hindi available ang pagsasaling ito sa device na ito. Pumili ng available na pagsasalin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "Dapat ma-load ang buong sipi bago ka makapagsimula.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.openReviewQueue",
+      "source": "View my reviews",
+      "translation": "Tingnan ang aking mga review",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.step",
+      "source": "Step {{current}} of {{total}}",
+      "translation": "Hakbang {{current}} ng {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "Napiling wika:",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleLater",
+      "source": "The interface language and Bible language are separate choices. You can change translations later.",
+      "translation": "Magkahiwalay na pagpipilian ang wika ng interface at ang wika ng Bibliya. Maaari mong baguhin ang mga pagsasalin sa ibang pagkakataon.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.actionFailed",
+      "source": "The action failed. Try again.",
+      "translation": "Nabigo ang aksyon. Subukan muli.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "I-clear",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.edit",
+      "source": "Edit",
+      "translation": "I-edit",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Title",
+      "source": "Fewer reviews",
+      "translation": "Mas kaunting mga review",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "Pinakamainam na pagpapanatili",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.firstVerseHint",
+      "source": "Pick a passage: it becomes your verse of the day, in the translation you chose.",
+      "translation": "Pumili ng isang sipi: ito ang magiging taludtod mo para sa araw na ito, sa salin na iyong pinili.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noRecentVerses",
+      "source": "No verse memorised yet",
+      "translation": "Wala pang naisaulo na talata",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryTitle",
+      "source": "Mastery",
+      "translation": "Kahusayan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNone",
+      "source": "None",
+      "translation": "Wala",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.export",
+      "source": "Export my data",
+      "translation": "I-export ang aking data",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exported",
+      "source": "{{count}} verse(s) exported",
+      "translation": "Na-export ang mga bersikulo ng {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "Sa mobile, ia-update ang icon ng iyong home-screen. Sa web at desktop, ia-update ang favicon ng tab at icon ng brand sa in-app.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.playful",
+      "source": "Pop, 3D & Mascot",
+      "translation": "Pop, 3D at Maskot",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.engraved",
+      "source": "Carved in Creation",
+      "translation": "Inukit sa Paglikha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "Mas matitingkad na mga balangkas, malabong pandekorasyon na background.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.letterSpacing",
+      "source": "Letter spacing",
+      "translation": "Paglalayo ng mga titik",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "Pagkatutong Semantiko",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.emptyMembersHint",
+      "source": "Invite the first person: the streak and the leaderboard fill up from their first review.",
+      "translation": "Imbitahan ang unang tao: mapupuno ang streak at ang leaderboard mula sa kanilang unang review.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "Kung mas mataas ang antas, mas maraming salita ang maaalala.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.typeHint",
+      "source": "Type in the blanks: memory speaks, not the text.",
+      "translation": "I-type ang mga patlang: ang memorya ang nagsasalita, hindi ang teksto.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "Inaasahan: {{word}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "Naglo-load ng mga paborito…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "Wala pang mga nagawa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "Una: ang mga pambungad na salita. Likod: ang buong talata.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodSmartDesc",
+      "source": "Harder words stay hidden longer.",
+      "translation": "Ang mas mahirap na mga salita ay nananatiling nakatago nang mas matagal.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.restartReveal",
+      "source": "Start over",
+      "translation": "Magsimula muli",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "Salain ayon sa bersikulo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailable",
+      "source": "History unavailable right now",
+      "translation": "Hindi available ang history sa ngayon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readErrorHint",
+      "source": "No data was deleted. Try again to read your local content.",
+      "translation": "Walang nabura na datos. Subukang basahin muli ang iyong lokal na nilalaman.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionNameHint",
+      "source": "Up to 60 characters. Choose an easy-to-find name.",
+      "translation": "Hanggang 60 karakter. Pumili ng pangalang madaling mahanap.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_mask",
+      "source": "Hide",
+      "translation": "Itago",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.hideText",
+      "source": "Hide text",
+      "translation": "Itago ang teksto",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "Ipakita ang teksto",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.rateAfterReveal",
+      "source": "After showing the text, rate your recall.",
+      "translation": "Pagkatapos ipakita ang teksto, bigyan ng marka ang iyong naalala.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "Ipakita ang teksto at pumili ng rating bago magpatuloy.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.list",
+      "source": "Loading the list…",
+      "translation": "Nilo-load ang listahan…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.form",
+      "source": "Loading the screen…",
+      "translation": "Nilo-load ang screen…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signUpTitle",
+      "source": "Let’s begin together",
+      "translation": "Magsimula tayo nang magkasama",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "Agad na lilitaw ang iyong napili. Maaari mo itong baguhin mamaya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryNow",
+      "source": "Estimated recall today",
+      "translation": "Tinatayang recall ngayon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewActivity",
+      "source": "Activity",
+      "translation": "Aktibidad",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisMastery",
+      "source": "Mastery",
+      "translation": "Kahusayan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMastery",
+      "source": "Mastery",
+      "translation": "Kahusayan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMoreThanYesterday",
+      "source": "+{{count}} vs yesterday",
+      "translation": "+{{count}} kumpara kahapon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarSummary",
+      "source": "Balance profile across consistency, volume, mastery, streak, ease and breadth.",
+      "translation": "Balansehin ang profile sa kabuuan ng consistency, volume, mastery, streak, ease at breadth.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSubtitle",
+      "source": "{{count}} verses in library",
+      "translation": "Mga bersikulo ng {{count}} sa library",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "translation": "Suriin ang pamamahagi sa pitong araw ng linggo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "Kathang-isip na datos, itinatago lamang sa memorya. Mawawala ang mga pagbabago kapag umalis ka sa screen na ito at hindi makakaapekto sa iyong tunay na pamilya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "Bukas na tunay na espasyo para sa pamilya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enterLongPreview",
+      "source": "Simulate 6 months",
+      "translation": "Gayahin ang 6 na buwan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "Maglaan ng ilang sandali para isaulo ang isang sipi sa Bibliya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "I-clear",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_doux",
+      "source": "Soft",
+      "translation": "Malambot",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassAccessible",
+      "source": "Accessibility preferences make surfaces opaque. Your settings remain saved.",
+      "translation": "Ginagawang malabo ng mga kagustuhan sa accessibility ang mga ibabaw. Mananatiling naka-save ang iyong mga setting.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "Paunang pag-preview ng accent",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "Aktibong tab",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "Singsing ng pag-unlad",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageUnavailable",
+      "source": "Image unavailable",
+      "translation": "Hindi magagamit ang larawan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glass",
+      "source": "Glass",
+      "translation": "Salamin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.reset",
+      "source": "Reset",
+      "translation": "I-reset",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "Mas magagandang resulta ang ibinibigay ng mga mahinahong imahe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "Kloster at mga Arko",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordMastered",
+      "source": "Mastered verse",
+      "translation": "Pinag-aralang taludtod",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localParticipantState",
+      "source": "Participant recorded locally",
+      "translation": "Lokal na naitala ang kalahok",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unnamedMember",
+      "source": "Unnamed member",
+      "translation": "Hindi pinangalanang miyembro",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconHeart",
+      "source": "Heart",
+      "translation": "Puso",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "Hindi maaaring kalkulahin ang mga puntos nang walang aktibong profile.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.overview",
+      "source": "Overview",
+      "translation": "Pangkalahatang-ideya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leader",
+      "source": "leading",
+      "translation": "nangunguna",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfile",
+      "source": "No profile on this device",
+      "translation": "Walang profile sa device na ito",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityTitle",
+      "source": "Activity",
+      "translation": "Aktibidad",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "Balik sa pamilya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.connectedCount",
+      "source": "{{connected}} of {{total}} online",
+      "translation": "{{connected}} ng {{total}} online",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "Kasalukuyang kulay",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "Natapos na ang hamon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.finishSession",
+      "source": "End the session",
+      "translation": "Tapusin ang sesyon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.firstName",
+      "source": "First name",
+      "translation": "Pangalan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "Tapos na ang {{done}} ng {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeLabel",
+      "source": "Session type",
+      "translation": "Uri ng sesyon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "Ang mga hamon, sesyon, at ang feed ng aktibidad ay naka-save sa device na ito. Sa lokal na mode, walang remote server na mapagpapadalahan ng mga ito: nananatili ang mga ito rito, at maaaring i-export ang isang backup mula sa Mga Setting › Data.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodMonth",
+      "source": "Month",
+      "translation": "Buwan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pts",
+      "source": "pts",
+      "translation": "puntos",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetLabel",
+      "source": "Reset",
+      "translation": "I-reset",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScores",
+      "source": "Show detailed scores",
+      "translation": "Ipakita ang detalyadong mga marka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScoresHint",
+      "source": "Otherwise only the rank is visible (not the points).",
+      "translation": "Kung hindi, ang ranggo lang ang makikita (hindi ang mga puntos).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.upToDate",
+      "source": "Up to date",
+      "translation": "Napapanahon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityLevelUp",
+      "source": "reached a new level",
+      "translation": "umabot sa isang bagong antas",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addVerse",
+      "source": "Add a verse",
+      "translation": "Magdagdag ng isang talata",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "Maglakip ng tag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "Wala na ang konseptong ito sa lokal na semantikong base, o hindi pa naka-install ang base.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataEmpty",
+      "source": "No semantic data installed on this device: the tree is empty, and the screen does not pretend otherwise.",
+      "translation": "Walang naka-install na semantic data sa device na ito: walang laman ang tree, at hindi naman nagpapanggap na iba ang ipinapakita ng screen.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "Naroon sa base",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installed",
+      "source": "installed",
+      "translation": "naka-install",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mastery",
+      "source": "Mastery",
+      "translation": "Kahusayan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.newTag",
+      "source": "New tag",
+      "translation": "Bagong tag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "Walang mga multilingual na label sa naka-install na data.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestions",
+      "source": "No suggestion available",
+      "translation": "Walang mungkahing magagamit",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTag",
+      "source": "Pick a tag",
+      "translation": "Pumili ng tag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.rootTag",
+      "source": "root tag",
+      "translation": "tag na ugat",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "Format book:chapter:verse, magkapareho sa iba't ibang salin (juan:3:16 = Juan 3:16).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

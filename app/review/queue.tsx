@@ -3,20 +3,17 @@
  * Real data via ReviewQueueService; Tailwind + i18n + Lucide.
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
-  ListIcon as List,
   AlertCircleIcon as AlertCircle,
   CheckmarkCircle01Icon as CheckCircle,
-  Clock01Icon as Clock,
   PlayIcon as Play,
 } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { relativeDayLabel } from '@/lib/relative-day';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
@@ -40,8 +37,11 @@ export default function ReviewQueueScreen() {
   const [items, setItems] = useState<ReviewItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const load = async () => {
+  const [failed, setFailed] = useState(false);
+
+  const load = useCallback(async () => {
     setLoading(true);
+    setFailed(false);
     try {
       const service = getMemorizationService(profileId);
       const queue = new ReviewQueueService(service, getFsrsEngine(), profileId);
@@ -55,20 +55,20 @@ export default function ReviewQueueScreen() {
       );
     } catch (error) {
       console.error('[ReviewQueue] load failed:', error);
+      setFailed(true);
       setItems([]);
     } finally {
       setLoading(false);
     }
-  };
+  }, [profileId]);
 
   useEffect(() => {
     void load();
-}, [profileId]);
+  }, [load]);
 
   const overdue = items.filter((i) => i.isOverdue);
   const due = items.filter((i) => !i.isOverdue);
   const totalDue = items.length;
-  const estimatedTime = Math.ceil(totalDue * 2.5);
 
   // Une seule règle de date pour toute l'app : le jour de CALENDRIER local,
   // formaté par Intl dans la langue de l'utilisateur (45 locales), et non un
@@ -97,26 +97,14 @@ export default function ReviewQueueScreen() {
                 onClick={() =>
                   navigate(`/review/session?recordId=${encodeURIComponent(record.id)}`)
                 }
-                className={cn(
-                  'g2 relative overflow-hidden p-4 ps-6 text-start',
-                  over && 'ring-1 ring-error',
-                )}
+                className="touch-target w-full border-b border-border py-5 text-start"
               >
-                <span
-                  className={cn(
-                    'absolute bottom-0 start-0 top-0 w-1',
-                    over ? 'bg-error' : 'bg-primary',
-                  )}
-                />
                 <div className="flex items-center justify-between">
                   <span className="card-title">{ref}</span>
                   <span
-                    className={cn(
-                      'rounded-full px-2.5 py-1 text-2xs font-semibold',
-                      over ? 'bg-error text-on-status' : 'bg-primary text-on-primary',
-                    )}
+                    className="text-sm text-text-secondary"
                   >
-                    {over ? t('review.overdue', 'En retard') : t('review.dueSoon', "À l'heure")}
+                    {over ? t('editorial.earlierReviews') : t('editorial.plannedReviews')}
                   </span>
                 </div>
                 <p className="mt-1.5 line-clamp-2 text-sm text-text-secondary">
@@ -136,6 +124,14 @@ export default function ReviewQueueScreen() {
     return (
       <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
         <ReviewQueueSkeleton label={t('common.loading', 'Chargement des révisions...')} />
+      </FullScreenPage>
+    );
+  }
+
+  if (failed) {
+    return (
+      <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
+        <EmptyState tone="inline" title={t('editorial.reviewError')} description={t('editorial.localErrorHint')} actionLabel={t('common.retry')} onAction={() => void load()} />
       </FullScreenPage>
     );
   }
@@ -160,44 +156,23 @@ export default function ReviewQueueScreen() {
 
   return (
     <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
-      {/* Summary strip */}
-      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary">
-          <DuoIcon icon={List} size={16} />
-          {t('review.totalDue', { count: totalDue })}
-        </span>
-        {overdue.length > 0 && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-error px-3 py-1.5 text-sm font-semibold text-on-status">
-            <DuoIcon icon={AlertCircle} size={16} />
-            {overdue.length} {t('review.overdue', 'en retard')}
-          </span>
-        )}
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-tint px-3 py-1.5 text-sm font-semibold text-text-secondary">
-          <DuoIcon icon={Clock} size={16} />
-          {t('review.estimatedTime', { minutes: estimatedTime })}
-        </span>
-      </div>
+      <p className="mb-6 max-w-prose text-base leading-relaxed text-text-secondary">{t('editorial.reviewIntro')}</p>
+      <Button className="mb-6 min-h-12 w-full whitespace-normal" onClick={() => navigate(`/review/session?recordId=${encodeURIComponent(items[0].record.id)}`)}>
+        <DuoIcon icon={Play} size={20} />
+        {t('review.startReview', 'Commencer la révision')} ({totalDue})
+      </Button>
 
       {renderSection(
-        t('review.overdue', 'En retard'),
+        t('editorial.earlierReviews'),
         overdue,
-        <DuoIcon icon={AlertCircle} size={20} className="text-error" />,
+        <DuoIcon icon={AlertCircle} size={20} className="text-text-secondary" />,
       )}
       {renderSection(
-        t('review.dueSoon', "À l'heure"),
+        t('editorial.plannedReviews'),
         due,
         <DuoIcon icon={CheckCircle} size={20} className="text-primary" />,
       )}
 
-      {/* Start CTA */}
-      <div className="fixed inset-x-0 bottom-0 border-t border-border bg-surface/95 p-4 backdrop-blur">
-        <Button className="w-full" onClick={() => navigate(`/review/session?recordId=${encodeURIComponent(items[0].record.id)}`)}>
-          <DuoIcon icon={Play} size={20} />
-          {t('review.startReview', 'Commencer la révision')}
-          <span className="text-on-primary/80">({totalDue})</span>
-        </Button>
-      </div>
-      <div className="h-24" />
     </FullScreenPage>
   );
 }

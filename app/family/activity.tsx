@@ -1,3 +1,4 @@
+import { FamilyAccessNotice } from '@/components/family/FamilyAccessNotice';
 /**
  * Famille — Fil d'activité (kit `m20_famille_fil_d_activit`).
  *
@@ -20,7 +21,10 @@ import {
 import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
-import { useFamilyRoomStore, type ActivityKind } from '@/store/family-room-store';
+import {
+  useFamilyRoomStore,
+  type ActivityKind,
+} from '@/store/family-room-store';
 
 type Filter = 'all' | 'challenges' | 'levels';
 
@@ -30,45 +34,82 @@ const REACTIONS: { key: string; label: string }[] = [
   { key: 'keepGoing', label: 'Continue' },
 ];
 
-function relativeTime(at: number, t: (k: string, f: string, o?: Record<string, unknown>) => string): string {
+function relativeTime(
+  at: number,
+  t: (k: string, f: string, o?: Record<string, unknown>) => string,
+): string {
   const minutes = Math.round((Date.now() - at) / 60000);
   if (minutes < 1) return t('familyPlus.justNow', 'à l’instant');
-  if (minutes < 60) return t('familyPlus.minutesAgo', 'il y a {{count}} min', { count: minutes });
+  if (minutes < 60)
+    return t('familyPlus.minutesAgo', 'il y a {{count}} min', {
+      count: minutes,
+    });
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return t('familyPlus.hoursAgo', 'il y a {{count}} h', { count: hours });
-  return t('familyPlus.daysAgo', 'il y a {{count}} j', { count: Math.round(hours / 24) });
+  if (hours < 24)
+    return t('familyPlus.hoursAgo', 'il y a {{count}} h', { count: hours });
+  return t('familyPlus.daysAgo', 'il y a {{count}} j', {
+    count: Math.round(hours / 24),
+  });
 }
 
 const KIND_LABEL: Record<ActivityKind, { key: string; fallback: string }> = {
   'challenge-done': { key: 'familyPlus.activityDone', fallback: 'a terminé' },
-  'challenge-started': { key: 'familyPlus.activityStarted', fallback: 'a lancé le défi' },
-  'level-up': { key: 'familyPlus.activityLevelUp', fallback: 'a atteint un nouveau niveau' },
-  missed: { key: 'familyPlus.activityMissed', fallback: 'n’a pas révisé récemment' },
+  'challenge-started': {
+    key: 'familyPlus.activityStarted',
+    fallback: 'a lancé le défi',
+  },
+  'level-up': {
+    key: 'familyPlus.activityLevelUp',
+    fallback: 'a atteint un nouveau niveau',
+  },
+  missed: {
+    key: 'familyPlus.activityMissed',
+    fallback: 'n’a pas révisé récemment',
+  },
 };
 
 export default function FamilyActivityScreen() {
   const { t } = useTranslation();
-  const { family, familyId } = useFamilyRoom();
+  const { family, familyId, signedOut } = useFamilyRoom();
   const activities = useFamilyRoomStore((s) => s.activities);
   const react = useFamilyRoomStore((s) => s.react);
   const [filter, setFilter] = useState<Filter>('all');
 
   const entries = useMemo(() => {
-    const scoped = activities.filter((a) => a.familyId === familyId);
+    const scoped =
+      !signedOut && family && familyId
+        ? activities.filter((a) => a.familyId === familyId)
+        : [];
     if (filter === 'all') return scoped;
     if (filter === 'levels') return scoped.filter((a) => a.kind === 'level-up');
-    return scoped.filter((a) => a.kind === 'challenge-done' || a.kind === 'challenge-started');
-  }, [activities, familyId, filter]);
+    return scoped.filter(
+      (a) => a.kind === 'challenge-done' || a.kind === 'challenge-started',
+    );
+  }, [activities, familyId, filter, signedOut, family]);
+
+  if (!family || !familyId || signedOut)
+    return (
+      <FamilyAccessNotice
+        title={t('familyPlus.activityTitle')}
+        signedOut={signedOut}
+      />
+    );
 
   return (
-    <FamilyHubPage title={t('familyPlus.activityTitle', 'Activité')} subtitle={family?.name}>
+    <FamilyHubPage
+      title={t('familyPlus.activityTitle', 'Activité')}
+      subtitle={family?.name}
+    >
       <Segmented<Filter>
         label={t('familyPlus.activityFilter', 'Filtrer l’activité')}
         value={filter}
         onChange={setFilter}
         options={[
           { value: 'all', label: t('familyPlus.all', 'Tout') },
-          { value: 'challenges', label: t('familyPlus.challengesTitle', 'Défis') },
+          {
+            value: 'challenges',
+            label: t('familyPlus.challengesTitle', 'Défis'),
+          },
           { value: 'levels', label: t('familyPlus.levels', 'Niveaux') },
         ]}
       />
@@ -88,7 +129,9 @@ export default function FamilyActivityScreen() {
           title={t('familyPlus.activityFeed', 'Fil de la famille')}
           action={
             <span className="text-2xs text-text-muted tabular-nums">
-              {t('familyPlus.entriesCount', '{{count}} entrées', { count: entries.length })}
+              {t('familyPlus.entriesCount', '{{count}} entrées', {
+                count: entries.length,
+              })}
             </span>
           }
         >
@@ -117,8 +160,12 @@ export default function FamilyActivityScreen() {
                           key={reaction.key}
                           active={count > 0}
                           onClick={() => react(entry.id, reaction.key)}
-                          label={count > 0 ? `${reactionLabel} · ${count}` : reactionLabel}
-                          className="min-h-8 px-2.5 text-2xs"
+                          label={
+                            count > 0
+                              ? `${reactionLabel} · ${count}`
+                              : reactionLabel
+                          }
+                          className="min-h-12 px-3 text-xs"
                         />
                       );
                     })}

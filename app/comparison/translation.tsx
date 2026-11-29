@@ -1,3 +1,8 @@
+import {
+  LanguageChoice,
+  bibleLanguageCode,
+} from '@/components/ui/LanguageChoice';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 /**
  * Translation Comparison — vertical, scrollable comparison of a verse across
  * every loaded translation.
@@ -9,7 +14,7 @@
  * reference label, so the user scrolls through all versions top-to-bottom.
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
@@ -20,7 +25,6 @@ import {
   Cancel01Icon as X,
   LanguagesIcon as Languages,
   CheckIcon as Check,
-  GlobeIcon as Globe,
 } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { BIBLE_TRANSLATION_REGISTRY as DEFAULT_BIBLE_TRANSLATIONS } from '@/services/translation-preference-service';
@@ -52,6 +56,7 @@ export default function TranslationComparisonScreen() {
   const verse = Number(searchParams.get('verse') ?? 0);
 
   const [rows, setRows] = useState<Row[]>([]);
+  const requestGeneration = useRef(0);
   const [addOpen, setAddOpen] = useState(false);
   const [bookName, setBookName] = useState<string>(bookId);
   const [targetLang, setTargetLang] = useState<string | null>(null);
@@ -61,9 +66,16 @@ export default function TranslationComparisonScreen() {
   const allManifests = useMemo(() => {
     // Merge the static registry with the remote dataset catalog so every
     // downloadable translation (bible-datasets bucket) is selectable.
-    const byId = new Map<string, { id: string; name: string; language: string }>();
+    const byId = new Map<
+      string,
+      { id: string; name: string; language: string }
+    >();
     for (const m of DEFAULT_BIBLE_TRANSLATIONS) {
-      byId.set(m.id, { id: m.id, name: m.name, language: m.language });
+      byId.set(m.id, {
+        id: m.id,
+        name: m.name,
+        language: bibleLanguageCode(m.language),
+      });
     }
     for (const entry of BIBLE_DATASET_CATALOG) {
       if (!byId.has(entry.id)) {
@@ -71,7 +83,7 @@ export default function TranslationComparisonScreen() {
         byId.set(entry.id, {
           id: entry.id,
           name: info.name,
-          language: info.language,
+          language: bibleLanguageCode(info.language),
         });
       }
     }
@@ -80,7 +92,7 @@ export default function TranslationComparisonScreen() {
       byId.set(bibleTranslation, {
         id: bibleTranslation,
         name: info.name,
-        language: info.language,
+        language: bibleLanguageCode(info.language),
       });
     }
     return Array.from(byId.values());
@@ -94,17 +106,21 @@ export default function TranslationComparisonScreen() {
 
   // Seed language: the target-language picker wins; otherwise the active
   // translation's own Bible language (never a hardcoded 'fr').
-  const seedLanguage = targetLang ?? (
-    allManifests.find((m) => m.id === bibleTranslation)?.language ?? 'fr'
-  );
+  const seedLanguage =
+    targetLang ??
+    allManifests.find((m) => m.id === bibleTranslation)?.language ??
+    'fr';
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const books = await import('@/domains/bible/entities').then((m) => m.BIBLE_BOOKS);
+      const books = await import('@/domains/bible/entities').then(
+        (m) => m.BIBLE_BOOKS,
+      );
       if (cancelled) return; // the book changed while the chunk was loading
       setBookName(
-        books.find((b) => b.id === bookId)?.name?.[i18next.language ?? 'fr'] ?? bookId,
+        books.find((b) => b.id === bookId)?.name?.[i18next.language ?? 'fr'] ??
+          bookId,
       );
     })();
     return () => {
@@ -112,7 +128,12 @@ export default function TranslationComparisonScreen() {
     };
   }, [bookId]);
 
-  const loadRow = async (id: string, language: string, fallbackName: string) => {
+  const loadRow = async (
+    id: string,
+    language: string,
+    fallbackName: string,
+    generation = requestGeneration.current,
+  ) => {
     setRows((rs) =>
       rs.map((r) => (r.id === id ? { ...r, loading: true, error: null } : r)),
     );
@@ -120,6 +141,7 @@ export default function TranslationComparisonScreen() {
       let data = await loadTranslationData(id);
       if (!data) data = await downloadAndLoadTranslationData(id);
       if (!data) throw new Error('dataset missing');
+      if (generation !== requestGeneration.current) return;
       const book = data.books.find((b) => b.id === bookId);
       const ch = book?.chapters.find((c) => c.number === chapter);
       const v = ch?.verses.find((x) => x.number === verse);
@@ -136,10 +158,15 @@ export default function TranslationComparisonScreen() {
         ),
       );
     } catch (e) {
+      if (generation !== requestGeneration.current) return;
       setRows((rs) =>
         rs.map((r) =>
           r.id === id
-            ? { ...r, loading: false, error: e instanceof Error ? e.message : String(e) }
+            ? {
+                ...r,
+                loading: false,
+                error: e instanceof Error ? e.message : String(e),
+              }
             : r,
         ),
       );
@@ -149,7 +176,11 @@ export default function TranslationComparisonScreen() {
   // Initial load: the active translation + the other versions in the seed
   // language (active translation's Bible language by default).
   useEffect(() => {
-    if (!bookId || !chapter || !verse) return;
+    const generation = ++requestGeneration.current;
+    if (!bookId || !chapter || !verse) {
+      setRows([]);
+      return;
+    }
     const seed = allManifests.filter(
       (m) => m.id === bibleTranslation || m.language === seedLanguage,
     );
@@ -157,22 +188,28 @@ export default function TranslationComparisonScreen() {
       seed.map((m) => ({
         id: m.id,
         name: m.name,
-        language: m.language,
+        language: bibleLanguageCode(m.language),
         text: null,
         loading: true,
         error: null,
       })),
     );
     seed.forEach((m) => {
-      void loadRow(m.id, m.language, m.name);
+      void loadRow(m.id, m.language, m.name, generation);
     });
+    return () => {
+      requestGeneration.current++;
+    };
   }, [bookId, chapter, verse, bibleTranslation, seedLanguage, allManifests]);
 
   const add = (id: string, name: string, language: string) => {
     setRows((rs) =>
       rs.some((r) => r.id === id)
         ? rs
-        : [...rs, { id, name, language, text: null, loading: true, error: null }],
+        : [
+            ...rs,
+            { id, name, language, text: null, loading: true, error: null },
+          ],
     );
     void loadRow(id, language, name);
   };
@@ -207,30 +244,19 @@ export default function TranslationComparisonScreen() {
         {/* Sticky reference label + target-language picker */}
         <div className="sticky top-0 z-10 mb-3 space-y-2 rounded-xl bg-surface/95 px-3 py-2.5 shadow-sm backdrop-blur">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-text-primary">{referenceLabel}</span>
+            <span className="text-sm font-bold text-text-primary">
+              {referenceLabel}
+            </span>
             <span className="text-xs text-text-muted">
               {rows.length} {t('comparison.versions', 'versions')}
             </span>
           </div>
           {availableLanguages.length > 1 && (
-            <div className="flex items-center gap-2">
-              <DuoIcon icon={Globe} size={16} className="shrink-0 text-primary" />
-              <select
-                value={targetLang ?? ''}
-                onChange={(e) => changeLanguage(e.target.value)}
-                className="h-10 min-w-0 flex-1 rounded-lg border border-[color:var(--color-border)] bg-surface-tint px-2 text-xs font-semibold text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label={t('comparison.language', 'Langue de comparaison')}
-              >
-                <option value="">
-                  {t('comparison.autoLanguage', 'Langue de la version active')}
-                </option>
-                {availableLanguages.map((l) => (
-                  <option key={l} value={l}>
-                    {l.toUpperCase()}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <LanguageChoice
+              value={targetLang}
+              languages={availableLanguages}
+              onChange={changeLanguage}
+            />
           )}
         </div>
 
@@ -245,8 +271,10 @@ export default function TranslationComparisonScreen() {
               )}
             >
               <div className="mb-2 flex items-center justify-between">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="truncate text-sm font-bold text-text-primary">{r.name}</span>
+                <div className="min-w-0 flex-1">
+                  <span className="truncate text-sm font-bold text-text-primary">
+                    {r.name}
+                  </span>
                   {r.language && (
                     <span className="rounded-full bg-surface-tint px-2 py-0.5 text-3xs font-bold uppercase tracking-wide text-text-muted">
                       {r.language}
@@ -254,7 +282,8 @@ export default function TranslationComparisonScreen() {
                   )}
                   {r.id === bibleTranslation && (
                     <span className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-3xs font-bold text-primary">
-                      <DuoIcon icon={Check} size={16} /> {t('comparison.active', 'Active')}
+                      <DuoIcon icon={Check} size={16} />{' '}
+                      {t('comparison.active', 'Active')}
                     </span>
                   )}
                 </div>
@@ -268,13 +297,27 @@ export default function TranslationComparisonScreen() {
                 </button>
               </div>
               {r.loading ? (
-                <TranslationTextSkeleton label={t('comparison.loadingTranslation', 'Chargement de la traduction...')} />
+                <TranslationTextSkeleton
+                  label={t(
+                    'comparison.loadingTranslation',
+                    'Chargement de la traduction...',
+                  )}
+                />
               ) : r.error ? (
-                <p className="text-xs italic text-text-muted">{r.error}</p>
+                <div className="space-y-2">
+                  <p role="alert" className="text-sm text-text-secondary">
+                    {t('common.error')} · {r.name}
+                  </p>
+                  <button
+                    type="button"
+                    className="min-h-12 rounded-lg px-3 text-sm font-medium text-primary underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-primary"
+                    onClick={() => void loadRow(r.id, r.language, r.name)}
+                  >
+                    {t('common.retry')}
+                  </button>
+                </div>
               ) : r.text ? (
-                <p className="bible-text text-text-primary">
-                  {r.text}
-                </p>
+                <p className="bible-text text-text-primary">{r.text}</p>
               ) : (
                 <p className="text-xs italic text-text-muted">
                   {t('comparison.unavailable', 'Verset non disponible')}
@@ -285,55 +328,54 @@ export default function TranslationComparisonScreen() {
         </div>
 
         {/* "Add a version" bottom sheet */}
-        {addOpen && (
-          <div className="modal-sheet">
-            <div className="absolute inset-0 bg-[color:var(--scrim)]" onClick={() => setAddOpen(false)} />
-            <div className="modal-sheet-panel p-4">
-              <div className="mb-3 flex items-center justify-between">
-                <p className="flex items-center gap-2 text-sm font-bold text-text-primary">
-                  <DuoIcon icon={Languages} size={16} className="text-primary" />
-                  {t('comparison.addVersion', 'Ajouter une version')}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setAddOpen(false)}
-                  aria-label={t('common.close', 'Fermer')}
-                  className="touch-target rounded-full text-text-muted active:bg-surface-tint"
-                >
-                  <DuoIcon icon={X} size={16} />
-                </button>
-              </div>
-              {availableToAdd.length === 0 ? (
-                <p className="py-6 text-center text-sm text-text-muted">
-                  {t('comparison.allAdded', 'Toutes les versions disponibles sont déjà ajoutées.')}
-                </p>
-              ) : (
-                <div className="flex flex-col gap-1">
-                  {availableToAdd.map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => add(m.id, m.name, m.language)}
-                      className="flex items-center justify-between rounded-xl px-3 py-2.5 text-start transition active:bg-surface-tint"
-                    >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className="truncate text-sm font-medium text-text-primary">
-                          {m.name}
-                        </span>
-                        {m.language && (
-                          <span className="rounded-full bg-surface-tint px-2 py-0.5 text-3xs font-bold uppercase text-text-muted">
-                            {m.language}
-                          </span>
-                        )}
-                      </span>
-                      <DuoIcon icon={Plus} size={16} className="shrink-0 text-primary" />
-                    </button>
-                  ))}
-                </div>
-              )}
+        <Dialog open={addOpen} onOpenChange={setAddOpen}>
+          <DialogContent
+            aria-describedby={undefined}
+            className="translation-picker-dialog"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <DialogTitle className="flex items-center gap-2 pe-12 text-base font-semibold text-text-primary">
+                <DuoIcon icon={Languages} size={16} className="text-primary" />
+                {t('comparison.addVersion', 'Ajouter une version')}
+              </DialogTitle>
             </div>
-          </div>
-        )}
+            {availableToAdd.length === 0 ? (
+              <p className="py-6 text-center text-sm text-text-muted">
+                {t(
+                  'comparison.allAdded',
+                  'Toutes les versions disponibles sont déjà ajoutées.',
+                )}
+              </p>
+            ) : (
+              <div className="flex flex-col gap-1">
+                {availableToAdd.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => add(m.id, m.name, m.language)}
+                    className="flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 py-3 text-start transition active:bg-surface-tint"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium leading-relaxed text-text-primary">
+                        {m.name}
+                      </span>
+                      {m.language && (
+                        <span className="mt-1 block text-xs text-text-secondary">
+                          {m.language}
+                        </span>
+                      )}
+                    </span>
+                    <DuoIcon
+                      icon={Plus}
+                      size={16}
+                      className="shrink-0 text-primary"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </FullScreenPage>
   );

@@ -11,6 +11,8 @@ import type { MemorizationRecord } from '@/domains/memorization/entities';
 
 /** Une entrée minimale de journal de révision — le sous-ensemble utile ici. */
 export interface ReviewLike {
+  memorizationRecordId?: string;
+  stabilityBefore?: number;
   answeredAt: number;
   rating: 'again' | 'hard' | 'good' | 'easy';
   stabilityAfter?: number;

@@ -1,0 +1,995 @@
+{
+  "locale": "lo",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moved",
+      "source": "Order saved",
+      "translation": "ບັນທຶກການສັ່ງຊື້ແລ້ວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.bottomBar",
+      "source": "Bottom bar",
+      "translation": "ແຖບລຸ່ມສຸດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.movePage",
+      "source": "Move {{page}}",
+      "translation": "ຍ້າຍ {{page}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.removePage",
+      "source": "Remove {{page}} from shortcuts",
+      "translation": "ລຶບ {{page}} ອອກຈາກທາງລັດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverSaveError",
+      "source": "Storage is full: your previous cover is preserved.",
+      "translation": "ບ່ອນເກັບຂໍ້ມູນເຕັມແລ້ວ: ຝາປິດເກົ່າຂອງທ່ານຍັງຄົງຢູ່.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination45",
+      "source": "Create a tag",
+      "translation": "ສ້າງແທັກ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination46",
+      "source": "Semantic tree",
+      "translation": "ຕົ້ນໄມ້ຄວາມໝາຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination53",
+      "source": "Written recall",
+      "translation": "ການເອີ້ນຄືນເປັນລາຍລັກອັກສອນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.mission",
+      "source": "Keep Scripture in memory",
+      "translation": "ຮັກສາພຣະຄຳພີໄວ້ໃນຄວາມຊົງຈຳ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "ຂໍ້ຄວາມ, ໂປຣໄຟລ໌ ແລະ ກິດຈະກຳຂອງທ່ານຈະຖືກເກັບໄວ້ໃນແອັບນີ້. ການຊິ້ງຂໍ້ມູນໄລຍະໄກບໍ່ສາມາດໃຊ້ໄດ້. ສົ່ງອອກຂໍ້ມູນສຳຮອງກ່ອນທີ່ຈະປ່ຽນອຸປະກອນ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_word",
+      "source": "Word by word",
+      "translation": "ຄຳຕໍ່ຄຳ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardFront",
+      "source": "Front · Recall the text",
+      "translation": "ດ້ານໜ້າ · ຈື່ຂໍ້ຄວາມ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.material",
+      "source": "Material",
+      "translation": "ວັດສະດຸ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendarHint",
+      "source": "One dot = one member with recorded activity. Local data.",
+      "translation": "ຈຸດໜຶ່ງ = ໜຶ່ງສະມາຊິກທີ່ມີກິດຈະກຳທີ່ບັນທຶກໄວ້. ຂໍ້ມູນທ້ອງຖິ່ນ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-started",
+      "source": "started the challenge",
+      "translation": "ເລີ່ມຕົ້ນສິ່ງທ້າທາຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.hideLast",
+      "source": "Hide the last part",
+      "translation": "ເຊື່ອງສ່ວນສຸດທ້າຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealedHint",
+      "source": "The entire passage is now visible. This indicates a complete reading, not a measure of memorization.",
+      "translation": "ຕອນນີ້ສາມາດເບິ່ງເຫັນຂໍ້ຄວາມທັງໝົດໄດ້ແລ້ວ. ນີ້ຊີ້ບອກເຖິງການອ່ານທີ່ຄົບຖ້ວນ, ບໍ່ແມ່ນການວັດແທກການທ່ອງຈຳ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.loadError",
+      "source": "Your passages are unavailable",
+      "translation": "ຂໍ້ຄວາມຂອງທ່ານບໍ່ສາມາດໃຊ້ໄດ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.returnToPassage",
+      "source": "Return to Scripture",
+      "translation": "ກັບໄປຫາພຣະຄຳພີ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.summaryReadError",
+      "source": "Statistics could not be read. Try again to view your journey.",
+      "translation": "ບໍ່ສາມາດອ່ານສະຖິຕິໄດ້. ລອງອີກຄັ້ງເພື່ອເບິ່ງການເດີນທາງຂອງທ່ານ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.nextPage",
+      "source": "Next",
+      "translation": "ຕໍ່ໄປ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.page",
+      "source": "Page {{current}} of {{total}}",
+      "translation": "ໜ້າ {{current}} ຂອງ {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleHint",
+      "source": "Begin with a translation whose text is available on this device.",
+      "translation": "ເລີ່ມຕົ້ນດ້ວຍການແປພາສາທີ່ມີຂໍ້ຄວາມຢູ່ໃນອຸປະກອນນີ້.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.availableBibles",
+      "source": "Ready to read",
+      "translation": "ພ້ອມທີ່ຈະອ່ານ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.expandCollapse",
+      "source": "Expand / collapse",
+      "translation": "ຂະຫຍາຍ / ຫຍໍ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Title",
+      "source": "Backed by research",
+      "translation": "ໄດ້ຮັບການສະໜັບສະໜູນຈາກການຄົ້ນຄວ້າ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Desc",
+      "source": "Built on advanced cognitive research (Free Spaced Repetition Scheduler).",
+      "translation": "ສ້າງຂຶ້ນບົນພື້ນຖານການຄົ້ນຄວ້າດ້ານສະຕິປັນຍາຂັ້ນສູງ (ຕົວກຳນົດເວລາການຊ້ຳຊ້ອນແບບອິດສະຫຼະ).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsMonth1",
+      "source": "Month 1",
+      "translation": "ເດືອນທີ 1",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.month1",
+      "source": "Month 1",
+      "translation": "ເດືອນທີ 1",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakKeepGoing",
+      "source": "keep going at your own pace",
+      "translation": "ສືບຕໍ່ເດີນຕາມຈັງຫວະຂອງເຈົ້າເອງ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.quickSettings",
+      "source": "Reading settings",
+      "translation": "ການຕັ້ງຄ່າການອ່ານ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseNumbers",
+      "source": "Verse numbers",
+      "translation": "ຕົວເລກບົດກະວີ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.translationNotShipped",
+      "source": "This translation is not bundled with the app.",
+      "translation": "ການແປພາສານີ້ບໍ່ໄດ້ມາພ້ອມກັບແອັບ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.readingMode",
+      "source": "Chapter navigation",
+      "translation": "ການນຳທາງບົດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "ເປີດເຜີຍອັດຕະໂນມັດໃນ {{seconds}}s",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.noFlashcardsHint",
+      "source": "Cards fill up with the verses you memorise on this device.",
+      "translation": "ບັດຈະເຕັມໄປດ້ວຍຂໍ້ພຣະຄຳພີທີ່ທ່ານທ່ອງຈຳໃນອຸປະກອນນີ້.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "ເປີດເຜີຍອັດຕະໂນມັດໃນ {{seconds}}s",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconTab",
+      "source": "Icon",
+      "translation": "ໄອຄອນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "Retro, Mecha ແລະ Cyber-HUD",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.sanctuary",
+      "source": "Treasures, Wax Seal & Arcade",
+      "translation": "ຊັບສົມບັດ, ປະທັບຕາຂີ້ເຜີ້ງ ແລະ ເກມອາເຄດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.illustrated",
+      "source": "Illustrated Worlds & 3D Paper",
+      "translation": "ໂລກທີ່ມີຮູບແຕ້ມ ແລະ ເຈ້ຍ 3 ມິຕິ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.size",
+      "source": "Size",
+      "translation": "ຂະໜາດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineHeight",
+      "source": "Line height",
+      "translation": "ຄວາມສູງຂອງເສັ້ນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.source-serif-4",
+      "source": "Source Serif 4",
+      "translation": "ແຫຼ່ງຂໍ້ມູນ Serif 4",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.eb-garamond",
+      "source": "EB Garamond",
+      "translation": "ອີບີ ກາຣາມອນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langCount",
+      "source": "{{count}} language",
+      "translation": "ພາສາ {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationDetail",
+      "source": "Details",
+      "translation": "ລາຍລະອຽດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationHint",
+      "source": "Choose which pages are visible in the bottom navigation bar. Hiding a page does not remove its feature.",
+      "translation": "ເລືອກໜ້າເວັບທີ່ຈະເບິ່ງເຫັນໄດ້ໃນແຖບນຳທາງລຸ່ມ. ການເຊື່ອງໜ້າເວັບບໍ່ໄດ້ລຶບຄຸນສົມບັດຂອງມັນອອກ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationBottomBar",
+      "source": "Bottom bar",
+      "translation": "ແຖບລຸ່ມສຸດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.testNotification",
+      "source": "Test a local notification",
+      "translation": "ທົດສອບການແຈ້ງເຕືອນທ້ອງຖິ່ນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagPlaceholder",
+      "source": "e.g. faith, forgiveness, Eternal…",
+      "translation": "ຕົວຢ່າງ: ສັດທາ, ການໃຫ້ອະໄພ, ນິລັນດອນ...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.highlight",
+      "source": "Highlight",
+      "translation": "ໄຮໄລ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notInBuild",
+      "source": "Not included",
+      "translation": "ບໍ່ລວມ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "ກຳລັງກະກຽມການຄົ້ນຫາ…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevel",
+      "source": "Masking level",
+      "translation": "ລະດັບການປິດບັງ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.retry",
+      "source": "Try again",
+      "translation": "ລອງໃໝ່ອີກຄັ້ງ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.harmonizedCover",
+      "source": "Local harmonized cover",
+      "translation": "ການປົກຫຸ້ມທີ່ປະສານສົມທົບກັນໃນທ້ອງຖິ່ນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.identify",
+      "source": "Who are you?",
+      "translation": "ເຈົ້າແມ່ນໃຜ?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.ready",
+      "source": "You're identified",
+      "translation": "ທ່ານໄດ້ຖືກລະບຸຕົວແລ້ວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYet",
+      "source": "No verse worked on yet",
+      "translation": "ຍັງບໍ່ມີບົດກະວີໃດເຮັດວຽກເທື່ອ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncremental",
+      "source": "Incremental reveal",
+      "translation": "ການເປີດເຜີຍເພີ່ມຂຶ້ນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodRecall",
+      "source": "Active recall",
+      "translation": "ການເອີ້ນຄືນທີ່ໃຊ້ງານຢູ່",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "ເລືອກຂໍ້ໜຶ່ງໃນຄຳພີໄບເບິນ: ວິທີການດັ່ງກ່າວຈະນຳໃຊ້ກັບຂໍ້ຄວາມຂອງມັນ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.legacyNotice",
+      "source": "Last known review ({{count}} total) — earlier sessions are not reconstructed.",
+      "translation": "ການທົບທວນຄືນຄັ້ງສຸດທ້າຍທີ່ຮູ້ຈັກ ({{count}} ລວມທັງໝົດ) — ເຊດຊັນກ່ອນໜ້ານີ້ບໍ່ໄດ້ຖືກສ້າງຄືນໃໝ່.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.family",
+      "source": "Family",
+      "translation": "ຄອບຄົວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.versions",
+      "source": "Versions",
+      "translation": "ລຸ້ນຕ່າງໆ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionSaveError",
+      "source": "The collection could not be saved. Your name is still here: try again.",
+      "translation": "ບໍ່ສາມາດບັນທຶກຄໍເລັກຊັນໄດ້. ຊື່ຂອງທ່ານຍັງຢູ່ທີ່ນີ້: ລອງອີກຄັ້ງ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeLabel",
+      "source": "WELCOME HOME",
+      "translation": "ຍິນດີຕ້ອນຮັບສູ່ບ້ານ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signInTitle",
+      "source": "Welcome back",
+      "translation": "ຍິນດີຕ້ອນຮັບກັບມາ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleTitle",
+      "source": "The Bible, close at hand",
+      "translation": "ຄຳພີໄບເບິນ, ຢູ່ໃກ້ມື",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.reviewDesc",
+      "source": "Spaced repetition and FSRS adapt reviews to your progress.",
+      "translation": "ການຊ້ຳຊ້ອນແບບມີໄລຍະຫ່າງ ແລະ FSRS ປັບການທົບທວນຄືນໃຫ້ເຂົ້າກັບຄວາມຄືບໜ້າຂອງທ່ານ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressTitle",
+      "source": "Every step matters",
+      "translation": "ທຸກໆບາດກ້າວມີຄວາມໝາຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressDesc",
+      "source": "Follow your progress and see how far you have come.",
+      "translation": "ຕິດຕາມຄວາມຄືບໜ້າຂອງເຈົ້າ ແລະ ເບິ່ງວ່າເຈົ້າມາໄກເທົ່າໃດແລ້ວ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.title",
+      "source": "Something went wrong",
+      "translation": "ມີບາງຢ່າງຜິດພາດເກີດຂຶ້ນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.retry",
+      "source": "Try again",
+      "translation": "ລອງໃໝ່ອີກຄັ້ງ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryBaseline",
+      "source": "No review since the first known point",
+      "translation": "ບໍ່ມີການທົບທວນຄືນນັບຕັ້ງແຕ່ຈຸດທຳອິດທີ່ຮູ້ຈັກ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksTitle",
+      "source": "Most practised books",
+      "translation": "ປຶ້ມທີ່ປະຕິບັດຫຼາຍທີ່ສຸດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "−{{count}} ທຽບກັບມື້ວານນີ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "translation": "ການທົບທວນຄືນ {{total}} ທັງໝົດ, ຈຸລັງທີ່ໜາແໜ້ນທີ່ສຸດຢູ່ທີ່ {{max}}.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "ຄວາມສົມດຸນໃນການຮຽນຮູ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_one",
+      "source": "{{count}} simulated review",
+      "translation": "ການທົບທວນຈຳລອງ {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeStarted",
+      "source": "Fictional challenge in progress",
+      "translation": "ສິ່ງທ້າທາຍດ້ານນິຍາຍກຳລັງດຳເນີນຢູ່",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.notice",
+      "source": "Sample data for this screen only. Your real data is not changed.",
+      "translation": "ຕົວຢ່າງຂໍ້ມູນສຳລັບໜ້າຈໍນີ້ເທົ່ານັ້ນ. ຂໍ້ມູນຕົວຈິງຂອງທ່ານຈະບໍ່ມີການປ່ຽນແປງ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statVerses",
+      "source": "Fictional verses",
+      "translation": "ບົດກະວີທີ່ແຕ່ງຂຶ້ນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.lifetime",
+      "source": "Demo data stays in this browser until “Reset demo” or until you clear storage.",
+      "translation": "ຂໍ້ມູນສາທິດຈະຢູ່ໃນໂປຣແກຣມທ່ອງເວັບນີ້ຈົນກວ່າ \"ຕັ້ງຄ່າສາທິດຄືນໃໝ່\" ຫຼື ຈົນກວ່າທ່ານຈະລຶບພື້ນທີ່ເກັບຂໍ້ມູນອອກ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "ກຳລັງຣີເຊັດ…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.review",
+      "source": "Active recall",
+      "translation": "ການເອີ້ນຄືນທີ່ໃຊ້ງານຢູ່",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorization",
+      "source": "Bible memorization",
+      "translation": "ການທ່ອງຈຳຄຳພີໄບເບິນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.createdCount",
+      "source": "{{count}} added",
+      "translation": "ເພີ່ມ {{count}} ແລ້ວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.historyTitle",
+      "source": "Recent history",
+      "translation": "ປະຫວັດທີ່ຜ່ານມາ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewBackground",
+      "source": "The background shows through the card.",
+      "translation": "ພື້ນຫຼັງສະແດງຜ່ານບັດ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.fontLoadError",
+      "source": "Some fonts are unavailable; a fallback font is shown.",
+      "translation": "ຟອນບາງອັນບໍ່ສາມາດໃຊ້ໄດ້; ຟອນສຳຮອງຈະສະແດງຢູ່.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentHint",
+      "source": "One accent for buttons, active items, progress, switches and the veil.",
+      "translation": "ສຳນຽງໜຶ່ງສຳລັບປຸ່ມ, ລາຍການທີ່ໃຊ້ງານຢູ່, ຄວາມຄືບໜ້າ, ສະວິດ ແລະ ຜ້າມ່ານ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageAccentHint",
+      "source": "Choose an image to extract its accent; otherwise the theme accent remains active.",
+      "translation": "ເລືອກຮູບພາບເພື່ອສະກັດເອົາການເນັ້ນຂອງມັນ; ຖ້າບໍ່ດັ່ງນັ້ນການເນັ້ນຂອງຮູບແບບຍັງຄົງເປີດໃຊ້ຢູ່.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_evenements",
+      "source": "Events",
+      "translation": "ກິດຈະກຳຕ່າງໆ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-bon-berger",
+      "source": "The Good Shepherd",
+      "translation": "ຜູ້ລ້ຽງແກະທີ່ດີ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.backupHint",
+      "source": "Export or import",
+      "translation": "ສົ່ງອອກ ຫຼື ນຳເຂົ້າ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabNotStarted",
+      "source": "Not started",
+      "translation": "ຍັງບໍ່ໄດ້ເລີ່ມ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsPartial",
+      "source": "Partial total: only challenges are available. Memorization records are loading or could not be read.",
+      "translation": "ທັງໝົດບາງສ່ວນ: ມີພຽງແຕ່ສິ່ງທ້າທາຍເທົ່ານັ້ນ. ບັນທຶກການທ່ອງຈຳກຳລັງໂຫຼດ ຫຼື ບໍ່ສາມາດອ່ານໄດ້.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionLabel",
+      "source": "On this device",
+      "translation": "ໃນອຸປະກອນນີ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLabel",
+      "source": "Icon",
+      "translation": "ໄອຄອນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconUsers",
+      "source": "Family",
+      "translation": "ຄອບຄົວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconFire",
+      "source": "Flame",
+      "translation": "ແປວໄຟ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFeed",
+      "source": "Family feed",
+      "translation": "ຟີດຄອບຄົວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.entriesCount",
+      "source": "{{count}} entrie(s)",
+      "translation": "ລາຍການ {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistoryTitle",
+      "source": "No scored challenge yet",
+      "translation": "ຍັງບໍ່ມີການແຂ່ງຂັນທີ່ໄດ້ຄະແນນເທື່ອ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsProgress",
+      "source": "Progress to the next tier",
+      "translation": "ຄວາມຄືບໜ້າໄປສູ່ຊັ້ນຕໍ່ໄປ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.youMemorizeAs",
+      "source": "You are memorising as",
+      "translation": "ເຈົ້າກຳລັງທ່ອງຈຳເປັນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.semanticTree",
+      "source": "Semantic tree",
+      "translation": "ຕົ້ນໄມ້ຄວາມໝາຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notYetReviewed",
+      "source": "Not reviewed yet",
+      "translation": "ຍັງບໍ່ທັນໄດ້ກວດສອບເທື່ອ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeKind",
+      "source": "Challenge type",
+      "translation": "ປະເພດສິ່ງທ້າທາຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySection",
+      "source": "Family",
+      "translation": "ຄອບຄົວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderboardTitle",
+      "source": "Leaderboard",
+      "translation": "ກະດານຈັດອັນດັບ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.live",
+      "source": "Live",
+      "translation": "ສົດ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeMasking",
+      "source": "Masking",
+      "translation": "ການປິດບັງ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myCard",
+      "source": "My card",
+      "translation": "ບັດຂອງຂ້ອຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallenges",
+      "source": "No challenge in this tab",
+      "translation": "ບໍ່ມີສິ່ງທ້າທາຍໃນແຖບນີ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengesDesc",
+      "source": "Create a challenge and track the progress saved on this device.",
+      "translation": "ສ້າງສິ່ງທ້າທາຍ ແລະ ຕິດຕາມຄວາມຄືບໜ້າທີ່ບັນທຶກໄວ້ໃນອຸປະກອນນີ້.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilyYet",
+      "source": "No active family: your profile already exists and will attach to the next family you create or join.",
+      "translation": "ບໍ່ມີຄອບຄົວທີ່ມີການເຄື່ອນໄຫວ: ໂປຣໄຟລ໌ຂອງທ່ານມີຢູ່ແລ້ວ ແລະ ຈະຕິດກັບຄອບຄົວຕໍ່ໄປທີ່ທ່ານສ້າງ ຫຼື ເຂົ້າຮ່ວມ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notKnown",
+      "source": "Missed it",
+      "translation": "ພາດມັນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.onlineReady",
+      "source": "Online · ready",
+      "translation": "ອອນໄລນ໌ · ພ້ອມແລ້ວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.recentHistory",
+      "source": "Recent history",
+      "translation": "ປະຫວັດທີ່ຜ່ານມາ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.saveProfile",
+      "source": "Save",
+      "translation": "ບັນທຶກ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showAliases",
+      "source": "Show aliases",
+      "translation": "ສະແດງຊື່ແຝງ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOnline",
+      "source": "Online · ready",
+      "translation": "ອອນໄລນ໌ · ພ້ອມແລ້ວ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncNow",
+      "source": "Sync now",
+      "translation": "ຊິ້ງຂໍ້ມູນດຽວນີ້",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadge",
+      "source": "Team badge",
+      "translation": "ປ້າຍທີມ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tieNote",
+      "source": "Tie broken by consistency: {{name}} leads.",
+      "translation": "ຂາດຄວາມສະໝໍ່າສະເໝີໂດຍຄວາມສອດຄ່ອງ: ສາຍ {{name}}.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceTitle",
+      "source": "Everyone at their own pace",
+      "translation": "ທຸກຄົນຢູ່ໃນຈັງຫວະຂອງຕົນເອງ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceBody",
+      "source": "One memory curve per person.",
+      "translation": "ໜຶ່ງເສັ້ນໂຄ້ງຄວາມຊົງຈຳຕໍ່ຄົນ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankTitle",
+      "source": "Leaderboard and challenges",
+      "translation": "ກະດານຈັດອັນດັບ ແລະ ສິ່ງທ້າທາຍຕ່າງໆ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankBody",
+      "source": "Keep each other motivated.",
+      "translation": "ໃຫ້ກຳລັງໃຈເຊິ່ງກັນແລະກັນ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityStarted",
+      "source": "started the challenge",
+      "translation": "ເລີ່ມຕົ້ນສິ່ງທ້າທາຍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.baseConceptsTitle",
+      "source": "Concepts from the base",
+      "translation": "ແນວຄວາມຄິດຈາກພື້ນຖານ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.orderWeakestFirst",
+      "source": "Order: weakest first. A verse that is not memorised comes before all others.",
+      "translation": "ລຳດັບ: ອ່ອນທີ່ສຸດກ່ອນ. ບົດກະວີທີ່ບໍ່ໄດ້ທ່ອງຈຳມາກ່ອນບົດກະວີອື່ນໆທັງໝົດ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "ຕົ້ນໄມ້ຖືກອ່ານຈາກແທັກ: ເປີດ “ແທັກຂອງຂ້ອຍ”.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestionsSub",
+      "source": "Next branches to explore",
+      "translation": "ສາຂາຕໍ່ໄປທີ່ຄວນຄົ້ນຫາ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.treeNotGraph",
+      "source": "Rendered as readable branches rather than a free canvas: the repository does not embed React Flow, and a hierarchy is easier to read with a keyboard and a screen reader.",
+      "translation": "ສະແດງເປັນສາຂາທີ່ສາມາດອ່ານໄດ້ແທນທີ່ຈະເປັນຜ້າໃບຟຣີ: ບ່ອນເກັບມ້ຽນບໍ່ໄດ້ຝັງ React Flow, ແລະ ລຳດັບຊັ້ນແມ່ນງ່າຍຕໍ່ການອ່ານດ້ວຍແປ້ນພິມ ແລະ ໂປຣແກຣມອ່ານໜ້າຈໍ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.masteryUnavailable",
+      "source": "Mastery levels could not be read for this passage.",
+      "translation": "ບໍ່ສາມາດອ່ານລະດັບຄວາມຊຳນານສຳລັບຂໍ້ຄວາມນີ້ໄດ້.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.noDates",
+      "source": "The creation date is not stored in the current format: it will appear once notes have their own entity. No date is shown meanwhile.",
+      "translation": "ວັນທີສ້າງບໍ່ໄດ້ຖືກເກັບໄວ້ໃນຮູບແບບປັດຈຸບັນ: ມັນຈະປາກົດຂຶ້ນເມື່ອບັນທຶກມີໜ່ວຍງານຂອງຕົນເອງ. ບໍ່ມີວັນທີສະແດງໃນຂະນະດຽວກັນ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.addFromBible",
+      "source": "Add a note from the Bible",
+      "translation": "ຕື່ມບັນທຶກຈາກຄຳພີໄບເບິນ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

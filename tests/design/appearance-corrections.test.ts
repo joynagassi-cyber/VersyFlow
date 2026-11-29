@@ -14,7 +14,7 @@ describe('correctifs Apparence', () => {
     expect(css).toContain(":root,\n:root[data-theme='light'],\n:root[data-theme='dark'],");
     expect(css).toContain(":root, :root[data-theme='light'], .appearance-preview[data-theme='light']");
     expect(css).toContain(":root[data-theme='dark'], .appearance-preview[data-theme='dark']");
-    expect(screen).toContain('g2 appearance-section');
+    expect(screen).toContain('appearance-section mb-6 border-b border-border');
     expect(screen).not.toMatch(/className="glass/);
     expect(screen).not.toMatch(/text-white|text-gray-|preset\.(?:bg|fg|card|primaryFg)/);
     expect(css).toContain('color-mix(in srgb,var(--tx) 6%,transparent)');

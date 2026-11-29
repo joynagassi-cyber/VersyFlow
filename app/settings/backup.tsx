@@ -1,172 +1,249 @@
 import { useState, useRef } from 'react';
 import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  Download01Icon as Download,
-  Upload01Icon as Upload,
-  CloudIcon as Cloud,
-  Loading03Icon as Loader2,
-} from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/Switch';
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import { useAuthStore } from '@/store/auth-store';
-import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import type { MemorizationRecord } from '@/domains/memorization/entities';
-import { fireAndForget } from '@/lib/fire-and-forget';
+import {
+  importBackup,
+  parseBackup,
+  MAX_BACKUP_BYTES,
+} from '@/services/backup-service';
+import type { BackupRecord } from '@/services/backup-service';
 
 export default function BackupScreen() {
   const { t } = useTranslation();
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const { activeProfile } = useActiveProfile();
-  const [autoBackup, setAutoBackup] = useState(false);
-  const [syncEnabled, setSyncEnabled] = useState(isAuthenticated);
-  const [status, setStatus] = useState<{ kind: 'ok' | 'error'; message: string } | null>(null);
+  const owner = useAuthStore((s) => s.user?.userId);
+  const [status, setStatus] = useState<{
+    kind: 'ok' | 'error';
+    message: string;
+  } | null>(null);
   const [busy, setBusy] = useState(false);
+  const lock = useRef(false);
+  const [preview, setPreview] = useState<{
+    records: BackupRecord[];
+    owner: string;
+  } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-
-  const handleExport = async () => {
+  const start = () => {
+    if (lock.current) return false;
+    lock.current = true;
     setBusy(true);
-    try {
-      const service = getMemorizationService(activeProfile?.id ?? 'default');
-      const records = await service.getAllMemorized();
-      const payload = { app: 'versyflow', version: 1, exportedAt: new Date().toISOString(), records };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-      a.href = url;
-      a.download = 'versyflow-backup-' + stamp + '.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      setStatus({
-        kind: 'ok',
-        message: t('settings.backupScreen.exported', '{{count}} verset(s) exporté(s)', {
-          count: records.length,
-        }),
-      });
-    } catch (e) {
-      console.error('[Backup] export failed', e);
-      setStatus({
-        kind: 'error',
-        message: t('settings.backupScreen.exportFailed', 'Export impossible pour le moment'),
-      });
-    } finally {
-      setBusy(false);
-    }
+    setStatus(null);
+    return true;
   };
-
-  const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
+  const end = () => {
+    lock.current = false;
+    setBusy(false);
+  };
+  const handleExport = async () => {
+    if (!owner || !start()) return;
     try {
-      const raw: unknown = JSON.parse(await file.text());
-      const list = Array.isArray(raw)
-        ? raw
-        : raw && typeof raw === 'object' && Array.isArray((raw as { records?: unknown[] }).records)
-          ? (raw as { records: unknown[] }).records
-          : [];
-      const service = getMemorizationService(activeProfile?.id ?? 'default');
-      let count = 0;
-      for (const item of list) {
-        const rec = item as MemorizationRecord;
-        if (!rec || typeof rec !== 'object' || !rec.bookId || !rec.translationId) continue;
-        const { id, learnerProfileId, ...rest } = rec;
-        void id;
-        void learnerProfileId;
-        await service.saveMemorizedRecord(rest, activeProfile?.id ?? 'default');
-        count += 1;
+      const records = await getMemorizationService().getAllMemorized(
+        undefined,
+        owner,
+      );
+      if (useAuthStore.getState().user?.userId !== owner)
+        throw new Error('owner changed');
+      const payload = {
+        app: 'versyflow',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        records,
+      };
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(payload, null, 2)], {
+          type: 'application/json',
+        }),
+      );
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `versyflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      try {
+        a.click();
+      } finally {
+        URL.revokeObjectURL(url);
       }
       setStatus({
         kind: 'ok',
-        message: t('settings.backupScreen.imported', '{{count}} verset(s) importé(s)', { count }),
+        message: t('settings.backupScreen.exported', { count: records.length }),
       });
     } catch {
       setStatus({
         kind: 'error',
-        message: t('settings.backupScreen.invalidFile', 'Fichier illisible (JSON attendu)'),
+        message: t('settings.backupScreen.exportFailed'),
       });
+    } finally {
+      end();
     }
   };
-
+  const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !owner || !start()) return;
+    try {
+      if (file.size > MAX_BACKUP_BYTES) throw new Error('file size');
+      const records = parseBackup(await file.text());
+      if (useAuthStore.getState().user?.userId !== owner)
+        throw new Error('owner changed');
+      setPreview({ records, owner });
+    } catch {
+      setStatus({
+        kind: 'error',
+        message: t('settings.backupScreen.invalidFile'),
+      });
+    } finally {
+      end();
+    }
+  };
+  const confirmImport = async () => {
+    if (!preview || !start()) return;
+    try {
+      const service = getMemorizationService();
+      const result = await importBackup(
+        preview.records,
+        {
+          getAllMemorized: () =>
+            service.getAllMemorized(undefined, preview.owner),
+          saveMemorizedRecord: (record) =>
+            service.saveMemorizedRecord(record, undefined, preview.owner),
+        },
+        () => useAuthStore.getState().user?.userId === preview.owner,
+      );
+      setStatus({
+        kind: result.failed ? 'error' : 'ok',
+        message: t(
+          result.failed
+            ? 'settings.backupScreen.partial'
+            : 'settings.backupScreen.result',
+          { count: result.added, skipped: result.skipped },
+        ),
+      });
+      setPreview(null);
+    } finally {
+      end();
+    }
+  };
   return (
     <FullScreenPage
       title={t('settings.backup', 'Sauvegarde')}
       showBack
       backPath="/tabs/settings"
     >
-      <div className="screen-column space-y-4">
-        <div className="glass space-y-3 rounded-2xl p-4">
-          <h2>
-            {t('settings.backupScreen.title', 'Sauvegarde')}
+      <div className="screen-column-narrow space-y-8 py-4">
+        <section className="space-y-4" aria-busy={busy}>
+          <h2 className="font-serif text-2xl">
+            {t('settings.backupScreen.title')}
           </h2>
-          <div className="flex items-center justify-between">
-            <span className="text-base text-text-primary">
-              {t('settings.backupScreen.auto', 'Sauvegarde automatique')}
-            </span>
-            <Switch
-              checked={autoBackup}
-              onCheckedChange={setAutoBackup}
-              label={t('settings.backupScreen.auto', 'Sauvegarde automatique')}
-            />
+          <p className="text-base leading-relaxed text-text-secondary">
+            {t('settings.backupScreen.scope')}
+          </p>
+          {!owner && (
+            <p
+              id="backup-account-required"
+              className="text-sm text-text-secondary"
+            >
+              {t('settings.backupScreen.accountRequired')}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-3">
+            <Button
+              onClick={() => void handleExport()}
+              disabled={busy || !owner}
+              aria-describedby={!owner ? 'backup-account-required' : undefined}
+            >
+              {t('settings.backupScreen.export')}
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={busy || !owner}
+              aria-describedby={!owner ? 'backup-account-required' : undefined}
+              onClick={() => fileRef.current?.click()}
+            >
+              {t('settings.backupScreen.import')}
+            </Button>
           </div>
-          <Button variant="default" className="w-full" onClick={() => fireAndForget(handleExport(), 'settings:export')} disabled={busy}>
-            {busy ? <DuoIcon icon={Loader2} size={20} className="animate-spin" /> : <DuoIcon icon={Download} size={20} />}
-            {t('settings.backupScreen.export', 'Exporter mes donnees')}
-          </Button>
-          <Button
-            variant="secondary"
-            className="w-full"
-            onClick={() => fileRef.current?.click()}
-          >
-            <DuoIcon icon={Upload} size={20} />
-            {t('settings.backupScreen.import', 'Importer des donnees')}
-          </Button>
           <input
             ref={fileRef}
             type="file"
             accept="application/json,.json"
-            style={{ display: 'none' }}
+            hidden
             onChange={(e) => void handleImportFile(e)}
           />
+          {busy && (
+            <p role="status" className="text-sm text-text-secondary">
+              {t('common.loading')}
+            </p>
+          )}
           {status && (
             <p
+              role={status.kind === 'error' ? 'alert' : 'status'}
               className={
-                'text-center text-sm ' +
-                (status.kind === 'ok' ? 'text-success' : 'text-error')
+                status.kind === 'error'
+                  ? 'text-sm text-error'
+                  : 'text-sm text-text-secondary'
               }
             >
               {status.message}
             </p>
           )}
-        </div>
-
-        <div className="glass space-y-3 rounded-2xl p-4">
-          <h2>
-            {t('settings.backupScreen.cloud', 'Synchronisation Cloud')}
+        </section>
+        <section className="space-y-3 border-t border-border pt-6">
+          <h2 className="font-serif text-2xl">
+            {t('settings.backupScreen.cloud')}
           </h2>
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-base text-text-primary">
-              <DuoIcon icon={Cloud} size={20} className="text-primary" />
-              {t('settings.backupScreen.sync', 'Sync automatique')}
-            </span>
-            <Switch
-              checked={syncEnabled}
-              onCheckedChange={setSyncEnabled}
-              label={t('settings.backupScreen.sync', 'Synchronisation automatique')}
-              disabled={!isAuthenticated}
-            />
-          </div>
-          {!isAuthenticated && (
-            <p className="text-sm text-text-muted">
-              {t('settings.backupScreen.loginForSync', 'Connectez-vous pour activer la synchronisation cloud')}
-            </p>
-          )}
-        </div>
+          <p className="text-base leading-relaxed text-text-secondary">
+            {t('settings.backupScreen.localOnly')}
+          </p>
+        </section>
       </div>
+      <Dialog
+        open={!!preview}
+        onOpenChange={(open) => {
+          if (!open && !busy) setPreview(null);
+        }}
+      >
+        <DialogContent
+          onEscapeKeyDown={(e) => {
+            if (busy) e.preventDefault();
+          }}
+          onPointerDownOutside={(e) => {
+            if (busy) e.preventDefault();
+          }}
+        >
+          <DialogTitle>{t('settings.backupScreen.import')}</DialogTitle>
+          <DialogDescription className="mt-3">
+            {t('settings.backupScreen.preview', {
+              count: preview?.records.length ?? 0,
+            })}
+          </DialogDescription>
+          <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+            {t('settings.backupScreen.preserve')}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-end gap-3">
+            <Button
+              variant="outline"
+              disabled={busy}
+              onClick={() => setPreview(null)}
+            >
+              {t('common.cancel')}
+            </Button>
+            <Button
+              disabled={busy || !preview?.records.length}
+              onClick={() => void confirmImport()}
+            >
+              {t('common.confirm')}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </FullScreenPage>
   );
 }

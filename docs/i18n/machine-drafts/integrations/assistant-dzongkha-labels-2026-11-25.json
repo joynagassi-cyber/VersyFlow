@@ -1,0 +1,4331 @@
+{
+  "status": "machine-translated-native-review-pending",
+  "nativeReviewed": false,
+  "locales": [
+    {
+      "locale": "dz",
+      "provider": "assistant-authored; no native reviewer; no external translation engine",
+      "bundleSha256": "7092700c459dddd4dbf9b009afc55cf4a3e639d54633a9f290f0626e9d973747",
+      "beforeSha256": "1a7785bde196d0fbf13602b0c21b228b6898602169cee9b49a520c52dce33618",
+      "afterSha256": "e4307cca8063c32bac3d455dbb55b96895803f00dfc80c429721e3952ed4dad4",
+      "accepted": [
+        {
+          "key": "settingsPolish.moveToEnd",
+          "source": "Move to the end",
+          "translation": "མཇུག་ལུ་སྤོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.moved",
+          "source": "Order saved",
+          "translation": "གོ་རིམ་བསྲུངས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.fixedPage",
+          "source": "Fixed",
+          "translation": "གནས་ས་བརྟན་བཟོས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.bottomBar",
+          "source": "Bottom bar",
+          "translation": "འོག་གི་ཐིག་ཁྲམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.movePage",
+          "source": "Move {{page}}",
+          "translation": "{{page}} སྤོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.allPages",
+          "source": "All available pages",
+          "translation": "འཐོབ་ཚུགས་པའི་ཤོག་ལེབ་ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.findPage",
+          "source": "Find a page",
+          "translation": "ཤོག་ལེབ་ཅིག་འཚོལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.personalCover",
+          "source": "Personal cover",
+          "translation": "རང་གི་རྒྱབ་གཟུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.editCover",
+          "source": "Change cover",
+          "translation": "རྒྱབ་གཟུགས་སོར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.coverCropped",
+          "source": "Cropped image",
+          "translation": "མཐའ་བཏོགས་པའི་པར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.uploadCover",
+          "source": "Upload my own image",
+          "translation": "རང་གི་པར་བཙུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.searchCover",
+          "source": "Search for a cover",
+          "translation": "རྒྱབ་གཟུགས་ཅིག་འཚོལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.coverPlaceholder",
+          "source": "Mountains, forest, sea…",
+          "translation": "གངས་རི། ནགས་ཚལ། རྒྱ་མཚོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.coverLoading",
+          "source": "Searching for images…",
+          "translation": "པར་འཚོལ་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination5",
+          "source": "Calendar",
+          "translation": "ཟླ་ཐོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination9",
+          "source": "Notes",
+          "translation": "དྲན་ཐོ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination20",
+          "source": "Family profile",
+          "translation": "བཟའ་ཚང་གི་གསལ་བཤད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination22",
+          "source": "Family points",
+          "translation": "བཟའ་ཚང་གི་སྐུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination23",
+          "source": "Challenges",
+          "translation": "གདོང་ལེན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination24",
+          "source": "Create a challenge",
+          "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination25",
+          "source": "Family settings",
+          "translation": "བཟའ་ཚང་གི་སྒྲིག་སྟངས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination26",
+          "source": "Family activity",
+          "translation": "བཟའ་ཚང་གི་བྱ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination28",
+          "source": "Profile",
+          "translation": "རང་གི་གསལ་བཤད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination29",
+          "source": "Create a profile",
+          "translation": "གསལ་བཤད་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination30",
+          "source": "Choose a profile",
+          "translation": "གསལ་བཤད་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination32",
+          "source": "All settings",
+          "translation": "སྒྲིག་སྟངས་ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination33",
+          "source": "Appearance",
+          "translation": "འཆར་སྣང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination34",
+          "source": "Languages",
+          "translation": "སྐད་ཡིག་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination35",
+          "source": "Backup",
+          "translation": "རྒྱབ་ཐག་འདྲ་བཤུས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination36",
+          "source": "About",
+          "translation": "སྐོར་ལས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination37",
+          "source": "Privacy",
+          "translation": "སྒེར་གསང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination38",
+          "source": "Session settings",
+          "translation": "ལས་རིམ་གྱི་སྒྲིག་སྟངས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination39",
+          "source": "Reminders",
+          "translation": "དྲན་བསྐུལ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination40",
+          "source": "Bible versions",
+          "translation": "དམ་པའི་གསུང་རབ་ཀྱི་ཐོན་རིམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination42",
+          "source": "Data",
+          "translation": "གནས་སྡུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination44",
+          "source": "Tags",
+          "translation": "ངོ་རྟགས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination45",
+          "source": "Create a tag",
+          "translation": "ངོ་རྟགས་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination47",
+          "source": "Suggestions",
+          "translation": "བསམ་འཆར་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination50",
+          "source": "Choose a method",
+          "translation": "ཐབས་ལམ་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination51",
+          "source": "New memorization",
+          "translation": "བློ་ལུ་བཟུང་ནི་གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination52",
+          "source": "Flashcards",
+          "translation": "དྲན་ཤོག་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination53",
+          "source": "Written recall",
+          "translation": "བློ་ལས་བྲི་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination54",
+          "source": "Compare translations",
+          "translation": "སྐད་བསྒྱུར་ཚུ་ག་བསྡུར་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.showPreview",
+          "source": "Show preview",
+          "translation": "སྔོན་ལྟ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.hidePreview",
+          "source": "Hide preview",
+          "translation": "སྔོན་ལྟ་སྦ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.style",
+          "source": "Style",
+          "translation": "བཟོ་རྣམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.readingPreview",
+          "source": "Reading preview",
+          "translation": "ལྷག་ནིའི་སྔོན་ལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.liveAppearance",
+          "source": "Changes saved automatically",
+          "translation": "བསྒྱུར་བཅོས་ཚུ་རང་བཞིན་གྱིས་བསྲུངས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.plainBackground",
+          "source": "No background image",
+          "translation": "རྒྱབ་གཟུགས་ཀྱི་པར་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.version",
+          "source": "Version {{version}}",
+          "translation": "ཐོན་རིམ་ {{version}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.resources",
+          "source": "Resources",
+          "translation": "ཐོན་ཁུངས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.newWindow",
+          "source": "Opens a new window",
+          "translation": "སྒོ་སྒྲིག་གསརཔ་ཅིག་ཁ་ཕྱེཝ་ཨིན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.dataTools",
+          "source": "Manage my data",
+          "translation": "ངེའི་གནས་སྡུད་འཛིན་སྐྱོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practicePolish.level_word",
+          "source": "Word by word",
+          "translation": "མིང་ཚིག་རེ་རེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practicePolish.level_phrase",
+          "source": "By phrase",
+          "translation": "ཚིག་ཚན་རེ་རེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practicePolish.level_verse",
+          "source": "Whole verse",
+          "translation": "ཚིག་བཅད་ཧྲིལ་བུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practicePolish.appearanceTitle",
+          "source": "Your reading space",
+          "translation": "ཁྱོད་ཀྱི་ལྷག་ས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practicePolish.searchThemes",
+          "source": "Find a theme",
+          "translation": "བརྗོད་དོན་ཅིག་འཚོལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practicePolish.lessThemes",
+          "source": "Show fewer themes",
+          "translation": "བརྗོད་དོན་ཉུང་སུ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.memoryNav",
+          "source": "Memory",
+          "translation": "དྲན་ཤེས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.familyCalendar",
+          "source": "Calendar",
+          "translation": "ཟླ་ཐོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.activity",
+          "source": "Activity",
+          "translation": "བྱ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.challenge",
+          "source": "Current challenge",
+          "translation": "ད་ལྟོའི་གདོང་ལེན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.launchChallenge",
+          "source": "Create a challenge",
+          "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.joinChallenge",
+          "source": "View challenge",
+          "translation": "གདོང་ལེན་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.cheer",
+          "source": "Well done",
+          "translation": "ལེགས་ཤོམ་འབད་ཡི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.cheered",
+          "source": "Encouragement sent",
+          "translation": "བློ་སྤོབས་གཏང་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.familyTools",
+          "source": "Your family space",
+          "translation": "ཁྱོད་ཀྱི་བཟའ་ཚང་གི་ས་སྒོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.members",
+          "source": "Members",
+          "translation": "འཐུས་མི་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.invite",
+          "source": "Invite",
+          "translation": "མགྲོན་འབོད་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.activityAll",
+          "source": "All activity",
+          "translation": "བྱ་བ་ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.familySettings",
+          "source": "Settings",
+          "translation": "སྒྲིག་སྟངས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.familyStart",
+          "source": "Begin together",
+          "translation": "མཉམ་ཅིག་འགོ་བཙུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.create",
+          "source": "Create a family",
+          "translation": "བཟའ་ཚང་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.join",
+          "source": "Join a family",
+          "translation": "བཟའ་ཚང་ཅིག་ནང་འཛུལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.activity_challenge-done",
+          "source": "completed",
+          "translation": "མཇུག་བསྡུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.verseNumber",
+          "source": "Verse {{number}}",
+          "translation": "ཚིག་བཅད་ {{number}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.notRevealed",
+          "source": "Not revealed yet",
+          "translation": "ད་ལྟོ་མ་སྟོན་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.hideLast",
+          "source": "Hide the last part",
+          "translation": "མཇུག་གི་ཆ་ཤས་སྦ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.restart",
+          "source": "Start again",
+          "translation": "ལོག་འགོ་བཙུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.passageNavigation",
+          "source": "Verses to practice",
+          "translation": "སྦྱོང་བརྡར་འབད་ནིའི་ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.cardsTitle",
+          "source": "Recall the verse",
+          "translation": "ཚིག་བཅད་བློ་ལས་དྲན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.tryWriting",
+          "source": "Try writing",
+          "translation": "བྲི་ནི་འབད་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reader.chooseVerse",
+          "source": "Choose a verse",
+          "translation": "ཚིག་བཅད་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reader.openVerse",
+          "source": "Open verse {{verse}}",
+          "translation": "ཚིག་བཅད་ {{verse}} ཁ་ཕྱེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reader.openingApp",
+          "source": "Opening your space…",
+          "translation": "ཁྱོད་ཀྱི་ས་སྒོ་ཁ་ཕྱེ་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.detailedStats",
+          "source": "View detailed statistics",
+          "translation": "གནས་ཚད་ཀྱི་ཁ་གསལ་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.firstPassage",
+          "source": "Your first passage",
+          "translation": "ཁྱོད་ཀྱི་ཚིག་ཚན་དང་པ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.choosePassage",
+          "source": "Choose a passage",
+          "translation": "ཚིག་ཚན་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.resumeReview",
+          "source": "Resume my review",
+          "translation": "ངེའི་བསྐྱར་སྦྱོང་འཕྲོ་མཐུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.readPassage",
+          "source": "Read this passage",
+          "translation": "ཚིག་ཚན་འདི་ལྷག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.earlierReviews",
+          "source": "To revisit",
+          "translation": "ལོག་བལྟ་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.searchLabel",
+          "source": "Search for a book",
+          "translation": "དཔེ་དེབ་ཅིག་འཚོལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "editorial.chooseTranslation",
+          "source": "Choose a translation",
+          "translation": "སྐད་བསྒྱུར་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practice.sessionEnd",
+          "source": "End of session",
+          "translation": "ལས་རིམ་གྱི་མཇུག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practice.nextReviewLabel",
+          "source": "Next review",
+          "translation": "ཤུལ་མའི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practice.openReviewQueue",
+          "source": "View my reviews",
+          "translation": "ངེའི་བསྐྱར་སྦྱོང་ཚུ་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practice.journeyOverview",
+          "source": "Your journey",
+          "translation": "ཁྱོད་ཀྱི་འགྲུལ་ལམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "practice.openChapter",
+          "source": "Open chapter {{chapter}}",
+          "translation": "ལེའུ་ {{chapter}} ཁ་ཕྱེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.step",
+          "source": "Step {{current}} of {{total}}",
+          "translation": "གོ་རིམ་ {{current}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.progress",
+          "source": "Prepare your space",
+          "translation": "ཁྱོད་ཀྱི་ས་སྒོ་གྲ་སྒྲིག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.searchLanguage",
+          "source": "Find a language",
+          "translation": "སྐད་ཡིག་ཅིག་འཚོལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.selectedLanguage",
+          "source": "Selected language:",
+          "translation": "གདམ་ཁ་རྐྱབ་པའི་སྐད་ཡིག་:",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.languageCatalogue",
+          "source": "All languages",
+          "translation": "སྐད་ཡིག་ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.suggestedLanguages",
+          "source": "Start here",
+          "translation": "ནཱ་ལས་འགོ་བཙུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.showSuggestions",
+          "source": "Back to suggestions",
+          "translation": "བསམ་འཆར་ཚུ་ལུ་ལོག་འགྱོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.showAllLanguages",
+          "source": "View all {{count}} languages",
+          "translation": "སྐད་ཡིག་ {{count}} ཆ་མཉམ་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.languagePages",
+          "source": "Language pages",
+          "translation": "སྐད་ཡིག་གི་ཤོག་ལེབ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.previousPage",
+          "source": "Previous",
+          "translation": "ཧེ་མམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.nextPage",
+          "source": "Next",
+          "translation": "ཤུལ་མམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.page",
+          "source": "Page {{current}} of {{total}}",
+          "translation": "ཤོག་ལེབ་ {{current}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.welcomeTitle",
+          "source": "Read. Keep. Return.",
+          "translation": "ལྷག། བསྲུང་། ལོག་ཤོག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.begin",
+          "source": "Prepare my space",
+          "translation": "ངེའི་ས་སྒོ་གྲ་སྒྲིག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.profileTitle",
+          "source": "What should we call you?",
+          "translation": "ཁྱོད་ལུ་ག་ཅི་ཟེར་སླབ་ནི?",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.readyTitle",
+          "source": "Your space is ready.",
+          "translation": "ཁྱོད་ཀྱི་ས་སྒོ་གྲ་སྒྲིག་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.enter",
+          "source": "Open my space",
+          "translation": "ངེའི་ས་སྒོ་ཁ་ཕྱེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.availableBibles",
+          "source": "Ready to read",
+          "translation": "ལྷག་ནིའི་གྲ་སྒྲིག་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "common.actionFailed",
+          "source": "The action failed. Try again.",
+          "translation": "ལཱ་འདི་མ་འགྲུབ། ལོག་འབད་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "common.clear",
+          "source": "Clear",
+          "translation": "བསལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "common.copy",
+          "source": "Copy",
+          "translation": "འདྲ་བཤུས་རྐྱབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "common.expandCollapse",
+          "source": "Expand / collapse",
+          "translation": "རྒྱ་བསྐྱེད་ / བསྡུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "common.edit",
+          "source": "Edit",
+          "translation": "ཞུན་དག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.benefit1Title",
+          "source": "The right moment",
+          "translation": "དུས་ཚོད་འོས་འབབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.benefit2Title",
+          "source": "Fewer reviews",
+          "translation": "བསྐྱར་སྦྱོང་ཉུང་སུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.fsrsDay1",
+          "source": "Day 1",
+          "translation": "ཉིནམ་ 1",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.fsrsDay7",
+          "source": "Day 7",
+          "translation": "ཉིནམ་ 7",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.fsrsMonth1",
+          "source": "Month 1",
+          "translation": "ཟླཝ་ 1",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.day1",
+          "source": "Day 1",
+          "translation": "ཉིནམ་ 1",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.day7",
+          "source": "Day 7",
+          "translation": "ཉིནམ་ 7",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.month1",
+          "source": "Month 1",
+          "translation": "ཟླཝ་ 1",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.firstVerseTitle",
+          "source": "Your first verse",
+          "translation": "ཁྱོད་ཀྱི་ཚིག་བཅད་དང་པ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.today",
+          "source": "Today",
+          "translation": "ད་རིས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.streakRing",
+          "source": "{{done}} of the last 7 days",
+          "translation": "ཧེ་མའི་ཉིནམ་ 7 ནང་ལས་ {{done}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.streakDays",
+          "source": "{{count}} consecutive days",
+          "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.dataUnavailable",
+          "source": "Data unavailable",
+          "translation": "གནས་སྡུད་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.viewProgress",
+          "source": "View progress",
+          "translation": "ཡར་རྒྱས་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.newVerseDesc",
+          "source": "New verse",
+          "translation": "ཚིག་བཅད་གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.reviewsDue",
+          "source": "Reviews due",
+          "translation": "དུས་ལུ་བབས་པའི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "home.memorizeDesc",
+          "source": "New verse",
+          "translation": "ཚིག་བཅད་གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.quickSettings",
+          "source": "Reading settings",
+          "translation": "ལྷག་ནིའི་སྒྲིག་སྟངས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.fontSize",
+          "source": "Text size",
+          "translation": "ཡི་གུའི་ཚད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.continuous",
+          "source": "Continuous reading",
+          "translation": "འཕྲོ་མཐུད་ལྷག་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.verseNumbers",
+          "source": "Verse numbers",
+          "translation": "ཚིག་བཅད་ཀྱི་ཨང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.clearSearch",
+          "source": "Clear the search",
+          "translation": "འཚོལ་ཞིབ་བསལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.verseLayout",
+          "source": "Verse layout",
+          "translation": "ཚིག་བཅད་ཀྱི་བཀོད་རིས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.verseFlow",
+          "source": "Continuous text",
+          "translation": "འཕྲོ་མཐུད་ཀྱི་ཡི་གུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.verseBlocks",
+          "source": "Verse blocks",
+          "translation": "ཚིག་བཅད་ཀྱི་ཚན་པ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.readingMode",
+          "source": "Chapter navigation",
+          "translation": "ལེའུའི་ལམ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.continuousMode",
+          "source": "Continuous reading",
+          "translation": "འཕྲོ་མཐུད་ལྷག་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.chapterMode",
+          "source": "One chapter at a time",
+          "translation": "ཐེངས་རེ་ལུ་ལེའུ་རེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.previousChapter",
+          "source": "Previous chapter",
+          "translation": "ཧེ་མའི་ལེའུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.nextChapter",
+          "source": "Next chapter",
+          "translation": "ཤུལ་མའི་ལེའུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.selectionCount",
+          "source": "{count} verses",
+          "translation": "ཚིག་བཅད་ {count}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.highlightColor",
+          "source": "Highlight colour",
+          "translation": "མཐོང་གསལ་ཚོས་གཞི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.highlightClear",
+          "source": "Remove",
+          "translation": "རྩ་བསྐྲད་གཏང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.highlightRemove",
+          "source": "remove",
+          "translation": "རྩ་བསྐྲད་གཏང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.highlightColors.gold",
+          "source": "Honey",
+          "translation": "སྦྲང་རྩི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.highlightColors.leaf",
+          "source": "Leaf",
+          "translation": "འདབ་མ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.highlightColors.sky",
+          "source": "Sky",
+          "translation": "གནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.highlightColors.violet",
+          "source": "Violet",
+          "translation": "མུ་མེན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.continuousReading",
+          "source": "Continuous reading",
+          "translation": "འཕྲོ་མཐུད་ལྷག་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.previousPassages",
+          "source": "Previous passages",
+          "translation": "ཧེ་མའི་ཚིག་ཚན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.nextPassages",
+          "source": "Show more",
+          "translation": "ཧེང་བཀལ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.noResultsTitle",
+          "source": "No book found",
+          "translation": "དཔེ་དེབ་མ་ཐོབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "bible.chapterLoading",
+          "source": "Loading chapter…",
+          "translation": "ལེའུ་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "session.memorizeVerse",
+          "source": "Memorise a verse",
+          "translation": "ཚིག་བཅད་ཅིག་བློ་ལུ་བཟུང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "session.masteredCount",
+          "source": "mastered",
+          "translation": "བྱང་ཆུབ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "review.due",
+          "source": "Reviews to do",
+          "translation": "འབད་དགོ་པའི་བསྐྱར་སྦྱོང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "progress.unavailable",
+          "source": "Statistics unavailable",
+          "translation": "གནས་ཚད་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "progress.masteryTitle",
+          "source": "Mastery",
+          "translation": "བྱང་ཆུབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "progress.versesMastered",
+          "source": "Mastered verses",
+          "translation": "བྱང་ཆུབ་པའི་ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "progress.inProgressSingle",
+          "source": "In progress",
+          "translation": "འབད་བའི་བསྒང་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.aboutSection",
+          "source": "About VersyFlow",
+          "translation": "VersyFlow གི་སྐོར་ལས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.allSettings",
+          "source": "All settings",
+          "translation": "སྒྲིག་སྟངས་ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.openHub",
+          "source": "Open the full settings",
+          "translation": "སྒྲིག་སྟངས་ཆ་མཉམ་ཁ་ཕྱེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.background",
+          "source": "Background",
+          "translation": "རྒྱབ་གཟུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.bgNone",
+          "source": "None",
+          "translation": "ཅི་ཡང་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.bgGradient",
+          "source": "Gradient",
+          "translation": "ཚོས་གཞི་རིམ་འགྱུར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.bgImage",
+          "source": "Image",
+          "translation": "གཟུགས་བརྙན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.hybrid",
+          "source": "Hybrid",
+          "translation": "སླ་བསྲེས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.uiFont",
+          "source": "Interface font",
+          "translation": "ལས་རིམ་གྱི་ཡིག་གཟུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.deleteAccountUnavailable",
+          "source": "Offline",
+          "translation": "ཡོངས་འབྲེལ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.backupScreen.export",
+          "source": "Export my data",
+          "translation": "ངེའི་གནས་སྡུད་ཕྱིར་འདྲེན་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.backupScreen.import",
+          "source": "Import data",
+          "translation": "གནས་སྡུད་ནང་འདྲེན་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appIconTab",
+          "source": "Icon",
+          "translation": "ངོ་རྟགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appIconSection",
+          "source": "App Icon",
+          "translation": "ལས་རིམ་གྱི་ངོ་རྟགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appIconFree",
+          "source": "Default",
+          "translation": "སྔོན་སྒྲིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appIconPremium",
+          "source": "Collection",
+          "translation": "བསྡུ་གསོག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.iconFamilies.seasonal",
+          "source": "Seasons & Celebrations",
+          "translation": "དུས་ཚིགས་དང་དུས་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.reducedTransparency",
+          "source": "Reduce transparency",
+          "translation": "དྭངས་གསལ་མར་ཕབ་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.highContrast",
+          "source": "High contrast",
+          "translation": "ཁྱད་པར་མཐོ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.reading.size",
+          "source": "Size",
+          "translation": "ཚད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.reading.lineHeight",
+          "source": "Line height",
+          "translation": "གྲལ་ཐིག་གི་མཐོ་ཚད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.reading.letterSpacing",
+          "source": "Letter spacing",
+          "translation": "ཡི་གུའི་བར་སྟོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.reading.lineLength",
+          "source": "Column width",
+          "translation": "ཀེར་ཐིག་གི་རྒྱ་ཚད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.langCount",
+          "source": "{{count}} language",
+          "translation": "སྐད་ཡིག་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.langVersionsCount",
+          "source": "{{count}} version",
+          "translation": "ཐོན་རིམ་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.translationDetail",
+          "source": "Details",
+          "translation": "ཁ་གསལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.translationChapters",
+          "source": "{{count}} chapter",
+          "translation": "ལེའུ་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.translationVerses",
+          "source": "{{count}} verse",
+          "translation": "ཚིག་བཅད་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.translationNotAvailable",
+          "source": "Stats unavailable",
+          "translation": "གནས་ཚད་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.bibleSection",
+          "source": "Bible",
+          "translation": "དམ་པའི་གསུང་རབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appSection",
+          "source": "App",
+          "translation": "ལས་རིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appearanceSection",
+          "source": "Appearance & Reading",
+          "translation": "འཆར་སྣང་དང་ལྷག་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.dataSection",
+          "source": "Data & Sync",
+          "translation": "གནས་སྡུད་དང་མཉམ་མཐུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.newFeaturesSection",
+          "source": "What's New",
+          "translation": "གསརཔ་ག་ཅི་ཡོད?",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.devSection",
+          "source": "Testing & Development",
+          "translation": "བརྟག་ཞིབ་དང་གོང་འཕེལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.navigationSection",
+          "source": "Navigation & Pages",
+          "translation": "ལམ་སྟོན་དང་ཤོག་ལེབ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.navigationBottomBar",
+          "source": "Bottom bar",
+          "translation": "འོག་གི་ཐིག་ཁྲམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.navExpPage",
+          "source": "Bible (reading)",
+          "translation": "དམ་པའི་གསུང་རབ་ (ལྷག་ནི)",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.navProgPage",
+          "source": "Stats & progress",
+          "translation": "གནས་ཚད་དང་ཡར་རྒྱས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.versions",
+          "source": "Bible versions",
+          "translation": "དམ་པའི་གསུང་རབ་ཀྱི་ཐོན་རིམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.whatsNew",
+          "source": "What's new",
+          "translation": "གསརཔ་ག་ཅི་ཡོད?",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.notificationScheduled",
+          "source": "Reminder scheduled",
+          "translation": "དྲན་བསྐུལ་གྱི་དུས་ཚོད་བཟོས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.notificationPush",
+          "source": "Local notifications",
+          "translation": "འཕྲུལ་ཆས་འདིའི་བརྡ་བསྐུལ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.notificationSchedule",
+          "source": "Schedule reminders",
+          "translation": "དྲན་བསྐུལ་གྱི་དུས་ཚོད་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.notificationCancel",
+          "source": "Cancel scheduled reminders",
+          "translation": "དུས་ཚོད་བཟོས་པའི་དྲན་བསྐུལ་ཚུ་ཆ་མེད་གཏང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.memorize",
+          "source": "Memorize",
+          "translation": "བློ་ལུ་བཟུང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.copy",
+          "source": "Copy",
+          "translation": "འདྲ་བཤུས་རྐྱབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.copied",
+          "source": "Copied",
+          "translation": "འདྲ་བཤུས་རྐྱབ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.note",
+          "source": "Note",
+          "translation": "དྲན་ཐོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.tag",
+          "source": "Tag",
+          "translation": "ངོ་རྟགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.compare",
+          "source": "Compare",
+          "translation": "ག་བསྡུར་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.favorite",
+          "source": "Favorite",
+          "translation": "དགའ་ཤོས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.highlight",
+          "source": "Highlight",
+          "translation": "མཐོང་གསལ་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.verseBar.highlightCleared",
+          "source": "Highlight removed",
+          "translation": "མཐོང་གསལ་བཏོན་བཏང་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.dataActivities",
+          "source": "My activities",
+          "translation": "ངེའི་བྱ་བ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.dataHighlights",
+          "source": "My highlights",
+          "translation": "ངེའི་མཐོང་གསལ་བཟོས་པ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.dataStats",
+          "source": "My statistics",
+          "translation": "ངེའི་གནས་ཚད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.dataReviewHistory",
+          "source": "Review history",
+          "translation": "བསྐྱར་སྦྱོང་གི་ལོ་རྒྱུས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.versionTypeBadge",
+          "source": "Version type",
+          "translation": "ཐོན་རིམ་གྱི་དབྱེ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.unknownLanguageGroup",
+          "source": "Other versions",
+          "translation": "ཐོན་རིམ་གཞན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.notInBuild",
+          "source": "Not included",
+          "translation": "གྲངས་སུ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "comparison.language",
+          "source": "Comparison language",
+          "translation": "ག་བསྡུར་གྱི་སྐད་ཡིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "family.localAnswers",
+          "source": "Answers on this device",
+          "translation": "འཕྲུལ་ཆས་འདིའི་ལན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "family.loadFailed",
+          "source": "Members unavailable",
+          "translation": "འཐུས་མི་ཚུ་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.explorePage",
+          "source": "Bible (reading)",
+          "translation": "དམ་པའི་གསུང་རབ་ (ལྷག་ནི)",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.progressPage",
+          "source": "Statistics & progress",
+          "translation": "གནས་ཚད་དང་ཡར་རྒྱས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.brandHome",
+          "source": "VersyFlow — Home",
+          "translation": "VersyFlow — ཁྱིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.newSession",
+          "source": "New session",
+          "translation": "ལས་རིམ་གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.expandRail",
+          "source": "Expand navigation",
+          "translation": "ལམ་སྟོན་རྒྱ་བསྐྱེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.collapseRail",
+          "source": "Collapse navigation",
+          "translation": "ལམ་སྟོན་བསྡུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "search.indexing",
+          "source": "Preparing search…",
+          "translation": "འཚོལ་ཞིབ་གྲ་སྒྲིག་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.status.new",
+          "source": "New",
+          "translation": "གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.status.due",
+          "source": "Due",
+          "translation": "དུས་ལུ་བབས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.status.consolidated",
+          "source": "Consolidated",
+          "translation": "བརྟན་པོ་བཟོས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.levelValue",
+          "source": "Level {{level}} / 3",
+          "translation": "གནས་རིམ་ {{level}} / 3",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.expectedWord",
+          "source": "Expected: {{word}}",
+          "translation": "རེ་བ་བསྐྱེད་མི་: {{word}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.correctCount",
+          "source": "right",
+          "translation": "བདེན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.wrongCount",
+          "source": "to review",
+          "translation": "བསྐྱར་སྦྱོང་འབད་དགོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.retry",
+          "source": "Try again",
+          "translation": "ལོག་འབད་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.referenceRight",
+          "source": "Reference correct",
+          "translation": "ལུང་ཚིག་གི་གནས་ས་འགྲིགས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.referenceWrong",
+          "source": "Reference wrong",
+          "translation": "ལུང་ཚིག་གི་གནས་ས་འཛོལ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notifications.loading",
+          "source": "Loading notifications…",
+          "translation": "བརྡ་བསྐུལ་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "profile.changePhoto",
+          "source": "Change profile photo",
+          "translation": "གསལ་བཤད་ཀྱི་པར་སོར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "profile.slogan",
+          "source": "Your slogan",
+          "translation": "ཁྱོད་ཀྱི་འབོད་ཚིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "profile.statsUnavailable",
+          "source": "Statistics unavailable",
+          "translation": "གནས་ཚད་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "auth.identify",
+          "source": "Who are you?",
+          "translation": "ཁྱོད་ག་ཨིན་ན?",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "auth.ready",
+          "source": "You're identified",
+          "translation": "ཁྱོད་ཀྱི་ངོ་རྟགས་ཤེས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "collections.loadingFavorites",
+          "source": "Loading favorites…",
+          "translation": "དགའ་ཤོས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "achievements.loading",
+          "source": "Loading achievements…",
+          "translation": "གྲུབ་འབྲས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "achievements.noneYet",
+          "source": "No achievements yet",
+          "translation": "གྲུབ་འབྲས་ད་ལྟོ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "analytics.reload",
+          "source": "Refresh",
+          "translation": "ཡང་བསྐྱར་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "memory.methodCards",
+          "source": "Cards",
+          "translation": "ཤོག་བྱང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "memory.methodWriting",
+          "source": "Writing",
+          "translation": "བྲི་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "memory.noVerseChosen",
+          "source": "No verse selected",
+          "translation": "ཚིག་བཅད་མ་གདམ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "memory.chooseVerse",
+          "source": "Pick a verse",
+          "translation": "ཚིག་བཅད་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "memory.restartReveal",
+          "source": "Start over",
+          "translation": "འགོ་ལས་ལོག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "history.lastKnown",
+          "source": "Last known",
+          "translation": "མཐའ་མར་ཤེས་ཡོད་མི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "history.emptyTitle",
+          "source": "No reviews recorded",
+          "translation": "བསྐྱར་སྦྱོང་ཐོ་བཀོད་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "history.totalReviews",
+          "source": "Recorded reviews",
+          "translation": "ཐོ་བཀོད་ཡོད་པའི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "history.sessionsCount",
+          "source": "Sessions",
+          "translation": "ལས་རིམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "history.filterByVerse",
+          "source": "Filter by verse",
+          "translation": "ཚིག་བཅད་ལྟར་བཙག་འཐུ་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "history.allVerses",
+          "source": "All verses",
+          "translation": "ཚིག་བཅད་ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "dock.family",
+          "source": "Family",
+          "translation": "བཟའ་ཚང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "dock.versions",
+          "source": "Versions",
+          "translation": "ཐོན་རིམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.collapse",
+          "source": "Collapse",
+          "translation": "བསྡུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.expand",
+          "source": "Expand",
+          "translation": "རྒྱ་བསྐྱེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.chooseExercise",
+          "source": "Choose an exercise",
+          "translation": "སྦྱོང་བརྡར་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.suggested",
+          "source": "Suggested exercise",
+          "translation": "བསམ་འཆར་བཀོད་པའི་སྦྱོང་བརྡར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.mode_reveal",
+          "source": "Reveal",
+          "translation": "སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.mode_mask",
+          "source": "Hide",
+          "translation": "སྦ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.mode_cards",
+          "source": "Cards",
+          "translation": "ཤོག་བྱང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.mode_write",
+          "source": "Write",
+          "translation": "བྲི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.hideText",
+          "source": "Hide text",
+          "translation": "ཡི་གུ་སྦ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.showText",
+          "source": "Show text",
+          "translation": "ཡི་གུ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.finishPractice",
+          "source": "Finish practice",
+          "translation": "སྦྱོང་བརྡར་མཇུག་བསྡུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "journey.textLoading",
+          "source": "Reading the text…",
+          "translation": "ཡི་གུ་ལྷག་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "loading.reader",
+          "source": "Loading the text…",
+          "translation": "ཡི་གུ་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "loading.exercise",
+          "source": "Preparing the exercise…",
+          "translation": "སྦྱོང་བརྡར་གྲ་སྒྲིག་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "loading.workspace",
+          "source": "Loading the verse…",
+          "translation": "ཚིག་བཅད་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "loading.list",
+          "source": "Loading the list…",
+          "translation": "ཐོ་ཡིག་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "loading.dashboard",
+          "source": "Loading the numbers…",
+          "translation": "ཨང་གྲངས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "loading.form",
+          "source": "Loading the screen…",
+          "translation": "གསལ་གཞི་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.chooseTheme",
+          "source": "Choose this theme",
+          "translation": "བརྗོད་དོན་འདི་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.shareTitle",
+          "source": "Share your journey",
+          "translation": "ཁྱོད་ཀྱི་འགྲུལ་ལམ་བརྗེ་སོར་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.createAccount",
+          "source": "Create my account",
+          "translation": "ངེའི་རྩིས་ཁྲ་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.signIn",
+          "source": "Sign in",
+          "translation": "ནང་འཛུལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.signInTitle",
+          "source": "Welcome back",
+          "translation": "ལོག་བྱོན་པར་ལེགས་སོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.signUpTitle",
+          "source": "Let’s begin together",
+          "translation": "མཉམ་ཅིག་འགོ་བཙུགས་གེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.password",
+          "source": "Password",
+          "translation": "གསང་ཚིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.step",
+          "source": "YOUR JOURNEY",
+          "translation": "ཁྱོད་ཀྱི་འགྲུལ་ལམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.ready",
+          "source": "ALL SET",
+          "translation": "གྲ་སྒྲིག་ཆ་མཉམ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.familyTitle",
+          "source": "Grow together",
+          "translation": "མཉམ་ཅིག་ཡར་རྒྱས་གཏང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.profileTitle",
+          "source": "Your space, your story",
+          "translation": "ཁྱོད་ཀྱི་ས་སྒོ། ཁྱོད་ཀྱི་ལོ་རྒྱུས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.colorsTitle",
+          "source": "Choose your colors",
+          "translation": "ཁྱོད་ཀྱི་ཚོས་གཞི་ཚུ་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.enter",
+          "source": "Enter my space",
+          "translation": "ངེའི་ས་སྒོ་ནང་འཛུལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "errorBoundary.title",
+          "source": "Something went wrong",
+          "translation": "འཛོལ་བ་ཅིག་བྱུང་ཡི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "errorBoundary.retry",
+          "source": "Try again",
+          "translation": "ལོག་འབད་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "errorBoundary.home",
+          "source": "Home",
+          "translation": "ཁྱིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.memoryTitle",
+          "source": "Understand your memory",
+          "translation": "ཁྱོད་ཀྱི་དྲན་ཤེས་ཧ་གོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.memoryVerse",
+          "source": "Verse analysed",
+          "translation": "དབྱེ་ཞིབ་འབད་པའི་ཚིག་བཅད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.memoryToday",
+          "source": "Today",
+          "translation": "ད་རིས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.memoryReview",
+          "source": "Recorded review",
+          "translation": "ཐོ་བཀོད་ཡོད་པའི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.views",
+          "source": "Explore progress",
+          "translation": "ཡར་རྒྱས་ཞིབ་འཚོལ་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.viewMemory",
+          "source": "Memory",
+          "translation": "དྲན་ཤེས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.viewActivity",
+          "source": "Activity",
+          "translation": "བྱ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.viewLibrary",
+          "source": "Collection",
+          "translation": "བསྡུ་གསོག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.activityViews",
+          "source": "Activity view",
+          "translation": "བྱ་བའི་མཐོང་སྣང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.activeDays",
+          "source": "active days",
+          "translation": "བྱ་བ་འབད་པའི་ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.again",
+          "source": "Again",
+          "translation": "ལོག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.areaSubtitle",
+          "source": "Over the last {{days}} days",
+          "translation": "ཧེ་མའི་ཉིནམ་ {{days}} ནང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.areaTitle",
+          "source": "Reviews per day",
+          "translation": "ཉིནམ་རེའི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.axisBreadth",
+          "source": "Breadth",
+          "translation": "རྒྱ་ཚད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.axisConsistency",
+          "source": "Consistency",
+          "translation": "རྒྱུན་མཐུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.axisEase",
+          "source": "Ease",
+          "translation": "འཇམ་ཏོང་ཏོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.axisMastery",
+          "source": "Mastery",
+          "translation": "བྱང་ཆུབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.axisStreak",
+          "source": "Streak",
+          "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.axisVolume",
+          "source": "Volume",
+          "translation": "མང་ཉུང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardConsistency",
+          "source": "Consistency",
+          "translation": "རྒྱུན་མཐུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardEase",
+          "source": "Ease",
+          "translation": "འཇམ་ཏོང་ཏོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardMastery",
+          "source": "Mastery",
+          "translation": "བྱང་ཆུབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardReviewsUnit",
+          "source": "rev.",
+          "translation": "བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardSameAsYesterday",
+          "source": "Same as yesterday",
+          "translation": "ཁ་རྩང་དང་འདྲ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardStreak",
+          "source": "Streak",
+          "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardStreakHint",
+          "source": "Consecutive days",
+          "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardStreakRing",
+          "source": "of 30 d",
+          "translation": "ཉིནམ་ 30 ནང་ལས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardToday",
+          "source": "Reviews today",
+          "translation": "ད་རིས་ཀྱི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardWeek",
+          "source": "This week",
+          "translation": "བདུན་ཕྲག་འདི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.daysShort",
+          "source": "d",
+          "translation": "ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.easy",
+          "source": "Easy",
+          "translation": "འཇམ་ཏོང་ཏོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.good",
+          "source": "Good",
+          "translation": "ལེགས་ཤོམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.hard",
+          "source": "Hard",
+          "translation": "ལཱ་ཁག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.inProgress",
+          "source": "In progress",
+          "translation": "འབད་བའི་བསྒང་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.inactiveDays",
+          "source": "days without review",
+          "translation": "བསྐྱར་སྦྱོང་མ་འབད་བའི་ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.lastWeekShort",
+          "source": "Previous",
+          "translation": "ཧེ་མམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.loading",
+          "source": "Building charts…",
+          "translation": "གནས་ཚད་ཀྱི་པར་རིས་བཟོ་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.mastered",
+          "source": "Mastered",
+          "translation": "བྱང་ཆུབ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.masteredShort",
+          "source": "mastered",
+          "translation": "བྱང་ཆུབ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.new",
+          "source": "New",
+          "translation": "གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.noComparison",
+          "source": "No comparison",
+          "translation": "ག་བསྡུར་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.noReviews",
+          "source": "No reviews recorded",
+          "translation": "བསྐྱར་སྦྱོང་ཐོ་བཀོད་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.statusTitle",
+          "source": "Verses by status",
+          "translation": "གནས་སྟངས་ལྟར་གྱི་ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.streakSubtitle",
+          "source": "Each dot is one day",
+          "translation": "ཚག་རེ་རེ་ཉིནམ་རེ་ཨིན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.thisWeekShort",
+          "source": "This wk",
+          "translation": "བདུན་ཕྲག་འདི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.totalReviews",
+          "source": "Reviews",
+          "translation": "བསྐྱར་སྦྱོང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.verses",
+          "source": "verses",
+          "translation": "ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.weekdayTitle",
+          "source": "Activity by day",
+          "translation": "ཉིནམ་ལྟར་གྱི་བྱ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.familyTitle",
+          "source": "Family · demo",
+          "translation": "བཟའ་ཚང་ · དཔེ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.familyKicker",
+          "source": "Demo space",
+          "translation": "དཔེ་སྟོན་གྱི་ས་སྒོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.familyParent",
+          "source": "parent",
+          "translation": "ཕམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.familyChild",
+          "source": "child",
+          "translation": "ཨ་ལོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.familyActivity",
+          "source": "Test activity",
+          "translation": "བྱ་བ་བརྟག་ཞིབ་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.familyChallenge",
+          "source": "Test challenge",
+          "translation": "གདོང་ལེན་བརྟག་ཞིབ་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.familyResetChallenge",
+          "source": "Reset challenge",
+          "translation": "གདོང་ལེན་ལོག་སྒྲིག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.enter",
+          "source": "View demo",
+          "translation": "དཔེ་སྟོན་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.exit",
+          "source": "Exit demo",
+          "translation": "དཔེ་སྟོན་ལས་ཕྱིར་ཐོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.enterLongPreview",
+          "source": "Simulate 6 months",
+          "translation": "ཟླཝ་ 6 གི་དཔེ་སྟོན་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.badge",
+          "source": "Demo",
+          "translation": "དཔེ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.panelTitle",
+          "source": "Demo mode",
+          "translation": "དཔེ་སྟོན་གྱི་ཐབས་ལམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.statStorage",
+          "source": "Demo storage",
+          "translation": "དཔེ་སྟོན་གནས་སྡུད་བསག་ས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.startedAt",
+          "source": "Demo started on {{date}}.",
+          "translation": "དཔེ་སྟོན་ {{date}} ལུ་འགོ་བཙུགས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.startedUnknown",
+          "source": "Start date unknown.",
+          "translation": "འགོ་བཙུགས་པའི་ཚེས་གྲངས་མི་ཤེས་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.reset",
+          "source": "Reset demo",
+          "translation": "དཔེ་སྟོན་ལོག་སྒྲིག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.resetting",
+          "source": "Resetting…",
+          "translation": "ལོག་སྒྲིག་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.entering",
+          "source": "Opening…",
+          "translation": "ཁ་ཕྱེ་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "weeklyReminders.title",
+          "source": "Weekly schedule",
+          "translation": "བདུན་ཕྲག་གི་ལས་རིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "weeklyReminders.memorization",
+          "source": "Bible memorization",
+          "translation": "དམ་པའི་གསུང་རབ་བློ་ལུ་བཟུང་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "weeklyReminders.days",
+          "source": "Days",
+          "translation": "ཉིནམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "weeklyReminders.time",
+          "source": "Time",
+          "translation": "དུས་ཚོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "weeklyReminders.save",
+          "source": "Save schedule",
+          "translation": "ལས་རིམ་བསྲུང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "weeklyReminders.working",
+          "source": "Saving…",
+          "translation": "བསྲུང་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.created",
+          "source": "Memorization added",
+          "translation": "བློ་ལུ་བཟུང་ནི་ཁ་སྐོང་འབད་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.createdCount",
+          "source": "{{count}} added",
+          "translation": "{{count}} ཁ་སྐོང་འབད་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.dueCount",
+          "source": "{{count}} due",
+          "translation": "{{count}} དུས་ལུ་བབས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.timeline",
+          "source": "Activity for this day",
+          "translation": "ཉིནམ་འདིའི་བྱ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.reviewed",
+          "source": "Last review",
+          "translation": "མཇུག་གི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.added",
+          "source": "Added to memorization",
+          "translation": "བློ་ལུ་བཟུང་ནི་ནང་ཁ་སྐོང་འབད་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.reviewedCount",
+          "source": "{{count}} review(s)",
+          "translation": "བསྐྱར་སྦྱོང་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.reviewRated",
+          "source": "Review rated “{{rating}}”",
+          "translation": "བསྐྱར་སྦྱོང་གི་སྐུགས་ “{{rating}}”",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.historyTitle",
+          "source": "Recent history",
+          "translation": "ཉེ་བའི་ལོ་རྒྱུས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.emptyHistory",
+          "source": "No review recorded yet.",
+          "translation": "ད་ལྟོ་བསྐྱར་སྦྱོང་ཐོ་བཀོད་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.openHistory",
+          "source": "Open full history",
+          "translation": "ལོ་རྒྱུས་ཆ་མཉམ་ཁ་ཕྱེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.unknownVerse",
+          "source": "Verse",
+          "translation": "ཚིག་བཅད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "reviewCalendar.legacyShort",
+          "source": "Last known review",
+          "translation": "མཐའ་མར་ཤེས་པའི་བསྐྱར་སྦྱོང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassPreset_net",
+          "source": "Clear",
+          "translation": "བསལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassPreset_equilibre",
+          "source": "Balanced",
+          "translation": "དོ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassPreset_doux",
+          "source": "Soft",
+          "translation": "འཇམ་པོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassPreset_opaque",
+          "source": "Opaque",
+          "translation": "མཐོང་མ་ཚུགསཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassCustom",
+          "source": "Custom",
+          "translation": "རང་སྒྲིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassField_bgBlur",
+          "source": "Image blur",
+          "translation": "པར་གྱི་རབ་རིབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassField_veilAlpha",
+          "source": "Veil",
+          "translation": "ཁེབས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.transparent",
+          "source": "Transparent",
+          "translation": "དྭངས་གསལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.opaque",
+          "source": "Opaque",
+          "translation": "མཐོང་མ་ཚུགསཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassLowReadability",
+          "source": "Reduced readability",
+          "translation": "ལྷག་ནིའི་གསལ་ཆ་ཉུང་སུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.resetText",
+          "source": "Reset text",
+          "translation": "ཡི་གུ་ལོག་སྒྲིག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.themeFont",
+          "source": "Theme font",
+          "translation": "བརྗོད་དོན་གྱི་ཡིག་གཟུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.currentFont",
+          "source": "Current font: {{font}}",
+          "translation": "ད་ལྟོའི་ཡིག་གཟུགས་: {{font}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.liveReading",
+          "source": "Reading preview",
+          "translation": "ལྷག་ནིའི་སྔོན་ལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.button",
+          "source": "Button",
+          "translation": "ཨེབ་རྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.activeTab",
+          "source": "Active tab",
+          "translation": "ད་ལྟོའི་ཤོག་བྱང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.progressRing",
+          "source": "Progress ring",
+          "translation": "ཡར་རྒྱས་ཀྱི་སྒོར་ཐིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.imageUnavailable",
+          "source": "Image unavailable",
+          "translation": "པར་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.background",
+          "source": "Background",
+          "translation": "རྒྱབ་གཟུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.text",
+          "source": "Text",
+          "translation": "ཡི་གུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glass",
+          "source": "Glass",
+          "translation": "ཤེལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.preview",
+          "source": "Preview",
+          "translation": "སྔོན་ལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.reset",
+          "source": "Reset",
+          "translation": "ལོག་སྒྲིག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.all",
+          "source": "All",
+          "translation": "ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.categories",
+          "source": "Categories",
+          "translation": "དབྱེ་ཁག་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_foi-victoire",
+          "source": "Faith & Victory",
+          "translation": "དད་པ་དང་རྒྱལ་ཁ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_architecture-sacree",
+          "source": "Sacred Architecture",
+          "translation": "དམ་པའི་བཟོ་བཀོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_photos-nature",
+          "source": "Photos · Nature",
+          "translation": "པར་ · རང་བཞིན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_photos-vie",
+          "source": "Photos · Life & Leisure",
+          "translation": "པར་ · མི་ཚེ་དང་སྤྲོ་གསེང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_esprit",
+          "source": "Spirit",
+          "translation": "ཐུགས་ཉིད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_evenements",
+          "source": "Events",
+          "translation": "ལས་རིམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_villes",
+          "source": "Cities",
+          "translation": "གྲོང་ཁྱེར་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_natures",
+          "source": "Nature",
+          "translation": "རང་བཞིན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_sagesse",
+          "source": "Wisdom",
+          "translation": "ཤེས་རབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_fraternite",
+          "source": "Fellowship",
+          "translation": "འགྲོགས་འབྲེལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_lumieres",
+          "source": "Light",
+          "translation": "འོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_objets",
+          "source": "Objects",
+          "translation": "དངོས་པོ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_chemins",
+          "source": "Paths",
+          "translation": "ལམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.cat_saisons",
+          "source": "Seasons",
+          "translation": "དུས་ཚིགས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.fontsLoading",
+          "source": "Loading fonts…",
+          "translation": "ཡིག་གཟུགས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.analytics",
+          "source": "Detailed statistics",
+          "translation": "གནས་ཚད་ཀྱི་ཁ་གསལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.progress",
+          "source": "Progress",
+          "translation": "ཡར་རྒྱས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.chooseLearner",
+          "source": "Choose who is learning",
+          "translation": "ལྷབ་མི་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.multipleLearners",
+          "source": "Multiple learners",
+          "translation": "སློབ་ཕྲུག་ལེ་ཤ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.reviewHint",
+          "source": "Review queue",
+          "translation": "བསྐྱར་སྦྱོང་གི་གྲལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.backupHint",
+          "source": "Export or import",
+          "translation": "ཕྱིར་འདྲེན་ཡང་ན་ནང་འདྲེན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.historyHint",
+          "source": "Past reviews",
+          "translation": "ཧེ་མའི་བསྐྱར་སྦྱོང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.collectionsHint",
+          "source": "Organize your verses",
+          "translation": "ཁྱོད་ཀྱི་ཚིག་བཅད་ཚུ་གོ་རིམ་སྒྲིགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.themeHint",
+          "source": "Light, dark and accent",
+          "translation": "འོད། གནགཔོ། ཚོས་གཞི་གཙོ་བོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.sessionHint",
+          "source": "Goal and duration",
+          "translation": "དམིགས་གཏད་དང་དུས་ཡུན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.remindersHint",
+          "source": "Times and frequency",
+          "translation": "དུས་ཚོད་དང་ཐེངས་གྲངས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.danger",
+          "source": "Danger zone",
+          "translation": "ཉེན་ཁའི་ས་སྒོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsHub.localBackup",
+          "source": "Local backup",
+          "translation": "འཕྲུལ་ཆས་འདིའི་རྒྱབ་ཐག་འདྲ་བཤུས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.tabNotStarted",
+          "source": "Not started",
+          "translation": "འགོ་མ་བཙུགས་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.localRecordInProgress",
+          "source": "Verse being memorized",
+          "translation": "བློ་ལུ་བཟུང་བའི་བསྒང་གི་ཚིག་བཅད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.localRecordMastered",
+          "source": "Mastered verse",
+          "translation": "བྱང་ཆུབ་པའི་ཚིག་བཅད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.formSelected",
+          "source": "Selected",
+          "translation": "གདམ་ཁ་རྐྱབ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.formSelect",
+          "source": "Select",
+          "translation": "གདམ་ཁ་རྐྱབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.localSessionLabel",
+          "source": "On this device",
+          "translation": "འཕྲུལ་ཆས་འདི་ནང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.unnamedMember",
+          "source": "Unnamed member",
+          "translation": "མིང་མེད་པའི་འཐུས་མི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconLabel",
+          "source": "Icon",
+          "translation": "ངོ་རྟགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconUsers",
+          "source": "Family",
+          "translation": "བཟའ་ཚང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconHome",
+          "source": "Home",
+          "translation": "ཁྱིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconStar",
+          "source": "Star",
+          "translation": "སྐར་མ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconHeart",
+          "source": "Heart",
+          "translation": "སྙིང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconLeaf",
+          "source": "Leaf",
+          "translation": "འདབ་མ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconSun",
+          "source": "Sun",
+          "translation": "ཉིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconMoon",
+          "source": "Moon",
+          "translation": "ཟླཝ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconFire",
+          "source": "Flame",
+          "translation": "མེ་ལྕེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconBook",
+          "source": "Book",
+          "translation": "དཔེ་དེབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noChallengeForMemberTitle",
+          "source": "No active challenge",
+          "translation": "ད་ལྟོ་གདོང་ལེན་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.entriesCount",
+          "source": "{{count}} entrie(s)",
+          "translation": "ཐོ་བཀོད་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.rankingLabel",
+          "source": "Rank and points",
+          "translation": "གོ་གནས་དང་སྐུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.overview",
+          "source": "Overview",
+          "translation": "སྤྱིར་བཏང་མཐོང་སྣང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sections",
+          "source": "Family sections",
+          "translation": "བཟའ་ཚང་གི་ཚན་པ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.leader",
+          "source": "leading",
+          "translation": "མདུན་ལུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.change",
+          "source": "Change",
+          "translation": "སོར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.runningChallenge",
+          "source": "Challenge in progress",
+          "translation": "གདོང་ལེན་འབད་བའི་བསྒང་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.seeAll",
+          "source": "See all",
+          "translation": "ཆ་མཉམ་བལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.recentFamilies",
+          "source": "Recent families",
+          "translation": "ཉེ་བའི་བཟའ་ཚང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.whoMemorizes",
+          "source": "Who is memorising?",
+          "translation": "ག་གིས་བློ་ལུ་བཟུང་དོ?",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.membersCount",
+          "source": "{{count}} members",
+          "translation": "འཐུས་མི་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noLocalProfile",
+          "source": "No profile on this device",
+          "translation": "འཕྲུལ་ཆས་འདི་ནང་གསལ་བཤད་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.createProfile",
+          "source": "Create a profile",
+          "translation": "གསལ་བཤད་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.myProfiles",
+          "source": "Profiles on this device",
+          "translation": "འཕྲུལ་ཆས་འདི་ནང་གི་གསལ་བཤད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noAlias",
+          "source": "No alias yet",
+          "translation": "མིང་གཞན་ད་ལྟོ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.activeProfile",
+          "source": "Active",
+          "translation": "ཤུགས་ལྡན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.otherMembers",
+          "source": "Other family members",
+          "translation": "བཟའ་ཚང་གི་འཐུས་མི་གཞན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reviewedAgo",
+          "source": "Reviewed · {{when}}",
+          "translation": "བསྐྱར་སྦྱོང་འབད་ཡོད་ · {{when}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.notYetReviewed",
+          "source": "Not reviewed yet",
+          "translation": "ད་ལྟོ་བསྐྱར་སྦྱོང་མ་འབད་བས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.readOnly",
+          "source": "Read only",
+          "translation": "ལྷག་ནི་ཙམ་ཅིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.addMember",
+          "source": "Add a member",
+          "translation": "འཐུས་མི་ཅིག་ཁ་སྐོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.activityFilter",
+          "source": "Filter activity",
+          "translation": "བྱ་བ་བཙག་འཐུ་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.activityTitle",
+          "source": "Activity",
+          "translation": "བྱ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.advance",
+          "source": "Advance by one",
+          "translation": "གོམ་པ་གཅིག་གདོང་ཁར་སྤོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.aliasLabel",
+          "source": "My role (alias)",
+          "translation": "ངེའི་འགན་ཁུར་ (མིང་གཞན)",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.all",
+          "source": "All",
+          "translation": "ཆ་མཉམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.allUpToDate",
+          "source": "Everything is up to date",
+          "translation": "ཆ་མཉམ་དུས་མཐུན་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.backToFamily",
+          "source": "Back to the family",
+          "translation": "བཟའ་ཚང་ལུ་ལོག་འགྱོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.badges",
+          "source": "Badges",
+          "translation": "རྟགས་མ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.behind",
+          "source": "Behind",
+          "translation": "རྒྱབ་ཁར་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.bonusPoints",
+          "source": "+50 bonus pts",
+          "translation": "ཁ་སྐོང་སྐུགས་ +50",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.cardsKnown",
+          "source": "Cards known",
+          "translation": "ཤེས་པའི་ཤོག་བྱང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengeDetailTitle",
+          "source": "Challenge",
+          "translation": "གདོང་ལེན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengeDone",
+          "source": "Completed",
+          "translation": "མཇུག་བསྡུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengeKind",
+          "source": "Challenge type",
+          "translation": "གདོང་ལེན་གྱི་དབྱེ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengeNotFound",
+          "source": "Challenge not found",
+          "translation": "གདོང་ལེན་མ་ཐོབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengeSuccess",
+          "source": "Challenge complete!",
+          "translation": "གདོང་ལེན་མཇུག་བསྡུ་ཡོད!",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengeTabs",
+          "source": "Challenge filters",
+          "translation": "གདོང་ལེན་གྱི་བཙག་འཐུ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengeTitleLabel",
+          "source": "Challenge title",
+          "translation": "གདོང་ལེན་གྱི་མགོ་མིང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengesInCommon",
+          "source": "Shared challenges",
+          "translation": "མཉམ་རུབ་གདོང་ལེན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengesTitle",
+          "source": "Team challenges",
+          "translation": "སྡེ་ཚན་གྱི་གདོང་ལེན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.colorLabel",
+          "source": "Colour",
+          "translation": "ཚོས་གཞི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.continueAddProfile",
+          "source": "Continue · add my profile",
+          "translation": "འཕྲོ་མཐུད་ · ངེའི་གསལ་བཤད་ཁ་སྐོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.createChallenge",
+          "source": "Create a challenge",
+          "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.createFamilyCta",
+          "source": "Create my family",
+          "translation": "ངེའི་བཟའ་ཚང་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.createTitle",
+          "source": "Create my family",
+          "translation": "ངེའི་བཟའ་ཚང་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.currentColor",
+          "source": "Current colour",
+          "translation": "ད་ལྟོའི་ཚོས་གཞི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.dangerZone",
+          "source": "Sensitive area",
+          "translation": "དྲནམ་བཏོན་དགོ་པའི་ས་སྒོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.dataSettings",
+          "source": "Data",
+          "translation": "གནས་སྡུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.daysAgo",
+          "source": "{{count}} d ago",
+          "translation": "ཉིནམ་ {{count}} གི་ཧེ་མ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.daysLeft",
+          "source": "D-{{days}}",
+          "translation": "ཉིནམ་ {{days}} ལྷག་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.daysShort",
+          "source": "{{count}} d",
+          "translation": "ཉིནམ་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.duration",
+          "source": "Duration",
+          "translation": "དུས་ཡུན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.durationLabel",
+          "source": "Duration",
+          "translation": "དུས་ཡུན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.eachOwnDevice",
+          "source": "Everyone on their own device",
+          "translation": "རེ་རེ་རང་གི་འཕྲུལ་ཆས་ནང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.earnChallenge",
+          "source": "Challenge completed",
+          "translation": "གདོང་ལེན་མཇུག་བསྡུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.earnPassage",
+          "source": "Passage completed",
+          "translation": "ཚིག་ཚན་མཇུག་བསྡུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.earnReview",
+          "source": "FSRS review completed",
+          "translation": "FSRS བསྐྱར་སྦྱོང་མཇུག་བསྡུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.earnStep",
+          "source": "Journey step completed",
+          "translation": "འགྲུལ་ལམ་གྱི་གོ་རིམ་མཇུག་བསྡུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.earnStreak",
+          "source": "Streak day",
+          "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.familyNameLabel",
+          "source": "Name",
+          "translation": "མིང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.familySection",
+          "source": "Family",
+          "translation": "བཟའ་ཚང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.familySession",
+          "source": "Family session",
+          "translation": "བཟའ་ཚང་གི་ལས་རིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.familySettingsTitle",
+          "source": "Family settings",
+          "translation": "བཟའ་ཚང་གི་སྒྲིག་སྟངས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.finishSession",
+          "source": "End the session",
+          "translation": "ལས་རིམ་མཇུག་བསྡུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.firstName",
+          "source": "First name",
+          "translation": "མིང་དང་པ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.fromChallenges",
+          "source": "Challenges",
+          "translation": "གདོང་ལེན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.hoursAgo",
+          "source": "{{count}} h ago",
+          "translation": "ཆུ་ཚོད་ {{count}} ཀྱི་ཧེ་མ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.howToEarn",
+          "source": "How to earn points",
+          "translation": "སྐུགས་ག་དེ་སྦེ་འཐོབ་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.invite",
+          "source": "Invite",
+          "translation": "མགྲོན་འབོད་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.invited",
+          "source": "Invited",
+          "translation": "མགྲོན་འབོད་འབད་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.justNow",
+          "source": "just now",
+          "translation": "ད་ལྟོ་རང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.kindCollectif",
+          "source": "Shared goal",
+          "translation": "མཉམ་རུབ་ཀྱི་དམིགས་གཏད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.kindCollectifDesc",
+          "source": "Reach a total together",
+          "translation": "བསྡོམས་གྲངས་ཅིག་ལུ་མཉམ་ཅིག་ལྷོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.kindPassage",
+          "source": "Shared passage",
+          "translation": "མཉམ་རུབ་ཀྱི་ཚིག་ཚན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.kindSerie",
+          "source": "Team streak",
+          "translation": "སྡེ་ཚན་གྱི་འཕྲོ་མཐུད་ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.kindSerieDesc",
+          "source": "No missed day",
+          "translation": "ཉིནམ་གཅིག་ཡང་མ་ཆདཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.known",
+          "source": "Knew it",
+          "translation": "ཤེས་ཅི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.lastSync",
+          "source": "Last sync",
+          "translation": "མཇུག་གི་མཉམ་མཐུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.later",
+          "source": "Later",
+          "translation": "ཤུལ་ལས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.launchChallenge",
+          "source": "Start the challenge",
+          "translation": "གདོང་ལེན་འགོ་བཙུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.launchNewChallenge",
+          "source": "Start a new challenge",
+          "translation": "གདོང་ལེན་གསརཔ་ཅིག་འགོ་བཙུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.leaderboardTitle",
+          "source": "Leaderboard",
+          "translation": "སྐུགས་ཀྱི་གོ་རིམ་ཐོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.leaveFamily",
+          "source": "Leave the family",
+          "translation": "བཟའ་ཚང་ནང་ལས་འཐོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.levelLabel",
+          "source": "LEVEL {{level}}",
+          "translation": "གནས་རིམ་ {{level}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.levels",
+          "source": "Levels",
+          "translation": "གནས་རིམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.linkedDevices",
+          "source": "Linked devices",
+          "translation": "མཐུད་ཡོད་པའི་འཕྲུལ་ཆས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.live",
+          "source": "Live",
+          "translation": "ཐད་ཀར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.liveTitle",
+          "source": "Live session",
+          "translation": "ཐད་ཀར་གྱི་ལས་རིམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.manageMembers",
+          "source": "Manage members",
+          "translation": "འཐུས་མི་ཚུ་འཛིན་སྐྱོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.markDone",
+          "source": "Mark as completed",
+          "translation": "མཇུག་བསྡུ་ཡོད་ཟེར་རྟགས་བཀལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.mastered",
+          "source": "Mastered",
+          "translation": "བྱང་ཆུབ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.memberTitle",
+          "source": "Member",
+          "translation": "འཐུས་མི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.members",
+          "source": "Members",
+          "translation": "འཐུས་མི་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.membersDoneShort",
+          "source": "Finished",
+          "translation": "རྫོགས་སོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.minutesAgo",
+          "source": "{{count}} min ago",
+          "translation": "སྐར་མ་ {{count}} གི་ཧེ་མ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.modeFlashcard",
+          "source": "Flashcard",
+          "translation": "དྲན་ཤོག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.modeLabel",
+          "source": "Session type",
+          "translation": "ལས་རིམ་གྱི་དབྱེ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.modeMasking",
+          "source": "Masking",
+          "translation": "སྦ་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.modeWriting",
+          "source": "Writing",
+          "translation": "བྲི་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.myCard",
+          "source": "My card",
+          "translation": "ངེའི་ཤོག་བྱང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.myProfileTitle",
+          "source": "My profile",
+          "translation": "ངེའི་གསལ་བཤད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.nameLabel",
+          "source": "Family name",
+          "translation": "བཟའ་ཚང་གི་མིང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.namePlaceholder",
+          "source": "Star Family",
+          "translation": "སྐར་མའི་བཟའ་ཚང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.neverSynced",
+          "source": "Never synced",
+          "translation": "མཉམ་མཐུད་རྩ་ལས་མ་འབད་བས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.newChallengeTitle",
+          "source": "Create a challenge",
+          "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.newSession",
+          "source": "New session",
+          "translation": "ལས་རིམ་གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.nextTier",
+          "source": "Next tier: {{points}}",
+          "translation": "ཤུལ་མའི་གནས་རིམ་: {{points}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noActivity",
+          "source": "No activity yet",
+          "translation": "ད་ལྟོ་བྱ་བ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noChallenges",
+          "source": "No challenge in this tab",
+          "translation": "ཤོག་བྱང་འདི་ནང་གདོང་ལེན་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.chooseFamily",
+          "source": "Choose a family",
+          "translation": "བཟའ་ཚང་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noMembers",
+          "source": "No members yet",
+          "translation": "ད་ལྟོ་འཐུས་མི་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.notInvited",
+          "source": "Not invited",
+          "translation": "མགྲོན་འབོད་མ་འབད་བས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.notKnown",
+          "source": "Missed it",
+          "translation": "མ་དྲན་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.notMeasured",
+          "source": "not measured",
+          "translation": "ཚད་མ་འཇལ་བས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.notSyncedYet",
+          "source": "Not synced yet",
+          "translation": "ད་ལྟོ་མཉམ་མཐུད་མ་འབད་བས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.offline",
+          "source": "Offline",
+          "translation": "ཡོངས་འབྲེལ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.onlineReady",
+          "source": "Online · ready",
+          "translation": "ཡོངས་འབྲེལ་ཡོད་ · གྲ་སྒྲིག་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.openSession",
+          "source": "Open the session",
+          "translation": "ལས་རིམ་ཁ་ཕྱེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.participantsCount",
+          "source": "{{count}} participants",
+          "translation": "བཅའ་མར་གཏོགས་མི་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.participantsLabel",
+          "source": "Participants",
+          "translation": "བཅའ་མར་གཏོགས་མི་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.participantsShort",
+          "source": "participants",
+          "translation": "བཅའ་མར་གཏོགས་མི་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.passageFallback",
+          "source": "Free passage",
+          "translation": "རང་གདམ་གྱི་ཚིག་ཚན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.passageLabel",
+          "source": "Passage",
+          "translation": "ཚིག་ཚན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.passages",
+          "source": "Passages",
+          "translation": "ཚིག་ཚན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pendingChanges",
+          "source": "changes",
+          "translation": "བསྒྱུར་བཅོས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pendingDevices",
+          "source": "devices",
+          "translation": "འཕྲུལ་ཆས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pendingUpload",
+          "source": "Waiting to upload",
+          "translation": "ཡར་བཙུགས་ཀྱི་སྒུག་དོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.periodAll",
+          "source": "Since the beginning",
+          "translation": "འགོ་ལས་རང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.periodLabel",
+          "source": "Period",
+          "translation": "དུས་ཡུན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.periodMonth",
+          "source": "Month",
+          "translation": "ཟླཝ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.periodWeek",
+          "source": "Week",
+          "translation": "བདུན་ཕྲག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.points",
+          "source": "points",
+          "translation": "སྐུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pointsEarned",
+          "source": "Points earned",
+          "translation": "འཐོབ་པའི་སྐུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pointsTitle",
+          "source": "Points and levels",
+          "translation": "སྐུགས་དང་གནས་རིམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.presentationHero",
+          "source": "Memorise together",
+          "translation": "མཉམ་ཅིག་བློ་ལུ་བཟུང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.presentationTitle",
+          "source": "The family",
+          "translation": "བཟའ་ཚང་འདི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.preview",
+          "source": "Preview",
+          "translation": "སྔོན་ལྟ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pts",
+          "source": "pts",
+          "translation": "སྐུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.recentHistory",
+          "source": "Recent history",
+          "translation": "ཉེ་བའི་ལོ་རྒྱུས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.resetFirst",
+          "source": "On the 1st of the month",
+          "translation": "ཟླཝ་གི་ཚེས་ 1 ལུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.resetLabel",
+          "source": "Reset",
+          "translation": "ལོག་སྒྲིག་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.resetMonday",
+          "source": "Every Monday",
+          "translation": "གཟའ་ཟླ་བ་རེ་རེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.resetSunday",
+          "source": "Every Sunday",
+          "translation": "གཟའ་ཉི་མ་རེ་རེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.resultsTitle",
+          "source": "Results",
+          "translation": "གྲུབ་འབྲས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reviews",
+          "source": "Reviews",
+          "translation": "བསྐྱར་སྦྱོང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.rewardTitle",
+          "source": "Rewards",
+          "translation": "བྱ་དགའ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.roleAdmin",
+          "source": "Admin",
+          "translation": "བདག་སྐྱོང་པ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.roleMember",
+          "source": "Member",
+          "translation": "འཐུས་མི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.roleOwner",
+          "source": "Owner",
+          "translation": "ཇོ་བདག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.saveProfile",
+          "source": "Save",
+          "translation": "བསྲུང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sessionNotFound",
+          "source": "Session not found",
+          "translation": "ལས་རིམ་མ་ཐོབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sessionSummaryTitle",
+          "source": "Session finished",
+          "translation": "ལས་རིམ་མཇུག་བསྡུ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.showAliases",
+          "source": "Show aliases",
+          "translation": "མིང་གཞན་ཚུ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.showScores",
+          "source": "Show detailed scores",
+          "translation": "སྐུགས་ཀྱི་ཁ་གསལ་སྟོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.someone",
+          "source": "A member",
+          "translation": "འཐུས་མི་ཅིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.stateDeclined",
+          "source": "Did not join",
+          "translation": "མ་འཛུལ་བས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.stateInvited",
+          "source": "Invited · waiting",
+          "translation": "མགྲོན་འབོད་འབད་ཡོད་ · སྒུག་དོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.stateOffline",
+          "source": "Offline · memorising locally",
+          "translation": "ཡོངས་འབྲེལ་མེད་ · འཕྲུལ་ཆས་ནང་བློ་ལུ་བཟུང་དོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.stateOnline",
+          "source": "Online · ready",
+          "translation": "ཡོངས་འབྲེལ་ཡོད་ · གྲ་སྒྲིག་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.step1of2",
+          "source": "Step 1 of 2",
+          "translation": "གོ་རིམ་ 1 / 2",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.step2of2",
+          "source": "Step 2 of 2",
+          "translation": "གོ་རིམ་ 2 / 2",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.streak",
+          "source": "Streak",
+          "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.syncError",
+          "source": "Sync failed",
+          "translation": "མཉམ་མཐུད་མ་འགྲུབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.syncNow",
+          "source": "Sync now",
+          "translation": "ད་ལྟོ་མཉམ་མཐུད་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.syncTitle",
+          "source": "Sync",
+          "translation": "མཉམ་མཐུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.tabActive",
+          "source": "Running",
+          "translation": "འབད་བའི་བསྒང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.tabDone",
+          "source": "Finished",
+          "translation": "རྫོགས་སོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.tabSoon",
+          "source": "Upcoming",
+          "translation": "འོང་ནི་ཨིན་མི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.tapToFlip",
+          "source": "Tap to flip the card",
+          "translation": "ཤོག་བྱང་སློག་ནི་ལུ་ཨེབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.targetLabel",
+          "source": "Goal",
+          "translation": "དམིགས་གཏད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.teamBadge",
+          "source": "Team badge",
+          "translation": "སྡེ་ཚན་གྱི་རྟགས་མ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.teamBonus",
+          "source": "Team bonus",
+          "translation": "སྡེ་ཚན་གྱི་ཁ་སྐོང་སྐུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.thisPhone",
+          "source": "This phone",
+          "translation": "འགྲུལ་འཕྲིན་འདི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.thisWeek",
+          "source": "This week",
+          "translation": "བདུན་ཕྲག་འདི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.unitDays",
+          "source": "days",
+          "translation": "ཉིནམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.unitReviews",
+          "source": "reviews",
+          "translation": "བསྐྱར་སྦྱོང་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.unitVerses",
+          "source": "verses",
+          "translation": "ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.upToDate",
+          "source": "Up to date",
+          "translation": "དུས་མཐུན་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.verses",
+          "source": "Verses",
+          "translation": "ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.you",
+          "source": "you",
+          "translation": "ཁྱོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.colorRose",
+          "source": "Rose",
+          "translation": "དམར་སྐྱ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.colorIndigo",
+          "source": "Indigo",
+          "translation": "མཐིང་ནག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.colorEmerald",
+          "source": "Emerald",
+          "translation": "མར་གད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.colorAmber",
+          "source": "Amber",
+          "translation": "ཨམ་བར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.colorSky",
+          "source": "Sky",
+          "translation": "གནམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.colorViolet",
+          "source": "Violet",
+          "translation": "མུ་མེན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pillarOfflineTitle",
+          "source": "One device is enough",
+          "translation": "འཕྲུལ་ཆས་གཅིག་གིས་ལངམ་ཨིན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pillarOfflineBody",
+          "source": "Offline, no account needed.",
+          "translation": "ཡོངས་འབྲེལ་མེད། རྩིས་ཁྲ་མི་དགོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pillarPaceTitle",
+          "source": "Everyone at their own pace",
+          "translation": "རེ་རེ་རང་གི་འགྲོས་ལྟར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pillarPaceBody",
+          "source": "One memory curve per person.",
+          "translation": "མི་རེ་ལུ་དྲན་ཤེས་ཀྱི་གུག་ཐིག་རེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pillarRankTitle",
+          "source": "Leaderboard and challenges",
+          "translation": "སྐུགས་ཀྱི་གོ་རིམ་ཐོ་དང་གདོང་ལེན་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pillarRankBody",
+          "source": "Keep each other motivated.",
+          "translation": "ཕན་ཚུན་བློ་སྤོབས་བྱིན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reactCheer",
+          "source": "Well done",
+          "translation": "ལེགས་ཤོམ་འབད་ཡི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reactCourage",
+          "source": "Keep going",
+          "translation": "འཕྲོ་མཐུད་འབད་རང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reactKeepGoing",
+          "source": "Continue",
+          "translation": "འཕྲོ་མཐུད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.activityDone",
+          "source": "finished",
+          "translation": "རྫོགས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.addTags",
+          "source": "Add tags",
+          "translation": "ངོ་རྟགས་ཚུ་ཁ་སྐོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.addVerse",
+          "source": "Add a verse",
+          "translation": "ཚིག་བཅད་ཅིག་ཁ་སྐོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.attachSubtitle",
+          "source": "Personal tag",
+          "translation": "རང་གི་ངོ་རྟགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.attachTag",
+          "source": "Attach a tag",
+          "translation": "ངོ་རྟགས་སྦྱར།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.branchOf",
+          "source": "Branch of your tree",
+          "translation": "ཁྱོད་ཀྱི་ཤིང་གི་ཡལ་ག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.branches",
+          "source": "Branches",
+          "translation": "ཡལ་ག་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.communities",
+          "source": "Communities",
+          "translation": "མི་སྡེ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.createPersonalTag",
+          "source": "Create “{{name}}”",
+          "translation": "“{{name}}” བཟོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.dataSubtitle",
+          "source": "Base of the tree",
+          "translation": "ཤིང་གི་རྩ་བ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.decisionTitle",
+          "source": "Decision",
+          "translation": "གྲོས་ཐག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.explore",
+          "source": "to explore",
+          "translation": "ཞིབ་འཚོལ་འབད་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.inBase",
+          "source": "Present in the base",
+          "translation": "གཞི་རྟེན་ནང་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.installed",
+          "source": "installed",
+          "translation": "གཞི་བཙུགས་འབད་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.installedVersion",
+          "source": "Local base status",
+          "translation": "འཕྲུལ་ཆས་ནང་གི་གཞི་རྟེན་གནས་སྟངས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.links",
+          "source": "Verse links",
+          "translation": "ཚིག་བཅད་ཀྱི་འབྲེལ་ལམ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.mastery",
+          "source": "Mastery",
+          "translation": "བྱང་ཆུབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.measured",
+          "source": "Measured",
+          "translation": "ཚད་འཇལ་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.mine",
+          "source": "My tags",
+          "translation": "ངེའི་ངོ་རྟགས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.myTags",
+          "source": "My tags",
+          "translation": "ངེའི་ངོ་རྟགས་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.newTag",
+          "source": "New tag",
+          "translation": "ངོ་རྟགས་གསརཔ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.noSuggestions",
+          "source": "No suggestion available",
+          "translation": "བསམ་འཆར་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.noTags",
+          "source": "No personal tag yet",
+          "translation": "རང་གི་ངོ་རྟགས་ད་ལྟོ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.nodeSubtitle",
+          "source": "Node detail",
+          "translation": "འབྲེལ་མཚམས་ཀྱི་ཁ་གསལ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.nodeTitle",
+          "source": "Node",
+          "translation": "འབྲེལ་མཚམས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.notMemorized",
+          "source": "not memorised",
+          "translation": "བློ་ལུ་མ་བཟུང་བས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.pickTag",
+          "source": "Pick a tag",
+          "translation": "ངོ་རྟགས་ཅིག་གདམ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.relations",
+          "source": "Relations",
+          "translation": "འབྲེལ་བ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.reviseBranch",
+          "source": "Review a branch",
+          "translation": "ཡལ་ག་ཅིག་བསྐྱར་སྦྱོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.reviseNode",
+          "source": "Review this node",
+          "translation": "འབྲེལ་མཚམས་འདི་བསྐྱར་སྦྱོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.reviseTitle",
+          "source": "Review: {{name}}",
+          "translation": "བསྐྱར་སྦྱོང་: {{name}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.rootTag",
+          "source": "root tag",
+          "translation": "རྩ་བའི་ངོ་རྟགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.saveTags",
+          "source": "Save · {{count}} tags",
+          "translation": "བསྲུང་ · ངོ་རྟགས་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.solidBranches",
+          "source": "Solid",
+          "translation": "བརྟན་པོ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.startSession",
+          "source": "Start the session",
+          "translation": "ལས་རིམ་འགོ་བཙུགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.subBranches",
+          "source": "Sub-branches",
+          "translation": "ཡལ་ག་ཆུང་ཀུ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.suggestions",
+          "source": "Suggestions",
+          "translation": "བསམ་འཆར་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.suggestionsFilter",
+          "source": "Filter suggestions",
+          "translation": "བསམ་འཆར་བཙག་འཐུ་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.tagsSaved",
+          "source": "Tags saved: {{names}}",
+          "translation": "བསྲུངས་པའི་ངོ་རྟགས་ཚུ་: {{names}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.treeTitle",
+          "source": "Tree",
+          "translation": "ཤིང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.verseRef",
+          "source": "Verse reference",
+          "translation": "ཚིག་བཅད་ཀྱི་ལུང་ཚིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.verses",
+          "source": "Verses",
+          "translation": "ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.versesCount",
+          "source": "{{count}} verses",
+          "translation": "ཚིག་བཅད་ {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.versesOf",
+          "source": "Verses of this tag",
+          "translation": "ངོ་རྟགས་འདིའི་ཚིག་བཅད་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.whyThisLink",
+          "source": "Why this link",
+          "translation": "འབྲེལ་ལམ་འདི་ག་ཅི་འབད་ཡོད?",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.yourTag",
+          "source": "Your tag",
+          "translation": "ཁྱོད་ཀྱི་ངོ་རྟགས།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.title",
+          "source": "Notes",
+          "translation": "དྲན་ཐོ་ཚུ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.subtitle",
+          "source": "Saved",
+          "translation": "བསྲུངས་ཡོད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.tabLabel",
+          "source": "Grouping",
+          "translation": "སྡེ་ཚན་བཟོ་ནི།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.tabBook",
+          "source": "Book",
+          "translation": "དཔེ་དེབ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.tabVerse",
+          "source": "Label",
+          "translation": "ཁ་ཡིག།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.empty",
+          "source": "No notes yet",
+          "translation": "ད་ལྟོ་དྲན་ཐོ་མེད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.private",
+          "source": "Private",
+          "translation": "སྒེར་དོན།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.openVerse",
+          "source": "Open the chapter",
+          "translation": "ལེའུ་ཁ་ཕྱེ།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.delete",
+          "source": "Delete the note",
+          "translation": "དྲན་ཐོ་བཏོན་གཏང་།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.addFromBible",
+          "source": "Add a note from the Bible",
+          "translation": "དམ་པའི་གསུང་རབ་ནང་ལས་དྲན་ཐོ་ཁ་སྐོང་འབད།",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "notes.unavailable",
+          "source": "Notes unavailable right now",
+          "translation": "ད་ལྟོ་དྲན་ཐོ་ཚུ་མི་འཐོབ་པས།",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    }
+  ],
+  "total": 719
+}

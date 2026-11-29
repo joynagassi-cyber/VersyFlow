@@ -47,7 +47,8 @@ import {
 // Static catalogue of the translations shipped with the app.
 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 import datasetCatalogJson from '../../data/bible/dataset-catalog.json';
-import shippedDatasets from '../../public/data/bible/shipped-datasets.json';
+import shippedDatasetsRaw from '../../public/data/bible/shipped-datasets.json?raw';
+const shippedDatasets = JSON.parse(shippedDatasetsRaw) as { split: string[]; monolithic: string[] };
 
 export interface BibleDatasetCatalogEntry {
   id: string;
@@ -271,7 +272,8 @@ export async function loadTranslationBooks(
 
 /**
  * Source d'écriture pour les moteurs qui lisent verset par verset
- * (mémorisation). Le corpus complet est déjà en cache après le premier appel.
+ * (mémorisation). La source éclatée expose `loadChapter` : les lectures
+ * ciblées du repository ne reconstruisent jamais le corpus complet.
  */
 export async function resolveBibleTextSource(
   translationId: string = 'lsg',

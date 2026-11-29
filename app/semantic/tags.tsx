@@ -1,3 +1,4 @@
+import { LocalReadError } from '@/components/ui/LocalReadError';
 /**
  * Arbres sémantiques — Mes tags (kit `t1_arbre_mes_tags`).
  *
@@ -26,7 +27,7 @@ import { formatVerseKey } from '@/hooks/useSemanticTags';
 export default function SemanticTagsScreen() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { entries, loading } = useMyConcepts();
+  const { entries, loading, error, refresh } = useMyConcepts();
 
   return (
     <FullScreenPage
@@ -38,7 +39,7 @@ export default function SemanticTagsScreen() {
           type="button"
           onClick={() => navigate('/semantic/tags/new')}
           aria-label={t('tree.newTag', 'Nouveau tag')}
-          className="rounded-full bg-surface-tint p-2"
+          className="touch-target min-h-12 min-w-12 rounded-sm bg-surface-tint p-3"
         >
           <DuoIcon icon={PlusSign} size={20} className="text-primary" />
         </button>
@@ -47,7 +48,7 @@ export default function SemanticTagsScreen() {
       <div className="flex flex-col gap-4">
         {loading ? (
           <SemanticTagsSkeleton label={t('common.loading', 'Chargement…')} />
-        ) : entries.length === 0 ? (
+        ) : error ? <LocalReadError onRetry={refresh} /> : entries.length === 0 ? (
           <EmptyState
             title={t('tree.noTags', 'Aucun tag personnel pour l’instant')}
             description={t(
@@ -61,7 +62,7 @@ export default function SemanticTagsScreen() {
           <ul className="flex flex-col gap-2">
             {entries.map((entry) => (
               <li key={entry.concept.id}>
-                <SectionCard className="p-0">
+                <SectionCard className="!rounded-none !border-0 !border-b !bg-transparent !p-0 !shadow-none">
                   <button
                     type="button"
                     onClick={() =>
@@ -98,7 +99,7 @@ export default function SemanticTagsScreen() {
           )}
         </HintNote>
 
-        <div className="flex flex-wrap gap-2">
+        {!loading && !error && entries.length > 0 && <div className="flex flex-wrap gap-2">
           <Button className="flex-1" onClick={() => navigate('/semantic/tags/new')}>
             <DuoIcon icon={PlusSign} size={16} />
             {t('tree.newTag', 'Nouveau tag')}
@@ -107,7 +108,7 @@ export default function SemanticTagsScreen() {
             <DuoIcon icon={Tree} size={16} />
             {t('tree.suggestions', 'Suggestions')}
           </Button>
-        </div>
+        </div>}
       </div>
     </FullScreenPage>
   );

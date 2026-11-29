@@ -1,3 +1,7 @@
+import { formatLocaleInteger } from './number-format';
+import { formatLegacyInterpolation } from './legacy-interpolation';
+import { loadScriptFont } from './script-fonts';
+import { flattenNamespaces } from './flatten-resources';
 /**
  * i18next Initialization Module
  *
@@ -18,7 +22,7 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
-import type { Resource } from 'i18next';
+import type { Resource, TOptions } from 'i18next';
 import { normalizeLocaleCode } from '@/domains/i18n/config';
 
 /**
@@ -28,25 +32,60 @@ import { normalizeLocaleCode } from '@/domains/i18n/config';
  */
 const LOCALES = [
   // Core (bundled, complete)
-  'fr', 'en',
-  // Existing batch (completed)
-  'ar', 'de', 'zh',
+  'fr',
+  'en',
+  // Existing locales (coverage is measured, not assumed complete)
+  'ar',
+  'de',
+  'zh',
   // Batch A
-  'es', 'pt', 'id', 'ms', 'vi',
+  'es',
+  'pt',
+  'id',
+  'ms',
+  'vi',
   // Batch B
-  'hi', 'sw', 'ta', 'te', 'th',
+  'hi',
+  'sw',
+  'ta',
+  'te',
+  'th',
   // Batch C
-  'tr', 'ru', 'ja', 'ko', 'he',
+  'tr',
+  'ru',
+  'ja',
+  'ko',
+  'he',
   // Batch D
-  'nl', 'pl', 'it', 'fa', 'bn',
+  'nl',
+  'pl',
+  'it',
+  'fa',
+  'bn',
   // Batch E
-  'ur', 'am', 'ne', 'ha', 'yo',
+  'ur',
+  'am',
+  'ne',
+  'ha',
+  'yo',
   // Batch F
-  'ku', 'ps', 'sd', 'ml', 'si',
+  'ku',
+  'ps',
+  'sd',
+  'ml',
+  'si',
   // Batch G
-  'km', 'lo', 'my', 'zh-Hant', 'fil',
+  'km',
+  'lo',
+  'my',
+  'zh-Hant',
+  'fil',
   // Batch H
-  'ig', 'tw', 'so', 'dz', 'st',
+  'ig',
+  'tw',
+  'so',
+  'dz',
+  'st',
 ] as const;
 
 /**
@@ -59,6 +98,15 @@ const EXPORT_ALIASES: Record<string, string> = {
 };
 
 const NAMESPACES = [
+  'settingsPolish',
+  'practicePolish',
+  'drawer',
+  'homeDesign',
+  'rehearsal',
+  'reader',
+  'editorial',
+  'practice',
+  'setup',
   'common',
   'onboarding',
   'home',
@@ -89,6 +137,21 @@ const NAMESPACES = [
   'history',
   'dock',
   'settingsTab',
+  'journey',
+  'loading',
+  'onboardingJourney',
+  'errorBoundary',
+  'reminders',
+  'stats',
+  'demo',
+  'weeklyReminders',
+  'reviewCalendar',
+  'appearanceEditor',
+  'settingsHub',
+  'familyPlus',
+  'tree',
+  'notes',
+  'shell',
 ] as const;
 
 /**
@@ -99,32 +162,33 @@ const NAMESPACES = [
 async function buildResources(): Promise<Resource> {
   const resources: Resource = {};
 
-  for (const lng of LOCALES) {
-    const mod = (await import(`./locales/${lng}.ts`)) as Record<string, unknown>;
-    const exportName = EXPORT_ALIASES[lng] ?? lng;
-    const localeData = mod[exportName];
+  // A serial await imposed 45 network round trips before the first render.
+  // Fetch independent language chunks together; preserve registration order below.
+  const dictionaries = await Promise.all(
+    LOCALES.map(async (lng) => {
+      const mod = (await import(`./locales/${lng}.ts`)) as Record<
+        string,
+        unknown
+      >;
+      const exportName = EXPORT_ALIASES[lng] ?? lng;
+      const localeData = mod[exportName];
 
-    if (!localeData || typeof localeData !== 'object') {
-      console.warn(`[i18next-init] No locale data found for ${lng} (export: ${exportName})`);
-      continue;
-    }
-
-    const flatDict: Record<string, string> = {};
-
-    for (const ns of NAMESPACES) {
-      const nsData = (localeData as Record<string, unknown>)[ns];
-      if (!nsData || typeof nsData !== 'object') continue;
-      const dict = nsData as Record<string, string>;
-      for (const [key, value] of Object.entries(dict)) {
-        if (typeof value === 'string') {
-          flatDict[`${ns}.${key}`] = value;
-        }
+      if (!localeData || typeof localeData !== 'object') {
+        console.warn(
+          `[i18next-init] No locale data found for ${lng} (export: ${exportName})`,
+        );
+        return undefined;
       }
-    }
 
-    resources[lng] = {
-      translation: flatDict,
-    } as any;
+      return flattenNamespaces(
+        localeData as Record<string, unknown>,
+        NAMESPACES,
+      );
+    }),
+  );
+  for (const [index, lng] of LOCALES.entries()) {
+    const translation = dictionaries[index];
+    if (translation) resources[lng] = { translation };
   }
 
   return resources;
@@ -135,7 +199,10 @@ async function buildResources(): Promise<Resource> {
  * Must be called before any component uses useTranslation().
  */
 export async function initI18next(): Promise<void> {
-  const resources = await buildResources();
+  const [, resources] = await Promise.all([
+    import('./plural-rules'),
+    buildResources(),
+  ]);
 
   // Detect the device/browser language on first launch so the app opens
   // in the user's language instead of a hardcoded default. Detector order:
@@ -149,34 +216,62 @@ export async function initI18next(): Promise<void> {
   // be left as `i18next.language` while the app actually renders in the
   // fallback EN resource (load: 'currentOnly'), silently diverging RTL and
   // getLanguageInfo() from the active resource.
-  const savedLang =
-    typeof localStorage !== 'undefined'
-      ? localStorage.getItem('versyflow:ui:language')
-      : null;
+  let savedLang: string | null = null;
+  try {
+    savedLang =
+      typeof localStorage !== 'undefined'
+        ? localStorage.getItem('versyflow:ui:language')
+        : null;
+  } catch {
+    // Privacy modes and denied storage must not prevent language initialization.
+  }
   const resolvedLang = savedLang ? normalizeLocaleCode(savedLang) : undefined;
 
   await i18next
+    .use({
+      type: 'postProcessor',
+      name: 'legacyPlaceholders',
+      process(value: string, _key: string | string[], options: TOptions) {
+        return formatLegacyInterpolation(
+          value,
+          options,
+          options.lng ?? i18next.resolvedLanguage ?? i18next.language,
+        );
+      },
+    })
     .use(LanguageDetector)
     .use(initReactI18next)
     .init({
       resources,
       lng: resolvedLang, // undefined → detector decides (navigator on first launch)
       fallbackLng: 'en',
+      supportedLngs: [...LOCALES],
       defaultNS: 'translation',
       ns: ['translation'],
       keySeparator: false,
       interpolation: { escapeValue: false },
+      postProcess: ['legacyPlaceholders'],
       load: 'currentOnly',
       preload: Array.from(LOCALES),
       detection: {
         // No caches: a stale persisted choice always wins over navigator,
         // so the detector must not re-write the localStorage key — that would
         // clobber an explicit user selection on the next launch.
-        order: ['localStorage', 'navigator'],
+        order: savedLang ? ['localStorage', 'navigator'] : ['navigator'],
+        convertDetectedLanguage: normalizeLocaleCode,
         lookupLocalStorage: 'versyflow:ui:language',
         caches: [],
       },
     });
+  i18next.services.formatter?.add('worldInteger', (value: unknown, language) =>
+    formatLocaleInteger(
+      typeof value === 'number' ? value : Number.NaN,
+      language ?? i18next.language,
+    ),
+  );
+  await loadScriptFont(i18next.language).catch((error) =>
+    console.warn('[i18n] Script font unavailable', error),
+  );
 }
 
 export default i18next;

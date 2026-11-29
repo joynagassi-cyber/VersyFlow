@@ -9,19 +9,25 @@
  *
  * Le barème appliqué est celui du kit, isolé dans `src/services/family-scoring.ts`
  * et testé séparément. Quand le service de mémorisation n'est pas disponible
- * (pas de profil, stockage vide), le hook renvoie `available: false` et les
- * écrans affichent un tiret — jamais un 0 déguisé en mesure.
+ * les contributions de défis restent disponibles mais `versesAvailable` vaut
+ * false. Une lecture réussie vide vaut zéro ; une lecture impossible ne vaut
+ * pas zéro mesuré. Aucun total n’est exposé hors session/profil/famille.
  */
 
 import { useEffect, useMemo, useState } from 'react';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useFamilyRoomStore } from '@/store/family-room-store';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import { levelFor, pointsForChallenge, pointsForRecords } from '@/services/family-scoring';
+import {
+  levelFor,
+  pointsForChallenge,
+  pointsForRecords,
+} from '@/services/family-scoring';
 import type { LevelInfo } from '@/services/family-scoring';
 
 export interface FamilyPointsSummary {
   available: boolean;
+  versesAvailable: boolean;
   /** Points issus des versets mémorisés. */
   fromVerses: number;
   /** Points issus des défis de la famille. */
@@ -36,6 +42,7 @@ export interface FamilyPointsSummary {
 
 const EMPTY: FamilyPointsSummary = {
   available: false,
+  versesAvailable: false,
   fromVerses: 0,
   fromChallenges: 0,
   total: 0,
@@ -45,22 +52,32 @@ const EMPTY: FamilyPointsSummary = {
   challengePoints: [],
 };
 
-export function useFamilyPoints(familyId: string | null, me: string): FamilyPointsSummary {
-  const { activeProfile } = useActiveProfile();
+export function useFamilyPoints(
+  familyId: string | null,
+  me: string,
+): FamilyPointsSummary {
+  const { activeProfile, isAuthenticated } = useActiveProfile();
+  const profileId = activeProfile?.id ?? null;
   const challenges = useFamilyRoomStore((s) => s.challenges);
 
   const [verseStats, setVerseStats] = useState<{
+    profileId: string | null;
     available: boolean;
     points: number;
     count: number;
     mastered: number;
-  }>({ available: false, points: 0, count: 0, mastered: 0 });
+  }>({ profileId: null, available: false, points: 0, count: 0, mastered: 0 });
 
   useEffect(() => {
     let cancelled = false;
-    const profileId = activeProfile?.id;
-    if (!profileId) {
-      setVerseStats({ available: false, points: 0, count: 0, mastered: 0 });
+    if (!profileId || !isAuthenticated) {
+      setVerseStats({
+        profileId,
+        available: false,
+        points: 0,
+        count: 0,
+        mastered: 0,
+      });
       return;
     }
     void (async () => {
@@ -70,43 +87,60 @@ export function useFamilyPoints(familyId: string | null, me: string): FamilyPoin
         if (cancelled) return;
         const mastered = records.filter((r) => r.status === 'mastered').length;
         setVerseStats({
+          profileId,
           available: true,
           points: pointsForRecords(records),
           count: records.length,
           mastered,
         });
       } catch {
-        if (!cancelled) setVerseStats({ available: false, points: 0, count: 0, mastered: 0 });
+        if (!cancelled)
+          setVerseStats({
+            profileId,
+            available: false,
+            points: 0,
+            count: 0,
+            mastered: 0,
+          });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [activeProfile?.id]);
+  }, [profileId, isAuthenticated]);
 
   return useMemo(() => {
+    if (!isAuthenticated || !profileId || !familyId || !me.trim()) return EMPTY;
+    const currentStats =
+      verseStats.profileId === profileId
+        ? verseStats
+        : { available: false, points: 0, count: 0, mastered: 0 };
     const mine = challenges.filter(
-      (c) => (!familyId || c.familyId === familyId) && me !== '' && c.participants.includes(me),
+      (c) => c.familyId === familyId && c.participants.includes(me),
     );
     const challengePoints = mine.map((c) => ({
       id: c.id,
       title: c.title,
       points: pointsForChallenge(c, me),
     }));
-    const fromChallenges = challengePoints.reduce((sum, c) => sum + c.points, 0);
+    const fromChallenges = challengePoints.reduce(
+      (sum, c) => sum + c.points,
+      0,
+    );
 
-    if (!verseStats.available && challengePoints.length === 0) return EMPTY;
+    if (!currentStats.available && challengePoints.length === 0) return EMPTY;
 
-    const total = verseStats.points + fromChallenges;
+    const total = currentStats.points + fromChallenges;
     return {
       available: true,
-      fromVerses: verseStats.points,
+      versesAvailable: currentStats.available,
+      fromVerses: currentStats.points,
       fromChallenges,
       total,
       level: levelFor(total),
-      verseCount: verseStats.count,
-      masteredCount: verseStats.mastered,
+      verseCount: currentStats.count,
+      masteredCount: currentStats.mastered,
       challengePoints,
     };
-  }, [challenges, familyId, me, verseStats]);
+  }, [challenges, familyId, me, verseStats, profileId, isAuthenticated]);
 }

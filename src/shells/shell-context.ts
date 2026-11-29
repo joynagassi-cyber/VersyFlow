@@ -16,6 +16,7 @@ import { createContext, useContext } from 'react';
 import type { ShellKind } from '@/hooks/useShell';
 
 export interface ShellContextValue {
+  withinShell?: boolean;
   /** Contexte de présentation courant. */
   kind: ShellKind;
   /** Vrai quand un panneau secondaire est monté à côté du contenu. */

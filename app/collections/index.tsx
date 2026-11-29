@@ -1,424 +1,116 @@
-// Fixed: UX — collection load/save failures now surface a visible error state with retry instead of empty catch blocks
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  PlusSignIcon as Plus,
-  BookOpen01Icon as BookOpen,
-  ChevronDownIcon as ChevronDown,
-  HeartIcon as Heart,
-  MusicNote01Icon as Music,
-  LightbulbIcon as Lightbulb,
-  Clock01Icon as Clock,
-  AlertCircleIcon as AlertCircle,
-} from '@/components/ui/solar-icons';
+import { z } from 'zod';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
-import { parseReference } from '@/domains/bible';
+import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton } from '@/components/ui/Skeleton';
-import { colorTintAlpha } from '@/lib/platform';
+import { LocalReadError } from '@/components/ui/LocalReadError';
+import { SkeletonLines } from '@/components/ui/Skeleton';
 import { getMemorizationService } from '@/services/memorization-service-factory';
+import { parseReference } from '@/domains/bible';
 import { useBibleBooks } from '@/hooks/useBibleBooks';
 import { eventBus, DomainEventTypes } from '@/services/events-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 
-interface Collection {
-  id: string;
-  name: string;
-  description: string;
-  verseCount: number;
-  lastUpdated: string;
-  color: string;
-  icon: 'heart' | 'musicalNotes' | 'book' | 'bulb';
-  verses: string[];
-}
-
-// Seed color accents map to semantic design tokens (defined in
-// src/styles/globals.css) so collections adapt to light/dark themes.
-// Legacy localStorage data may still hold raw hex values — both render fine
-// since the consumers use color-mix() and plain `color` styles.
-
 const STORAGE_KEY = 'versyflow:collections';
-const NEW_COLLECTION_COLORS = [
-  'var(--color-primary)',
-  'var(--color-info)',
-  'var(--color-success)',
-  'var(--color-warning)',
-  'var(--color-accent)',
-];
-
-/** 12% translucent tint of a color value, for soft circular backgrounds. */
-const collectionTint = (color: string) => colorTintAlpha(color, 12);
-
-const ICONS: Record<Collection['icon'], typeof Heart> = {
-  heart: Heart,
-  musicalNotes: Music,
-  book: BookOpen,
-  bulb: Lightbulb,
-};
+// Preserve historical metadata and never silently replace malformed storage.
+const CollectionSchema = z.object({
+  id: z.string(), name: z.string(), verses: z.array(z.string()),
+  description: z.string().default(''), verseCount: z.number().default(0),
+  lastUpdated: z.string().default(''), color: z.string().default('var(--color-primary)'),
+  icon: z.enum(['heart', 'musicalNotes', 'book', 'bulb']).default('book'),
+}).passthrough();
+type Collection = z.infer<typeof CollectionSchema>;
 
 export default function CollectionsScreen() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { byId } = useBibleBooks();
-  const [collections, setCollections] = useState<Collection[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Collection[];
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      /* fall back to seed */
-    }
-    return [];
-  });
-  const [loadError, setLoadError] = useState<string | null>(() => {
-    // localStorage read itself cannot throw a typed error we need to
-    // surface, but JSON corruption does — mark it so the user sees a
-    // recoverable state.
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) JSON.parse(raw);
-    } catch {
-      return t('errors.unknownError', 'Impossible de charger les collections');
-    }
-    return null;
-  });
-  const [selected, setSelected] = useState<'all' | 'memorized' | 'favorites'>('all');
+  const [collections, setCollections] = useState<Collection[]>([]);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [attempt, setAttempt] = useState(0);
+  const [tab, setTab] = useState<'all' | 'favorites'>('all');
   const [creating, setCreating] = useState(false);
-  const [newName, setNewName] = useState('');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-
-  // Real favorite records (flag `favorite=true` on MemorizationRecord)
-  // refresh on mount AND on every FAVORITE_TOGGLED event, so the
-  // "Favoris" tab reflects the live toggle from VerseActionBar.
+  const [name, setName] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<MemorizationRecord[]>([]);
-  // « Aucun favori » est une AFFIRMATION. Elle était affichée avant même que
-  // la lecture ait commencé, puis restait affichée si elle échouait : deux
-  // situations différentes, un seul message. Ces deux drapeaux les séparent.
-  const [favoritesLoading, setFavoritesLoading] = useState(true);
-  const [favoritesFailed, setFavoritesFailed] = useState(false);
-  // La reprise doit relancer la lecture, pas seulement réafficher le message.
-  const [favoritesAttempt, setFavoritesAttempt] = useState(0);
+  const [favoriteStatus, setFavoriteStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [favoriteAttempt, setFavoriteAttempt] = useState(0);
+
   useEffect(() => {
-    setFavoritesLoading(true);
+    setStatus('loading');
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      setCollections(z.array(CollectionSchema).parse(raw ? JSON.parse(raw) : []));
+      setStatus('ready');
+    } catch { setStatus('error'); }
+  }, [attempt]);
+  useEffect(() => {
     let cancelled = false;
-    const loadFavorites = async () => {
-      setFavoritesFailed(false);
+    const read = async () => {
+      setFavoriteStatus('loading');
       try {
-        const svc = getMemorizationService();
-        const all = await svc.getAllMemorized();
-        const favs = all.filter((r) => r.favorite);
-        if (!cancelled) setFavorites(favs);
-      } catch {
-        // Hors ligne ou non connecté : le message doit dire « pas pu lire »,
-        // pas « vous n'avez aucun favori ».
-        if (!cancelled) setFavoritesFailed(true);
-      } finally {
-        if (!cancelled) setFavoritesLoading(false);
-      }
+        const all = await getMemorizationService().getAllMemorized();
+        if (!cancelled) { setFavorites(all.filter(item => item.favorite)); setFavoriteStatus('ready'); }
+      } catch { if (!cancelled) setFavoriteStatus('error'); }
     };
-    void loadFavorites();
-    const onToggled = () => void loadFavorites();
-    eventBus.on(DomainEventTypes.FAVORITE_TOGGLED, onToggled);
-    return () => {
-      cancelled = true;
-      eventBus.off(DomainEventTypes.FAVORITE_TOGGLED, onToggled);
-    };
-  }, [favoritesAttempt]);
+    void read();
+    const refresh = () => { void read(); };
+    eventBus.on(DomainEventTypes.FAVORITE_TOGGLED, refresh);
+    return () => { cancelled = true; eventBus.off(DomainEventTypes.FAVORITE_TOGGLED, refresh); };
+  }, [favoriteAttempt]);
 
-  const filtered =
-    selected === 'all'
-      ? collections
-      : selected === 'memorized'
-        ? collections.filter((c) => c.icon === 'bulb')
-        : collections.filter((c) => c.icon === 'heart');
-
-  const persist = (next: Collection[]) => {
-    setCollections(next);
-    setLoadError(null);
+  const openReference = (reference: string) => {
+    const parsed = parseReference(reference);
+    navigate(parsed ? `/bible/explorer/${parsed.bookId}/${parsed.chapter}?verse=${parsed.verse ?? 1}` : '/bible/explorer');
+  };
+  const create = (event: React.FormEvent) => {
+    event.preventDefault();
+    const clean = name.trim();
+    if (!clean || clean.length > 60) { setFormError(t('journey.collectionNameError')); return; }
+    if (collections.some(item => item.name.toLocaleLowerCase() === clean.toLocaleLowerCase())) { setFormError(t('journey.collectionDuplicate')); return; }
+    const collection: Collection = { id: crypto.randomUUID(), name: clean, description: '', verses: [], verseCount: 0, lastUpdated: new Date().toISOString(), color: 'var(--color-primary)', icon: 'book' };
+    const next = [...collections, collection];
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      /* in-memory only */
-    }
+      setCollections(next); setName(''); setFormError(null); setCreating(false); setExpanded(collection.id);
+    } catch { setFormError(t('journey.collectionSaveError')); }
   };
 
-  const submitCreate = () => {
-    const name = newName.trim();
-    if (!name) return;
-    const c: Collection = {
-      id: 'c-' + Date.now(),
-      name,
-      description: t('collections.custom', 'Collection personnalisee'),
-      verseCount: 0,
-      lastUpdated: "Aujourd'hui",
-      color: NEW_COLLECTION_COLORS[collections.length % NEW_COLLECTION_COLORS.length],
-      icon: 'heart',
-      verses: [],
-    };
-    persist([...collections, c]);
-    setNewName('');
-    setCreating(false);
-    setExpandedId(c.id);
-  };
-
-  const categories = [
-    { id: 'all' as const, label: t('collections.all', 'Toutes'), count: collections.length },
-    { id: 'memorized' as const, label: t('collections.memorized', 'En memorisation'), count: collections.filter((c) => c.icon === 'bulb').length },
-    { id: 'favorites' as const, label: t('collections.favorites', 'Favoris'), count: favorites.length },
-  ];
-
-  return (
-    <FullScreenPage
-      title={t('nav.collections', 'Collections')}
-      showBack
-      right={
-        <button
-          onClick={() => setCreating(true)}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-tint"
-        >
-          <DuoIcon icon={Plus} size={20} className="text-primary" />
-        </button>
-      }
-    >
-      <div className="screen-column space-y-4">
-        {loadError && (
-          <div className="g2 flex flex-col items-center gap-3 p-4 text-center">
-            <DuoIcon icon={AlertCircle} size={24} className="text-error" />
-            <p className="text-sm text-error">{loadError}</p>
-            <button
-              onClick={() => {
-                try {
-                  localStorage.removeItem(STORAGE_KEY);
-                } catch {
-                  /* stockage indisponible : on reste en mémoire */
-                }
-                setCollections([]);
-                setLoadError(null);
-              }}
-              className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-on-primary active:opacity-90"
-            >
-              {t('common.retry', 'Réessayer')}
-            </button>
-          </div>
-        )}
-
-        {/* Filter */}
-        <div className="flex gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelected(cat.id)}
-              className={
-                'rounded-full px-3.5 py-1.5 text-sm font-medium ' +
-                (selected === cat.id
-                  ? 'bg-primary text-on-primary'
-                  : 'bg-surface-tint text-text-secondary')
-              }
-            >
-              {cat.label} ({cat.count})
-            </button>
-          ))}
-        </div>
-
-        {selected === 'favorites' ? (
-          /* Real favorite verses (flag `favorite=true` on MemorizationRecord).
-             Rendered separately from the user-created collections list
-             because the source is the synced memorization database, not
-             the localStorage `vs_flow` shape. */
-          <div className="space-y-2">
-            {favoritesLoading ? (
-              <ul className="space-y-2" aria-busy="true" aria-live="polite">
-                <span className="sr-only">{t('collections.loadingFavorites', 'Chargement des favoris…')}</span>
-                {[0, 1, 2].map((i) => (
-                  <li key={i} className="g2 flex items-center gap-3 p-4">
-                    <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
-                    <Skeleton className="h-4 w-40 rounded-full" />
-                  </li>
-                ))}
-              </ul>
-            ) : favoritesFailed ? (
-              <div className="rounded-2xl bg-surface p-4" role="alert">
-                <p className="text-sm text-text-secondary">
-                  {t(
-                    'collections.favoritesUnavailable',
-                    'Vos favoris n’ont pas pu être lus. Vos données sont intactes.',
-                  )}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setFavoritesAttempt((n) => n + 1)}
-                  className="mt-2 text-sm font-semibold text-primary underline"
-                >
-                  {t('common.retry', 'Réessayer')}
-                </button>
-              </div>
-            ) : favorites.length === 0 ? (
-              <EmptyState
-                title={t('collections.emptyFavorites', 'Aucun favori')}
-                description={t('collections.emptyFavoritesHint', 'Vos favoris apparaissent ici quand vous cochez le bouton dans la barre de versets.')}
-                showLogo={false}
-              />
-            ) : (
-              favorites.map((rec) => {
-                const book = byId.get(rec.bookId);
-                const name = book?.displayName ?? rec.bookId;
-                const ref = `${name} ${rec.chapterNumber}:${rec.verseNumber}`;
-                return (
-                  <button
-                    key={rec.id}
-                    onClick={() =>
-                      navigate(
-                        `/bible/explorer/${encodeURIComponent(rec.bookId)}/${rec.chapterNumber}`,
-                      )
-                    }
-                    className="g2 flex w-full items-center gap-3 p-3 text-start active:bg-surface-tint"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-error/10">
-                      <DuoIcon icon={Heart} size={16} className="text-error" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-text-primary">
-                        {ref}
-                      </span>
-                      {rec.bibleVerseText ? (
-                        <span className="mt-0.5 line-clamp-2 block text-xs text-text-muted">
-                          {rec.bibleVerseText}
-                        </span>
-                      ) : null}
-                    </span>
-                  </button>
-                );
-              })
-            )}
-          </div>
-        ) : filtered.length === 0 ? (
-          <EmptyState
-            title={t('collections.empty', 'Aucune collection')}
-            description={t('collections.emptyHint', 'Créez votre première collection.')}
-            actionLabel={t('collections.create', 'Creer une collection')}
-            onAction={() => setCreating(true)}
-            showLogo={false}
-          />
-        ) : null}
-
-        {selected !== 'favorites' &&
-          filtered.map((collection) => {
-            const Icon = ICONS[collection.icon];
-            const expanded = expandedId === collection.id;
-            return (
-            <div key={collection.id}>
-              <button
-                onClick={() =>
-                  setExpandedId(expanded ? null : collection.id)
-                }
-                className="g2 flex w-full items-center gap-4 p-4 text-start"
-              >
-                <span
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
-                  style={{ color: collection.color, backgroundColor: collectionTint(collection.color) }}
-                >
-                  <DuoIcon icon={Icon} size={24} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="card-title block">
-                    {collection.name}
-                  </span>
-                  <span className="text-sm text-text-muted">{collection.description}</span>
-                  <span className="mt-1 flex gap-3 text-xs text-text-muted">
-                    <span className="flex items-center gap-1">
-                      <DuoIcon icon={BookOpen} size={16} />
-                      {collection.verseCount} {t('collections.verses', 'versets')}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <DuoIcon icon={Clock} size={16} />
-                      {collection.lastUpdated}
-                    </span>
-                  </span>
-                </span>
-                <DuoIcon icon={ChevronDown}
-                  size={20}
-                  className={'text-text-muted transition ' + (expanded ? 'rotate-180' : '')}
-                />
-              </button>
-              {expanded && (
-                <div className="mx-4 mt-2 space-y-1 rounded-xl bg-surface-tint p-3">
-                  {collection.verses.length === 0 ? (
-                    <p className="text-sm text-text-muted">
-                      {t('collections.noVerses', 'Aucun verset dans cette collection.')}
-                    </p>
-                  ) : (
-                    collection.verses.map((v) => (
-                      <button
-                        key={v}
-                        onClick={() => {
-                          // « Jean 3:16 » → `/bible/explorer/joh/3` : la référence
-                          // est résolue par le parseur du domaine, pas découpée à la main.
-                          const parsed = parseReference(v);
-                          navigate(
-                            parsed
-                              ? `/bible/explorer/${parsed.bookId}/${parsed.chapter}`
-                              : '/bible/explorer',
-                          );
-                        }}
-                        className="block text-start text-sm text-text-primary"
-                      >
-                        • {v}
-                      </button>
-                    ))
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-
-        {creating ? (
-          <div className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-primary/40 p-4">
-            <input
-              autoFocus
-              aria-label={t('collections.namePlaceholder', 'Nom de la collection')}
-              value={newName}
-              onChange={(e) => setNewName(e.target.value)}
-              placeholder={t('collections.namePlaceholder', 'Nom de la collection')}
-              className="flex-1 bg-transparent px-1 text-base text-text-primary outline-none"
-            />
-            <button
-              onClick={() => setCreating(false)}
-              className="rounded-full bg-surface-tint px-3 py-2 text-sm text-text-muted"
-            >
-              {t('common.cancel', 'Annuler')}
-            </button>
-            <button
-              onClick={submitCreate}
-              aria-label={t('collections.create', 'Créer la collection')}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-on-primary"
-            >
-              <DuoIcon icon={Plus} size={20} />
-            </button>
-          </div>
-        ) : (
-          <button
-            onClick={() => setCreating(true)}
-            className="flex w-full items-center gap-4 rounded-2xl border-2 border-dashed border-primary/40 p-4 text-start active:opacity-90"
-          >
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-tint">
-              <DuoIcon icon={Plus} size={24} className="text-primary" />
-            </span>
-            <span>
-              <span className="block text-base font-bold text-primary">
-                {t('collections.create', 'Creer une collection')}
-              </span>
-              <span className="text-sm text-text-muted">
-                {t('collections.createHint', 'Organisez vos versets preferes')}
-              </span>
-            </span>
-          </button>
-        )}
+  return <FullScreenPage title={t('nav.collections')} backPath="/tabs/home">
+    <div className="screen-column-narrow mx-auto max-w-prose space-y-8 py-6 pb-16">
+      <p className="text-base leading-relaxed text-text-secondary">{t('journey.collectionsIntro')}</p>
+      <div role="group" aria-label={t('nav.collections')} className="flex flex-wrap gap-4 border-b border-border">
+        {(['all', 'favorites'] as const).map(value => <button type="button" key={value} aria-pressed={tab === value} onClick={() => setTab(value)} className={`touch-target min-h-12 border-b-2 px-1 py-3 text-sm ${tab === value ? 'border-primary text-text-primary' : 'border-transparent text-text-secondary'}`}>{t(value === 'all' ? 'collections.all' : 'collections.favorites')}</button>)}
       </div>
-    </FullScreenPage>
-  );
+      {tab === 'favorites' ? favoriteStatus === 'loading' ? <div role="status" aria-busy="true"><span className="sr-only">{t('common.loading')}</span><SkeletonLines lines={4} /></div>
+        : favoriteStatus === 'error' ? <LocalReadError onRetry={() => setFavoriteAttempt(n => n + 1)} />
+        : favorites.length === 0 ? <EmptyState tone="inline" title={t('collections.emptyFavorites')} description={t('collections.emptyFavoritesHint')} />
+        : <ul className="divide-y divide-border">{favorites.map(item => <li key={item.id}><button type="button" className="touch-target w-full py-5 text-start" onClick={() => navigate(`/bible/explorer/${item.bookId}/${item.chapterNumber}?verse=${item.verseNumber}`)}><span className="block font-serif text-xl">{byId.get(item.bookId)?.displayName ?? item.bookId} {item.chapterNumber}:{item.verseNumber}</span><span className="mt-2 block text-base leading-relaxed text-text-secondary">{item.bibleVerseText}</span></button></li>)}</ul>
+      : status === 'loading' ? <div role="status" aria-busy="true"><span className="sr-only">{t('common.loading')}</span><SkeletonLines lines={4} /></div>
+      : status === 'error' ? <LocalReadError onRetry={() => setAttempt(n => n + 1)} />
+      : <>
+        {!creating && <Button className="min-h-12" onClick={() => setCreating(true)}>{t('collections.create')}</Button>}
+        {creating && <form onSubmit={create} className="space-y-4 border-y border-border py-6">
+          <label htmlFor="collection-name" className="block text-sm font-medium">{t('collections.namePlaceholder')}</label>
+          <input autoFocus aria-label={t('collections.namePlaceholder')} id="collection-name" value={name} maxLength={60} aria-invalid={Boolean(formError)} aria-describedby="collection-name-hint collection-name-error" onChange={event => { setName(event.target.value); setFormError(null); }} className="min-h-12 w-full rounded-sm border border-border bg-background px-3 text-base text-text-primary" />
+          <p id="collection-name-hint" className="text-sm text-text-secondary">{t('journey.collectionNameHint')}</p>
+          <p id="collection-name-error" role={formError ? 'alert' : undefined} className="text-sm text-error">{formError}</p>
+          <div className="flex flex-wrap gap-3"><Button type="submit" className="min-h-12">{t('collections.create')}</Button><Button type="button" variant="ghost" className="min-h-12" onClick={() => { setCreating(false); setFormError(null); }}>{t('common.cancel')}</Button></div>
+        </form>}
+        {collections.length === 0 ? <p className="py-6 text-base leading-relaxed text-text-secondary">{t('collections.emptyHint')}</p>
+          : <ul className="divide-y divide-border">{collections.map(collection => <li key={collection.id} className="py-2">
+            <button type="button" className="touch-target w-full py-4 text-start" aria-expanded={expanded === collection.id} aria-controls={`collection-${collection.id}`} onClick={() => setExpanded(expanded === collection.id ? null : collection.id)}>
+              <span className="block break-words font-serif text-2xl">{collection.name}</span>
+              <span className="mt-2 block text-sm text-text-secondary">{collection.verses.length} {t('collections.verses')} · {t(expanded === collection.id ? 'journey.collapse' : 'journey.expand')}</span>
+            </button>
+            {expanded === collection.id && <div id={`collection-${collection.id}`} className="pb-6">
+              {collection.verses.length === 0 ? <p className="text-base text-text-secondary">{t('collections.noVerses')}</p> : <ul>{collection.verses.map(reference => <li key={reference}><button type="button" className="touch-target min-h-12 py-3 text-start text-primary underline underline-offset-4" onClick={() => openReference(reference)}>{reference}</button></li>)}</ul>}
+            </div>}
+          </li>)}</ul>}
+      </>}
+    </div>
+  </FullScreenPage>;
 }

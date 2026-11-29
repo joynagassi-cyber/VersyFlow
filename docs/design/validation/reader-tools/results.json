@@ -1,0 +1,50 @@
+[
+  {
+    "width": 390,
+    "mode": "light",
+    "paint": {
+      "bg": "color(srgb 0.784314 0.541176 0 / 0.24)",
+      "image": "none",
+      "clone": "clone"
+    },
+    "distinctIcons": true,
+    "targets48": true,
+    "dialogsEscape": true
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "paint": {
+      "bg": "color(srgb 0.878431 0.666667 0.180392 / 0.28)",
+      "image": "none",
+      "clone": "clone"
+    },
+    "distinctIcons": true,
+    "targets48": true,
+    "dialogsEscape": true
+  },
+  {
+    "width": 1440,
+    "mode": "light",
+    "paint": {
+      "bg": "color(srgb 0.784314 0.541176 0 / 0.24)",
+      "image": "none",
+      "clone": "clone"
+    },
+    "distinctIcons": true,
+    "targets48": true,
+    "dialogsEscape": true
+  },
+  {
+    "width": 1440,
+    "mode": "dark",
+    "paint": {
+      "bg": "color(srgb 0.878431 0.666667 0.180392 / 0.28)",
+      "image": "none",
+      "clone": "clone"
+    },
+    "distinctIcons": true,
+    "targets48": true,
+    "dialogsEscape": true
+  }
+]

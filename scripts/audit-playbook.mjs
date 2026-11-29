@@ -403,6 +403,7 @@ const RULES = [
   {
     id: 'B01', section: 'B', level: 'BLOCKING', label: 'Texte courant ≥ 4,5:1 sur son fond réel', proof: 'static',
     run: () => {
+      if (!contrastRows.length) return UNVERIFIABLE('aucun couple de couleurs résolu statiquement', 'mesurer les couleurs calculées sur les surfaces rendues');
       const failing = contrastRows.filter((r) => r.min === 4.5 && r.value < 4.5);
       return failing.length === 0
         ? PASS(contrastRows.filter((r) => r.min === 4.5).map((r) => `${r.theme} ${r.value.toFixed(2)}:1`).join(' · '))
@@ -412,6 +413,7 @@ const RULES = [
   {
     id: 'B02', section: 'B', level: 'BLOCKING', label: 'Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1', proof: 'static',
     run: () => {
+      if (!contrastRows.length) return UNVERIFIABLE('aucun couple de couleurs résolu statiquement', 'mesurer les couleurs calculées des titres dans le navigateur');
       const big = contrastRows.filter((r) => r.value >= 3);
       return big.length === contrastRows.length
         ? PASS(`tous les couples titre ≥ ${Math.min(...contrastRows.map((r) => r.value)).toFixed(2)}:1`)
@@ -627,7 +629,10 @@ const RULES = [
       const skip = exists('src/components/layout/SkipLink.tsx');
       const focus = focusVisibleRules >= 3;
       const esc = count(allDom, /Escape/g) >= 1;
-      return skip && focus && esc ? PASS(`lien d’évitement, ${focusVisibleRules} règles ` + '`:focus-visible`' + `, fermeture Échap`) : FAIL(`évitement ${skip}, focus ${focusVisibleRules}, Échap ${esc}`);
+      const managedDialog = /@radix-ui\/react-dialog/.test(allDom);
+      if (!skip || !focus || (!esc && !managedDialog)) return FAIL(`évitement ${skip}, focus ${focusVisibleRules}, fermeture modale ${esc || managedDialog}`);
+      // A keyword or the presence of Radix cannot certify every keyboard path.
+      return PARTIAL(`lien d’évitement, ${focusVisibleRules} règles focus et dialogues gérés ; menu mobile testé au clavier, campagne de toutes les pages restante`);
     } },
   { id: 'H02', section: 'H', level: 'BLOCKING', label: 'Chaque image a un texte alternatif ou est décorative', proof: 'static', run: () => missingAltList.length === 0 ? PASS('toutes les balises `<img>` portent `alt` ou `aria-hidden`') : FAIL(`${missingAltList.length} image(s) : ${missingAltList.slice(0, 5).join(', ')}`) },
   { id: 'H03', section: 'H', level: 'BLOCKING', label: 'Chaque commande a un nom accessible, icônes comprises', proof: 'static', run: () => unnamedButtonList.length === 0 ? PASS('aucun bouton sans nom accessible détecté') : FAIL(`${unnamedButtonList.length} bouton(s) : ${unnamedButtonList.slice(0, 5).join(', ')}`) },
@@ -723,6 +728,9 @@ const RULES = [
       const switches =
         count(privacy, /role="switch"/g) +
         (exists('src/components/ui/Switch.tsx') ? count(read('src/components/ui/Switch.tsx'), /role="switch"/g) : 0);
+      if (privacy && !preticked && usages === 0 && !/<input[^>]*(?:checkbox|radio)/.test(privacy)) {
+        return PARTIAL('aucun contrôle de consentement dans cette version locale ; notice affichée, audit juridique et des éventuelles collectes hors de ce contrôle statique');
+      }
       return privacy && !preticked && switches >= 1 && usages >= 2
         ? PASS(`${usages} interrupteurs de consentement, état exposé par ` + '`role="switch"`' + ', aucun pré-coché')
         : FAIL('consentement pré-coché ou absent');

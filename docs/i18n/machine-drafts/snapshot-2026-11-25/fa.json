@@ -1,0 +1,960 @@
+{
+  "locale": "fa",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.contextPages",
+      "source": "Screens linked to a verse, family or session",
+      "translation": "صفحه‌های مرتبط با یک آیه، خانواده یا جلسه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverUnavailable",
+      "source": "Remote image unavailable: showing a local cover.",
+      "translation": "تصویر از راه دور در دسترس نیست: یک پوشش محلی را نشان می‌دهد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination22",
+      "source": "Family points",
+      "translation": "امتیاز خانواده",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination29",
+      "source": "Create a profile",
+      "translation": "ایجاد پروفایل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination33",
+      "source": "Appearance",
+      "translation": "ظاهر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination38",
+      "source": "Session settings",
+      "translation": "تنظیمات جلسه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination44",
+      "source": "Tags",
+      "translation": "برچسب‌ها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination52",
+      "source": "Flashcards",
+      "translation": "فلش کارت‌ها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.showPreview",
+      "source": "Show preview",
+      "translation": "نمایش پیش‌نمایش",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.liveAppearance",
+      "source": "Changes saved automatically",
+      "translation": "تغییرات به طور خودکار ذخیره شدند",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.plainBackground",
+      "source": "No background image",
+      "translation": "بدون تصویر پس زمینه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityAll",
+      "source": "All activity",
+      "translation": "تمام فعالیت‌ها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyStart",
+      "source": "Begin together",
+      "translation": "با هم شروع کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_missed",
+      "source": "has not reviewed recently",
+      "translation": "اخیراً بررسی نکرده است",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassage",
+      "source": "Your first passage",
+      "translation": "اولین عبور شما",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassageHint",
+      "source": "Choose a Bible passage to begin, at your own pace.",
+      "translation": "برای شروع، با سرعت دلخواه خود، یک متن از کتاب مقدس را انتخاب کنید.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.choosePassage",
+      "source": "Choose a passage",
+      "translation": "یک گذرگاه انتخاب کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.readPassage",
+      "source": "Read this passage",
+      "translation": "این قسمت را بخوانید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.earlierReviews",
+      "source": "To revisit",
+      "translation": "برای بازدید مجدد",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.chooseTranslation",
+      "source": "Choose a translation",
+      "translation": "ترجمه را انتخاب کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.noSessionHint",
+      "source": "Open a passage from the Bible to begin a session.",
+      "translation": "برای شروع جلسه، بخشی از کتاب مقدس را باز کنید.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.searchLanguageExample",
+      "source": "Français, English, العربية…",
+      "translation": "فرانسه، انگلیسی، العربیة…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageCatalogue",
+      "source": "All languages",
+      "translation": "همه زبان‌ها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.begin",
+      "source": "Prepare my space",
+      "translation": "جای من را آماده کن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileTitle",
+      "source": "What should we call you?",
+      "translation": "چی باید صدات کنیم؟",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.unavailableBibles",
+      "source": "These translations are listed in the catalogue, but their text is not bundled here. They cannot be selected to begin.",
+      "translation": "این ترجمه‌ها در فهرست فهرست شده‌اند، اما متن آنها در اینجا ارائه نشده است. نمی‌توان آنها را برای شروع انتخاب کرد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit1Desc",
+      "source": "Review each verse just before you forget it: maximum retention for minimal effort.",
+      "translation": "هر آیه را درست قبل از اینکه فراموش کنید، مرور کنید: حداکثر ماندگاری با حداقل تلاش.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.dataUnavailable",
+      "source": "Data unavailable",
+      "translation": "داده‌ها در دسترس نیستند",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.viewProgress",
+      "source": "View progress",
+      "translation": "مشاهده پیشرفت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.reviewsDue",
+      "source": "Reviews due",
+      "translation": "مهلت بررسی‌ها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.fontSize",
+      "source": "Text size",
+      "translation": "اندازه متن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.leaf",
+      "source": "Leaf",
+      "translation": "برگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.sky",
+      "source": "Sky",
+      "translation": "آسمان",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.nextPassages",
+      "source": "Show more",
+      "translation": "نمایش بیشتر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterLoading",
+      "source": "Loading chapter…",
+      "translation": "در حال بارگذاری فصل…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.summaryUnavailableHint",
+      "source": "Statistics could not be read. Your session is still recorded.",
+      "translation": "آمار قابل خواندن نیست. جلسه شما هنوز ضبط شده است.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.noComparison",
+      "source": "No comparison available",
+      "translation": "مقایسه‌ای در دسترس نیست",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.avgReview",
+      "source": "Average time per review",
+      "translation": "میانگین زمان هر بررسی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.result",
+      "source": "{{count}} passage(s) added · {{skipped}} already present or duplicated.",
+      "translation": "متن(های) {{count}} اضافه شد · {{skipped}} از قبل موجود یا کپی شده است.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.cloud",
+      "source": "Cloud sync",
+      "translation": "همگام‌سازی ابری",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSection",
+      "source": "App Icon",
+      "translation": "آیکون برنامه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.seasonal",
+      "source": "Seasons & Celebrations",
+      "translation": "فصل‌ها و جشن‌ها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.lora",
+      "source": "Lora",
+      "translation": "لورا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.playfair-display",
+      "source": "Playfair Display",
+      "translation": "نمایش پلی‌فیر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appSection",
+      "source": "App",
+      "translation": "برنامه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appearanceSection",
+      "source": "Appearance & Reading",
+      "translation": "ظاهر و خواندن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataHighlights",
+      "source": "My highlights",
+      "translation": "نکات برجسته من",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataSemanticTags",
+      "source": "My semantic tags",
+      "translation": "برچسب‌های معنایی من",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.unknownLanguageGroup",
+      "source": "Other versions",
+      "translation": "نسخه‌های دیگر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotInBuild",
+      "source": "This version is not included in this build: it cannot be downloaded.",
+      "translation": "این نسخه در این ساخت گنجانده نشده است: نمی‌توان آن را دانلود کرد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswersHint",
+      "source": "In local mode, session answers stay here: there is no remote server to send them to.",
+      "translation": "در حالت محلی، پاسخ‌های جلسه اینجا می‌مانند: هیچ سرور راه دوری برای ارسال آنها وجود ندارد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.progressPage",
+      "source": "Statistics & progress",
+      "translation": "آمار و پیشرفت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.expandRail",
+      "source": "Expand navigation",
+      "translation": "گسترش ناوبری",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.autoFlipIn",
+      "source": "Auto-flip in {{seconds}}s",
+      "translation": "چرخش خودکار در {{seconds}}s",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskMode",
+      "source": "Masking mode",
+      "translation": "حالت ماسک کردن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualMaskHint",
+      "source": "Tap a word to mask or unmask it.",
+      "translation": "برای ماسک کردن یا برداشتن ماسک از روی یک کلمه، روی آن ضربه بزنید.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceExpected",
+      "source": "Expected reference: {{reference}}",
+      "translation": "مرجع مورد انتظار: {{reference}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.slogan",
+      "source": "Your slogan",
+      "translation": "شعار شما",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailableHint",
+      "source": "Levels could not be read. Nothing was erased.",
+      "translation": "سطوح قابل خواندن نبودند. هیچ چیز پاک نشده بود.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.favoritesUnavailable",
+      "source": "Your favorites could not be read. Your data is intact.",
+      "translation": "موارد دلخواه شما قابل خواندن نیستند. اطلاعات شما دست نخورده است.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "analytics.reload",
+      "source": "Refresh",
+      "translation": "تازه کردن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodSmart",
+      "source": "Adaptive masking",
+      "translation": "پوشش تطبیقی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.communityMissing",
+      "source": "This community was not found",
+      "translation": "این انجمن یافت نشد",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionNameError",
+      "source": "Enter a name between 1 and 60 characters.",
+      "translation": "نامی بین ۱ تا ۶۰ کاراکتر وارد کنید.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionDuplicate",
+      "source": "A collection already has this name.",
+      "translation": "یک مجموعه از قبل این نام را دارد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.chooseExercise",
+      "source": "Choose an exercise",
+      "translation": "یک تمرین انتخاب کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.reader",
+      "source": "Loading the text…",
+      "translation": "در حال بارگذاری متن…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.exercise",
+      "source": "Preparing the exercise…",
+      "translation": "آماده سازی تمرین…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.workspace",
+      "source": "Loading the verse…",
+      "translation": "در حال بارگذاری آیه…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.dashboard",
+      "source": "Loading the numbers…",
+      "translation": "در حال بارگذاری شماره‌ها…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.demoNotice",
+      "source": "Local demo: use fictional credentials, not a personal password. This account will not be synced.",
+      "translation": "نسخه آزمایشی محلی: از اعتبارنامه‌های فرضی استفاده کنید، نه از رمز عبور شخصی. این حساب همگام‌سازی نخواهد شد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.password",
+      "source": "Password",
+      "translation": "رمز عبور",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.memorizeDesc",
+      "source": "Choose your verses and move at your own pace, one session at a time.",
+      "translation": "ابیات خود را انتخاب کنید و با سرعت خودتان، هر جلسه، یک بار، پیش بروید.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successTitle",
+      "source": "Congratulations, you have taken a big step!",
+      "translation": "تبریک می‌گویم، شما قدم بزرگی برداشته‌اید!",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reminders.weeklySavedWeb",
+      "source": "On Web browsers, your schedule is saved locally; background notifications require the mobile app.",
+      "translation": "در مرورگرهای وب، برنامه شما به صورت محلی ذخیره می‌شود؛ اعلان‌های پس‌زمینه به برنامه تلفن همراه نیاز دارند.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryVerse",
+      "source": "Verse analysed",
+      "translation": "آیه تحلیل شده",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksSummary",
+      "source": "Books ranked by number of memorised verses.",
+      "translation": "کتاب‌ها بر اساس تعداد آیات حفظ شده رتبه‌بندی شده‌اند.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardReviewsUnit",
+      "source": "rev.",
+      "translation": "برگرد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "translation": "سهولت بررسی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noVerses",
+      "source": "No verses memorised",
+      "translation": "هیچ آیه‌ای حفظ نشده است",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSummary",
+      "source": "{{mastered}} mastered, {{learning}} in progress, {{fresh}} new.",
+      "translation": "{{mastered}} اصلاح‌شده، {{learning}} در حال انجام، {{fresh}} جدید.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusTitle",
+      "source": "Verses by status",
+      "translation": "آیات بر اساس جایگاه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.thisWeekShort",
+      "source": "This wk",
+      "translation": "این هفته",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyMembers",
+      "source": "Fictional members",
+      "translation": "اعضای خیالی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.reset",
+      "source": "Reset demo",
+      "translation": "بازنشانی نسخه آزمایشی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.title",
+      "source": "Weekly schedule",
+      "translation": "برنامه هفتگی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.reviewBody",
+      "source": "Take a moment to review the verses you are learning.",
+      "translation": "لحظاتی را برای مرور آیاتی که یاد می‌گیرید، اختصاص دهید.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.dueCount",
+      "source": "{{count}} due",
+      "translation": "{{count}} به دلیل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewedCount",
+      "source": "{{count}} review(s)",
+      "translation": "نقد و بررسی‌های {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_opaque",
+      "source": "Opaque",
+      "translation": "مات",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.opaque",
+      "source": "Opaque",
+      "translation": "مات",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "تنظیم مجدد شیشه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.currentGradient",
+      "source": "Current gradient",
+      "translation": "گرادیان جریان",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_fraternite",
+      "source": "Fellowship",
+      "translation": "بورسیه تحصیلی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_lumieres",
+      "source": "Light",
+      "translation": "نور",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.analyticsHint",
+      "source": "Charts and retention",
+      "translation": "نمودارها و میزان حفظ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.collectionsHint",
+      "source": "Organize your verses",
+      "translation": "اشعارتان را مرتب کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.summaryLocalScoring",
+      "source": "These answers are reported locally. They do not award FSRS points, team bonuses or badges.",
+      "translation": "این پاسخ‌ها به صورت محلی گزارش می‌شوند. آنها امتیاز FSRS، پاداش تیمی یا نشان اعطا نمی‌کنند.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeActionHint",
+      "source": "Only participants can advance. The challenge can be completed once every participant reaches the target.",
+      "translation": "فقط شرکت‌کنندگان می‌توانند پیشرفت کنند. چالش زمانی تکمیل می‌شود که هر شرکت‌کننده به هدف برسد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLeaf",
+      "source": "Leaf",
+      "translation": "برگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconSun",
+      "source": "Sun",
+      "translation": "خورشید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.change",
+      "source": "Change",
+      "translation": "تغییر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createProfile",
+      "source": "Create a profile",
+      "translation": "ایجاد پروفایل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.behind",
+      "source": "Behind",
+      "translation": "پشت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorLabel",
+      "source": "Colour",
+      "translation": "رنگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createFamilyCta",
+      "source": "Create my family",
+      "translation": "خانواده‌ام را بساز",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createTitle",
+      "source": "Create my family",
+      "translation": "خانواده‌ام را بساز",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dangerZone",
+      "source": "Sensitive area",
+      "translation": "منطقه حساس",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.daysAgo",
+      "source": "{{count}} d ago",
+      "translation": "{{count}} چند روز پیش",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.eachOwnDevice",
+      "source": "Everyone on their own device",
+      "translation": "هر کسی روی دستگاه خودش",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnStreak",
+      "source": "Streak day",
+      "translation": "روز خط خطی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistory",
+      "source": "No challenge points yet. Verse points add up from your very first memorisation.",
+      "translation": "هنوز امتیاز چالشی وجود ندارد. امتیاز آیات از همان اولین حفظ کردن شما جمع می‌شود.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.invited",
+      "source": "Invited",
+      "translation": "دعوت شده",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassageDesc",
+      "source": "Everyone memorises the same passage",
+      "translation": "همه همان متن را حفظ می‌کنند",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.memberNotFound",
+      "source": "This member is no longer part of the active family (or their profile is no longer readable).",
+      "translation": "این عضو دیگر عضوی از خانواده فعال نیست (یا پروفایل او دیگر قابل خواندن نیست).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengeForMember",
+      "source": "This member is not taking part in any running challenge.",
+      "translation": "این عضو در هیچ چالش دویدنی شرکت نمی‌کند.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.openSession",
+      "source": "Open the session",
+      "translation": "جلسه را باز کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodLabel",
+      "source": "Period",
+      "translation": "دوره",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.points",
+      "source": "points",
+      "translation": "امتیازها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationHero",
+      "source": "Memorise together",
+      "translation": "با هم به خاطر بسپارید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOffline",
+      "source": "Offline · memorising locally",
+      "translation": "آفلاین · حفظ کردن به صورت محلی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step1of2",
+      "source": "Step 1 of 2",
+      "translation": "مرحله ۱ از ۲",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tapToFlip",
+      "source": "Tap to flip the card",
+      "translation": "برای برگرداندن کارت، ضربه بزنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorSky",
+      "source": "Sky",
+      "translation": "آسمان",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactKeepGoing",
+      "source": "Continue",
+      "translation": "ادامه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityMissed",
+      "source": "has not reviewed recently",
+      "translation": "اخیراً بررسی نکرده است",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branches",
+      "source": "Branches",
+      "translation": "شاخه‌ها",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataMeasured",
+      "source": "These figures are read from the local SQLite base when the screen opens. No version number is shown: the base does not expose one.",
+      "translation": "این ارقام هنگام باز شدن صفحه از پایگاه داده محلی SQLite خوانده می‌شوند. هیچ شماره نسخه‌ای نشان داده نمی‌شود: پایگاه داده، شماره نسخه‌ای را نمایش نمی‌دهد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mine",
+      "source": "My tags",
+      "translation": "برچسب‌های من",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.myTags",
+      "source": "My tags",
+      "translation": "برچسب‌های من",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.offlineNote",
+      "source": "The semantic base is local: it works offline and makes no network call when it opens.",
+      "translation": "پایگاه معنایی محلی است: به صورت آفلاین کار می‌کند و هنگام باز شدن هیچ فراخوانی شبکه‌ای انجام نمی‌دهد.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.relations",
+      "source": "Relations",
+      "translation": "روابط",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseNode",
+      "source": "Review this node",
+      "translation": "این گره را مرور کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefPlaceholder",
+      "source": "joh:3:16",
+      "translation": "یوحنا:۳:۱۶",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.openVerse",
+      "source": "Open the chapter",
+      "translation": "فصل را باز کنید",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.unavailableDesc",
+      "source": "The notebook could not be read on this device. Your notes are not deleted.",
+      "translation": "دفترچه یادداشت در این دستگاه قابل خواندن نیست. یادداشت‌های شما حذف نمی‌شوند.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

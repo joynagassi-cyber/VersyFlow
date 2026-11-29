@@ -1,0 +1,641 @@
+{
+  "status": "machine-translated-native-review-pending",
+  "nativeReviewed": false,
+  "locales": [
+    {
+      "locale": "ar",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "25e4a1a7c2c24978776029a2dbef3fc6e2babf893df9ec3aef0573aae9f01290",
+      "beforeSha256": "909f0a0eaea032d9361f3d50294241733e7225d9513ba1f764db6e31793efb48",
+      "afterSha256": "1bf2625b3b010addab0aa54df2a756181c13fb5611c9d6f92c4b7b14638e2dc2",
+      "accepted": [
+        {
+          "key": "appearanceEditor.theme_arc-sanctuaire-bois",
+          "source": "Quiet Sanctuary",
+          "translation": "ملاذ هادئ",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.theme_arc-arche-jerusalem",
+          "source": "Stones of Jerusalem",
+          "translation": "أحجار القدس",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.fontsLoading",
+          "source": "Loading fonts…",
+          "translation": "جارٍ تحميل الخطوط…",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.analytics",
+          "source": "Detailed statistics",
+          "translation": "إحصائيات تفصيلية",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.progress",
+          "source": "Progress",
+          "translation": "التقدم",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.chooseLearner",
+          "source": "Choose who is learning",
+          "translation": "اختر المتعلم",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.multipleLearners",
+          "source": "Multiple learners",
+          "translation": "متعلمون متعددون",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.progressHint",
+          "source": "In progress and due for review",
+          "translation": "قيد التعلم وموعد لتدريب الذاكرة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.reviewHint",
+          "source": "Review queue",
+          "translation": "قائمة انتظار جلسات تدريب الذاكرة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.backupHint",
+          "source": "Export or import",
+          "translation": "تصدير أو استيراد",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.historyHint",
+          "source": "Past reviews",
+          "translation": "جلسات التكرار المتباعد السابقة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.themeHint",
+          "source": "Light, dark and accent",
+          "translation": "فاتح، داكن، وتمييز",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.sessionHint",
+          "source": "Goal and duration",
+          "translation": "الهدف والمدة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.remindersHint",
+          "source": "Times and frequency",
+          "translation": "الأوقات والتكرار",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.danger",
+          "source": "Danger zone",
+          "translation": "منطقة الخطر",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "settingsHub.localBackup",
+          "source": "Local backup",
+          "translation": "محلي النسخ الاحتياطي",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sessionLiveLocalCount",
+          "source": "{{count}} answers on this device",
+          "translation": "{{count}} الإجابات على هذا الجهاز",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sessionLiveLocalHint",
+          "source": "Local mode · answers stay on this device, like the family sessions.",
+          "translation": "الوضع المحلي · تبقى الإجابات على هذا الجهاز، مثل جلسات العائلة.",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sessionLivePendingHint",
+          "source": "They are saved on this device.",
+          "translation": "يتم حفظها على هذا الجهاز.",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconStar",
+          "source": "Star",
+          "translation": "نجمة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconHeart",
+          "source": "Heart",
+          "translation": "قلب",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconMoon",
+          "source": "Moon",
+          "translation": "قمر",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconFire",
+          "source": "Flame",
+          "translation": "لهب",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.iconBook",
+          "source": "Book",
+          "translation": "كتاب",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noChallengeForMemberTitle",
+          "source": "No active challenge",
+          "translation": "لا يوجد تحدٍ نشط",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.activityFeed",
+          "source": "Family feed",
+          "translation": "موجز العائلة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.entriesCount",
+          "source": "{{count}} entrie(s)",
+          "translation": "{{count}} إدخال(ات)",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.challengesDone",
+          "source": "{{count}} challenge(s) completed",
+          "translation": "{{count}} تحدي(ات) مكتمل",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.emptyHistoryTitle",
+          "source": "No scored challenge yet",
+          "translation": "لا يوجد تحدٍ مسجل بعد",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pointsProgress",
+          "source": "Progress to the next tier",
+          "translation": "التقدم إلى المستوى التالي",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.pointsUnavailableShort",
+          "source": "Points cannot be computed without an active profile.",
+          "translation": "لا يمكن احتساب النقاط بدون ملف تعريف نشط.",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.noParticipantsHint",
+          "source": "This session’s points appear as soon as a member finishes their part.",
+          "translation": "تظهر نقاط هذه الجلسة فور انتهاء العضو من دوره.",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.overview",
+          "source": "Overview",
+          "translation": "نظرة عامة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sections",
+          "source": "Family sections",
+          "translation": "أقسام العائلة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.leader",
+          "source": "leading",
+          "translation": "القيادة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.youMemorizeAs",
+          "source": "You are memorising as",
+          "translation": "أنت تحفظ كـ",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.familyStreak",
+          "source": "Family streak",
+          "translation": "سلسلة العائلة",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.runningChallenge",
+          "source": "Challenge in progress",
+          "translation": "التحدي جارٍ",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.seeAll",
+          "source": "See all",
+          "translation": "عرض الكل",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.weeklyLeaderboard",
+          "source": "This week’s leaderboard",
+          "translation": "لوحة المتصدرين لهذا الأسبوع",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.hubMeasured",
+          "source": "Streak, today’s participation and the leaderboard are computed on this device from the activity feed and local challenges. Anything not measured yet shows a dash.",
+          "translation": "يتم احتساب السلسلة ومشاركة اليوم ولوحة المتصدرين على هذا الجهاز من موجز النشاط والتحديات المحلية. أي شيء لم يتم قياسه بعد يظهر بعلامة شرطة.",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.daysLeft",
+          "source": "D-{{days}}",
+          "translation": "الأيام المتبقية: {{days}}",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "familyPlus.daysShort",
+          "source": "{{count}} d",
+          "translation": "الأيام: {{count}}",
+          "status": "machine-translated-native-review-pending"
+        },
+        {
+          "key": "notes.tabBook",
+          "source": "Book",
+          "translation": "كتاب",
+          "status": "machine-translated-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "de",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "8bf5d3d23bd7dc88f8ca2069015fba1aeca4969dd62edc293cb843002424129c",
+      "beforeSha256": "d853c13a26106f0e3c2e5a15d37186c5051db8fd8d380fa6cf41dbb04530ba30",
+      "afterSha256": "d853c13a26106f0e3c2e5a15d37186c5051db8fd8d380fa6cf41dbb04530ba30",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "zh",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "8293ddd1f0ee4313c562dc31ecc357ed3eb6573ab118d3e7c96ee6fdd993f4a7",
+      "beforeSha256": "04bb68eb266801ca32063c14d72b950a850709d7533ae8dab5231ffee1c1ecb5",
+      "afterSha256": "04bb68eb266801ca32063c14d72b950a850709d7533ae8dab5231ffee1c1ecb5",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "es",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "e3a2e7ebe6e20818e35ac2e5ce1741a66de236cbfaa99abfbd7cfcdce4116ad8",
+      "beforeSha256": "793a9f3eb4c9e9a0b85497a2924ea47a557302326b0903a8ef1d2bccb4b4641d",
+      "afterSha256": "793a9f3eb4c9e9a0b85497a2924ea47a557302326b0903a8ef1d2bccb4b4641d",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "pt",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "1d5ebf6e844d8eafb601353d9e11899bbe63ce42b350281736e13beaae9fc65f",
+      "beforeSha256": "10fe30c23b40875c4dea2cabe1f6f11c56e9b7fec55df13e0441e5da77727399",
+      "afterSha256": "10fe30c23b40875c4dea2cabe1f6f11c56e9b7fec55df13e0441e5da77727399",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "id",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "b021f87ff9d362e76095b72d0b21d6927b159cf4e9c08a8bd8a624ff23a480ae",
+      "beforeSha256": "a37855f0c23a5e209d97d8ca205aac3a0bd6de0c77361ead15db24dad4c0c3d2",
+      "afterSha256": "a37855f0c23a5e209d97d8ca205aac3a0bd6de0c77361ead15db24dad4c0c3d2",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ms",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "d20bc5c8ba7884dd3bd9a43220479eebf77b05cf3e6e4be5f385bb0b1925cfa4",
+      "beforeSha256": "191455f49e35c495bafc716588f0a1593155e4d167deff1abd94d4d6bc051bda",
+      "afterSha256": "191455f49e35c495bafc716588f0a1593155e4d167deff1abd94d4d6bc051bda",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "vi",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "e3b889aeb083c6bacb66063228eff66df76693a13f1c042af767aa5cb7e44047",
+      "beforeSha256": "35000092d84536a43c3773df013a290f533697c449aaa2982af2ffdd07ba4ab6",
+      "afterSha256": "35000092d84536a43c3773df013a290f533697c449aaa2982af2ffdd07ba4ab6",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "hi",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "e78bb5ace657f2cc908e29ab16997068e25e793f34e4e89fc18cb5c5a1110f1f",
+      "beforeSha256": "23f10ea92f7cf525dba8f042f65146fd26d162057b83b36c732ff44942827358",
+      "afterSha256": "23f10ea92f7cf525dba8f042f65146fd26d162057b83b36c732ff44942827358",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "sw",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "508fa29f3ea3a31b5f3b6a40ac5307ea97459243cf3a302177a68f60d4922a76",
+      "beforeSha256": "f89c27beccbe344443e2cd19805f496e74519849435261e84999b57d7cc23bb9",
+      "afterSha256": "f89c27beccbe344443e2cd19805f496e74519849435261e84999b57d7cc23bb9",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ta",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "5795b7b5d056c504236e1a67eeb51726924c19963d91a3b58c76d94c4e3b7a25",
+      "beforeSha256": "7d7be313d63ffc8114dfa4b7075b782032e8d442fa97be6c2387c5d3a746308a",
+      "afterSha256": "7d7be313d63ffc8114dfa4b7075b782032e8d442fa97be6c2387c5d3a746308a",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "te",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "2b4ef095e380cf936701acaf2cab616b1c6ecf17bd338d69aeb06a0802422491",
+      "beforeSha256": "76e50a129b0809ac77b16d0aac52ac4aeaba308c9bad46d3054bcd617ec939da",
+      "afterSha256": "76e50a129b0809ac77b16d0aac52ac4aeaba308c9bad46d3054bcd617ec939da",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "th",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "d03d9bed1c149c46b596b2eddaf74f90950cb98bd873564caebf24d2416c3fa2",
+      "beforeSha256": "d787b083c6d317620d474687ac0b048e50dd20c1acd63c4574cd2b9142c97abe",
+      "afterSha256": "d787b083c6d317620d474687ac0b048e50dd20c1acd63c4574cd2b9142c97abe",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "tr",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "91e63bf0262620ff86887d5b407b4669daaf867443624fa8e44a01a45392eb93",
+      "beforeSha256": "db146c22911f5407e8a65fc242708b2cb7ae0833ae5a8f0fdfcc3e5b6cfeee96",
+      "afterSha256": "db146c22911f5407e8a65fc242708b2cb7ae0833ae5a8f0fdfcc3e5b6cfeee96",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ru",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "36fb289cee0ece55e5e8c29b6bbff1bb28b475afc3d5ec876125e1e74ffb72af",
+      "beforeSha256": "19c1d83a5508e823659d8a1d5af373ed5228b5a4edcbbbf29a6523ac6e2ad66a",
+      "afterSha256": "19c1d83a5508e823659d8a1d5af373ed5228b5a4edcbbbf29a6523ac6e2ad66a",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ja",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "6f555407a85f915e87d5927c90579fcf953ef644b48df3fa6eee21c7b75ed8c8",
+      "beforeSha256": "a3048d10492a5855552fea7a9e2d46d57de25faaaceee73dc28113223a71f629",
+      "afterSha256": "a3048d10492a5855552fea7a9e2d46d57de25faaaceee73dc28113223a71f629",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ko",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "6e2cbf4d35c855e7c466fdaca12ae9b2c3262cab24033224b844d68cf2b81ef4",
+      "beforeSha256": "87009d69ac206498a1a7e3d0a34da4c29fd0ea5527801afb59a6114fb53cb90c",
+      "afterSha256": "87009d69ac206498a1a7e3d0a34da4c29fd0ea5527801afb59a6114fb53cb90c",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "he",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "8365e310ab45d69241be36ee5a590bbb40a5667deead7198ac1f0471aabf5d16",
+      "beforeSha256": "481565274df2d36504a15f2b0d4a4d6277471d24c6a03c974963e15aeb40900c",
+      "afterSha256": "481565274df2d36504a15f2b0d4a4d6277471d24c6a03c974963e15aeb40900c",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "nl",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "7b2ccb75f11fad6adc40a72426cc32a6ba0d2d55b6b980042cf14cac7bb0d127",
+      "beforeSha256": "b69f1ad1498497260e0d059783e085bbaa35b0993b276364e934837e8ec501c6",
+      "afterSha256": "b69f1ad1498497260e0d059783e085bbaa35b0993b276364e934837e8ec501c6",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "pl",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "4e594a2b30bc306547896b4fc9ba02d739f1ab26e1a95827c6ff00c75be85611",
+      "beforeSha256": "87cc1849a2e9fd609970332e8e43df35b387ae6bda4945207d07a17963da3c1d",
+      "afterSha256": "87cc1849a2e9fd609970332e8e43df35b387ae6bda4945207d07a17963da3c1d",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "it",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "23e3e337afbff8a7c2a6a59c1c101db1dd98d118d669900e79ef2a185e9e77b2",
+      "beforeSha256": "cd7231cb44640c2f3a923ab1fb9ef251dfe760da337c22268dbf7dd75c4c2fcc",
+      "afterSha256": "cd7231cb44640c2f3a923ab1fb9ef251dfe760da337c22268dbf7dd75c4c2fcc",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "fa",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "4c8da096a4889570c18a9de6de9e1da63516c9f8851c22b5bb29761a93ebed4c",
+      "beforeSha256": "9160475dc8ea05eeb899a64deb36ab704ecee65e6c9ffe3d7bc8bfcc8698505e",
+      "afterSha256": "9160475dc8ea05eeb899a64deb36ab704ecee65e6c9ffe3d7bc8bfcc8698505e",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "bn",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "b7475cf20f5fc8affa865187f71a0f68c809f64c202135160cc861333b8f1061",
+      "beforeSha256": "f811e97425477d3914280a9a5313ed7a40c5f037d2e00ccad17c54983c1501d3",
+      "afterSha256": "f811e97425477d3914280a9a5313ed7a40c5f037d2e00ccad17c54983c1501d3",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ur",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "1c89105c874cafb51c4984bc933860b1a1054b01a4fa7db1f1c089b274120347",
+      "beforeSha256": "3a7ddb6d803bc6427a8cf215eff721d8a0fd864cd9cf58a0c49a666757cc0e16",
+      "afterSha256": "3a7ddb6d803bc6427a8cf215eff721d8a0fd864cd9cf58a0c49a666757cc0e16",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "am",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "8fda79dab9a5219660864f62cab7e2b48b79eccc35789e548226dd8a21118f14",
+      "beforeSha256": "073fe499ca17c57df3b065dce8213c87d67aabee3e82bf84e081a58cca7408fb",
+      "afterSha256": "073fe499ca17c57df3b065dce8213c87d67aabee3e82bf84e081a58cca7408fb",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ne",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "57682500eb9004595618aa63d79b0af5298182c4b070a086c228fc8f9228486c",
+      "beforeSha256": "860d4c599ba69bb040c56c6da7da64c3a22e6a078f21efef52575c057dd19da1",
+      "afterSha256": "860d4c599ba69bb040c56c6da7da64c3a22e6a078f21efef52575c057dd19da1",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ha",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "2af2f101291461e31d184942f13017af9fa82831391e6b3b07bb0e3a61ccea26",
+      "beforeSha256": "b22d00bb3532f44dd06a541a022d694bc92d0c8767d5f5431cba83fbc69143f4",
+      "afterSha256": "b22d00bb3532f44dd06a541a022d694bc92d0c8767d5f5431cba83fbc69143f4",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "yo",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "8468858be54f5aa153cf0b5999387f84e89bc3c0e08b5b8c6f07b7a591a3732b",
+      "beforeSha256": "01153e2f4cad581081d45cc0e481ef11439b308844ef8fd3d0f5e12d6865d035",
+      "afterSha256": "01153e2f4cad581081d45cc0e481ef11439b308844ef8fd3d0f5e12d6865d035",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ku",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "8ec2bdb2599ea9e196b765fc651099f38bdd5efb47be46b7ac0504dbb98f4f7f",
+      "beforeSha256": "496d392e882865c158803351046574a032c5bdf412c028c48fe5648df823211c",
+      "afterSha256": "496d392e882865c158803351046574a032c5bdf412c028c48fe5648df823211c",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ps",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "50a8b9ebbcf2e98865623c4f5afcd895be1cf6631bd98a32083a29bc3a14b1dc",
+      "beforeSha256": "ad4ba91a13373806bbddb26723622a267ddeb52aa22a5559228ed39b880304d6",
+      "afterSha256": "ad4ba91a13373806bbddb26723622a267ddeb52aa22a5559228ed39b880304d6",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "sd",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "a4e3647dd3e88b6fafc1237bb92a8a97488c2f9f242a53ec583704a56bf18325",
+      "beforeSha256": "7a7d368db3c52a6a1e3f332a57274c6f30c8cbfd0d6c7464ae39a83b3af76d8a",
+      "afterSha256": "7a7d368db3c52a6a1e3f332a57274c6f30c8cbfd0d6c7464ae39a83b3af76d8a",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ml",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "d15ad02c7726e41403ea7d1461452fbce343bc0b8e023718909795f1a922a339",
+      "beforeSha256": "e6fe76b4cbd8baf959d5c0b89f672207799e132c3524f270ebfa869fdba3b297",
+      "afterSha256": "e6fe76b4cbd8baf959d5c0b89f672207799e132c3524f270ebfa869fdba3b297",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "si",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "2862ba176d0f7b5f41934a77769c1ee978602832ea6e1b73a2872ba992c533ef",
+      "beforeSha256": "fb1cfd9d82c19340a77d54dd3c2d15a2a5c7179cf1733da275f3f9bbe720a533",
+      "afterSha256": "fb1cfd9d82c19340a77d54dd3c2d15a2a5c7179cf1733da275f3f9bbe720a533",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "km",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "0fa88ec1e1a0d4c5c166d0c036bfe5995c4fce10f30f99f6872c09cfe3c68211",
+      "beforeSha256": "4562e713625b9e2bb112ab598b8d9a8afd2a3a7bf63d383f0796a6e0369dbc84",
+      "afterSha256": "4562e713625b9e2bb112ab598b8d9a8afd2a3a7bf63d383f0796a6e0369dbc84",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "lo",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "27104b3e7440a0e2646573653641d63c945c64716b938931d4365886d35127f8",
+      "beforeSha256": "eb0ad24a05c70f97c544c76df16d14812eea6f2034208be770b1ccd71bd2cfd7",
+      "afterSha256": "eb0ad24a05c70f97c544c76df16d14812eea6f2034208be770b1ccd71bd2cfd7",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "my",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "cfbedcc8676f832125b0fc762c8c0b05da6f0a0fa17ff9c176973172094a115e",
+      "beforeSha256": "587512e39f50f977ea72a2c248cddaec55fec5de901ab76383a774aa6f5dec7b",
+      "afterSha256": "587512e39f50f977ea72a2c248cddaec55fec5de901ab76383a774aa6f5dec7b",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "zh-Hant",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "7bb1f52334946d4d4b48e0ca75f84abb87923dbb46dfed324918d1e9c219ba76",
+      "beforeSha256": "0dd7a50663684fc5e8ab56edf0292eb984d53867fd3809cf843e1da747f926c9",
+      "afterSha256": "0dd7a50663684fc5e8ab56edf0292eb984d53867fd3809cf843e1da747f926c9",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "fil",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "44e925e692d0ef311f9729ec8b0eb009af88d783c4fd4a509cf9920c165cca1c",
+      "beforeSha256": "1fc64cbdcc183bacc856ad3dad4c277313bed46d3f654350cb70637d26654c4e",
+      "afterSha256": "1fc64cbdcc183bacc856ad3dad4c277313bed46d3f654350cb70637d26654c4e",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "ig",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "d07a325de80ff5fd7d0c95c3dc5b4cb434ce9beb80d5370700570e134bd30441",
+      "beforeSha256": "cb4db7702b01b667327fe885251552f9c4dff3bb3c9fa371023b0f542e449220",
+      "afterSha256": "cb4db7702b01b667327fe885251552f9c4dff3bb3c9fa371023b0f542e449220",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "so",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "015d29c003baffa331517db81493519d2a59e5e1706dde0e0175cbffe2af459a",
+      "beforeSha256": "c762d3993b4dd25d905fbaf66d992f9e11b63559a3367fcd49f92e1f678cebc2",
+      "afterSha256": "c762d3993b4dd25d905fbaf66d992f9e11b63559a3367fcd49f92e1f678cebc2",
+      "accepted": [],
+      "rejected": []
+    },
+    {
+      "locale": "st",
+      "provider": "Google Sheets GOOGLETRANSLATE targeted contextual retry",
+      "bundleSha256": "95e09cb52036a962c90808c0df309eb38dc224e46d5062280ede64716d95c3bb",
+      "beforeSha256": "651b138764ee7a1567fb975864cecab4fbf2927d33d79c1ed8f3552a4b6bdbbc",
+      "afterSha256": "651b138764ee7a1567fb975864cecab4fbf2927d33d79c1ed8f3552a4b6bdbbc",
+      "accepted": [],
+      "rejected": []
+    }
+  ],
+  "total": 44
+}

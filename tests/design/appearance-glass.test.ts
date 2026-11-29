@@ -5,10 +5,10 @@ import { fr } from '@/i18n/locales/fr';
 import { en } from '@/i18n/locales/en';
 
 describe('onglet Glass (glassmorphisme)', () => {
-  it('utilise bien backdrop-filter blur en CSS et libelle l’onglet « Glass » en FR comme en EN', () => {
+  it('préserve les réglages Glass sans rétablir les reflets des cartes', () => {
     const css = readFileSync('src/styles/globals.css', 'utf8');
     expect(css).toMatch(/backdrop-filter:\s*blur\(var\(--glass-blur\)\)/);
-    expect(css).toMatch(/backdrop-filter:\s*blur\(var\(--gb\)\)\s*saturate\(1\.6\)/);
+    expect(css).toMatch(/\.glass \{[\s\S]{0,140}shadow-none/);
     expect(fr.appearanceEditor.glass).toBe('Glass');
     expect(en.appearanceEditor.glass).toBe('Glass');
     expect(fr.appearanceEditor.glassField_glassBlur).toBe('Flou Glass');

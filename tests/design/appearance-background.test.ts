@@ -7,10 +7,12 @@ import { GRADIENTS } from '@/theme/tweakcn-presets';
 
 describe('onglet Fond', () => {
   const screen = readFileSync('app/settings/appearance.tsx', 'utf8');
-  it('utilise les composants réels de l’accueil pour un aperçu non interactif', () => {
-    expect(screen).toContain('<HomeScreen />');
-    expect(screen).toContain("setAttribute('inert', '')");
-    expect(screen).toContain('onClick={() => setThemeMode(previewMode)}');
+  it('utilise un aperçu de lecture sans monter une deuxième page ni charger les données personnelles', () => {
+    expect(screen).toContain('data-appearance-reading-preview');
+    expect(screen).not.toContain('<HomeScreen');
+    expect(screen).toContain('fontSize: bibleFontSize');
+    expect(screen).toContain('settingsPolish.liveAppearance');
+    expect(screen).not.toContain('setThemeMode(previewMode)');
   });
   it('sélectionne douze dégradés déjà existants et conserve les autres choix', () => {
     expect(GRADIENTS.filter((g) => !['sunny-morning', 'malibu-beach', 'true-sunset'].includes(g.id))).toHaveLength(12);

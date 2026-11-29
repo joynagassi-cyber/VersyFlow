@@ -1,0 +1,154 @@
+[
+  {
+    "locale": "tw",
+    "mode": "light",
+    "width": 320,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "mode": "light",
+    "width": 320,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Script Fallback\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "mode": "light",
+    "width": 1280,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "mode": "light",
+    "width": 1280,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Script Fallback\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "mode": "dark",
+    "width": 320,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "mode": "dark",
+    "width": 320,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Script Fallback\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "mode": "dark",
+    "width": 1280,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "mode": "dark",
+    "width": 1280,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Script Fallback\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "light",
+    "width": 320,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "light",
+    "width": 320,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Noto Serif Tibetan\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "light",
+    "width": 1280,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "light",
+    "width": 1280,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Noto Serif Tibetan\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "dark",
+    "width": 320,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "dark",
+    "width": 320,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Noto Serif Tibetan\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "dark",
+    "width": 1280,
+    "route": "/tabs/home",
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "mode": "dark",
+    "width": 1280,
+    "route": "/bible/chapter/joh/3",
+    "latinTypography": {
+      "family": "\"VersyFlow Noto Serif Tibetan\", \"Source Serif 4\", Georgia, serif",
+      "withScript": 304.07684326171875,
+      "withoutScript": 304.07684326171875
+    },
+    "passed": true
+  }
+]

@@ -1,0 +1,456 @@
+{
+  "scope": "Structural launch gate and recorded human review evidence. Evidence is not independently authenticated by this script; device/context QA remains necessary.",
+  "ready": false,
+  "locales": [
+    {
+      "locale": "fr",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "f95d2df4ab010b0df14f1997e73e8847732e498acafe6a5f3b5c9998fc62cd3c",
+      "ready": false
+    },
+    {
+      "locale": "en",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "ready": false
+    },
+    {
+      "locale": "ar",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "2cf267df9694a177f67a956b890a7d60f935e8d0876688fb8eea82352735bd18",
+      "ready": false
+    },
+    {
+      "locale": "de",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "b5cbb6fa2fea6327a5fd6cbf1731397c7ae45cfc948c0f7a43dcd9bd78b78ff6",
+      "ready": false
+    },
+    {
+      "locale": "zh",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "7a55e754e12e236a8548f8a0e46744b96484998e080d237e325ca566843b4f54",
+      "ready": false
+    },
+    {
+      "locale": "es",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "ae00f13c1892e84e85810ee15511cd970895cec250c889a844cb80c5c2b98901",
+      "ready": false
+    },
+    {
+      "locale": "pt",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "d4bc586a99a1212e3950f1b6d0c6496632cd1ec9e67749cc9e02c3a4f7616f0f",
+      "ready": false
+    },
+    {
+      "locale": "id",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "c595fef136617e1cefa760c665bc3e635fc38e322f276d6f9381d26d29479e7a",
+      "ready": false
+    },
+    {
+      "locale": "ms",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "16bbcb2e2ce85751d32c954bcce8862f89240e209d265445bf5facd417776cd4",
+      "ready": false
+    },
+    {
+      "locale": "vi",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "fbbfd51265e5b0e55c6b55981514bd585201a8126ebd970c139d02fc420a902f",
+      "ready": false
+    },
+    {
+      "locale": "hi",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "323738973221546816594a94f7c6a45eca468d73dd9784d38b4ab2ec7d465213",
+      "ready": false
+    },
+    {
+      "locale": "sw",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "c1affe81d50579fd36f10dec5f8dc436e1f6501dffe09e21ccd3b4fa44a55eb1",
+      "ready": false
+    },
+    {
+      "locale": "ta",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "3d95e498c9fd1488d0958518081369b3215bfbee206fbe5ed8883ae427e49044",
+      "ready": false
+    },
+    {
+      "locale": "te",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "06463d19bc915482ec7416ab85d05f4ea0139b6d094b86fce8a61b0aade602eb",
+      "ready": false
+    },
+    {
+      "locale": "th",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "472829a1d6adf88374457518f40bc1a53cf2382f079de57d5a1b30d6a8a7dd45",
+      "ready": false
+    },
+    {
+      "locale": "tr",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "a041dc8981b7f46552667bd55874a4ac5936c4f1db5fb7a2958d8aaf6a3f0058",
+      "ready": false
+    },
+    {
+      "locale": "ru",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "90819fda72ff3b41ec5b3c2278cf85baaf990145780c4298d814b2547f0c66ed",
+      "ready": false
+    },
+    {
+      "locale": "ja",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "f5d307faee41e3989a2c606dfd8ec1cd4db6519dd3b3d47a3c889ec80adfdceb",
+      "ready": false
+    },
+    {
+      "locale": "ko",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "6a74f2cdf2d8240b56d69be5697a057f852b332e70d6910a74a8cc94f65212eb",
+      "ready": false
+    },
+    {
+      "locale": "he",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "7ba1d72edf4a53d398196dafd5970a5d6d58254fce02d66069bce8184a945d4b",
+      "ready": false
+    },
+    {
+      "locale": "nl",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "c2b335664c3166f9ef5f6e0318a2179f549f4d5e190eaed138d7710a04b7da30",
+      "ready": false
+    },
+    {
+      "locale": "pl",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "0f147078318bdbfb170ad2fee584da70ca53edb4610d64ce9dcfb98b24a9c3f6",
+      "ready": false
+    },
+    {
+      "locale": "it",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "9c12390b7fb765eb8b19c44c669247e06db417042199464fa0c2b2d8412f3e64",
+      "ready": false
+    },
+    {
+      "locale": "fa",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "e26d9ddcf3dbca1187f3aa1562ec2c5a8f151be49ce5329a5c5113d9e306e1da",
+      "ready": false
+    },
+    {
+      "locale": "bn",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "05909b5a0f5a7896750243c28788b626c7364d3516bee08d07daf872c31ac5ae",
+      "ready": false
+    },
+    {
+      "locale": "ur",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "ac358b5da69f03da6f9298d564ca32109b612c573fbb5866ccb0e04b0dd13025",
+      "ready": false
+    },
+    {
+      "locale": "am",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "dcdeb80b83ea8d8a5f3ba05e6b6355e1df72270839a5f95a38b82707b64955a8",
+      "ready": false
+    },
+    {
+      "locale": "ne",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "d5bab8f927766857bb30f80ac7e5cc572f7b7b3243f64f546ff672b1c4862dd4",
+      "ready": false
+    },
+    {
+      "locale": "ha",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "60e60cc2aa1e2dceffe08c5ef29de69c980a96c82276d73bfd32d2e2db146736",
+      "ready": false
+    },
+    {
+      "locale": "yo",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "1ce7ba5b3b546cfc24eeb3eb7e3f6a42a4860abc6c9c755d70d0f5bade549410",
+      "ready": false
+    },
+    {
+      "locale": "ku",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "7b28fe811e3123af3a81cfff8d8fce3804e5a9042b801c757d57ffe18f97a8b9",
+      "ready": false
+    },
+    {
+      "locale": "ps",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "a36c0a5a757517e328a79e0e47d88a5443f365895d7f46c1b0999be288325ac7",
+      "ready": false
+    },
+    {
+      "locale": "sd",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "d7a631b303894afebd9ce0060a369797c4e555ea6d7961d3aa53cdae7c5555de",
+      "ready": false
+    },
+    {
+      "locale": "ml",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "e0650f437fa7f70692c3cca530574daa75cb8ca2ce1e2009f9e7ca4dad12bcff",
+      "ready": false
+    },
+    {
+      "locale": "si",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "b6ef1069376d09f25ab150cb269682b4b5e868313f20dfcc059a76fd7aa110d1",
+      "ready": false
+    },
+    {
+      "locale": "km",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "1b1b50858ebdc5b5d95c31a1161dbdb723f6af34017aa824e175504095dc4c8a",
+      "ready": false
+    },
+    {
+      "locale": "lo",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "e6e93a88af4c1091e2208b32a8b386c6cb92eaccf6d9ad85d83f38e8287b4153",
+      "ready": false
+    },
+    {
+      "locale": "my",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "fdb24093a1250af02f24310f202c851dcb34eaabc0d968001e2ed3783e203718",
+      "ready": false
+    },
+    {
+      "locale": "zh-Hant",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "ad6e430c73ebbfde1602d45024850789c7512e778d1b9711780b1cf802c46162",
+      "ready": false
+    },
+    {
+      "locale": "fil",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "82685e393064eb5f39fffbc86fa3a64c4df66bf7575427d568a140c6c54ebe0c",
+      "ready": false
+    },
+    {
+      "locale": "ig",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "6fa26a3bdba0e30bafa0d4805ab6bb754811838dd947ae87ced8924fec769d1d",
+      "ready": false
+    },
+    {
+      "locale": "tw",
+      "missingCount": 1281,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "a54d45b4da052540e62e50f0f21842e83f7b86b0f57de5903de84a8bf056e40e",
+      "ready": false
+    },
+    {
+      "locale": "so",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "c072098fb9ecb3b29a260efc2880197b5a504da91ede818f8c5fc04a7b4a9d19",
+      "ready": false
+    },
+    {
+      "locale": "dz",
+      "missingCount": 1281,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "978208b25a6d9ffd9d9e5199ea8aa6b3cfbe4d1dbbee9183df993eb8f8952082",
+      "ready": false
+    },
+    {
+      "locale": "st",
+      "missingCount": 0,
+      "emptyCount": 0,
+      "placeholderMismatchCount": 0,
+      "reviewEvidence": "absent",
+      "sourceHash": "853e74ad8506dc93037cc01c2062094062ff9326d171e22c14bf7656aec3e496",
+      "dictionaryHash": "cb491ba6d00eb7870af2b885e8ae760b1a6412843118c8fc10eff422290f4515",
+      "ready": false
+    }
+  ]
+}

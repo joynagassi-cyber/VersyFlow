@@ -1,0 +1,939 @@
+{
+  "locale": "ps",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moved",
+      "source": "Order saved",
+      "translation": "امر خوندي شو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.fixedPage",
+      "source": "Fixed",
+      "translation": "ثابت شوی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.bottomBar",
+      "source": "Bottom bar",
+      "translation": "ښکته بار",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.contextHelp",
+      "source": "These screens are listed here but open from their parent page: their content requires a selection or an ongoing session.",
+      "translation": "دا سکرینونه دلته لیست شوي دي مګر د دوی د اصلي پاڼې څخه خلاص دي: د دوی مینځپانګې انتخاب یا روانې ناستې ته اړتیا لري.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localCovers",
+      "source": "Available offline",
+      "translation": "آفلاین شتون لري",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination35",
+      "source": "Backup",
+      "translation": "بیک اپ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination45",
+      "source": "Create a tag",
+      "translation": "ټګ جوړ کړئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination51",
+      "source": "New memorization",
+      "translation": "نوی حفظ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination54",
+      "source": "Compare translations",
+      "translation": "د ژباړې پرتله کول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewVerse",
+      "source": "Thy word is a lamp unto my feet, and a light unto my path.",
+      "translation": "ستا کلام زما د پښو لپاره څراغ او زما د لارې لپاره رڼا ده.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "ستاسو برخې، پروفایلونه او فعالیت په دې اپلیکیشن کې په محلي ډول زیرمه شوي دي. لرې همغږي شتون نلري. د وسیلو بدلولو دمخه بیک اپ صادر کړئ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.resources",
+      "source": "Resources",
+      "translation": "سرچینې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.privacyLocal",
+      "source": "Your space stays local",
+      "translation": "ستاسو ځای محلي پاتې کیږي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_word",
+      "source": "Word by word",
+      "translation": "کلمه په کلمه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardFront",
+      "source": "Front · Recall the text",
+      "translation": "مخکینۍ · متن په یاد ولرئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.appearanceTitle",
+      "source": "Your reading space",
+      "translation": "ستاسو د لوستلو ځای",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_one",
+      "source": "{{count, worldInteger}} verse reviewed today",
+      "translation": "{{count, worldInteger}} آیت نن بیاکتنه شوه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityHint",
+      "source": "Challenges and reactions are recorded on this device.",
+      "translation": "ننګونې او غبرګونونه په دې وسیله ثبت شوي دي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealProgress",
+      "source": "{{current}} of {{total}} parts revealed",
+      "translation": "د {{current}} یا د {{total}} برخې افشا شوې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.hideLast",
+      "source": "Hide the last part",
+      "translation": "وروستۍ برخه پټه کړئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chooseVerse",
+      "source": "Choose a verse",
+      "translation": "یو شعر غوره کړئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.progressIntro",
+      "source": "A record of your journey, without speed targets or comparisons with others.",
+      "translation": "ستاسو د سفر ریکارډ، پرته له سرعت هدفونو یا د نورو سره پرتله کولو څخه.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languagePages",
+      "source": "Language pages",
+      "translation": "د ژبې پاڼې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.nextPage",
+      "source": "Next",
+      "translation": "بل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.localNotice",
+      "source": "Your space is kept on this device. Sign-in currently uses a local identity, without cloud sync.",
+      "translation": "ستاسو ځای په دې وسیله کې ساتل شوی دی. ننوتل اوس مهال د کلاوډ همغږي پرته، سیمه ایز هویت کاروي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.returning",
+      "source": "I already have a space · Sign in",
+      "translation": "زه لا دمخه ځای لرم · ننوتل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Title",
+      "source": "Backed by research",
+      "translation": "د څېړنې ملاتړ شوی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsMonth1",
+      "source": "Month 1",
+      "translation": "لومړۍ میاشت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.month1",
+      "source": "Month 1",
+      "translation": "لومړۍ میاشت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noMemorizedYet",
+      "source": "No memorized verse yet",
+      "translation": "تر اوسه کوم شعر نه دی یاد شوی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakKeepGoing",
+      "source": "keep going at your own pace",
+      "translation": "په خپل سرعت سره روان اوسه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.quickSettings",
+      "source": "Reading settings",
+      "translation": "د لوستلو ترتیبات",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.leaveFocus",
+      "source": "Leave focus mode",
+      "translation": "د تمرکز حالت پریږدئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.translationNotShipped",
+      "source": "This translation is not bundled with the app.",
+      "translation": "دا ژباړه د اپلیکیشن سره نه ده یوځای شوې.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightRemove",
+      "source": "remove",
+      "translation": "لرې کول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "په {{seconds}}s کې اتوماتیک افشا کول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.noFlashcardsHint",
+      "source": "Cards fill up with the verses you memorise on this device.",
+      "translation": "کارتونه د هغو آیتونو څخه ډکېږي چې تاسو یې په دې وسیله یاد کوئ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.cardsUnavailable",
+      "source": "Cards unavailable right now",
+      "translation": "کارتونه اوس مهال شتون نلري",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "په {{seconds}}s کې اتوماتیک افشا کول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgImageHint",
+      "source": "The theme gallery background, with an accent drawn from the image.",
+      "translation": "د موضوع ګالري شالید، د انځور څخه اخیستل شوي تلفظ سره.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.invalidFile",
+      "source": "Invalid or unsupported backup. Use a VersyFlow version 1 file or a legacy record array, no larger than 10 MB. Nothing was imported.",
+      "translation": "ناسم یا نا ملاتړ شوی بیک اپ. د VersyFlow نسخه 1 فایل یا د میراث ریکارډ صف وکاروئ، چې له 10 MB څخه لوی نه وي. هیڅ شی وارد نه شو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.title",
+      "source": "Backup",
+      "translation": "بیک اپ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "ریټرو، میکا او سایبر-HUD",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.illustrated",
+      "source": "Illustrated Worlds & 3D Paper",
+      "translation": "انځور شوې نړۍ او درې بعدي کاغذ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.eb-garamond",
+      "source": "EB Garamond",
+      "translation": "ای بي ګارمونډ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langVersionsCount",
+      "source": "{{count}} version",
+      "translation": "د {{count}} نسخه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationChapters",
+      "source": "{{count}} chapter",
+      "translation": "د {{count}} فصل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataSection",
+      "source": "Data & Sync",
+      "translation": "معلومات او همغږي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationHint",
+      "source": "Choose which pages are visible in the bottom navigation bar. Hiding a page does not remove its feature.",
+      "translation": "غوره کړئ چې کومې پاڼې په لاندې نیویګیشن بار کې لیدل کیږي. د پاڼې پټول د هغې ځانګړتیا نه لرې کوي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationBottomBar",
+      "source": "Bottom bar",
+      "translation": "ښکته بار",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationMenu",
+      "source": "Menu pages (hamburger)",
+      "translation": "د مینو پاڼې (هامبرګر)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.testNotification",
+      "source": "Test a local notification",
+      "translation": "د محلي خبرتیا ازموینه وکړئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagSaved",
+      "source": "Tagged — concept added to your semantic tree",
+      "translation": "ټګ شوی — مفهوم ستاسو د سیمانټیک ونې ته اضافه شوی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.highlight",
+      "source": "Highlight",
+      "translation": "روښانه کول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notInBuild",
+      "source": "Not included",
+      "translation": "شامل نه دی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "د لټون چمتو کول…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevel",
+      "source": "Masking level",
+      "translation": "د ماسک کولو کچه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.levelValue",
+      "source": "Level {{level}} / 3",
+      "translation": "کچه {{level}} / 3",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskedWordInput",
+      "source": "Masked word {{index}}",
+      "translation": "نقاب شوی کلمه {{index}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.retry",
+      "source": "Try again",
+      "translation": "بیا هڅه وکړه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referencePlaceholder",
+      "source": "Book chapter:verse",
+      "translation": "د کتاب فصل: آیت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceRight",
+      "source": "Reference correct",
+      "translation": "حواله سمه ده",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notifications.unavailable",
+      "source": "Notifications unavailable right now",
+      "translation": "خبرتیاوې اوس مهال شتون نلري",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.ready",
+      "source": "You're identified",
+      "translation": "تاسو پیژندل شوي یاست",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYetHint",
+      "source": "Memorize a first verse: achievements unlock as you review.",
+      "translation": "لومړی آیت یاد کړئ: لاسته راوړنې د بیاکتنې سره سم خلاصیږي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncremental",
+      "source": "Incremental reveal",
+      "translation": "زیاتیدونکې افشا کول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodRecall",
+      "source": "Active recall",
+      "translation": "فعاله یادول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.legacyNotice",
+      "source": "Last known review ({{count}} total) — earlier sessions are not reconstructed.",
+      "translation": "وروستۍ پېژندل شوې بیاکتنه (ټولټال {{count}}) — پخوانۍ غونډې بیا نه دي رغول شوي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.family",
+      "source": "Family",
+      "translation": "کورنۍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.versions",
+      "source": "Versions",
+      "translation": "نسخې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticIntro",
+      "source": "Explore the ideas connecting your passages. Your own concepts stay separate from the references included with the app.",
+      "translation": "هغه نظرونه وپلټئ چې ستاسو عبارتونه سره نښلوي. ستاسو خپل مفکورې د اپلیکیشن سره شامل شوي حوالو څخه جلا پاتې کیږي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionSaveError",
+      "source": "The collection could not be saved. Your name is still here: try again.",
+      "translation": "ټولګه خوندي نشوه. ستاسو نوم لاهم دلته دی: بیا هڅه وکړئ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.textLoading",
+      "source": "Reading the text…",
+      "translation": "د متن لوستل…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeLabel",
+      "source": "WELCOME HOME",
+      "translation": "کور ته ښه راغلاست",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.createAccount",
+      "source": "Create my account",
+      "translation": "زما حساب جوړ کړه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signInTitle",
+      "source": "Welcome back",
+      "translation": "بیرته پخیر راغلې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleTitle",
+      "source": "The Bible, close at hand",
+      "translation": "انجیل، نږدې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressTitle",
+      "source": "Every step matters",
+      "translation": "هر ګام مهم دی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successDesc",
+      "source": "Your space is ready. The next part of your journey starts now.",
+      "translation": "ستاسو ځای چمتو دی. ستاسو د سفر بله برخه اوس پیل کیږي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.retry",
+      "source": "Try again",
+      "translation": "بیا هڅه وکړه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisVolume",
+      "source": "Volume",
+      "translation": "حجم",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksTitle",
+      "source": "Most practised books",
+      "translation": "ډېر کارول شوي کتابونه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "−{{count}} د پرون په مقابل کې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreakRing",
+      "source": "of 30 d",
+      "translation": "د ۳۰ ورځو څخه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeekDown",
+      "source": "−{{count}} % vs last week",
+      "translation": "−{{count}} % د تیرې اونۍ په پرتله",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.inactiveDays",
+      "source": "days without review",
+      "translation": "بې له کتنې ورځې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "د زده کړې توازن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeStarted",
+      "source": "Fictional challenge in progress",
+      "translation": "خیالي ننګونه روانه ده",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyStartChallenge",
+      "source": "Start fictional challenge",
+      "translation": "خیالي ننګونه پیل کړئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.notice",
+      "source": "Sample data for this screen only. Your real data is not changed.",
+      "translation": "یوازې د دې سکرین لپاره نمونه معلومات. ستاسو اصلي معلومات نه دي بدل شوي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "بیا تنظیمول…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.review",
+      "source": "Active recall",
+      "translation": "فعاله یادول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.days",
+      "source": "Days",
+      "translation": "ورځې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.created",
+      "source": "Memorization added",
+      "translation": "حافظه زیاته شوه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.createdCount",
+      "source": "{{count}} added",
+      "translation": "{{count}} اضافه شو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.historyTitle",
+      "source": "Recent history",
+      "translation": "وروستۍ تاریخ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.legacyShort",
+      "source": "Last known review",
+      "translation": "وروستۍ پېژندل شوې بیاکتنه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPresets",
+      "source": "Glass presets",
+      "translation": "د شیشې پری سیټونه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassCustom",
+      "source": "Custom",
+      "translation": "دود",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_bgBlur",
+      "source": "Image blur",
+      "translation": "د انځور خړوالی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-sanctuaire-bois",
+      "source": "Quiet Sanctuary",
+      "translation": "ارامه پټنځای",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.analytics",
+      "source": "Detailed statistics",
+      "translation": "تفصيلي احصایې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsPartial",
+      "source": "Partial total: only challenges are available. Memorization records are loading or could not be read.",
+      "translation": "جزوي مجموعه: یوازې ننګونې شتون لري. د حافظې ریکارډونه پورته کیږي یا لوستل کیدی نشي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionLabel",
+      "source": "On this device",
+      "translation": "په دې وسیله",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconUsers",
+      "source": "Family",
+      "translation": "کورنۍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconFire",
+      "source": "Flame",
+      "translation": "شعله",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFeed",
+      "source": "Family feed",
+      "translation": "د کورنۍ خواړه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfileDesc",
+      "source": "Create a profile to memorise: it stays on this device and can join the family.",
+      "translation": "د یادولو لپاره یو پروفایل جوړ کړئ: دا په دې وسیله کې پاتې کیږي او کولی شي له کورنۍ سره یوځای شي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notYetReviewed",
+      "source": "Not reviewed yet",
+      "translation": "لا تر اوسه بیاکتنه نه ده شوې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeKind",
+      "source": "Challenge type",
+      "translation": "د ننګونې ډول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeTabs",
+      "source": "Challenge filters",
+      "translation": "د ننګونې فلټرونه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesTitle",
+      "source": "Team challenges",
+      "translation": "د ټیم ننګونې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.devicesHonest",
+      "source": "Only one device is known today. Other devices will appear once multi-device sync is wired: it is not simulated here.",
+      "translation": "نن ورځ یوازې یو وسیله پیژندل شوې ده. نور وسایل به هغه وخت څرګند شي کله چې د څو وسیلو همغږي کول وصل شي: دا دلته سمولیټ شوی نه دی.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySection",
+      "source": "Family",
+      "translation": "کورنۍ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.liveHint",
+      "source": "Snapshot shared · your answers are in the last upload to the local collector.",
+      "translation": "سنیپ شاټ شریک شوی · ستاسو ځوابونه په وروستي اپلوډ کې دي چې ځایي راټولونکي ته ورکړل شوی دی.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myCard",
+      "source": "My card",
+      "translation": "زما کارت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengesDesc",
+      "source": "Create a challenge and track the progress saved on this device.",
+      "translation": "یوه ننګونه جوړه کړئ او په دې وسیله کې خوندي شوي پرمختګ تعقیب کړئ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notKnown",
+      "source": "Missed it",
+      "translation": "له لاسه ورکړ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.participantsShort",
+      "source": "participants",
+      "translation": "ګډونوال",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.recentHistory",
+      "source": "Recent history",
+      "translation": "وروستۍ تاریخ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.targetLabel",
+      "source": "Goal",
+      "translation": "هدف",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBonus",
+      "source": "Team bonus",
+      "translation": "د ټیم بونس",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.verses",
+      "source": "Verses",
+      "translation": "آیاتونه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.you",
+      "source": "you",
+      "translation": "ته",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankBody",
+      "source": "Keep each other motivated.",
+      "translation": "یو بل هڅونه ورکړئ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "یوه ونه د ټګ څخه لوستل کیږي: \"زما ټګونه\" پرانیزئ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.subtitle",
+      "source": "Semantic trees",
+      "translation": "سیمانټیک ونې",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verses",
+      "source": "Verses",
+      "translation": "آیاتونه",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.masteryUnavailable",
+      "source": "Mastery levels could not be read for this passage.",
+      "translation": "د دې برخې لپاره د ماسټرۍ کچه نشي لوستل کیدی.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.emptyDesc",
+      "source": "A note is added from the verse reader: it stays private on this device.",
+      "translation": "د آیت لوستونکي څخه یو یادښت اضافه شوی: دا په دې وسیله کې شخصي پاتې کیږي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.delete",
+      "source": "Delete the note",
+      "translation": "یادښت ړنګ کړئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.addFromBible",
+      "source": "Add a note from the Bible",
+      "translation": "د انجیل څخه یو یادښت اضافه کړئ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.unavailable",
+      "source": "Notes unavailable right now",
+      "translation": "یادښتونه اوس مهال شتون نلري",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

@@ -1,0 +1,939 @@
+{
+  "locale": "ur",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.movePage",
+      "source": "Move {{page}}",
+      "translation": "{{page}} منتقل کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverSaveError",
+      "source": "Storage is full: your previous cover is preserved.",
+      "translation": "ذخیرہ بھر گیا ہے: آپ کا پچھلا کور محفوظ ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination21",
+      "source": "Family leaderboard",
+      "translation": "فیملی لیڈر بورڈ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination46",
+      "source": "Semantic tree",
+      "translation": "معنوی درخت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.material",
+      "source": "Material",
+      "translation": "مواد",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewEvents_other",
+      "source": "{{count, worldInteger}} recorded reviews",
+      "translation": "{{count, worldInteger}} جائزے ریکارڈ کیے گئے",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.memberEvents_one",
+      "source": "{{count, worldInteger}} member with recorded activity",
+      "translation": "ریکارڈ شدہ سرگرمی کے ساتھ {{count, worldInteger}} ممبر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendarHint",
+      "source": "One dot = one member with recorded activity. Local data.",
+      "translation": "ایک ڈاٹ = ریکارڈ شدہ سرگرمی کے ساتھ ایک رکن۔ مقامی ڈیٹا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-started",
+      "source": "started the challenge",
+      "translation": "چیلنج شروع کیا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealHint",
+      "source": "Recall the passage. Each press reveals the next part in its original order, keeping verses separate.",
+      "translation": "حوالہ یاد کرو۔ ہر پریس آیات کو الگ رکھتے ہوئے اگلے حصے کو اپنی اصل ترتیب میں ظاہر کرتا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.restart",
+      "source": "Start again",
+      "translation": "دوبارہ شروع کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.cardsTitle",
+      "source": "Recall the verse",
+      "translation": "آیت یاد کرو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.homeIntro",
+      "source": "A moment to read, keep and return to Scripture.",
+      "translation": "کلام کو پڑھنے، رکھنے اور واپس آنے کا ایک لمحہ۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.loadError",
+      "source": "Your passages are unavailable",
+      "translation": "آپ کے حوالے دستیاب نہیں ہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.returnToPassage",
+      "source": "Return to Scripture",
+      "translation": "صحیفہ پر واپس جائیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.scheduleUnknown",
+      "source": "Check your review queue for passages to revisit.",
+      "translation": "دوبارہ دیکھنے کے لیے اقتباسات کے لیے اپنے جائزے کی قطار کو چیک کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.journeyOverview",
+      "source": "Your journey",
+      "translation": "آپ کا سفر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.summaryReadError",
+      "source": "Statistics could not be read. Try again to view your journey.",
+      "translation": "اعداد و شمار پڑھے نہیں جا سکے۔ اپنا سفر دیکھنے کے لیے دوبارہ کوشش کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.progress",
+      "source": "Prepare your space",
+      "translation": "اپنی جگہ تیار کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageError",
+      "source": "The language could not be applied. Please try again.",
+      "translation": "زبان کا اطلاق نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.reminderHint",
+      "source": "A reminder, only if you want one. You can continue without enabling notifications.",
+      "translation": "ایک یاد دہانی، صرف اس صورت میں جب آپ ایک چاہتے ہیں۔ آپ اطلاعات کو فعال کیے بغیر جاری رکھ سکتے ہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.expandCollapse",
+      "source": "Expand / collapse",
+      "translation": "پھیلنا/ سمٹنا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit1Title",
+      "source": "The right moment",
+      "translation": "صحیح لمحہ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Desc",
+      "source": "Built on advanced cognitive research (Free Spaced Repetition Scheduler).",
+      "translation": "جدید علمی تحقیق پر بنایا گیا (مفت اسپیسڈ ریپیٹیشن شیڈولر)۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsDay7",
+      "source": "Day 7",
+      "translation": "دن 7",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.optimalRetention",
+      "source": "Optimal FSRS retention",
+      "translation": "بہترین FSRS برقرار رکھنا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.day7",
+      "source": "Day 7",
+      "translation": "دن 7",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.readingMode",
+      "source": "Chapter navigation",
+      "translation": "باب نیویگیشن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.nextChapter",
+      "source": "Next chapter",
+      "translation": "اگلا باب",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.previousPassages",
+      "source": "Previous passages",
+      "translation": "پچھلے حصے",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.noResultsTitle",
+      "source": "No book found",
+      "translation": "کوئی کتاب نہیں ملی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.darkOnly",
+      "source": "Dark",
+      "translation": "اندھیرا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.themePresetHint",
+      "source": "Official palette applied across the whole interface.",
+      "translation": "آفیشل پیلیٹ پورے انٹرفیس پر لاگو ہوتا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.localOnly",
+      "source": "Automatic backups and cloud sync are not available. Export a file manually and keep a copy in a safe place. Signing in does not enable cloud storage.",
+      "translation": "خودکار بیک اپ اور کلاؤڈ سنک دستیاب نہیں ہیں۔ فائل کو دستی طور پر برآمد کریں اور ایک کاپی محفوظ جگہ پر رکھیں۔ سائن ان کرنا کلاؤڈ اسٹوریج کو فعال نہیں کرتا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.import",
+      "source": "Import data",
+      "translation": "ڈیٹا درآمد کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.sanctuary",
+      "source": "Treasures, Wax Seal & Arcade",
+      "translation": "خزانے، ویکس سیل اور آرکیڈ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reducedTransparency",
+      "source": "Reduce transparency",
+      "translation": "شفافیت کو کم کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langCount",
+      "source": "{{count}} language",
+      "translation": "{{count}} زبان",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationCancel",
+      "source": "Cancel scheduled reminders",
+      "translation": "طے شدہ یاد دہانیوں کو منسوخ کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.memorize",
+      "source": "Memorize",
+      "translation": "حفظ کرنا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagPlaceholder",
+      "source": "e.g. faith, forgiveness, Eternal…",
+      "translation": "جیسے ایمان، بخشش، ابدی…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.remindersOffHint",
+      "source": "Reminders stay off: no notification will be sent on this device.",
+      "translation": "یاد دہانیاں بند رہیں: اس ڈیوائس پر کوئی اطلاع نہیں بھیجی جائے گی۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "semantic.textsUnavailable",
+      "source": "Verse text is not shipped on this device; only references are shown.",
+      "translation": "آیت کا متن اس ڈیوائس پر نہیں بھیجا گیا ہے۔ صرف حوالہ جات دکھائے جاتے ہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.status.consolidated",
+      "source": "Consolidated",
+      "translation": "مستحکم",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.increaseMask",
+      "source": "Mask more words",
+      "translation": "مزید الفاظ کو ماسک کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.cardsRecallVerse",
+      "source": "Recall the verse from memory",
+      "translation": "یاد سے آیت یاد کرو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.harmonizedCover",
+      "source": "Local harmonized cover",
+      "translation": "مقامی ہم آہنگ کور",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYet",
+      "source": "No verse worked on yet",
+      "translation": "ابھی تک کسی آیت پر کام نہیں ہوا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodRecallDesc",
+      "source": "Recite from memory, then check.",
+      "translation": "میموری سے تلاوت کریں، پھر چیک کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodWriting",
+      "source": "Writing",
+      "translation": "تحریر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "بائبل میں ایک آیت کا انتخاب کریں: طریقہ اس کے متن پر لاگو ہوگا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.shareTitle",
+      "source": "Share your journey",
+      "translation": "اپنے سفر کا اشتراک کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signInDesc",
+      "source": "Sign in to return to your space.",
+      "translation": "اپنی جگہ پر واپس جانے کے لیے سائن ان کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.reviewDesc",
+      "source": "Spaced repetition and FSRS adapt reviews to your progress.",
+      "translation": "فاصلاتی تکرار اور FSRS جائزوں کو آپ کی پیشرفت کے مطابق ڈھال لیتے ہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressDesc",
+      "source": "Follow your progress and see how far you have come.",
+      "translation": "اپنی پیشرفت پر عمل کریں اور دیکھیں کہ آپ کس حد تک پہنچے ہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.enter",
+      "source": "Enter my space",
+      "translation": "میری جگہ داخل کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.title",
+      "source": "Something went wrong",
+      "translation": "کچھ غلط ہو گیا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.message",
+      "source": "This page could not be displayed. Please try again.",
+      "translation": "یہ صفحہ ڈسپلے نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.home",
+      "source": "Home",
+      "translation": "گھر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reminders.notificationBody",
+      "source": "Time to review! Open VersyFlow to continue.",
+      "translation": "جائزہ لینے کا وقت! جاری رکھنے کے لیے VersyFlow کھولیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryProjection",
+      "source": "Projection without another review",
+      "translation": "ایک اور جائزہ کے بغیر پروجیکشن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryBaseline",
+      "source": "No review since the first known point",
+      "translation": "پہلے معلوم نقطہ کے بعد سے کوئی جائزہ نہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardEaseHint",
+      "source": "Reviews rated “good” or “easy”",
+      "translation": "جائزوں کو \"اچھا\" یا \"آسان\" کا درجہ دیا گیا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreakHint",
+      "source": "Consecutive days",
+      "translation": "لگاتار دن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "translation": "{{total}} مجموعی طور پر، {{max}} پر سب سے گھنے سیل کا جائزہ لیتا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapTitle",
+      "source": "Review consistency",
+      "translation": "مستقل مزاجی کا جائزہ لیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.peakDay",
+      "source": "single-day record",
+      "translation": "ایک دن کا ریکارڈ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarSubtitle",
+      "source": "Six dimensions, normalised",
+      "translation": "چھ جہتیں، معمول کے مطابق",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakSubtitle",
+      "source": "Each dot is one day",
+      "translation": "ہر نقطہ ایک دن ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakTitle",
+      "source": "Streak consistency",
+      "translation": "مستقل مزاجی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChild",
+      "source": "child",
+      "translation": "بچہ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_one",
+      "source": "{{count}} simulated review",
+      "translation": "{{count}} نقلی جائزہ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.isolationUnavailable",
+      "source": "Storage isolation is unavailable; the demo must not start.",
+      "translation": "اسٹوریج آئسولیشن دستیاب نہیں ہے۔ ڈیمو شروع نہیں ہونا چاہئے.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorization",
+      "source": "Bible memorization",
+      "translation": "بائبل حفظ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.native",
+      "source": "Schedule saved and sent to your device.",
+      "translation": "شیڈول کو محفوظ کیا گیا اور آپ کے آلے پر بھیجا گیا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.error",
+      "source": "Could not schedule reminders. Check permissions and try again.",
+      "translation": "یاد دہانیوں کو شیڈول نہیں کیا جا سکا۔ اجازتیں چیک کریں اور دوبارہ کوشش کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewText",
+      "source": "The text stays in the foreground.",
+      "translation": "متن پیش منظر میں رہتا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewBackground",
+      "source": "The background shows through the card.",
+      "translation": "پس منظر کارڈ کے ذریعے ظاہر ہوتا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetText",
+      "source": "Reset text",
+      "translation": "متن کو دوبارہ ترتیب دیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.fontLoadError",
+      "source": "Some fonts are unavailable; a fallback font is shown.",
+      "translation": "کچھ فونٹس دستیاب نہیں ہیں۔ ایک فال بیک فونٹ دکھایا گیا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentHint",
+      "source": "One accent for buttons, active items, progress, switches and the veil.",
+      "translation": "بٹنوں، فعال اشیاء، ترقی، سوئچز اور پردہ کے لیے ایک لہجہ۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_esprit",
+      "source": "Spirit",
+      "translation": "روح",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_natures",
+      "source": "Nature",
+      "translation": "فطرت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-bon-berger",
+      "source": "The Good Shepherd",
+      "translation": "اچھا چرواہا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.fontsLoading",
+      "source": "Loading fonts…",
+      "translation": "فونٹس لوڈ ہو رہے ہیں…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.chooseLearner",
+      "source": "Choose who is learning",
+      "translation": "منتخب کریں کہ کون سیکھ رہا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.backupHint",
+      "source": "Export or import",
+      "translation": "برآمد کریں یا درآمد کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.remindersHint",
+      "source": "Times and frequency",
+      "translation": "اوقات اور تعدد",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsCalculationScope",
+      "source": "This total adds local records for the active profile (10 points per verse in progress, or 30 if mastered) and challenge scores for the selected family. Reviews and streak days are not counted here; no daily cap is applied to this total.",
+      "translation": "یہ کل ایکٹو پروفائل کے لیے مقامی ریکارڈز کا اضافہ کرتا ہے (10 پوائنٹس فی آیت جاری ہے، یا 30 اگر اس میں مہارت حاصل ہو) اور منتخب خاندان کے لیے چیلنج سکور۔ جائزے اور سٹریک دنوں کو یہاں شمار نہیں کیا جاتا ہے۔ اس کل پر کوئی روزانہ کیپ لاگو نہیں ہوتی ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalHint",
+      "source": "Local mode · answers stay on this device, like the family sessions.",
+      "translation": "مقامی موڈ · جوابات اس ڈیوائس پر رہتے ہیں، جیسے فیملی سیشن۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLivePendingHint",
+      "source": "They are saved on this device.",
+      "translation": "وہ اس ڈیوائس پر محفوظ ہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconHome",
+      "source": "Home",
+      "translation": "گھر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.entriesCount",
+      "source": "{{count}} entrie(s)",
+      "translation": "{{count}} اندراج",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistoryTitle",
+      "source": "No scored challenge yet",
+      "translation": "ابھی تک کوئی سکور شدہ چیلنج نہیں ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsProgress",
+      "source": "Progress to the next tier",
+      "translation": "اگلے درجے کی ترقی",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.youMemorizeAs",
+      "source": "You are memorising as",
+      "translation": "آپ بطور حفظ کر رہے ہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.seeAll",
+      "source": "See all",
+      "translation": "سب دیکھیں",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.semanticTree",
+      "source": "Semantic tree",
+      "translation": "معنوی درخت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.whoMemorizes",
+      "source": "Who is memorising?",
+      "translation": "کون یاد کر رہا ہے؟",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasHint",
+      "source": "Write whatever role you want: it shows under your first name.",
+      "translation": "آپ جو بھی کردار چاہتے ہیں لکھیں: یہ آپ کے پہلے نام سے ظاہر ہوتا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasLabel",
+      "source": "My role (alias)",
+      "translation": "میرا کردار (عرف)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.bonusPoints",
+      "source": "+50 bonus pts",
+      "translation": "+50 بونس پوائنٹس",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dailyCap",
+      "source": "Daily cap of {{cap}} points keeps it fair for everyone.",
+      "translation": "{{cap}} پوائنٹس کی روزانہ کیپ اسے سب کے لیے منصفانہ رکھتی ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnStep",
+      "source": "Journey step completed",
+      "translation": "سفر کا مرحلہ مکمل ہوا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.howToEarn",
+      "source": "How to earn points",
+      "translation": "پوائنٹس حاصل کرنے کا طریقہ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindCollectifDesc",
+      "source": "Reach a total together",
+      "translation": "ایک ساتھ مجموعی طور پر پہنچیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaveFamily",
+      "source": "Leave the family",
+      "translation": "گھر والوں کو چھوڑ دو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeWriting",
+      "source": "Writing",
+      "translation": "تحریر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilySelected",
+      "source": "No active family: pick one or create one.",
+      "translation": "کوئی فعال خاندان نہیں: ایک چنیں یا ایک بنائیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilyYet",
+      "source": "No active family: your profile already exists and will attach to the next family you create or join.",
+      "translation": "کوئی فعال خاندان نہیں: آپ کا پروفائل پہلے سے موجود ہے اور آپ کی تخلیق یا شامل ہونے والی اگلی فیملی سے منسلک ہو جائے گا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.onlineReady",
+      "source": "Online · ready",
+      "translation": "آن لائن · تیار",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passageLabel",
+      "source": "Passage",
+      "translation": "گزرنا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingChanges",
+      "source": "changes",
+      "translation": "تبدیلیاں",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingDevices",
+      "source": "devices",
+      "translation": "آلات",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.saveProfile",
+      "source": "Save",
+      "translation": "محفوظ کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showAliases",
+      "source": "Show aliases",
+      "translation": "عرفی نام دکھائیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateDeclined",
+      "source": "Did not join",
+      "translation": "شامل نہیں ہوا۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateInvited",
+      "source": "Invited · waiting",
+      "translation": "مدعو کیا گیا · انتظار کر رہا ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOnline",
+      "source": "Online · ready",
+      "translation": "آن لائن · تیار",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncNow",
+      "source": "Sync now",
+      "translation": "ابھی مطابقت پذیری کریں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncTitle",
+      "source": "Sync",
+      "translation": "مطابقت پذیری",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tieNote",
+      "source": "Tie broken by consistency: {{name}} leads.",
+      "translation": "مستقل مزاجی سے ٹوٹا ہوا ٹائی: {{name}} لیڈز۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorRose",
+      "source": "Rose",
+      "translation": "گلاب",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceBody",
+      "source": "One memory curve per person.",
+      "translation": "ایک میموری وکر فی شخص۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityStarted",
+      "source": "started the challenge",
+      "translation": "چیلنج شروع کیا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.baseConceptsTitle",
+      "source": "Concepts from the base",
+      "translation": "بنیاد سے تصورات",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFound",
+      "source": "Concept not found",
+      "translation": "تصور نہیں ملا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.orderWeakestFirst",
+      "source": "Order: weakest first. A verse that is not memorised comes before all others.",
+      "translation": "آرڈر: سب سے پہلے کمزور۔ ایک آیت جو حفظ نہیں ہے باقی سب کے سامنے آتی ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseTitle",
+      "source": "Review: {{name}}",
+      "translation": "جائزہ لیں: {{name}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesTitle",
+      "source": "Sources declared by the domain",
+      "translation": "ڈومین کے ذریعہ اعلان کردہ ذرائع",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestionsSource",
+      "source": "Suggestions computed from the base and your tags — no hand-written list.",
+      "translation": "بیس اور آپ کے ٹیگز سے گنے گئے مشورے — ہاتھ سے لکھی ہوئی فہرست نہیں۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.treeNotGraph",
+      "source": "Rendered as readable branches rather than a free canvas: the repository does not embed React Flow, and a hierarchy is easier to read with a keyboard and a screen reader.",
+      "translation": "مفت کینوس کے بجائے پڑھنے کے قابل برانچز کے طور پر پیش کیا گیا: ریپوزٹری ری ایکٹ فلو کو سرایت نہیں کرتی ہے، اور ایک درجہ بندی کو کی بورڈ اور اسکرین ریڈر کے ساتھ پڑھنا آسان ہے۔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.tabVerse",
+      "source": "Label",
+      "translation": "لیبل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

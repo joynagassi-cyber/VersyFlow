@@ -1,5 +1,1292 @@
 export const tw = {
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  notes: {
+    title: 'Nsɛm a woatwerɛ',
+    subtitle: 'Wɔakora so',
+    tabLabel: 'Nneɛma a wɔka bom',
+    tabBook: 'Nwoma',
+    tabVerse: 'Din a ɛkyerɛ',
+    empty: 'Nsɛm a woatwerɛ biara nnya mmaa',
+    emptyDesc:
+      'Wɔde asɛm a woatwerɛ ka ho firi nkyekyɛm akenkan beaeɛ: ɛtena kokoam wɔ afidie yi so.',
+    private: 'Kokoam',
+    openVerse: 'Bue ti no',
+    delete: 'Popa asɛm a woatwerɛ no',
+    noDates:
+      'Wɔnkora da a wɔyɛɛ no so wɔ nhyehyɛeɛ a ɛwɔ hɔ seesei no mu: ɛbɛda adi bere a nsɛm a wɔatwerɛ nya wɔn ankasa nsɛm sie. Enkɔsi saa berɛ no, da biara nni hɔ a wɔkyerɛ.',
+    addFromBible: 'Fa asɛm a woatwerɛ ka ho firi Bible no mu',
+    unavailable: 'Nsɛm a woatwerɛ no nni hɔ seesei',
+    unavailableDesc:
+      'Wɔantumi ankenkan wo nsɛm nwoma no wɔ afidie yi so. Wɔmpopaa wo nsɛm a woatwerɛ no.',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  familyPlus: {
+    localTieNote:
+      'Nkontabuo korɔ: wɔde nsɔhwɛ a wɔawie, nsɔhwɛ a wɔafiri aseɛ, na afei din na ɛkyekyɛ wɔn a wɔayɛ pɛ no. {{name}} na ɛdi kan.',
+    tabNotStarted: 'Wɔmfiri aseɛ',
+    localRecordInProgress: 'Nkyekyɛm a wɔresua kae',
+    localRecordMastered: 'Nkyekyɛm a woahunu no yie',
+    pointsPartial:
+      'Dodow no fã bi: nsɔhwɛ nko ara na ɛwɔ hɔ. Wɔregye nkaeɛ adesua nsɛm anaa wɔantumi ankenkan no.',
+    calculatedScale: 'Afidie yi so akontabuo gyinapɛn',
+    challengeContributions: 'Deɛ nsɔhwɛ de ba',
+    pointsCalculationScope:
+      'Dodow yi ka afidie yi so nsɛm a ɛfa obi a wɔapaw ne ho (nkontabuo 10 wɔ nkyekyɛm a wɔresua biara ho, anaa 30 sɛ woahunu no yie) ne abusua a wɔapaw no nsɔhwɛ nkontabuo bom. Wɔmfa nkaeɛ adesua ne nna a ɛdi so no nka ha; da biara anohyetoɔ biara nni dodow yi so.',
+    pointsScopeUnavailable:
+      'Akontabuo no nni hɔ: kɔ mu na paw obi ho nsɛm ne abusua bi. Sɛ wɔregye nsɛm anaa wɔantumi ankenkan a, ɛbɛtumi ama nsɛm no ayera kakra nso.',
+    localChallengeScores: 'Afidie yi so nnidisoɔ · nkontabuo a wɔabu',
+    challengeScoreExplanation:
+      'Wɔbu nkontabuo yi wɔ afidie yi so firi nkɔsoɔ a wɔakora so mu. Wɔmma ahyɛnsodeɛ anaa intanɛt so nkontabuo biara wɔ ha.',
+    formRequirements:
+      'Paw asɛntitire, botaeɛ a ɛyɛ nɔma mũ a ɛboro ohunu ne anyɛ yie koraa obi baako a ne nsɛm aba. Worentumi mpaw nnipa a wɔn nsɛm nni hɔ anaa wɔn din yɛ pɛ. Ɔsɔhwɛ yi tena afidie yi so; wɔmma intanɛt so ahyɛnsodeɛ biara.',
+    sessionFormRequirements:
+      'Paw Bible mu asɛm bi ne anyɛ yie koraa obi baako a ne nsɛm aba. Worentumi mpaw nnipa a wɔn nsɛm nni hɔ anaa wɔn din yɛ pɛ. Ɔkwan no yɛ afidie yi so adesua berɛ a obi ka sɛ wayɛ no din, ɛnyɛ intanɛt so adesua.',
+    formSelected: 'Wɔapaw',
+    formSelect: 'Paw',
+    localSessionLabel: 'Wɔ afidie yi so',
+    localParticipantState:
+      'Wɔakora deɛ ɔde ne ho hyɛ mu no ho nsɛm so wɔ afidie yi so',
+    localSessionPrivacy:
+      'Nkontabuo yi tena afidie yi so. Wɔmfa nsunsuansoɔ anaa mmuaeɛ a obi atwerɛ nkɔ afidie foforɔ so.',
+    summaryLocalScoring:
+      'Wɔka mmuaeɛ yi ho asɛm wɔ afidie yi so. Ɛmma FSRS nkontabuo, kuo no nkontabuo foforɔ anaa nkonimdie ahyɛnsodeɛ.',
+    localSessionActions:
+      'Afidie yi so asɛm a obi ka fa ne ho: mmuaeɛ biara de baako ka nkrataa a wɔahunu no ho. Deɛ ɔde ne ho hyɛ mu seesei nko ara na ɔbɛtumi abua; worentumi nsesa adesua berɛ a wɔawie.',
+    challengeActionHint:
+      'Wɔn a wɔde wɔn ho hyɛ mu no nko ara na wɔbɛtumi atoa so. Wobɛtumi awie ɔsɔhwɛ no bere a obiara adu botaeɛ no ho.',
+    unnamedMember: 'Abusua muni a ne din nni hɔ',
+    sessionLiveLocalCount: 'Mmuaeɛ {{count}} wɔ afidie yi so',
+    sessionLiveLocalHint:
+      'Afidie yi so kwan · mmuaeɛ tena afidie yi so, te sɛ abusua adesua mmerɛ no.',
+    sessionLivePendingHint: 'Wɔakora so wɔ afidie yi so.',
+    iconLabel: 'Ahyɛnsodeɛ',
+    iconUsers: 'Abusua',
+    iconHome: 'Ahyɛaseɛ',
+    iconStar: 'Nsoromma',
+    iconHeart: 'Akoma',
+    iconLeaf: 'Ahaban',
+    iconSun: 'Owia',
+    iconMoon: 'Bosome',
+    iconFire: 'Ogya',
+    iconBook: 'Nwoma',
+    noChallengeForMemberTitle: 'Ɔsɔhwɛ biara nni hɔ a ɛrekɔ so',
+    activityFeed: 'Abusua no nsɛm a ɛba',
+    entriesCount: 'Nsɛm {{count}}',
+    challengesDone: 'Nsɔhwɛ {{count}} a wɔawie',
+    emptyHistoryTitle: 'Ɔsɔhwɛ biara nnya nnya nkontabuo',
+    pointsProgress: 'Nkɔsoɔ kɔ gyinabea a ɛdi hɔ',
+    pointsToNext: 'Nkontabuo {{points}} na aka ama gyinabea a ɛdi hɔ no.',
+    pointsUnavailableShort:
+      'Worentumi mmu nkontabuo bere a obi ho nsɛm a wɔapaw nni hɔ.',
+    rankingLabel: 'Gyinabea ne nkontabuo',
+    noParticipantsHint:
+      'Adesua berɛ yi nkontabuo da adi bere a abusua muni bi awie ne fã no ara pɛ.',
+    overview: 'Ne nyinaa ho nhwɛsoɔ',
+    sections: 'Abusua no afã ahoroɔ',
+    leader: 'ɛdi anim',
+    youMemorizeAs: 'Woresua kae sɛ',
+    change: 'Sesa no',
+    familyStreak: 'Abusua no nna a ɛdi so',
+    todayRatio: 'Abusuafoɔ {{done}} wɔ {{total}} mu asua bio nnɛ',
+    runningChallenge: 'Ɔsɔhwɛ rekɔ so',
+    seeAll: 'Hwɛ ne nyinaa',
+    weeklyLeaderboard: 'Nnawɔtwe yi nkonimdie nnidisoɔ',
+    hubMeasured:
+      'Wɔbu nna a ɛdi so, ɛnnɛ kyɛfa ne nkonimdie nnidisoɔ wɔ afidie yi so firi dwumadie nsɛm ne afidie yi so nsɔhwɛ mu. Deɛ wɔnnya nsusuu no yɛ nsensanee.',
+    recentFamilies: 'Mmusua a wɔahu no nnansa yi',
+    semanticTree: 'Nteaseɛ dua',
+    whoMemorizes: 'Hwan na ɔresua kae?',
+    membersCount: 'Abusuafoɔ {{count}}',
+    noLocalProfile: 'Obi ho nsɛm biara nni afidie yi so',
+    noLocalProfileDesc:
+      'Yɛ obi ho nsɛm na sua kae: ɛtena afidie yi so na ɛbɛtumi aka abusua no ho.',
+    createProfile: 'Yɛ obi ho nsɛm foforɔ',
+    myProfiles: 'Nnipa ho nsɛm wɔ afidie yi so',
+    noAlias: 'Din foforɔ biara nnya mmaa',
+    activeProfile: 'Ɛreyɛ adwuma',
+    otherMembers: 'Abusuafoɔ foforɔ',
+    reviewedAgo: 'Wasua bio · {{when}}',
+    notYetReviewed: 'Ɔnnya nsuaa bio',
+    readOnly: 'Kenkan nko ara',
+    selectorHint:
+      'Wobɛtumi asesa obi ho nsɛm a wɔde reyɛ adwuma no sɛ ɛwɔ afidie yi so nko ara: obiara nkaeɛ adesua tena n’afidie so. Abusuafoɔ foforɔ no bue ma akenkan nko ara.',
+    addMember: 'Fa abusua muni bi ka ho',
+    activityFilter: 'Yi dwumadie mu',
+    activityTitle: 'Dwumadie',
+    advance: 'Kɔ anim baako',
+    aliasHint: 'Twerɛ dibea biara a wopɛ: ɛda wo din a ɛdi kan no ase.',
+    aliasLabel: 'Me dibea (din foforɔ)',
+    aliasPlaceholder: 'Nnwom 23 so hwɛfoɔ',
+    all: 'Ne nyinaa',
+    allUpToDate: 'Biribiara adu ne berɛ mu',
+    backToFamily: 'San kɔ abusua no ho',
+    badges: 'Nkonimdie ahyɛnsodeɛ',
+    behind: 'Ɛwɔ akyi',
+    bonusEach: 'Nkontabuo foforɔ ma obiara: +{{points}}',
+    bonusPoints: 'Nkontabuo foforɔ +50',
+    cardsKnown: 'Nkrataa a wonim',
+    challengeDetailTitle: 'Ɔsɔhwɛ',
+    challengeDone: 'Wɔawie',
+    challengeKind: 'Ɔsɔhwɛ su',
+    challengeNotFound: 'Wɔanhu ɔsɔhwɛ no',
+    challengeNotFoundDesc: 'Ebia wɔde aka afidie yi so abusua nsɛm ho apopa.',
+    challengeProgressHint:
+      'Wɔkora obiara nkɔsoɔ so wɔ n’ankasa afidie so. Ha no, deɛ wɔde aba afidie yi so nko ara na wohunu.',
+    challengeSuccess: 'Ɔsɔhwɛ no awie!',
+    challengeTabs: 'Nsɔhwɛ mu yiyie',
+    challengeTitleLabel: 'Ɔsɔhwɛ no asɛntitire',
+    challengeTitlePlaceholder: 'Nnwom 23 wɔ nna 14 mu',
+    challengesHint:
+      'Wɔkora ɔsɔhwɛ no nkɔsoɔ so wɔ afidie yi so; wɔmma ɛne mfidie foforɔ nhyia.',
+    challengesInCommon: 'Nsɔhwɛ a wɔkyɛ',
+    challengesTitle: 'Kuo nsɔhwɛ',
+    colorLabel: 'Ahosuo kɔla',
+    connectedCount: '{{connected}} wɔ {{total}} mu wɔ intanɛt so',
+    continueAddProfile: 'Toa so · fa me ho nsɛm ka ho',
+    createChallenge: 'Yɛ ɔsɔhwɛ bi',
+    createFamilyCta: 'Yɛ m’abusua',
+    createTitle: 'Yɛ m’abusua',
+    currentColor: 'Kɔla a wɔde reyɛ adwuma',
+    dailyCap: 'Da biara anohyetoɔ a ɛyɛ nkontabuo {{cap}} ma ɛyɛ pɛ ma obiara.',
+    dangerZone: 'Beaeɛ a ɛhia ahwɛyie',
+    dataSettings: 'Nsɛm a wɔde asie',
+    daysAgo: 'Nna {{count}} a atwam',
+    daysLeft: 'Nna {{days}} aka',
+    daysShort: 'Nna {{count}}',
+    devicesHonest:
+      'Afidie baako nko ara na wɔnim nnɛ. Mfidie foforɔ bɛda adi bere a mfidie pii so nsɛm a wɔma ɛhyia no ayɛ adwuma: wɔnyɛ ho nhwɛsoɔ wɔ ha.',
+    duration: 'Berɛ tenten',
+    durationLabel: 'Berɛ tenten',
+    eachOwnDevice: 'Obiara wɔ n’ankasa afidie so',
+    earnChallenge: 'Wɔawie ɔsɔhwɛ no',
+    earnPassage: 'Wɔawie Bible mu asɛm no',
+    earnReview: 'Wɔawie FSRS nkaeɛ adesua',
+    earnStep: 'Wɔawie akwantuo no anammɔn no',
+    earnStreak: 'Da a ɛka nna a ɛdi so ho',
+    emptyHistory:
+      'Ɔsɔhwɛ nkontabuo biara nnya mmaa. Nkyekyɛm nkontabuo firi aseɛ ka ho firi wo nkaeɛ adesua a ɛdi kan no mu.',
+    familyNameLabel: 'Din',
+    familySection: 'Abusua',
+    familySession: 'Abusua adesua berɛ',
+    familySettingsTitle: 'Abusua no nhyehyɛeɛ',
+    finishSession: 'Wie adesua berɛ no',
+    firstName: 'Din a ɛdi kan',
+    fromChallenges: 'Nsɔhwɛ ahoroɔ',
+    hoursAgo: 'Nnɔnhwereɛ {{count}} a atwam',
+    howToEarn: 'Sɛdeɛ wobɛnya nkontabuo',
+    invite: 'To nsa frɛ',
+    invited: 'Wɔato nsa afrɛ no',
+    justNow: 'seesei ara',
+    kindCollectif: 'Botaeɛ a wɔbom yɛ',
+    kindCollectifDesc: 'Mondu dodow bi ho abom',
+    kindPassage: 'Bible mu asɛm a wɔkyɛ',
+    kindPassageDesc: 'Obiara kae Bible mu asɛm korɔ no ara',
+    kindSerie: 'Kuo no nna a ɛdi so',
+    kindSerieDesc: 'Da biara nntwam',
+    known: 'Na minim no',
+    lastSync: 'Nsɛm a wɔmaa ɛhyiaeɛ a ɛtwa toɔ',
+    later: 'Akyiri yi',
+    launchChallenge: 'Firi ɔsɔhwɛ no ase',
+    launchNewChallenge: 'Firi ɔsɔhwɛ foforɔ ase',
+    leaderNote: '{{name}} na ɛdi anim wɔ berɛ yi mu.',
+    leaderSource:
+      'Afidie yi so nkonimdie nnidisoɔ: ɛka abusua yi nsɔhwɛ nkontabuo wɔ afidie yi so bom. Wɔnnya mfa abusuafoɔ nkaeɛ adesua ntoto ho wɔ mfidie ahoroɔ so.',
+    leaderboardTitle: 'Nkonimdie nnidisoɔ',
+    leaveFamily: 'Firi abusua no mu',
+    leaveFamilyHint:
+      'Sɛ wofiri mu a, ɛyi wo fi abusua no mu wɔ afidie yi so. Ɛmpopa abusuafoɔ foforɔ ne wɔn nsɛm.',
+    levelLabel: 'GYINABEA {{level}}',
+    levels: 'Gyinabea ahoroɔ',
+    linkedDevices: 'Mfidie a wɔaka abom',
+    live: 'Ɛrekɔ so seesei',
+    liveHint:
+      'Wɔakyɛ gyinabea mfonini · wo mmuaeɛ wɔ nsɛm a wɔde akɔ afidie yi so nsɛm ano aboaboa beaeɛ no a ɛtwa toɔ no mu.',
+    liveTitle: 'Adesua berɛ a ɛrekɔ so seesei',
+    manageMembers: 'Hwɛ abusuafoɔ so',
+    markDone: 'Hyɛ no sɛ wɔawie',
+    mastered: 'Woahunu no yie',
+    memberNotFound:
+      'Abusua muni yi nka abusua a wɔapaw no ho bio (anaa worentumi nkenkan ne ho nsɛm bio).',
+    memberTitle: 'Abusua muni',
+    members: 'Abusuafoɔ',
+    membersDone: 'Wɔn a wɔawie: {{done}} wɔ {{total}} mu',
+    membersDoneShort: 'Awie',
+    minutesAgo: 'Simma {{count}} a atwam',
+    modeFlashcard: 'Nkaeɛ krataa',
+    modeLabel: 'Adesua berɛ su',
+    modeMasking: 'Nsɛm a wɔkata so',
+    modeWriting: 'Atwerɛ',
+    myCard: 'Me krataa',
+    myProfileTitle: 'Me ho nsɛm',
+    nameLabel: 'Abusua no din',
+    namePlaceholder: 'Nsoromma Abusua',
+    nameRequired: 'Ma w’abusua no din na toa so.',
+    neverSynced: 'Wɔmmaa nsɛm no nhyiaeɛ da',
+    newChallengeTitle: 'Yɛ ɔsɔhwɛ bi',
+    newSession: 'Adesua berɛ foforɔ',
+    nextTier: 'Gyinabea a ɛdi hɔ: {{points}}',
+    noActivity: 'Dwumadie biara nnya mmaa',
+    noActivityDesc:
+      'Firi ɔsɔhwɛ anaa adesua berɛ bi ase: deɛ abusua muni biara yɛ no bɛda ha adi.',
+    noChallengeForMember:
+      'Abusua muni yi mfa ne ho nhyɛ ɔsɔhwɛ biara a ɛrekɔ so mu.',
+    noChallenges: 'Ɔsɔhwɛ biara nni kratafa yi mu',
+    noChallengesDesc:
+      'Yɛ ɔsɔhwɛ bi na di nkɔsoɔ a wɔakora so wɔ afidie yi so no akyi.',
+    noCognitiveData:
+      'Nkaeɛ adesua mu nsɛm no da adi ma ne wura ne ahwɛfoɔ nko ara, na bere a wɔasɔ nkaeɛ adesua nsɛm a wɔma ɛhyia no nko ara. Nsensanee kyerɛ sɛ “wɔnnya nsusuu”, ɛnyɛ “ohunu”.',
+    noFamilySelected: 'Abusua biara nni hɔ a wɔapaw: paw bi anaa yɛ foforɔ.',
+    noFamilySelectedBody:
+      'Yɛ abusua bi anaa ka bi ho na hyehyɛ ne nkaeɛbɔ, nkontabuo ne kokoamsɛm banbɔ.',
+    chooseFamily: 'Paw abusua bi',
+    noFamilyYet:
+      'Abusua biara nni hɔ a wɔapaw: wo ho nsɛm wɔ hɔ dada na ɛbɛka abusua a wobɛyɛ anaa wobɛka ho a ɛdi hɔ no ho.',
+    noMembers: 'Abusuafoɔ biara nnya mmaa',
+    noMembersDesc:
+      'To nsa frɛ abusua muni bi na hwɛ wɔn a wɔde wɔn ho hyɛ abusua no mu. Nnidisoɔ yi de nsɔhwɛ a wɔakora so wɔ afidie yi so nko ara yɛ adwuma.',
+    noMembersYet:
+      'Abusuafoɔ nsɛm biara nnya mmaa: di kan to nsa frɛ abusua no.',
+    noParticipants:
+      'Wɔankora obiara a ɔde ne ho hyɛ adesua berɛ yi mu ho nsɛm so.',
+    notInvited: 'Wɔanto nsa anfrɛ no',
+    notKnown: 'Me werɛ afiri',
+    notMeasured: 'wɔnnya nsusuu',
+    notSyncedYet: 'Wɔnnya mmaa nsɛm no nhyiaeɛ',
+    offline: 'Intanɛt nni hɔ',
+    onlineReady: 'Intanɛt so · ayɛ krado',
+    openSession: 'Bue adesua berɛ no',
+    participantsCount: 'Wɔn a wɔde wɔn ho hyɛ mu: {{count}}',
+    participantsLabel: 'Wɔn a wɔde wɔn ho hyɛ mu',
+    participantsShort: 'wɔn a wɔde wɔn ho hyɛ mu',
+    passageFallback: 'Bible mu asɛm a wopɛ biara',
+    passageLabel: 'Bible mu asɛm',
+    passagePlaceholder: 'Nnwom 23:1-6',
+    passages: 'Bible mu nsɛm',
+    pendingChanges: 'nsakraeɛ',
+    pendingDevices: 'mfidie',
+    localOnlyHint:
+      'Wɔkora nsɔhwɛ, adesua mmerɛ ne dwumadie nsɛm so wɔ afidie yi so. Wɔ afidie yi so kwan mu no, afidie foforɔ biara nni hɔ a wɔde bɛkɔ hɔ: ɛtena ha, na wobɛtumi ayi nsɛm no bi afiri mu wɔ Nhyehyɛeɛ › Nsɛm mu.',
+    pendingUpload: 'Ɛretwɛn sɛ wɔde bɛkɔ',
+    periodAll: 'Firi ahyɛaseɛ',
+    periodLabel: 'Berɛ no',
+    periodMonth: 'Bosome no',
+    periodWeek: 'Nnawɔtwe',
+    points: 'nkontabuo',
+    pointsEarned: 'Nkontabuo a woanya',
+    pointsTitle: 'Nkontabuo ne gyinabea',
+    pointsUnavailable:
+      'Nkaeɛ adesua mu obi ho nsɛm a wɔapaw nni hɔ: worentumi mmu nkontabuo wɔ afidie yi so seesei.',
+    presentationHero: 'Momma yɛnkae abom',
+    presentationSub: 'Obiara kura ne berɛ mu, abusua no kura wɔn kwan mu.',
+    presentationTitle: 'Abusua no',
+    preview: 'Anim nhwɛsoɔ',
+    previewHint: 'Saa na w’abusua no bɛda adi.',
+    privacyNote:
+      'Nkaeɛ adesua nsunsuansoɔ (nkrataa a wonim) nko ara na wɔkyɛ. Mmuaeɛ a obi atwerɛ mfiri afidie no so da.',
+    pts: 'nkontabuo',
+    reactionsNote:
+      'Mmuaeɛ a wɔasiesie dada nko ara, nsɛm a obi twerɛ nni hɔ: obiara rentumi ntwerɛ biribi a ɛbɛhaw afoforɔ wɔ dwumadie nsɛm no mu.',
+    recentHistory: 'Abakɔsɛm a ɛyɛ foforɔ',
+    resetFirst: 'Bosome no da a ɛdi kan',
+    resetLabel: 'San hyehyɛ',
+    resetMonday: 'Dwoda biara',
+    resetSunday: 'Kwasiada biara',
+    resultsProvisional:
+      'Ɔsɔhwɛ a ɛrekɔ so: nkontabuo no yɛ 50 × nkɔsoɔ / botaeɛ, wɔbɔ no nɔma mũ na ɛntra nkontabuo 25. Sɛ wɔwie ɔsɔhwɛ no a, obiara a ɔde ne ho hyɛ mu no nya nkontabuo 50 wɔ afidie yi so nnidisoɔ yi mu.',
+    resultsTitle: 'Nsunsuansoɔ',
+    reviews: 'Nkaeɛ adesua',
+    rewardTitle: 'Akyɛdeɛ',
+    roleAdmin: 'Ɔhwɛfoɔ',
+    roleMember: 'Abusua muni',
+    roleOwner: 'Owura',
+    saveProfile: 'Kora so',
+    sessionHint:
+      'Obiara kae wɔ n’ankasa afidie so. Mmuaeɛ tena ha: afidie foforɔ biara nni hɔ a wɔde bɛkɔ hɔ.',
+    sessionNotFound: 'Wɔanhu adesua berɛ no',
+    sessionNotFoundDesc:
+      'Siesie adesua berɛ bi na hunu no wɔ ha. Wɔkora adesua mmerɛ so wɔ afidie yi so.',
+    sessionSummaryTitle: 'Adesua berɛ no awie',
+    showAliases: 'Kyerɛ din foforɔ',
+    showScores: 'Kyerɛ nkontabuo no mu nsɛm',
+    showScoresHint:
+      'Ɛnte saa a, gyinabea nko ara na ɛda adi (ɛnyɛ nkontabuo no).',
+    someone: 'Abusua muni bi',
+    stateDeclined: 'Wamma mu',
+    stateInvited: 'Wɔato nsa afrɛ no · ɛretwɛn',
+    stateOffline: 'Intanɛt nni hɔ · ɔresua kae wɔ n’afidie so',
+    stateOnline: 'Intanɛt so · ayɛ krado',
+    step1of2: 'Anammɔn 1 wɔ 2 mu',
+    step2of2: 'Anammɔn 2 wɔ 2 mu',
+    streak: 'Nna a ɛdi so',
+    summaryScoring:
+      'Krataa biara a na wonim no ma nkontabuo 5; kuo no nkontabuo foforɔ (+{{bonus}}) kɔ obiara nkyɛn bere a adesua berɛ no awie abom no.',
+    syncError: 'Wɔantumi amma nsɛm no anhyia',
+    syncNow: 'Ma nsɛm nhyia seesei',
+    syncTitle: 'Ma nsɛm nhyia',
+    tabActive: 'Ɛrekɔ so ara',
+    tabDone: 'Awie',
+    tabSoon: 'Deɛ ɛreba',
+    tapToFlip: 'Mia na dane krataa no',
+    targetLabel: 'Botaeɛ',
+    teamBadge: 'Kuo no nkonimdie ahyɛnsodeɛ',
+    teamBadgeEarned: 'Wɔabue kuo no nkonimdie ahyɛnsodeɛ ama adesua berɛ yi.',
+    teamBonus: 'Kuo no nkontabuo foforɔ',
+    thisPhone: 'Fon yi',
+    thisWeek: 'Nnawɔtwe yi',
+    tieNote:
+      'Sɛdeɛ wotoa so daa na ɛkyekyɛ wɔn a wɔayɛ pɛ no: {{name}} na ɛdi anim.',
+    unitDays: 'nna no',
+    unitReviews: 'nkaeɛ adesua',
+    unitVerses: 'nkyekyɛm',
+    upToDate: 'Adu ne berɛ mu',
+    verses: 'Nkyekyɛm ahoroɔ',
+    you: 'wo',
+    colorRose: 'Nhwiren kɔkɔɔ',
+    colorIndigo: 'Beredum tuntum',
+    colorEmerald: 'Ahabammono',
+    colorAmber: 'Akokɔsradeɛ',
+    colorSky: 'Wim',
+    colorViolet: 'Beredum',
+    pillarOfflineTitle: 'Afidie baako dɔɔso',
+    pillarOfflineBody: 'Intanɛt ne akawnt nhia.',
+    pillarPaceTitle: 'Obiara wɔ ne berɛ mu',
+    pillarPaceBody: 'Nkaeɛ nsensanee baako ma obiara.',
+    pillarRankTitle: 'Nkonimdie nnidisoɔ ne nsɔhwɛ',
+    pillarRankBody: 'Monhyɛ mo ho nkuran.',
+    reactCheer: 'Woayɛ adeɛ',
+    reactCourage: 'Kɔ so ara',
+    reactKeepGoing: 'Toa so',
+    activityDone: 'awie no',
+    activityStarted: 'afiri ɔsɔhwɛ no ase',
+    activityLevelUp: 'adu gyinabea foforɔ',
+    activityMissed: 'nsuaa bio nnansa yi',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  settingsHub: {
+    analytics: 'Akontabuo no mu nsɛm nyinaa',
+    progress: 'Nkɔsoɔ',
+    chooseLearner: 'Paw deɛ ɔresua',
+    multipleLearners: 'Asuafoɔ pii',
+    analyticsHint: 'Akontabuo mfonini ne nkaeɛ',
+    progressHint: 'Ɛrekɔ so na ne nkaeɛ adesua berɛ aduru',
+    reviewHint: 'Nkaeɛ adesua a ɛretwɛn',
+    backupHint: 'Fa firi mu anaa bra',
+    historyHint: 'Nkaeɛ adesua a atwam',
+    collectionsHint: 'Hyehyɛ wo nkyekyɛm',
+    themeHint: 'Hann, esum ne kɔla titire',
+    sessionHint: 'Botaeɛ ne berɛ tenten',
+    remindersHint: 'Mmerɛ ne mpɛn dodow',
+    privacyHint: 'Sɛdeɛ wɔde di dwuma ho akontabuo ne nsɛm',
+    danger: 'Ɔhaw beaeɛ',
+    localBackup: 'Afidie yi so nsɛm foforɔ a wɔakora so',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  appearanceEditor: {
+    glassHint:
+      'Sesa kusuu, sɛdeɛ wɔtumi hwɛ mu ne nkatasoɔ no. Nhwɛsoɔ no de ahyɛaseɛ kratafa no anim yɛ adwuma. Wɔ mfonini so no, nsɛm nnaka no kura anyɛ yie koraa 80% a wɔrentumi nhwɛ mu: wei ne gyinapɛn a wɔasusuu a ɛma nsɛm nkumaa no da so kenkan (AA 4.5:1).',
+    glassNeedsImage:
+      'Wɔakora nhyehyɛeɛ yi so na ɛbɛyɛ adwuma bere a wopaw akyi mfonini bi.',
+    glassPresets: 'Ahwehwɛ nhyehyɛeɛ a wɔasiesie dada',
+    glassPreset_net: 'Pepa',
+    glassPreset_equilibre: 'Ɛkari pɛ',
+    glassPreset_doux: 'Ɛyɛ bɔkɔɔ',
+    glassPreset_opaque: 'Worentumi nhwɛ mu',
+    glassCustom: 'W’ankasa nhyehyɛeɛ',
+    glassAccessible:
+      'Nhyehyɛeɛ a ɛma obiara tumi de di dwuma no ma nneɛma no yɛ deɛ worentumi nhwɛ mu. Wɔda so akora wo nhyehyɛeɛ no so.',
+    glassField_bgBlur: 'Mfonini no kusuu',
+    glassField_glassBlur: 'Ahwehwɛ no kusuu',
+    glassField_glassAlpha: 'Sɛdeɛ worentumi nhwɛ ahwehwɛ no mu',
+    glassField_veilAlpha: 'Nkatasoɔ',
+    transparent: 'Wotumi hwɛ mu',
+    opaque: 'Worentumi nhwɛ mu',
+    glassLowReadability: 'Ɛyɛ den sɛ wobɛkenkan',
+    glassPreview: 'Akenkan beaeɛ no anim nhwɛsoɔ',
+    glassPreviewText: 'Nsɛm no da so wɔ anim.',
+    glassPreviewBackground: 'Wotumi hwɛ akyi no wɔ adaka no mu.',
+    resetGlass: 'San hyehyɛ ahwehwɛ no',
+    resetText: 'San hyehyɛ nsɛm no',
+    uiFontHint: 'Paw nkyerɛwdeɛ ahosuo ma dwumadie no nneɛma.',
+    readingFontHint: 'Paw nkyerɛwdeɛ ahosuo ma Bible mu nsɛm.',
+    themeFont: 'Ahosuo no nkyerɛwdeɛ',
+    currentFont: 'Nkyerɛwdeɛ ahosuo a wɔde reyɛ adwuma: {{font}}',
+    psalmText: 'Awurade ne me hwɛfoɔ; hwee renhia me.',
+    psalmRef: 'Nnwom 23:1 · Wɔkyerɛɛ aseɛ firii King James Version mu',
+    liveReading: 'Akenkan nhwɛsoɔ',
+    fontLoadError:
+      'Nkyerɛwdeɛ ahosuo bi nni hɔ; wɔde foforɔ asi ananmu rekyerɛ.',
+    legacySize:
+      'Wɔakora kɛseɛ a woasie no so; deɛ wɔde twetwe no ma 14 kɔsi 22 px.',
+    accent: 'Kɔla titire',
+    accentHint:
+      'Kɔla titire baako ma nneɛma a wɔmia, deɛ wɔapaw, nkɔsoɔ, nkabom ne nkatasoɔ.',
+    imageAccentHint:
+      'Paw mfonini bi na yi ne kɔla titire; ɛnte saa a, ahosuo no kɔla titire no na ɛbɛkɔ so ayɛ adwuma.',
+    accentPreview: 'Kɔla titire nhwɛsoɔ',
+    button: 'Adeɛ a wɔmia',
+    activeTab: 'Kratafa a wɔapaw',
+    progressRing: 'Nkɔsoɔ nkawa',
+    imageUnavailable: 'Mfonini no nni hɔ seesei',
+    background: 'Akyi',
+    text: 'Nsɛm',
+    glass: 'Ahwehwɛ',
+    preview: 'Anim nhwɛsoɔ',
+    reset: 'San hyehyɛ',
+    all: 'Ne nyinaa',
+    categories: 'Akuo',
+    calmImages: 'Mfonini a ɛyɛ dinn ma nsunsuansoɔ pa',
+    currentGradient: 'Kɔla a ɛdane nkakrankakra a wɔde reyɛ adwuma',
+    'cat_foi-victoire': 'Gyidie ne nkonimdie',
+    'cat_architecture-sacree': 'Adan kronkron',
+    'cat_photos-nature': 'Mfonini · Abɔdeɛ',
+    'cat_photos-vie': 'Mfonini · Abrabɔ ne ahomegyeɛ',
+    cat_esprit: 'Honhom',
+    cat_evenements: 'Nhyiamu',
+    cat_villes: 'Nkuro akɛseɛ',
+    cat_natures: 'Abɔdeɛ',
+    cat_sagesse: 'Nyansa',
+    cat_fraternite: 'Ayɔnkofa',
+    cat_lumieres: 'Hann',
+    cat_objets: 'Nneɛma',
+    cat_chemins: 'Akwan',
+    cat_saisons: 'Afe mmerɛ',
+    'theme_chr-victoire-croix': 'Nkonimdie wɔ Asɛnnua no so',
+    'theme_chr-tombeau-ouvert': 'Ɔboda a ɛda mpan wɔ ahemaakye',
+    'theme_chr-bon-berger': 'Odwanehwɛfoɔ Pa no',
+    'theme_chr-gethsemane': 'Getsemane turo',
+    'theme_chr-mer-galilee': 'Asomdwoeɛ wɔ Galilea',
+    'theme_arc-cathedrale-lumiere': 'Hann asɔredan mu',
+    'theme_arc-vitrail-grace': 'Nhwiren mfɛnsere ne ahwehwɛ a ɛwɔ kɔla',
+    'theme_arc-chapelle-colline': 'Asɔredan wɔ bepɔ kokoɔ so',
+    'theme_arc-cloitre-olivier': 'Asɔremma atenaeɛ ne abranaa',
+    'theme_arc-chapelle-cotiere': 'Asɔredan wɔ ɛpo ano',
+    'theme_arc-maison-paisible': 'Asomdwoeɛ fie',
+    'theme_arc-sanctuaire-bois': 'Kronkronbea a ɛyɛ dinn',
+    'theme_arc-arche-jerusalem': 'Yerusalem aboɔ',
+    fontsLoading: 'Wɔregye nkyerɛwdeɛ ahosuo…',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  reviewCalendar: {
+    created: 'Wɔde nkaeɛ adesua aka ho',
+    createdCount: 'Wɔde {{count}} aka ho',
+    dueCount: '{{count}} berɛ aduru',
+    timeline: 'Da yi mu dwumadie',
+    empty: 'Dwumadie biara nni hɔ a wɔakora so wɔ da yi mu.',
+    reviewed: 'Nkaeɛ adesua a ɛtwa toɔ',
+    added: 'Wɔde aka nkaeɛ adesua ho',
+    reviewedCount: 'Nkaeɛ adesua {{count}}',
+    reviewRated: 'Nkaeɛ adesua a wɔabua sɛ “{{rating}}”',
+    historyTitle: 'Abakɔsɛm a ɛyɛ foforɔ',
+    emptyHistory: 'Wɔnnya nkora nkaeɛ adesua biara so.',
+    openHistory: 'Bue abakɔsɛm no nyinaa',
+    unknownVerse: 'Nkyekyɛm',
+    legacyReview: 'Nkaeɛ adesua a wɔnim a ɛtwa toɔ ({{count}} nyinaa)',
+    legacyShort: 'Nkaeɛ adesua a wɔnim a ɛtwa toɔ',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  weeklyReminders: {
+    title: 'Nnawɔtwe berɛ nhyehyɛeɛ',
+    intro:
+      'Paw nna ne mmerɛ ma dwumadie biara. Saa berɛ nhyehyɛeɛ yi ne da biara nkaeɛbɔ a ɛwɔ soro no yɛ soronko.',
+    review: 'Nkaeɛ a wode wo tirim yɛ',
+    memorization: 'Bible nkaeɛ adesua',
+    days: 'Nna',
+    time: 'Berɛ',
+    save: 'Kora berɛ nhyehyɛeɛ no so',
+    native: 'Wɔakora berɛ nhyehyɛeɛ no so na wɔde akɔ wo afidie so.',
+    web: 'Wɔakora berɛ nhyehyɛeɛ no so. Wɔnhyɛ nkaeɛbɔ berɛ wɔ wɛb akenkan afidie no akyi.',
+    demo: 'Nhwɛsoɔ: wɔakora berɛ nhyehyɛeɛ a ɛnyɛ ankasa no so; wɔanhyɛ nkaeɛbɔ berɛ anaa wɔantwa biara mu.',
+    error: 'Wɔantumi anhyehyɛ nkaeɛbɔ no. Hwɛ hokwan a woama no na sɔ bio.',
+    working: 'Wɔrekora so…',
+    reviewBody: 'Gye berɛ san sua nkyekyɛm a woresua no.',
+    memorizationBody: 'Gye berɛ kae Bible mu asɛm bi.',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  demo: {
+    familyTitle: 'Abusua · nhwɛsoɔ',
+    familyKicker: 'Nhwɛsoɔ beaeɛ',
+    familyName: 'Anidasoɔ abusua',
+    familyNotice:
+      'Nsɛm a ɛnyɛ ankasa a wɔkora so wɔ nkaeɛ mu nko ara. Sɛ wofiri kratafa yi so a, nsakraeɛ no yera na ɛnka w’abusua ankasa.',
+    familyReal: 'Bue abusua ankasa no beaeɛ',
+    familyMembers: 'Abusuafoɔ a ɛnyɛ ankasa',
+    familyParent: 'ɔwofoɔ',
+    familyChild: 'abɔfra',
+    familyReviews: 'Nkaeɛ adesua a ɛyɛ nhwɛsoɔ: {{count}}',
+    familyActivity: 'Sɔ dwumadie hwɛ',
+    familyReviews_one: 'Nkaeɛ adesua a ɛyɛ nhwɛsoɔ: {{count}}',
+    familyReviews_other: 'Nkaeɛ adesua a ɛyɛ nhwɛsoɔ: {{count}}',
+    familyAddReview: 'Yɛ nkaeɛ adesua nhwɛsoɔ',
+    familyChallenge: 'Sɔ ɔsɔhwɛ hwɛ',
+    familyChallengeStarted: 'Ɔsɔhwɛ a ɛnyɛ ankasa rekɔ so',
+    familyChallengeReady: 'Moayɛ krado sɛ mobɛkae abom?',
+    familyResetChallenge: 'San hyehyɛ ɔsɔhwɛ no',
+    familyStartChallenge: 'Firi ɔsɔhwɛ a ɛnyɛ ankasa ase',
+    enter: 'Hwɛ nhwɛsoɔ',
+    exit: 'Firi nhwɛsoɔ no mu',
+    enterLongPreview: 'Yɛ abosome 6 nhwɛsoɔ',
+    exitLongPreview: 'San kɔ nhwɛsoɔ adesua berɛ no mu',
+    notice: 'Nhwɛsoɔ nsɛm ma kratafa yi nko ara. Wɔnsesa wo nsɛm ankasa.',
+    isolationUnavailable:
+      'Nsɛm sie a wɔde te ne ho no nni hɔ; ɛnsɛ sɛ nhwɛsoɔ no firi aseɛ.',
+    badge: 'Nhwɛsoɔ',
+    badgeAria:
+      'Nhwɛsoɔ kwan: nsɛm a ɛnyɛ ankasa a wɔate afiri wo nsɛm ankasa ho. Bue nhwɛsoɔ pon no.',
+    panelTitle: 'Nhwɛsoɔ kwan',
+    activeTitle: 'Wowɔ nhwɛsoɔ kwan mu',
+    inactiveTitle: 'Wowɔ wo nsɛm ankasa so',
+    activeBody:
+      'Nhwɛsoɔ rekɔ so: nsɛm bi nyɛ ankasa na wɔasie no soronko. Wɔnnya nnhwɛɛ sɛ wɔate akwan nyinaa mu nsɛm no yie; mfa w’ankasa nsɛm nni dwuma bere a woreyɛ nsɔhwɛ no.',
+    inactiveBody:
+      'Wɔadum nhwɛsoɔ no. Sɛ wosan kɔ ɔkwan ankasa no mu a, ɛsɔ nnwuma ne nsɛm ankasa a wɔahyehyɛ no.',
+    statVerses: 'Nkyekyɛm a ɛnyɛ ankasa',
+    statReviews: 'Nkaeɛ adesua a ɛnyɛ ankasa',
+    statFamilies: 'Mmusua a ɛnyɛ ankasa',
+    statStorage: 'Nhwɛsoɔ nsɛm sie',
+    startedAt: 'Nhwɛsoɔ no fii aseɛ {{date}}.',
+    startedUnknown: 'Wɔnnim da a ɛfii aseɛ.',
+    lifetime:
+      'Nhwɛsoɔ nsɛm no tena akenkan afidie yi mu kɔsi sɛ wobɛpaw “San hyehyɛ nhwɛsoɔ” anaa wobɛpepa nsɛm sie no.',
+    limits:
+      'Wɔnhyɛ nkaeɛbɔ berɛ wɔ nhwɛsoɔ kwan mu, na nsɔhwɛ nsɛm ano aboaboa adwuma no adum; nsɛm a wɔma ɛhyia no nyɛ adwuma. Wɔnnya nnhwɛɛ akwan foforɔ no nyinaa mu nteaseɛ no yie.',
+    reset: 'San hyehyɛ nhwɛsoɔ',
+    resetting: 'Wɔresan ahyehyɛ…',
+    entering: 'Wɔrebue…',
+    exitHint:
+      'Sɛ wofiri nhwɛsoɔ no mu a, dwumadie no san bue wɔ wo nsɛm ankasa so. Sɛ wobɛsan aba a: bue /settings/data na paw “Hwɛ nhwɛsoɔ”, anaa fa ?data=mock ka adrɛse no ho.',
+    cleared_one:
+      'Nhwɛsoɔ nsɛm safoa a wɔapopa: {{count}}. Wɔde nhwɛsoɔ nsɛm ahyɛ nsɛm sie no ma bio.',
+    cleared_other:
+      'Nhwɛsoɔ nsɛm safoa a wɔapopa: {{count}}. Wɔde nhwɛsoɔ nsɛm ahyɛ nsɛm sie no ma bio.',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  stats: {
+    memoryTitle: 'Te wo nkaeɛ ase',
+    memoryVerse: 'Nkyekyɛm a wɔahwehwɛ mu',
+    memoryDisclaimer:
+      'FSRS na ɛbu sɛdeɛ wobɛtumi akae no ho akontaa, ɛnyɛ nea wɔasusu ankasa. Nkaeɛ adesua a wɔakora so san hyehyɛ nsensanee no sɛdeɛ berɛ a nkaeɛ no tena hɔ teɛ; sɛ wo werɛ firi a, ɛbɛtumi ate saa berɛ no so.',
+    memoryEmpty:
+      'Wo nsensanee no bɛda adi wɔ nkaeɛ adesua a ɛdi kan a wɔakora so no akyi. Wɔmfa nsensanee a ɛnyɛ nokorɛ biara nka ho.',
+    memoryNow: 'Sɛdeɛ wɔbu sɛ wobɛtumi akae nnɛ',
+    memoryFuture: 'Nna 14 akyi, a woansua bio',
+    memoryPlot:
+      'Nkaeɛ akontaa a wɔabu firi 0 kɔsi 100%, ne nkaeɛ adesua a wɔakora so ne nna 14 anim akontaa.',
+    memoryToday: 'Ɛnnɛ',
+    memoryHistory: 'Akontaa a wɔabu no gyina wo nkaeɛ adesua so',
+    memoryProjection: 'Deɛ wɔbu sɛ ɛbɛba a woansua bio',
+    memoryBaseline: 'Nkaeɛ adesua biara nni hɔ firi beaeɛ a ɛdi kan a wɔnim no',
+    memoryReview: 'Nkaeɛ adesua a wɔakora so',
+    memoryScope:
+      'Abakɔsɛm a ɛda adi: nna 30 na ɛdɔɔso. Nsensanee a ɛyɛ nsensanee nkumaa no kura nkaeɛ berɛ a ɛwɔ beaeɛ a ɛdi kan a wɔnim no; ɛnyɛ susudua anaa nkɔsoɔ a wɔahyɛ ho bɔ. Sɛ nsɛm a wɔakora so nni hɔ a, gyinabea a wɔakora so a ɛtwa toɔ no nko ara na wɔde bu anim akontaa.',
+    views: 'Hwɛ nkɔsoɔ no mu',
+    viewMemory: 'Nkaeɛ',
+    viewActivity: 'Dwumadie',
+    viewLibrary: 'Nneɛma a wɔaboa ano',
+    activityViews: 'Dwumadie nhwɛsoɔ',
+    activeDays: 'nna a woyɛɛ dwumadie',
+    activeDaysHint: 'Nna {{active}} wɔ {{days}} mu',
+    again: 'Bio',
+    areaSubtitle: 'Wɔ nna {{days}} a atwam no mu',
+    areaSummary: 'Nkaeɛ adesua a ɛdɔɔso paa wɔ da baako mu yɛ {{peak}}.',
+    areaTitle: 'Nkaeɛ adesua wɔ da biara mu',
+    axisBreadth: 'Ntrɛmu',
+    axisConsistency: 'Sɛdeɛ wotoa so daa',
+    axisEase: 'Mmerɛ',
+    axisMastery: 'Sɛdeɛ woahunu no yie',
+    axisStreak: 'Nna a ɛdi so',
+    axisVolume: 'Dodow',
+    booksSubtitle: 'Wo nwoma nsia a ɛdi kan',
+    booksSummary: 'Wɔahyehyɛ nwoma no sɛdeɛ nkyekyɛm a woakae no dodow teɛ.',
+    booksTitle: 'Nwoma a wɔasua no pii',
+    cardConsistency: 'Sɛdeɛ wotoa so daa',
+    cardConsistencyHint: 'Nna {{active}} a woyɛɛ dwumadie wɔ {{days}} mu',
+    cardEase: 'Mmerɛ',
+    cardEaseHint: 'Nkaeɛ adesua a woabua sɛ “ɛyɛ” anaa “ɛyɛ mmerɛ”',
+    cardLessThanYesterday: 'Ɛso ate {{count}} sɛ wɔde toto ɛnnora ho',
+    cardMastery: 'Sɛdeɛ woahunu no yie',
+    cardMasteryHint: 'Nkyekyɛm {{mastered}} / {{total}}',
+    cardMoreThanYesterday: 'Ɛso akɔ {{count}} sɛ wɔde toto ɛnnora ho',
+    cardReviewsUnit: 'adesua',
+    cardSameAsYesterday: 'Ɛne ɛnnora yɛ pɛ',
+    cardStreak: 'Nna a ɛdi so',
+    cardStreakHint: 'Nna a ɛdi soɔ',
+    cardStreakRing: 'wɔ nna 30 mu',
+    cardToday: 'Nkaeɛ adesua nnɛ',
+    cardWeek: 'Nnawɔtwe yi',
+    cardWeekDown: 'Ɛso ate {{count}} % sɛ wɔde toto nnawɔtwe a atwam ho',
+    cardWeekUp: 'Ɛso akɔ {{count}} % sɛ wɔde toto nnawɔtwe a atwam ho',
+    daysShort: 'nna',
+    easy: 'Ɛyɛ mmerɛ',
+    gaugeSubtitle: 'Nna a woasua bio anyɛ yie koraa baako no kyɛfa',
+    gaugeSummary: 'Nna {{pct}} % a woyɛɛ dwumadie.',
+    gaugeTitle: 'Sɛdeɛ wotoaa so wɔ nna 30 mu',
+    good: 'Ɛyɛ',
+    hard: 'Ɛyɛ den',
+    heatmapSubtitle: 'Nkaeɛ adesua {{count}} wɔ nnawɔtwe 26 a atwam no mu',
+    heatmapSummary:
+      'Nkaeɛ adesua {{total}} nyinaa, beaeɛ a ɛhyɛ ma paa wɔ {{max}}.',
+    heatmapTitle: 'Sɛdeɛ wotoa nkaeɛ adesua so daa',
+    inProgress: 'Ɛrekɔ so',
+    inactiveDays: 'nna a woansua bio',
+    lastWeekShort: 'Deɛ ɛdi kan',
+    loading: 'Wɔreyɛ akontabuo mfonini…',
+    mastered: 'Woahunu no yie',
+    masteredShort: 'woahunu no yie',
+    mixSubtitle: 'FSRS mmuaeɛ nnan no kyɛfa',
+    mixSummary:
+      '{{easy}} yɛ mmerɛ, {{good}} yɛ, {{hard}} yɛ den, {{again}} bio.',
+    mixTitle: 'Sɛdeɛ nkaeɛ adesua yɛ mmerɛ',
+    new: 'Foforɔ',
+    noComparison: 'Ntotoeɛ biara nni hɔ',
+    noReviews: 'Nkaeɛ adesua biara nni hɔ a wɔakora so',
+    noReviewsHint:
+      'Wo nnaka nkumaa no bɛfiri aseɛ ayɛ ma firi adesua berɛ a ɛdi kan no.',
+    noVerses: 'Nkyekyɛm biara nni hɔ a woakae',
+    peakDay: 'da baako mu nkonimdie a ɛso paa',
+    radarSubtitle: 'Nneɛma nsia a wɔde gyinapɛn baako ato so',
+    radarSummary:
+      'Sɛdeɛ w’adesua kari pɛ wɔ toa so daa, dodow, nimdeɛ, nna a ɛdi so, mmerɛ ne ntrɛmu mu.',
+    radarTitle: 'Adesua mu kari pɛ',
+    stabilityTitle: 'Berɛ a nkaeɛ no taa tena hɔ wɔ berɛ biara mu',
+    statusSubtitle: 'Nkyekyɛm {{count}} wɔ wo nwoma beaeɛ',
+    statusSummary:
+      '{{mastered}} na woahunu no yie, {{learning}} na worekɔ so, {{fresh}} na ɛyɛ foforɔ.',
+    statusTitle: 'Nkyekyɛm sɛdeɛ wɔn gyinabea teɛ',
+    streakSubtitle: 'Nsensanee biara yɛ da baako',
+    streakSummary: 'Nna a woyɛɛ dwumadie wɔ berɛ a wɔrehwɛ mu no pon.',
+    streakTitle: 'Sɛdeɛ nna a ɛdi so no toa so',
+    thisWeekShort: 'Nnawɔtwe yi mu',
+    totalReviews: 'Nkaeɛ adesua',
+    verses: 'nkyekyɛm',
+    weekdaySubtitle: 'Baabi a w’adesua no pii wɔ',
+    weekdaySummary: 'Nkaeɛ adesua no kyɛfa wɔ nnawɔtwe no nna nson mu.',
+    weekdayTitle: 'Dwumadie wɔ da biara mu',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  reminders: {
+    notificationBody: 'Nkaeɛ adesua berɛ aduru! Bue VersyFlow na toa so.',
+    weeklySavedWeb:
+      'Wɔ wɛb so akenkan afidie mu no, wɔkora wo berɛ nhyehyɛeɛ no so wɔ afidie yi so; ɛhia fon dwumadie no ansa na nkaeɛbɔ atumi aba bere a woammue no.',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  errorBoundary: {
+    title: 'Biribi ankɔ yie',
+    message: 'Wɔantumi ankyerɛ kratafa yi. Yɛsrɛ wo sɔ bio.',
+    retry: 'San sɔ hwɛ',
+    home: 'Ahyɛaseɛ',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  onboardingJourney: {
+    chooseTheme: 'Paw ahosuo yi',
+    saveError: 'Wɔantumi ankora wo beaeɛ no so. Yɛsrɛ wo sɔ bio.',
+    shareTitle: 'Kyɛ w’adesua kwan no',
+    shareDesc: 'Nsa a wɔto frɛ ne kuo adesua da so wɔ mpontuo mu.',
+    demoBible:
+      'Wɔ afidie yi so nhwɛsoɔ no mu no, Louis Segond nkyerɛaseɛ a ɛka ho no nko ara na ɛwɔ afidie yi so.',
+    demoNotice:
+      'Afidie yi so nhwɛsoɔ: fa din ne asɛmfua a wɔde kɔ mu a ɛnyɛ wo deɛ ankasa di dwuma, ɛnyɛ w’ankasa kokoam asɛmfua. Wɔremma akawnt yi ne foforɔ nhyia.',
+    welcomeKicker: 'Gyidie kwan, nkyekyɛm baako wɔ berɛ biara mu.',
+    welcomeLabel: 'AKWAABA WO FIE',
+    welcomeTitle: 'Ma Asɛm no mmɛn w’akoma.',
+    welcomeMessage: 'Fa Asɛm no si ɔbonsam kwan. Kora daa agyapadeɛ so.',
+    welcomeDesc:
+      'Kae Kyerɛwsɛm no, nyini wɔ wo berɛ mu, na momfa deɛ ɛho hia no mma afoforɔ abom.',
+    createAccount: 'Yɛ m’akawnt',
+    signIn: 'Kɔ mu',
+    signInTitle: 'Akwaaba bio',
+    signInDesc: 'Kɔ mu na san bra wo beaeɛ.',
+    signUpTitle: 'Momma yɛmfiri aseɛ abom',
+    signUpDesc: 'Yɛ akawnt na siesie w’ankasa beaeɛ.',
+    password: 'Kokoam asɛmfua',
+    alreadyAccount: 'Wowɔ akawnt dada? Kɔ mu',
+    confirmEmail: 'Hwɛ wo imel mu na si w’akawnt no so dua, na afei kɔ mu.',
+    introTitle: 'Ɔkwan a ɛfiri wo hɔ aseɛ',
+    introDesc: 'Hunu sɛdeɛ VersyFlow boa wo, na afei yɛ beaeɛ a ɛyɛ wo deɛ.',
+    visualCaption: 'Asɛm no ka wo ho da biara.',
+    step: 'WO KWAN',
+    ready: 'BIRIBIARA AYƐ KRADO',
+    bibleTitle: 'Bible no bɛn wo',
+    bibleDesc: 'Hwɛ nwoma no mu na hunu Bible mu nsɛm a ɛboa wo no.',
+    memorizeTitle: 'Kora Asɛm no wɔ w’akoma mu',
+    memorizeDesc:
+      'Paw wo nkyekyɛm na toa so wɔ wo berɛ mu, adesua berɛ baako wɔ berɛ biara mu.',
+    reviewTitle: 'San sua wɔ berɛ a ɛfata mu',
+    reviewDesc:
+      'Adesua a wɔsan yɛ a ntam kwan wɔ mu ne FSRS sesa nkaeɛ adesua no sɛdeɛ wo nkɔsoɔ teɛ.',
+    familyTitle: 'Monyini abom',
+    familyDesc:
+      'Hwɛ Abusua nhwɛsoɔ no mu na dwene ho sɛ wo ne w’adɔfo bɛkae abom. Nsa a wɔto frɛ ankasa no da so wɔyɛ ho adwuma.',
+    progressTitle: 'Anammɔn biara ho hia',
+    progressDesc: 'Di wo nkɔsoɔ akyi na hwɛ baabi a woadu.',
+    personalizeTitle: 'Beaeɛ a ɛte sɛ wo',
+    personalizeDesc: 'Sesa wo ho nsɛm ne wo beaeɛ no kɔla ahoroɔ sɛdeɛ wopɛ.',
+    profileTitle: 'Wo beaeɛ, w’abakɔsɛm',
+    profileDesc: 'Paw din bi na wo mfonini bɛda adi ara kwa.',
+    colorsTitle: 'Paw wo kɔla ahoroɔ',
+    colorsDesc: 'Deɛ woapaw no da adi ntɛm. Wobɛtumi asesa no akyiri yi.',
+    successTitle: 'Mo, woatu anammɔn kɛseɛ!',
+    successDesc:
+      'Wo beaeɛ no ayɛ krado. W’akwantuo no fã a ɛdi hɔ firi aseɛ seesei.',
+    enter: 'Kɔ me beaeɛ',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  loading: {
+    reader: 'Wɔregye nsɛm no…',
+    exercise: 'Wɔresiesie adesua no…',
+    workspace: 'Wɔregye nkyekyɛm no…',
+    list: 'Wɔregye din no…',
+    dashboard: 'Wɔregye akontabuo no…',
+    form: 'Wɔregye kratafa no…',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  journey: {
+    conceptMissing: 'Wɔanhu nteaseɛ yi',
+    communityMissing: 'Wɔanhu kuo yi',
+    semanticMissingHint:
+      'San kɔ wo nneɛma a wode gyina so no ho na paw foforɔ.',
+    readError: 'Wɔantumi ankenkan nsɛm yi',
+    readErrorHint:
+      'Wɔampopa nsɛm biara. Sɔ bio na kenkan afidie yi so nsɛm no.',
+    semanticIntro:
+      'Hwɛ adwene a ɛka wo Bible mu nsɛm bom no mu. W’ankasa nteaseɛ ahoroɔ ne deɛ ɛka dwumadie no ho no da soronko.',
+    concepts: 'Nteaseɛ ahoroɔ',
+    collectionsIntro:
+      'Boa Bible mu nsɛm ano sɛdeɛ asɛntitire teɛ. Wɔkora wo nneɛma a woaboa ano no so wɔ afidie yi so.',
+    collectionNameError: 'Twerɛ din a ɛyɛ nkyerɛwdeɛ 1 kɔsi 60.',
+    collectionDuplicate: 'Din yi wɔ nneɛma a wɔaboa ano bi ho dada.',
+    collectionSaveError:
+      'Wɔantumi ankora nneɛma a woaboa ano no so. Wo din no da so wɔ ha: sɔ bio.',
+    collectionNameHint: 'Nkyerɛwdeɛ 60 na ɛdɔɔso. Paw din a wobɛhunu no ntɛm.',
+    collapse: 'Boa ano',
+    expand: 'Trɛ mu',
+    chooseExercise: 'Paw adesua bi',
+    suggested: 'Adesua a wɔde rekyerɛ wo',
+    mode_reveal: 'Da no adi',
+    mode_mask: 'Fa sie',
+    mode_cards: 'Nkrataa',
+    mode_write: 'Twerɛ',
+    freeRecallHint:
+      'Adesua a wontua ho ka a wode bɛkae wo Bible mu nsɛm. Deɛ ɛwɔ ha yi nsesa sɛdeɛ woahunu no yie anaa wo nkaeɛ adesua berɛ nhyehyɛeɛ.',
+    freeRecallEnd:
+      'Woawie wo Bible mu nsɛm no mu. Hwɛ nkaeɛ adesua a wɔahyɛ no berɛ wɔ deɛ ɛretwɛn no mu.',
+    recallBeforeReveal:
+      'Gye berɛ kae Bible mu asɛm no, na afei kyerɛ nsɛm no na fa toto ahyɛaseɛ deɛ no ho.',
+    hideText: 'Fa nsɛm no sie',
+    showText: 'Kyerɛ nsɛm no',
+    finishPractice: 'Wie adesua no',
+    rateAfterReveal: 'Woda nsɛm no adi wie a, kyerɛ sɛdeɛ wokaeɛ no.',
+    continueHint: 'Kyerɛ nsɛm no na paw mmuaeɛ ansa na woatoa so.',
+    textLoading: 'Wɔrekenkan nsɛm no…',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  setup: {
+    profileNameError: 'Twerɛ din a ɛyɛ nkyerɛwdeɛ 2 kɔsi 30.',
+    step: 'Anammɔn {{current}} wɔ {{total}} mu',
+    progress: 'Siesie wo beaeɛ',
+    languageHint:
+      'Paw kasa a dwumadie no de bɛkasa. Wobɛtumi asesa no akyiri yi wɔ nhyehyɛeɛ mu.',
+    searchLanguage: 'Hwehwɛ kasa bi',
+    searchLanguageExample: 'Twi, Français, العربية…',
+    selectedLanguage: 'Kasa a woapaw:',
+    languageCatalogue: 'Kasa ahoroɔ nyinaa',
+    suggestedLanguages: 'Firi ha aseɛ',
+    languageError: 'Wɔantumi amfa kasa no anyɛ adwuma. Yɛsrɛ wo sɔ bio.',
+    noLanguage: 'Wɔanhu kasa biara. Sɔ ne din anaa kasa no koodu hwɛ.',
+    showSuggestions: 'San kɔ adwene a wɔde ama no ho',
+    showAllLanguages: 'Hwɛ kasa {{count}} no nyinaa',
+    languagePages: 'Kasa no nkratafa',
+    previousPage: 'Deɛ ɛdi kan',
+    nextPage: 'Deɛ ɛdi hɔ',
+    page: 'Kratafa {{current}} wɔ {{total}} mu',
+    welcomeKicker: 'Beaeɛ ma Kyerɛwsɛm no',
+    welcomeTitle: 'Kenkan. Kora so. San bra.',
+    welcomeDescription:
+      'Hunu Bible mu nsɛm a ɛboa wo, na sua sɛ wobɛkora so wɔ wo tirim, wɔ wo berɛ mu.',
+    welcomeRead: 'Kenkan Bible mu asɛm ne deɛ atwa ho ahyia.',
+    welcomeKeep: 'Sua no nsɛmfua kakra kakra.',
+    welcomeReturn: 'San bra ho wɔ nkaeɛ adesua mu.',
+    localNotice:
+      'Wɔkora wo beaeɛ no so wɔ afidie yi so. Nsɛm a wode kɔ mu no di wo ho adanseɛ wɔ afidie yi so nko ara, a nsɛm a wɔma ɛhyia wɔ intanɛt so nni mu.',
+    begin: 'Siesie me beaeɛ',
+    returning: 'Mewɔ beaeɛ dada · Kɔ mu',
+    profileTitle: 'Yɛmmfrɛ wo sɛn?',
+    profileDescription:
+      'Din a ɛbɛma woahunu w’ankasa beaeɛ. Ɛnhia sɛ wosiesie obiara ani so wo ho nsɛm.',
+    profileNameHint:
+      'Nkyerɛwdeɛ 2 kɔsi 30. Wo din a ɛdi kan anaa din foforɔ a wɔde frɛ wo ara dɔɔso.',
+    adjustLater: 'Kasa, ahosuo ne sɛdeɛ wosua no da so wɔ nhyehyɛeɛ mu.',
+    readyTitle: 'Wo beaeɛ no ayɛ krado.',
+    readyDescription:
+      'Afei wobɛtumi apaw Bible mu asɛm bi na woafiri aseɛ wɔ wo berɛ mu.',
+    enter: 'Bue me beaeɛ',
+    bibleHint: 'Fa nkyerɛaseɛ a ne nsɛm wɔ afidie yi so firi aseɛ.',
+    availableBibles: 'Ayɛ krado sɛ wobɛkenkan',
+    noBible:
+      'Bible nkyerɛaseɛ biara nka afidie yi ho. Ɛhia nkyerɛaseɛ a ɛwɔ hɔ ansa na woatumi atoa so.',
+    bibleLater:
+      'Dwumadie no kasa ne Bible no kasa yɛ nneɛma mmienu soronko a wopaw. Wobɛtumi asesa Bible nkyerɛaseɛ akyiri yi.',
+    otherBibles: 'Bible nkyerɛaseɛ a aka no ho nsɛm',
+    unavailableBibles:
+      'Nkyerɛaseɛ yi din wɔ nwoma din no mu, nanso wɔn nsɛm nka deɛ ɛwɔ ha no ho. Worentumi mpaw wɔn mfa mfiri aseɛ.',
+    rhythmHint:
+      'Paw nkyekyɛm dodow a wobɛsua wɔ adesua berɛ biara mu. Wei yɛ akwankyerɛ, ɛnyɛ nkontabuo anaa da biara asɛyɛdeɛ.',
+    reminderHint:
+      'Nkaeɛbɔ, sɛ wopɛ a nko ara. Wobɛtumi atoa so a woansɔ nkaeɛbɔ biara.',
+    reminderEnableHint: 'Sɔ nkaeɛbɔ a ɛwɔ soro no na paw mpɛn dodow ne berɛ.',
+    fsrsTitle: 'San bra wɔ berɛ a ɛfata mu',
+    fsrsDescription:
+      'Nkaeɛ adesua a ntam kwan wɔ mu boa ma wosan ba Bible mu asɛm bi ho wɔ berɛ a wo mmuaeɛ na ɛkyerɛ no akyi.',
+    fsrsBody:
+      'Wosua bio wie a, kyerɛ sɛdeɛ ɛyɛɛ wo mmerɛ anaa den sɛ wobɛkae Bible mu asɛm no. VersyFlow de wo mmuaeɛ yi hyehyɛ nkaeɛ adesua a ɛdi hɔ no berɛ. Wei boa adesua, ɛnyɛ wo gyidie ho susudua.',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  practice: {
+    passageUnavailable: 'Bible mu asɛm yi nni hɔ seesei',
+    passageUnavailableHint:
+      'Wɔantumi ankenkan Bible mu asɛm no nyinaa. Sɔ bio anaa san kɔ Bible no mu kɔpaw asɛm foforɔ.',
+    startBlocked:
+      'Ɛsɛ sɛ Bible mu asɛm no nyinaa ba ansa na woatumi afiri aseɛ.',
+    noSession: 'Adesua berɛ biara nni hɔ a wɔbɛkyerɛ',
+    noSessionHint:
+      'Bue Bible mu asɛm bi firi Bible no mu na firi adesua berɛ bi ase.',
+    sessionEnd: 'Adesua berɛ no awieeɛ',
+    sessionEndHint:
+      'Gye berɛ kenkan Bible mu asɛm yi bio, anaa san bra ho wɔ adesua berɛ foforɔ mu.',
+    nextReviewLabel: 'Nkaeɛ adesua a ɛdi hɔ',
+    scheduleUnknown:
+      'Hwɛ Bible mu nsɛm a ɛsɛ sɛ wosua bio wɔ wo adesua a ɛretwɛn no mu.',
+    reviewInDays_one: 'Nna a aka ansa na wosua bio: {{days}}',
+    reviewInDays_other: 'Nna a aka ansa na wosua bio: {{days}}',
+    reviewInDays: 'Nna a aka ansa na wosua bio: {{days}}',
+    openReviewQueue: 'Hwɛ me nkaeɛ adesua ahoroɔ',
+    journeyOverview: 'W’adesua kwan',
+    globalStatsHint:
+      'Akontabuo yi fa wo Bible mu nsɛm a woakora so nyinaa ho, ɛnyɛ adesua berɛ a woafiri mu no nko ara.',
+    summaryReadError:
+      'Wɔantumi ankenkan akontabuo no. Sɔ bio na hwɛ w’adesua kwan no.',
+    openChapter: 'Bue ti {{chapter}}',
+    ratingSaveError:
+      'Wɔantumi ankora wo mmuaeɛ no so. Bible mu asɛm no da so wɔ ha: paw wo mmuaeɛ no bio na sɔ bio.',
+    sessionPosition: 'Baabi a woadu wɔ adesua berɛ no mu',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  editorial: {
+    progressIntro:
+      'W’adesua kwan ho abakɔsɛm, a mmirika botaeɛ anaa afoforɔ ho ntotoeɛ biara nni mu.',
+    openCalendar: 'Hwɛ me nkaeɛ adesua nna pon',
+    detailedStats: 'Hwɛ akontabuo no mu nsɛm',
+    homeIntro: 'Berɛ a wode bɛkenkan, akora so na woasan aba Kyerɛwsɛm no mu.',
+    loadError: 'Wo Bible mu nsɛm no nni hɔ seesei',
+    localErrorHint:
+      'Wɔantumi ankenkan afidie yi so nsɛm no. Wɔansesa biribiara. Yɛsrɛ wo sɔ bio.',
+    firstPassage: 'Wo Bible mu asɛm a ɛdi kan',
+    firstPassageHint: 'Paw Bible mu asɛm bi na firi aseɛ wɔ wo berɛ mu.',
+    choosePassage: 'Paw Bible mu asɛm bi',
+    returnToPassage: 'San bra Kyerɛwsɛm no mu',
+    resumeReview: 'Toa me nkaeɛ adesua so',
+    readPassage: 'Kenkan Bible mu asɛm yi',
+    reviewError: 'Wo nkaeɛ adesua a ɛretwɛn no nni hɔ seesei',
+    reviewIntro:
+      'San bra Bible mu nsɛm a ɛsɛ sɛ wosua bio no ho, wɔ wo berɛ mu.',
+    earlierReviews: 'Deɛ wobɛsan aba ho',
+    plannedReviews: 'Wɔ wo berɛ nhyehyɛeɛ mu',
+    searchLabel: 'Hwehwɛ Bible nwoma bi',
+    bibleIntro: 'Paw nwoma bi, na afei paw ti bi.',
+    bibleUnavailable:
+      'Nkyerɛaseɛ yi nni afidie yi so. Paw nkyerɛaseɛ a ɛwɔ hɔ.',
+    chooseTranslation: 'Paw nkyerɛaseɛ bi',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  reader: {
+    chooseVerse: 'Paw nkyekyɛm bi',
+    chooseVerseHint:
+      'Akenkan no bɛbue wɔ nkyekyɛm yi so. Ahyɛnsodeɛ ketewa bi bɛkyerɛ no kakra, na afei ayera.',
+    openVerse: 'Bue nkyekyɛm {{verse}}',
+    openingApp: 'Wɔrebue wo beaeɛ…',
+    loadingPassage: 'Wɔrebue {{book}}, ti {{chapter}}…',
+    chapterReadError:
+      'Wɔantumi ankenkan nsɛm no. Bible mu nsɛm a woabue dada no da so wɔ hɔ.',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  rehearsal: {
+    revealTitle: 'Da Bible mu asɛm no adi',
+    revealHint:
+      'Kae Bible mu asɛm no. Mia biara da ɔfã a ɛdi hɔ no adi sɛdeɛ nsɛm no di soɔ, a nkyekyɛm biara wɔ ne baabi.',
+    revealProgress: 'Nneɛma a wɔada no adi: {{current}} wɔ {{total}} mu',
+    verseNumber: 'Nkyekyɛm {{number}}',
+    notRevealed: 'Wɔnnya ndaa no adi',
+    tryMask: 'Sɔ nsɛm a wɔkata so no hwɛ',
+    hideLast: 'Kata ɔfã a ɛtwa toɔ no so',
+    restart: 'Firi aseɛ bio',
+    revealedHint:
+      'Afei Bible mu asɛm no nyinaa da adi. Wei kyerɛ sɛ woakenkan ne nyinaa, ɛnyɛ sɛ wɔasusu sɛ woakae no.',
+    passageNavigation: 'Nkyekyɛm a wobɛsua',
+    currentVerse: 'Nkyekyɛm {{current}} wɔ {{total}} mu — {{reference}}',
+    individualRating:
+      'Wɔ adesua yi mu no, wo mmuaeɛ no fa nkyekyɛm a ɛda adi no nko ara ho. Paw nkyekyɛm foforɔ na toa Bible mu asɛm no so.',
+    cardsTitle: 'Kae nkyekyɛm no',
+    ratingSaved: 'Wɔakora wo mmuaeɛ a ɛfa nkyekyɛm yi ho no so.',
+    tryWriting: 'Sɔ sɛ wobɛtwerɛ hwɛ',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  practicePolish: {
+    passagePosition: 'Bible mu asɛm {{current}} wɔ {{total}} mu',
+    revealLevel: 'Deɛ wɔbɛda no adi no kɛseɛ',
+    level_word: 'Asɛmfua baako baako',
+    level_phrase: 'Nsɛmfua kuo kuo',
+    level_verse: 'Nkyekyɛm no nyinaa',
+    levelHint:
+      'Paw deɛ mia baako biara bɛda no adi. Sɛ wosesa kɛseɛ no a, adesua no firi aseɛ bio.',
+    cardFront: 'Anim · Kae nsɛm no',
+    cardBack: 'Akyi · Hwɛ deɛ wokaeɛ no',
+    material: 'Adeɛ no ahosuo',
+    appearanceTitle: 'Wo akenkan beaeɛ',
+    palettes: 'Nsɛm no ahosuo ahoroɔ',
+    searchThemes: 'Hwehwɛ ahosuo bi',
+    noThemes: 'Ahosuo biara ne wo nhwehwɛmu yi nhyia.',
+    allThemes: 'Hwɛ ahosuo {{count}} no nyinaa',
+    lessThemes: 'Kyerɛ ahosuo kakraa bi',
+  },
+
+  // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+  tree: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    addTags: 'Fa ahyɛnsodeɛ nsɛmfua ka ho',
+    addVerse: 'Fa nkyekyɛm ka ho',
+    attachSubtitle: 'W’ankasa ahyɛnsodeɛ asɛmfua',
+    attachTag: 'Fa ahyɛnsodeɛ asɛmfua bata ho',
+    attachUnavailable:
+      'Worentumi mfa nteaseɛ mmienu mbata ho seesei: nsɛm sie no mma kwan sɛ wɔbɛtwerɛ nteaseɛ → nteaseɛ abusuabɔ. Enti wɔmfa adeɛ a wɔmia no nkyerɛ, sen sɛ wɔbɛkyerɛ a ɛrenyɛ hwee.',
+    baseConceptsTitle: 'Nteaseɛ a ɛfiri nsɛm sie no mu',
+    baseEmpty:
+      'Wɔmfa nteaseɛ nsɛm sie no nsi afidie yi so: seesei deɛ biara nni hɔ a wɔde bɛtoto ho.',
+    branchOf: 'Wo dua no baa',
+    branches: 'Mman',
+    communities: 'Akuo ahoroɔ',
+    conceptLanguages: 'Nteaseɛ kasa ahoroɔ',
+    conceptNotFound: 'Wɔanhu nteaseɛ no',
+    conceptNotFoundDesc:
+      'Nteaseɛ yi nni afidie yi so nteaseɛ nsɛm sie no mu bio, anaa wɔnnya mfa nsɛm sie no nsii hɔ.',
+    concepts: 'Nteaseɛ ahoroɔ',
+    createPersonalTag: 'Yɛ “{{name}}”',
+    dataEmpty:
+      'Wɔmfa nteaseɛ nsɛm biara nsi afidie yi so: dua no da mpan, na kratafa no nyɛ sɛ biribi wɔ mu.',
+    dataMeasured:
+      'Wɔkenkan akontabuo yi firi afidie yi so SQLite nsɛm sie mu bere a kratafa no bue no. Wɔmfa nkyerɛaseɛ nɔma nkyerɛ: nsɛm sie no mma bi.',
+    dataSubtitle: 'Dua no fapem',
+    dataTitle: 'Nteaseɛ ho nsɛm',
+    decisionTitle: 'Gyinaeɛ',
+    downloadHint:
+      'Wɔmma kwan sɛ wɔbɛtwe kasa foforɔ wɔ ha: kasa nsɛm biara nka kratafa yi ho a ɛyɛ adwuma.',
+    explore: 'deɛ wobɛhwehwɛ mu',
+    inBase: 'Ɛwɔ nsɛm sie no mu',
+    installed: 'wɔde asi hɔ',
+    installedVersion: 'Afidie yi so nsɛm sie no gyinabea',
+    keepAsPersonal: 'Kora so sɛ w’ankasa nteaseɛ',
+    links: 'Nkyekyɛm abusuabɔ',
+    mastery: 'Sɛdeɛ woahunu no yie',
+    measured: 'Wɔasusu',
+    mine: 'Me ahyɛnsodeɛ nsɛmfua',
+    multiTagHint:
+      'Nkyekyɛm bi bɛtumi anya ahyɛnsodeɛ nsɛmfua pii. Nteaseɛ a ɛwɔ fapem no mu (Ɔdɔ, Bɔne fafiri…) ka dwumadie no ho; w’ankasa ahyɛnsodeɛ nsɛmfua ka ho.',
+    myTags: 'Me ahyɛnsodeɛ nsɛmfua',
+    newTag: 'Ahyɛnsodeɛ asɛmfua foforɔ',
+    noAutoMerge: 'Wɔmfa nea ɛhyia mma ara kwa: wo na wopaw.',
+    noBaseConcepts:
+      'Wɔnnya mfa nteaseɛ nsɛm sie no nsii afidie yi so: twerɛ nteaseɛ din bi na yɛ w’ankasa deɛ.',
+    noLanguages: 'Din a ɛwɔ kasa pii mu nni nsɛm a wɔde asi hɔ no mu.',
+    noProvenance: 'Nsɛm sie no nkyerɛ baabi a dua nkabom yi firi.',
+    noRelations:
+      'Ahyɛnsodeɛ asɛmfua yi nnya baa biara: fa nteaseɛ foforɔ ka nkyekyɛm korɔ no ara ho na fa bata ho.',
+    noSuggestions: 'Adwene biara nni hɔ a wɔde bɛma',
+    noSuggestionsDesc:
+      'Adwene a wɔde ma no firi afidie yi so nteaseɛ nsɛm sie no mu. Kɔsi sɛ wɔde bɛsi hɔ no, w’ankasa ahyɛnsodeɛ nsɛmfua nko ara na ɛwɔ hɔ.',
+    noTags: 'W’ankasa ahyɛnsodeɛ asɛmfua biara nnya mmaa',
+    noTagsDesc:
+      'Ahyɛnsodeɛ asɛmfua ka nkyekyɛm bi ne nteaseɛ bi bom: “Ɔdɔ”, “Mpaebɔ”, deɛ wopɛ sɛ wokae biara. Ɛbɛyɛ wo dua no baa.',
+    noTagsShort: 'W’ankasa ahyɛnsodeɛ asɛmfua nni hɔ: di kan yɛ bi.',
+    noVersesInBranch: 'Nkyekyɛm biara nnya mmataa ahyɛnsodeɛ asɛmfua yi ho.',
+    nodeSubtitle: 'Dua nkabom no mu nsɛm',
+    nodeTitle: 'Dua nkabom',
+    notMemorized: 'wɔnnya nkae',
+    offlineNote:
+      'Nteaseɛ nsɛm sie no wɔ afidie yi so: ɛyɛ adwuma a intanɛt nni hɔ na ɛmfrɛ intanɛt bere a wɔbue no.',
+    orderWeakestFirst:
+      'Nnidisoɔ: deɛ ɛyɛ mmerɛ paa na ɛdi kan. Nkyekyɛm a wɔnnya nkae no ba ansa na deɛ aka no nyinaa.',
+    pickTag: 'Paw ahyɛnsodeɛ asɛmfua bi',
+    pickTagDesc:
+      'Wɔkenkan dua bi firi ahyɛnsodeɛ asɛmfua bi so: bue “Me ahyɛnsodeɛ nsɛmfua”.',
+    relations: 'Abusuabɔ ahoroɔ',
+    reviseBranch: 'San sua baa bi',
+    reviseNode: 'San sua dua nkabom yi',
+    reviseTitle: 'San sua: {{name}}',
+    rootTag: 'fapem ahyɛnsodeɛ asɛmfua',
+    saveTags: 'Kora so · ahyɛnsodeɛ nsɛmfua {{count}}',
+    searchConcept: 'Hwehwɛ nteaseɛ bi anaa yɛ foforɔ',
+    solidBranches: 'Ɛyɛ den yie',
+    sourcesNote:
+      'Yeinom ne baabi a nsɛm no firi a dwumadie no tumi di akyi (nteaseɛ biara fibea). Baabi a nsɛm no firi ho nsɛm nyinaa (hokwan krataa, URL) wɔ fibea ho nsɛm a ɛka nsɛm no ho no mu.',
+    sourcesTitle: 'Nsɛm no fibea a dwumadie no aka',
+    startSession: 'Firi adesua berɛ no ase',
+    subBranches: 'Mman nkumaa',
+    subtitle: 'Nteaseɛ nnua',
+    suggestions: 'Adwene a wɔde rema',
+    suggestionsFilter: 'Yi adwene a wɔde ama no mu',
+    suggestionsSource:
+      'Wɔbu adwene a wɔde ma no firi nsɛm sie no ne wo ahyɛnsodeɛ nsɛmfua mu — ɛnyɛ din a obi atwerɛ ato hɔ.',
+    suggestionsSub: 'Mman a ɛdi hɔ a wobɛhwehwɛ mu',
+    tagsSaved: 'Ahyɛnsodeɛ nsɛmfua a wɔakora so: {{names}}',
+    treeNotGraph:
+      'Wɔkyerɛ no sɛ mman a wobɛtumi akenkan sen sɛ ɛbɛyɛ beaeɛ a wode biribiara si: React Flow nka nsɛm sie no ho, na nnidisoɔ yɛ mmerɛ sɛ wɔde nkyerɛwdeɛ afidie ne deɛ ɛkenkan kratafa no bɛkenkan.',
+    treeTitle: 'Dua',
+    verseRef: 'Nkyekyɛm no beaeɛ wɔ Bible mu',
+    verseRefHint:
+      'Ɔkwan no yɛ nwoma:ti:nkyekyɛm, ɛyɛ pɛ wɔ nkyerɛaseɛ nyinaa mu (joh:3:16 = Yohane 3:16).',
+    verses: 'Nkyekyɛm ahoroɔ',
+    versesCount: 'Nkyekyɛm {{count}}',
+    versesOf: 'Ahyɛnsodeɛ asɛmfua yi nkyekyɛm',
+    whyThisLink: 'Adɛn nti na abusuabɔ yi wɔ hɔ',
+    yourTag: 'Wo ahyɛnsodeɛ asɛmfua',
+    masteryUnavailable:
+      'Wɔantumi ankenkan sɛdeɛ woahunu Bible mu asɛm yi yie ho gyinabea.',
+
+    verseRefPlaceholder: 'joh:3:16',
+  },
+
+  drawer: {
+    subtitle: 'Beae bi ma Kyerɛwnsɛm',
+    viewProfile: 'Hwɛ me ho nsɛm',
+    search: 'Hwehwɛ Asɛm no fã bi…',
+    practice: 'Yɛ ntetee',
+    library: 'Nwomakorabea ne adesua',
+    progress: 'Nkɔso ne dwumadi',
+    appearance: 'Sɛnea ɛte',
+  },
+
+  shell: {
+    skipToContent: 'Kɔ emu nsɛm no so',
+    mainRegion: 'Nsɛm a ɛwɔ krataafa yi so',
+    railNav: 'Tab ahorow akwankyerɛ',
+    mainNav: 'Akwankyerɛ titiriw',
+    openMenu: 'Bue nneɛma a wobɛpaw',
+    newSession: 'Bere foforo a wobɛkyere agu wo tirim',
+    workspace: 'Adwumayɛbea',
+    search: 'Hwehwɛ',
+    searchPlaceholder: 'Hwehwɛ nkyekyɛm anaa adwene bi…',
+    notifications: 'Amanneɛbɔ',
+    profile: 'Wo ho nsɛm',
+    memorization: 'Nneɛma a wokyere gu wo tirim',
+    readingPanel: 'Akenkan mu ahotɔ',
+    readingPanelHint: 'Saa nhyehyɛe yi fa Bible nsɛm ne ntetee bere ahorow ho.',
+    fontSize: 'Nkyerɛwde kɛse',
+    lineHeight: 'Nkyerɛwde nkyekyɛmu ntam kwan',
+    verseNumbers: 'Nkyekyɛm nɔma',
+    decrease: 'Te so',
+    increase: 'Ma ɛnyɛ kɛse',
+    resetReading: 'San fa akenkan nhyehyɛe no ba',
+  },
+
+  homeDesign: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    reviewEvents_one: 'Nkaeɛ adesua a wɔakora so: {{count, worldInteger}}',
+    reviewEvents_other: 'Nkaeɛ adesua a wɔakora so: {{count, worldInteger}}',
+    memberEvents_one: 'Abusuafoɔ a wɔayɛ dwumadie: {{count, worldInteger}}',
+    memberEvents_other: 'Abusuafoɔ a wɔayɛ dwumadie: {{count, worldInteger}}',
+    reviewedToday_one: 'Nkyekyɛm a wɔasua bio nnɛ: {{count, worldInteger}}',
+    reviewedToday_other: 'Nkyekyɛm a wɔasua bio nnɛ: {{count, worldInteger}}',
+    memoryNav: 'Nkaeɛ',
+    familyCalendar: 'Bosome ne nna pon',
+    familyCalendarHint:
+      'Nsensanee baako = abusua muni baako a ne dwumadie wɔ hɔ. Afidie yi so nsɛm.',
+    familyIntro: 'Bible mu asɛm baako, obiara wɔ ne berɛ mu.',
+    activity: 'Dwumadie',
+    challenge: 'Ɔsɔhwɛ a ɛrekɔ so',
+    noChallenge: 'Bible mu asɛm a yɛbɛkyɛ, ɔsɔhwɛ a yɛbɛyɛ abom.',
+    launchChallenge: 'Yɛ ɔsɔhwɛ bi',
+    joinChallenge: 'Hwɛ ɔsɔhwɛ no',
+    challengeProgress: 'Wɔn a wɔawie: {{done}} wɔ {{total}} mu',
+    activityHint: 'Wɔkora nsɔhwɛ ne mmuaeɛ so wɔ afidie yi so.',
+    cheer: 'Woayɛ adeɛ',
+    cheered: 'Wɔde nkuranhyɛ no amena',
+    familyTools: 'Wo abusua no beaeɛ',
+    members: 'Abusuafoɔ',
+    invite: 'To nsa frɛ',
+    activityAll: 'Dwumadie nyinaa',
+    familySettings: 'Nhyehyɛeɛ',
+    familyStart: 'Momfiri aseɛ abom',
+    familyStartHint:
+      'Yɛ w’abusua anaa ka w’adɔfo ho na monkyɛ mo Bible mu nsɛm.',
+    create: 'Yɛ abusua bi',
+    join: 'Ka abusua bi ho',
+    activityEmpty:
+      'Mo abakɔsɛm a ɛka mo bom no firi ha. Sɛ mode mo ho hyɛ nsɔhwɛ mu a, abusua no dwumadie bɛda adi.',
+    'activity_challenge-done': 'awie',
+    'activity_challenge-started': 'afiri ɔsɔhwɛ no ase',
+    'activity_level-up': 'adu gyinabea foforɔ',
+    activity_missed: 'nsuaa bio nnansa yi',
+
+    week: 'Dapɛn yi',
+    now: 'Kye gu wo tirim seesei',
+    resume: 'Toa so bio',
+    notReviewed: 'Wonnhwɛɛ mu bio ɛ',
+    noRecent: "W'Asɛm no fã ahorow bɛda adi wɔ ha wɔ wo ntetee a edi kan akyi.",
+    today: 'Ɛnnɛ',
+    remaining: 'ntimu a ɛsɛ sɛ woyɛ nnɛ',
+    upToDate: 'Ntimu biara ntwɛn.',
+    calendarHint: 'Nkuruwankuruwa kyerɛ ntimu a wɔakyerɛw agu afiri yi so.',
+    practicePassage: 'Kye gu wo tirim',
+    memoryTools: 'Nneɛma a ɛboa kae',
+    memoryIntro: 'Wo beae a wubesua, asan ahwɛ na woakae Kyerɛwnsɛm no.',
+    familyLink: "San ne w'abusua nkabom na munnyin bom.",
+    reviewEvents: 'Ntimu a wɔakyerɛw ato hɔ: {{count, worldInteger}}',
+    memberEvents: 'Nnipa a wɔn dwumadi wɔ hɔ: {{count, worldInteger}}',
+    reviewedToday: 'Nkyekyɛm a wɔati mu nnɛ: {{count, worldInteger}}',
+  },
+
+  settingsPolish: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    navigationPageHint:
+      'Paw nkratafa a ɛbɛda wo fon so akwankyerɛ mu ne wɔn nnidisoɔ.',
+    moveToEnd: 'Fa kɔ awieeɛ',
+    navigationHelp:
+      'Nkratafa anum a ɛdi kan no da ase hɔ pon no so. Deɛ aka no wɔ Pii mu. Wɔrentumi nsesa Ahyɛaseɛ ne Bible no dibea. Mia deɛ wɔde twe no, na paw baabi a wopɛ, anaa twe no kɔ hɔ.',
+    moved: 'Wɔakora nkratafa no nnidisoɔ so',
+    moveBefore: 'Paw ntoatoasoɔ a wode kratafa yi bɛhyɛ n’anim.',
+    navEnabled: 'Wo akwan tiawa, sɛdeɛ wɔdi soɔ',
+    fixedPage: 'Wɔasi ne dibea',
+    bottomBar: 'Ase hɔ pon',
+    inMore: 'Wɔ Pii mu',
+    movePage: 'Fa {{page}} kɔ baabi foforɔ',
+    removePage: 'Yi {{page}} firi akwan tiawa no mu',
+    allPages: 'Nkratafa a ɛwɔ hɔ nyinaa',
+    findPage: 'Hwehwɛ kratafa bi',
+    addPage: 'Fa {{page}} ka akwan tiawa no ho',
+    contextPages: 'Nkratafa a ɛfa nkyekyɛm, abusua anaa adesua berɛ bi ho',
+    contextHelp:
+      'Nkratafa yi din wɔ ha, nanso wɔfiri wɔn ahyɛaseɛ kratafa so na wɔbue wɔn: ɛhia sɛ wopaw biribi anaa wofiti adesua berɛ bi ase ansa.',
+    mobileOnly:
+      'Wobɛtumi asesa ase hɔ pon no wɔ fon so. Wɔ kɔmputa so no, nkratafa no da afã hɔ pon no mu.',
+    coverSaveError:
+      'Beaeɛ a wɔde sie adeɛ no ayɛ ma: wɔakora wo kane akyi mfonini no so.',
+    coverFileError: 'Paw JPEG, PNG anaa WebP mfonini a ne kɛseɛ sua sen 8 MB.',
+    personalCover: 'W’ankasa akyi mfonini',
+    editCover: 'Sesa akyi mfonini',
+    coverCropped: 'Mfonini a wɔatwitwa ano',
+    coverUnavailable:
+      'Wɔantumi angye intanɛt so mfonini no: wɔde afidie yi so mfonini na ɛrekyerɛ.',
+    coverPrivacy:
+      'Hwehwɛ wɔ Wikimedia Commons a obiara bɛtumi akɔ so, a akawnt anaa safoa biara nhia. Wɔde wo nhwehwɛmu nsɛmfua no kɔ Wikimedia; sɛ wopaw mfonini a, wɔgye no firi wɔn afidie so.',
+    localCovers: 'Wɔbɛtumi de adi dwuma a intanɛt nni hɔ',
+    uploadCover: 'Fa m’ankasa mfonini bra',
+    searchCover: 'Hwehwɛ akyi mfonini bi',
+    coverPlaceholder: 'Mmepɔ, kwaeɛ, ɛpo…',
+    coverLoading: 'Wɔrehwehwɛ mfonini…',
+    coverNetwork:
+      'Mfonini adwuma no nni hɔ seesei. Sɔ bio anaa paw mfonini a ɛwɔ afidie yi so.',
+    coverEmpty:
+      'Wɔanhu asaase so mfonini a wɔma ho kwan sɛ wɔde di dwuma bio. Fa Borɔfo nsɛmfua sɔ hwɛ.',
+    destination5: 'Bosome ne nna pon',
+    destination9: 'Nsɛm a woatwerɛ',
+    destination18: 'Hu abusua ho nsɛm',
+    destination20: 'Abusua ho nsɛm',
+    destination21: 'Abusua no nkonimdie nnidisoɔ',
+    destination22: 'Abusua no nkontabuo',
+    destination23: 'Nsɔhwɛ ahoroɔ',
+    destination24: 'Yɛ ɔsɔhwɛ bi',
+    destination25: 'Abusua no nhyehyɛeɛ',
+    destination26: 'Abusua no dwumadie',
+    destination27: 'Ma abusua no nsɛm nhyia',
+    destination28: 'Wo ho nsɛm',
+    destination29: 'Yɛ obi ho nsɛm foforɔ',
+    destination30: 'Paw obi ho nsɛm',
+    destination32: 'Nhyehyɛeɛ nyinaa',
+    destination33: 'Sɛdeɛ ɛteɛ',
+    destination34: 'Kasa ahoroɔ',
+    destination35: 'Nsɛm a wɔakora so foforɔ',
+    destination36: 'Dwumadie yi ho nsɛm',
+    destination37: 'W’ankasa nsɛm banbɔ',
+    destination38: 'Adesua berɛ nhyehyɛeɛ',
+    destination39: 'Nkaeɛbɔ ahoroɔ',
+    destination40: 'Bible nkyerɛaseɛ ahoroɔ',
+    destination41: 'Ahosuo ahoroɔ din',
+    destination42: 'Nsɛm a wɔde asie',
+    destination43: 'Nteaseɛ a wɔkae',
+    destination44: 'Ahyɛnsodeɛ ahoroɔ',
+    destination45: 'Yɛ ahyɛnsodeɛ bi',
+    destination46: 'Nteaseɛ dua',
+    destination47: 'Adwene a wɔde rema',
+    destination48: 'San sua nteaseɛ no',
+    destination49: 'Nteaseɛ ho nsɛm',
+    destination50: 'Paw ɔkwan bi',
+    destination51: 'Nkaeɛ adesua foforɔ',
+    destination52: 'Nkaeɛ nkrataa',
+    destination53: 'Ka ho asɛm firi wo tirim twerɛ',
+    destination54: 'Fa nkyerɛaseɛ ahoroɔ toto ho',
+    showPreview: 'Kyerɛ nhwɛsoɔ',
+    hidePreview: 'Fa nhwɛsoɔ no sie',
+    style: 'Ahosuo kwan',
+    readingPreview: 'Akenkan nhwɛsoɔ',
+    previewReference: 'Nnwom 119:105',
+    previewVerse: 'Wo asɛm yɛ me nan ase kanea ne me kwan so hann.',
+    previewHint:
+      'Nsakraeɛ a woyɛ wɔ nsɛm no mu bɛda ha adi a worenfiri kratafa yi so.',
+    liveAppearance: 'Wɔkora nsakraeɛ no so ara kwa',
+    automaticAccent: 'Ɛno ara · ahosuo anaa mfonini',
+    appearanceIntro:
+      'Paw ahosuo bi, na sesa w’akenkan no sɛdeɛ wopɛ. Nsesa biara da adi ntɛm wɔ dwumadie no nyinaa mu.',
+    languageHint:
+      'Hwehwɛ wo kasa anaa hwɛ kakra kakra. Deɛ wopaw yi nsesa wo Bible nkyerɛaseɛ.',
+    galleryHint:
+      'Paw sɛdeɛ w’akenkan beaeɛ no bɛyɛ. Akyi mfonini ne sɛdeɛ nsɛm no da hɔ pefee no yɛ nneɛma mmienu soronko.',
+    plainBackground: 'Akyi mfonini biara nni hɔ',
+    version: 'Nkyerɛaseɛ {{version}}',
+    mission: 'Kora Kyerɛwsɛm no wɔ wo tirim',
+    localData:
+      'Wɔkora wo Bible mu nsɛm, nnipa ho nsɛm ne dwumadie so wɔ dwumadie yi mu wɔ afidie yi so. Intanɛt so nsɛm a wɔma ɛhyia no nni hɔ. Gye wo nsɛm no bi firi mu sie ansa na woasesa afidie.',
+    resources: 'Nneɛma a ɛboa',
+    projectCode: 'Dwumadie no ahyɛaseɛ koodu wɔ GitHub',
+    newWindow: 'Ɛbue mfɛnsere foforɔ',
+    privacyLocal: 'Wo beaeɛ no tena afidie yi so',
+    privacyHint:
+      'Nkyerɛaseɛ yi mfa sɛdeɛ wode di dwuma ho akontabuo anaa ɔhaw ho amanneɛbɔ nkɔ afidie foforɔ so. Wɔmfa nkabom a ɛnyɛ adwuma nnaadaa wo: wɔmfa saa nnwuma yi mma.',
+    deleteUnavailable:
+      'Worentumi mpopa intanɛt so akawnt wɔ nkyerɛaseɛ yi mu. Fa nsɛm sie ne nsɛm ho nnwinnadeɛ no hwɛ nsɛm a ɛwɔ afidie yi so no so.',
+    dataTools: 'Hwɛ m’ankasa nsɛm so',
+    backup: 'Kora nsɛm foforɔ na fa firi mu',
+    themeSaved: 'Nsakraeɛ no yɛ adwuma ntɛm.',
+
+    onThisDevice: 'Wɔ afiri yi so',
+
+    more: 'Pii',
+    moreHint: 'Wo akwan tiawa foforo ne nhyehyɛe wɔ wo nsa ase bere nyinaa.',
+    customizeNav: 'Hyehyɛ m’akwan tiawa',
+  },
   common: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    actionFailed: 'Wɔantumi anyɛ deɛ wohwehwɛɛ no. Sɔ bio.',
+    clear: 'Pepa',
+    copy: 'Fa bi',
+    expandCollapse: 'Trɛ mu / boa ano',
+    edit: 'Sesa',
+
     appName: 'VersyFlow',
     continue: 'Dɔ no',
     skip: 'Fa ho',
@@ -28,9 +1315,19 @@ export const tw = {
     on: 'Zayimbidwa',
     online: 'Zokonda zidasinthidwa ndi akaunti yanu',
     profil: 'Profailo',
-    select: 'Sankhani'
+    select: 'Sankhani',
   },
   nav: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    explorePage: 'Bible (akenkan)',
+    progressPage: 'Akontabuo ne nkɔsoɔ',
+    brandHome: 'VersyFlow — Ahyɛaseɛ',
+    newSession: 'Adesua berɛ foforɔ',
+    expandRail: 'Trɛ akwankyerɛ no mu',
+    collapseRail: 'Boa akwankyerɛ no ano',
+
+    home: 'Ahaban',
+    progress: 'Nkɔso',
     menu: 'Kuyendetsa',
     account: 'Akaunti',
     explore: 'Baibulo',
@@ -51,9 +1348,12 @@ export const tw = {
     notifications: 'Zidziwitso',
     history: 'Kuwunikira',
     compare: 'Linganizani mawu',
-    themeImage: 'Mitundu yosankhidwa ndi zithunzi'
+    themeImage: 'Mitundu yosankhidwa ndi zithunzi',
   },
   search: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    indexing: 'Wɔresiesie nhwehwɛmu…',
+
     placeholder: 'Fufuzani mawu…',
     popular: 'Zofufuzidwa kwambiri',
     recent: 'Zofufuzidwa kale',
@@ -61,15 +1361,44 @@ export const tw = {
     noResults: 'Palibe zotsatira',
     noResultsHint: 'Yesani mawu enieni kapena mawu enieni.',
     memorize: 'Kukumbukirani',
-    save: 'Sungani'
+    save: 'Sungani',
   },
   sync: {
     idle: 'Kusintha',
     connecting: 'Kutembenuka…',
     lastSynced: 'Yasintha',
-    error: 'Kusintha kusasamala'
+    error: 'Kusintha kusasamala',
   },
   workspace: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    'status.new': 'Foforɔ',
+    'status.due': 'Ne berɛ aduru',
+    'status.consolidated': 'Wɔahyɛ no den',
+    autoFlipIn: 'Ɛbɛdane wɔ {{seconds}}s mu',
+    maskMode: 'Nsɛm a wɔkata so kwan',
+    maskLevel: 'Nsɛm a wɔkata so no dodow',
+    levelValue: 'Gyinabea {{level}} / 3',
+    maskLevelHint: 'Gyinabea no kɔ soro a, nsɛmfua pii na ɛsɛ sɛ wokae.',
+    manualMaskHint: 'Mia asɛmfua bi na kata so anaa da no adi.',
+    manualHint: 'Mia asɛmfua a ɛda adi na kata so.',
+    typeHint: 'Twerɛ deɛ ɛnni hɔ no: wo nkaeɛ na ɛkasa, ɛnyɛ nsɛm no.',
+    decreaseMask: 'Kata nsɛmfua kakraa bi so',
+    increaseMask: 'Kata nsɛmfua pii so',
+    maskThisWord: 'Kata asɛmfua yi so',
+    maskedWordInput: 'Asɛmfua {{index}} a wɔakata so',
+    expectedWord: 'Deɛ wɔhwɛ kwan: {{word}}',
+    wordsFound: 'nsɛmfua a woakae',
+    correctCount: 'ɛtene',
+    wrongCount: 'deɛ ɛsɛ sɛ wosua bio',
+    retry: 'San sɔ hwɛ',
+    cardsRecallVerse: 'Kae nkyekyɛm no firi wo tirim',
+    flipBack: 'San kɔ baabi a ɛwɔ Bible mu no ho',
+    referenceFromMemory: 'KA BAABI A ƐWƆ BIBLE MU NO FIRI WO TIRIM',
+    referencePlaceholder: 'Nwoma ti:nkyekyɛm',
+    referenceExpected: 'Baabi a ɛsɛ sɛ ɛwɔ Bible mu: {{reference}}',
+    referenceRight: 'Bible mu beaeɛ no tene',
+    referenceWrong: 'Bible mu beaeɛ no ntɔ asom',
+
     title: 'Kukumbukira',
     loading: 'Kutembenuza mawu…',
     openBible: 'Yambani Baibulo',
@@ -97,16 +1426,21 @@ export const tw = {
     revealDone: 'Mawu onse awonekera',
     revealNext: 'Onetsani mʼmawu ofunika',
     revealProgress: 'Mawu {current} / {total}',
-    revealRecommendation: 'Mtundu wotsatira ukufanana kuti mupeze mawu: {{next}}',
+    revealRecommendation:
+      'Mtundu wotsatira ukufanana kuti mupeze mawu: {{next}}',
     tapToReveal: 'Sinthani kutuluka',
     titleCase: 'MWAU WA BIBLE',
     writeFromMemory: 'Lembani mawu mwachikumbukiro',
     writePlaceholder: 'Lembani mawu…',
     writingRecall: 'Kukumbukira kwa mawu',
     youWrote: 'Mwalemba',
-    commentWasIt: 'Nchiwofanana?'
+    commentWasIt: 'Nchiwofanana?',
   },
   notifications: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    loading: 'Wɔregye nkaeɛbɔ…',
+    unavailable: 'Nkaeɛbɔ nni hɔ seesei',
+
     title: 'Zidziwitso',
     markAllRead: 'Zosembedwa zonse',
     allTab: 'Zonse',
@@ -129,9 +1463,36 @@ export const tw = {
     streakMessage: 'Kukhulupiritsa kwanu kukuyenda. Sisinthe!',
     streakTitle: 'Masiku {count} {plural} okhulupiritsa',
     today: 'Lero',
-    unread: 'Zosembedwa'
+    unread: 'Zosembedwa',
   },
   onboarding: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    benefit1Title: 'Berɛ a ɛfata',
+    benefit1Desc:
+      'San sua nkyekyɛm biara ansa kakra na wo werɛ afiri: kae pii a worenbrɛ pii.',
+    benefit2Title: 'Nkaeɛ adesua mpɛn kakraa bi',
+    benefit2Desc:
+      'Nsɛe berɛ wɔ deɛ wonim dada no so. Fa w’adwene si deɛ ɛda so hia wo mmɔdenbɔ no so.',
+    benefit3Title: 'Nhwehwɛmu na ɛboa',
+    benefit3Desc:
+      'Wɔde adwene ne adesua ho nhwehwɛmu a akɔ anim na ɛyɛɛ no (Free Spaced Repetition Scheduler).',
+    welcomeTitle: 'Kae Asɛm no wɔ wo berɛ mu',
+    welcomeSubtitle:
+      'Bible mu nsɛm a woakae, adesua a ntam kwan wɔ mu ne nkɔsoɔ a wɔakora so — biribiara nni nsɛm no ho a ɛbɛtwetwe w’adwene.',
+    slide1Verse: 'Wo asɛm yɛ me nan ase kanea ne me kwan so hann.',
+    slide1VerseRef: 'Nnwom 119:105 · Wɔkyerɛɛ aseɛ firii KJV mu',
+    fsrsRetentionOptimal: 'Nkaeɛ a ɛdi mu',
+    fsrsDay1: 'Da a ɛdi kan',
+    fsrsDay7: 'Da a ɛtɔ so 7',
+    fsrsMonth1: 'Bosome a ɛdi kan',
+    selectLanguageHint:
+      'Wɔde kasa yi bɛdi dwuma wɔ dwumadie no mu, na ɛbɛpaw Bible nkyerɛaseɛ a wɔde bɛkyerɛ wo.',
+    optimalRetention: 'FSRS nkaeɛ a ɛdi mu',
+    naturalForgetting: 'Sɛdeɛ werɛ firi bere a wɔnsua bio',
+    day1: 'Da a ɛdi kan',
+    day7: 'Da a ɛtɔ so 7',
+    month1: 'Bosome a ɛdi kan',
+
     welcome: 'Mwanezidwa pa VersyFlow',
     selectLanguage: 'Sankhani chinenero',
     selectTranslation: 'Sankhani mawu a mʼBaibulo',
@@ -151,7 +1512,8 @@ export const tw = {
     slide3Title: 'Kutetezeka mawu',
     slide3Desc: 'Mawu a mʼBaibulo okhutiriza',
     defaultTranslation: 'Mawu a mʼBaibulo ofanana',
-    fsrsDesc: 'Onani FSRS: nzeru zosinthira zomwe zimapangidwa kuti muiyezi mʼBaibulo mwakanthawi kake.',
+    fsrsDesc:
+      'Onani FSRS: nzeru zosinthira zomwe zimapangidwa kuti muiyezi mʼBaibulo mwakanthawi kake.',
     fsrsTitle: 'Zidziwitso za kukumbukira',
     getStarted: 'Yambani kukumbukira',
     reminderDesc: 'Sankhani nthu ndi kuchuluka kuti tidziwitse.',
@@ -160,13 +1522,34 @@ export const tw = {
     reminderTime: 'Nthawi ya zikumbukirani',
     reminderTitle: 'Zikumbukirani',
     sessionDesc: 'Sankhani mawu a mʼBaibulo pa zithunzi.',
-    sessionFocusDesc: 'Kufanikizidwa mʼmawu omwe mumasalira kwambiri kuti muwone mʼmawu ofunika.',
+    sessionFocusDesc:
+      'Kufanikizidwa mʼmawu omwe mumasalira kwambiri kuti muwone mʼmawu ofunika.',
     sessionFocusTitle: 'Kukonza mʼmawu ofunika',
     sessionGoal: 'Mawu a mʼBaibulo pa zithunzi',
     sessionTitle: 'Kusintha kwa zithunzi',
-    tagline: 'Kukumbukira kwa mʼBaibulo'
+    tagline: 'Kukumbukira kwa mʼBaibulo',
   },
   home: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    firstVerseTitle: 'Wo nkyekyɛm a ɛdi kan',
+    firstVerseHint:
+      'Paw Bible mu asɛm bi: ɛbɛyɛ wo ɛnnɛ nkyekyɛm wɔ nkyerɛaseɛ a woapaw no mu.',
+    today: 'Ɛnnɛ',
+    streakUnavailable: 'Nna a ɛdi so no ho nsɛm nni hɔ',
+    streakRing: 'Nna {{done}} wɔ nna 7 a atwam no mu',
+    streakWeekLabel: 'Nna a ɛdi so wɔ nna nson a atwam no mu, wɔ wiase berɛ mu',
+    streakDays: 'Nna {{count}} a ɛdi so',
+    dataUnavailable: 'Nsɛm no nni hɔ seesei',
+    noRecentVerses: 'Wɔnnya nkae nkyekyɛm biara',
+    viewProgress: 'Hwɛ nkɔsoɔ',
+    newVerseDesc: 'Nkyekyɛm foforɔ',
+    notesDesc: 'Nteaseɛ a wɔkae',
+    reviewsDue: 'Nkaeɛ adesua a ne berɛ aduru',
+    weekAria: 'Nna a ɛdi so wɔ nna nson a atwam no mu wɔ wiase berɛ mu',
+    noMemorizedYet: 'Wɔnnya nkae nkyekyɛm biara',
+    memorizeDesc: 'Nkyekyɛm foforɔ',
+    streakKeepGoing: 'toa so wɔ wo berɛ mu',
+
     greeting: 'Mwanezi',
     reviewDue: 'Mawu {count} {plural} odzifumikira',
     streak: 'Masiku {count} {plural} okhulupiritsa!',
@@ -184,15 +1567,52 @@ export const tw = {
     family: 'Banja',
     familyDesc: 'Kugawana',
     recentVerses: 'Zakukumbukira kale',
-    encouragementCaption: 'Mawu a Mulungu ali ndi bwinou ndi kufunika, dziedzwa lokhala mʼmʼmʼmʼmʼmʼmʼmwina.',
+    encouragementCaption:
+      'Mawu a Mulungu ali ndi bwinou ndi kufunika, dziedzwa lokhala mʼmʼmʼmʼmʼmʼmʼmwina.',
     encouragementTitle: 'Dziedzwa Lofunika',
     exploreDesc: 'Mʼmabuku ndi mʼmʼmakatete',
     notes: 'Zolemba ndi zina',
     streakLabel: 'Masiku okhulupiritsa',
     bibleVersions: 'Mawu a mʼBaibulo',
-    bibleVersionsDesc: 'Tsayulidwa'
+    bibleVersionsDesc: 'Tsayulidwa',
   },
   bible: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    quickSettings: 'Akenkan nhyehyɛeɛ',
+    fontSize: 'Nkyerɛwdeɛ kɛseɛ',
+    continuous: 'Akenkan a ɛtoa so',
+    verseNumbers: 'Nkyekyɛm nɔma',
+    leaveFocus: 'Firi ɔkwan a wode w’adwene si nsɛm no nko ara so no mu',
+    enterFocus: 'Kenkan a biribiara rentwetwe w’adwene',
+    firstSelectedVerse: 'Nkyekyɛm a ɛdi kan wɔ deɛ woapaw no mu',
+    chapterNotInTranslation: 'Ti yi nni nkyerɛaseɛ yi mu.',
+    translationNotShipped: 'Nkyerɛaseɛ yi nka dwumadie yi ho.',
+    clearSearch: 'Pepa nhwehwɛmu no',
+    verseLayout: 'Nkyekyɛm no nhyehyɛeɛ',
+    verseFlow: 'Nsɛm a ɛtoa so',
+    verseBlocks: 'Nkyekyɛm a wɔakyekyɛ mu',
+    readingMode: 'Ti ahoroɔ mu akwankyerɛ',
+    continuousMode: 'Akenkan a ɛtoa so',
+    chapterMode: 'Ti baako wɔ berɛ biara mu',
+    previousChapter: 'Ti a ɛdi kan',
+    nextChapter: 'Ti a ɛdi hɔ',
+    selectionCount: 'Nkyekyɛm {count}',
+    highlightColor: 'Ahosuo a wɔde hyɛ nsɛm no nsow',
+    highlightClear: 'Yi firi hɔ',
+    highlightRemove: 'yi firi hɔ',
+    'highlightColors.accent': 'Ahosuo no kɔla titire',
+    'highlightColors.gold': 'Ɛwoɔ',
+    'highlightColors.leaf': 'Ahaban',
+    'highlightColors.sky': 'Wim',
+    'highlightColors.violet': 'Beredum',
+    continuousReading: 'Akenkan a ɛtoa so',
+    previousPassages: 'Bible mu nsɛm a atwam',
+    nextPassages: 'Kyerɛ pii',
+    bookCount: 'Nwoma dodow: {count}{plural}',
+    noResults: 'Wɔanhu biribiara ama',
+    noResultsTitle: 'Wɔanhu nwoma biara',
+    chapterLoading: 'Wɔregye ti no…',
+
     explorer: 'Onani mʼBaibulo',
     book: 'Mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina',
     chapter: 'Mʼchikondowa',
@@ -210,9 +1630,20 @@ export const tw = {
     selectVerseAria: 'Sélectionner le verset {n}',
     notePlaceholder: 'Lembani zolemba pa mawu awa…',
     noteTitle: 'Zolemba zamʼmʼmʼmʼmʼmʼmʼmwina',
-    verses: 'mawu'
+    verses: 'mawu',
   },
   session: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    autoRevealIn: 'Ɛbɛda adi wɔ {{seconds}}s mu',
+    noFlashcards: 'Nkaeɛ krataa biara nni hɔ a wobɛsua bio',
+    noFlashcardsHint:
+      'Nkyekyɛm a wokae wɔ afidie yi so no na ɛbɛhyɛ nkrataa no ma.',
+    memorizeVerse: 'Kae nkyekyɛm bi',
+    masteredCount: 'woahunu no yie',
+    cardsUnavailable: 'Nkrataa no nni hɔ seesei',
+    cardsUnavailableHint:
+      'Wɔantumi ankenkan nkyekyɛm no wɔ afidie yi so. Wɔampopa biribiara.',
+
     memorizing: 'Kukumbukira',
     allWordsRevealed: 'Mawu onse awonekera',
     iMemorized: 'Ndakumbuka mawu',
@@ -223,7 +1654,7 @@ export const tw = {
     nextReview: 'Kuwunika: masiku {days} {plural} mʼmʼmʼmʼmʼmʼmʼmʼmʼmwina',
     startingPassage: 'Kuyamba mawu…',
     verseReference: 'Mawu a mʼBaibulo',
-    verseOf: 'Mawu {current} / {total}',
+    verseOf: 'Mawu {{current}} / {{total}}',
     ratingAgain: 'Yambaninso',
     ratingHard: 'Zovuta',
     ratingGood: 'Zabwino',
@@ -245,9 +1676,18 @@ export const tw = {
     swipeRight: 'Sokani kumanja: kukhala ndi zokonda',
     tapToBack: 'Kutuluka kutuluka',
     tapToFlip: 'Kutuluka kutuluka',
-    toMemorize: 'Kukumbukira'
+    toMemorize: 'Kukumbukira',
   },
   family: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    localAnswers: 'Mmuaeɛ a ɛwɔ afidie yi so',
+    localAnswersHint:
+      'Wɔ afidie yi so kwan no mu no, adesua berɛ mu mmuaeɛ tena ha: afidie foforɔ biara nni hɔ a wɔde bɛkɔ hɔ.',
+    emptyMembersHint:
+      'To nsa frɛ onipa a ɛdi kan: nna a ɛdi so ne nkonimdie nnidisoɔ no firi aseɛ wɔ ne nkaeɛ adesua a ɛdi kan no mu.',
+    loadFailed: 'Abusuafoɔ ho nsɛm nni hɔ seesei',
+    generateFailed: 'Wɔantumi anyɛ koodu no. Twɛn kakra na sɔ bio.',
+
     invite: 'Yitanani',
     inviteCodeCopied: 'Kodi yokopa yotuluka!',
     shareTitle: 'Gawanani',
@@ -289,9 +1729,13 @@ export const tw = {
     scannerDesc: 'Kuwerenga QR kudzathokha masiku angʼono.',
     shareCode: 'Gawanani kodzi',
     shareDesc: 'Lowani banja langa la VersyFlow',
-    signedInRequired: 'Lowani kuti mutha ku lowa banja'
+    signedInRequired: 'Lowani kuti mutha ku lowa banja',
   },
   comparison: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    language: 'Kasa a wɔde toto ho',
+    autoLanguage: 'Nkyerɛaseɛ a wode reyɛ adwuma no kasa',
+
     analyzing: 'Kuyereza…',
     finish: 'Chenjetsani',
     substitutions: 'Mawu ofanana',
@@ -308,9 +1752,15 @@ export const tw = {
     fragilePortions: 'Zokhudza mawu ofanana',
     missingWords: 'Mawu osafunika',
     result: 'Zotsatira',
-    reviewQueue: 'Onani kuwunika'
+    reviewQueue: 'Onani kuwunika',
   },
   semantic: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    translationUnavailable:
+      'Nkyerɛaseɛ yi nka deɛ ɛwɔ afidie yi so no ho; nteaseɛ nkaeɛnsɛm no da so da adi.',
+    textsUnavailable:
+      'Nkyekyɛm no nsɛm nka deɛ ɛwɔ afidie yi so no ho; wɔn beaeɛ nko ara na ɛda adi.',
+
     title: 'Kukumbukira kwamtundu',
     subtitle: 'Mawu, mawu ndi mʼmʼmʼmʼmʼmʼmwina',
     concept: 'Mawu',
@@ -319,7 +1769,8 @@ export const tw = {
     tags: 'Mawu',
     concepts: 'Mawu',
     myConcepts: 'Mawu anga',
-    myConceptsEmpty: 'Palibe mawu otsatira. Gwiritsani ntchito « Taguer » pa mawu a mʼBaibulo kuti mupange.',
+    myConceptsEmpty:
+      'Palibe mawu otsatira. Gwiritsani ntchito « Taguer » pa mawu a mʼBaibulo kuti mupange.',
     verses: 'Mawu {count}',
     crossRefs: 'Kuwunika mawu',
     openVerse: 'Yambani mawu',
@@ -332,7 +1783,7 @@ export const tw = {
     noVerses: 'Palibe mawu ofanana',
     noCrossRefs: 'Palibe kuwunika mawu',
     expected: 'Mawu ofanana',
-    relatedTo: 'Kukhudzidwa ndi'
+    relatedTo: 'Kukhudzidwa ndi',
   },
   recallWriting: {
     title: 'Kulemba mawu',
@@ -343,9 +1794,16 @@ export const tw = {
     correct: 'Kwenekere',
     wrong: 'Kusiyana',
     missing: 'Kusokera',
-    extraWords: 'Mawu osavuta'
+    extraWords: 'Mawu osavuta',
   },
   review: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    due: 'Nkaeɛ adesua a ɛsɛ sɛ woyɛ',
+    autoRevealIn: 'Ɛbɛda adi wɔ {{seconds}}s mu',
+    summaryUnavailable: 'Nsɛm no mua nni hɔ seesei',
+    summaryUnavailableHint:
+      'Wɔantumi ankenkan akontabuo no. Wɔda so akora w’adesua berɛ no so.',
+
     todayReviews: 'Kuwunika lero',
     historyEmpty: 'Palibe kuwunika kosungidwa',
     historyEmptyHint: 'Wunikani mawu a mʼBaibulo kuti mupange.',
@@ -363,9 +1821,20 @@ export const tw = {
     hard: 'Zovuta',
     again: 'Ponse',
     good: 'Zabwino',
-    goQueue: 'Onani kuwunika'
+    goQueue: 'Onani kuwunika',
   },
   progress: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    unavailable: 'Akontabuo no nni hɔ seesei',
+    unavailableHint: 'San sɔ hwɛ akyiri yi na hwɛ wo nkɔsoɔ.',
+    noComparison: 'Ntotoeɛ biara nni hɔ',
+    masteryTitle: 'Sɛdeɛ woahunu no yie',
+    masteryExplanation:
+      'Nkyekyɛm a woahunu no yie wɔ nkyekyɛm a woakae nyinaa mu',
+    avgReview: 'Berɛ a ɛtaa gye wɔ nkaeɛ adesua biara mu',
+    versesMastered: 'Nkyekyɛm a woahunu no yie',
+    inProgressSingle: 'Ɛrekɔ so',
+
     yourProgress: 'Kutuloza kwanu',
     versesMemorized: 'Mawu akukumbukidwa {plural}',
     inProgress: 'Ikutengera',
@@ -388,9 +1857,156 @@ export const tw = {
     startNow: 'Yambani',
     totalVerses: 'Mawu',
     trend: 'Kutsegula kwa sabata',
-    vsLastWeek: 'kuposa sabata yathutha'
+    vsLastWeek: 'kuposa sabata yathutha',
   },
   settings: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    aboutSection: 'VersyFlow ho nsɛm',
+    allSettings: 'Nhyehyɛeɛ nyinaa',
+    openHub: 'Bue nhyehyɛeɛ no nyinaa',
+    openHubHint: 'Ahosuo, nkyerɛaseɛ, nsɛm, kokoamsɛm banbɔ',
+    background: 'Akyi',
+    bgNone: 'Biara nni hɔ',
+    bgNoneHint:
+      'Ahosuo no akyi, a mfonini anaa kɔla a ɛdane nkakrankakra nni mu.',
+    bgGradient: 'Kɔla a ɛdane nkakrankakra',
+    bgImage: 'Mfonini',
+    bgImageHint:
+      'Ahosuo no mfonini akyi, ne kɔla titire a wɔayi afiri mfonini no mu.',
+    hybrid: 'Nneɛma a wɔaka abom',
+    themePreset: 'Kɔla a wɔahyehyɛ dada',
+    themePresetHint: 'Kɔla ahoroɔ a wɔagye atom a wɔde ayɛ dwumadie no nyinaa.',
+    uiFont: 'Dwumadie no nkyerɛwdeɛ ahosuo',
+    deleteAccountUnavailable: 'Intanɛt nni hɔ',
+    deleteAccountHint:
+      'Ɛhia sɛ wokɔ akawnt no mu na intanɛt yɛ adwuma ansa na woatumi apopa no: worentumi nyɛ no wɔ afidie yi so bere a intanɛt nni hɔ, sɛdeɛ ɛbɛyɛ a wɔrempopa nsɛm a wɔnnya mmaa ɛnnhyia no.',
+    'backupScreen.scope':
+      'Fa Bible mu nsɛm a woakae wɔ afidie yi so akawnt yi mu no firi mu, ne wɔn nkɔsoɔ a wɔakora so no. Nsɛm a woatwerɛ, nhyehyɛeɛ ne nkaeɛ adesua abakɔsɛm no mu nsɛm nka ho.',
+    'backupScreen.localOnly':
+      'Nsɛm a wɔkora so ara kwa ne intanɛt so nsɛm a wɔma ɛhyia no nni hɔ. W’ankasa gye fael bi firi mu na kora ne bi so wɔ baabi a ɛyɛ dwoodwoo. Sɛ wokɔ mu a, ɛmma intanɛt so nsɛm sie mfiri aseɛ.',
+    'backupScreen.preview':
+      'Bible mu nsɛm {{count}} na wɔahwɛ sɛ ɛtene wɔ fael yi mu.',
+    'backupScreen.preserve':
+      'Bible mu nsɛm a ɛnni hɔ nko ara na wɔde bɛka akawnt yi ho. Wɔrensesa nsɛm a ɛwɔ hɔ dada ne wɔn nkɔsoɔ no. Sɛ nsɛm a wode ba no twa a, paw fael korɔ no ara bio na toa so.',
+    'backupScreen.result':
+      'Bible mu nsɛm {{count}} na wɔde aka ho · {{skipped}} wɔ hɔ dada anaa ɛyɛ deɛ wɔasan de aba.',
+    'backupScreen.partial':
+      'Nsɛm a wɔde ba no agyae: wɔde Bible mu nsɛm {{count}} aka ho, wɔagya {{skipped}}. Wɔansesa nkɔsoɔ a ɛwɔ hɔ dada no. Paw fael no bio na toa so.',
+    'backupScreen.accountRequired':
+      'Kɔ afidie yi so akawnt bi mu na fa Bible mu nsɛm firi mu anaa bra.',
+    'backupScreen.invalidFile':
+      'Nsɛm a wɔakora so no ntɔ asom anaa wɔnni boa a ɛhia. Fa VersyFlow nkyerɛaseɛ 1 fael anaa kane nsɛm ntoatoasoɔ a ɛnsen 10 MB di dwuma. Wɔamfa biribiara amma.',
+    'backupScreen.export': 'Fa me nsɛm firi mu',
+    'backupScreen.import': 'Fa nsɛm bra',
+    'backupScreen.cloud': 'Ma nsɛm nhyia wɔ intanɛt so',
+    'backupScreen.exported': 'Wɔayi nkyekyɛm {{count}} afiri mu',
+    'backupScreen.exportFailed': 'Worentumi nyi nsɛm mfiri mu seesei',
+    appIconTab: 'Ahyɛnsodeɛ',
+    appIconSection: 'Dwumadie no ahyɛnsodeɛ',
+    appIconHint:
+      'Wɔ fon so no, ɛsesa wo ahyɛaseɛ kratafa ahyɛnsodeɛ. Wɔ wɛb ne kɔmputa so no, ɛsesa kratafa no ahyɛnsodeɛ ne dwumadie no mu ahyɛnsodeɛ.',
+    appIconFree: 'Deɛ wɔahyɛ ato hɔ dada',
+    appIconSeasonal: 'Afeberɛ no deɛ a wontua ho ka',
+    appIconPremium: 'Nneɛma a wɔaboa ano',
+    'iconFamilies.playful': 'Ahosuo a ɛda adi, 3D ne ahyɛnsodeɛ aboa',
+    'iconFamilies.engraved': 'Wɔasen wɔ abɔdeɛ mu',
+    'iconFamilies.atelier': 'Adwumayɛbea, ɔboɔ ne ntadeɛ ahosuo',
+    'iconFamilies.retroTech': 'Tete ahosuo, mfidie ne kɔmputa aniwa pon',
+    'iconFamilies.cosmos': 'Amansan, bosome ne ahwehwɛ a wɔde kɔla ayɛ',
+    'iconFamilies.sanctuary': 'Agyapadeɛ, adeɛnsɔeɛ ne agorɔ mfidie',
+    'iconFamilies.illustrated': 'Wiase a wɔayɛ ho mfonini ne 3D krataa',
+    'iconFamilies.seasonal': 'Afe mmerɛ ne afahyɛ',
+    reducedTransparency: 'Te adeɛ mu hwɛ no so',
+    reducedTransparencyHint: 'Nneɛma a worentumi nhwɛ mu, a ɛnte sɛ ahwehwɛ.',
+    highContrast: 'Nsonsonoeɛ a ɛda adi pefee',
+    highContrastHint:
+      'Ano nsensanee a ɛmu yɛ den, akyi nneɛma fɛfɛ a wɔabrɛ ne hann ase.',
+    'reading.size': 'Kɛseɛ',
+    'reading.lineHeight': 'Nsensanee ntam kwan',
+    'reading.letterSpacing': 'Nkyerɛwdeɛ ntam kwan',
+    'reading.lineLength': 'Nsɛm no trɛ',
+    langCount: 'Kasa {{count}}',
+    langVersionsCount: 'Nkyerɛaseɛ {{count}}',
+    translationDetail: 'Emu nsɛm',
+    translationChapters: 'Ti {{count}}',
+    translationVerses: 'Nkyekyɛm {{count}}',
+    translationNotAvailable: 'Akontabuo nni hɔ',
+    bibleSection: 'Bible Kronkron',
+    appSection: 'Dwumadie no',
+    appearanceSection: 'Ahosuo ne akenkan',
+    learningSection: 'Nteaseɛ adesua',
+    dataSection: 'Nsɛm ne wɔn a wɔma ɛhyia',
+    newFeaturesSection: 'Deɛ ɛyɛ foforɔ',
+    devSection: 'Nsɔhwɛ ne mpontuo',
+    devPanel: 'Nsɔhwɛ pon (nhwɛsoɔ, afidie yi so nsɛm)',
+    semanticTree: 'Nteaseɛ dua ne adesua akwan',
+    navigationSection: 'Akwankyerɛ ne nkratafa',
+    navigationSettings: 'Nkratafa a ɛda adi ne deɛ wɔpaw mu',
+    navigationHint:
+      'Paw nkratafa a ɛbɛda ase hɔ akwankyerɛ pon no so. Sɛ wode kratafa bi sie a, ɛnyi ne dwumadie no mfiri hɔ.',
+    navigationBottomBar: 'Ase hɔ pon',
+    navigationMenu: 'Nkratafa a ɛwɔ nsensanee mmiɛnsa no mu',
+    navExpPage: 'Bible (akenkan)',
+    navProgPage: 'Akontabuo ne nkɔsoɔ',
+    versions: 'Bible nkyerɛaseɛ ahoroɔ',
+    whatsNew: 'Deɛ aba foforɔ',
+    testNotification: 'Sɔ afidie yi so nkaeɛbɔ hwɛ',
+    notificationScheduled: 'Wɔahyɛ nkaeɛbɔ no berɛ',
+    notificationPush: 'Afidie yi so nkaeɛbɔ ahoroɔ',
+    notificationPushHint:
+      'Ɛsɔ nkaeɛbɔ wɔ afidie yi so (a afidie foforɔ biara nka ho) wɔ mmerɛ a ɛwɔ soro no mu.',
+    notificationSchedule: 'Hyehyɛ nkaeɛbɔ no mmerɛ',
+    notificationCancel: 'Twa nkaeɛbɔ a wɔahyɛ no mmerɛ no mu',
+    remindersDemoNote:
+      'Nhwɛsoɔ kwan: wɔkora nkaeɛbɔ no so wɔ afidie yi so nko ara, wɔnhyɛ nkaeɛbɔ biara berɛ ankasa.',
+    'verseBar.memorize': 'Kae',
+    'verseBar.copy': 'Fa bi',
+    'verseBar.copied': 'Wɔafa ne bi',
+    'verseBar.note': 'Asɛm a woatwerɛ',
+    'verseBar.tag': 'Ahyɛnsodeɛ asɛmfua',
+    'verseBar.tagTo': 'Fa nteaseɛ ahyɛnsodeɛ hyɛ nkyekyɛm yi ho',
+    'verseBar.tagPlaceholder': 'sɛ gyidie, bɔne fafiri, Daa Nyankopɔn…',
+    'verseBar.tagHint': 'Wɔde ka wo nteaseɛ dua no ho ntɛm',
+    'verseBar.tagSaved':
+      'Wɔahyɛ no nsow — wɔde nteaseɛ no aka wo nteaseɛ dua no ho',
+    'verseBar.compare': 'Fa toto ho',
+    'verseBar.favorite': 'Deɛ wopɛ pa ara',
+    'verseBar.highlight': 'Hyɛ no nsow',
+    'verseBar.highlightCleared': 'Wɔayi ahyɛnsodeɛ kɔla no afiri hɔ',
+    activitiesSection: 'Dwumadie ne w’ankasa nsɛm',
+    dataRow: 'Me dwumadie, ahyɛnsodeɛ nsɛmfua ne kɔla a mahyɛ no nsow',
+    dataActivities: 'Me dwumadie',
+    dataHighlights: 'Nsɛm a mahyɛ no nsow',
+    dataHighlightsCount: 'Nkyekyɛm a wɔahyɛ no nsow: {count}{plural}',
+    dataStats: 'Me akontabuo',
+    dataSemanticTags: 'Me nteaseɛ ahyɛnsodeɛ nsɛmfua',
+    dataReviewHistory: 'Nkaeɛ adesua abakɔsɛm',
+    versionTypeBadge: 'Nkyerɛaseɛ su',
+    navMenuToggleHint:
+      'Paw nsensanee mmiɛnsa no mu nkratafa a ɛbɛda so ada adi.',
+    unknownLanguageGroup: 'Nkyerɛaseɛ foforɔ',
+    remindersOffHint:
+      'Nkaeɛbɔ da so adum: wɔremma nkaeɛbɔ biara wɔ afidie yi so.',
+    probingTranslations: 'Wɔrehwɛ nkyerɛaseɛ a ɛwɔ hɔ…',
+    translationNotInBuild:
+      'Nkyerɛaseɛ yi nka deɛ wɔasi yi ho: worentumi ntwe no.',
+    translationNotInBuildHint: 'Nkyerɛaseɛ yi nka deɛ wɔasi yi ho.',
+    notInBuild: 'Ɛnka ho',
+    probeFailed:
+      'Wɔantumi anhu sɛ ɛwɔ afidie yi so anaa ɛsɛ sɛ wɔtwe. Nkyerɛaseɛ a ɛka deɛ wɔasi yi ho no da so yɛ adwuma.',
+
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    'fonts.source-serif-4': 'Source Serif 4',
+    'fonts.lora': 'Lora',
+    'fonts.eb-garamond': 'EB Garamond',
+    'fonts.crimson-pro': 'Crimson Pro',
+    'fonts.libre-baskerville': 'Libre Baskerville',
+    'fonts.spectral': 'Spectral',
+    'fonts.bitter': 'Bitter',
+    'fonts.merriweather': 'Merriweather',
+    'fonts.noto-serif': 'Noto Serif',
+    'fonts.playfair-display': 'Playfair Display',
+
     settings: 'Zokonda',
     uiLanguage: 'Chinenero cha mawu',
     bibleTranslation: 'Mawu a mʼBaibulo',
@@ -409,7 +2025,8 @@ export const tw = {
     typeConfirm: 'Lembani DELETED kuti muwone',
     availableTranslations: 'Mawu ofanana',
     availableTranslationsHint: 'Tsongolani mawu ofanana',
-    aboutDescription: 'VersyFlow ikukuthandizani kukumbukira mawu a Baibulo ndi FSRS.',
+    aboutDescription:
+      'VersyFlow ikukuthandizani kukumbukira mawu a Baibulo ndi FSRS.',
     links: 'Zithumbula',
     supportLink: 'Kuthandiza',
     credits: 'Zogawa',
@@ -452,7 +2069,8 @@ export const tw = {
     themeReset: 'Kuzizira kwanzeru',
     themeWhite: 'Mwalo wa #FFFFFF',
     themeBlack: 'Chofunda cha #121212',
-    themeResetHint: 'Kuzizira kwa app kumapita kwa mwalu kapena chothira chokha; mitundu yamachitete iyasintha.',
+    themeResetHint:
+      'Kuzizira kwa app kumapita kwa mwalu kapena chothira chokha; mitundu yamachitete iyasintha.',
     themePick: 'Sankhani mtundu',
     themeApplied: 'Mtundu wasinthidwa',
     aide: 'Kuthandiza',
@@ -473,9 +2091,24 @@ export const tw = {
     signOutConfirm: 'Mukumva mtima wa kutuluka?',
     signOutTitle: 'Tulukani',
     toDownload: 'Kutengera',
-    verseBar: 'Kuchulutsa chotsekedwa'
+    verseBar: 'Kuchulutsa chotsekedwa',
   },
   profile: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    changePhoto: 'Sesa wo ho nsɛm mfonini',
+    avatarHint:
+      'Sɛ mfonini nni hɔ a, wɔde wo din paw mfonini bi ma wo ara kwa.',
+    slogan: 'Wo kasakoa',
+    sloganPlaceholder: 'sɛ “Adwene a ɛda hɔ, gyidie a ɛyɛ den”',
+    sloganHint:
+      'Ɛnyɛ ɔhyɛ — ɛda wo din ase wɔ wo ho nsɛm mu (nkyerɛwdeɛ 60 na ɛdɔɔso).',
+    harmonizedCover: 'Akyi mfonini a ɛne afidie yi so ahosuo hyia',
+    defaultSlogan: 'Nkyekyɛm a wodwene ho da biara nya nhini a ɛtena hɔ kyɛ.',
+    localPrivacyNote: 'Wɔkora wo ho nsɛm mfonini no so wɔ afidie yi so.',
+    statsUnavailable: 'Akontabuo no nni hɔ seesei',
+
+    localMode: 'Afiri yi mu nko ara',
+
     connected: 'Kokhazika',
     local: 'Kokhazika',
     setName: 'Sinthani dzina',
@@ -494,12 +2127,12 @@ export const tw = {
     createError: 'Kupanga profailo kosaoneka',
     createCta: 'Pangani profailo yanga',
     create: 'Pangani profailo',
-    confirmSignOut: 'Mukufuna kutuluka?'
+    confirmSignOut: 'Mukufuna kutuluka?',
   },
   notFound: {
     title: 'Pekhinu silikutuloza',
     subtitle: 'Kuthumbula kungakhale kofunda kapena phekhu kutsatiridwa.',
-    back: 'Bwerera pa nyumba'
+    back: 'Bwerera pa nyumba',
   },
   errors: {
     translationReset: 'Mawu a mʼBaibulo akubwerera LSG',
@@ -507,9 +2140,13 @@ export const tw = {
     wasmFailed: 'Kagwiro ka mawu kawonongedwa. Kagwiro kagwiro kwavomerezedwa.',
     databaseCorrupt: 'Database yawonongedwa. Kuyereza…',
     unknownError: 'Kutukira kosaonekera',
-    notFound: 'Pekhinu silikutuloza'
+    notFound: 'Pekhinu silikutuloza',
   },
   auth: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    identify: 'Wo ne hwan?',
+    ready: 'Wɔahunu wo',
+
     login: 'Lowani',
     loginSubtitle: 'Pitani ku dashboard yanu',
     email: 'Email',
@@ -540,9 +2177,18 @@ export const tw = {
     sendError: 'Kutuma kodzi kosaoneka',
     fillFields: 'Zindani mawu onse',
     welcome: 'Tikukambirana pa VersyFlow',
-    welcomeSubtitle: 'Lowani kuti mutha kusintha zokumbukira pa cloud, kapena pitirizani popanda intaneti.'
+    welcomeSubtitle:
+      'Lowani kuti mutha kusintha zokumbukira pa cloud, kapena pitirizani popanda intaneti.',
   },
   mastery: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    loading: 'Wɔregye sɛdeɛ woahunu no yie ho nsɛm…',
+    noneYet: 'Wɔnnya nsuaa nkyekyɛm biara',
+    noneYetHint:
+      'Firi nkaeɛ adesua berɛ bi ase: sɛdeɛ woahunu no yie no bɛda adi wɔ deɛ ɛdi kan no akyi.',
+    unavailable: 'Sɛdeɛ woahunu no yie ho nsɛm nni hɔ seesei',
+    unavailableHint: 'Wɔantumi ankenkan gyinabea no. Wɔampopa biribiara.',
+
     stats: 'Zidzitsalo',
     memorized: 'Mawu akukumbukidwa',
     streak: 'Kukhulupiritsa',
@@ -555,9 +2201,14 @@ export const tw = {
     tips: 'Zokopa kuti mutha kupitiriza',
     tip1: 'Wunikani mawu kuti mutha kukhulupiritsa',
     tip2: 'Kumbukirani mawu 1-2 pa sabata',
-    tip3: 'Gwiritsani ntchito zokopa zosiyana zokumbukira'
+    tip3: 'Gwiritsani ntchito zokopa zosiyana zokumbukira',
   },
   collections: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    loadingFavorites: 'Wɔregye deɛ wopɛ pa ara no…',
+    favoritesUnavailable:
+      'Wɔantumi ankenkan deɛ wopɛ pa ara no. Wo nsɛm no da so wɔ hɔ.',
+
     all: 'Zonse',
     memorized: 'Ikukhala ndi mawu',
     favorites: 'Zokonda',
@@ -573,6 +2224,14 @@ export const tw = {
     emptyFavoritesHint: 'Ebiase benu kɛ seŋi nna wo dea maa',
   },
   achievements: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    loading: 'Wɔregye nkonimdie…',
+    noneYet: 'Nkonimdie biara nnya mmaa',
+    noneYetHint: 'Kae nkyekyɛm a ɛdi kan: nkonimdie bɛbue bere a wosua bio no.',
+    unavailable: 'Nkonimdie ho nsɛm nni hɔ seesei',
+    unavailableHint:
+      'Wɔantumi ankenkan wo nkɔsoɔ wɔ afidie yi so. Biribiara nyeraeɛ.',
+
     overall: 'Kutuloza konse',
     unlockedOn: 'zopatsira zothuluka',
     condition: 'Zokhudza',
@@ -581,9 +2240,12 @@ export const tw = {
     howTo: 'Mmene mungatulutse zopatsira',
     tip1: 'Kumbukirani mawu a mʼBaibulo mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina',
     tip2: 'Pitirizani kukhulupiritsa kwanu',
-    tip3: 'Pangani zokonda zamʼmʼmʼmʼmʼmʼmwina'
+    tip3: 'Pangani zokonda zamʼmʼmʼmʼmʼmʼmwina',
   },
   analytics: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    reload: 'Gye no bio',
+
     title: 'Kutuloza',
     loading: 'Kutuluka kwa zidzitsalo…',
     versesMemorized: 'Mawu akukumbukidwa',
@@ -600,15 +2262,53 @@ export const tw = {
     byStatus: 'Mawu a mʼmʼmʼmʼmʼmʼmwina',
     inProgress: 'Ikutengera',
     toReview: 'Kuwunika',
-    totalTime: 'Nthawi yonse ya kuphunzira'
+    totalTime: 'Nthawi yonse ya kuphunzira',
   },
   memory: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    revealFromMemory: 'Kae nkyekyɛm no asɛmfua baako baako, a worenkenkan.',
+    methodProgressive: 'Nsɛm a wɔkata so nkakrankakra',
+    methodProgressiveDesc:
+      'Nsɛmfua yera baako baako, firi deɛ ɛtwa toɔ kɔsi deɛ ɛdi kan.',
+    methodIncremental: 'Nsɛm a wɔda no adi nkakrankakra',
+    methodIncrementalDesc: 'Nkyekyɛm no san ba wɔ nsɛmfua nkumaa mu.',
+    methodRecall: 'Nkaeɛ a wode wo tirim yɛ',
+    methodRecallDesc: 'Ka no firi wo tirim, na afei hwɛ.',
+    methodCards: 'Nkrataa',
+    methodCardsDesc: 'Anim: nsɛmfua a ɛdi kan. Akyi: nkyekyɛm no nyinaa.',
+    methodWriting: 'Atwerɛ',
+    methodWritingDesc: 'Twerɛ nkyekyɛm no asɛmfua baako baako, na hwɛ deɛ aka.',
+    methodSmart: 'Nsɛm a wɔkata so sɛdeɛ wo mmuaeɛ teɛ',
+    methodSmartDesc: 'Nsɛmfua a ɛyɛ den no tena hɔ kyɛ a wɔakata so.',
+    noVerseChosen: 'Wɔnpaw nkyekyɛm biara',
+    noVerseChosenHint:
+      'Paw nkyekyɛm bi wɔ Bible no mu: wɔde ɔkwan no bɛyɛ ne nsɛm no ho adwuma.',
+    chooseVerse: 'Paw nkyekyɛm',
+    restartReveal: 'Firi aseɛ foforɔ',
+
     flashcard: 'Zokopera',
     reveal: 'Onetsani',
     chooseMethod: 'Sankhani mwalu',
-    start: 'Yambani'
+    start: 'Yambani',
   },
   history: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    lastKnown: 'Deɛ wɔnim no a ɛtwa toɔ',
+    chronologicalSubtitle: 'Berɛ nnidisoɔ ne din no nyinaa',
+    emptyTitle: 'Nkaeɛ adesua biara nni hɔ a wɔakora so',
+    emptyDesc:
+      'Wo nkaeɛ adesua a ɛdi kan akyi no, w’adesua mmerɛ bɛda ha adi sɛdeɛ wɔn mmerɛ di soɔ.',
+    totalReviews: 'Nkaeɛ adesua a wɔakora so',
+    sessionsCount: 'Adesua mmerɛ',
+    avgStability: 'Berɛ a ɛtaa de tena nkaeɛ mu',
+    filterByVerse: 'Fa nkyekyɛm yi mu',
+    allVerses: 'Nkyekyɛm nyinaa',
+    legacyNotice:
+      'Nkaeɛ adesua a wɔnim a ɛtwa toɔ ({{count}} nyinaa) — wɔansan anyɛ kane adesua mmerɛ no.',
+    unavailable: 'Abakɔsɛm no nni hɔ seesei',
+    unavailableDesc:
+      'Wɔantumi ankenkan nkaeɛ adesua no wɔ afidie yi so. Wɔampopa biribiara.',
+
     today: 'Lero',
     yesterday: 'Kale',
     mastered: 'Kukhala ndi zokonda',
@@ -626,9 +2326,13 @@ export const tw = {
     daysOfStability: 'masiku okhazika',
     backQueue: 'Bwerera kuwunika',
     daysAgo: 'Zaka {count} zapitazo',
-    goQueue: 'Onani kuwunika'
+    goQueue: 'Onani kuwunika',
   },
   dock: {
+    // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
+    family: 'Abusua',
+    versions: 'Nkyerɛaseɛ ahoroɔ',
+
     title: 'Kulowa kwachangu',
     open: 'Yambani kulowa kwachangu',
     memorize: 'Kukumbukira',
@@ -637,11 +2341,11 @@ export const tw = {
     compare: 'Linganizani',
     semantic: 'Kukumbukira kwamtundu',
     collections: 'Zokonda',
-    search: 'Fufuzani'
+    search: 'Fufuzani',
   },
   settingsTab: {
     data: 'Zolemba',
     params: 'Zokonda',
-    profile: 'Profailo'
+    profile: 'Profailo',
   },
 } as const;

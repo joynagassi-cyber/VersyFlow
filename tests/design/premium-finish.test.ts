@@ -115,7 +115,7 @@ describe('finition — échelle typographique', () => {
     // (sinon « NIVEAU 3 » s'afficherait en Playfair, ce qui n'est pas une
     // décision mais un accident de sélecteur).
     expect(globals).toMatch(
-      /:is\(h1, h2, h3\)(?::not\([^)]*\))*\s*\{[^}]*font-family:\s*var\(--font-serif[^}]*font-weight:\s*400/,
+      /:is\(h1, h2, h3\)(?::not\([^)]*\))*\s*\{[^}]*font-family:\s*(?:var\(--locale-font,[^)]*\),\s*)?var\(--font-serif[^}]*font-weight:\s*400/,
     );
     expect(globals).toMatch(/:is\(h1, h2, h3\):not\(\.section-label\):not\(\.stat-label\):not\(\.micro-label\)/);
   });
@@ -180,7 +180,7 @@ describe('finition — chargement', () => {
 describe('finition — cibles et noms accessibles', () => {
   it('déclare une cible tactile minimale et l’utilise dans les coquilles', () => {
     expect(globals).toMatch(/--tap-min:\s*40px/);
-    expect(globals).toMatch(/\.touch-target\s*\{[^}]*min-width:\s*var\(--tap-min\)[^}]*min-height:\s*var\(--tap-min\)/);
+    expect(globals).toMatch(/:where\(\.touch-target\)\s*\{[^}]*min-width:\s*var\(--tap-min\)[^}]*min-height:\s*var\(--tap-min\)/);
     expect(read('src/shells/MobileShell.tsx')).toContain('touch-target');
   });
 
@@ -188,7 +188,8 @@ describe('finition — cibles et noms accessibles', () => {
     // Les cas relevés lors de l'audit : effacer la recherche, fermer un
     // panneau, relancer une analyse, revenir au début, ouvrir une liste.
     expect(read('app/bible/explorer.tsx')).toMatch(/setQuery\(''\)\}\s*\n\s*aria-label=/);
-    expect(read('app/comparison/translation.tsx')).toMatch(/setAddOpen\(false\)\}\s*\n\s*aria-label=/);
+    expect(read('app/comparison/translation.tsx')).toContain('<DialogContent');
+    expect(read('src/components/ui/dialog.tsx')).toContain("t('common.close', 'Fermer')");
     expect(read('app/analytics/dashboard.tsx')).toMatch(/aria-label=\{t\('analytics\.reload'/);
     expect(read('app/memory/flashcard.tsx')).toMatch(/aria-label=\{t\('memory\.restartReveal'/);
     expect(read('src/components/memorization/TranslationMenu.tsx')).toContain('aria-expanded={open}');

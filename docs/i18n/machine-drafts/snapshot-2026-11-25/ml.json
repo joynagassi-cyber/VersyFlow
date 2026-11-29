@@ -1,0 +1,932 @@
+{
+  "locale": "ml",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.inMore",
+      "source": "In More",
+      "translation": "കൂടുതൽ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "പൊതു വിക്കിമീഡിയ കോമൺസ് തിരയൽ, അക്കൗണ്ടോ കീയോ ഇല്ല. നിങ്ങളുടെ തിരയൽ വാക്കുകൾ വിക്കിമീഡിയയിലേക്ക് അയയ്ക്കുന്നു; ഒരു ചിത്രം തിരഞ്ഞെടുക്കുമ്പോൾ അത് അവരുടെ സെർവറുകളിൽ നിന്ന് ലോഡ് ചെയ്യപ്പെടും.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination25",
+      "source": "Family settings",
+      "translation": "കുടുംബ ക്രമീകരണങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination26",
+      "source": "Family activity",
+      "translation": "കുടുംബ പ്രവർത്തനങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination28",
+      "source": "Profile",
+      "translation": "പ്രൊഫൈൽ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination36",
+      "source": "About",
+      "translation": "കുറിച്ച്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_verse",
+      "source": "Whole verse",
+      "translation": "മുഴുവൻ വാക്യവും",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardBack",
+      "source": "Back · Check your recall",
+      "translation": "തിരികെ · നിങ്ങളുടെ ഓർമ്മപ്പെടുത്തൽ പരിശോധിക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewEvents_one",
+      "source": "{{count, worldInteger}} recorded review",
+      "translation": "{{count, worldInteger}} രേഖപ്പെടുത്തിയ അവലോകനം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.invite",
+      "source": "Invite",
+      "translation": "ക്ഷണിക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.individualRating",
+      "source": "In this exercise, a rating applies only to the displayed verse. Choose another verse to continue the passage.",
+      "translation": "ഈ അഭ്യാസത്തിൽ, പ്രദർശിപ്പിച്ചിരിക്കുന്ന വാക്യത്തിന് മാത്രമേ റേറ്റിംഗ് ബാധകമാകൂ. ഭാഗം തുടരാൻ മറ്റൊരു വാക്യം തിരഞ്ഞെടുക്കുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.ratingSaved",
+      "source": "Your rating was saved for this verse.",
+      "translation": "ഈ വാക്യത്തിന് നിങ്ങളുടെ റേറ്റിംഗ് സംരക്ഷിക്കപ്പെട്ടു.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chapterReadError",
+      "source": "The text could not be read. Passages already opened remain available.",
+      "translation": "വാചകം വായിക്കാൻ കഴിഞ്ഞില്ല. ഇതിനകം തുറന്ന ഭാഗങ്ങൾ ഇപ്പോഴും ലഭ്യമാണ്.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.openCalendar",
+      "source": "View my review calendar",
+      "translation": "എന്റെ അവലോകന കലണ്ടർ കാണുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.passageUnavailable",
+      "source": "This passage is unavailable",
+      "translation": "ഈ ഭാഗം ലഭ്യമല്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.showSuggestions",
+      "source": "Back to suggestions",
+      "translation": "നിർദ്ദേശങ്ങളിലേക്ക് മടങ്ങുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.adjustLater",
+      "source": "Language, appearance and pace remain available in settings.",
+      "translation": "ഭാഷ, രൂപം, വേഗത എന്നിവ ക്രമീകരണങ്ങളിൽ തുടർന്നും ലഭ്യമാണ്.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noBible",
+      "source": "No translation is bundled on this device. An available translation is needed to continue.",
+      "translation": "ഈ ഉപകരണത്തിൽ ഒരു വിവർത്തനവും ബണ്ടിൽ ചെയ്തിട്ടില്ല. തുടരാൻ ലഭ്യമായ ഒരു വിവർത്തനം ആവശ്യമാണ്.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.otherBibles",
+      "source": "About other translations",
+      "translation": "മറ്റ് വിവർത്തനങ്ങളെക്കുറിച്ച്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.rhythmHint",
+      "source": "Choose a number of verses per session. This is a guide, not a score or a daily obligation.",
+      "translation": "ഓരോ സെഷനിലും എത്ര വാക്യങ്ങൾ വേണമെന്ന് തിരഞ്ഞെടുക്കുക. ഇത് ഒരു വഴികാട്ടിയാണ്, ഒരു സ്കോറോ ദൈനംദിന ബാധ്യതയോ അല്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.fsrsTitle",
+      "source": "Return at the right time",
+      "translation": "ശരിയായ സമയത്ത് മടങ്ങുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakWeekLabel",
+      "source": "Streak over the last seven days, in universal time",
+      "translation": "കഴിഞ്ഞ ഏഴ് ദിവസങ്ങളിലെ സ്ട്രീക്ക്, സാർവത്രിക സമയത്ത്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.newVerseDesc",
+      "source": "New verse",
+      "translation": "പുതിയ വാക്യം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.memorizeDesc",
+      "source": "New verse",
+      "translation": "പുതിയ വാക്യം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.enterFocus",
+      "source": "Read without distractions",
+      "translation": "തടസ്സങ്ങളില്ലാതെ വായിക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.violet",
+      "source": "Violet",
+      "translation": "വയലറ്റ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.noResults",
+      "source": "No results for",
+      "translation": "എന്നതിന് ഫലങ്ങളൊന്നുമില്ല",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.deleteAccountUnavailable",
+      "source": "Offline",
+      "translation": "ഓഫ്‌ലൈൻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.preview",
+      "source": "{{count}} passage(s) validated in this file.",
+      "translation": "ഈ ഫയലിൽ {{count}} പാസേജ്(കൾ) സാധൂകരിച്ചു.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.accountRequired",
+      "source": "Sign in to a local account to export or import passages.",
+      "translation": "ഖണ്ഡികകൾ കയറ്റുമതി ചെയ്യാനോ ഇറക്കുമതി ചെയ്യാനോ ഒരു പ്രാദേശിക അക്കൗണ്ടിലേക്ക് സൈൻ ഇൻ ചെയ്യുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSeasonal",
+      "source": "Free seasonal edition",
+      "translation": "സൗജന്യ സീസണൽ പതിപ്പ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.atelier",
+      "source": "Atelier, Stone & Couture",
+      "translation": "അറ്റ്ലിയർ, സ്റ്റോൺ & കൊച്ചർ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.cosmos",
+      "source": "Cosmos, Moon & Stained Glass",
+      "translation": "കോസ്മോസ്, മൂൺ & സ്റ്റെയിൻഡ് ഗ്ലാസ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.libre-baskerville",
+      "source": "Libre Baskerville",
+      "translation": "ലിബ്രെ ബാസ്കർവില്ലെ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.bitter",
+      "source": "Bitter",
+      "translation": "കയ്പേറിയ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.merriweather",
+      "source": "Merriweather",
+      "translation": "മെറിവെതർ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navExpPage",
+      "source": "Bible (reading)",
+      "translation": "ബൈബിൾ (വായന)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navProgPage",
+      "source": "Stats & progress",
+      "translation": "സ്ഥിതിവിവരക്കണക്കുകളും പുരോഗതിയും",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationPushHint",
+      "source": "Enables push reminders on this device (no server) using the times above.",
+      "translation": "മുകളിലുള്ള സമയങ്ങൾ ഉപയോഗിച്ച് ഈ ഉപകരണത്തിൽ (സെർവർ ഇല്ല) പുഷ് റിമൈൻഡറുകൾ പ്രാപ്തമാക്കുന്നു.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.copied",
+      "source": "Copied",
+      "translation": "പകർത്തി",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.activitiesSection",
+      "source": "Activities & Personal Data",
+      "translation": "പ്രവർത്തനങ്ങളും വ്യക്തിഗത ഡാറ്റയും",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.explorePage",
+      "source": "Bible (reading)",
+      "translation": "ബൈബിൾ (വായന)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.brandHome",
+      "source": "VersyFlow — Home",
+      "translation": "വെർസിഫ്ലോ — ഹോം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.correctCount",
+      "source": "right",
+      "translation": "ശരി",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wrongCount",
+      "source": "to review",
+      "translation": "അവലോകനം ചെയ്യാൻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notifications.loading",
+      "source": "Loading notifications…",
+      "translation": "അറിയിപ്പുകൾ ലോഡ് ചെയ്യുന്നു...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.loading",
+      "source": "Loading achievements…",
+      "translation": "നേട്ടങ്ങൾ ലോഡുചെയ്യുന്നു...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.unavailable",
+      "source": "Achievements unavailable right now",
+      "translation": "നേട്ടങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodProgressiveDesc",
+      "source": "Words disappear one by one, from the last to the first.",
+      "translation": "വാക്കുകൾ ഒന്നൊന്നായി അപ്രത്യക്ഷമാകുന്നു, അവസാനത്തേതിൽ നിന്ന് ആദ്യത്തേതിലേക്ക്.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.emptyDesc",
+      "source": "Your review sessions will appear here chronologically after your first review.",
+      "translation": "നിങ്ങളുടെ ആദ്യ അവലോകനത്തിന് ശേഷം, നിങ്ങളുടെ അവലോകന സെഷനുകൾ കാലക്രമത്തിൽ ഇവിടെ ദൃശ്യമാകും.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.avgStability",
+      "source": "Avg. stability",
+      "translation": "ശരാശരി സ്ഥിരത",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.conceptMissing",
+      "source": "This concept was not found",
+      "translation": "ഈ ആശയം കണ്ടെത്തിയില്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readError",
+      "source": "This content could not be read",
+      "translation": "ഈ ഉള്ളടക്കം വായിക്കാൻ കഴിഞ്ഞില്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.expand",
+      "source": "Expand",
+      "translation": "വികസിപ്പിക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_write",
+      "source": "Write",
+      "translation": "എഴുതുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.recallBeforeReveal",
+      "source": "Take a moment to recall the passage, then show the text to compare with the original.",
+      "translation": "ഒരു നിമിഷം ആ ഭാഗം ഓർമ്മിക്കുക, തുടർന്ന് ഒറിജിനലുമായി താരതമ്യം ചെയ്യാൻ വാചകം കാണിക്കുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signUpDesc",
+      "source": "Create an account to prepare your personal space.",
+      "translation": "നിങ്ങളുടെ സ്വകാര്യ ഇടം തയ്യാറാക്കാൻ ഒരു അക്കൗണ്ട് സൃഷ്ടിക്കുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.confirmEmail",
+      "source": "Check your email to confirm your account, then sign in.",
+      "translation": "നിങ്ങളുടെ അക്കൗണ്ട് സ്ഥിരീകരിക്കാൻ ഇമെയിൽ പരിശോധിക്കുക, തുടർന്ന് സൈൻ ഇൻ ചെയ്യുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsTitle",
+      "source": "Choose your colors",
+      "translation": "നിങ്ങളുടെ നിറങ്ങൾ തിരഞ്ഞെടുക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryHistory",
+      "source": "Estimate based on your reviews",
+      "translation": "നിങ്ങളുടെ അവലോകനങ്ങളെ അടിസ്ഥാനമാക്കി കണക്കാക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaSummary",
+      "source": "Peak of {{peak}} reviews in a day.",
+      "translation": "ഒരു ദിവസത്തിലെ ഏറ്റവും ഉയർന്ന {{peak}} അവലോകനങ്ങൾ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "translation": "പ്രതിദിനം അവലോകനങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardToday",
+      "source": "Reviews today",
+      "translation": "ഇന്നത്തെ അവലോകനങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.easy",
+      "source": "Easy",
+      "translation": "എളുപ്പമാണ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySubtitle",
+      "source": "Where your practice concentrates",
+      "translation": "നിങ്ങളുടെ പരിശീലനം കേന്ദ്രീകരിക്കുന്നിടത്ത്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdayTitle",
+      "source": "Activity by day",
+      "translation": "ദിവസത്തെ പ്രവർത്തനം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyKicker",
+      "source": "Demo space",
+      "translation": "ഡെമോ സ്‌പെയ്‌സ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeReady",
+      "source": "Ready to memorize together?",
+      "translation": "ഒരുമിച്ച് മനഃപാഠമാക്കാൻ തയ്യാറാണോ?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enter",
+      "source": "View demo",
+      "translation": "ഡെമോ കാണുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.panelTitle",
+      "source": "Demo mode",
+      "translation": "ഡെമോ മോഡ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveTitle",
+      "source": "You are on your real data",
+      "translation": "നിങ്ങൾ യഥാർത്ഥ ഡാറ്റയിലാണ്.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statFamilies",
+      "source": "Fictional families",
+      "translation": "സാങ്കൽപ്പിക കുടുംബങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitHint",
+      "source": "Leaving the demo reloads the app on your real data. To come back: open /settings/data and choose “View demo”, or add ?data=mock to the address.",
+      "translation": "ഡെമോ വിടുന്നത് ആപ്പ് നിങ്ങളുടെ യഥാർത്ഥ ഡാറ്റയിൽ വീണ്ടും ലോഡുചെയ്യുന്നു. തിരികെ വരാൻ: /settings/data തുറന്ന് “ഡെമോ കാണുക” തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ വിലാസത്തിലേക്ക് ?data=mock ചേർക്കുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.time",
+      "source": "Time",
+      "translation": "സമയം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_veilAlpha",
+      "source": "Veil",
+      "translation": "മൂടുപടം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreview",
+      "source": "Reading surface preview",
+      "translation": "വായനാ ഉപരിതല പ്രിവ്യൂ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.themeFont",
+      "source": "Theme font",
+      "translation": "തീം ഫോണ്ട്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accent",
+      "source": "Accent",
+      "translation": "ആക്സന്റ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.preview",
+      "source": "Preview",
+      "translation": "പ്രിവ്യൂ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.all",
+      "source": "All",
+      "translation": "എല്ലാം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-vie",
+      "source": "Photos · Life & Leisure",
+      "translation": "ഫോട്ടോകൾ · ജീവിതവും വിശ്രമവും",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-victoire-croix",
+      "source": "Victory at the Cross",
+      "translation": "കുരിശിലെ വിജയം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-mer-galilee",
+      "source": "Peace on Galilee",
+      "translation": "ഗലീലിയിൽ സമാധാനം.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.themeHint",
+      "source": "Light, dark and accent",
+      "translation": "വെളിച്ചം, ഇരുട്ട്, ആക്സന്റ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.sessionHint",
+      "source": "Goal and duration",
+      "translation": "ലക്ഷ്യവും ദൈർഘ്യവും",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.danger",
+      "source": "Danger zone",
+      "translation": "അപകട മേഖല",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.formRequirements",
+      "source": "Choose a title, a positive whole-number target and at least one loaded participant. Missing profiles or identical names cannot be selected. This challenge stays local; no remote badge is awarded.",
+      "translation": "ഒരു ശീർഷകം, ഒരു പോസിറ്റീവ് പൂർണ്ണ സംഖ്യ ലക്ഷ്യം, കുറഞ്ഞത് ഒരു ലോഡ് ചെയ്ത പങ്കാളിയെയെങ്കിലും തിരഞ്ഞെടുക്കുക. വിട്ടുപോയ പ്രൊഫൈലുകളോ സമാനമായ പേരുകളോ തിരഞ്ഞെടുക്കാൻ കഴിയില്ല. ഈ വെല്ലുവിളി ലോക്കലായി തുടരും; റിമോട്ട് ബാഡ്ജ് നൽകുന്നില്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconStar",
+      "source": "Star",
+      "translation": "നക്ഷത്രം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconMoon",
+      "source": "Moon",
+      "translation": "ചന്ദ്രൻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengeForMemberTitle",
+      "source": "No active challenge",
+      "translation": "സജീവ വെല്ലുവിളികളൊന്നുമില്ല",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesDone",
+      "source": "{{count}} challenge(s) completed",
+      "translation": "{{count}} വെല്ലുവിളി(കൾ) പൂർത്തിയായി.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sections",
+      "source": "Family sections",
+      "translation": "കുടുംബ വിഭാഗങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familyStreak",
+      "source": "Family streak",
+      "translation": "കുടുംബ പരമ്പര",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "translation": "അവലോകനം ചെയ്തു · {{when}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.addMember",
+      "source": "Add a member",
+      "translation": "ഒരു അംഗത്തെ ചേർക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.all",
+      "source": "All",
+      "translation": "എല്ലാം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDetailTitle",
+      "source": "Challenge",
+      "translation": "വെല്ലുവിളി",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeSuccess",
+      "source": "Challenge complete!",
+      "translation": "വെല്ലുവിളി പൂർത്തിയായി!",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.continueAddProfile",
+      "source": "Continue · add my profile",
+      "translation": "തുടരുക · എന്റെ പ്രൊഫൈൽ ചേർക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySettingsTitle",
+      "source": "Family settings",
+      "translation": "കുടുംബ ക്രമീകരണങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.hoursAgo",
+      "source": "{{count}} h ago",
+      "translation": "{{count}} മണിക്കൂർ മുമ്പ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.invite",
+      "source": "Invite",
+      "translation": "ക്ഷണിക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.levelLabel",
+      "source": "LEVEL {{level}}",
+      "translation": "ലെവൽ {{level}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.manageMembers",
+      "source": "Manage members",
+      "translation": "അംഗങ്ങളെ കൈകാര്യം ചെയ്യുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nameRequired",
+      "source": "Give your family a name to continue.",
+      "translation": "തുടരാൻ നിങ്ങളുടെ കുടുംബത്തിന് ഒരു പേര് നൽകുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noActivityDesc",
+      "source": "Start a challenge or a session: what each member does will show up here.",
+      "translation": "ഒരു വെല്ലുവിളി അല്ലെങ്കിൽ ഒരു സെഷൻ ആരംഭിക്കുക: ഓരോ അംഗവും ചെയ്യുന്നത് ഇവിടെ കാണിക്കും.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembersDesc",
+      "source": "Invite a member to see family participants. This ranking uses only challenges saved on this device.",
+      "translation": "കുടുംബ പങ്കാളികളെ കാണാൻ ഒരു അംഗത്തെ ക്ഷണിക്കുക. ഈ റാങ്കിംഗ് ഈ ഉപകരണത്തിൽ സംരക്ഷിച്ചിരിക്കുന്ന വെല്ലുവിളികൾ മാത്രമേ ഉപയോഗിക്കുന്നുള്ളൂ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notMeasured",
+      "source": "not measured",
+      "translation": "അളന്നിട്ടില്ല",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notSyncedYet",
+      "source": "Not synced yet",
+      "translation": "ഇതുവരെ സമന്വയിപ്പിച്ചിട്ടില്ല",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.offline",
+      "source": "Offline",
+      "translation": "ഓഫ്‌ലൈൻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.participantsCount",
+      "source": "{{count}} participants",
+      "translation": "{{count}} പങ്കാളികൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passages",
+      "source": "Passages",
+      "translation": "പാസേജുകൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingUpload",
+      "source": "Waiting to upload",
+      "translation": "അപ്‌ലോഡ് ചെയ്യാൻ കാത്തിരിക്കുന്നു",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsTitle",
+      "source": "Points and levels",
+      "translation": "പോയിന്റുകളും ലെവലുകളും",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.preview",
+      "source": "Preview",
+      "translation": "പ്രിവ്യൂ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetFirst",
+      "source": "On the 1st of the month",
+      "translation": "മാസത്തിലെ ഒന്നാം തീയതി",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resultsProvisional",
+      "source": "Challenge in progress: the score is 50 × progress / target, rounded and capped at 25 points. Once the challenge is closed, each participant counts for 50 points in this local ranking.",
+      "translation": "വെല്ലുവിളി പുരോഗമിക്കുന്നു: സ്കോർ 50 × പുരോഗതി / ലക്ഷ്യം, വൃത്താകൃതിയിലുള്ളതും 25 പോയിന്റുകളിൽ പരിമിതപ്പെടുത്തിയതുമാണ്. വെല്ലുവിളി അവസാനിച്ചുകഴിഞ്ഞാൽ, ഈ പ്രാദേശിക റാങ്കിംഗിൽ ഓരോ പങ്കാളിക്കും 50 പോയിന്റുകൾ ലഭിക്കും.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resultsTitle",
+      "source": "Results",
+      "translation": "ഫലങ്ങൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionNotFound",
+      "source": "Session not found",
+      "translation": "സെഷൻ കണ്ടെത്തിയില്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorViolet",
+      "source": "Violet",
+      "translation": "വയലറ്റ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityDone",
+      "source": "finished",
+      "translation": "പൂർത്തിയായി",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addTags",
+      "source": "Add tags",
+      "translation": "ടാഗുകൾ ചേർക്കുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachSubtitle",
+      "source": "Personal tag",
+      "translation": "വ്യക്തിഗത ടാഗ്",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.baseEmpty",
+      "source": "The semantic base is not installed on this device: there is nothing to match against for now.",
+      "translation": "ഈ ഉപകരണത്തിൽ സെമാന്റിക് ബേസ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല: ഇപ്പോൾ പൊരുത്തപ്പെടാൻ ഒന്നുമില്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.downloadHint",
+      "source": "Downloading an extra language is not offered here: no language dataset is wired to this screen.",
+      "translation": "ഒരു അധിക ഭാഷ ഡൗൺലോഡ് ചെയ്യുന്നത് ഇവിടെ വാഗ്ദാനം ചെയ്യുന്നില്ല: ഈ സ്ക്രീനിലേക്ക് ഒരു ഭാഷാ ഡാറ്റാസെറ്റും വയർ ചെയ്തിട്ടില്ല.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.explore",
+      "source": "to explore",
+      "translation": "പര്യവേക്ഷണം ചെയ്യാൻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.keepAsPersonal",
+      "source": "Keep as a personal concept",
+      "translation": "ഒരു വ്യക്തിഗത ആശയമായി നിലനിർത്തുക",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.multiTagHint",
+      "source": "A verse can have several tags. Base concepts (Love, Forgiveness…) ship with the app; your personal tags add to them.",
+      "translation": "ഒരു വാക്യത്തിന് നിരവധി ടാഗുകൾ ഉണ്ടാകാം. അടിസ്ഥാന ആശയങ്ങൾ (സ്നേഹം, ക്ഷമ...) ആപ്പിനൊപ്പം ലഭ്യമാണ്; നിങ്ങളുടെ സ്വകാര്യ ടാഗുകൾ അവയിലേക്ക് ചേർക്കുന്നു.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noAutoMerge",
+      "source": "No automatic matching: you choose.",
+      "translation": "യാന്ത്രിക പൊരുത്തപ്പെടുത്തൽ ഇല്ല: നിങ്ങൾ തിരഞ്ഞെടുക്കുക.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.nodeSubtitle",
+      "source": "Node detail",
+      "translation": "നോഡ് വിശദാംശം",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.subBranches",
+      "source": "Sub-branches",
+      "translation": "ഉപശാഖകൾ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.subtitle",
+      "source": "Saved",
+      "translation": "സംരക്ഷിച്ചു",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

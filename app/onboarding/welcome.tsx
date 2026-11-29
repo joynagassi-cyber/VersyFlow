@@ -1,19 +1,27 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { JourneyArtwork } from '@/components/onboarding/JourneyArtwork';
 import { useAuthStore } from '@/store/auth-store';
 
+/** Playbook §04 / §13: a promise and one entry, not a mandatory carousel. */
 export default function WelcomeScreen() {
   const { t } = useTranslation();
-  const authenticated = useAuthStore((s) => s.isAuthenticated);
-  return <main className="journey-page journey-welcome">
-    <div className="journey-visual"><div className="journey-brand">VERSYFLOW</div><JourneyArtwork index={0} /><p>{t('onboardingJourney.welcomeKicker', 'Un chemin de foi, un verset à la fois.')}</p></div>
-    <section className="journey-content"><div className="journey-copy">
-      <p className="journey-overline">{t('onboardingJourney.welcomeLabel', 'BIENVENUE CHEZ VOUS')}</p>
-      <h1>{t('onboardingJourney.welcomeTitle', 'La Parole, près de votre cœur.')}</h1>
-      <p className="journey-lead">{t('onboardingJourney.welcomeMessage', 'Résister au diable par la Parole. Conserver un héritage éternel.')}</p>
-      <p>{t('onboardingJourney.welcomeDesc', 'Mémorisez les Écritures, grandissez à votre rythme et transmettez ce qui compte, ensemble.')}</p>
-      <div className="journey-actions">{authenticated ? <Link className="journey-primary" to="/onboarding/language-select">{t('common.continue', 'Continuer')} <span>→</span></Link> : <><Link className="journey-primary" to="/auth/signup">{t('onboardingJourney.createAccount', 'Créer mon compte')} <span>→</span></Link><Link className="journey-secondary" to="/auth/login">{t('onboardingJourney.signIn', 'Se connecter')}</Link></>}</div>
-    </div></section>
-  </main>;
+  const authenticated = useAuthStore((state) => state.isAuthenticated);
+  return (
+    <main aria-labelledby="welcome-title" className="screen-column-narrow mx-auto flex min-h-full w-full flex-col justify-center px-6 py-10 md:px-10 md:py-16">
+      <header className="mb-12 border-b border-border pb-6"><span className="font-serif text-2xl tracking-wide text-text-primary">VersyFlow</span></header>
+      <section className="max-w-prose">
+        <p className="mb-5 text-sm text-text-secondary">{t('setup.welcomeKicker')}</p>
+        <h1 id="welcome-title" className="page-title-lg font-serif">{t('setup.welcomeTitle')}</h1>
+        <p className="mt-6 text-lg leading-relaxed text-text-secondary">{t('setup.welcomeDescription')}</p>
+        <ol className="my-8 space-y-4 border-y border-border py-6 text-base text-text-primary">
+          <li>{t('setup.welcomeRead')}</li><li>{t('setup.welcomeKeep')}</li><li>{t('setup.welcomeReturn')}</li>
+        </ol>
+        <p className="mb-8 text-sm leading-relaxed text-text-secondary">{t('setup.localNotice')}</p>
+        <div className="flex flex-col gap-4">
+          <Link className="touch-target flex min-h-12 items-center justify-center rounded-xl bg-primary px-6 py-3 text-center text-base font-medium text-on-primary" to={authenticated ? '/onboarding/language-select' : '/auth/signup'}>{authenticated ? t('common.continue', 'Continuer') : t('setup.begin')}</Link>
+          {!authenticated && <Link className="touch-target flex min-h-12 items-center justify-center py-3 text-center text-sm text-text-secondary underline underline-offset-4" to="/auth/login">{t('setup.returning')}</Link>}
+        </div>
+      </section>
+    </main>
+  );
 }

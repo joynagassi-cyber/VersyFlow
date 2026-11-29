@@ -1,0 +1,918 @@
+{
+  "locale": "te",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.personalCover",
+      "source": "Personal cover",
+      "translation": "వ్యక్తిగత కవర్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination34",
+      "source": "Languages",
+      "translation": "భాషలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination37",
+      "source": "Privacy",
+      "translation": "గోప్యత",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "థీమ్ కేటలాగ్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination42",
+      "source": "Data",
+      "translation": "డేటా",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination48",
+      "source": "Semantic review",
+      "translation": "సెమాంటిక్ సమీక్ష",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "కీర్తన 119:105",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_phrase",
+      "source": "By phrase",
+      "translation": "పదబంధం ద్వారా",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.searchThemes",
+      "source": "Find a theme",
+      "translation": "ఒక థీమ్‌ను కనుగొనండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.memberEvents_other",
+      "source": "{{count, worldInteger}} members with recorded activity",
+      "translation": "{{count, worldInteger}} సభ్యులు రికార్డ్ చేయబడిన కార్యాచరణతో",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_other",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "{{count, worldInteger}} పద్యాలు ఈరోజు సమీక్షించబడ్డాయి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.challenge",
+      "source": "Current challenge",
+      "translation": "ప్రస్తుత సవాలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "ప్రోత్సాహం పంపబడింది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "మీ కుటుంబ స్థలం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.members",
+      "source": "Members",
+      "translation": "సభ్యులు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.currentVerse",
+      "source": "Verse {{current}} of {{total}} — {{reference}}",
+      "translation": "{{total}} యొక్క పద్యం {{current}} — {{reference}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.resumeReview",
+      "source": "Resume my review",
+      "translation": "నా సమీక్షను పునఃప్రారంభించండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "మీరు ప్రారంభించడానికి ముందు పూర్తి భాగం లోడ్ అవ్వాలి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileNameError",
+      "source": "Enter a name between 2 and 30 characters.",
+      "translation": "2 నుండి 30 అక్షరాల మధ్య పేరును నమోదు చేయండి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "ఎంచుకున్న భాష:",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.previousPage",
+      "source": "Previous",
+      "translation": "మునుపటి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "స్పష్టం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Title",
+      "source": "Fewer reviews",
+      "translation": "తక్కువ సమీక్షలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "నీ వాక్యము నా పాదములకు దీపము, నా మార్గమునకు వెలుగు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noRecentVerses",
+      "source": "No verse memorised yet",
+      "translation": "ఇంకా ఏ పద్యం కంఠస్థం చేయలేదు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.clearSearch",
+      "source": "Clear the search",
+      "translation": "శోధనను క్లియర్ చేయండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.gold",
+      "source": "Honey",
+      "translation": "తేనె",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryTitle",
+      "source": "Mastery",
+      "translation": "నైపుణ్యం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "స్వరూపం, అనువాదం, డేటా, గోప్యత",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.scope",
+      "source": "Export the memorized passages for this local account, including their saved progress. Notes, settings and detailed review history are not included.",
+      "translation": "ఈ స్థానిక ఖాతా కోసం కంఠస్థం చేసిన భాగాలను, వాటి సేవ్ చేయబడిన పురోగతితో సహా ఎగుమతి చేయండి. గమనికలు, సెట్టింగ్‌లు మరియు వివరణాత్మక సమీక్ష చరిత్ర చేర్చబడవు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exported",
+      "source": "{{count}} verse(s) exported",
+      "translation": "{{count}} పద్యం(లు) ఎగుమతి చేయబడ్డాయి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "మొబైల్‌లో, మీ హోమ్-స్క్రీన్ ఐకాన్‌ను అప్‌డేట్ చేస్తుంది. వెబ్ మరియు డెస్క్‌టాప్‌లో, ట్యాబ్ ఫేవ్‌కాన్ మరియు యాప్‌లోని బ్రాండ్ ఐకాన్‌ను అప్‌డేట్ చేస్తుంది.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconFree",
+      "source": "Default",
+      "translation": "డిఫాల్ట్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.letterSpacing",
+      "source": "Letter spacing",
+      "translation": "అక్షరాల మధ్య ఖాళీ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "సెమాంటిక్ లెర్నింగ్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "రిమైండర్ షెడ్యూల్ చేయబడింది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataReviewHistory",
+      "source": "Review history",
+      "translation": "చరిత్రను సమీక్షించండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "అందుబాటులో ఉన్న అనువాదాలను తనిఖీ చేస్తోంది…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswers",
+      "source": "Answers on this device",
+      "translation": "ఈ పరికరంలో సమాధానాలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "స్థాయి పెరిగేకొద్దీ, గుర్తుంచుకోవలసిన పదాలు కూడా పెరుగుతాయి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.typeHint",
+      "source": "Type in the blanks: memory speaks, not the text.",
+      "translation": "ఖాళీలను పూరించండి: జ్ఞాపకం మాట్లాడుతుంది, పాఠం కాదు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "ఆశించినది: {{word}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "గుర్తుకు తెచ్చుకున్న మాటలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.avatarHint",
+      "source": "Without a photo, an illustration is chosen automatically from your name.",
+      "translation": "ఫోటో లేకపోతే, మీ పేరు నుండి ఒక చిత్రం స్వయంచాలకంగా ఎంపిక చేయబడుతుంది.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "ఇష్టమైనవి లోడ్ అవుతున్నాయి…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "ఇంకా ఎలాంటి విజయాలు సాధించలేదు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.totalReviews",
+      "source": "Recorded reviews",
+      "translation": "రికార్డ్ చేయబడిన సమీక్షలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.sessionsCount",
+      "source": "Sessions",
+      "translation": "సెషన్‌లు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "పద్యం ద్వారా ఫిల్టర్ చేయండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "మరొక వస్తువును ఎంచుకోవడానికి మీ రిఫరెన్స్‌లకు తిరిగి వెళ్లండి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readErrorHint",
+      "source": "No data was deleted. Try again to read your local content.",
+      "translation": "ఏ డేటా తొలగించబడలేదు. మీ స్థానిక కంటెంట్‌ను చదవడానికి మళ్ళీ ప్రయత్నించండి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "భావనలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.suggested",
+      "source": "Suggested exercise",
+      "translation": "సూచించిన వ్యాయామం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.hideText",
+      "source": "Hide text",
+      "translation": "వచనాన్ని దాచండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "టెక్స్ట్ చూపించు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "టెక్స్ట్‌ను చూపించి, కొనసాగే ముందు రేటింగ్‌ను ఎంచుకోండి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.form",
+      "source": "Loading the screen…",
+      "translation": "స్క్రీన్ లోడ్ అవుతోంది…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.alreadyAccount",
+      "source": "Already have an account? Sign in",
+      "translation": "ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introTitle",
+      "source": "A journey that begins with you",
+      "translation": "మీతో మొదలయ్యే ప్రయాణం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "అంతా సిద్ధం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "మీ ఎంపిక వెంటనే కనిపిస్తుంది. మీరు దానిని తర్వాత మార్చుకోవచ్చు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activityViews",
+      "source": "Activity view",
+      "translation": "కార్యాచరణ వీక్షణ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisEase",
+      "source": "Ease",
+      "translation": "సౌలభ్యం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisMastery",
+      "source": "Mastery",
+      "translation": "నైపుణ్యం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistencyHint",
+      "source": "{{active}} active days out of {{days}}",
+      "translation": "{{active}}, {{days}} నుండి క్రియాశీల రోజులు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardEase",
+      "source": "Ease",
+      "translation": "సౌలభ్యం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMastery",
+      "source": "Mastery",
+      "translation": "నైపుణ్యం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMasteryHint",
+      "source": "{{mastered}} / {{total}} verses",
+      "translation": "{{mastered}} / {{total}} పద్యాలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.lastWeekShort",
+      "source": "Previous",
+      "translation": "మునుపటి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSubtitle",
+      "source": "Split of the four FSRS ratings",
+      "translation": "నాలుగు FSRS రేటింగ్‌ల విభజన",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarSummary",
+      "source": "Balance profile across consistency, volume, mastery, streak, ease and breadth.",
+      "translation": "స్థిరత్వం, పరిమాణం, నైపుణ్యం, పరంపర, సౌలభ్యం మరియు విస్తృతి అంతటా సమతుల్య ప్రొఫైల్.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "translation": "వారంలోని ఏడు రోజుల పాటు పంపిణీని సమీక్షించండి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyTitle",
+      "source": "Family · demo",
+      "translation": "కుటుంబం · డెమో",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "ఇది కల్పిత సమాచారం, కేవలం మెమరీలో మాత్రమే భద్రపరచబడుతుంది. మీరు ఈ స్క్రీన్ నుండి నిష్క్రమించినప్పుడు మార్పులు అదృశ్యమవుతాయి మరియు మీ నిజమైన కుటుంబాన్ని ప్రభావితం చేయవు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "బహిరంగ నిజమైన కుటుంబ స్థలం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enterLongPreview",
+      "source": "Simulate 6 months",
+      "translation": "6 నెలల పాటు అనుకరించండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitLongPreview",
+      "source": "Back to demo session",
+      "translation": "డెమో సెషన్‌కు తిరిగి వెళ్లండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "స్పష్టం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "యాస ప్రివ్యూ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.button",
+      "source": "Button",
+      "translation": "బటన్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "యాక్టివ్ ట్యాబ్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "ప్రోగ్రెస్ రింగ్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-gethsemane",
+      "source": "Garden of Gethsemane",
+      "translation": "గెత్సేమనే తోట",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "క్లోయిస్టర్ & ఆర్చ్‌లు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordInProgress",
+      "source": "Verse being memorized",
+      "translation": "పద్యం కంఠస్థం చేయబడుతోంది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "ఈ పాయింట్లు ఈ పరికరంలో సేవ్ చేసిన పురోగతి నుండి లెక్కించబడతాయి. ఇక్కడ ఎలాంటి బ్యాడ్జ్ లేదా రిమోట్ పాయింట్ల క్రెడిట్ ఇవ్వబడదు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "ఈ కౌంటర్లు ఈ పరికరంలోనే ఉంటాయి. ఎలాంటి ఫలితాలు లేదా స్వేచ్ఛా వచన సమాధానాలు సర్వర్‌కు పంపబడవు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.overview",
+      "source": "Overview",
+      "translation": "అవలోకనం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfile",
+      "source": "No profile on this device",
+      "translation": "ఈ పరికరంలో ప్రొఫైల్ లేదు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfiles",
+      "source": "Profiles on this device",
+      "translation": "ఈ పరికరంలోని ప్రొఫైల్‌లు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "కుటుంబానికి తిరిగి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "సవాలు కనుగొనబడలేదు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "ప్రతి వ్యక్తి యొక్క పురోగతి వారి వారి పరికరంలో నిల్వ చేయబడుతుంది. ఇక్కడ మీరు ఈ పరికరంలో నమోదు చేసిన దాన్ని మాత్రమే చూడగలరు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "ప్రస్తుత రంగు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dataSettings",
+      "source": "Data",
+      "translation": "డేటా",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.duration",
+      "source": "Duration",
+      "translation": "వ్యవధి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.durationLabel",
+      "source": "Duration",
+      "translation": "వ్యవధి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "సవాలు పూర్తయింది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "translation": "FSRS సమీక్ష పూర్తయింది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.launchChallenge",
+      "source": "Start the challenge",
+      "translation": "సవాలును ప్రారంభించండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "ఈ కాలంలో {{name}} ఆధిక్యంలో ఉంది.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.levels",
+      "source": "Levels",
+      "translation": "స్థాయిలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.members",
+      "source": "Members",
+      "translation": "సభ్యులు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "{{done}} యొక్క {{total}} పూర్తయింది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeLabel",
+      "source": "Session type",
+      "translation": "సెషన్ రకం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.neverSynced",
+      "source": "Never synced",
+      "translation": "ఎప్పుడూ సమకాలీకరించబడలేదు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noActivity",
+      "source": "No activity yet",
+      "translation": "ఇంకా ఎలాంటి కార్యకలాపం లేదు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "ఛాలెంజ్‌లు, సెషన్‌లు మరియు యాక్టివిటీ ఫీడ్ ఈ పరికరంలో సేవ్ చేయబడతాయి. లోకల్ మోడ్‌లో వాటిని పంపడానికి రిమోట్ సర్వర్ ఏదీ ఉండదు: అవి ఇక్కడే ఉంటాయి, మరియు సెట్టింగ్స్ › డేటా నుండి బ్యాకప్‌ను ఎక్స్‌పోర్ట్ చేయవచ్చు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionHint",
+      "source": "Everyone memorises on their own device. Answers stay here: there is no remote server to send them to.",
+      "translation": "ప్రతిఒక్కరూ వారి వారి పరికరంలోనే గుర్తుంచుకుంటారు. సమాధానాలు ఇక్కడే ఉంటాయి: వాటిని పంపడానికి రిమోట్ సర్వర్ ఏదీ లేదు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScoresHint",
+      "source": "Otherwise only the rank is visible (not the points).",
+      "translation": "లేకపోతే ర్యాంక్ మాత్రమే కనిపిస్తుంది (పాయింట్లు కాదు).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncError",
+      "source": "Sync failed",
+      "translation": "సమకాలీకరణ విఫలమైంది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadgeEarned",
+      "source": "Team badge unlocked for this session.",
+      "translation": "ఈ సెషన్‌కు టీమ్ బ్యాడ్జ్ అన్‌లాక్ చేయబడింది.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorAmber",
+      "source": "Amber",
+      "translation": "అంబర్",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineTitle",
+      "source": "One device is enough",
+      "translation": "ఒక పరికరం ఉంటే చాలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addVerse",
+      "source": "Add a verse",
+      "translation": "ఒక పద్యం జోడించండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "ట్యాగ్‌ను జతచేయండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachUnavailable",
+      "source": "Attaching two concepts to each other is not possible yet: the repository exposes no concept → concept relation write. The button is therefore not shown, rather than shown with no effect.",
+      "translation": "రెండు భావనలను ఒకదానికొకటి జతచేయడం ఇంకా సాధ్యం కాదు: రిపోజిటరీ భావన → భావన సంబంధాన్ని వ్రాయడానికి అనుమతించదు. అందువల్ల, బటన్ ఎటువంటి ప్రభావం లేకుండా చూపబడటానికి బదులుగా, చూపబడదు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "ఈ భావన ఇకపై స్థానిక సెమాంటిక్ బేస్‌లో లేదు, లేదా ఆ బేస్ ఇంకా ఇన్‌స్టాల్ చేయబడలేదు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "భావనలు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "ఆధారంలో ఉంది",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mastery",
+      "source": "Mastery",
+      "translation": "నైపుణ్యం",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "ఇన్‌స్టాల్ చేసిన డేటాలో బహుభాషా లేబుల్‌లు లేవు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestionsDesc",
+      "source": "Suggestions come from the local semantic base. Until it is installed, your own tags remain the only source.",
+      "translation": "సూచనలు స్థానిక సెమాంటిక్ బేస్ నుండి వస్తాయి. అది ఇన్‌స్టాల్ అయ్యేంత వరకు, మీ స్వంత ట్యాగ్‌లే ఏకైక మూలంగా ఉంటాయి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "వ్యక్తిగత ట్యాగ్ లేదు: ముందుగా ఒకదాన్ని సృష్టించుకోండి.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noVersesInBranch",
+      "source": "No verse attached to this tag yet.",
+      "translation": "ఈ ట్యాగ్‌కి ఇంకా పద్యం జోడించబడలేదు.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "కంఠస్థం చేయలేదు",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTag",
+      "source": "Pick a tag",
+      "translation": "ఒక ట్యాగ్‌ను ఎంచుకోండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "translation": "ఒక శాఖను సమీక్షించండి",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRef",
+      "source": "Verse reference",
+      "translation": "పద్య సూచన",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "పుస్తకం:అధ్యాయం:వచనం ఆకృతి, అనువాదాలన్నింటిలోనూ ఒకే విధంగా ఉంటుంది (యోహాను 3:16 = John 3:16).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

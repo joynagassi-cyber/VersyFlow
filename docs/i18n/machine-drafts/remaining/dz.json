@@ -1,0 +1,4083 @@
+{
+  "locale": "dz",
+  "nativeName": "རྫོང་ཁ",
+  "direction": "ltr",
+  "sourceLocale": "en",
+  "namespace": null,
+  "instructions": "Translate meaning and action, preserve {{placeholders}}, review plural families together. An empty translation is pending, never a completed English fallback. Native linguistic review and in-context QA are required before approval. This export does not modify app resources.",
+  "count": 562,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationPageHint",
+      "source": "Choose the pages shown in your mobile navigation and their order.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.navigationHelp",
+      "source": "The first five pages appear in the bottom bar. The rest appear in More. Home and Bible are fixed. Tap a grip, then a destination, or drag the grip.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.moveBefore",
+      "source": "Choose the row to insert this page before.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.navEnabled",
+      "source": "Your shortcuts, in order",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.inMore",
+      "source": "In More",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.removePage",
+      "source": "Remove {{page}} from shortcuts",
+      "translation": "",
+      "placeholders": [
+        "page"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.addPage",
+      "source": "Add {{page}} to shortcuts",
+      "translation": "",
+      "placeholders": [
+        "page"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.contextPages",
+      "source": "Screens linked to a verse, family or session",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.contextHelp",
+      "source": "These screens are listed here but open from their parent page: their content requires a selection or an ongoing session.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.mobileOnly",
+      "source": "Bottom bar customisation is available on mobile. Desktop destinations remain in the sidebar.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.coverSaveError",
+      "source": "Storage is full: your previous cover is preserved.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.coverFileError",
+      "source": "Choose a JPEG, PNG or WebP image smaller than 8 MB.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.coverUnavailable",
+      "source": "Remote image unavailable: showing a local cover.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.localCovers",
+      "source": "Available offline",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.coverNetwork",
+      "source": "Image service unavailable. Try again or choose a local image.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.coverEmpty",
+      "source": "No reusable landscape found. Try English keywords.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination18",
+      "source": "Discover family",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination21",
+      "source": "Family leaderboard",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination27",
+      "source": "Family sync",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination43",
+      "source": "Semantic memory",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination46",
+      "source": "Semantic tree",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination48",
+      "source": "Semantic review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.destination49",
+      "source": "Semantic data",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.previewVerse",
+      "source": "Thy word is a lamp unto my feet, and a light unto my path.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.previewHint",
+      "source": "Text adjustments appear here without leaving this page.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.automaticAccent",
+      "source": "Automatic · theme or image",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.appearanceIntro",
+      "source": "Choose a theme, then adjust your reading. Every change is immediately visible throughout the interface.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.languageHint",
+      "source": "Search for your language or browse a few at a time. This choice does not change your Bible translation.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.galleryHint",
+      "source": "Choose a setting for reading. Background images and readability settings remain independent.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.mission",
+      "source": "Keep Scripture in memory",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.projectCode",
+      "source": "Project source on GitHub",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.privacyLocal",
+      "source": "Your space stays local",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.privacyHint",
+      "source": "This version sends neither usage analytics nor crash reports to a server. There are no pretend consent switches: these services are not offered.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.deleteUnavailable",
+      "source": "Remote account deletion is not offered in this local version. Use the backup and data tools to manage information on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.backup",
+      "source": "Back up and export",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsPolish.themeSaved",
+      "source": "Changes apply immediately.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.passagePosition",
+      "source": "Passage {{current}} of {{total}}",
+      "translation": "",
+      "placeholders": [
+        "current",
+        "total"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.revealLevel",
+      "source": "Reveal level",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.levelHint",
+      "source": "Choose how much each tap reveals. Changing the level restarts the exercise.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.cardFront",
+      "source": "Front · Recall the text",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.cardBack",
+      "source": "Back · Check your recall",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.material",
+      "source": "Material",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.palettes",
+      "source": "Interface palette",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practicePolish.allThemes",
+      "source": "Explore all {{count}} themes",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.reviewEvents_one",
+      "source": "{{count, worldInteger}} recorded review",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.reviewEvents_other",
+      "source": "{{count, worldInteger}} recorded reviews",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.memberEvents_one",
+      "source": "{{count, worldInteger}} member with recorded activity",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.memberEvents_other",
+      "source": "{{count, worldInteger}} members with recorded activity",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.reviewedToday_one",
+      "source": "{{count, worldInteger}} verse reviewed today",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.reviewedToday_other",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.familyCalendarHint",
+      "source": "One dot = one member with recorded activity. Local data.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.familyIntro",
+      "source": "One passage, each at their own pace.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.noChallenge",
+      "source": "A passage to share, a challenge to live together.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.challengeProgress",
+      "source": "{{done}} of {{total}} participants have finished",
+      "translation": "",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.activityHint",
+      "source": "Challenges and reactions are recorded on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.familyStartHint",
+      "source": "Create your family or join your loved ones to share your passages.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.activityEmpty",
+      "source": "Your shared story begins here. Family activity will appear as you take part in challenges.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.activity_challenge-started",
+      "source": "started the challenge",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.activity_level-up",
+      "source": "reached a new level",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "homeDesign.activity_missed",
+      "source": "has not reviewed recently",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.revealTitle",
+      "source": "Reveal the passage",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.revealHint",
+      "source": "Recall the passage. Each press reveals the next part in its original order, keeping verses separate.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.revealProgress",
+      "source": "{{current}} of {{total}} parts revealed",
+      "translation": "",
+      "placeholders": [
+        "current",
+        "total"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.tryMask",
+      "source": "Try masking",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.revealedHint",
+      "source": "The entire passage is now visible. This indicates a complete reading, not a measure of memorization.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.currentVerse",
+      "source": "Verse {{current}} of {{total}} — {{reference}}",
+      "translation": "",
+      "placeholders": [
+        "current",
+        "total",
+        "reference"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.individualRating",
+      "source": "In this exercise, a rating applies only to the displayed verse. Choose another verse to continue the passage.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "rehearsal.ratingSaved",
+      "source": "Your rating was saved for this verse.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "reader.chooseVerseHint",
+      "source": "Reading opens at this verse. A subtle marker will show it briefly, then disappear.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "reader.loadingPassage",
+      "source": "Opening {{book}}, chapter {{chapter}}…",
+      "translation": "",
+      "placeholders": [
+        "book",
+        "chapter"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "reader.chapterReadError",
+      "source": "The text could not be read. Passages already opened remain available.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.progressIntro",
+      "source": "A record of your journey, without speed targets or comparisons with others.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.openCalendar",
+      "source": "View my review calendar",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.homeIntro",
+      "source": "A moment to read, keep and return to Scripture.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.loadError",
+      "source": "Your passages are unavailable",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.localErrorHint",
+      "source": "Local data could not be read. No changes were made. Please try again.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.firstPassageHint",
+      "source": "Choose a Bible passage to begin, at your own pace.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.returnToPassage",
+      "source": "Return to Scripture",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.reviewError",
+      "source": "Your review queue is unavailable",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.reviewIntro",
+      "source": "Return to the passages ready for review, at your own pace.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.plannedReviews",
+      "source": "On your schedule",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.bibleIntro",
+      "source": "Choose a book, then a chapter.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "editorial.bibleUnavailable",
+      "source": "This translation is not available on this device. Choose an available translation.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.passageUnavailable",
+      "source": "This passage is unavailable",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.passageUnavailableHint",
+      "source": "The complete passage could not be read. Try again or return to the Bible to choose another passage.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.noSession",
+      "source": "No session to display",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.noSessionHint",
+      "source": "Open a passage from the Bible to begin a session.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.sessionEndHint",
+      "source": "Take a moment to read this passage again, or return to it in a future session.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.scheduleUnknown",
+      "source": "Check your review queue for passages to revisit.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.reviewInDays_one",
+      "source": "In {{days}} day",
+      "translation": "",
+      "placeholders": [
+        "days"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.reviewInDays_other",
+      "source": "In {{days}} days",
+      "translation": "",
+      "placeholders": [
+        "days"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.reviewInDays",
+      "source": "In {{days}} days",
+      "translation": "",
+      "placeholders": [
+        "days"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.globalStatsHint",
+      "source": "These figures cover all your saved passages, not just the session you have left.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.summaryReadError",
+      "source": "Statistics could not be read. Try again to view your journey.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.ratingSaveError",
+      "source": "Your response could not be saved. The passage is still here: select your rating again to retry.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "practice.sessionPosition",
+      "source": "Position in the session",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.profileNameError",
+      "source": "Enter a name between 2 and 30 characters.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.languageHint",
+      "source": "Choose the interface language. You can change it later in settings.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.searchLanguageExample",
+      "source": "Français, English, العربية…",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.languageError",
+      "source": "The language could not be applied. Please try again.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.noLanguage",
+      "source": "No language found. Try its name or language code.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.welcomeKicker",
+      "source": "A space for Scripture",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.welcomeDescription",
+      "source": "Find the passages that accompany you and learn to keep them in memory, at your own pace.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.welcomeRead",
+      "source": "Read a passage in context.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.welcomeKeep",
+      "source": "Learn it a few words at a time.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.welcomeReturn",
+      "source": "Return to it through review.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.localNotice",
+      "source": "Your space is kept on this device. Sign-in currently uses a local identity, without cloud sync.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.returning",
+      "source": "I already have a space · Sign in",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.profileDescription",
+      "source": "A name to recognise your personal space. No public profile to curate.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.profileNameHint",
+      "source": "Between 2 and 30 characters. A first name or nickname is enough.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.adjustLater",
+      "source": "Language, appearance and pace remain available in settings.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.readyDescription",
+      "source": "You can now choose a passage and begin at your own pace.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.bibleHint",
+      "source": "Begin with a translation whose text is available on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.noBible",
+      "source": "No translation is bundled on this device. An available translation is needed to continue.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.bibleLater",
+      "source": "The interface language and Bible language are separate choices. You can change translations later.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.otherBibles",
+      "source": "About other translations",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.unavailableBibles",
+      "source": "These translations are listed in the catalogue, but their text is not bundled here. They cannot be selected to begin.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.rhythmHint",
+      "source": "Choose a number of verses per session. This is a guide, not a score or a daily obligation.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.reminderHint",
+      "source": "A reminder, only if you want one. You can continue without enabling notifications.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.reminderEnableHint",
+      "source": "Enable reminders above to choose a frequency and time.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.fsrsTitle",
+      "source": "Return at the right time",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.fsrsDescription",
+      "source": "Spaced reviews help you revisit a passage after an interval adapted to your responses.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "setup.fsrsBody",
+      "source": "After each review, indicate how easily you recalled the passage. VersyFlow uses this response to schedule your next review. This is a learning aid, not a measure of your faith.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.benefit1Desc",
+      "source": "Review each verse just before you forget it: maximum retention for minimal effort.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.benefit2Desc",
+      "source": "No time wasted on what you already know. Focus on what still needs your attention.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.benefit3Title",
+      "source": "Backed by research",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.benefit3Desc",
+      "source": "Built on advanced cognitive research (Free Spaced Repetition Scheduler).",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.welcomeTitle",
+      "source": "Memorise the Word, at your own pace",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.welcomeSubtitle",
+      "source": "Anchored verses, spaced review and tracked progress — nothing around the text.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.slide1VerseRef",
+      "source": "Psalm 119:105 · KJV",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.selectLanguageHint",
+      "source": "This language will be used for the interface and will filter suggested Bible translations.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.optimalRetention",
+      "source": "Optimal FSRS retention",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboarding.naturalForgetting",
+      "source": "Natural forgetting without review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.firstVerseHint",
+      "source": "Pick a passage: it becomes your verse of the day, in the translation you chose.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.streakUnavailable",
+      "source": "Streak unavailable",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.streakWeekLabel",
+      "source": "Streak over the last seven days, in universal time",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.noRecentVerses",
+      "source": "No verse memorised yet",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.notesDesc",
+      "source": "Semantic memory",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.weekAria",
+      "source": "Streak over the last seven days in universal time",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.noMemorizedYet",
+      "source": "No memorized verse yet",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "home.streakKeepGoing",
+      "source": "keep going at your own pace",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.leaveFocus",
+      "source": "Leave focus mode",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.enterFocus",
+      "source": "Read without distractions",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.firstSelectedVerse",
+      "source": "First verse of the selection",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.chapterNotInTranslation",
+      "source": "This chapter is not present in this translation.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.translationNotShipped",
+      "source": "This translation is not bundled with the app.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.highlightColors.accent",
+      "source": "Theme accent",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.bookCount",
+      "source": "{count} book{plural}",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "bible.noResults",
+      "source": "No results for",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "session.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "",
+      "placeholders": [
+        "seconds"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "session.noFlashcards",
+      "source": "No cards to review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "session.noFlashcardsHint",
+      "source": "Cards fill up with the verses you memorise on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "session.cardsUnavailable",
+      "source": "Cards unavailable right now",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "session.cardsUnavailableHint",
+      "source": "Verses could not be read on this device. Nothing was erased.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "review.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "",
+      "placeholders": [
+        "seconds"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "review.summaryUnavailable",
+      "source": "Summary unavailable right now",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "review.summaryUnavailableHint",
+      "source": "Statistics could not be read. Your session is still recorded.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "progress.unavailableHint",
+      "source": "Try again later to see your progress.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "progress.noComparison",
+      "source": "No comparison available",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "progress.masteryExplanation",
+      "source": "Mastered verses out of all memorized verses",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "progress.avgReview",
+      "source": "Average time per review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.bgNoneHint",
+      "source": "The theme background, with no image or gradient.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.bgImageHint",
+      "source": "The theme gallery background, with an accent drawn from the image.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.themePreset",
+      "source": "Colour preset",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.themePresetHint",
+      "source": "Official palette applied across the whole interface.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.deleteAccountHint",
+      "source": "Deleting the account requires a connected session: it is not possible offline from this device, so that unsynced data is never deleted.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.scope",
+      "source": "Export the memorized passages for this local account, including their saved progress. Notes, settings and detailed review history are not included.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.localOnly",
+      "source": "Automatic backups and cloud sync are not available. Export a file manually and keep a copy in a safe place. Signing in does not enable cloud storage.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.preview",
+      "source": "{{count}} passage(s) validated in this file.",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.preserve",
+      "source": "Only missing passages will be added to the current account. Existing passages and their progress will not be replaced. An interrupted import can be resumed by selecting the same file again.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.result",
+      "source": "{{count}} passage(s) added · {{skipped}} already present or duplicated.",
+      "translation": "",
+      "placeholders": [
+        "count",
+        "skipped"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.partial",
+      "source": "Import stopped: {{count}} passage(s) added, {{skipped}} skipped. Existing progress was not replaced. Select the file again to resume.",
+      "translation": "",
+      "placeholders": [
+        "count",
+        "skipped"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.accountRequired",
+      "source": "Sign in to a local account to export or import passages.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.invalidFile",
+      "source": "Invalid or unsupported backup. Use a VersyFlow version 1 file or a legacy record array, no larger than 10 MB. Nothing was imported.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.cloud",
+      "source": "Cloud sync",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.exported",
+      "source": "{{count}} verse(s) exported",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.backupScreen.exportFailed",
+      "source": "Export is not possible right now",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.appIconSeasonal",
+      "source": "Free seasonal edition",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.iconFamilies.playful",
+      "source": "Pop, 3D & Mascot",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.iconFamilies.engraved",
+      "source": "Carved in Creation",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.iconFamilies.atelier",
+      "source": "Atelier, Stone & Couture",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.iconFamilies.cosmos",
+      "source": "Cosmos, Moon & Stained Glass",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.iconFamilies.sanctuary",
+      "source": "Treasures, Wax Seal & Arcade",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.iconFamilies.illustrated",
+      "source": "Illustrated Worlds & 3D Paper",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.reducedTransparencyHint",
+      "source": "Opaque surfaces, no glass effect.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.devPanel",
+      "source": "Test panel (mock, local data)",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.semanticTree",
+      "source": "Semantic tree & modes",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.navigationSettings",
+      "source": "Visible pages & menu",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.navigationHint",
+      "source": "Choose which pages are visible in the bottom navigation bar. Hiding a page does not remove its feature.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.navigationMenu",
+      "source": "Menu pages (hamburger)",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.testNotification",
+      "source": "Test a local notification",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.notificationPushHint",
+      "source": "Enables push reminders on this device (no server) using the times above.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.remindersDemoNote",
+      "source": "Demo mode: reminders are saved on this device only, no notification is actually scheduled.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.verseBar.tagTo",
+      "source": "Tag this verse with a concept",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.verseBar.tagPlaceholder",
+      "source": "e.g. faith, forgiveness, Eternal…",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.verseBar.tagHint",
+      "source": "Added immediately to your semantic tree",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.verseBar.tagSaved",
+      "source": "Tagged — concept added to your semantic tree",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.activitiesSection",
+      "source": "Activities & Personal Data",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.dataRow",
+      "source": "My activities, tags & highlights",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.dataHighlightsCount",
+      "source": "{count} highlighted verse{plural}",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.dataSemanticTags",
+      "source": "My semantic tags",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.navMenuToggleHint",
+      "source": "Choose which hamburger menu pages stay visible.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.remindersOffHint",
+      "source": "Reminders stay off: no notification will be sent on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.translationNotInBuild",
+      "source": "This version is not included in this build: it cannot be downloaded.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.translationNotInBuildHint",
+      "source": "This version is not included in this build.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settings.probeFailed",
+      "source": "The “on device / to download” status could not be determined. Translations included in this build remain usable.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "comparison.autoLanguage",
+      "source": "Active version language",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "family.localAnswersHint",
+      "source": "In local mode, session answers stay here: there is no remote server to send them to.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "family.emptyMembersHint",
+      "source": "Invite the first person: the streak and the leaderboard fill up from their first review.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "family.generateFailed",
+      "source": "The code could not be created. Try again in a moment.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "semantic.translationUnavailable",
+      "source": "This translation is not shipped on this device; semantic cues are still shown.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "semantic.textsUnavailable",
+      "source": "Verse text is not shipped on this device; only references are shown.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.autoFlipIn",
+      "source": "Auto-flip in {{seconds}}s",
+      "translation": "",
+      "placeholders": [
+        "seconds"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.maskMode",
+      "source": "Masking mode",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.maskLevel",
+      "source": "Masking level",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.manualMaskHint",
+      "source": "Tap a word to mask or unmask it.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.manualHint",
+      "source": "Tap a visible word to mask it.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.typeHint",
+      "source": "Type in the blanks: memory speaks, not the text.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.decreaseMask",
+      "source": "Mask fewer words",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.increaseMask",
+      "source": "Mask more words",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.maskThisWord",
+      "source": "Mask this word",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.maskedWordInput",
+      "source": "Masked word {{index}}",
+      "translation": "",
+      "placeholders": [
+        "index"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.cardsRecallVerse",
+      "source": "Recall the verse from memory",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.flipBack",
+      "source": "Back to the reference",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.referenceFromMemory",
+      "source": "THE REFERENCE, FROM MEMORY",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.referencePlaceholder",
+      "source": "Book chapter:verse",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "workspace.referenceExpected",
+      "source": "Expected reference: {{reference}}",
+      "translation": "",
+      "placeholders": [
+        "reference"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "notifications.unavailable",
+      "source": "Notifications unavailable right now",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "profile.avatarHint",
+      "source": "Without a photo, an illustration is chosen automatically from your name.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "profile.sloganPlaceholder",
+      "source": "e.g. “Sharp mind, strong faith”",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "profile.sloganHint",
+      "source": "Optional — shown under your name on your profile (60 characters max).",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "profile.harmonizedCover",
+      "source": "Local harmonized cover",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "profile.defaultSlogan",
+      "source": "A verse meditated daily takes lasting root.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "profile.localPrivacyNote",
+      "source": "Your profile photo is stored on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "mastery.loading",
+      "source": "Loading mastery…",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "mastery.noneYet",
+      "source": "No verse worked on yet",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "mastery.noneYetHint",
+      "source": "Start a memorization session: mastery appears after the first one.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "mastery.unavailable",
+      "source": "Mastery unavailable right now",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "mastery.unavailableHint",
+      "source": "Levels could not be read. Nothing was erased.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "collections.favoritesUnavailable",
+      "source": "Your favorites could not be read. Your data is intact.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "achievements.noneYetHint",
+      "source": "Memorize a first verse: achievements unlock as you review.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "achievements.unavailable",
+      "source": "Achievements unavailable right now",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "achievements.unavailableHint",
+      "source": "Your progress could not be read on this device. Nothing is lost.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.revealFromMemory",
+      "source": "Recall the verse word by word, without reading it.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodProgressive",
+      "source": "Progressive masking",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodProgressiveDesc",
+      "source": "Words disappear one by one, from the last to the first.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodIncremental",
+      "source": "Incremental reveal",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodIncrementalDesc",
+      "source": "The verse comes back in small groups of words.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodRecall",
+      "source": "Active recall",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodRecallDesc",
+      "source": "Recite from memory, then check.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodWritingDesc",
+      "source": "Write the verse, word by word, and see the gaps.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodSmart",
+      "source": "Adaptive masking",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.methodSmartDesc",
+      "source": "Harder words stay hidden longer.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "history.chronologicalSubtitle",
+      "source": "Timeline and full list",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "history.emptyDesc",
+      "source": "Your review sessions will appear here chronologically after your first review.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "history.avgStability",
+      "source": "Avg. stability",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "history.legacyNotice",
+      "source": "Last known review ({{count}} total) — earlier sessions are not reconstructed.",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "history.unavailable",
+      "source": "History unavailable right now",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "history.unavailableDesc",
+      "source": "Reviews could not be read on this device. Nothing was erased.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.conceptMissing",
+      "source": "This concept was not found",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.communityMissing",
+      "source": "This community was not found",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.readError",
+      "source": "This content could not be read",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.readErrorHint",
+      "source": "No data was deleted. Try again to read your local content.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.semanticIntro",
+      "source": "Explore the ideas connecting your passages. Your own concepts stay separate from the references included with the app.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.collectionsIntro",
+      "source": "Gather passages by theme. Your collections are stored on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.collectionNameError",
+      "source": "Enter a name between 1 and 60 characters.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.collectionDuplicate",
+      "source": "A collection already has this name.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.collectionSaveError",
+      "source": "The collection could not be saved. Your name is still here: try again.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.collectionNameHint",
+      "source": "Up to 60 characters. Choose an easy-to-find name.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.freeRecallHint",
+      "source": "Free practice to recall your passages. This view does not change your mastery level or review schedule.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.freeRecallEnd",
+      "source": "You have gone through your passages. Find scheduled reviews in your queue.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.recallBeforeReveal",
+      "source": "Take a moment to recall the passage, then show the text to compare with the original.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.rateAfterReveal",
+      "source": "After showing the text, rate your recall.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.saveError",
+      "source": "Your space could not be saved. Please try again.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.shareDesc",
+      "source": "Invitations and group learning are still in development.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.demoBible",
+      "source": "In the local demo, only the bundled Louis Segond translation is available on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.demoNotice",
+      "source": "Local demo: use fictional credentials, not a personal password. This account will not be synced.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.welcomeKicker",
+      "source": "A journey of faith, one verse at a time.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.welcomeLabel",
+      "source": "WELCOME HOME",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.welcomeTitle",
+      "source": "Keep the Word close to your heart.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.welcomeMessage",
+      "source": "Resist the devil with the Word. Preserve an eternal legacy.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.welcomeDesc",
+      "source": "Memorize Scripture, grow at your own pace and pass on what matters, together.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.signInDesc",
+      "source": "Sign in to return to your space.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.signUpDesc",
+      "source": "Create an account to prepare your personal space.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.alreadyAccount",
+      "source": "Already have an account? Sign in",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.confirmEmail",
+      "source": "Check your email to confirm your account, then sign in.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.introTitle",
+      "source": "A journey that begins with you",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.introDesc",
+      "source": "Discover how VersyFlow supports you, then create a space that feels like yours.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.visualCaption",
+      "source": "The Word accompanies you every day.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.bibleTitle",
+      "source": "The Bible, close at hand",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.bibleDesc",
+      "source": "Explore the books and find the passages that accompany you.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.memorizeTitle",
+      "source": "Keep the Word in your heart",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.memorizeDesc",
+      "source": "Choose your verses and move at your own pace, one session at a time.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.reviewTitle",
+      "source": "Review at the right time",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.reviewDesc",
+      "source": "Spaced repetition and FSRS adapt reviews to your progress.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.familyDesc",
+      "source": "Explore the Family demo and imagine memorizing with loved ones. Real invitations are still being finalized.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.progressTitle",
+      "source": "Every step matters",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.progressDesc",
+      "source": "Follow your progress and see how far you have come.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.personalizeTitle",
+      "source": "A space that feels like you",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.personalizeDesc",
+      "source": "Personalize your profile and the colors of your space.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.profileDesc",
+      "source": "Choose a name and your illustration appears automatically.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.successTitle",
+      "source": "Congratulations, you have taken a big step!",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "onboardingJourney.successDesc",
+      "source": "Your space is ready. The next part of your journey starts now.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "errorBoundary.message",
+      "source": "This page could not be displayed. Please try again.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "reminders.notificationBody",
+      "source": "Time to review! Open VersyFlow to continue.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "reminders.weeklySavedWeb",
+      "source": "On Web browsers, your schedule is saved locally; background notifications require the mobile app.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryDisclaimer",
+      "source": "Recall probability estimated by FSRS, not a measured result. Recorded reviews reset the curve using their calculated stability; a lapse may reduce stability.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryEmpty",
+      "source": "Your curve will appear after the first saved review. No fictional curve is added.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryNow",
+      "source": "Estimated recall today",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryFuture",
+      "source": "In 14 days, without another review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryPlot",
+      "source": "Estimated recall from 0 to 100%, with recorded reviews and a 14-day projection.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryHistory",
+      "source": "Estimate based on your reviews",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryProjection",
+      "source": "Projection without another review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryBaseline",
+      "source": "No review since the first known point",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.memoryScope",
+      "source": "Visible history: up to 30 days. The dotted reference preserves the stability of the first known point; it is neither a measurement nor a guaranteed gain. Without logs, only the latest saved state is projected.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.activeDaysHint",
+      "source": "{{active}} days out of {{days}}",
+      "translation": "",
+      "placeholders": [
+        "active",
+        "days"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.areaSummary",
+      "source": "Peak of {{peak}} reviews in a day.",
+      "translation": "",
+      "placeholders": [
+        "peak"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.booksSubtitle",
+      "source": "Your top six books",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.booksSummary",
+      "source": "Books ranked by number of memorised verses.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.booksTitle",
+      "source": "Most practised books",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.cardConsistencyHint",
+      "source": "{{active}} active days out of {{days}}",
+      "translation": "",
+      "placeholders": [
+        "active",
+        "days"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.cardEaseHint",
+      "source": "Reviews rated “good” or “easy”",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.cardMasteryHint",
+      "source": "{{mastered}} / {{total}} verses",
+      "translation": "",
+      "placeholders": [
+        "mastered",
+        "total"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.cardMoreThanYesterday",
+      "source": "+{{count}} vs yesterday",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.cardWeekDown",
+      "source": "−{{count}} % vs last week",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.cardWeekUp",
+      "source": "+{{count}} % vs last week",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.gaugeSubtitle",
+      "source": "Share of days with at least one review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.gaugeSummary",
+      "source": "{{pct}} % active days.",
+      "translation": "",
+      "placeholders": [
+        "pct"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.gaugeTitle",
+      "source": "Consistency over 30 days",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "translation": "",
+      "placeholders": [
+        "total",
+        "max"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.heatmapTitle",
+      "source": "Review consistency",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.mixSubtitle",
+      "source": "Split of the four FSRS ratings",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.mixSummary",
+      "source": "{{easy}} easy, {{good}} good, {{hard}} hard, {{again}} again.",
+      "translation": "",
+      "placeholders": [
+        "easy",
+        "good",
+        "hard",
+        "again"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.noReviewsHint",
+      "source": "Your cells will fill from the first session.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.noVerses",
+      "source": "No verses memorised",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.peakDay",
+      "source": "single-day record",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.radarSubtitle",
+      "source": "Six dimensions, normalised",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.radarSummary",
+      "source": "Balance profile across consistency, volume, mastery, streak, ease and breadth.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.stabilityTitle",
+      "source": "Average stability per period",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.statusSubtitle",
+      "source": "{{count}} verses in library",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.statusSummary",
+      "source": "{{mastered}} mastered, {{learning}} in progress, {{fresh}} new.",
+      "translation": "",
+      "placeholders": [
+        "mastered",
+        "learning",
+        "fresh"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.streakSummary",
+      "source": "Matrix of active days across the analysed window.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.streakTitle",
+      "source": "Streak consistency",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.weekdaySubtitle",
+      "source": "Where your practice concentrates",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyName",
+      "source": "Horizon family",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyMembers",
+      "source": "Fictional members",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyReviews",
+      "source": "{{count}} simulated reviews",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyReviews_one",
+      "source": "{{count}} simulated review",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyReviews_other",
+      "source": "{{count}} simulated reviews",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyChallengeStarted",
+      "source": "Fictional challenge in progress",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyChallengeReady",
+      "source": "Ready to memorize together?",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.familyStartChallenge",
+      "source": "Start fictional challenge",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.exitLongPreview",
+      "source": "Back to demo session",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.notice",
+      "source": "Sample data for this screen only. Your real data is not changed.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.isolationUnavailable",
+      "source": "Storage isolation is unavailable; the demo must not start.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.badgeAria",
+      "source": "Demo mode: fictional data, isolated from your real data. Open the demo panel.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.activeTitle",
+      "source": "You are in demo mode",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.inactiveTitle",
+      "source": "You are on your real data",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.activeBody",
+      "source": "Demo in progress: some data is fictional and stored separately. Full isolation across all journeys remains unverified; avoid using personal data while testing.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.inactiveBody",
+      "source": "The demo is off. Returning to live mode activates configured real services and data.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.statVerses",
+      "source": "Fictional verses",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.statReviews",
+      "source": "Fictional reviews",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.statFamilies",
+      "source": "Fictional families",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.lifetime",
+      "source": "Demo data stays in this browser until “Reset demo” or until you clear storage.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.limits",
+      "source": "Notifications are not scheduled in demo mode and the test collector is disabled; sync is inactive. Isolation of other journeys has not yet been fully verified.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.exitHint",
+      "source": "Leaving the demo reloads the app on your real data. To come back: open /settings/data and choose “View demo”, or add ?data=mock to the address.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.cleared_one",
+      "source": "{{count}} demo key cleared, database re-seeded.",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.cleared_other",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.intro",
+      "source": "Choose days and times for each activity. This schedule is separate from the daily reminders above.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.review",
+      "source": "Active recall",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.native",
+      "source": "Schedule saved and sent to your device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.web",
+      "source": "Schedule saved. Background notifications are not scheduled in the browser.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.demo",
+      "source": "Demo: fictional schedule saved; no notifications scheduled or cancelled.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.error",
+      "source": "Could not schedule reminders. Check permissions and try again.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.reviewBody",
+      "source": "Take a moment to review the verses you are learning.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "reviewCalendar.empty",
+      "source": "No activity recorded on this day.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "reviewCalendar.legacyReview",
+      "source": "Last known review ({{count}} total)",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassHint",
+      "source": "Adjust blur, transparency and the veil. The preview uses the home screen surfaces. On a photo, cards keep at least 80% opacity: that is the measured threshold for secondary text to stay readable (AA 4.5:1).",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassNeedsImage",
+      "source": "These settings are saved and will apply when you choose a background image.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassPresets",
+      "source": "Glass presets",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassAccessible",
+      "source": "Accessibility preferences make surfaces opaque. Your settings remain saved.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassBlur",
+      "source": "Glass blur",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassAlpha",
+      "source": "Glass opacity",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassPreview",
+      "source": "Reading surface preview",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewText",
+      "source": "The text stays in the foreground.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewBackground",
+      "source": "The background shows through the card.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.uiFontHint",
+      "source": "Choose the font for interface elements.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.readingFontHint",
+      "source": "Choose the font for Bible passages.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.psalmText",
+      "source": "The Lord is my shepherd; I shall not want.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.psalmRef",
+      "source": "Psalm 23:1 · King James Version",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.fontLoadError",
+      "source": "Some fonts are unavailable; a fallback font is shown.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.legacySize",
+      "source": "Your saved size is preserved; the slider offers 14 to 22 px.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.accent",
+      "source": "Accent",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.accentHint",
+      "source": "One accent for buttons, active items, progress, switches and the veil.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.imageAccentHint",
+      "source": "Choose an image to extract its accent; otherwise the theme accent remains active.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.currentGradient",
+      "source": "Current gradient",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-victoire-croix",
+      "source": "Victory at the Cross",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-tombeau-ouvert",
+      "source": "Empty Tomb at Dawn",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-bon-berger",
+      "source": "The Good Shepherd",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-gethsemane",
+      "source": "Garden of Gethsemane",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-mer-galilee",
+      "source": "Peace on Galilee",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cathedrale-lumiere",
+      "source": "Nave of Light",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-vitrail-grace",
+      "source": "Rose Window & Stained Glass",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-colline",
+      "source": "Hillside Chapel",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-cotiere",
+      "source": "Chapel by the Sea",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-maison-paisible",
+      "source": "Peaceful Dwelling",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-sanctuaire-bois",
+      "source": "Quiet Sanctuary",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-arche-jerusalem",
+      "source": "Stones of Jerusalem",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsHub.analyticsHint",
+      "source": "Charts and retention",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsHub.progressHint",
+      "source": "In progress and due for review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "settingsHub.privacyHint",
+      "source": "Telemetry and data",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.localTieNote",
+      "source": "Same score: ties are sorted by completed challenges, started challenges, then name. {{name}} appears first.",
+      "translation": "",
+      "placeholders": [
+        "name"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.pointsPartial",
+      "source": "Partial total: only challenges are available. Memorization records are loading or could not be read.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.calculatedScale",
+      "source": "Local calculation scale",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengeContributions",
+      "source": "Challenge contributions",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.pointsCalculationScope",
+      "source": "This total adds local records for the active profile (10 points per verse in progress, or 30 if mastered) and challenge scores for the selected family. Reviews and streak days are not counted here; no daily cap is applied to this total.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.pointsScopeUnavailable",
+      "source": "Calculation unavailable: sign in and select a profile and family. Loading or a read error can also make data temporarily unavailable.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.localChallengeScores",
+      "source": "Local ranking · calculated points",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.formRequirements",
+      "source": "Choose a title, a positive whole-number target and at least one loaded participant. Missing profiles or identical names cannot be selected. This challenge stays local; no remote badge is awarded.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.sessionFormRequirements",
+      "source": "Choose a passage and at least one loaded participant. Missing profiles or identical names cannot be selected. The mode is a label for a local self-reported session, not a remote exercise.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.localParticipantState",
+      "source": "Participant recorded locally",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.summaryLocalScoring",
+      "source": "These answers are reported locally. They do not award FSRS points, team bonuses or badges.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.localSessionActions",
+      "source": "Local self-report: each answer adds one card seen. Only an active participant can answer; a finished session cannot be changed.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengeActionHint",
+      "source": "Only participants can advance. The challenge can be completed once every participant reaches the target.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalCount",
+      "source": "{{count}} answers on this device",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalHint",
+      "source": "Local mode · answers stay on this device, like the family sessions.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.sessionLivePendingHint",
+      "source": "They are saved on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.activityFeed",
+      "source": "Family feed",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengesDone",
+      "source": "{{count}} challenge(s) completed",
+      "translation": "",
+      "placeholders": [
+        "count"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.emptyHistoryTitle",
+      "source": "No scored challenge yet",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.pointsProgress",
+      "source": "Progress to the next tier",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.pointsToNext",
+      "source": "{{points}} points to the next tier.",
+      "translation": "",
+      "placeholders": [
+        "points"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noParticipantsHint",
+      "source": "This session’s points appear as soon as a member finishes their part.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.youMemorizeAs",
+      "source": "You are memorising as",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.familyStreak",
+      "source": "Family streak",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.todayRatio",
+      "source": "{{done}} of {{total}} members reviewed today",
+      "translation": "",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.weeklyLeaderboard",
+      "source": "This week’s leaderboard",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.hubMeasured",
+      "source": "Streak, today’s participation and the leaderboard are computed on this device from the activity feed and local challenges. Anything not measured yet shows a dash.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.semanticTree",
+      "source": "Semantic tree",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noLocalProfileDesc",
+      "source": "Create a profile to memorise: it stays on this device and can join the family.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.selectorHint",
+      "source": "A profile can only be switched if it exists on this device: each person’s memorisation stays local. Other members open read-only.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.aliasHint",
+      "source": "Write whatever role you want: it shows under your first name.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.aliasPlaceholder",
+      "source": "Keeper of Psalm 23",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.bonusEach",
+      "source": "Bonus for everyone: +{{points}} pts",
+      "translation": "",
+      "placeholders": [
+        "points"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengeNotFoundDesc",
+      "source": "It may have been removed along with this device’s family data.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengeTitlePlaceholder",
+      "source": "Psalm 23 in 14 days",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.challengesHint",
+      "source": "Challenge progress is saved on this device; it is not synchronized with other devices.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.connectedCount",
+      "source": "{{connected}} of {{total}} online",
+      "translation": "",
+      "placeholders": [
+        "connected",
+        "total"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.dailyCap",
+      "source": "Daily cap of {{cap}} points keeps it fair for everyone.",
+      "translation": "",
+      "placeholders": [
+        "cap"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.devicesHonest",
+      "source": "Only one device is known today. Other devices will appear once multi-device sync is wired: it is not simulated here.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.emptyHistory",
+      "source": "No challenge points yet. Verse points add up from your very first memorisation.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.kindPassageDesc",
+      "source": "Everyone memorises the same passage",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "",
+      "placeholders": [
+        "name"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.leaderSource",
+      "source": "Local leaderboard: it adds up challenge points for this family on this device. Members’ reviews are not yet compared across devices.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.leaveFamilyHint",
+      "source": "Leaving removes your membership on this device. Other members and their data are not deleted.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.liveHint",
+      "source": "Snapshot shared · your answers are in the last upload to the local collector.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.memberNotFound",
+      "source": "This member is no longer part of the active family (or their profile is no longer readable).",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.nameRequired",
+      "source": "Give your family a name to continue.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noActivityDesc",
+      "source": "Start a challenge or a session: what each member does will show up here.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noChallengeForMember",
+      "source": "This member is not taking part in any running challenge.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noChallengesDesc",
+      "source": "Create a challenge and track the progress saved on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noCognitiveData",
+      "source": "Detailed review data is only shown to the owner and admins, and only once review sync is active. A dash means “not measured yet”, not “zero”.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noFamilySelected",
+      "source": "No active family: pick one or create one.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noFamilySelectedBody",
+      "source": "Create a family or join one to set its reminders, points and privacy.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noFamilyYet",
+      "source": "No active family: your profile already exists and will attach to the next family you create or join.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noMembersDesc",
+      "source": "Invite a member to see family participants. This ranking uses only challenges saved on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noMembersYet",
+      "source": "No members loaded: invite the family first.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.noParticipants",
+      "source": "No participant recorded for this session.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.passagePlaceholder",
+      "source": "Psalms 23:1-6",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.pointsUnavailable",
+      "source": "No active memorisation profile: points cannot be calculated on this device yet.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.presentationSub",
+      "source": "Everyone keeps their own pace, the family keeps the course.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.previewHint",
+      "source": "This is how your family will appear.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.privacyNote",
+      "source": "Only memorisation results are shared (cards known). Free-text answers never leave the device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.reactionsNote",
+      "source": "Preset reactions only, no free text: nobody can write something hurtful in the feed.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.resultsProvisional",
+      "source": "Challenge in progress: the score is 50 × progress / target, rounded and capped at 25 points. Once the challenge is closed, each participant counts for 50 points in this local ranking.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.sessionHint",
+      "source": "Everyone memorises on their own device. Answers stay here: there is no remote server to send them to.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.sessionNotFoundDesc",
+      "source": "Prepare a session to find it here. Sessions are kept on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.showScoresHint",
+      "source": "Otherwise only the rank is visible (not the points).",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.summaryScoring",
+      "source": "Each card you knew is worth 5 points; the team bonus (+{{bonus}}) goes to everyone once the session ends together.",
+      "translation": "",
+      "placeholders": [
+        "bonus"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.teamBadgeEarned",
+      "source": "Team badge unlocked for this session.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.tieNote",
+      "source": "Tie broken by consistency: {{name}} leads.",
+      "translation": "",
+      "placeholders": [
+        "name"
+      ],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.activityStarted",
+      "source": "started the challenge",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.activityLevelUp",
+      "source": "reached a new level",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "familyPlus.activityMissed",
+      "source": "has not reviewed recently",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.attachUnavailable",
+      "source": "Attaching two concepts to each other is not possible yet: the repository exposes no concept → concept relation write. The button is therefore not shown, rather than shown with no effect.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.baseConceptsTitle",
+      "source": "Concepts from the base",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.baseEmpty",
+      "source": "The semantic base is not installed on this device: there is nothing to match against for now.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.conceptLanguages",
+      "source": "Concept languages",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.conceptNotFound",
+      "source": "Concept not found",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.dataEmpty",
+      "source": "No semantic data installed on this device: the tree is empty, and the screen does not pretend otherwise.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.dataMeasured",
+      "source": "These figures are read from the local SQLite base when the screen opens. No version number is shown: the base does not expose one.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.dataTitle",
+      "source": "Semantic data",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.downloadHint",
+      "source": "Downloading an extra language is not offered here: no language dataset is wired to this screen.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.keepAsPersonal",
+      "source": "Keep as a personal concept",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.multiTagHint",
+      "source": "A verse can have several tags. Base concepts (Love, Forgiveness…) ship with the app; your personal tags add to them.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noAutoMerge",
+      "source": "No automatic matching: you choose.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noBaseConcepts",
+      "source": "The semantic base is not installed on this device yet: type a concept name to create your own.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noProvenance",
+      "source": "The base provides no provenance for this node.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noRelations",
+      "source": "This tag has no branch yet: add other concepts to the same verse to link it.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noSuggestionsDesc",
+      "source": "Suggestions come from the local semantic base. Until it is installed, your own tags remain the only source.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noTagsDesc",
+      "source": "A tag links a verse to a concept: “Love”, “Prayer”, whatever you want to remember. It becomes a branch of your tree.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.noVersesInBranch",
+      "source": "No verse attached to this tag yet.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.offlineNote",
+      "source": "The semantic base is local: it works offline and makes no network call when it opens.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.orderWeakestFirst",
+      "source": "Order: weakest first. A verse that is not memorised comes before all others.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.searchConcept",
+      "source": "Search or create a concept",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.sourcesNote",
+      "source": "These are the sources the domain can trace (per-concept provenance). Detailed credits (licences, URLs) live in the provenance manifest shipped with the datasets.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.sourcesTitle",
+      "source": "Sources declared by the domain",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.subtitle",
+      "source": "Semantic trees",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.suggestionsSource",
+      "source": "Suggestions computed from the base and your tags — no hand-written list.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.suggestionsSub",
+      "source": "Next branches to explore",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.treeNotGraph",
+      "source": "Rendered as readable branches rather than a free canvas: the repository does not embed React Flow, and a hierarchy is easier to read with a keyboard and a screen reader.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "tree.masteryUnavailable",
+      "source": "Mastery levels could not be read for this passage.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "notes.emptyDesc",
+      "source": "A note is added from the verse reader: it stays private on this device.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "notes.noDates",
+      "source": "The creation date is not stored in the current format: it will appear once notes have their own entity. No date is shown meanwhile.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "notes.unavailableDesc",
+      "source": "The notebook could not be read on this device. Your notes are not deleted.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    }
+  ]
+}

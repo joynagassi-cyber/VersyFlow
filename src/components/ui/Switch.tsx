@@ -50,7 +50,7 @@ export const Switch = React.memo(function Switch({
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        'relative -my-2 inline-flex h-10 w-12 shrink-0 items-center justify-center rounded-full',
+        'touch-target relative inline-flex min-h-12 h-10 w-12 shrink-0 items-center justify-center rounded-full',
         disabled && 'opacity-45',
         className,
       )}

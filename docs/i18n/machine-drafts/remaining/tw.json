@@ -1,0 +1,10 @@
+{
+  "locale": "tw",
+  "nativeName": "Twi",
+  "direction": "ltr",
+  "sourceLocale": "en",
+  "namespace": null,
+  "instructions": "Translate meaning and action, preserve {{placeholders}}, review plural families together. An empty translation is pending, never a completed English fallback. Native linguistic review and in-context QA are required before approval. This export does not modify app resources.",
+  "count": 0,
+  "entries": []
+}

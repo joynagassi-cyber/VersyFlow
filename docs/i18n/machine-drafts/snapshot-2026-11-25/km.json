@@ -1,0 +1,897 @@
+{
+  "locale": "km",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.destination34",
+      "source": "Languages",
+      "translation": "ភាសា",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination37",
+      "source": "Privacy",
+      "translation": "ភាពឯកជន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "កាតាឡុកប្រធានបទ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination48",
+      "source": "Semantic review",
+      "translation": "ការពិនិត្យឡើងវិញតាមន័យវិទ្យា",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "ទំនុកដំកើង ១១៩:១០៥",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_phrase",
+      "source": "By phrase",
+      "translation": "តាមឃ្លា",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.searchThemes",
+      "source": "Find a theme",
+      "translation": "ស្វែងរកប្រធានបទ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.memberEvents_other",
+      "source": "{{count, worldInteger}} members with recorded activity",
+      "translation": "សមាជិក {{count, worldInteger}} ដែលមានសកម្មភាពដែលបានកត់ត្រាទុក",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity",
+      "source": "Activity",
+      "translation": "សកម្មភាព",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.challenge",
+      "source": "Current challenge",
+      "translation": "បញ្ហាប្រឈមបច្ចុប្បន្ន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "បានផ្ញើការលើកទឹកចិត្ត",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "កន្លែងសម្រាប់គ្រួសាររបស់អ្នក",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.currentVerse",
+      "source": "Verse {{current}} of {{total}} — {{reference}}",
+      "translation": "ខ {{current}} នៃ {{total}} — {{reference}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.resumeReview",
+      "source": "Resume my review",
+      "translation": "បន្តការវាយតម្លៃរបស់ខ្ញុំ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "អត្ថបទទាំងមូលត្រូវតែផ្ទុក មុនពេលអ្នកអាចចាប់ផ្តើមបាន។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileNameError",
+      "source": "Enter a name between 2 and 30 characters.",
+      "translation": "បញ្ចូលឈ្មោះដែលមានចន្លោះពី 2 ទៅ 30 តួអក្សរ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.step",
+      "source": "Step {{current}} of {{total}}",
+      "translation": "ជំហាន {{current}} នៃ {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "ភាសាដែលបានជ្រើសរើស៖",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.previousPage",
+      "source": "Previous",
+      "translation": "មុន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "ជម្រះ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "ព្រះបន្ទូលរបស់ព្រះអង្គជាចង្កៀងសម្រាប់ជើងទូលបង្គំ ជាពន្លឺបំភ្លឺផ្លូវទូលបង្គំ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "ការរក្សាបានល្អបំផុត",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noRecentVerses",
+      "source": "No verse memorised yet",
+      "translation": "មិនទាន់មានកំណាព្យណាមួយត្រូវបានទន្ទេញចាំនៅឡើយទេ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuous",
+      "source": "Continuous reading",
+      "translation": "ការអានជាបន្តបន្ទាប់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousMode",
+      "source": "Continuous reading",
+      "translation": "ការអានជាបន្តបន្ទាប់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.gold",
+      "source": "Honey",
+      "translation": "ទឹកឃ្មុំ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousReading",
+      "source": "Continuous reading",
+      "translation": "ការអានជាបន្តបន្ទាប់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryTitle",
+      "source": "Mastery",
+      "translation": "ភាពស្ទាត់ជំនាញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "រូបរាង ការបកប្រែ ទិន្នន័យ ភាពឯកជន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNone",
+      "source": "None",
+      "translation": "គ្មាន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.export",
+      "source": "Export my data",
+      "translation": "នាំចេញទិន្នន័យរបស់ខ្ញុំ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exported",
+      "source": "{{count}} verse(s) exported",
+      "translation": "បាននាំចេញ​ខគម្ពីរ {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "នៅលើទូរសព្ទចល័ត ធ្វើបច្ចុប្បន្នភាពរូបតំណាងអេក្រង់ដើមរបស់អ្នក។ នៅលើគេហទំព័រ និងកុំព្យូទ័រលើតុ ធ្វើបច្ចុប្បន្នភាពរូបតំណាងផ្ទាំង និងរូបតំណាងម៉ាកក្នុងកម្មវិធី។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconFree",
+      "source": "Default",
+      "translation": "លំនាំដើម",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "គ្រោងរឹងមាំជាងមុន ផ្ទៃខាងក្រោយតុបតែងស្រអាប់។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.letterSpacing",
+      "source": "Letter spacing",
+      "translation": "ចន្លោះអក្សរ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "ការរំលឹកត្រូវបានកំណត់ពេល",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataReviewHistory",
+      "source": "Review history",
+      "translation": "ប្រវត្តិពិនិត្យឡើងវិញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "កំពុងពិនិត្យមើលការបកប្រែដែលមាន…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "កម្រិតកាន់តែខ្ពស់ ពាក្យកាន់តែច្រើនដែលត្រូវចងចាំ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "រំពឹងទុក៖ {{word}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "ពាក្យដែលរំលឹកឡើងវិញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "កំពុងផ្ទុកចំណូលចិត្ត…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "មិនទាន់មានសមិទ្ធផលនៅឡើយទេ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "ខាងមុខ៖ ពាក្យបើក។ ខាងក្រោយ៖ ខគម្ពីរទាំងមូល។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.restartReveal",
+      "source": "Start over",
+      "translation": "ចាប់ផ្តើមឡើងវិញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.totalReviews",
+      "source": "Recorded reviews",
+      "translation": "ការវាយតម្លៃដែលបានកត់ត្រាទុក",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "ត្រងតាមខគម្ពីរ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "ត្រឡប់ទៅឯកសារយោងរបស់អ្នកវិញ ដើម្បីជ្រើសរើសធាតុផ្សេងទៀត។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readErrorHint",
+      "source": "No data was deleted. Try again to read your local content.",
+      "translation": "គ្មានទិន្នន័យណាមួយត្រូវបានលុបទេ។ សូមព្យាយាមម្តងទៀតដើម្បីអានខ្លឹមសារក្នុងស្រុករបស់អ្នក។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "គោលគំនិត",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collapse",
+      "source": "Collapse",
+      "translation": "បង្រួម",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.suggested",
+      "source": "Suggested exercise",
+      "translation": "លំហាត់ប្រាណដែលបានណែនាំ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.hideText",
+      "source": "Hide text",
+      "translation": "លាក់អត្ថបទ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "បង្ហាញអត្ថបទ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "បង្ហាញអត្ថបទ ហើយជ្រើសរើសការវាយតម្លៃមុនពេលបន្ត។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.form",
+      "source": "Loading the screen…",
+      "translation": "កំពុងផ្ទុកអេក្រង់…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introTitle",
+      "source": "A journey that begins with you",
+      "translation": "ដំណើរមួយដែលចាប់ផ្តើមជាមួយអ្នក",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "រួចរាល់ហើយ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "ជម្រើសរបស់អ្នកលេចឡើងភ្លាមៗ។ អ្នកអាចផ្លាស់ប្តូរវានៅពេលក្រោយ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewActivity",
+      "source": "Activity",
+      "translation": "សកម្មភាព",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activityViews",
+      "source": "Activity view",
+      "translation": "ទិដ្ឋភាពសកម្មភាព",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisMastery",
+      "source": "Mastery",
+      "translation": "ភាពស្ទាត់ជំនាញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistencyHint",
+      "source": "{{active}} active days out of {{days}}",
+      "translation": "{{active}} ចំនួនថ្ងៃសកម្មចេញពី {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMastery",
+      "source": "Mastery",
+      "translation": "ភាពស្ទាត់ជំនាញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMasteryHint",
+      "source": "{{mastered}} / {{total}} verses",
+      "translation": "ខគម្ពីរ {{mastered}} / {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.lastWeekShort",
+      "source": "Previous",
+      "translation": "មុន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSubtitle",
+      "source": "Split of the four FSRS ratings",
+      "translation": "ការបែងចែកចំណាត់ថ្នាក់ FSRS ទាំងបួន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "ទិន្នន័យប្រឌិត រក្សាទុកក្នុងអង្គចងចាំតែប៉ុណ្ណោះ។ ការផ្លាស់ប្តូរនឹងបាត់ទៅវិញនៅពេលអ្នកចាកចេញពីអេក្រង់នេះ ហើយមិនប៉ះពាល់ដល់គ្រួសារពិតរបស់អ្នកទេ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "បើកកន្លែងគ្រួសារពិតប្រាកដ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enterLongPreview",
+      "source": "Simulate 6 months",
+      "translation": "ក្លែងធ្វើ ៦ ខែ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitLongPreview",
+      "source": "Back to demo session",
+      "translation": "ត្រឡប់ទៅវគ្គបង្ហាញសាកល្បងវិញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "ចំណាយពេលមួយភ្លែតដើម្បីទន្ទេញចាំវគ្គព្រះគម្ពីរមួយ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "ជម្រះ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_doux",
+      "source": "Soft",
+      "translation": "ទន់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassAccessible",
+      "source": "Accessibility preferences make surfaces opaque. Your settings remain saved.",
+      "translation": "ចំណូលចិត្តភាពងាយស្រួលធ្វើឱ្យផ្ទៃស្រអាប់។ ការកំណត់របស់អ្នកនៅតែត្រូវបានរក្សាទុក។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassBlur",
+      "source": "Glass blur",
+      "translation": "កញ្ចក់ព្រិលៗ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "ការមើលជាមុននៃការសង្កត់សំឡេង",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.button",
+      "source": "Button",
+      "translation": "ប៊ូតុង",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "ផ្ទាំងសកម្ម",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageUnavailable",
+      "source": "Image unavailable",
+      "translation": "រូបភាពមិនអាចប្រើបានទេ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glass",
+      "source": "Glass",
+      "translation": "កញ្ចក់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "រូបភាពស្ងប់ស្ងាត់ផ្តល់លទ្ធផលកាន់តែប្រសើរ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "វត្តអារាម និង ក្លោងទ្វារ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "ពិន្ទុទាំងនេះត្រូវបានគណនានៅលើឧបករណ៍នេះពីវឌ្ឍនភាពដែលបានរក្សាទុក។ មិនមានការផ្តល់រង្វាន់ផ្លាកសញ្ញា ឬឥណទានពិន្ទុពីចម្ងាយនៅទីនេះទេ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "ឧបករណ៍រាប់ទាំងនេះនៅតែស្ថិតនៅលើឧបករណ៍នេះ។ គ្មានលទ្ធផល ឬចម្លើយជាអក្សរសេរីត្រូវបានផ្ញើទៅកាន់ម៉ាស៊ីនមេទេ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unnamedMember",
+      "source": "Unnamed member",
+      "translation": "សមាជិក​ដែល​មិន​បញ្ចេញ​ឈ្មោះ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "ពិន្ទុមិនអាចគណនាបានដោយគ្មានប្រវត្តិរូបសកម្មទេ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.overview",
+      "source": "Overview",
+      "translation": "ទិដ្ឋភាពទូទៅ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leader",
+      "source": "leading",
+      "translation": "នាំមុខ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfile",
+      "source": "No profile on this device",
+      "translation": "គ្មានប្រវត្តិរូបនៅលើឧបករណ៍នេះទេ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityTitle",
+      "source": "Activity",
+      "translation": "សកម្មភាព",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "ត្រឡប់ទៅគ្រួសារវិញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "រកមិនឃើញបញ្ហាប្រឈមទេ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "វឌ្ឍនភាពរបស់មនុស្សម្នាក់ៗត្រូវបានរក្សាទុកនៅលើឧបករណ៍ផ្ទាល់ខ្លួនរបស់ពួកគេ។ នៅទីនេះ អ្នកឃើញតែអ្វីដែលត្រូវបានបញ្ចូលនៅលើឧបករណ៍នេះប៉ុណ្ណោះ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "ពណ៌បច្ចុប្បន្ន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.duration",
+      "source": "Duration",
+      "translation": "រយៈពេល",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.durationLabel",
+      "source": "Duration",
+      "translation": "រយៈពេល",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "បានបញ្ចប់បញ្ហាប្រឈម",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "translation": "ការពិនិត្យឡើងវិញ FSRS បានបញ្ចប់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.firstName",
+      "source": "First name",
+      "translation": "ឈ្មោះ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.launchChallenge",
+      "source": "Start the challenge",
+      "translation": "ចាប់ផ្តើមបញ្ហាប្រឈម",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "{{name}} នាំមុខគេក្នុងរយៈពេលនេះ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "{{done}} នៃ {{total}} បានបញ្ចប់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeLabel",
+      "source": "Session type",
+      "translation": "ប្រភេទវគ្គ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.neverSynced",
+      "source": "Never synced",
+      "translation": "មិន​ដែល​ធ្វើ​សមកាលកម្ម​ទេ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "បញ្ហាប្រឈម វគ្គ និង​ព័ត៌មាន​សកម្មភាព​ត្រូវ​បាន​រក្សាទុក​នៅលើ​ឧបករណ៍​នេះ។ នៅក្នុង​របៀប​មូលដ្ឋាន មិនមាន​ម៉ាស៊ីនមេ​ពីចម្ងាយ​ដើម្បី​ផ្ញើ​ពួកវា​ទៅ​ទេ៖ ពួកវា​ស្ថិត​នៅទីនេះ ហើយ​ការបម្រុងទុក​អាច​ត្រូវបាន​នាំចេញ​ពី ការកំណត់ › ទិន្នន័យ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionHint",
+      "source": "Everyone memorises on their own device. Answers stay here: there is no remote server to send them to.",
+      "translation": "មនុស្សគ្រប់គ្នាទន្ទេញចាំនៅលើឧបករណ៍របស់ពួកគេ។ ចម្លើយនៅតែមាននៅទីនេះ៖ មិនមានម៉ាស៊ីនមេពីចម្ងាយដើម្បីផ្ញើពួកគេទៅទេ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScoresHint",
+      "source": "Otherwise only the rank is visible (not the points).",
+      "translation": "បើមិនដូច្នោះទេ មានតែចំណាត់ថ្នាក់ប៉ុណ្ណោះដែលអាចមើលឃើញ (មិនមែនពិន្ទុទេ)។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.someone",
+      "source": "A member",
+      "translation": "សមាជិកម្នាក់",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncError",
+      "source": "Sync failed",
+      "translation": "ការធ្វើសមកាលកម្មបរាជ័យ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorAmber",
+      "source": "Amber",
+      "translation": "ពណ៌លឿង",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineTitle",
+      "source": "One device is enough",
+      "translation": "ឧបករណ៍មួយគឺគ្រប់គ្រាន់ហើយ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "ភ្ជាប់​ស្លាក",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "គោលគំនិតនេះលែងមាននៅក្នុងមូលដ្ឋានន័យវិទ្យាក្នុងស្រុកទៀតហើយ ឬមូលដ្ឋានមិនទាន់ត្រូវបានដំឡើងនៅឡើយទេ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "គោលគំនិត",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "មានវត្តមាននៅក្នុងមូលដ្ឋាន",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installed",
+      "source": "installed",
+      "translation": "បានដំឡើង",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mastery",
+      "source": "Mastery",
+      "translation": "ភាពស្ទាត់ជំនាញ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "គ្មានស្លាកពហុភាសានៅក្នុងទិន្នន័យដែលបានដំឡើងទេ។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestions",
+      "source": "No suggestion available",
+      "translation": "គ្មានការណែនាំទេ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "គ្មានស្លាកផ្ទាល់ខ្លួនទេ៖ បង្កើតមួយជាមុនសិន។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "មិនបានទន្ទេញចាំ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTag",
+      "source": "Pick a tag",
+      "translation": "ជ្រើសរើសស្លាកមួយ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "translation": "ពិនិត្យឡើងវិញនូវសាខាមួយ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRef",
+      "source": "Verse reference",
+      "translation": "សេចក្តីយោងកំណាព្យ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "ទម្រង់​សៀវភៅ:ជំពូក:ខគម្ពីរ ដូចគ្នា​បេះបិទ​នៅ​ទូទាំង​ការបកប្រែ (យ៉ូហាន:៣:១៦ = យ៉ូហាន ៣:១៦)។",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

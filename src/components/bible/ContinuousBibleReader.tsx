@@ -13,13 +13,15 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { useVerseArrival } from '@/hooks/useVerseArrival';
 import { useAppearanceStore } from '@/store/appearance-store';
 import type { BibleChapterData } from '@/domains/bible/repository-local';
 import type { SplitBibleIndex } from '@/domains/bible/split-index';
 import { bibleBookName } from '@/lib/bible-book-name';
 import { useChapterSemanticTags } from '@/hooks/useSemanticTags';
 import ManuscriptView from './ManuscriptView';
-import { VerseTextSkeleton } from '@/components/ui/Skeleton';
+import { BibleReaderSkeleton } from '@/components/ui/ScreenSkeletons';
+import { BibleChapterHeading } from './BibleChapterHeading';
 import VerseActionBar from './VerseActionBar';
 import { toggleVerseInSelection, type VerseSelection } from '@/lib/verse-selection';
 
@@ -40,6 +42,7 @@ interface Props {
   index: SplitBibleIndex;
   initialBookId: string;
   initialChapter: number;
+  initialVerse?: number;
   translationId: string;
   getChapter: (bookId: string, chapterNumber: number) => Promise<BibleChapterData | null>;
 }
@@ -52,6 +55,7 @@ export default function ContinuousBibleReader({
   index,
   initialBookId,
   initialChapter,
+  initialVerse,
   translationId,
   getChapter,
 }: Props) {
@@ -69,6 +73,8 @@ export default function ContinuousBibleReader({
 
   /** Texte des chapitres déjà lus, par `bookId:chapter`. */
   const [loaded, setLoaded] = useState<Record<string, BibleChapterData | null>>({});
+  const [failures, setFailures] = useState<Record<string, boolean>>({});
+  const [attempt, setAttempt] = useState(0);
 
   /**
    * Sélection MULTIPLE, bornée à un seul chapitre.
@@ -85,6 +91,9 @@ export default function ContinuousBibleReader({
   const before = useRef<HTMLDivElement>(null);
   const after = useRef<HTMLDivElement>(null);
   const pendingScroll = useRef<{ element: HTMLElement; height: number; top: number } | null>(null);
+
+  const initialData = loaded[`${translationId}:${initialBookId}:${initialChapter}`];
+  const arrivalVerse = useVerseArrival(root, `${translationId}:${initialBookId}:${initialChapter}`, initialVerse, Boolean(initialData));
 
   const loadPrevious = useCallback(() => {
     if (range.start <= 0) return;
@@ -115,11 +124,13 @@ export default function ContinuousBibleReader({
     for (let i = Math.max(0, from); i < to; i += 1) {
       const ref = chapters[i];
       if (!ref) continue;
-      const key = `${ref.bookId}:${ref.chapter}`;
-      if (key in loaded) continue;
+      const key = `${translationId}:${ref.bookId}:${ref.chapter}`;
+      if (key in loaded || failures[key]) continue;
       void getChapter(ref.bookId, ref.chapter).then((data) => {
         if (cancelled) return;
         setLoaded((current) => (key in current ? current : { ...current, [key]: data }));
+      }).catch(() => {
+        if (!cancelled) setFailures((current) => ({ ...current, [key]: true }));
       });
     }
     return () => {
@@ -130,7 +141,7 @@ export default function ContinuousBibleReader({
     // chapitre arrivé (rafale de requêtes). Le plugin `react-hooks` n'est pas
     // activé dans ce dépôt : on documente la raison au lieu d'une directive
     // qui ne correspond à aucune règle chargée.
-  }, [continuous, range.start, range.end, initial, chapters, getChapter, translationId]);
+  }, [continuous, range.start, range.end, initial, chapters, getChapter, translationId, attempt]);
 
   /** Appui = ajoute. Second appui sur le même verset = retire. */
   const toggleVerse = useCallback((bookId: string, chapter: number, verse: number) => {
@@ -181,17 +192,17 @@ export default function ContinuousBibleReader({
     .map((ref, offset) => ({
       ref,
       index: (continuous ? range.start : initial) + offset,
-      data: loaded[`${ref.bookId}:${ref.chapter}`] ?? null,
+      data: loaded[`${translationId}:${ref.bookId}:${ref.chapter}`],
     }));
 
   const selectedData =
     selection == null
       ? null
-      : loaded[`${selection.bookId}:${selection.chapter}`] ?? null;
+      : loaded[`${translationId}:${selection.bookId}:${selection.chapter}`] ?? null;
 
   return (
     <div className="continuous-reader" ref={root}>
-      <div className="bible-card reading-card continuous-manuscript">
+      <div className="reader-document mx-auto w-full max-w-prose">
         <div ref={before} className="continuous-boundary">
           {continuous && range.start > 0 && (
             <button type="button" className="continuous-more" onClick={loadPrevious}>
@@ -206,34 +217,23 @@ export default function ContinuousBibleReader({
             !continuous ||
             position === range.start ||
             chapters[position - 1]?.bookId !== ref.bookId;
-          // `undefined` = en cours de lecture, `null` = chapitre absent de la
-          // traduction. Les deux ne disent pas la même chose : un squelette qui
-          // ne finit jamais est un mensonge.
-          if (data === null) {
-            return (
-              <p
-                key={`${ref.bookId}:${ref.chapter}`}
-                className="manuscript-empty"
-                role="status"
-              >
-                {t('bible.chapterNotInTranslation', 'Ce chapitre n’est pas présent dans cette traduction.')}
-              </p>
-            );
+          const key = `${translationId}:${ref.bookId}:${ref.chapter}`;
+          const meta = index.books.find((book) => book.id === ref.bookId);
+          const bookName = bibleBookName(ref.bookId, i18n.resolvedLanguage || i18n.language, meta?.name);
+          if (failures[key] || data === null) {
+            return <section key={key} className="reading-chapter py-8 md:py-12">
+              <BibleChapterHeading bookName={bookName} chapter={ref.chapter} translation={showBook ? translationId : undefined} showBookTitle={showBook} />
+              <p role="alert" className="max-w-prose text-base leading-relaxed text-text-secondary">{failures[key] ? t('reader.chapterReadError', 'Le texte n’a pas pu être lu. Les passages déjà ouverts restent disponibles.') : t('bible.chapterNotInTranslation', 'Ce chapitre n’est pas présent dans cette traduction.')}</p>
+              <button type="button" className="touch-target mt-4 min-h-12 text-primary underline underline-offset-4" onClick={() => {
+                setLoaded((current) => { const copy = { ...current }; delete copy[key]; return copy; });
+                setFailures((current) => { const copy = { ...current }; delete copy[key]; return copy; });
+                setAttempt((value) => value + 1);
+              }}>{t('common.retry', 'Réessayer')}</button>
+            </section>;
           }
           if (data === undefined) {
-            // Deux barres muettes ne réservaient pas la place d'un chapitre :
-            // le texte arrivait, la page sautait. `VerseTextSkeleton` reprend
-            // la mesure, l'interligne et le nombre de paragraphes du vrai
-            // texte, et porte son libellé une seule fois.
-            return (
-              <VerseTextSkeleton
-                key={`${ref.bookId}:${ref.chapter}`}
-                label={t('bible.chapterLoading', 'Chargement du chapitre…')}
-                paragraphs={3}
-              />
-            );
+            return <BibleReaderSkeleton key={key} bookName={bookName} chapter={ref.chapter} translation={showBook ? translationId : undefined} showBookTitle={showBook} label={t('reader.loadingPassage', { book: bookName, chapter: ref.chapter, defaultValue: `Ouverture de ${bookName} ${ref.chapter}…` })} />;
           }
-          const meta = index.books.find((book) => book.id === ref.bookId);
           return (
             <ManuscriptView
               key={`${ref.bookId}:${ref.chapter}`}
@@ -247,6 +247,8 @@ export default function ContinuousBibleReader({
               showBookTitle={showBook}
               translationId={showBook ? translationId : undefined}
               chapter={ref.chapter}
+              isArrivalChapter={ref.bookId === initialBookId && ref.chapter === initialChapter}
+              arrivalVerse={ref.bookId === initialBookId && ref.chapter === initialChapter ? arrivalVerse : null}
               verses={data.verses}
               tags={isSelectedChapter ? tags : null}
               selectedVerses={isSelectedChapter ? selection?.verses ?? [] : []}
@@ -279,6 +281,9 @@ export default function ContinuousBibleReader({
           </button>
         </nav>
       )}
+      {/* A final verse needs room below it to land at the same reading position
+          as a middle verse, rather than being clamped to the screen bottom. */}
+      {!continuous && initialVerse != null && <div aria-hidden="true" className="pointer-events-none h-[70dvh]" />}
       {selection && (
         <VerseActionBar
           bookId={selection.bookId}

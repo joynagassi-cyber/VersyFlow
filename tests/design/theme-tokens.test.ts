@@ -203,7 +203,7 @@ describe('jetons — alpha Tailwind', () => {
     expect(tailwind).toMatch(pattern);
   });
 
-  it('la recette de verre bg-card/40 est donc générable', () => {
+  it('les jetons alpha restent disponibles sans imposer du flou aux cartes', () => {
     expect(tailwind).toMatch(/card: \{ DEFAULT: alpha\('var\(--card\)'\)/);
     // backdrop-blur-2xl vient de `blur` (défaut Tailwind) : 40 px, valeur
     // vérifiée dans le paquet installé, pas supposée.
@@ -214,6 +214,6 @@ describe('jetons — alpha Tailwind', () => {
     expect(blurDefaults).toMatch(/backdropBlur: \({ theme }\) => theme\('blur'\)/);
     expect(blurDefaults).toMatch(/'2xl': '40px'/);
     // La feuille globale utilise la même valeur pour .card-glass.
-    expect(globals).toMatch(/\.card-glass[\s\S]{0,400}blur\(40px\)/);
+    expect(globals).toMatch(/\.card-glass[\s\S]{0,240}backdrop-filter: none/);
   });
 });

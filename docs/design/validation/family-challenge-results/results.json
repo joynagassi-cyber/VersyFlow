@@ -1,0 +1,26 @@
+[
+  {
+    "locale": "fr",
+    "width": 390,
+    "activeNoCreditOnRead": true,
+    "doneNoCreditOnRead": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "activeNoCreditOnRead": true,
+    "doneNoCreditOnRead": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "width": 320,
+    "activeNoCreditOnRead": true,
+    "doneNoCreditOnRead": true,
+    "errors": [],
+    "passed": true
+  }
+]

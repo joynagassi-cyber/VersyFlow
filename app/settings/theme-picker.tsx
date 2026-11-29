@@ -11,9 +11,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  CheckIcon as Check,
-} from '@/components/ui/solar-icons';
+import { CheckIcon as Check } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { useAppearanceStore } from '@/store/appearance-store';
 import {
@@ -27,69 +25,63 @@ import { cn } from '@/lib/utils';
 export default function ThemePickerScreen() {
   const { t } = useTranslation();
   const colorThemeId = useAppearanceStore((s) => s.colorThemeId);
+  const backgroundType = useAppearanceStore((s) => s.backgroundType);
+  const setBackgroundType = useAppearanceStore((s) => s.setBackgroundType);
+  const setThemeMode = useAppearanceStore((s) => s.setThemeMode);
   const setColorTheme = useAppearanceStore((s) => s.setColorTheme);
-  const [expanded, setExpanded] = useState<string | null>(THEME_CATEGORIES[0].id);
+  const [expanded, setExpanded] = useState<string | null>(
+    THEME_CATEGORIES[0].id,
+  );
 
   const select = (entry: Omit<ThemeCatalogEntry, 'category'>) => {
     setColorTheme(entry.id);
   };
 
   return (
-    <FullScreenPage title={t('settings.themeImage', "Thème d'image")}>
+    <FullScreenPage
+      backPath="/settings/appearance"
+      title={t('settings.themeImage', "Thème d'image")}
+    >
       <div className="screen-column">
-        {/* Pure white / black quick reset */}
-        <div className="mb-4 rounded-2xl bg-surface p-3 shadow-sm">
-          <p className="mb-2 section-label">
-            {t('settings.themeReset', 'Fond par défaut')}
-          </p>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setColorTheme(null)}
-              className={cn(
-                'flex-1 rounded-xl border p-3 text-start transition',
-                colorThemeId == null
-                  ? 'border-primary bg-primary/5'
-                  : 'border-border bg-surface-tint/40',
-              )}
-            >
-              <span className="flex items-center gap-2">
-                <span className="h-6 w-6 rounded-full bg-surface shadow-sm ring-1 ring-border" />
-                <span className="text-sm font-medium text-text-primary">
-                  {t('settings.themeWhite', 'Blanc pur #FFFFFF')}
-                </span>
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setColorTheme(null)}
-              className="flex-1 rounded-xl border border-border bg-surface-tint/40 p-3 text-start"
-            >
-              <span className="flex items-center gap-2">
-                <span className="h-6 w-6 rounded-full bg-background shadow-sm" />
-                <span className="text-sm font-medium text-text-primary">
-                  {t('settings.themeBlack', 'Noir pur #121212')}
-                </span>
-              </span>
-            </button>
+        <p className="mb-6 text-base leading-relaxed text-text-secondary">
+          {t('settingsPolish.galleryHint')}
+        </p>
+        <section className="mb-6 border-y border-border py-5">
+          <h2 className="mb-3 font-serif text-xl">
+            {t('settingsPolish.plainBackground')}
+          </h2>
+          <div className="grid grid-cols-2 gap-3">
+            {(['light', 'dark'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => {
+                  setBackgroundType('none');
+                  setColorTheme(null);
+                  setThemeMode(mode);
+                }}
+                className="touch-target min-h-12 rounded-sm border border-border px-4 py-3 text-start text-sm font-medium"
+              >
+                {t(
+                  mode === 'light'
+                    ? 'settings.themeLight'
+                    : 'settings.themeDark',
+                )}
+              </button>
+            ))}
           </div>
-          <p className="mt-2 text-xs text-text-muted">
-            {t(
-              'settings.themeResetHint',
-              'Les deux fonds restent identiques ; seuls les thèmes d’image les changent.',
-            )}
-          </p>
-        </div>
-
+        </section>
         {/* Category accordion */}
         {THEME_CATEGORIES.map((cat) => {
           const open = expanded === cat.id;
           return (
-            <section key={cat.id} className="surface-glass mb-3 rounded-2xl">
+            <section key={cat.id} className="mb-3 border-b border-border pb-3">
               <button
                 type="button"
                 onClick={() => setExpanded(open ? null : cat.id)}
-                className="flex w-full items-center justify-between px-4 py-3"
+                aria-expanded={open}
+                aria-controls={`theme-category-${cat.id}`}
+                className="touch-target flex min-h-12 w-full items-center justify-between gap-3 py-3 text-start"
               >
                 <span className="text-sm font-bold text-text-primary">
                   {t(`appearanceEditor.cat_${cat.id}`, cat.name)}
@@ -99,16 +91,24 @@ export default function ThemePickerScreen() {
                 </span>
               </button>
               {open && (
-                <div className="grid grid-cols-2 gap-2 p-3">
+                <div
+                  id={`theme-category-${cat.id}`}
+                  className="grid grid-cols-2 gap-4 py-3 md:grid-cols-3"
+                >
                   {cat.themes.map((entry) => {
-                    const active = colorThemeId === entry.id;
+                    const active =
+                      backgroundType === 'image' && colorThemeId === entry.id;
                     const available = entry.id !== 'obj-miroir';
-                    const title = t(`appearanceEditor.theme_${entry.id}`, entry.name);
+                    const title = t(
+                      `appearanceEditor.theme_${entry.id}`,
+                      entry.name,
+                    );
                     return (
                       <button
                         key={entry.id}
                         type="button"
                         disabled={!available}
+                        aria-pressed={active}
                         onClick={() => select(entry)}
                         className={cn(
                           'relative overflow-hidden rounded-xl border-2 p-2 text-start transition',
@@ -118,7 +118,10 @@ export default function ThemePickerScreen() {
                       >
                         {available ? (
                           <picture>
-                            <source type="image/webp" srcSet={themeThumbUrl(entry.id)} />
+                            <source
+                              type="image/webp"
+                              srcSet={themeThumbUrl(entry.id)}
+                            />
                             <img
                               src={themeLandscapeUrl(entry.id)}
                               alt={title}
@@ -129,7 +132,10 @@ export default function ThemePickerScreen() {
                           </picture>
                         ) : (
                           <div className="flex aspect-[3/2] w-full items-center justify-center rounded-lg bg-surface-2 text-xs text-text-muted">
-                            {t('appearanceEditor.imageUnavailable', 'Image indisponible')}
+                            {t(
+                              'appearanceEditor.imageUnavailable',
+                              'Image indisponible',
+                            )}
                           </div>
                         )}
                         <div className="mt-1.5 flex items-center gap-1.5">
@@ -137,7 +143,7 @@ export default function ThemePickerScreen() {
                             className="h-3 w-3 shrink-0 rounded-full"
                             style={{ background: entry.color }}
                           />
-                          <span className="truncate text-xs font-medium text-text-primary">
+                          <span className="break-words text-sm font-medium text-text-primary">
                             {title}
                           </span>
                           {active && (

@@ -52,12 +52,20 @@ describe('commandes — un seul interrupteur dans l’app', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('les réglages qui basculent un état passent par `ui/Switch`', () => {
-    for (const path of ['app/settings/backup.tsx', 'app/settings/privacy.tsx']) {
-      const text = read(path);
+  it('les interrupteurs existants ont une implémentation partagée et un nom accessible', () => {
+    for (const { path, text } of all.filter(({ text }) => /<Switch\b/.test(text))) {
       expect(text, `${path} doit importer le Switch partagé`).toContain("from '@/components/ui/Switch'");
-      expect(text, `${path} doit lui donner un nom accessible`).toMatch(/<Switch[\s\S]{0,220}?label=/);
+      expect(text, `${path} doit lui donner un nom accessible`).toMatch(/<Switch[\s\S]{0,400}?label=/);
     }
+    // No decorative switches for features with no implementation.
+    const backup = read('app/settings/backup.tsx');
+    expect(backup).not.toMatch(/<Switch\b|setAutoBackup|setSyncEnabled/);
+    expect(backup).toContain('settings.backupScreen.localOnly');
+  });
+
+  it('la navigation utilise désormais des poignées et non des interrupteurs', () => {
+    expect(read('app/settings/navigation.tsx')).toContain('<NavigationEditor');
+    expect(read('src/components/navigation/NavigationEditor.tsx')).not.toContain('<Switch');
   });
 
   it('`ui/Switch` porte rôle, état et cible ≥ 40 px', () => {
@@ -98,19 +106,17 @@ describe('titres de carte — un seul rôle pour la même fonction', () => {
   });
 
   it('les titres de carte sont de vrais titres, pas des `div`', () => {
-    const headings = ['app/settings/about.tsx', 'app/settings/available-translations.tsx', 'app/family/sync.tsx'];
+    const headings = ['app/settings/available-translations.tsx', 'app/family/sync.tsx'];
     for (const path of headings) {
       const text = read(path);
       expect(text, `${path} doit poser un titre de carte`).toMatch(/<h[23] className="card-title/);
     }
   });
 
-  it('une commande qui déplie un contenu annonce son état', () => {
-    const text = read('app/settings/about.tsx');
-    expect(text, 'le chevron de « Nouveautés » est une commande à part').toMatch(
-      /<button[\s\S]{0,400}?aria-expanded=\{showWhatNew\}/,
-    );
-    expect(text, 'et elle a un nom accessible').toMatch(/aria-label=\{t\('common\.expandCollapse'/);
+  it('la galerie qui déplie une catégorie annonce son état', () => {
+    const text = read('app/settings/theme-picker.tsx');
+    expect(text).toContain('aria-expanded={open}');
+    expect(text).toContain('aria-controls=');
   });
 });
 

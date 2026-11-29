@@ -24,7 +24,7 @@ export class I18nService {
     if (!this.instance) {
       this.instance = {
         setLanguage: (lng: string) => {
-          i18next.changeLanguage(lng);
+          void i18next.changeLanguage(normalizeLocaleCode(lng));
         },
         getLanguage: () => {
           return normalizeLocaleCode(i18next.language ?? DEFAULT_LANGUAGE);

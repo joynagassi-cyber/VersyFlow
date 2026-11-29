@@ -108,7 +108,7 @@ describe('pastille d’état — le signal de l’actif', () => {
 
   it('l’état actif vient de `aria-current`, pas d’une classe éphémère', () => {
     const tabs = readFileSync('src/components/navigation/BottomTabs.tsx', 'utf8');
-    expect(tabs).toContain("aria-current={active ? 'page' : undefined}");
+    expect(tabs).toContain("aria-current={active(page.path) ? 'page' : undefined}");
     // Aucune pastille conditionnée par un état React local : la sélection
     // survit donc aux re-rendus et au focus perdu.
     expect(css).toContain("[aria-current='page'] .tab-pill");

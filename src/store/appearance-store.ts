@@ -18,7 +18,12 @@ const STORAGE_KEY = 'versyflow:appearance:settings';
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type BibleVerseLayout = 'flow' | 'blocks';
 
-export type GlassSettings = { bgBlur: number; glassBlur: number; glassAlpha: number; veilAlpha: number };
+export type GlassSettings = {
+  bgBlur: number;
+  glassBlur: number;
+  glassAlpha: number;
+  veilAlpha: number;
+};
 /**
  * Réglages de verre et de fond.
  *
@@ -32,7 +37,10 @@ export type GlassSettings = { bgBlur: number; glassBlur: number; glassAlpha: num
  * `tests/design/contrast-surfaces.test.ts` quel que soit le voile. On peut
  * donc laisser respirer l'image sans perdre le contraste AA.
  */
-export const GLASS_PRESETS: Record<'net' | 'equilibre' | 'doux' | 'opaque', GlassSettings> = {
+export const GLASS_PRESETS: Record<
+  'net' | 'equilibre' | 'doux' | 'opaque',
+  GlassSettings
+> = {
   // Le plus fidèle : image nette, voile léger — les cartes font le reste.
   net: { bgBlur: 0, glassBlur: 10, glassAlpha: 30, veilAlpha: 28 },
   // Défaut : un voile en dégradé qui protège le bas de l'écran, sans effacer
@@ -42,10 +50,14 @@ export const GLASS_PRESETS: Record<'net' | 'equilibre' | 'doux' | 'opaque', Glas
   opaque: { bgBlur: 0, glassBlur: 0, glassAlpha: 85, veilAlpha: 100 },
 };
 
-export function normalizeGlassSettings(input: Partial<GlassSettings> | null | undefined): GlassSettings {
+export function normalizeGlassSettings(
+  input: Partial<GlassSettings> | null | undefined,
+): GlassSettings {
   const defaults = GLASS_PRESETS.equilibre;
   const clamp = (value: unknown, fallback: number, min: number, max: number) =>
-    typeof value === 'number' && Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
+    typeof value === 'number' && Number.isFinite(value)
+      ? Math.max(min, Math.min(max, value))
+      : fallback;
   return {
     bgBlur: clamp(input?.bgBlur, defaults.bgBlur, 0, 24),
     glassBlur: clamp(input?.glassBlur, defaults.glassBlur, 0, 40),
@@ -188,13 +200,19 @@ const DEFAULTS: Pick<
 export const useAppearanceStore = create<AppearanceState>(() => ({
   ...DEFAULTS,
   setGlassSettings(settings) {
-    const next = normalizeGlassSettings({ ...useAppearanceStore.getState().glassSettings, ...settings });
+    const next = normalizeGlassSettings({
+      ...useAppearanceStore.getState().glassSettings,
+      ...settings,
+    });
     useAppearanceStore.setState({ glassSettings: next, glassPreset: 'custom' });
     void appearanceStorePersist.save();
   },
 
   applyGlassPreset(preset) {
-    useAppearanceStore.setState({ glassSettings: { ...GLASS_PRESETS[preset] }, glassPreset: preset });
+    useAppearanceStore.setState({
+      glassSettings: { ...GLASS_PRESETS[preset] },
+      glassPreset: preset,
+    });
     void appearanceStorePersist.save();
   },
 
@@ -204,23 +222,37 @@ export const useAppearanceStore = create<AppearanceState>(() => ({
   },
 
   setAccent(key: AccentKey) {
-    useAppearanceStore.setState({ accent: key, colorThemeId: null, backgroundType: 'none', gradientId: null });
+    useAppearanceStore.setState({
+      accent: key,
+      colorThemeId: null,
+      backgroundType: 'none',
+      gradientId: null,
+    });
     void appearanceStorePersist.save();
   },
 
   setFixedAccentId(id: string | null) {
-    useAppearanceStore.setState({ fixedAccentId: findFixedAccent(id)?.id ?? null });
+    useAppearanceStore.setState({
+      fixedAccentId: findFixedAccent(id)?.id ?? null,
+    });
     void appearanceStorePersist.save();
   },
 
   setPreset(id: string | null) {
-    useAppearanceStore.setState({ presetId: id, colorThemeId: null });
+    useAppearanceStore.setState({
+      presetId: id,
+      colorThemeId: null,
+      backgroundType: 'none',
+      gradientId: null,
+      fixedAccentId: null,
+    });
     void appearanceStorePersist.save();
   },
 
   setGradient(id: string | null) {
     useAppearanceStore.setState({
       gradientId: id,
+      fixedAccentId: null,
       backgroundType: id ? 'gradient' : 'none',
       colorThemeId: null,
     });
@@ -248,6 +280,7 @@ export const useAppearanceStore = create<AppearanceState>(() => ({
   setColorTheme(id: string | null) {
     useAppearanceStore.setState({
       colorThemeId: id,
+      fixedAccentId: null,
       backgroundType: id ? 'image' : 'none',
       gradientId: null,
       accent: id ?? DEFAULT_ACCENT,
@@ -405,13 +438,31 @@ export const appearanceStorePersist = {
         const v = parsed[k];
         if (v !== undefined) (patch as Record<string, unknown>)[k] = v;
       }
-      patch.bibleVerseLayout = parsed.bibleVerseLayout === 'blocks' ? 'blocks' : 'flow';
-      patch.bibleContinuous = typeof parsed.bibleContinuous === 'boolean' ? parsed.bibleContinuous : true;
+      patch.bibleVerseLayout =
+        parsed.bibleVerseLayout === 'blocks' ? 'blocks' : 'flow';
+      patch.bibleContinuous =
+        typeof parsed.bibleContinuous === 'boolean'
+          ? parsed.bibleContinuous
+          : true;
       patch.glassSettings = normalizeGlassSettings(parsed.glassSettings);
       const validPresets = ['net', 'equilibre', 'doux', 'opaque', 'custom'];
       const storedPreset = parsed.glassPreset;
-      const matches = storedPreset && storedPreset !== 'custom' && Object.keys(GLASS_PRESETS[storedPreset] ?? {}).every((key) => patch.glassSettings?.[key as keyof GlassSettings] === GLASS_PRESETS[storedPreset][key as keyof GlassSettings]);
-      patch.glassPreset = storedPreset && validPresets.includes(storedPreset) && (storedPreset === 'custom' || matches) ? storedPreset : parsed.glassSettings ? 'custom' : 'equilibre';
+      const matches =
+        storedPreset &&
+        storedPreset !== 'custom' &&
+        Object.keys(GLASS_PRESETS[storedPreset] ?? {}).every(
+          (key) =>
+            patch.glassSettings?.[key as keyof GlassSettings] ===
+            GLASS_PRESETS[storedPreset][key as keyof GlassSettings],
+        );
+      patch.glassPreset =
+        storedPreset &&
+        validPresets.includes(storedPreset) &&
+        (storedPreset === 'custom' || matches)
+          ? storedPreset
+          : parsed.glassSettings
+            ? 'custom'
+            : 'equilibre';
       if (parsed.themeMode) patch.themeMode = parsed.themeMode;
       if (parsed.accent) patch.accent = parsed.accent;
       patch.fixedAccentId = findFixedAccent(parsed.fixedAccentId)?.id ?? null;

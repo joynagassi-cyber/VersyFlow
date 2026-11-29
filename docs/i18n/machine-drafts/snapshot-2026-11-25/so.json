@@ -1,0 +1,1016 @@
+{
+  "locale": "so",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moveToEnd",
+      "source": "Move to the end",
+      "translation": "U gudub dhammaadka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.findPage",
+      "source": "Find a page",
+      "translation": "Raadi bog",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.contextPages",
+      "source": "Screens linked to a verse, family or session",
+      "translation": "Shaashadaha ku xiran aayad, qoys ama kalfadhi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverCropped",
+      "source": "Cropped image",
+      "translation": "Sawirka la jaray",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverUnavailable",
+      "source": "Remote image unavailable: showing a local cover.",
+      "translation": "Sawirka fog lama heli karo: wuxuu muujinayaa dabool maxalli ah.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.searchCover",
+      "source": "Search for a cover",
+      "translation": "Raadi dabool",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverNetwork",
+      "source": "Image service unavailable. Try again or choose a local image.",
+      "translation": "Adeegga sawirku ma diyaarsana. Isku day mar kale ama dooro sawir maxalli ah.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination22",
+      "source": "Family points",
+      "translation": "Dhibcaha Qoyska",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination29",
+      "source": "Create a profile",
+      "translation": "Samee bog",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination30",
+      "source": "Choose a profile",
+      "translation": "Dooro bog",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination32",
+      "source": "All settings",
+      "translation": "Dhammaan dejimaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination33",
+      "source": "Appearance",
+      "translation": "Muuqaalka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination44",
+      "source": "Tags",
+      "translation": "Calaamadaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination49",
+      "source": "Semantic data",
+      "translation": "Xogta macnaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination52",
+      "source": "Flashcards",
+      "translation": "Kaararka xusuusta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewHint",
+      "source": "Text adjustments appear here without leaving this page.",
+      "translation": "Hagaajinta qoraalka ayaa halkan ka soo muuqanaysa iyada oo aan laga bixin boggan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.plainBackground",
+      "source": "No background image",
+      "translation": "Sawir gadaal ah ma jiro",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.themeSaved",
+      "source": "Changes apply immediately.",
+      "translation": "Isbeddellada ayaa isla markiiba dhaqan gala.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityAll",
+      "source": "All activity",
+      "translation": "Dhammaan hawlaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyStart",
+      "source": "Begin together",
+      "translation": "Bilow wadajir ah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-done",
+      "source": "completed",
+      "translation": "la dhammeeyay",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassageHint",
+      "source": "Choose a Bible passage to begin, at your own pace.",
+      "translation": "Dooro qayb Kitaabka Qudduuska ah oo aad ku bilowdo, xawaarahaaga.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.choosePassage",
+      "source": "Choose a passage",
+      "translation": "Dooro marin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.earlierReviews",
+      "source": "To revisit",
+      "translation": "Si aad dib ugu laabato",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleIntro",
+      "source": "Choose a book, then a chapter.",
+      "translation": "Dooro buug, ka dibna cutub.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.chooseTranslation",
+      "source": "Choose a translation",
+      "translation": "Dooro turjumaad",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.noSession",
+      "source": "No session to display",
+      "translation": "Ma jiro kalfadhi la soo bandhigi karo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.noSessionHint",
+      "source": "Open a passage from the Bible to begin a session.",
+      "translation": "Fur tuduc ka mid ah Kitaabka Quduuska ah si aad u bilowdo kalfadhiga.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionPosition",
+      "source": "Position in the session",
+      "translation": "Mowqifka kalfadhiga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageCatalogue",
+      "source": "All languages",
+      "translation": "Dhammaan luqadaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeDescription",
+      "source": "Find the passages that accompany you and learn to keep them in memory, at your own pace.",
+      "translation": "Soo hel qaybaha ku raacaya oo baro inaad xasuustooda ku hayso, xawaarahaaga.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeReturn",
+      "source": "Return to it through review.",
+      "translation": "Ku soo celi dib u eegis.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.begin",
+      "source": "Prepare my space",
+      "translation": "Diyaari booskayga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileDescription",
+      "source": "A name to recognise your personal space. No public profile to curate.",
+      "translation": "Magac lagu aqoonsado booskaaga gaarka ah. Ma jiro astaan ​​dadweyne oo la soo xuli karo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit1Desc",
+      "source": "Review each verse just before you forget it: maximum retention for minimal effort.",
+      "translation": "Dib u eeg aayad kasta ka hor intaadan hilmaamin: haynta ugu badan si aad u hesho dadaal yar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.reviewsDue",
+      "source": "Reviews due",
+      "translation": "Dib u eegista la filayo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.firstSelectedVerse",
+      "source": "First verse of the selection",
+      "translation": "Aayadda koowaad ee xulashada",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColor",
+      "source": "Highlight colour",
+      "translation": "Midabka iftiiminta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.leaf",
+      "source": "Leaf",
+      "translation": "Caleen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.nextPassages",
+      "source": "Show more",
+      "translation": "Muuji wax badan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterLoading",
+      "source": "Loading chapter…",
+      "translation": "Cutub soo raraya…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.masteredCount",
+      "source": "mastered",
+      "translation": "xirfad leh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.noComparison",
+      "source": "No comparison available",
+      "translation": "Isbarbardhig lama heli karo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.avgReview",
+      "source": "Average time per review",
+      "translation": "Celcelis ahaan waqtiga dib u eegis kasta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.allSettings",
+      "source": "All settings",
+      "translation": "Dhammaan dejimaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.result",
+      "source": "{{count}} passage(s) added · {{skipped}} already present or duplicated.",
+      "translation": "{{count}} marin(yo) lagu daray · {{skipped}} horeyba way u jirtay ama way koobi jirtay.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.cloud",
+      "source": "Cloud sync",
+      "translation": "Is-dhexgalka daruuraha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconPremium",
+      "source": "Collection",
+      "translation": "Uruurinta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.playfair-display",
+      "source": "Playfair Display",
+      "translation": "Bandhigga Playfair",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotAvailable",
+      "source": "Stats unavailable",
+      "translation": "Tirakoobyada lama heli karo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.favorite",
+      "source": "Favorite",
+      "translation": "Kuwa La Jecel Yahay",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataActivities",
+      "source": "My activities",
+      "translation": "Hawlahayga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataSemanticTags",
+      "source": "My semantic tags",
+      "translation": "Calaamadaha macnayntayda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotInBuild",
+      "source": "This version is not included in this build: it cannot be downloaded.",
+      "translation": "Noocan kuma jiro dhismahan: lama soo dejisan karo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswersHint",
+      "source": "In local mode, session answers stay here: there is no remote server to send them to.",
+      "translation": "Habka maxalliga ah, jawaabaha kalfadhiga ayaa halkan ku sii jiri doona: ma jiro server fog oo loo diro.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.newSession",
+      "source": "New session",
+      "translation": "Kalfadhi cusub",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskMode",
+      "source": "Masking mode",
+      "translation": "Habka qarinta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualHint",
+      "source": "Tap a visible word to mask it.",
+      "translation": "Taabo eray muuqda si aad u qariso.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.flipBack",
+      "source": "Back to the reference",
+      "translation": "Ku noqo tixraaca",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailableHint",
+      "source": "Levels could not be read. Nothing was erased.",
+      "translation": "Heerarka lama akhrin karin. Waxba lama tirtirin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "analytics.reload",
+      "source": "Refresh",
+      "translation": "Cusbooneysii",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncrementalDesc",
+      "source": "The verse comes back in small groups of words.",
+      "translation": "Aayaddani waxay ku soo noqotaa kooxo yaryar oo ereyo ah.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCards",
+      "source": "Cards",
+      "translation": "Kaararka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodSmart",
+      "source": "Adaptive masking",
+      "translation": "Maaskaro la qabsan karo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.chooseVerse",
+      "source": "Pick a verse",
+      "translation": "Dooro aayad",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionsIntro",
+      "source": "Gather passages by theme. Your collections are stored on this device.",
+      "translation": "Ku soo ururi cutubyada mawduuc ahaan. Ururintaada waxaa lagu kaydiyaa qalabkan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.chooseExercise",
+      "source": "Choose an exercise",
+      "translation": "Dooro jimicsi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_cards",
+      "source": "Cards",
+      "translation": "Kaararka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.reader",
+      "source": "Loading the text…",
+      "translation": "Qoraalka ayaa soo raraya…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.exercise",
+      "source": "Preparing the exercise…",
+      "translation": "Diyaarinta jimicsiga…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.saveError",
+      "source": "Your space could not be saved. Please try again.",
+      "translation": "Meeshaada lama keydin karin. Fadlan isku day mar kale.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.demoNotice",
+      "source": "Local demo: use fictional credentials, not a personal password. This account will not be synced.",
+      "translation": "Bandhig maxalli ah: isticmaal aqoonsiyo khiyaali ah, ee maaha erayga sirta ah ee shaqsiga ah. Akoonkan lama isku dari doono.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.password",
+      "source": "Password",
+      "translation": "Furaha sirta ah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.memorizeDesc",
+      "source": "Choose your verses and move at your own pace, one session at a time.",
+      "translation": "Dooro aayadahaaga oo ku dhaqaaq xawaarahaaga, hal kalfadhi markiiba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.familyDesc",
+      "source": "Explore the Family demo and imagine memorizing with loved ones. Real invitations are still being finalized.",
+      "translation": "Sahamin bandhigga Qoyska oo qiyaas inaad la xasuusato kuwa aad jeceshahay. Casuumaadaha dhabta ah wali waa la dhammaystirayaa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryTitle",
+      "source": "Understand your memory",
+      "translation": "Fahmo xusuustaada",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewLibrary",
+      "source": "Collection",
+      "translation": "Uruurinta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activeDaysHint",
+      "source": "{{active}} days out of {{days}}",
+      "translation": "{{active}} maalmo ka baxsan {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksSummary",
+      "source": "Books ranked by number of memorised verses.",
+      "translation": "Buugaagta waxaa loo kala saaray tirada aayadaha la xifdiyay.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.masteredShort",
+      "source": "mastered",
+      "translation": "xirfad leh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "translation": "Dib u eeg fudeydka dib u eegista",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSummary",
+      "source": "{{mastered}} mastered, {{learning}} in progress, {{fresh}} new.",
+      "translation": "{{mastered}} oo la bartay, {{learning}} oo socda, {{fresh}} cusub.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews",
+      "source": "{{count}} simulated reviews",
+      "translation": "Dib u eegista la matalay ee {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_other",
+      "source": "{{count}} simulated reviews",
+      "translation": "Dib u eegista la matalay ee {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallenge",
+      "source": "Test challenge",
+      "translation": "Caqabadda tijaabada",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyResetChallenge",
+      "source": "Reset challenge",
+      "translation": "Dib u deji caqabadda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.badge",
+      "source": "Demo",
+      "translation": "Bandhig",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.reset",
+      "source": "Reset demo",
+      "translation": "Dib u deji demo-ga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.intro",
+      "source": "Choose days and times for each activity. This schedule is separate from the daily reminders above.",
+      "translation": "Dooro maalmo iyo waqtiyo hawl kasta. Jadwalkani waa ka duwan yahay xasuusinta maalinlaha ah ee kor ku xusan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_opaque",
+      "source": "Opaque",
+      "translation": "Doog ah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.opaque",
+      "source": "Opaque",
+      "translation": "Doog ah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassLowReadability",
+      "source": "Reduced readability",
+      "translation": "Akhris la'aan yar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "Dib u celi galaaska",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.text",
+      "source": "Text",
+      "translation": "Qoraal",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.currentGradient",
+      "source": "Current gradient",
+      "translation": "Jaangooynta hadda jirta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_objets",
+      "source": "Objects",
+      "translation": "Walxaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.analyticsHint",
+      "source": "Charts and retention",
+      "translation": "Jaantusyada iyo haynta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsScopeUnavailable",
+      "source": "Calculation unavailable: sign in and select a profile and family. Loading or a read error can also make data temporarily unavailable.",
+      "translation": "Xisaabintu ma diyaarsana: gal oo dooro bog iyo qoys. Soo rarista ama qalad akhris ayaa sidoo kale ka dhigi kara xogta mid aan si ku meel gaar ah loo heli karin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionFormRequirements",
+      "source": "Choose a passage and at least one loaded participant. Missing profiles or identical names cannot be selected. The mode is a label for a local self-reported session, not a remote exercise.",
+      "translation": "Dooro qayb iyo ugu yaraan hal ka qaybgale oo la soo buuxiyay. Astaamaha maqan ama magacyo isku mid ah lama dooran karo. Habkani waa calaamad loogu talagalay kalfadhi maxalli ah oo iskiis isu soo sheegay, ee maaha jimicsi fog.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLeaf",
+      "source": "Leaf",
+      "translation": "Caleen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.rankingLabel",
+      "source": "Rank and points",
+      "translation": "Darajada iyo dhibcaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.change",
+      "source": "Change",
+      "translation": "Isbeddel",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.weeklyLeaderboard",
+      "source": "This week’s leaderboard",
+      "translation": "Hogaamiyeyaasha toddobaadkan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.recentFamilies",
+      "source": "Recent families",
+      "translation": "Qoysaskii ugu dambeeyay",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createProfile",
+      "source": "Create a profile",
+      "translation": "Samee bog",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.behind",
+      "source": "Behind",
+      "translation": "Gadaasha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.bonusEach",
+      "source": "Bonus for everyone: +{{points}} pts",
+      "translation": "Gunno qof walba ah: +{{points}} pts",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeTitleLabel",
+      "source": "Challenge title",
+      "translation": "Cinwaanka tartanka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesHint",
+      "source": "Challenge progress is saved on this device; it is not synchronized with other devices.",
+      "translation": "Horumarka caqabadda waxaa lagu keydiyaa qalabkan; lama jaanqaadi karo aaladaha kale.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesInCommon",
+      "source": "Shared challenges",
+      "translation": "Caqabadaha la wadaago",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorLabel",
+      "source": "Colour",
+      "translation": "Midab",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.daysAgo",
+      "source": "{{count}} d ago",
+      "translation": "{{count}} ka hor",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnStreak",
+      "source": "Streak day",
+      "translation": "Maalin firfircoon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.liveTitle",
+      "source": "Live session",
+      "translation": "Kalfadhiga tooska ah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.memberNotFound",
+      "source": "This member is no longer part of the active family (or their profile is no longer readable).",
+      "translation": "Xubintan mar dambe kama mid aha qoyska firfircoon (ama profile-koodu mar dambe lama akhrin karo).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.newSession",
+      "source": "New session",
+      "translation": "Kalfadhi cusub",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nextTier",
+      "source": "Next tier: {{points}}",
+      "translation": "Heerka xiga: {{points}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengeForMember",
+      "source": "This member is not taking part in any running challenge.",
+      "translation": "Xubintan kama qayb qaadanayso tartan kasta oo orod ah.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passagePlaceholder",
+      "source": "Psalms 23:1-6",
+      "translation": "Sabuurradii 23:1-6",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationHero",
+      "source": "Memorise together",
+      "translation": "Wadajir u xasuuso",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationTitle",
+      "source": "The family",
+      "translation": "Qoyska",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.previewHint",
+      "source": "This is how your family will appear.",
+      "translation": "Sidaas ayay qoyskaagu u muuqan doonaan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetMonday",
+      "source": "Every Monday",
+      "translation": "Isniin kasta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleAdmin",
+      "source": "Admin",
+      "translation": "Maamule",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionSummaryTitle",
+      "source": "Session finished",
+      "translation": "Kalfadhigu wuu dhammaaday",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOffline",
+      "source": "Offline · memorising locally",
+      "translation": "Offline · xasuusinta maxalliga ah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.summaryScoring",
+      "source": "Each card you knew is worth 5 points; the team bonus (+{{bonus}}) goes to everyone once the session ends together.",
+      "translation": "Kaar kasta oo aad taqaanay wuxuu u dhigmaa 5 dhibcood; gunnada kooxda (+{{bonus}}) waxay u socotaa qof walba marka kulanku dhammaado.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabSoon",
+      "source": "Upcoming",
+      "translation": "Soo socda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tapToFlip",
+      "source": "Tap to flip the card",
+      "translation": "Taabo si aad u rogto kaarka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unitDays",
+      "source": "days",
+      "translation": "maalmo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineBody",
+      "source": "Offline, no account needed.",
+      "translation": "Offline, akoon looma baahna.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactKeepGoing",
+      "source": "Continue",
+      "translation": "Sii wad",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branches",
+      "source": "Branches",
+      "translation": "Laamaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.communities",
+      "source": "Communities",
+      "translation": "Bulshooyinka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataMeasured",
+      "source": "These figures are read from the local SQLite base when the screen opens. No version number is shown: the base does not expose one.",
+      "translation": "Tirooyinkan waxaa laga akhriyaa saldhigga SQLite ee maxalliga ah marka shaashadu furto. Lambarka nooca lama muujin: saldhiggu ma soo bandhigo mid.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataTitle",
+      "source": "Semantic data",
+      "translation": "Xogta macnaha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.decisionTitle",
+      "source": "Decision",
+      "translation": "Go'aan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installedVersion",
+      "source": "Local base status",
+      "translation": "Xaaladda saldhigga maxalliga ah",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mine",
+      "source": "My tags",
+      "translation": "Calaamadahayga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.myTags",
+      "source": "My tags",
+      "translation": "Calaamadahayga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noRelations",
+      "source": "This tag has no branch yet: add other concepts to the same verse to link it.",
+      "translation": "Calaamaddani weli ma lahan laan: ku dar fikrado kale isla aayadda si aad ugu xidho.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.offlineNote",
+      "source": "The semantic base is local: it works offline and makes no network call when it opens.",
+      "translation": "Saldhigga macnuhu waa mid maxalli ah: wuxuu ka shaqeeyaa offline mana sameeyo wicitaan shabakadeed marka uu furmo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseNode",
+      "source": "Review this node",
+      "translation": "Dib u eeg qaybtan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.unavailableDesc",
+      "source": "The notebook could not be read on this device. Your notes are not deleted.",
+      "translation": "Buugga xusuus-qorka laguma akhrin karo qalabkan. Qoraalladaada lama tirtirin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

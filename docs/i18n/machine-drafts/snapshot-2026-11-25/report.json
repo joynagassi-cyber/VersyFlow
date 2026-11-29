@@ -1,0 +1,228 @@
+{
+  "status": "UNAPPROVED — not runtime resources",
+  "xlsxSha256": "7f9f5173a58fdc672e88618b45a77ed35090a31ce717f7a408aa110e58d58546",
+  "manifestSha256": "390e59f0357dbdd126d2f5e9083bbbea0a824bcb4897d5f138a8cc00aab7c573",
+  "counts": {
+    "unresolved": 50117,
+    "machine-draft": 5447,
+    "identical-source-needs-review": 49,
+    "legacy-placeholder-damaged": 11,
+    "placeholder-damaged": 5
+  },
+  "locales": {
+    "fr": {
+      "unresolved": 3,
+      "machine-draft": 3
+    },
+    "en": {},
+    "ar": {
+      "unresolved": 1106,
+      "machine-draft": 119
+    },
+    "de": {
+      "unresolved": 1155,
+      "identical-source-needs-review": 6,
+      "machine-draft": 123
+    },
+    "zh": {
+      "unresolved": 1172,
+      "machine-draft": 124
+    },
+    "es": {
+      "unresolved": 1177,
+      "machine-draft": 125
+    },
+    "pt": {
+      "unresolved": 1156,
+      "machine-draft": 130,
+      "identical-source-needs-review": 4,
+      "legacy-placeholder-damaged": 1
+    },
+    "id": {
+      "unresolved": 1152,
+      "machine-draft": 138,
+      "legacy-placeholder-damaged": 1,
+      "identical-source-needs-review": 5
+    },
+    "ms": {
+      "unresolved": 1147,
+      "machine-draft": 146,
+      "identical-source-needs-review": 3
+    },
+    "vi": {
+      "unresolved": 1149,
+      "machine-draft": 132,
+      "legacy-placeholder-damaged": 1,
+      "identical-source-needs-review": 3
+    },
+    "hi": {
+      "unresolved": 1161,
+      "identical-source-needs-review": 1,
+      "machine-draft": 134
+    },
+    "sw": {
+      "unresolved": 1152,
+      "machine-draft": 143,
+      "identical-source-needs-review": 1
+    },
+    "ta": {
+      "unresolved": 1139,
+      "machine-draft": 157
+    },
+    "te": {
+      "unresolved": 1166,
+      "machine-draft": 130
+    },
+    "th": {
+      "unresolved": 1159,
+      "machine-draft": 124,
+      "identical-source-needs-review": 2
+    },
+    "tr": {
+      "machine-draft": 113,
+      "unresolved": 1181,
+      "identical-source-needs-review": 2
+    },
+    "ru": {
+      "unresolved": 1165,
+      "machine-draft": 130,
+      "identical-source-needs-review": 1
+    },
+    "ja": {
+      "unresolved": 1168,
+      "machine-draft": 127,
+      "placeholder-damaged": 1
+    },
+    "ko": {
+      "unresolved": 1167,
+      "machine-draft": 128,
+      "placeholder-damaged": 1
+    },
+    "he": {
+      "unresolved": 1159,
+      "machine-draft": 132
+    },
+    "nl": {
+      "unresolved": 1174,
+      "machine-draft": 118,
+      "identical-source-needs-review": 4
+    },
+    "pl": {
+      "unresolved": 1179,
+      "machine-draft": 117,
+      "identical-source-needs-review": 1
+    },
+    "it": {
+      "unresolved": 1147,
+      "machine-draft": 154,
+      "identical-source-needs-review": 1
+    },
+    "fa": {
+      "unresolved": 1159,
+      "machine-draft": 136,
+      "legacy-placeholder-damaged": 1
+    },
+    "bn": {
+      "unresolved": 1144,
+      "machine-draft": 151,
+      "identical-source-needs-review": 1
+    },
+    "ur": {
+      "unresolved": 1171,
+      "machine-draft": 133
+    },
+    "am": {
+      "unresolved": 1172,
+      "machine-draft": 123,
+      "identical-source-needs-review": 1
+    },
+    "ne": {
+      "unresolved": 1150,
+      "machine-draft": 146
+    },
+    "ha": {
+      "unresolved": 1152,
+      "machine-draft": 139,
+      "identical-source-needs-review": 5
+    },
+    "yo": {
+      "unresolved": 1163,
+      "machine-draft": 131,
+      "legacy-placeholder-damaged": 1,
+      "identical-source-needs-review": 1
+    },
+    "ku": {
+      "machine-draft": 110,
+      "unresolved": 1186
+    },
+    "ps": {
+      "unresolved": 1162,
+      "machine-draft": 133,
+      "legacy-placeholder-damaged": 1
+    },
+    "sd": {
+      "unresolved": 1153,
+      "machine-draft": 131,
+      "legacy-placeholder-damaged": 1
+    },
+    "ml": {
+      "unresolved": 1163,
+      "machine-draft": 132,
+      "legacy-placeholder-damaged": 1
+    },
+    "si": {
+      "unresolved": 1165,
+      "machine-draft": 128,
+      "identical-source-needs-review": 1,
+      "legacy-placeholder-damaged": 1,
+      "placeholder-damaged": 1
+    },
+    "km": {
+      "unresolved": 1169,
+      "machine-draft": 127
+    },
+    "lo": {
+      "unresolved": 1155,
+      "machine-draft": 141
+    },
+    "my": {
+      "unresolved": 1147,
+      "machine-draft": 148,
+      "identical-source-needs-review": 1
+    },
+    "zh-Hant": {
+      "unresolved": 1161,
+      "machine-draft": 134,
+      "identical-source-needs-review": 1
+    },
+    "fil": {
+      "unresolved": 1177,
+      "machine-draft": 118,
+      "identical-source-needs-review": 1
+    },
+    "ig": {
+      "unresolved": 1144,
+      "machine-draft": 149,
+      "legacy-placeholder-damaged": 1,
+      "placeholder-damaged": 1,
+      "identical-source-needs-review": 1
+    },
+    "tw": {
+      "unresolved": 1296
+    },
+    "so": {
+      "unresolved": 1148,
+      "machine-draft": 144,
+      "identical-source-needs-review": 2,
+      "legacy-placeholder-damaged": 1,
+      "placeholder-damaged": 1
+    },
+    "dz": {
+      "unresolved": 1296
+    },
+    "st": {
+      "unresolved": 1150,
+      "machine-draft": 146
+    }
+  }
+}

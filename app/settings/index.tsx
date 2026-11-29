@@ -1,3 +1,4 @@
+import { useIsRail } from '@/hooks/useIsDesktop';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -33,21 +34,33 @@ import {
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
 import { useAuthStore } from '@/store/auth-store';
 import { isMockMode } from '@/dev/mode';
-import { useSettingsStore, type BibleVersionType } from '@/store/settings-store';
+import {
+  useSettingsStore,
+  type BibleVersionType,
+} from '@/store/settings-store';
 import { getTranslationDisplayInfo } from '@/services/bible-translation-names';
 import { fireAndForget } from '@/lib/fire-and-forget';
 
 type Row = { label: string; icon: IconSvgElement; to: string };
 
 /** The three version types, with their i18n keys (shared with onboarding). */
-const VERSION_TYPES: { id: BibleVersionType; i18nKey: string; label: string }[] = [
-  { id: 'classical', i18nKey: 'onboarding.versionTypeClassical', label: 'Classique' },
+const VERSION_TYPES: {
+  id: BibleVersionType;
+  i18nKey: string;
+  label: string;
+}[] = [
+  {
+    id: 'classical',
+    i18nKey: 'onboarding.versionTypeClassical',
+    label: 'Classique',
+  },
   { id: 'modern', i18nKey: 'onboarding.versionTypeModern', label: 'Moderne' },
   { id: 'revised', i18nKey: 'onboarding.versionTypeRevised', label: 'Révisée' },
 ];
 
 export default function SettingsScreen() {
   const navigate = useNavigate();
+  const isDesktop = useIsRail();
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -59,7 +72,8 @@ export default function SettingsScreen() {
     navigate('/auth');
   };
 
-  const displayName = user?.display_name || t('settings.localUser', 'Utilisateur');
+  const displayName =
+    user?.display_name || t('settings.localUser', 'Utilisateur');
   const bibleTranslation = useSettingsStore((s) => s.bibleTranslation);
   const bibleVersionType = useSettingsStore((s) => s.bibleVersionType);
   const setBibleVersionType = useSettingsStore((s) => s.setBibleVersionType);
@@ -81,7 +95,10 @@ export default function SettingsScreen() {
       ],
     },
     {
-      title: t('settings.activitiesSection', 'Activités & Données personnelles'),
+      title: t(
+        'settings.activitiesSection',
+        'Activités & Données personnelles',
+      ),
       icon: ListChecks,
       items: [
         {
@@ -95,17 +112,37 @@ export default function SettingsScreen() {
       title: t('settings.appSection', 'Application'),
       icon: LayoutGrid,
       items: [
-        { label: t('settings.uiLanguage', 'Langue de l’interface'), icon: Languages, to: '/settings/languages' },
-        { label: t('settings.session', 'Session de mémorisation'), icon: Calendar, to: '/settings/session' },
-        { label: t('settings.reminders', 'Rappels & notifications'), icon: Bell, to: '/settings/reminders' },
+        {
+          label: t('settings.uiLanguage', 'Langue de l’interface'),
+          icon: Languages,
+          to: '/settings/languages',
+        },
+        {
+          label: t('settings.session', 'Session de mémorisation'),
+          icon: Calendar,
+          to: '/settings/session',
+        },
+        {
+          label: t('settings.reminders', 'Rappels & notifications'),
+          icon: Bell,
+          to: '/settings/reminders',
+        },
       ],
     },
     {
       title: t('settings.appearanceSection', 'Apparence & Lecture'),
       icon: Palette,
       items: [
-        { label: t('settings.theme', 'Thème, couleurs & Lecture'), icon: Palette, to: '/settings/appearance' },
-        { label: t('settings.themeImage', "Thèmes d'image"), icon: Layers, to: '/settings/theme-picker' },
+        {
+          label: t('settings.theme', 'Thème, couleurs & Lecture'),
+          icon: Palette,
+          to: '/settings/appearance',
+        },
+        {
+          label: t('settings.themeImage', "Thèmes d'image"),
+          icon: Layers,
+          to: '/settings/theme-picker',
+        },
       ],
     },
     {
@@ -137,22 +174,38 @@ export default function SettingsScreen() {
       title: t('settings.aboutSection', 'À propos'),
       icon: Sparkles,
       items: [
-        { label: t('settings.about', 'À propos de VersyFlow'), icon: Sparkles, to: '/settings/about' },
+        {
+          label: t('settings.about', 'À propos de VersyFlow'),
+          icon: Sparkles,
+          to: '/settings/about',
+        },
       ],
     },
     {
       title: t('settings.dataSection', 'Données & Synchronisation'),
       icon: Cloud,
       items: [
-        { label: t('settings.backup', 'Sauvegarde & export'), icon: Cloud, to: '/settings/backup' },
-        { label: t('settings.privacy', 'Confidentialité & données'), icon: Shield, to: '/settings/privacy' },
+        {
+          label: t('settings.backup', 'Sauvegarde & export'),
+          icon: Cloud,
+          to: '/settings/backup',
+        },
+        {
+          label: t('settings.privacy', 'Confidentialité & données'),
+          icon: Shield,
+          to: '/settings/privacy',
+        },
       ],
     },
     {
       title: t('settings.newFeaturesSection', 'Nouveautés'),
       icon: Sparkles,
       items: [
-        { label: t('settings.versions', 'Versions de la Bible'), icon: BookText, to: '/settings/available-translations' },
+        {
+          label: t('settings.versions', 'Versions de la Bible'),
+          icon: BookText,
+          to: '/settings/available-translations',
+        },
       ],
     },
     // Mock-mode only: the test control room (seed / reset / local API).
@@ -163,7 +216,10 @@ export default function SettingsScreen() {
             icon: Beaker,
             items: [
               {
-                label: t('settings.devPanel', 'Panneau de test (mock, données locales)'),
+                label: t(
+                  'settings.devPanel',
+                  'Panneau de test (mock, données locales)',
+                ),
                 icon: Beaker,
                 to: '/dev',
               },
@@ -187,10 +243,16 @@ export default function SettingsScreen() {
               {displayName}
             </span>
             <span className="block truncate text-sm text-text-muted">
-              {isAuthenticated ? t('settings.connected', 'Connecte') : t('settings.localMode', 'Mode local')}
+              {isAuthenticated
+                ? t('settings.connected', 'Connecte')
+                : t('settings.localMode', 'Mode local')}
             </span>
           </span>
-          <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
+          <DuoIcon
+            icon={ChevronRight}
+            size={20}
+            className="directional text-text-muted"
+          />
         </button>
 
         {/* Active translation pill (abbreviation + full name, subtitle). */}
@@ -202,7 +264,9 @@ export default function SettingsScreen() {
             <p className="truncate text-sm font-bold text-text-primary">
               {translationInfo.abbreviation}
               {translationInfo.abbreviation !== translationInfo.name && (
-                <span className="ms-2 font-medium text-text-muted">· {translationInfo.name}</span>
+                <span className="ms-2 font-medium text-text-muted">
+                  · {translationInfo.name}
+                </span>
               )}
             </p>
             <p className="text-xs text-text-muted">
@@ -238,7 +302,8 @@ export default function SettingsScreen() {
               </div>
             </div>
           </div>
-          <DuoIcon icon={ChevronRight}
+          <DuoIcon
+            icon={ChevronRight}
             size={20}
             className="directional cursor-pointer text-text-muted"
             onClick={() => navigate('/settings/available-translations')}
@@ -246,34 +311,50 @@ export default function SettingsScreen() {
         </div>
 
         {/* Divided vertical sections */}
-        {groups.map((group, gi) => (
-          <div key={gi}>
-            <p className="mb-2 flex items-center gap-2 px-1 section-label">
-              <DuoIcon icon={group.icon} size={16} className="text-primary" />
-              {group.title}
-            </p>
-            <div className="g2 overflow-hidden">
-              {group.items.map((item, i) => (
-                <button
-                  key={i}
-                  onClick={() => navigate(item.to)}
-                  className={
-                    'flex w-full items-center justify-between px-4 py-3.5 text-start ' +
-                    (i < group.items.length - 1
-                      ? 'border-b border-[color:var(--color-divider)]'
-                      : '')
-                  }
-                >
-                  <span className="flex items-center gap-3">
-                    <DuoIcon icon={item.icon} size={20} className="text-text-muted" />
-                    <span className="text-base text-text-primary">{item.label}</span>
-                  </span>
-                  <DuoIcon icon={ChevronRight} size={16} className="directional text-text-muted" />
-                </button>
-              ))}
+        {groups
+          .filter(
+            (group) =>
+              !isDesktop ||
+              !group.items.some((item) => item.to === '/settings/navigation'),
+          )
+          .map((group, gi) => (
+            <div key={gi}>
+              <p className="mb-2 flex items-center gap-2 px-1 section-label">
+                <DuoIcon icon={group.icon} size={16} className="text-primary" />
+                {group.title}
+              </p>
+              <div className="g2 overflow-hidden">
+                {group.items.map((item, i) => (
+                  <button
+                    key={i}
+                    onClick={() => navigate(item.to)}
+                    className={
+                      'flex w-full items-center justify-between px-4 py-3.5 text-start ' +
+                      (i < group.items.length - 1
+                        ? 'border-b border-[color:var(--color-divider)]'
+                        : '')
+                    }
+                  >
+                    <span className="flex items-center gap-3">
+                      <DuoIcon
+                        icon={item.icon}
+                        size={20}
+                        className="text-text-muted"
+                      />
+                      <span className="text-base text-text-primary">
+                        {item.label}
+                      </span>
+                    </span>
+                    <DuoIcon
+                      icon={ChevronRight}
+                      size={16}
+                      className="directional text-text-muted"
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
 
         {/* Sign out */}
         {isAuthenticated && (
@@ -300,15 +381,26 @@ export default function SettingsScreen() {
             {t('settings.signOutTitle', 'Deconnexion')}
           </DialogTitle>
           <DialogDescription className="mt-2 text-sm text-text-secondary">
-            {t('settings.signOutConfirm', 'Etes-vous sur de vouloir vous deconnecter ?')}
+            {t(
+              'settings.signOutConfirm',
+              'Etes-vous sur de vouloir vous deconnecter ?',
+            )}
           </DialogDescription>
           <div className="mt-5 flex gap-3">
-              <Button variant="ghost" className="flex-1" onClick={() => setShowConfirm(false)}>
-                {t('common.cancel', 'Annuler')}
-              </Button>
-              <Button variant="destructive" className="flex-1" onClick={handleSignOut}>
-                {t('settings.signOut', 'Deconnexion')}
-              </Button>
+            <Button
+              variant="ghost"
+              className="flex-1"
+              onClick={() => setShowConfirm(false)}
+            >
+              {t('common.cancel', 'Annuler')}
+            </Button>
+            <Button
+              variant="destructive"
+              className="flex-1"
+              onClick={handleSignOut}
+            >
+              {t('settings.signOut', 'Deconnexion')}
+            </Button>
           </div>
         </DialogContent>
       </Dialog>

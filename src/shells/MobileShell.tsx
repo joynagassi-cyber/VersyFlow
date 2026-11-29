@@ -1,3 +1,4 @@
+import { RouteContent } from './RouteContent';
 import { BackgroundPanel } from '@/components/ui/BackgroundPanel';
 /**
  * MobileShell — la structure mobile, extraite telle quelle de
@@ -5,7 +6,7 @@ import { BackgroundPanel } from '@/components/ui/BackgroundPanel';
  *
  * Principes préservés :
  *  - une seule barre d'onglets basse, compacte, atteignable au pouce ;
- *  - bouton de menu (tiroir) et FAB « nouvelle session » à portée de pouce ;
+ *  - bouton de menu (tiroir), sans bouton flottant global ;
  *  - `pb-[env(safe-area-inset-bottom)]` sur la barre basse : pas de commande
  *    sous l'indicateur d'accueil iOS ;
  *  - le clavier : Ionic (`IonPage`) gère le redimensionnement, la zone de
@@ -14,13 +15,11 @@ import { BackgroundPanel } from '@/components/ui/BackgroundPanel';
  *  - aucune barre latérale de bureau n'est montée ici.
  */
 
-import { IonFab, IonFabButton, IonPage } from '@ionic/react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { IonPage } from '@ionic/react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { Menu01Icon, PlusSignIcon } from '@/components/ui/solar-icons';
+import { Menu01Icon } from '@/components/ui/solar-icons';
 import { BottomTabs } from '@/components/navigation/BottomTabs';
-import { QuickDock } from '@/components/navigation/QuickDock';
 import { HamburgerMenu } from '@/components/navigation/HamburgerMenu';
 import { Logo } from '@/components/brand/Logo';
 import { useUiStore } from '@/store/ui-store';
@@ -28,15 +27,15 @@ import { DemoModeBadge } from '@/components/dev/DemoModeBadge';
 import { SkipLink } from '@/components/layout/SkipLink';
 
 export function MobileShell() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const openMenu = useUiStore((s) => s.openMenu);
+  const menuOpen = useUiStore((s) => s.menuOpen);
 
   return (
     <>
       <SkipLink />
       <HamburgerMenu />
-      <IonPage>
+      <IonPage className="mobile-shell">
         <div
           id="main-content"
           className="app-main app-canvas relative flex h-full flex-col overflow-hidden bg-background"
@@ -44,14 +43,25 @@ export function MobileShell() {
           <div className="mobile-header g1 flex items-center justify-between px-4 py-2">
             <button
               onClick={openMenu}
+              aria-expanded={menuOpen}
+              aria-controls={menuOpen ? 'mobile-navigation' : undefined}
+              aria-haspopup="dialog"
               className="touch-target rounded-full active:bg-surface-tint"
               aria-label={t('shell.openMenu', 'Ouvrir le menu')}
             >
-              <DuoIcon icon={Menu01Icon} size={24} color="var(--color-text-primary)" />
+              <DuoIcon
+                icon={Menu01Icon}
+                size={24}
+                color="var(--color-text-primary)"
+              />
             </button>
             <div className="flex items-center gap-2">
-              <span className="brand-tile"><Logo size={24} /></span>
-              <span className="text-primary text-base font-extrabold">VersyFlow</span>
+              <span className="brand-tile">
+                <Logo size={24} />
+              </span>
+              <span className="text-primary text-base font-extrabold">
+                VersyFlow
+              </span>
             </div>
             <div className="flex items-center justify-end gap-1.5">
               <DemoModeBadge />
@@ -63,19 +73,9 @@ export function MobileShell() {
             className="mobile-content min-h-0 flex-1 overflow-hidden"
             aria-label={t('shell.mainRegion', 'Contenu de l’écran')}
           >
-            <Outlet />
+            <RouteContent />
           </main>
 
-          <IonFab horizontal="end" vertical="bottom" style={{ marginBottom: '116px' }}>
-            <IonFabButton
-              onClick={() => navigate('/memorization/session')}
-              aria-label={t('shell.newSession', 'Nouvelle session de mémorisation')}
-            >
-              <DuoIcon icon={PlusSignIcon} size={24} />
-            </IonFabButton>
-          </IonFab>
-
-          <QuickDock />
           <BottomTabs />
         </div>
       </IonPage>

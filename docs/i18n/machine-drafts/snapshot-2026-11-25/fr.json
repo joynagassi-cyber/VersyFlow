@@ -1,0 +1,29 @@
+{
+  "locale": "fr",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "homeDesign.reviewedToday_many",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "Versets {{count, worldInteger}} examinés aujourd'hui",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_many",
+      "source": "{{count}} simulated reviews",
+      "translation": "Avis simulés {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_many",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "Clés de démonstration {{count}} effacées, base de données réinitialisée.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

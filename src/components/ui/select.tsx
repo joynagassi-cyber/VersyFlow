@@ -18,7 +18,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'flex h-11 w-full items-center justify-between rounded-lg border border-border bg-surface px-4 text-sm text-text-primary outline-none focus:border-primary',
+      'flex min-h-12 w-full items-center justify-between rounded-lg border border-border bg-surface px-4 text-sm text-text-primary outline-none focus:border-primary',
       className,
     )}
     {...props}
@@ -40,13 +40,15 @@ const SelectContent = React.forwardRef<
       ref={ref}
       position={position}
       className={cn(
-        'relative z-50 min-w-[180px] rounded-lg border border-border bg-surface p-1 shadow-md',
+        'app-select-popup relative z-[70] min-w-[180px] rounded-lg border border-border bg-surface p-1 shadow-md',
         position === 'popper' && 'translate-y-1',
         className,
       )}
       {...props}
     >
-      <SelectPrimitive.Viewport className="p-1">{children}</SelectPrimitive.Viewport>
+      <SelectPrimitive.Viewport className="p-1">
+        {children}
+      </SelectPrimitive.Viewport>
     </SelectPrimitive.Content>
   </SelectPrimitive.Portal>
 ));
@@ -58,7 +60,10 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
     ref={ref}
-    className={cn('px-3 py-1.5 text-sm font-semibold text-text-primary', className)}
+    className={cn(
+      'px-3 py-1.5 text-sm font-semibold text-text-primary',
+      className,
+    )}
     {...props}
   />
 ));
@@ -71,15 +76,15 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center rounded-md px-3 py-2 text-sm text-text-primary outline-none focus:bg-surface-tint data-[disabled]:opacity-50',
+      'relative flex min-h-12 cursor-pointer select-none items-center rounded-md px-3 py-2 text-sm text-text-primary outline-none focus:bg-surface-tint data-[disabled]:opacity-50',
       className,
     )}
     {...props}
   >
-    <SelectPrimitive.ItemIndicator className="ms-auto">
+    <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+    <SelectPrimitive.ItemIndicator className="ms-auto ps-3">
       <DuoIcon icon={Check} size={16} className="text-primary" />
     </SelectPrimitive.ItemIndicator>
-    <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
   </SelectPrimitive.Item>
 ));
 SelectItem.displayName = 'SelectItem';

@@ -1,0 +1,946 @@
+{
+  "locale": "hi",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.coverSaveError",
+      "source": "Storage is full: your previous cover is preserved.",
+      "translation": "भंडारण क्षमता पूरी हो चुकी है: आपका पिछला कवर सुरक्षित है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination21",
+      "source": "Family leaderboard",
+      "translation": "पारिवारिक लीडरबोर्ड",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination45",
+      "source": "Create a tag",
+      "translation": "टैग बनाएं",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination46",
+      "source": "Semantic tree",
+      "translation": "सिमेंटिक ट्री",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination53",
+      "source": "Written recall",
+      "translation": "लिखित वापसी",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.mission",
+      "source": "Keep Scripture in memory",
+      "translation": "पवित्रशास्त्र को याद रखें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.revealLevel",
+      "source": "Reveal level",
+      "translation": "स्तर प्रकट करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.material",
+      "source": "Material",
+      "translation": "सामग्री",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewEvents_other",
+      "source": "{{count, worldInteger}} recorded reviews",
+      "translation": "{{count, worldInteger}} ने समीक्षाएँ दर्ज कीं",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendarHint",
+      "source": "One dot = one member with recorded activity. Local data.",
+      "translation": "एक बिंदु = गतिविधि दर्ज किए गए एक सदस्य का प्रतिनिधित्व करता है। स्थानीय डेटा।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-started",
+      "source": "started the challenge",
+      "translation": "चुनौती शुरू की",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealHint",
+      "source": "Recall the passage. Each press reveals the next part in its original order, keeping verses separate.",
+      "translation": "इस अंश को याद करें। प्रत्येक बार दबाने पर अगला भाग अपने मूल क्रम में प्रकट होता है, जिससे छंद अलग-अलग रहते हैं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealedHint",
+      "source": "The entire passage is now visible. This indicates a complete reading, not a measure of memorization.",
+      "translation": "अब पूरा पाठ स्पष्ट रूप से दिखाई दे रहा है। यह पूर्ण पठन को दर्शाता है, न कि रटने को।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.cardsTitle",
+      "source": "Recall the verse",
+      "translation": "श्लोक को याद करो",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.loadError",
+      "source": "Your passages are unavailable",
+      "translation": "आपके अंश अनुपलब्ध हैं",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.returnToPassage",
+      "source": "Return to Scripture",
+      "translation": "धर्मग्रंथ पर लौटें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.scheduleUnknown",
+      "source": "Check your review queue for passages to revisit.",
+      "translation": "पुनः पढ़ने के लिए अंशों की समीक्षा के लिए अपनी समीक्षा सूची देखें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.journeyOverview",
+      "source": "Your journey",
+      "translation": "आपकी यात्रा",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.summaryReadError",
+      "source": "Statistics could not be read. Try again to view your journey.",
+      "translation": "आंकड़े पढ़े नहीं जा सके। अपनी यात्रा देखने के लिए पुनः प्रयास करें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageError",
+      "source": "The language could not be applied. Please try again.",
+      "translation": "भाषा लागू नहीं हो सकी। कृपया पुनः प्रयास करें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.page",
+      "source": "Page {{current}} of {{total}}",
+      "translation": "{{total}} का पेज {{current}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeRead",
+      "source": "Read a passage in context.",
+      "translation": "संदर्भ सहित एक अनुच्छेद पढ़ें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileNameHint",
+      "source": "Between 2 and 30 characters. A first name or nickname is enough.",
+      "translation": "2 से 30 अक्षरों के बीच। पहला नाम या उपनाम काफी है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleHint",
+      "source": "Begin with a translation whose text is available on this device.",
+      "translation": "उस अनुवाद से शुरुआत करें जिसका पाठ इस डिवाइस पर उपलब्ध है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.availableBibles",
+      "source": "Ready to read",
+      "translation": "पढ़ने के लिए तैयार",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.reminderHint",
+      "source": "A reminder, only if you want one. You can continue without enabling notifications.",
+      "translation": "यह रिमाइंडर केवल तभी भेजा जाएगा जब आप चाहें। आप नोटिफिकेशन चालू किए बिना भी काम जारी रख सकते हैं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.expandCollapse",
+      "source": "Expand / collapse",
+      "translation": "एकाएक तेजी से गिरना",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit1Title",
+      "source": "The right moment",
+      "translation": "सही समय",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Desc",
+      "source": "Built on advanced cognitive research (Free Spaced Repetition Scheduler).",
+      "translation": "उन्नत संज्ञानात्मक अनुसंधान पर आधारित (फ्री स्पेस्ड रिपीटिशन शेड्यूलर)।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.optimalRetention",
+      "source": "Optimal FSRS retention",
+      "translation": "इष्टतम एफएसआरएस प्रतिधारण",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseNumbers",
+      "source": "Verse numbers",
+      "translation": "श्लोक संख्याएँ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.readingMode",
+      "source": "Chapter navigation",
+      "translation": "अध्याय नेविगेशन",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.nextChapter",
+      "source": "Next chapter",
+      "translation": "अगला अध्याय",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.noResultsTitle",
+      "source": "No book found",
+      "translation": "कोई पुस्तक नहीं मिली",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.cardsUnavailable",
+      "source": "Cards unavailable right now",
+      "translation": "कार्ड फिलहाल उपलब्ध नहीं हैं",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.localOnly",
+      "source": "Automatic backups and cloud sync are not available. Export a file manually and keep a copy in a safe place. Signing in does not enable cloud storage.",
+      "translation": "स्वचालित बैकअप और क्लाउड सिंक उपलब्ध नहीं हैं। फ़ाइल को मैन्युअल रूप से निर्यात करें और उसकी एक प्रति सुरक्षित स्थान पर रखें। साइन इन करने से क्लाउड स्टोरेज सक्रिय नहीं होता है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.import",
+      "source": "Import data",
+      "translation": "डेटा आयात करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.sanctuary",
+      "source": "Treasures, Wax Seal & Arcade",
+      "translation": "खजाने, मोम की मुहर और आर्केड",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reducedTransparency",
+      "source": "Reduce transparency",
+      "translation": "पारदर्शिता कम करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineHeight",
+      "source": "Line height",
+      "translation": "ऊंची लाईन",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langCount",
+      "source": "{{count}} language",
+      "translation": "{{count}} भाषा",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationDetail",
+      "source": "Details",
+      "translation": "विवरण",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationChapters",
+      "source": "{{count}} chapter",
+      "translation": "{{count}} अध्याय",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationCancel",
+      "source": "Cancel scheduled reminders",
+      "translation": "निर्धारित अनुस्मारक रद्द करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagPlaceholder",
+      "source": "e.g. faith, forgiveness, Eternal…",
+      "translation": "उदाहरण के लिए, आस्था, क्षमा, शाश्वतता…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "semantic.textsUnavailable",
+      "source": "Verse text is not shipped on this device; only references are shown.",
+      "translation": "इस डिवाइस पर श्लोक का पाठ नहीं भेजा जाता है; केवल संदर्भ ही दिखाए जाते हैं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "खोज की तैयारी चल रही है…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.increaseMask",
+      "source": "Mask more words",
+      "translation": "अधिक शब्दों को छुपाएँ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.cardsRecallVerse",
+      "source": "Recall the verse from memory",
+      "translation": "श्लोक को याद करके सुनाइए।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.identify",
+      "source": "Who are you?",
+      "translation": "आप कौन हैं?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYet",
+      "source": "No verse worked on yet",
+      "translation": "अभी तक किसी भी छंद पर काम नहीं हुआ है",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodRecallDesc",
+      "source": "Recite from memory, then check.",
+      "translation": "पहले याद करके सुनाएं, फिर जांच लें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "बाइबल का कोई एक श्लोक चुन लें: यह विधि उस श्लोक पर लागू होगी।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.shareTitle",
+      "source": "Share your journey",
+      "translation": "अपनी यात्रा साझा करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signInDesc",
+      "source": "Sign in to return to your space.",
+      "translation": "अपने स्थान पर वापस जाने के लिए लॉग इन करें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.reviewDesc",
+      "source": "Spaced repetition and FSRS adapt reviews to your progress.",
+      "translation": "अंतराल पुनरावृति और एफएसआरएस आपकी प्रगति के अनुसार समीक्षाओं को अनुकूलित करते हैं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressDesc",
+      "source": "Follow your progress and see how far you have come.",
+      "translation": "अपनी प्रगति पर नज़र रखें और देखें कि आप कितनी दूर तक आ चुके हैं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.profileDesc",
+      "source": "Choose a name and your illustration appears automatically.",
+      "translation": "एक नाम चुनें और आपका चित्र अपने आप प्रदर्शित हो जाएगा।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.enter",
+      "source": "Enter my space",
+      "translation": "मेरे स्पेस में प्रवेश करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.title",
+      "source": "Something went wrong",
+      "translation": "कुछ गलत हो गया",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reminders.notificationBody",
+      "source": "Time to review! Open VersyFlow to continue.",
+      "translation": "समीक्षा का समय! जारी रखने के लिए VersyFlow खोलें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryBaseline",
+      "source": "No review since the first known point",
+      "translation": "पहले ज्ञात बिंदु के बाद से कोई समीक्षा नहीं हुई है",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardEaseHint",
+      "source": "Reviews rated “good” or “easy”",
+      "translation": "समीक्षाओं में “अच्छा” या “आसान” रेटिंग दी गई है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreakHint",
+      "source": "Consecutive days",
+      "translation": "लगातार दो दिन",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreakRing",
+      "source": "of 30 d",
+      "translation": "30 दिनों का",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "translation": "{{total}} की कुल समीक्षाएँ, {{max}} पर सबसे सघन सेल।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapTitle",
+      "source": "Review consistency",
+      "translation": "समीक्षा की संगति",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.peakDay",
+      "source": "single-day record",
+      "translation": "एक दिवसीय रिकॉर्ड",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarSubtitle",
+      "source": "Six dimensions, normalised",
+      "translation": "छह आयाम, मानकीकृत",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "सीखने का संतुलन",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakSubtitle",
+      "source": "Each dot is one day",
+      "translation": "प्रत्येक बिंदु एक दिन को दर्शाता है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakTitle",
+      "source": "Streak consistency",
+      "translation": "लकीर स्थिरता",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChild",
+      "source": "child",
+      "translation": "बच्चा",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_one",
+      "source": "{{count}} simulated review",
+      "translation": "{{count}} सिम्युलेटेड समीक्षा",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.isolationUnavailable",
+      "source": "Storage isolation is unavailable; the demo must not start.",
+      "translation": "स्टोरेज आइसोलेशन उपलब्ध नहीं है; डेमो शुरू नहीं होना चाहिए।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statVerses",
+      "source": "Fictional verses",
+      "translation": "काल्पनिक छंद",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statReviews",
+      "source": "Fictional reviews",
+      "translation": "काल्पनिक समीक्षाएँ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.lifetime",
+      "source": "Demo data stays in this browser until “Reset demo” or until you clear storage.",
+      "translation": "डेमो डेटा इस ब्राउज़र में तब तक रहता है जब तक आप \"डेमो रीसेट करें\" विकल्प का उपयोग नहीं करते या स्टोरेज खाली नहीं करते।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "रीसेट हो रहा है…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.native",
+      "source": "Schedule saved and sent to your device.",
+      "translation": "शेड्यूल सेव हो गया है और आपके डिवाइस पर भेज दिया गया है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.error",
+      "source": "Could not schedule reminders. Check permissions and try again.",
+      "translation": "रिमाइंडर शेड्यूल नहीं हो पा रहे हैं। कृपया अनुमतियाँ जाँचें और पुनः प्रयास करें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewBackground",
+      "source": "The background shows through the card.",
+      "translation": "कार्ड के आर-पार पृष्ठभूमि दिखाई दे रही है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.psalmRef",
+      "source": "Psalm 23:1 · King James Version",
+      "translation": "भजन संहिता 23:1 · किंग जेम्स संस्करण",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.fontLoadError",
+      "source": "Some fonts are unavailable; a fallback font is shown.",
+      "translation": "कुछ फ़ॉन्ट अनुपलब्ध हैं; इसके बदले दूसरा फ़ॉन्ट दिखाया गया है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentHint",
+      "source": "One accent for buttons, active items, progress, switches and the veil.",
+      "translation": "बटन, सक्रिय आइटम, प्रगति, स्विच और आवरण के लिए एक ही उच्चारण चिह्न।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageAccentHint",
+      "source": "Choose an image to extract its accent; otherwise the theme accent remains active.",
+      "translation": "किसी छवि का चयन करके उसका मुख्य विषय (एक्सेंट) निकालें; अन्यथा, थीम का मुख्य विषय (एक्सेंट) सक्रिय रहेगा।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_evenements",
+      "source": "Events",
+      "translation": "कार्यक्रम",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-bon-berger",
+      "source": "The Good Shepherd",
+      "translation": "अच्छा चरवाहा",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.fontsLoading",
+      "source": "Loading fonts…",
+      "translation": "फ़ॉन्ट लोड हो रहे हैं…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.chooseLearner",
+      "source": "Choose who is learning",
+      "translation": "यह चुनें कि कौन सीख रहा है",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.remindersHint",
+      "source": "Times and frequency",
+      "translation": "समय और आवृत्ति",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabNotStarted",
+      "source": "Not started",
+      "translation": "शुरू नहीं",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsCalculationScope",
+      "source": "This total adds local records for the active profile (10 points per verse in progress, or 30 if mastered) and challenge scores for the selected family. Reviews and streak days are not counted here; no daily cap is applied to this total.",
+      "translation": "इस कुल योग में सक्रिय प्रोफ़ाइल के स्थानीय रिकॉर्ड (प्रगति में प्रत्येक श्लोक के लिए 10 अंक, या महारत हासिल करने पर 30 अंक) और चयनित परिवार के लिए चुनौती स्कोर शामिल हैं। समीक्षाएँ और निरंतर प्रगति के दिन यहाँ नहीं गिने जाते; इस कुल योग पर कोई दैनिक सीमा लागू नहीं होती।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalHint",
+      "source": "Local mode · answers stay on this device, like the family sessions.",
+      "translation": "स्थानीय मोड · पारिवारिक सत्रों की तरह ही उत्तर इसी डिवाइस पर रहते हैं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLivePendingHint",
+      "source": "They are saved on this device.",
+      "translation": "वे इस डिवाइस पर सेव हो जाते हैं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconBook",
+      "source": "Book",
+      "translation": "किताब",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistoryTitle",
+      "source": "No scored challenge yet",
+      "translation": "अभी तक कोई स्कोर वाला चैलेंज नहीं है",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsProgress",
+      "source": "Progress to the next tier",
+      "translation": "अगले स्तर पर प्रगति करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.youMemorizeAs",
+      "source": "You are memorising as",
+      "translation": "आप इसे याद कर रहे हैं",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.seeAll",
+      "source": "See all",
+      "translation": "सभी देखें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.semanticTree",
+      "source": "Semantic tree",
+      "translation": "सिमेंटिक ट्री",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.whoMemorizes",
+      "source": "Who is memorising?",
+      "translation": "कौन याद कर रहा है?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasLabel",
+      "source": "My role (alias)",
+      "translation": "मेरी भूमिका (उपनाम)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.bonusPoints",
+      "source": "+50 bonus pts",
+      "translation": "+50 बोनस अंक",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.howToEarn",
+      "source": "How to earn points",
+      "translation": "अंक कैसे अर्जित करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaveFamily",
+      "source": "Leave the family",
+      "translation": "परिवार को छोड़ दो",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeMasking",
+      "source": "Masking",
+      "translation": "मास्किंग",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengesDesc",
+      "source": "Create a challenge and track the progress saved on this device.",
+      "translation": "एक चुनौती बनाएं और इस डिवाइस पर सहेजी गई प्रगति को ट्रैक करें।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilySelected",
+      "source": "No active family: pick one or create one.",
+      "translation": "कोई सक्रिय परिवार नहीं: एक चुनें या एक नया परिवार बनाएं।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilyYet",
+      "source": "No active family: your profile already exists and will attach to the next family you create or join.",
+      "translation": "कोई सक्रिय परिवार नहीं: आपकी प्रोफ़ाइल पहले से मौजूद है और आपके द्वारा बनाए या शामिल किए जाने वाले अगले परिवार से जुड़ जाएगी।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.onlineReady",
+      "source": "Online · ready",
+      "translation": "ऑनलाइन · तैयार",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passageLabel",
+      "source": "Passage",
+      "translation": "रास्ता",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingChanges",
+      "source": "changes",
+      "translation": "परिवर्तन",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingDevices",
+      "source": "devices",
+      "translation": "उपकरणों",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.privacyNote",
+      "source": "Only memorisation results are shared (cards known). Free-text answers never leave the device.",
+      "translation": "केवल याद किए गए उत्तर ही साझा किए जाते हैं (ज्ञात कार्ड)। मुक्त-पाठ उत्तर कभी भी डिवाइस से बाहर नहीं जाते।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.saveProfile",
+      "source": "Save",
+      "translation": "बचाना",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showAliases",
+      "source": "Show aliases",
+      "translation": "उपनाम दिखाएँ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateDeclined",
+      "source": "Did not join",
+      "translation": "शामिल नहीं हुए",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOnline",
+      "source": "Online · ready",
+      "translation": "ऑनलाइन · तैयार",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncNow",
+      "source": "Sync now",
+      "translation": "अभी सिंक करें",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadge",
+      "source": "Team badge",
+      "translation": "टीम बैज",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tieNote",
+      "source": "Tie broken by consistency: {{name}} leads.",
+      "translation": "निरंतरता के आधार पर टाई टूटा: {{name}} आगे है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceBody",
+      "source": "One memory curve per person.",
+      "translation": "प्रत्येक व्यक्ति के लिए एक मेमोरी कर्व।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankTitle",
+      "source": "Leaderboard and challenges",
+      "translation": "लीडरबोर्ड और चुनौतियाँ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityStarted",
+      "source": "started the challenge",
+      "translation": "चुनौती शुरू की",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.baseConceptsTitle",
+      "source": "Concepts from the base",
+      "translation": "आधार से अवधारणाएँ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.orderWeakestFirst",
+      "source": "Order: weakest first. A verse that is not memorised comes before all others.",
+      "translation": "क्रम: सबसे कमजोर श्लोक पहले। जो श्लोक याद नहीं है, वह बाकी सभी श्लोकों से पहले आएगा।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseTitle",
+      "source": "Review: {{name}}",
+      "translation": "समीक्षा: {{name}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesTitle",
+      "source": "Sources declared by the domain",
+      "translation": "डोमेन द्वारा घोषित स्रोत",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestionsSub",
+      "source": "Next branches to explore",
+      "translation": "आगे जिन शाखाओं का अन्वेषण करना है",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.treeNotGraph",
+      "source": "Rendered as readable branches rather than a free canvas: the repository does not embed React Flow, and a hierarchy is easier to read with a keyboard and a screen reader.",
+      "translation": "इसे एक मुक्त कैनवास के बजाय पठनीय शाखाओं के रूप में प्रस्तुत किया गया है: रिपॉजिटरी में रिएक्ट फ्लो एम्बेडेड नहीं है, और कीबोर्ड और स्क्रीन रीडर के साथ पदानुक्रम को पढ़ना आसान है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.tabBook",
+      "source": "Book",
+      "translation": "किताब",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.tabVerse",
+      "source": "Label",
+      "translation": "लेबल",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.noDates",
+      "source": "The creation date is not stored in the current format: it will appear once notes have their own entity. No date is shown meanwhile.",
+      "translation": "वर्तमान प्रारूप में निर्माण तिथि संग्रहीत नहीं की जाती है: यह तब दिखाई देगी जब नोट्स को अपना अलग स्वरूप मिल जाएगा। फिलहाल कोई तिथि प्रदर्शित नहीं की जाती है।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

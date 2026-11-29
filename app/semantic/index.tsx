@@ -1,3 +1,4 @@
+import { LocalReadError } from '@/components/ui/LocalReadError';
 /**
  * Semantic Tree Views — Index
  *
@@ -39,18 +40,19 @@ export default function SemanticIndex() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language ?? 'fr';
 
-  const { data, loading } = useSemanticIndex();
-  const { entries: myConcepts } = useMyConcepts();
+  const { data, loading, error, retry } = useSemanticIndex();
+  const { entries: myConcepts, loading: personalLoading, error: personalError, refresh } = useMyConcepts();
 
   const communities = data?.communities ?? [];
   const featuredConcepts = data?.featuredConcepts ?? [];
 
   return (
     <FullScreenPage title={t('semantic.title', 'Mémoire sémantique')}>
-      <div className="screen-column min-h-full overflow-y-auto bg-background p-4 pb-24">
-        {loading ? (
+      <div className="mx-auto max-w-prose space-y-8 py-6 pb-16">
+        <p className="max-w-prose text-base leading-relaxed text-text-secondary">{t('journey.semanticIntro')}</p>
+        {loading || personalLoading ? (
           <SemanticIndexSkeleton label={t('common.loading', 'Chargement…')} />
-        ) : (
+        ) : error || personalError ? <LocalReadError onRetry={() => { retry(); refresh(); }} /> : (
           <>
             {/* User's personal semantic tree */}
             <section className="mb-6">
@@ -70,7 +72,7 @@ export default function SemanticIndex() {
                       onClick={() =>
                         navigate(`/semantic/concept?conceptId=${encodeURIComponent(item.concept.id)}`)
                       }
-                      className="g2 flex items-center justify-between p-4 text-start transition-transform active:scale-[0.99]"
+                      className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-5 text-start"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-base font-semibold text-text-primary">
@@ -96,7 +98,7 @@ export default function SemanticIndex() {
             <section className="mb-6">
               <h2 className="mb-3 flex items-center gap-2 px-1 text-lg font-semibold text-text-primary">
                 <DuoIcon icon={BrainCircuit} size={20} className="text-primary" />
-                {t('semantic.concept', 'Concept')}s
+                {t('journey.concepts')}
               </h2>
               {featuredConcepts.length === 0 ? (
                 <p className="empty-line">{t('semantic.noConcepts', 'Aucun concept actif')}</p>
@@ -108,7 +110,7 @@ export default function SemanticIndex() {
                       onClick={() =>
                         navigate(`/semantic/concept?conceptId=${encodeURIComponent(item.concept.id)}`)
                       }
-                      className="g2 flex items-center justify-between p-4 text-start transition-transform active:scale-[0.99]"
+                      className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-5 text-start"
                     >
                       <div>
                         <p className="text-base font-semibold text-text-primary">
@@ -133,13 +135,13 @@ export default function SemanticIndex() {
                 <p className="empty-line">{t('semantic.noCommunity', 'Aucune communauté')}</p>
               ) : (
                 <div className="flex flex-col gap-2">
-                  {communities.slice(0, 20).map((c: Community) => (
+                  {communities.map((c: Community) => (
                     <button
                       key={c.id}
                       onClick={() =>
                         navigate(`/semantic/community?communityId=${encodeURIComponent(c.id)}`)
                       }
-                      className="g2 flex items-center justify-between p-4 text-start transition-transform active:scale-[0.99]"
+                      className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-5 text-start"
                     >
                       <div>
                         <p className="text-base font-semibold text-text-primary">{c.name}</p>

@@ -1,380 +1,237 @@
-/**
- * Home Tab — Main screen after onboarding
- * Real data: streak (StreakService), due reviews (MemorizationService),
- * recently memorized verses (MemorizationService).
- * Solar duotone + i18n + 0/1/2 plurals + theme-adapted daily card visual.
- */
-
-import { useState, useEffect, type CSSProperties } from 'react';
+import { formatLocaleInteger } from '@/i18n/number-format';
+import { useScriptTextFonts } from '@/hooks/useScriptTextFonts';
+import { DEFAULT_BIBLE_TRANSLATIONS } from '@/domains/bible/registry';
+import { formatCalendarDate } from '@/i18n/calendar-format';
+import { normalizeLocaleCode } from '@/domains/i18n/config';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { normalizeLocaleCode } from '@/domains/i18n/config';
-import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  UsersIcon as Users,
-  FlameIcon as Flame,
-  CompassIcon as Compass,
-  GemIcon as Gem,
-  ScrollTextIcon as ScrollText,
-  CalendarClockIcon as CalendarClock,
-  TrendingUpIcon as TrendingUp,
-  HeartHandshakeIcon as HeartHandshake,
-  LibraryIcon as Library,
-  FeatherIcon as Feather,
-} from '@/components/ui/solar-icons';
-import { useActiveProfile } from '@/hooks/useActiveProfile';
-import { useFamilyStore } from '@/store/family-store';
-import { useFamilySyncStore } from '@/store/family-sync-store';
-import { StreakService } from '@/services/streak-service';
-import { getMemorizationService } from '@/services/memorization-service-factory';
-import type { MemorizationRecord } from '@/domains/memorization/entities';
-import { useAppearanceStore } from '@/store/appearance-store';
-import { isImageTheme, themeLandscapeUrl } from '@/theme/theme-catalog';
-import { PHOTO_THEMES } from '@/theme/photo-themes.generated';
-import { formatProgressLabel } from '@/lib/progress-label';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Skeleton, SkeletonLines } from '@/components/ui/Skeleton';
+import { WeekCalendar, localDayKey } from '@/components/home/WeekCalendar';
+import { useHomeOverview } from '@/hooks/useHomeOverview';
+export {
+  resolveDailyCardVisual,
+  formatStreakDaysLabel,
+  formatLastSevenDaysAria,
+} from './memorization';
 
-// Fallback "verse of the day" rotation (real records preferred when present)
-const DAILY_VERSES_FALLBACK = [
-  {
-    ref: 'Jean 3:16',
-    text: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",
-  },
-  {
-    ref: 'Psaumes 23:1',
-    text: "L'Éternel est mon berger : je ne manquerai de rien.",
-  },
-  {
-    ref: 'Philippiens 4:13',
-    text: 'Je puis tout par celui qui me fortifie.',
-  },
-  {
-    ref: 'Romains 8:28',
-    text: 'Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu.',
-  },
-  {
-    ref: 'Ésaïe 40:31',
-    text: "Mais ceux qui espèrent en l'Éternel renaîtront de nouvelles forces.",
-  },
-];
-
-export function resolveDailyCardVisual(
-  colorThemeId: string | null | undefined,
-  themeMode: 'light' | 'dark' | 'system',
-): string {
-  // 1. Si l'utilisateur a choisi un thème image valide (photo ou illustration), on le respecte.
-  if (isImageTheme(colorThemeId) && colorThemeId !== 'obj-miroir') {
-    return themeLandscapeUrl(colorThemeId!);
-  }
-  // 2. Si des photos locales sont importées dans le catalogue, on privilégie une vraie photo.
-  if (PHOTO_THEMES.length > 0) {
-    const preferred =
-      themeMode === 'dark'
-        ? PHOTO_THEMES.find((p) => p.id.includes('aurore') || p.id.includes('nuit')) ??
-          PHOTO_THEMES[0]
-        : PHOTO_THEMES[0];
-    return themeLandscapeUrl(preferred.id);
-  }
-  // 3. Repli local garanti existant (sans URL 404 quand colorThemeId vaut 'lumina' / 'rose'…).
-  return themeLandscapeUrl(themeMode === 'dark' ? 'lum-lune' : 'nat-trees');
-}
-
-export function formatStreakDaysLabel(count: number, lang: string): string {
-  const base = lang.split('-')[0].toLowerCase();
-  if (base === 'en') {
-    return `${count} consecutive ${count === 1 ? 'day' : 'days'}`;
-  }
-  // Français : 0 jour consécutif, 1 jour consécutif, 2 jours consécutifs.
-  const plural = count > 1 ? 's' : '';
-  return `${count} jour${plural} consécutif${plural}`;
-}
-
-export function formatLastSevenDaysAria(count: number, lang: string): string {
-  const capped = Math.min(Math.max(0, count), 7);
-  const base = lang.split('-')[0].toLowerCase();
-  if (base === 'en') {
-    return `${capped} ${capped === 1 ? 'day' : 'days'} out of the last 7`;
-  }
-  const plural = capped > 1 ? 's' : '';
-  return `${capped} jour${plural} sur les 7 derniers`;
-}
-
+/** Reference: supplied V2 Accueil, mobile + desktop. No sample numbers copied. */
 export default function HomeScreen() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { activeProfile } = useActiveProfile();
-  const localFamilies = useFamilyStore((s) => s.families);
-  const localFamilyId = useFamilyStore((s) => s.activeFamilyId);
-  const syncFamilies = useFamilySyncStore((s) => s.families);
-  const syncFamilyId = useFamilySyncStore((s) => s.activeFamilyId);
-  const imageTheme = useAppearanceStore((s) => s.colorThemeId);
-  const themeMode = useAppearanceStore((s) => s.themeMode);
-  const dailyVisual = resolveDailyCardVisual(imageTheme, themeMode);
-
-  const [streak, setStreak] = useState<number | null>(null);
-  const [reviewsDue, setReviewsDue] = useState<number | null>(null);
-  const [recentVerses, setRecentVerses] = useState<MemorizationRecord[]>([]);
-  const [total, setTotal] = useState<number | null>(null);
-  const [mastered, setMastered] = useState<number | null>(null);
-
-  const activeFamily =
-    syncFamilies.find((f) => f.id === syncFamilyId) ??
-    syncFamilies[0] ??
-    localFamilies.find((f) => f.id === localFamilyId) ??
-    localFamilies[0] ??
-    null;
-
-  const profileId = activeProfile?.id ?? 'default';
-  const customName =
-    typeof window !== 'undefined' ? localStorage.getItem('versyflow:profile:name') : null;
-  const greetingName = customName || activeProfile?.displayName || '';
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const service = getMemorizationService(profileId);
-        const [due, streakCount, allRecords] = await Promise.all([
-          service.getDueRecords(),
-          new StreakService(service, profileId).calculateStreak(),
-          service.getAllMemorized(),
-        ]);
-        if (cancelled) return;
-        setReviewsDue(due.length);
-        setStreak(streakCount);
-        setTotal(allRecords.length);
-        setMastered(allRecords.filter((record) => record.status === 'mastered').length);
-        setRecentVerses(
-          [...allRecords]
-            .sort((a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt))
-            .slice(0, 5),
-        );
-      } catch (error) {
-        console.error('[Home] Data load failed:', error);
-        if (!cancelled) {
-          // Tous les compteurs repassent à « inconnu » : ne réinitialiser que
-          // deux d'entre eux laisserait « 0 verset mémorisé » à l'écran pour une
-          // lecture qui a échoué (règle D5, cf. D15).
-          setReviewsDue(null);
-          setStreak(null);
-          setTotal(null);
-          setMastered(null);
-          setRecentVerses([]);
-        }
-      }
-    };
-    void load();
-    return () => {
-      cancelled = true;
-    };
-  }, [profileId]);
-
-  const dayIndex = Math.floor(Date.now() / 86_400_000);
-  const todayVerse =
-    recentVerses.length > 0
-      ? {
-          ref:
-            recentVerses[dayIndex % recentVerses.length].bibleVerseReference ||
-            DAILY_VERSES_FALLBACK[dayIndex % DAILY_VERSES_FALLBACK.length].ref,
-          text:
-            recentVerses[dayIndex % recentVerses.length].bibleVerseText ||
-            DAILY_VERSES_FALLBACK[dayIndex % DAILY_VERSES_FALLBACK.length].text,
-        }
-      : DAILY_VERSES_FALLBACK[dayIndex % DAILY_VERSES_FALLBACK.length];
-
+  const { status, records, due, logs, activeProfile, retry } =
+    useHomeOverview();
   const locale = normalizeLocaleCode(i18n.resolvedLanguage || i18n.language);
-  const dateLabel = new Date().toLocaleDateString(locale, {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
-
-  const quickActions = [
-    {
-      icon: Compass,
-      label: t('home.explore', 'Explorer la Bible'),
-      desc: t('home.exploreDesc', 'Livre & chapitre'),
-      action: () => navigate('/bible/explorer'),
-    },
-    {
-      icon: Gem,
-      label: t('session.memorizing', 'Mémorisation'),
-      desc: t('home.newVerseDesc', 'Nouveau verset'),
-      action: () => navigate('/memorization/session'),
-    },
-    {
-      icon: ScrollText,
-      label: t('home.passage', 'Passage'),
-      desc: t('home.passageDesc', 'Multi-versets'),
-      action: () => navigate('/bible/explorer'),
-    },
-    {
-      icon: CalendarClock,
-      label: t('home.review', 'Réviser'),
-      desc: t('home.reviewDesc', 'Méthode FSRS'),
-      action: () => navigate('/review/queue'),
-    },
-    {
-      icon: TrendingUp,
-      label: t('home.progress', 'Progression'),
-      desc: t('home.progressDesc', 'Statistiques'),
-      action: () => navigate('/analytics/dashboard'),
-    },
-    {
-      icon: HeartHandshake,
-      label: t('home.family', 'Famille'),
-      desc: t('home.familyDesc', 'Partager'),
-      action: () => navigate('/family/home'),
-    },
-    {
-      icon: Library,
-      label: t('home.bibleVersions', 'Versions de la Bible'),
-      desc: t('home.bibleVersionsDesc', 'Téléchargées'),
-      action: () => navigate('/settings/available-translations'),
-    },
-    {
-      icon: Feather,
-      label: t('home.notes', 'Notes & tags'),
-      desc: t('home.notesDesc', 'Mémoire sémantique'),
-      action: () => navigate('/semantic'),
-    },
-  ];
-
-  /**
-   * Libellé d'un compteur : le gabarit porte le nombre (`{count}` + `{plural}`),
-   * et une valeur inconnue (`null`) ne devient jamais « 0 ». Auparavant
-   * `total ?? 0` fabriquait « 0 verset mémorisé » alors que la colonne voisine
-   * affichait « – » : le même chiffre se contredisait dans la même tuile.
-   */
-  const statLabel = (template: string, count: number | null): string =>
-    count === null ? t('home.dataUnavailable', 'Données indisponibles') : formatProgressLabel(template, count, locale);
-  const statItems: Array<[string, number | null]> = [
-    [statLabel(t('progress.versesMemorized', 'Verset{plural} mémorisé{plural}'), total), total],
-    [statLabel(t('progress.versesMastered', 'Versets maîtrisés'), mastered), mastered],
-    [statLabel(t('home.reviewsDue', 'Révisions à faire'), reviewsDue), reviewsDue],
-  ];
-
+  const now = new Date();
+  const recent = records.slice(0, 3);
+  const passage = due[0] ?? recent[0];
+  const passageFontStyle = useScriptTextFonts(passage?.bibleVerseText ?? '',
+    DEFAULT_BIBLE_TRANSLATIONS.find(item => item.id === passage?.translationId)?.language);
+  const reviewedToday = new Set(
+    logs
+      .filter((log) => localDayKey(log.answeredAt) === localDayKey(now))
+      .map((log) => log.memorizationRecordId),
+  ).size;
+  const practice = () =>
+    passage?.bookId && passage.chapterNumber
+      ? navigate(
+          `/memorization/workspace?bookId=${encodeURIComponent(passage.bookId)}&chapter=${passage.chapterNumber}&verse=${passage.verseNumber}&translationId=${encodeURIComponent(passage.translationId || 'lsg')}`,
+        )
+      : navigate('/bible/explorer');
   return (
-    <div className="screen-column home-premium h-full overflow-y-auto">
-      <div className="home-content">
-        {/* Une seule ligne d'accueil : la date, puis le prénom.
-            Le bouton de profil qui vivait ici doublait celui du header de
-            coquille — deux fois la même action dans le même champ de vision. */}
-        <section className="g1 tab-heading home-greeting">
-          <p className="section-label home-date">{dateLabel}</p>
-          <h1 className="display-title home-hi">
-            {t('home.greeting', 'Bonjour')}
-            {greetingName ? `, ${greetingName}` : ''}
-          </h1>
-          {activeFamily && (
-            <p className="home-muted home-family">
-              <DuoIcon icon={Users} size={16} /> {activeFamily.name}
+    <div className="home-editorial h-full overflow-y-auto bg-background">
+      <div className="screen-column mx-auto w-full max-w-6xl px-5 py-7 md:px-10 md:py-10">
+        <header className="mb-7 flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="!font-sans !text-xs font-semibold uppercase tracking-widest text-text-secondary">
+              {formatCalendarDate(now, locale, 'dayMonthWeekday')}
             </p>
-          )}
-        </section>
-        <div className="home-feature-grid">
-          <article
-            className="g3 home-verse home-daily-card"
-            style={{ '--daily-image': `url("${dailyVisual}")` } as CSSProperties}
+            <h1 className="display-title mt-2 break-words !font-sans !text-3xl !font-semibold tracking-tight text-text-primary md:text-4xl">
+              {t('home.greeting', 'Bonjour')}
+              {activeProfile?.displayName
+                ? `, ${activeProfile.displayName}`
+                : ''}
+            </h1>
+          </div>
+          <button
+            onClick={() => navigate('/profile/select')}
+            aria-label={t('nav.profile', 'Profil')}
+            className="touch-target flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-sm font-semibold text-text-primary"
           >
-            <p className="section-label">{t('home.dailyVerse', 'Verset du jour')}</p>
-            <h2>{todayVerse.ref}</h2>
-            <p className="home-verse-text">{todayVerse.text}</p>
-            {/* Un seul geste. « Explorer la Bible » vit dans la navigation :
-                deux boutons sous un verset, c'est deux intentions à la fois. */}
-            <div className="home-actions">
-              <button
-                type="button"
-                className="home-primary"
-                onClick={() => navigate('/memorization/session')}
-              >
-                {t('bible.memorize', 'Mémoriser ce verset')}
-              </button>
+            {activeProfile?.displayName
+              ?.trim()
+              .split(/\s+/)
+              .map((name) => name[0])
+              .slice(0, 2)
+              .join('')
+              .toUpperCase() || '—'}
+          </button>
+        </header>
+        {status === 'loading' ? (
+          <div role="status" aria-busy="true" className="space-y-6">
+            <span className="sr-only">{t('common.loading')}</span>
+            <Skeleton className="h-36 w-full rounded-2xl" />
+            <SkeletonLines lines={5} />
+          </div>
+        ) : status === 'error' ? (
+          <EmptyState
+            tone="inline"
+            title={t('editorial.loadError')}
+            description={t('editorial.localErrorHint')}
+            actionLabel={t('common.retry')}
+            onAction={retry}
+          />
+        ) : (
+          <>
+            <WeekCalendar
+              events={logs.map((log) => ({ at: log.answeredAt }))}
+            />
+            <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+              <div className="min-w-0 space-y-7">
+                <section
+                  className="home-passage-editorial border-y border-border py-8 text-text-primary md:py-10"
+                  aria-labelledby="home-passage"
+                >
+                  <h2
+                    id="home-passage"
+                    className="!font-sans !text-xs font-semibold uppercase tracking-widest opacity-75"
+                  >
+                    {t('homeDesign.now')}
+                  </h2>
+                  {passage ? (
+                    <>
+                      <blockquote dir="auto" style={passageFontStyle} className="my-5 max-w-prose font-serif text-2xl leading-snug md:text-4xl">
+                        {passage.bibleVerseText}
+                      </blockquote>
+                      <p dir="auto" className="mb-6 text-sm opacity-75">
+                        {passage.bibleVerseReference ||
+                          `${passage.bookId} ${passage.chapterNumber}:${passage.verseNumber}`}
+                      </p>
+                      <Button
+                        className="min-h-12 rounded-xl"
+                        onClick={practice}
+                      >
+                        {t('homeDesign.practicePassage')}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <p className="my-5 font-serif text-2xl leading-relaxed">
+                        {t('editorial.firstPassage')}
+                      </p>
+                      <p dir="auto" className="mb-6 text-sm opacity-75">
+                        {t('editorial.firstPassageHint')}
+                      </p>
+                      <Button
+                        className="min-h-12 rounded-xl"
+                        onClick={() => navigate('/bible/explorer')}
+                      >
+                        {t('editorial.choosePassage')}
+                      </Button>
+                    </>
+                  )}
+                </section>
+                <section aria-labelledby="home-recent">
+                  <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                    <h2
+                      id="home-recent"
+                      className="!font-sans !text-xs font-semibold uppercase tracking-widest text-text-secondary"
+                    >
+                      {t('homeDesign.resume')}
+                    </h2>
+                    <button
+                      className="touch-target text-sm text-text-primary underline underline-offset-4"
+                      onClick={() => navigate('/tabs/memorization')}
+                    >
+                      {t('shell.memorization')}
+                    </button>
+                  </div>
+                  {recent.length ? (
+                    <ul className="divide-y divide-border rounded-2xl border border-border bg-surface px-5">
+                      {recent.map((record) => (
+                        <li key={record.id}>
+                          <button
+                            onClick={() =>
+                              navigate(
+                                `/memorization/workspace?bookId=${encodeURIComponent(record.bookId)}&chapter=${record.chapterNumber}&verse=${record.verseNumber}&translationId=${encodeURIComponent(record.translationId || 'lsg')}`,
+                              )
+                            }
+                            className="touch-target flex w-full items-center justify-between gap-3 py-5 text-start"
+                          >
+                            <span className="min-w-0">
+                              <span className="block text-base font-semibold text-text-primary">
+                                {record.bibleVerseReference ||
+                                  `${record.bookId} ${record.chapterNumber}:${record.verseNumber}`}
+                              </span>
+                              <span className="mt-1 block text-xs text-text-secondary">
+                                {record.lastReviewedAt
+                                  ? new Date(
+                                      record.lastReviewedAt,
+                                    ).toLocaleDateString(locale)
+                                  : t('homeDesign.notReviewed')}
+                              </span>
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="text-text-secondary"
+                            >
+                              →
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="border-t border-border py-5 text-sm text-text-secondary">
+                      {t('homeDesign.noRecent')}
+                    </p>
+                  )}
+                </section>
+              </div>
+              <aside className="space-y-5" aria-label={t('homeDesign.today')}>
+                <section className="rounded-2xl border border-border bg-surface p-6">
+                  <h2 className="!font-sans !text-xs font-semibold uppercase tracking-widest text-text-secondary">
+                    {t('homeDesign.today')}
+                  </h2>
+                  <p className="my-4 text-5xl font-semibold tabular-nums text-text-primary">
+                    {formatLocaleInteger(due.length, locale)}
+                  </p>
+                  <p className="mb-5 text-sm text-text-secondary">
+                    {t('homeDesign.remaining')}
+                  </p>
+                  {due.length > 0 ? (
+                    <Button
+                      variant="outline"
+                      className="min-h-12 w-full rounded-xl"
+                      onClick={() => navigate('/review/queue')}
+                    >
+                      {t('review.startReview')}
+                    </Button>
+                  ) : (
+                    <p className="text-sm text-text-secondary">
+                      {t('homeDesign.upToDate')}
+                    </p>
+                  )}
+                  <p className="mt-4 border-t border-border pt-4 text-xs text-text-secondary">
+                    {t('homeDesign.reviewedToday', { count: reviewedToday })}
+                  </p>
+                </section>
+                <button
+                  onClick={() => navigate('/family/home')}
+                  className="touch-target w-full rounded-2xl border border-border bg-surface p-6 text-start"
+                >
+                  <span className="block text-base font-semibold text-text-primary">
+                    {t('family.contextFamily', 'Ma famille')}
+                  </span>
+                  <span className="mt-2 block text-sm leading-relaxed text-text-secondary">
+                    {t('homeDesign.familyLink')}
+                  </span>
+                </button>
+              </aside>
             </div>
-          </article>
-        </div>
-
-        {/* La série n'est plus un cadran. Un anneau à sept pastilles est le
-            vocabulaire d'une application de sport : il transforme une
-            discipline de grâce en tableau de performance, et un compteur qui
-            retombe à zéro punit celui qui a manqué un jour. Ici, une ligne :
-            le nombre, et sa lecture. */}
-        <p className="home-streak-line">
-          <DuoIcon icon={Flame} size={16} />
-          {streak === null
-            ? t('home.dataUnavailable', 'Données indisponibles')
-            : `${formatStreakDaysLabel(streak, locale)} · ${t('home.streakKeepGoing', 'continuez à votre rythme')}`}
-        </p>
-
-        <div className="home-stats">
-          {statItems.map(([label, value]) => (
-            <div className="g2 home-stat" key={label}>
-              <span className="section-label">{label}</span>
-              <strong>{value ?? '–'}</strong>
-            </div>
-          ))}
-        </div>
-        <h2 className="g1 home-section-title">
-          {t('home.quickActions', 'Actions rapides')}
-        </h2>
-        <div className="home-quick-grid">
-          {quickActions.map(({ icon: Icon, label, desc, action }) => (
-            <button
-              type="button"
-              key={label}
-              onClick={action}
-              className="g2 action-card home-action-card"
-            >
-              <span className="icon-chip">
-                <DuoIcon icon={Icon} size={24} />
-              </span>
-              <span>
-                <strong>{label}</strong>
-                <small>{desc}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-        <h2 className="g1 home-section-title">
-          {t('home.recentVerses', 'Récemment mémorisés')}
-        </h2>
-        <div className="home-recent">
-          {recentVerses.length === 0 ? (
-            <p className="g2 home-empty">
-              {total === null
-                ? t('home.dataUnavailable', 'Données indisponibles')
-                : t('home.noMemorizedYet', 'Aucun verset mémorisé pour le moment')}
-            </p>
-          ) : (
-            recentVerses.map((verse) => (
-              <button
-                type="button"
-                key={verse.id}
-                className="g2 home-recent-card"
-                onClick={() =>
-                  navigate(
-                    verse.bookId && verse.chapterNumber
-                      ? `/bible/explorer/${verse.bookId}/${verse.chapterNumber}`
-                      : '/bible/explorer',
-                  )
-                }
-              >
-                <strong>
-                  {verse.bibleVerseReference ||
-                    `${verse.bookId} ${verse.chapterNumber}:${verse.verseNumber}`}
-                </strong>
-                <span>{verse.bibleVerseText}</span>
-                <small>
-                  {verse.status === 'mastered'
-                    ? t('progress.masteredSingle', 'Maîtrisé')
-                    : t('progress.inProgressSingle', 'En cours')}
-                </small>
-                <span className="home-mastery" aria-hidden="true">
-                  <i style={{ width: verse.status === 'mastered' ? '100%' : '0%' }} />
-                </span>
-              </button>
-            ))
-          )}
-        </div>
+          </>
+        )}
       </div>
     </div>
   );

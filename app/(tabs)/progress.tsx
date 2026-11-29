@@ -10,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
-  FlameIcon as Flame,
   TrendingUpIcon as TrendingUp,
   TrendingDownIcon as TrendingDown,
 } from '@/components/ui/solar-icons';
@@ -35,6 +34,7 @@ export default function ProgressScreen() {
 
   const [realStats, setStats] = useState<ProgressStats | null>(null);
   const [demo, setDemo] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const stats = demo ? DEMO_STATS : realStats;
   const [loading, setLoading] = useState(true);
 
@@ -64,7 +64,7 @@ export default function ProgressScreen() {
     return () => {
       cancelled = true;
     };
-  }, [profileId]);
+  }, [profileId, attempt]);
 
   const change = stats?.weeklyTrend.changePercentage ?? 0;
   const hasComparison = (stats?.weeklyTrend.lastWeek ?? 0) > 0;
@@ -93,18 +93,19 @@ export default function ProgressScreen() {
           </button>
           {demo && <p className="progress-demo-notice" role="status">{t('demo.notice', 'Données fictives pour cet écran uniquement. Vos données réelles ne sont pas modifiées.')}</p>}
         </header>
+        <p className="mb-8 max-w-prose text-base leading-relaxed text-text-secondary">{t('editorial.progressIntro')}</p>
         {loading && !demo ? (
           <ProgressSkeleton label={t('progress.loading', 'Chargement des statistiques…')} />
         ) : !stats ? (
           <section className="g3 progress-message" role="status">
             <h2>{t('progress.unavailable', 'Statistiques indisponibles')}</h2>
             <p>{t('progress.unavailableHint', 'Réessayez plus tard pour afficher votre progression.')}</p>
-            <button className="home-secondary" onClick={() => navigate('/bible/explorer')}>{t('bible.explorer', 'Explorer la Bible')}</button>
+            <button type="button" className="home-secondary" onClick={() => setAttempt((value) => value + 1)}>{t('common.retry')}</button>
           </section>
         ) : (
           <>
-            <div className="progress-stat-grid">
-              {statCards.map(({ label, value }) => <article className="g2 progress-stat" key={label}><p className="progress-label">{label}</p><strong>{value}</strong></article>)}
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border py-6">
+              {statCards.map(({ label, value }) => <article className="progress-stat !border-0 !bg-transparent !shadow-none" key={label}><p className="progress-label">{label}</p><strong>{value}</strong></article>)}
             </div>
             <div className="progress-detail-grid">
               <section className="g2 progress-card">
@@ -124,18 +125,14 @@ export default function ProgressScreen() {
                 {mastery !== null && <div className="progress-track" role="progressbar" aria-label={t('progress.masteryTitle', 'Maîtrise')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={mastery}><span style={{ width: `${mastery}%` }} /></div>}
               </section>
             </div>
-            <div className="progress-detail-grid">
-              <button type="button" onClick={() => navigate('/review/calendar')} className="g2 progress-card progress-streak">
-                <span className="icon-chip progress-icon"><DuoIcon icon={Flame} size={24} /></span>
-                <span><strong>{t('progress.consecutive', 'Série consécutive')}</strong><small>{stats.streakCount} {formatProgressLabel(t('progress.days', 'jours'), stats.streakCount, i18n.resolvedLanguage || i18n.language)}</small></span>
-              </button>
-              <section className="g2 progress-card progress-metric">
-                <h2>{t('progress.sessionMetrics', 'Métriques de session')}</h2>
-                <p>{t('progress.avgReview', 'Temps moyen par révision')}</p>
-                <strong>{stats.avgSessionDurationMin > 0 ? `${stats.avgSessionDurationMin.toFixed(1)} min` : '—'}</strong>
-              </section>
-            </div>
-            <StatsDashboard profileId={profileId} />
+            <button type="button" onClick={() => navigate('/review/calendar')} className="touch-target my-6 text-start text-primary underline underline-offset-4">
+              {t('editorial.openCalendar')}
+            </button>
+            {!demo && <StatsDashboard key={profileId} profileId={profileId} compact />}
+            <details className="border-t border-border py-6">
+              <summary className="touch-target cursor-pointer font-serif text-xl">{t('editorial.detailedStats')}</summary>
+            <p className="mt-3 text-sm text-text-secondary">{t('stats.memoryDisclaimer', 'Probabilité de rappel estimée par FSRS, et non résultat mesuré.')}</p>
+            </details>
           </>
         )}
       </div>

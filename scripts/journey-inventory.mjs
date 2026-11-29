@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+import { declaredRoutePaths } from './design/route-inventory.mjs';
 /**
  * Inventaire des parcours métier — L10.
  *
@@ -51,7 +51,7 @@ const JOURNEYS = [
 ];
 
 const mainSource = readFileSync(join(root, 'src/main.tsx'), 'utf8');
-const routes = [...mainSource.matchAll(/<Route path="([^"]+)"/g)].map((m) => m[1]);
+const routes = declaredRoutePaths(mainSource);
 
 /** Modules de test et leur contenu, lus une seule fois. */
 function walk(dir, out = []) {

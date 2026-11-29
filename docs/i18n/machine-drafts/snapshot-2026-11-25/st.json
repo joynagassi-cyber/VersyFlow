@@ -1,0 +1,1030 @@
+{
+  "locale": "st",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moveToEnd",
+      "source": "Move to the end",
+      "translation": "Fetela qetellong",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverCropped",
+      "source": "Cropped image",
+      "translation": "Setšoantšo se khaotsoeng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverUnavailable",
+      "source": "Remote image unavailable: showing a local cover.",
+      "translation": "Setšoantšo se hole ha se fumanehe: se bonts'a sekoahelo sa lehae.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverNetwork",
+      "source": "Image service unavailable. Try again or choose a local image.",
+      "translation": "Tšebeletso ea setšoantšo ha e fumanehe. Leka hape kapa khetha setšoantšo sa lehae.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination18",
+      "source": "Discover family",
+      "translation": "Lelapa la Sibolla",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination29",
+      "source": "Create a profile",
+      "translation": "Theha profaele",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination32",
+      "source": "All settings",
+      "translation": "Litlhophiso tsohle",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination49",
+      "source": "Semantic data",
+      "translation": "Lintlha tsa semantiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination52",
+      "source": "Flashcards",
+      "translation": "Likarete tsa Flashcard",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewHint",
+      "source": "Text adjustments appear here without leaving this page.",
+      "translation": "Litokiso tsa mongolo li hlaha mona ntle le ho tsoa leqepheng lena.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.plainBackground",
+      "source": "No background image",
+      "translation": "Ha ho setšoantšo sa bokamorao",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.themeSaved",
+      "source": "Changes apply immediately.",
+      "translation": "Liphetoho lia sebetsa hang-hang.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityAll",
+      "source": "All activity",
+      "translation": "Mesebetsi eohle",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-done",
+      "source": "completed",
+      "translation": "e phethiloe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassageHint",
+      "source": "Choose a Bible passage to begin, at your own pace.",
+      "translation": "Khetha temana ea Bibele eo u tla e qala, ka lebelo la hao.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.choosePassage",
+      "source": "Choose a passage",
+      "translation": "Khetha temana",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.earlierReviews",
+      "source": "To revisit",
+      "translation": "Ho etela hape",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.plannedReviews",
+      "source": "On your schedule",
+      "translation": "Kemisong ea hau",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleIntro",
+      "source": "Choose a book, then a chapter.",
+      "translation": "Khetha buka, ebe u khetha khaolo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.chooseTranslation",
+      "source": "Choose a translation",
+      "translation": "Khetha phetolelo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionPosition",
+      "source": "Position in the session",
+      "translation": "Boemo thutong",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageCatalogue",
+      "source": "All languages",
+      "translation": "Lipuo tsohle",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeKeep",
+      "source": "Learn it a few words at a time.",
+      "translation": "Ithute mantsoe a 'maloa ka nako.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeReturn",
+      "source": "Return to it through review.",
+      "translation": "Khutlela ho eona ka tlhahlobo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileDescription",
+      "source": "A name to recognise your personal space. No public profile to curate.",
+      "translation": "Lebitso le lemohang sebaka sa hau sa botho. Ha ho na profil ea sechaba eo u ka e khethang.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1VerseRef",
+      "source": "Psalm 119:105 · KJV",
+      "translation": "Pesaleme ea 119:105",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakDays",
+      "source": "{{count}} consecutive days",
+      "translation": "Matsatsi a latellanang a {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.firstSelectedVerse",
+      "source": "First verse of the selection",
+      "translation": "Temana ea pele ea khetho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.clearSearch",
+      "source": "Clear the search",
+      "translation": "Hlakola patlo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightClear",
+      "source": "Remove",
+      "translation": "Tlosa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.nextPassages",
+      "source": "Show more",
+      "translation": "Bontša tse ling",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.noComparison",
+      "source": "No comparison available",
+      "translation": "Ha ho papiso e fumanehang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.inProgressSingle",
+      "source": "In progress",
+      "translation": "E mocheng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.aboutSection",
+      "source": "About VersyFlow",
+      "translation": "Mabapi le VersyFlow",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.allSettings",
+      "source": "All settings",
+      "translation": "Litlhophiso tsohle",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.background",
+      "source": "Background",
+      "translation": "Semelo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.preserve",
+      "source": "Only missing passages will be added to the current account. Existing passages and their progress will not be replaced. An interrupted import can be resumed by selecting the same file again.",
+      "translation": "Ke ditemana tse sieo feela tse tla eketsoa akhaonteng ya hajwale. Ditemana tse seng di ntse di le teng le kgatelopele ya tsona di ke ke tsa nkelwa sebaka. Ho kenngwa ho sitisitsweng ho ka qalwa hape ka ho kgetha faele e tshwanang hape.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.seasonal",
+      "source": "Seasons & Celebrations",
+      "translation": "Linako tsa Selemo le Mekete",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.newFeaturesSection",
+      "source": "What's New",
+      "translation": "Tse ncha ke life",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationPush",
+      "source": "Local notifications",
+      "translation": "Litsebiso tsa lehae",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.favorite",
+      "source": "Favorite",
+      "translation": "Ntho eo u e ratang haholo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataRow",
+      "source": "My activities, tags & highlights",
+      "translation": "Mesebetsi ea ka, li-tag le lintlha-khōlō",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataActivities",
+      "source": "My activities",
+      "translation": "Mesebetsi ea ka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navMenuToggleHint",
+      "source": "Choose which hamburger menu pages stay visible.",
+      "translation": "Khetha hore na ke maqephe afe a menu ea hamburger a lulang a bonahala.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotInBuild",
+      "source": "This version is not included in this build: it cannot be downloaded.",
+      "translation": "Phetolelo ena ha e kenyelelitsoe moahong ona: e ke ke ea jarollwa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswersHint",
+      "source": "In local mode, session answers stay here: there is no remote server to send them to.",
+      "translation": "Mokgweng wa lehae, dikarabo tsa kopano di dula mona: ha ho na seva e hole eo o ka di romelang ho yona.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "semantic.translationUnavailable",
+      "source": "This translation is not shipped on this device; semantic cues are still shown.",
+      "translation": "Phetolelo ena ha e romelloe sesebelisoa sena; matšoao a moelelo a ntse a bontšoa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.newSession",
+      "source": "New session",
+      "translation": "Seboka se secha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualHint",
+      "source": "Tap a visible word to mask it.",
+      "translation": "Tobetsa lentsoe le bonahalang ho le pata.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.decreaseMask",
+      "source": "Mask fewer words",
+      "translation": "Make mantsoe a fokolang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.flipBack",
+      "source": "Back to the reference",
+      "translation": "Khutlela ho referense",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceFromMemory",
+      "source": "THE REFERENCE, FROM MEMORY",
+      "translation": "TŠUPITSO, HO TSWA HO MEMORI",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailable",
+      "source": "Mastery unavailable right now",
+      "translation": "Bokgoni ha bo fumanehe hona joale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "analytics.reload",
+      "source": "Refresh",
+      "translation": "Nchafatsa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncrementalDesc",
+      "source": "The verse comes back in small groups of words.",
+      "translation": "Temana e kgutla ka dihlopha tse nyane tsa mantswe.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCards",
+      "source": "Cards",
+      "translation": "Likarete",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.chooseVerse",
+      "source": "Pick a verse",
+      "translation": "Khetha temana",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.chronologicalSubtitle",
+      "source": "Timeline and full list",
+      "translation": "Lenane la nako le lenane le felletseng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.sessionsCount",
+      "source": "Sessions",
+      "translation": "Lithuto",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionsIntro",
+      "source": "Gather passages by theme. Your collections are stored on this device.",
+      "translation": "Bokella litemana ka sehlooho. Lipokello tsa hau li bolokiloe sesebelisoa sena.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionNameError",
+      "source": "Enter a name between 1 and 60 characters.",
+      "translation": "Kenya lebitso le pakeng tsa litlhaku tse 1 le tse 60.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_reveal",
+      "source": "Reveal",
+      "translation": "Senola",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_cards",
+      "source": "Cards",
+      "translation": "Likarete",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.saveError",
+      "source": "Your space could not be saved. Please try again.",
+      "translation": "Sebaka sa hau se ne se sa bolokeha. Ka kopo leka hape.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.password",
+      "source": "Password",
+      "translation": "Senotlolo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.memorizeDesc",
+      "source": "Choose your verses and move at your own pace, one session at a time.",
+      "translation": "Khetha litemana tsa hau 'me u tsamaee ka lebelo la hau, thuto e le 'ngoe ka nako.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.familyTitle",
+      "source": "Grow together",
+      "translation": "Hola hammoho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryTitle",
+      "source": "Understand your memory",
+      "translation": "Utloisisa mohopolo oa hau",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryPlot",
+      "source": "Estimated recall from 0 to 100%, with recorded reviews and a 14-day projection.",
+      "translation": "Ho hakanngoa hore ho tla ho hopoloa ho tloha ho 0 ho isa ho 100%, ka litlhahlobo tse rekotiloeng le khakanyo ea matsatsi a 14.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryReview",
+      "source": "Recorded review",
+      "translation": "Tlhahlobo e rekotiloeng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activeDaysHint",
+      "source": "{{active}} days out of {{days}}",
+      "translation": "Matsatsi a {{active}} a ho tsoa ho {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeekUp",
+      "source": "+{{count}} % vs last week",
+      "translation": "+{{count}} % khahlano le beke e fetileng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "translation": "Litlhahlobo tsa {{count}} libekeng tse 26 tse fetileng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.inProgress",
+      "source": "In progress",
+      "translation": "E mocheng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "translation": "Tlhahlobo e bonolo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noComparison",
+      "source": "No comparison",
+      "translation": "Ha ho papiso",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSummary",
+      "source": "{{mastered}} mastered, {{learning}} in progress, {{fresh}} new.",
+      "translation": "{{mastered}} e hlophisitsoe hantle, {{learning}} e ntse e tswela pele, {{fresh}} e ntjha.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakSummary",
+      "source": "Matrix of active days across the analysed window.",
+      "translation": "Matrix ea matsatsi a mafolofolo fensetereng e sekasekiloeng.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallenge",
+      "source": "Test challenge",
+      "translation": "Phephetso ea teko",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyResetChallenge",
+      "source": "Reset challenge",
+      "translation": "Phephetso e seta botjha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.badge",
+      "source": "Demo",
+      "translation": "Pontšo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.badgeAria",
+      "source": "Demo mode: fictional data, isolated from your real data. Open the demo panel.",
+      "translation": "Mokhoa oa demo: data ea tšōmo, e arotsoeng ho data ea hau ea 'nete. Bula phanele ea demo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statStorage",
+      "source": "Demo storage",
+      "translation": "Pontšo ea polokelo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.reset",
+      "source": "Reset demo",
+      "translation": "Seta demo bocha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.intro",
+      "source": "Choose days and times for each activity. This schedule is separate from the daily reminders above.",
+      "translation": "Khetha matsatsi le linako bakeng sa mosebetsi ka mong. Kemiso ena e arohane le likhopotso tsa letsatsi le letsatsi tse ka holimo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewed",
+      "source": "Last review",
+      "translation": "Tlhahlobo ea ho qetela",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.unknownVerse",
+      "source": "Verse",
+      "translation": "Temana",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassHint",
+      "source": "Adjust blur, transparency and the veil. The preview uses the home screen surfaces. On a photo, cards keep at least 80% opacity: that is the measured threshold for secondary text to stay readable (AA 4.5:1).",
+      "translation": "Fetola ho fifala, ponaletso le lesira. Ponelopele e sebedisa bokahodimo ba skrine sa lapeng. Fotong, dikarete di boloka bonyane 80% ya ho se bonahale: ke moedi o lekantsweng bakeng sa mongolo wa bobedi hore o dule o balwa (AA 4.5:1).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassLowReadability",
+      "source": "Reduced readability",
+      "translation": "Ho baloa habonolo ho fokotsehile",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "Seta khalase bocha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.psalmText",
+      "source": "The Lord is my shepherd; I shall not want.",
+      "translation": "Morena ke molisa oa ka; nke ke ka hloka letho.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.background",
+      "source": "Background",
+      "translation": "Semelo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.text",
+      "source": "Text",
+      "translation": "Mongolo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.currentGradient",
+      "source": "Current gradient",
+      "translation": "Phapang ea hona joale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_objets",
+      "source": "Objects",
+      "translation": "Lintho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_saisons",
+      "source": "Seasons",
+      "translation": "Linako tsa selemo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-vitrail-grace",
+      "source": "Rose Window & Stained Glass",
+      "translation": "Fensetere ea Rose le Khalase e Matheba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.multipleLearners",
+      "source": "Multiple learners",
+      "translation": "Baithuti ba bangata",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.historyHint",
+      "source": "Past reviews",
+      "translation": "Litlhahlobo tse fetileng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.localBackup",
+      "source": "Local backup",
+      "translation": "bekapo ea lehae",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordInProgress",
+      "source": "Verse being memorized",
+      "translation": "Temana e tšoaroa ka hlooho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsScopeUnavailable",
+      "source": "Calculation unavailable: sign in and select a profile and family. Loading or a read error can also make data temporarily unavailable.",
+      "translation": "Palo ha e fumanehe: kena 'me u khethe profaele le lelapa. Phoso ea ho kenya kapa ea ho bala le eona e ka etsa hore data e se fumanehe ka nakoana.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionFormRequirements",
+      "source": "Choose a passage and at least one loaded participant. Missing profiles or identical names cannot be selected. The mode is a label for a local self-reported session, not a remote exercise.",
+      "translation": "Khetha temana le bonyane motho a le mong ea kentseng karolo. Liprofaele tse sieo kapa mabitso a tšoanang a ke ke a khethoa. Mokhoa ke leiboleng bakeng sa thuto ea lehae e itlalehang, eseng boikoetliso bo hole.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.rankingLabel",
+      "source": "Rank and points",
+      "translation": "Boemo le lintlha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.todayRatio",
+      "source": "{{done}} of {{total}} members reviewed today",
+      "translation": "Litho tsa {{done}} tsa {{total}} li hlahlobiloe kajeno",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.weeklyLeaderboard",
+      "source": "This week’s leaderboard",
+      "translation": "Boto ea baetapele ea beke ena",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.recentFamilies",
+      "source": "Recent families",
+      "translation": "Malapa a morao tjena",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createProfile",
+      "source": "Create a profile",
+      "translation": "Theha profaele",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfiles",
+      "source": "Profiles on this device",
+      "translation": "Liprofaele tse sesebedisweng sena",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.selectorHint",
+      "source": "A profile can only be switched if it exists on this device: each person’s memorisation stays local. Other members open read-only.",
+      "translation": "Profaele e ka fetoloa feela haeba e le teng sesebelisoa sena: ho hopola ha motho ka mong ho lula ho le sebakeng sa heno. Litho tse ling li bulehile bakeng sa ho bala feela.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.behind",
+      "source": "Behind",
+      "translation": "Ka morao",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.bonusEach",
+      "source": "Bonus for everyone: +{{points}} pts",
+      "translation": "Bonase bakeng sa bohle: +{{points}} pts",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.cardsKnown",
+      "source": "Cards known",
+      "translation": "Likarete tse tsebahalang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDone",
+      "source": "Completed",
+      "translation": "E phethiloe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFoundDesc",
+      "source": "It may have been removed along with this device’s family data.",
+      "translation": "E kanna eaba e tlositsoe hammoho le lintlha tsa lelapa la sesebelisoa sena.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeTitleLabel",
+      "source": "Challenge title",
+      "translation": "Sehlooho sa phephetso",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesInCommon",
+      "source": "Shared challenges",
+      "translation": "Liphephetso tse arolelanoang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorLabel",
+      "source": "Colour",
+      "translation": "'Mala",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnPassage",
+      "source": "Passage completed",
+      "translation": "Tsela e phethiloe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassage",
+      "source": "Shared passage",
+      "translation": "Temana e arolelanoang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.known",
+      "source": "Knew it",
+      "translation": "Ke ne ke e tseba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.launchNewChallenge",
+      "source": "Start a new challenge",
+      "translation": "Qala phephetso e ncha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.liveTitle",
+      "source": "Live session",
+      "translation": "Seboka se phelang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.markDone",
+      "source": "Mark as completed",
+      "translation": "Tšoaea e le e phethiloeng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfileTitle",
+      "source": "My profile",
+      "translation": "Boemo ba ka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.newSession",
+      "source": "New session",
+      "translation": "Seboka se secha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nextTier",
+      "source": "Next tier: {{points}}",
+      "translation": "Boemo bo latelang: {{points}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noActivity",
+      "source": "No activity yet",
+      "translation": "Ha ho na mosebetsi hajwale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodAll",
+      "source": "Since the beginning",
+      "translation": "Ho tloha qalong",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationTitle",
+      "source": "The family",
+      "translation": "Lelapa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetMonday",
+      "source": "Every Monday",
+      "translation": "Mantaha o mong le o mong",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleAdmin",
+      "source": "Admin",
+      "translation": "Motsamaisi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionNotFoundDesc",
+      "source": "Prepare a session to find it here. Sessions are kept on this device.",
+      "translation": "Lokisetsa thuto ho e fumana mona. Lithuto li bolokiloe sesebelisoa sena.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.summaryScoring",
+      "source": "Each card you knew is worth 5 points; the team bonus (+{{bonus}}) goes to everyone once the session ends together.",
+      "translation": "Karete e 'ngoe le e 'ngoe eo u neng u e tseba e na le lintlha tse 5; bonase ea sehlopha (+{{bonus}}) e ea ho bohle hang ha thuto e fela hammoho.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabActive",
+      "source": "Running",
+      "translation": "Ho matha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabSoon",
+      "source": "Upcoming",
+      "translation": "E tlang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineBody",
+      "source": "Offline, no account needed.",
+      "translation": "Ha e fumanehe inthaneteng, ha ho hlokahale ak'haonte.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branches",
+      "source": "Branches",
+      "translation": "Makala",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataTitle",
+      "source": "Semantic data",
+      "translation": "Lintlha tsa semantiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installedVersion",
+      "source": "Local base status",
+      "translation": "Boemo ba motheo oa lehae",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mine",
+      "source": "My tags",
+      "translation": "Li-tag tsa ka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.myTags",
+      "source": "My tags",
+      "translation": "Li-tag tsa ka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestionsDesc",
+      "source": "Suggestions come from the local semantic base. Until it is installed, your own tags remain the only source.",
+      "translation": "Litlhahiso li tsoa motheong oa moelelo oa puo oa lehae. Ho fihlela e kentsoe, li-tag tsa hau li lula e le mohloli o le mong feela.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.offlineNote",
+      "source": "The semantic base is local: it works offline and makes no network call when it opens.",
+      "translation": "Motheo oa semantic ke oa lehae: o sebetsa kantle ho inthanete 'me ha o etse mohala oa marang-rang ha o buloa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.relations",
+      "source": "Relations",
+      "translation": "Likamano",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.unavailableDesc",
+      "source": "The notebook could not be read on this device. Your notes are not deleted.",
+      "translation": "Bukana ea lintlha e ne e sa baloe sesebelisoa sena. Lintlha tsa hau ha lia hlakoloa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

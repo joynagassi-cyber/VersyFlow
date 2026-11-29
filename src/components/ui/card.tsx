@@ -8,17 +8,17 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const variantClasses: Record<CardVariant, string> = {
-  surface: 'glass bg-surface shadow-md',
-  hero: 'bg-primary text-on-primary shadow',
-  tint: 'bg-surface-tint shadow-sm',
+  surface: 'bg-surface text-text-primary border-b border-border',
+  hero: 'bg-primary text-on-primary',
+  tint: 'bg-surface-tint text-text-primary',
 };
 
-/** Reusable surface container. `hero` renders the magenta-to-accent gradient. */
+/** Reusable surface container. `hero` preserves action contrast; ordinary surfaces remain flat. */
 export function Card({ variant = 'surface', className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-2xl p-4',
+        'rounded-sm p-5 shadow-none',
         variantClasses[variant],
         className,
       )}

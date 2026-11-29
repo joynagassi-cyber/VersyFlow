@@ -1,0 +1,1065 @@
+{
+  "locale": "bn",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.personalCover",
+      "source": "Personal cover",
+      "translation": "ব্যক্তিগত কভার",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination18",
+      "source": "Discover family",
+      "translation": "পরিবারকে আবিষ্কার করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "থিম ক্যাটালগ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination42",
+      "source": "Data",
+      "translation": "ডেটা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.dataTools",
+      "source": "Manage my data",
+      "translation": "আমার ডেটা পরিচালনা করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_phrase",
+      "source": "By phrase",
+      "translation": "বাক্যাংশ দ্বারা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.searchThemes",
+      "source": "Find a theme",
+      "translation": "একটি থিম খুঁজুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_other",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "{{count, worldInteger}} আজ পর্যালোচনা করা শ্লোকগুলি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.challenge",
+      "source": "Current challenge",
+      "translation": "বর্তমান চ্যালেঞ্জ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "উৎসাহ পাঠানো হয়েছে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "আপনার পারিবারিক স্থান",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.members",
+      "source": "Members",
+      "translation": "সদস্যরা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.create",
+      "source": "Create a family",
+      "translation": "একটি পরিবার তৈরি করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.localErrorHint",
+      "source": "Local data could not be read. No changes were made. Please try again.",
+      "translation": "স্থানীয় ডেটা পড়া যায়নি। কোনো পরিবর্তন করা হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.resumeReview",
+      "source": "Resume my review",
+      "translation": "আমার পর্যালোচনা পুনরায় শুরু করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.plannedReviews",
+      "source": "On your schedule",
+      "translation": "আপনার সময়সূচী অনুযায়ী",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleUnavailable",
+      "source": "This translation is not available on this device. Choose an available translation.",
+      "translation": "এই ডিভাইসে এই অনুবাদটি উপলব্ধ নেই। একটি উপলব্ধ অনুবাদ বেছে নিন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "শুরু করার আগে সম্পূর্ণ অনুচ্ছেদটি লোড হতে হবে।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.globalStatsHint",
+      "source": "These figures cover all your saved passages, not just the session you have left.",
+      "translation": "এই পরিসংখ্যানগুলো আপনার সংরক্ষিত সমস্ত অনুচ্ছেদকে অন্তর্ভুক্ত করে, শুধু আপনার অবশিষ্ট সেশনটিকে নয়।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileNameError",
+      "source": "Enter a name between 2 and 30 characters.",
+      "translation": "২ থেকে ৩০ অক্ষরের মধ্যে একটি নাম লিখুন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.step",
+      "source": "Step {{current}} of {{total}}",
+      "translation": "{{current}} এর {{total}} এর ধাপ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "নির্বাচিত ভাষা:",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.previousPage",
+      "source": "Previous",
+      "translation": "পূর্ববর্তী",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "পরিষ্কার",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Title",
+      "source": "Fewer reviews",
+      "translation": "কম পর্যালোচনা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "তোমার বাক্য আমার চরণের প্রদীপ, আমার পথের আলো।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1VerseRef",
+      "source": "Psalm 119:105 · KJV",
+      "translation": "গীতসংহিতা ১১৯:১০৫ · কেজেভি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "সর্বোত্তম ধারণ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakUnavailable",
+      "source": "Streak unavailable",
+      "translation": "স্ট্রিক অনুপলব্ধ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakDays",
+      "source": "{{count}} consecutive days",
+      "translation": "{{count}} পরপর দিন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.clearSearch",
+      "source": "Clear the search",
+      "translation": "অনুসন্ধানটি পরিষ্কার করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightClear",
+      "source": "Remove",
+      "translation": "অপসারণ করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.gold",
+      "source": "Honey",
+      "translation": "মধু",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.aboutSection",
+      "source": "About VersyFlow",
+      "translation": "ভার্সিফ্লো সম্পর্কে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "চেহারা, অনুবাদ, ডেটা, গোপনীয়তা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNone",
+      "source": "None",
+      "translation": "কোনোটিই না",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "মোবাইলে, আপনার হোম-স্ক্রিন আইকন আপডেট করে। ওয়েব ও ডেস্কটপে, ট্যাব ফ্যাভিকন এবং ইন-অ্যাপ ব্র্যান্ড আইকন আপডেট করে।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconFree",
+      "source": "Default",
+      "translation": "ডিফল্ট",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineLength",
+      "source": "Column width",
+      "translation": "কলামের প্রস্থ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "শব্দার্থিক শিক্ষা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.newFeaturesSection",
+      "source": "What's New",
+      "translation": "নতুন কী আছে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationSection",
+      "source": "Navigation & Pages",
+      "translation": "নেভিগেশন এবং পৃষ্ঠাগুলি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "অনুস্মারক নির্ধারিত",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationPush",
+      "source": "Local notifications",
+      "translation": "স্থানীয় বিজ্ঞপ্তি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.compare",
+      "source": "Compare",
+      "translation": "তুলনা করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataRow",
+      "source": "My activities, tags & highlights",
+      "translation": "আমার কার্যকলাপ, ট্যাগ ও উল্লেখযোগ্য ঘটনা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataReviewHistory",
+      "source": "Review history",
+      "translation": "পর্যালোচনার ইতিহাস",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navMenuToggleHint",
+      "source": "Choose which hamburger menu pages stay visible.",
+      "translation": "হ্যামবার্গার মেনুর কোন পৃষ্ঠাগুলো দৃশ্যমান থাকবে তা বেছে নিন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "উপলব্ধ অনুবাদগুলো যাচাই করা হচ্ছে…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswers",
+      "source": "Answers on this device",
+      "translation": "এই ডিভাইসে উত্তর দিন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "স্তর যত উঁচু, তত বেশি শব্দ মনে রাখতে হয়।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.typeHint",
+      "source": "Type in the blanks: memory speaks, not the text.",
+      "translation": "শূন্যস্থানগুলো পূরণ করুন: স্মৃতি কথা বলে, লেখা নয়।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.decreaseMask",
+      "source": "Mask fewer words",
+      "translation": "কম শব্দ মাস্ক করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "প্রত্যাশিত: {{word}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "স্মরণ করা শব্দ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceFromMemory",
+      "source": "THE REFERENCE, FROM MEMORY",
+      "translation": "স্মৃতি থেকে পাওয়া উল্লেখটি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.avatarHint",
+      "source": "Without a photo, an illustration is chosen automatically from your name.",
+      "translation": "ছবি না থাকলে, আপনার নাম থেকে স্বয়ংক্রিয়ভাবে একটি চিত্র বেছে নেওয়া হয়।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "পছন্দের তালিকা লোড হচ্ছে…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "এখনো কোনো সাফল্য নেই",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "সম্মুখভাগ: শুরুর কথাগুলো। পশ্চাৎভাগ: সম্পূর্ণ পদটি।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.totalReviews",
+      "source": "Recorded reviews",
+      "translation": "রেকর্ডকৃত পর্যালোচনা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.sessionsCount",
+      "source": "Sessions",
+      "translation": "অধিবেশন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "শ্লোক অনুসারে ফিল্টার করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "অন্য একটি আইটেম বেছে নিতে আপনার তথ্যসূত্রে ফিরে যান।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readErrorHint",
+      "source": "No data was deleted. Try again to read your local content.",
+      "translation": "কোনো ডেটা মুছে ফেলা হয়নি। আপনার স্থানীয় বিষয়বস্তু পড়তে আবার চেষ্টা করুন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "ধারণা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collapse",
+      "source": "Collapse",
+      "translation": "ভেঙে পড়া",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.suggested",
+      "source": "Suggested exercise",
+      "translation": "প্রস্তাবিত অনুশীলন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "টেক্সট দেখান",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "চালিয়ে যাওয়ার আগে লেখাটি দেখুন এবং একটি রেটিং বেছে নিন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.form",
+      "source": "Loading the screen…",
+      "translation": "স্ক্রিন লোড হচ্ছে…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.alreadyAccount",
+      "source": "Already have an account? Sign in",
+      "translation": "আপনার কি আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introTitle",
+      "source": "A journey that begins with you",
+      "translation": "একটি যাত্রা যা তোমার সাথে শুরু হয়",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "সব প্রস্তুত",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryPlot",
+      "source": "Estimated recall from 0 to 100%, with recorded reviews and a 14-day projection.",
+      "translation": "রেকর্ডকৃত রিভিউ এবং ১৪-দিনের প্রক্ষেপণ সহ ০ থেকে ১০০% পর্যন্ত আনুমানিক রিকল।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activityViews",
+      "source": "Activity view",
+      "translation": "কার্যকলাপ দৃশ্য",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisEase",
+      "source": "Ease",
+      "translation": "সহজ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistencyHint",
+      "source": "{{active}} active days out of {{days}}",
+      "translation": "{{active}}, {{days}} থেকে সক্রিয় থাকার দিন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardEase",
+      "source": "Ease",
+      "translation": "সহজ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "translation": "গত ২৬ সপ্তাহে {{count}} এর পর্যালোচনা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.lastWeekShort",
+      "source": "Previous",
+      "translation": "পূর্ববর্তী",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSubtitle",
+      "source": "Split of the four FSRS ratings",
+      "translation": "চারটি FSRS রেটিং এর বিভাজন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noComparison",
+      "source": "No comparison",
+      "translation": "কোনো তুলনা হয় না",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarSummary",
+      "source": "Balance profile across consistency, volume, mastery, streak, ease and breadth.",
+      "translation": "ধারাবাহিকতা, পরিমাণ, দক্ষতা, ধারাবাহিকতা, স্বাচ্ছন্দ্য এবং বিস্তৃতির দিক থেকে প্রোফাইলের ভারসাম্য বজায় রাখুন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "translation": "সপ্তাহের সাত দিন জুড়ে বন্টন পর্যালোচনা করুন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyTitle",
+      "source": "Family · demo",
+      "translation": "পরিবার · ডেমো",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enterLongPreview",
+      "source": "Simulate 6 months",
+      "translation": "৬ মাসের অনুকরণ করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.badgeAria",
+      "source": "Demo mode: fictional data, isolated from your real data. Open the demo panel.",
+      "translation": "ডেমো মোড: কাল্পনিক ডেটা, যা আপনার আসল ডেটা থেকে বিচ্ছিন্ন। ডেমো প্যানেলটি খুলুন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statStorage",
+      "source": "Demo storage",
+      "translation": "ডেমো স্টোরেজ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_other",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "{{count}} ডেমো কীগুলি মুছে ফেলা হয়েছে, ডাটাবেস পুনরায় সিড করা হয়েছে।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewed",
+      "source": "Last review",
+      "translation": "শেষ পর্যালোচনা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.unknownVerse",
+      "source": "Verse",
+      "translation": "শ্লোক",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassHint",
+      "source": "Adjust blur, transparency and the veil. The preview uses the home screen surfaces. On a photo, cards keep at least 80% opacity: that is the measured threshold for secondary text to stay readable (AA 4.5:1).",
+      "translation": "ব্লার, স্বচ্ছতা এবং আবরণ সামঞ্জস্য করুন। প্রিভিউটি হোম স্ক্রিনের পৃষ্ঠগুলো ব্যবহার করে। একটি ছবিতে, কার্ডগুলো কমপক্ষে ৮০% অস্বচ্ছতা বজায় রাখে: এটিই হলো গৌণ লেখা পাঠযোগ্য রাখার জন্য পরিমাপকৃত সীমা (AA 4.5:1)।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "পরিষ্কার",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "উচ্চারণ পূর্বরূপ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.button",
+      "source": "Button",
+      "translation": "বোতাম",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "সক্রিয় ট্যাব",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "অগ্রগতি রিং",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glass",
+      "source": "Glass",
+      "translation": "কাঁচ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-gethsemane",
+      "source": "Garden of Gethsemane",
+      "translation": "গেথসেমানির বাগান",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "ক্লোস্টার এবং খিলান",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.localBackup",
+      "source": "Local backup",
+      "translation": "স্থানীয় ব্যাকআপ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordInProgress",
+      "source": "Verse being memorized",
+      "translation": "শ্লোক মুখস্থ করা হচ্ছে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordMastered",
+      "source": "Mastered verse",
+      "translation": "আয়ত্ত করা শ্লোক",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "এই ডিভাইসে সংরক্ষিত অগ্রগতির ভিত্তিতে পয়েন্টগুলো গণনা করা হয়। এখানে কোনো ব্যাজ বা রিমোট পয়েন্ট ক্রেডিট প্রদান করা হয় না।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "এই কাউন্টারগুলো এই ডিভাইসেই থাকে। কোনো ফলাফল বা মুক্ত-পাঠ্য উত্তর সার্ভারে পাঠানো হয় না।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unnamedMember",
+      "source": "Unnamed member",
+      "translation": "নামহীন সদস্য",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "সক্রিয় প্রোফাইল ছাড়া পয়েন্ট গণনা করা যাবে না।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.overview",
+      "source": "Overview",
+      "translation": "সংক্ষিপ্ত বিবরণ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfiles",
+      "source": "Profiles on this device",
+      "translation": "এই ডিভাইসের প্রোফাইলগুলি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "পরিবারের কাছে ফিরে যান",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.cardsKnown",
+      "source": "Cards known",
+      "translation": "পরিচিত কার্ড",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDone",
+      "source": "Completed",
+      "translation": "সম্পন্ন হয়েছে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "চ্যালেঞ্জ খুঁজে পাওয়া যায়নি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "প্রত্যেকের অগ্রগতি তার নিজের ডিভাইসে সংরক্ষিত থাকে। এখানে আপনি শুধু এই ডিভাইসে যা প্রবেশ করানো হয়েছে, তাই দেখতে পাবেন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dataSettings",
+      "source": "Data",
+      "translation": "ডেটা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.duration",
+      "source": "Duration",
+      "translation": "সময়কাল",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.durationLabel",
+      "source": "Duration",
+      "translation": "সময়কাল",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "চ্যালেঞ্জ সম্পন্ন হয়েছে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassage",
+      "source": "Shared passage",
+      "translation": "ভাগ করা পথ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.known",
+      "source": "Knew it",
+      "translation": "জানতাম",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.lastSync",
+      "source": "Last sync",
+      "translation": "শেষ সিঙ্ক",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.launchChallenge",
+      "source": "Start the challenge",
+      "translation": "চ্যালেঞ্জটি শুরু করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "{{name}} এই সময়কালে এগিয়ে থাকে।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.levels",
+      "source": "Levels",
+      "translation": "স্তর",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.markDone",
+      "source": "Mark as completed",
+      "translation": "সম্পন্ন হিসাবে চিহ্নিত করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.members",
+      "source": "Members",
+      "translation": "সদস্যরা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfileTitle",
+      "source": "My profile",
+      "translation": "আমার প্রোফাইল",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nameLabel",
+      "source": "Family name",
+      "translation": "পারিবারিক নাম",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.neverSynced",
+      "source": "Never synced",
+      "translation": "কখনো সিঙ্ক করা হয়নি",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "চ্যালেঞ্জ, সেশন এবং অ্যাক্টিভিটি ফিড এই ডিভাইসে সংরক্ষিত থাকে। লোকাল মোডে এগুলো পাঠানোর জন্য কোনো রিমোট সার্ভার নেই: এগুলো এখানেই থাকে, এবং সেটিংস › ডেটা থেকে একটি ব্যাকআপ এক্সপোর্ট করা যায়।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodAll",
+      "source": "Since the beginning",
+      "translation": "শুরু থেকে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionHint",
+      "source": "Everyone memorises on their own device. Answers stay here: there is no remote server to send them to.",
+      "translation": "প্রত্যেকেই নিজের ডিভাইসে মুখস্থ করে। উত্তরগুলো এখানেই থাকে: সেগুলো পাঠানোর জন্য কোনো রিমোট সার্ভার নেই।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionNotFoundDesc",
+      "source": "Prepare a session to find it here. Sessions are kept on this device.",
+      "translation": "এখানে খুঁজে পেতে একটি সেশন প্রস্তুত করুন। সেশনগুলো এই ডিভাইসে সংরক্ষিত থাকে।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScoresHint",
+      "source": "Otherwise only the rank is visible (not the points).",
+      "translation": "অন্যথায় শুধুমাত্র র‍্যাঙ্ক দেখা যায় (পয়েন্ট নয়)।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.someone",
+      "source": "A member",
+      "translation": "একজন সদস্য",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncError",
+      "source": "Sync failed",
+      "translation": "সিঙ্ক ব্যর্থ হয়েছে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadgeEarned",
+      "source": "Team badge unlocked for this session.",
+      "translation": "এই সেশনের জন্য টিম ব্যাজ আনলক করা হয়েছে।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorAmber",
+      "source": "Amber",
+      "translation": "অ্যাম্বার",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactCourage",
+      "source": "Keep going",
+      "translation": "এগিয়ে যান",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "একটি ট্যাগ সংযুক্ত করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachUnavailable",
+      "source": "Attaching two concepts to each other is not possible yet: the repository exposes no concept → concept relation write. The button is therefore not shown, rather than shown with no effect.",
+      "translation": "দুটি কনসেপ্টকে একে অপরের সাথে সংযুক্ত করা এখনও সম্ভব নয়: রিপোজিটরিটি কোনো কনসেপ্ট → কনসেপ্ট সম্পর্ক লেখার সুবিধা দেয় না। তাই, বাটনটি কোনো প্রভাব ছাড়াই প্রদর্শিত হওয়ার পরিবর্তে, প্রদর্শিতই হয় না।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "এই ধারণাটি স্থানীয় শব্দার্থিক ভান্ডারে আর বিদ্যমান নেই, অথবা ভান্ডারটি এখনও ইনস্টল করা হয়নি।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "ধারণা",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "ভিত্তিমূলে উপস্থিত",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installed",
+      "source": "installed",
+      "translation": "ইনস্টল করা হয়েছে",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.newTag",
+      "source": "New tag",
+      "translation": "নতুন ট্যাগ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestionsDesc",
+      "source": "Suggestions come from the local semantic base. Until it is installed, your own tags remain the only source.",
+      "translation": "পরামর্শগুলো স্থানীয় শব্দার্থিক ভিত্তি থেকে আসে। এটি ইনস্টল না হওয়া পর্যন্ত, আপনার নিজের ট্যাগগুলোই একমাত্র উৎস হিসেবে থাকবে।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "ব্যক্তিগত ট্যাগ নেই: প্রথমে একটি তৈরি করে নিন।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noVersesInBranch",
+      "source": "No verse attached to this tag yet.",
+      "translation": "এই ট্যাগের সাথে এখনো কোনো শ্লোক সংযুক্ত করা হয়নি।",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "translation": "একটি শাখা পর্যালোচনা করুন",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

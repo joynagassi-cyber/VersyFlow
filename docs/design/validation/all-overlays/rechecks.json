@@ -1,0 +1,68 @@
+{
+  "paths": 76,
+  "results": [
+    {
+      "route": "/tabs/home",
+      "width": 390,
+      "mode": "dark",
+      "resolved": "/tabs/home",
+      "horizontalOverflow": false,
+      "shell": true,
+      "moreBounds": true,
+      "escape": true,
+      "focusRestored": true,
+      "errors": []
+    },
+    {
+      "route": "/analytics/dashboard",
+      "width": 390,
+      "mode": "dark",
+      "resolved": "/analytics/dashboard",
+      "horizontalOverflow": false,
+      "shell": true,
+      "moreBounds": true,
+      "escape": true,
+      "focusRestored": true,
+      "errors": []
+    },
+    {
+      "route": "/profile",
+      "width": 390,
+      "mode": "dark",
+      "resolved": "/tabs/settings",
+      "horizontalOverflow": false,
+      "shell": true,
+      "moreBounds": true,
+      "escape": true,
+      "focusRestored": true,
+      "errors": []
+    },
+    {
+      "route": "/tabs/home",
+      "width": 1440,
+      "mode": "light",
+      "resolved": "/tabs/home",
+      "horizontalOverflow": false,
+      "shell": true,
+      "errors": []
+    },
+    {
+      "route": "/analytics/dashboard",
+      "width": 1440,
+      "mode": "light",
+      "resolved": "/analytics/dashboard",
+      "horizontalOverflow": false,
+      "shell": true,
+      "errors": []
+    },
+    {
+      "route": "/profile",
+      "width": 1440,
+      "mode": "light",
+      "resolved": "/tabs/settings",
+      "horizontalOverflow": false,
+      "shell": true,
+      "errors": []
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+import {
+  MeasuredRouteSkeleton,
+  measuredLayoutFor,
+} from '@/components/ui/MeasuredRouteSkeleton';
 /**
  * RouteSkeletons — le repli de route, choisi selon l'ÉCRAN, pas selon l'app.
  *
@@ -34,8 +38,28 @@
 
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
+import { bibleBookName } from '@/lib/bible-book-name';
 import { Skeleton } from '@/components/ui/Skeleton';
 import {
+  SemanticIndexSkeleton,
+  SemanticTagsSkeleton,
+  SemanticTreeSkeleton,
+  SemanticNodeSkeleton,
+  SemanticConceptSkeleton,
+  SemanticCommunitySkeleton,
+  SemanticSuggestionsSkeleton,
+  SemanticReviewSkeleton,
+  SemanticVerseSkeleton,
+  FamilyLeaderboardSkeleton,
+  FamilyMembersSkeleton,
+  FamilySelectProfileSkeleton,
+  FamilyMemberSkeleton,
+  ReviewQueueSkeleton,
+  ReviewSessionSkeleton,
+  ReviewSummarySkeleton,
+  HistorySkeleton,
+  FlashcardSkeleton,
+  AnalyticsSkeleton,
   BibleReaderSkeleton,
   MemorizationSessionSkeleton,
   NotesSkeleton,
@@ -44,12 +68,7 @@ import {
 } from '@/components/ui/ScreenSkeletons';
 
 export type SkeletonKind =
-  | 'reader'
-  | 'exercise'
-  | 'workspace'
-  | 'list'
-  | 'dashboard'
-  | 'form';
+  'reader' | 'exercise' | 'workspace' | 'list' | 'dashboard' | 'form';
 
 /** Routes dont la forme est une page de lecture longue (texte serif). */
 const READER_ROUTES = ['/bible/explorer', '/semantic/verse', '/comparison/'];
@@ -70,7 +89,7 @@ const WORKSPACE_ROUTES = ['/memorization/workspace'];
 /** Listes d'entités : rangées régulières, filtres en tête. */
 const LIST_ROUTES = [
   '/review/queue',
-  '/review/History',
+  '/review/history',
   '/review/calendar',
   '/notes',
   '/family/members',
@@ -84,7 +103,12 @@ const LIST_ROUTES = [
 ];
 
 /** Tableaux de bord : tuiles de chiffres puis graphiques. */
-const DASHBOARD_ROUTES = ['/tabs/progress', '/tabs/home', '/tabs/explore', '/analytics/'];
+const DASHBOARD_ROUTES = [
+  '/tabs/progress',
+  '/tabs/home',
+  '/tabs/explore',
+  '/analytics/',
+];
 
 function startsWithAny(pathname: string, prefixes: string[]): boolean {
   return prefixes.some(
@@ -151,7 +175,13 @@ function FormSkeleton({ label }: { label: string }) {
 }
 
 /** Un repli d'attente par famille de forme. */
-export function RouteSkeleton({ kind, label }: { kind: SkeletonKind; label: string }) {
+export function RouteSkeleton({
+  kind,
+  label,
+}: {
+  kind: SkeletonKind;
+  label: string;
+}) {
   switch (kind) {
     case 'reader':
       return <BibleReaderSkeleton label={label} />;
@@ -168,14 +198,86 @@ export function RouteSkeleton({ kind, label }: { kind: SkeletonKind; label: stri
   }
 }
 
+/** Existing page geometries reused by route, not replaced with family guesses. */
+const PAGE_SKELETONS = {
+  '/semantic': SemanticIndexSkeleton,
+  '/semantic/tags': SemanticTagsSkeleton,
+  '/semantic/tree': SemanticTreeSkeleton,
+  '/semantic/node': SemanticNodeSkeleton,
+  '/semantic/concept': SemanticConceptSkeleton,
+  '/semantic/community': SemanticCommunitySkeleton,
+  '/semantic/suggestions': SemanticSuggestionsSkeleton,
+  '/semantic/review': SemanticReviewSkeleton,
+  '/semantic/verse': SemanticVerseSkeleton,
+  '/family/leaderboard': FamilyLeaderboardSkeleton,
+  '/family/members': FamilyMembersSkeleton,
+  '/family/select-profile': FamilySelectProfileSkeleton,
+  '/family/member': FamilyMemberSkeleton,
+  '/review/queue': ReviewQueueSkeleton,
+  '/review/session': ReviewSessionSkeleton,
+  '/review/summary': ReviewSummarySkeleton,
+  '/review/history': HistorySkeleton,
+  '/memorization/flashcard': FlashcardSkeleton,
+  '/analytics/dashboard': AnalyticsSkeleton,
+} as const;
+
 /**
  * Le repli réellement monté par `<Suspense>` : il lit l'URL courante et
  * choisit la forme. Il est monté à l'intérieur du routeur, donc `useLocation`
  * y fonctionne.
  */
 export function RouteFallback() {
-  const { t } = useTranslation();
-  const { pathname } = useLocation();
+  const { t, i18n } = useTranslation();
+  const { pathname, search } = useLocation();
+  const tab = new URLSearchParams(search).get('tab');
+  const measuredPath =
+    pathname === '/tabs/settings' && (tab === 'profile' || tab === 'params')
+      ? `${pathname}?tab=${tab}`
+      : pathname;
+  if (
+    measuredLayoutFor(
+      measuredPath,
+      typeof window === 'undefined' ? 390 : window.innerWidth,
+    )
+  ) {
+    const { key, fallback } = LABELS[skeletonKindFor(pathname)];
+    return (
+      <MeasuredRouteSkeleton path={measuredPath} label={t(key, fallback)} />
+    );
+  }
+  const pagePath = pathname.replace(/\/$/, '') || '/';
+  const PageSkeleton =
+    PAGE_SKELETONS[pagePath as keyof typeof PAGE_SKELETONS] ??
+    (pagePath.startsWith('/family/member/')
+      ? FamilyMemberSkeleton
+      : undefined) ??
+    (pagePath.startsWith('/semantic/node/')
+      ? SemanticNodeSkeleton
+      : undefined) ??
+    (pagePath.startsWith('/semantic/concept/')
+      ? SemanticConceptSkeleton
+      : undefined);
+  if (PageSkeleton) {
+    const { key, fallback } = LABELS[skeletonKindFor(pathname)];
+    return <PageSkeleton label={t(key, fallback)} />;
+  }
+  const passage = /^\/bible\/explorer\/([^/]+)\/(\d+)\/?$/.exec(pathname);
+  if (passage) {
+    const bookName = bibleBookName(
+      passage[1],
+      i18n.resolvedLanguage || i18n.language,
+    );
+    const chapter = Number(passage[2]);
+    return (
+      <div className="mx-auto w-full max-w-prose px-6">
+        <BibleReaderSkeleton
+          bookName={bookName}
+          chapter={chapter}
+          label={t('reader.loadingPassage', { book: bookName, chapter })}
+        />
+      </div>
+    );
+  }
   const kind = skeletonKindFor(pathname);
   const { key, fallback } = LABELS[kind];
   return <RouteSkeleton kind={kind} label={t(key, fallback)} />;

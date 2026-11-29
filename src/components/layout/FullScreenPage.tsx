@@ -3,6 +3,7 @@
  * Provides an Ionic header with back button + title and a scrollable body.
  */
 
+import { useShellContext } from '@/shells/shell-context';
 import * as React from 'react';
 import { IonPage } from '@ionic/react';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -40,6 +41,8 @@ export function FullScreenPage({
   headerClassName,
   column = 'narrow',
 }: FullScreenPageProps) {
+  const { withinShell } = useShellContext();
+  const Frame = withinShell ? 'div' : IonPage;
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -48,17 +51,42 @@ export function FullScreenPage({
   };
 
   return (
-    <IonPage>
+    <Frame
+      className={
+        withinShell
+          ? 'embedded-page flex h-full min-h-0 flex-col overflow-hidden'
+          : '!flex !h-dvh !max-h-dvh !min-h-0 !flex-col !overflow-hidden'
+      }
+    >
       {title && (
         <header className={cn('full-screen-header', headerClassName)}>
-          {showBack && <button type="button" onClick={handleBack} aria-label={t('common.back', 'Retour')} className="full-screen-back">
-            <DuoIcon icon={ArrowLeft01Icon} size={24}  className="directional" />
-          </button>}
-          <div className="full-screen-title"><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>
+          {showBack && (
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label={t('common.back', 'Retour')}
+              className="full-screen-back"
+            >
+              <DuoIcon
+                icon={ArrowLeft01Icon}
+                size={24}
+                className="directional"
+              />
+            </button>
+          )}
+          <div className="full-screen-title">
+            <h1>{title}</h1>
+            {subtitle && <p>{subtitle}</p>}
+          </div>
           {right && <div className="full-screen-right">{right}</div>}
         </header>
       )}
-      <div className={cn('app-canvas h-full overflow-y-auto bg-background p-4', className)}>
+      <div
+        className={cn(
+          'app-canvas min-h-0 flex-1 overflow-y-auto overscroll-contain bg-background p-4',
+          className,
+        )}
+      >
         <div
           className={cn(
             column === 'narrow' && 'screen-column-narrow',
@@ -68,7 +96,7 @@ export function FullScreenPage({
           {children}
         </div>
       </div>
-    </IonPage>
+    </Frame>
   );
 }
 

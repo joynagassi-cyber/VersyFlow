@@ -1,0 +1,1107 @@
+{
+  "locale": "ta",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.personalCover",
+      "source": "Personal cover",
+      "translation": "தனிப்பட்ட காப்பீடு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination18",
+      "source": "Discover family",
+      "translation": "குடும்பத்தைக் கண்டறியுங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "கருப்பொருள் பட்டியல்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination42",
+      "source": "Data",
+      "translation": "தரவு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.dataTools",
+      "source": "Manage my data",
+      "translation": "எனது தரவை நிர்வகிக்கவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_phrase",
+      "source": "By phrase",
+      "translation": "சொற்றொடர் மூலம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.searchThemes",
+      "source": "Find a theme",
+      "translation": "ஒரு கருப்பொருளைக் கண்டறியவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_other",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "{{count, worldInteger}} இன்று மதிப்பாய்வு செய்யப்பட்ட வசனங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.challenge",
+      "source": "Current challenge",
+      "translation": "தற்போதைய சவால்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "ஊக்கம் அனுப்பப்பட்டது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "உங்கள் குடும்ப இடம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.members",
+      "source": "Members",
+      "translation": "உறுப்பினர்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.create",
+      "source": "Create a family",
+      "translation": "ஒரு குடும்பத்தை உருவாக்குங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.localErrorHint",
+      "source": "Local data could not be read. No changes were made. Please try again.",
+      "translation": "உள்ளூர் தரவுகளைப் படிக்க முடியவில்லை. எந்த மாற்றங்களும் செய்யப்படவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.resumeReview",
+      "source": "Resume my review",
+      "translation": "எனது மதிப்பாய்வைத் தொடரவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.plannedReviews",
+      "source": "On your schedule",
+      "translation": "உங்கள் அட்டவணைப்படி",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleUnavailable",
+      "source": "This translation is not available on this device. Choose an available translation.",
+      "translation": "இந்த மொழிபெயர்ப்பு இந்தச் சாதனத்தில் கிடைக்கவில்லை. கிடைக்கக்கூடிய மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "நீங்கள் தொடங்குவதற்கு முன் முழுப் பகுதியும் ஏற்றப்பட வேண்டும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.globalStatsHint",
+      "source": "These figures cover all your saved passages, not just the session you have left.",
+      "translation": "இந்தப் புள்ளிவிவரங்கள், உங்களிடம் மீதமுள்ள அமர்வை மட்டுமல்ல, நீங்கள் சேமித்த அனைத்துப் பகுதிகளையும் உள்ளடக்கியுள்ளன.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileNameError",
+      "source": "Enter a name between 2 and 30 characters.",
+      "translation": "இரண்டு முதல் முப்பது எழுத்துகளுக்குள் ஒரு பெயரை உள்ளிடவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.step",
+      "source": "Step {{current}} of {{total}}",
+      "translation": "{{total}} இன் படி {{current}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "தேர்ந்தெடுக்கப்பட்ட மொழி:",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.previousPage",
+      "source": "Previous",
+      "translation": "முந்தைய",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "தெளிவான",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Title",
+      "source": "Fewer reviews",
+      "translation": "குறைவான மதிப்புரைகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "உமது வார்த்தை என் கால்களுக்கு விளக்காகவும், என் பாதைக்கு ஒளியாகவும் இருக்கிறது.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1VerseRef",
+      "source": "Psalm 119:105 · KJV",
+      "translation": "சங்கீதம் 119:105 · KJV",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "உகந்த தக்கவைப்பு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakUnavailable",
+      "source": "Streak unavailable",
+      "translation": "தொடர் கிடைக்கவில்லை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakDays",
+      "source": "{{count}} consecutive days",
+      "translation": "{{count}} தொடர்ச்சியான நாட்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightClear",
+      "source": "Remove",
+      "translation": "அகற்று",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.gold",
+      "source": "Honey",
+      "translation": "தேன்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.aboutSection",
+      "source": "About VersyFlow",
+      "translation": "வெர்சிஃப்ளோ பற்றி",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "தோற்றம், மொழிபெயர்ப்பு, தரவு, தனியுரிமை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNone",
+      "source": "None",
+      "translation": "ஏதுமில்லை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.preserve",
+      "source": "Only missing passages will be added to the current account. Existing passages and their progress will not be replaced. An interrupted import can be resumed by selecting the same file again.",
+      "translation": "விடுபட்ட பகுதிகள் மட்டும் தற்போதைய கணக்கில் சேர்க்கப்படும். ஏற்கனவே உள்ள பகுதிகளும் அவற்றின் முன்னேற்றமும் மாற்றீடு செய்யப்படாது. தடைபட்ட இறக்குமதியை, அதே கோப்பை மீண்டும் தேர்ந்தெடுப்பதன் மூலம் தொடரலாம்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "மொபைலில், உங்கள் முகப்புத் திரை ஐகானைப் புதுப்பிக்கிறது. இணையம் மற்றும் டெஸ்க்டாப்பில், டேப் ஃபேவிகான் மற்றும் செயலிக்குள் இருக்கும் பிராண்ட் ஐகானைப் புதுப்பிக்கிறது.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconFree",
+      "source": "Default",
+      "translation": "இயல்புநிலை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineLength",
+      "source": "Column width",
+      "translation": "நெடுவரிசை அகலம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "சொற்பொருள் கற்றல்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.newFeaturesSection",
+      "source": "What's New",
+      "translation": "புதியவை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationSection",
+      "source": "Navigation & Pages",
+      "translation": "வழிசெலுத்தல் மற்றும் பக்கங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "நினைவூட்டல் திட்டமிடப்பட்டுள்ளது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationPush",
+      "source": "Local notifications",
+      "translation": "உள்ளூர் அறிவிப்புகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.compare",
+      "source": "Compare",
+      "translation": "ஒப்பிடு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataRow",
+      "source": "My activities, tags & highlights",
+      "translation": "எனது செயல்பாடுகள், குறிச்சொற்கள் மற்றும் சிறப்பம்சங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataReviewHistory",
+      "source": "Review history",
+      "translation": "மதிப்பாய்வு வரலாறு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navMenuToggleHint",
+      "source": "Choose which hamburger menu pages stay visible.",
+      "translation": "எந்த ஹாம்பர்கர் மெனு பக்கங்கள் திரையில் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "கிடைக்கப்பெறும் மொழிபெயர்ப்புகளைச் சரிபார்க்கிறது…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswers",
+      "source": "Answers on this device",
+      "translation": "இந்தச் சாதனத்தில் பதில்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "நிலை உயர உயர, நினைவுகூர வேண்டிய வார்த்தைகளின் எண்ணிக்கையும் அதிகரிக்கும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.typeHint",
+      "source": "Type in the blanks: memory speaks, not the text.",
+      "translation": "கோடிட்ட இடங்களை நிரப்பவும்: பேசுவன நினைவு, உரை அல்ல.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.decreaseMask",
+      "source": "Mask fewer words",
+      "translation": "குறைவான வார்த்தைகளை மறைக்கவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "எதிர்பார்க்கப்படுவது: {{word}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "நினைவுகூரப்பட்ட வார்த்தைகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceFromMemory",
+      "source": "THE REFERENCE, FROM MEMORY",
+      "translation": "நினைவிலிருந்து குறிப்பு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailable",
+      "source": "Mastery unavailable right now",
+      "translation": "மாஸ்டரி தற்போது கிடைக்கவில்லை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "விருப்பமானவை ஏற்றப்படுகின்றன…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "இன்னும் சாதனைகள் இல்லை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "முன்பக்கம்: தொடக்க வார்த்தைகள். பின்பக்கம்: முழு செய்யுள்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.totalReviews",
+      "source": "Recorded reviews",
+      "translation": "பதிவுசெய்யப்பட்ட மதிப்புரைகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.sessionsCount",
+      "source": "Sessions",
+      "translation": "அமர்வுகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "வசனத்தின் அடிப்படையில் வடிகட்டவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "மற்றொரு உருப்படியைத் தேர்ந்தெடுக்க, உங்கள் குறிப்புகளுக்குத் திரும்பவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readErrorHint",
+      "source": "No data was deleted. Try again to read your local content.",
+      "translation": "எந்தத் தரவும் நீக்கப்படவில்லை. உங்கள் உள்ளூர் உள்ளடக்கத்தைப் படிக்க மீண்டும் முயற்சிக்கவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "கருத்துக்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collapse",
+      "source": "Collapse",
+      "translation": "சரிவு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.suggested",
+      "source": "Suggested exercise",
+      "translation": "பரிந்துரைக்கப்பட்ட உடற்பயிற்சி",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "உரையைக் காட்டு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "தொடர்வதற்கு முன் உரையை காண்பித்து மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.form",
+      "source": "Loading the screen…",
+      "translation": "திரையை ஏற்றுகிறது…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.alreadyAccount",
+      "source": "Already have an account? Sign in",
+      "translation": "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "அனைத்தும் தயார்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryPlot",
+      "source": "Estimated recall from 0 to 100%, with recorded reviews and a 14-day projection.",
+      "translation": "பதிவுசெய்யப்பட்ட மதிப்புரைகள் மற்றும் 14-நாள் கணிப்புடன், 0 முதல் 100% வரையிலான மதிப்பிடப்பட்ட நினைவுத்திறன்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activityViews",
+      "source": "Activity view",
+      "translation": "செயல்பாட்டுக் காட்சி",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisEase",
+      "source": "Ease",
+      "translation": "எளிமை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardEase",
+      "source": "Ease",
+      "translation": "எளிமை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMasteryHint",
+      "source": "{{mastered}} / {{total}} verses",
+      "translation": "{{mastered}} / {{total}} வசனங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "translation": "{{count}} கடந்த 26 வாரங்களில் பெற்ற மதிப்புரைகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.lastWeekShort",
+      "source": "Previous",
+      "translation": "முந்தைய",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSubtitle",
+      "source": "Split of the four FSRS ratings",
+      "translation": "நான்கு FSRS மதிப்பீடுகளின் பிளவு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noComparison",
+      "source": "No comparison",
+      "translation": "ஒப்பிடவே முடியாது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarSummary",
+      "source": "Balance profile across consistency, volume, mastery, streak, ease and breadth.",
+      "translation": "நிலைத்தன்மை, அளவு, தேர்ச்சி, தொடர் வெற்றி, எளிமை மற்றும் விரிவு ஆகியவற்றின் அடிப்படையில் உங்கள் திறனைச் சமநிலைப்படுத்துங்கள்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "translation": "வாரத்தின் ஏழு நாட்களிலும் மதிப்பாய்வு விநியோகம்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyTitle",
+      "source": "Family · demo",
+      "translation": "குடும்பம் · டெமோ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enterLongPreview",
+      "source": "Simulate 6 months",
+      "translation": "6 மாதங்களை உருவகப்படுத்துங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.badgeAria",
+      "source": "Demo mode: fictional data, isolated from your real data. Open the demo panel.",
+      "translation": "செயல்விளக்க முறை: உங்கள் உண்மையான தரவுகளிலிருந்து பிரிக்கப்பட்ட கற்பனையான தரவு. செயல்விளக்கப் பலகத்தைத் திறக்கவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statStorage",
+      "source": "Demo storage",
+      "translation": "டெமோ சேமிப்பகம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.limits",
+      "source": "Notifications are not scheduled in demo mode and the test collector is disabled; sync is inactive. Isolation of other journeys has not yet been fully verified.",
+      "translation": "டெமோ பயன்முறையில் அறிவிப்புகள் திட்டமிடப்படவில்லை மற்றும் சோதனை சேகரிப்பான் முடக்கப்பட்டுள்ளது; ஒத்திசைவு செயலிழந்துள்ளது. மற்ற பயணங்களின் தனிமைப்படுத்தல் இன்னும் முழுமையாகச் சரிபார்க்கப்படவில்லை.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_other",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "{{count}} டெமோ திறவிகள் அழிக்கப்பட்டு, தரவுத்தளம் மீண்டும் உருவாக்கப்பட்டது.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewed",
+      "source": "Last review",
+      "translation": "கடைசி மதிப்பாய்வு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.unknownVerse",
+      "source": "Verse",
+      "translation": "வசனம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassHint",
+      "source": "Adjust blur, transparency and the veil. The preview uses the home screen surfaces. On a photo, cards keep at least 80% opacity: that is the measured threshold for secondary text to stay readable (AA 4.5:1).",
+      "translation": "மங்கலாக்கம், ஒளிபுகும் தன்மை மற்றும் திரை ஆகியவற்றைச் சரிசெய்யவும். முன்னோட்டம் முகப்புத் திரையின் மேற்பரப்புகளைப் பயன்படுத்துகிறது. ஒரு புகைப்படத்தில், கார்டுகள் குறைந்தபட்சம் 80% ஒளிபுகும் தன்மையைப் பராமரிக்கின்றன: அதாவது, இரண்டாம் நிலை உரை படிக்கக்கூடியதாக இருப்பதற்கு அளவிடப்பட்ட வரம்பு (AA 4.5:1).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "தெளிவான",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "உச்சரிப்பு முன்னோட்டம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.button",
+      "source": "Button",
+      "translation": "பொத்தான்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "செயலில் உள்ள தாவல்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "முன்னேற்ற வளையம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageUnavailable",
+      "source": "Image unavailable",
+      "translation": "படம் கிடைக்கவில்லை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glass",
+      "source": "Glass",
+      "translation": "கண்ணாடி",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-gethsemane",
+      "source": "Garden of Gethsemane",
+      "translation": "கெத்செமனே தோட்டம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "மடாலயம் மற்றும் வளைவுகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.historyHint",
+      "source": "Past reviews",
+      "translation": "கடந்தகால மதிப்புரைகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.localBackup",
+      "source": "Local backup",
+      "translation": "உள்ளூர் காப்புப்பிரதி",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordInProgress",
+      "source": "Verse being memorized",
+      "translation": "வசனம் மனப்பாடம் செய்யப்படுகிறது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordMastered",
+      "source": "Mastered verse",
+      "translation": "தேர்ச்சி பெற்ற வசனம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "இந்தப் புள்ளிகள், இந்தச் சாதனத்தில் சேமிக்கப்பட்ட முன்னேற்றத்திலிருந்து கணக்கிடப்படுகின்றன. இங்கு பேட்ஜ் அல்லது ரிமோட் பாயிண்ட்ஸ் கிரெடிட் எதுவும் வழங்கப்படாது.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "இந்தக் கவுண்டர்கள் இந்தச் சாதனத்திலேயே இருக்கும். எந்த முடிவுகளோ அல்லது திறந்த உரை பதில்களோ சேவையகத்திற்கு அனுப்பப்படுவதில்லை.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unnamedMember",
+      "source": "Unnamed member",
+      "translation": "பெயரிடப்படாத உறுப்பினர்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "செயலில் உள்ள சுயவிவரம் இல்லாமல் புள்ளிகளைக் கணக்கிட முடியாது.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.overview",
+      "source": "Overview",
+      "translation": "கண்ணோட்டம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfiles",
+      "source": "Profiles on this device",
+      "translation": "இந்தச் சாதனத்தில் உள்ள சுயவிவரங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.selectorHint",
+      "source": "A profile can only be switched if it exists on this device: each person’s memorisation stays local. Other members open read-only.",
+      "translation": "இந்தச் சாதனத்தில் ஒரு சுயவிவரம் இருந்தால் மட்டுமே அதை மாற்ற முடியும்: ஒவ்வொரு நபரின் நினைவகமும் உள்ளூரிலேயே தங்கிவிடும். மற்ற உறுப்பினர்களின் சுயவிவரங்கள் படிக்க மட்டுமே முடியும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "குடும்பத்திற்குத் திரும்பு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.cardsKnown",
+      "source": "Cards known",
+      "translation": "அறியப்பட்ட அட்டைகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDone",
+      "source": "Completed",
+      "translation": "நிறைவுற்றது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "சவால் காணப்படவில்லை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFoundDesc",
+      "source": "It may have been removed along with this device’s family data.",
+      "translation": "அது இந்தச் சாதனத்தின் குடும்பத் தரவுகளுடன் சேர்த்து அகற்றப்பட்டிருக்கலாம்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "ஒவ்வொருவரின் முன்னேற்றமும் அவரவருடைய சாதனத்தில் சேமிக்கப்படுகிறது. இங்கே, இந்தச் சாதனத்தில் உள்ளிடப்பட்டதை மட்டுமே நீங்கள் காண்பீர்கள்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "தற்போதைய நிறம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dataSettings",
+      "source": "Data",
+      "translation": "தரவு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.duration",
+      "source": "Duration",
+      "translation": "கால அளவு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.durationLabel",
+      "source": "Duration",
+      "translation": "கால அளவு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "சவால் நிறைவடைந்தது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassage",
+      "source": "Shared passage",
+      "translation": "பகிரப்பட்ட பாதை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.known",
+      "source": "Knew it",
+      "translation": "எனக்குத் தெரியும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.lastSync",
+      "source": "Last sync",
+      "translation": "கடைசி ஒத்திசைவு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.launchChallenge",
+      "source": "Start the challenge",
+      "translation": "சவாலைத் தொடங்குங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "{{name}} இந்தக் காலகட்டத்தில் முன்னிலை வகிக்கிறது.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.levels",
+      "source": "Levels",
+      "translation": "நிலைகள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.markDone",
+      "source": "Mark as completed",
+      "translation": "நிறைவுற்றதாகக் குறிக்கவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.members",
+      "source": "Members",
+      "translation": "உறுப்பினர்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfileTitle",
+      "source": "My profile",
+      "translation": "எனது சுயவிவரம்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nameLabel",
+      "source": "Family name",
+      "translation": "குடும்பப் பெயர்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noActivity",
+      "source": "No activity yet",
+      "translation": "இன்னும் எந்தச் செயல்பாடும் இல்லை.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "சவால்கள், அமர்வுகள் மற்றும் செயல்பாட்டுப் பதிவுகள் இந்தச் சாதனத்தில் சேமிக்கப்படுகின்றன. உள்ளூர் பயன்முறையில், அவற்றை அனுப்புவதற்கு தொலைநிலை சேவையகம் எதுவும் இல்லை: அவை இங்கேயே தங்கிவிடும், மேலும் அமைப்புகள் › தரவு என்பதிலிருந்து ஒரு காப்புப்பிரதியை ஏற்றுமதி செய்யலாம்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodAll",
+      "source": "Since the beginning",
+      "translation": "ஆரம்பம் முதல்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionHint",
+      "source": "Everyone memorises on their own device. Answers stay here: there is no remote server to send them to.",
+      "translation": "ஒவ்வொருவரும் தத்தமது சாதனத்தில் மனப்பாடம் செய்கிறார்கள். பதில்கள் இங்கேயே தங்கிவிடும்; அவற்றை அனுப்புவதற்கு தொலைநிலை சேவையகம் எதுவும் இல்லை.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionNotFoundDesc",
+      "source": "Prepare a session to find it here. Sessions are kept on this device.",
+      "translation": "அமர்வை இங்கே கண்டறியத் தயாராகுங்கள். அமர்வுகள் இந்தச் சாதனத்தில் சேமிக்கப்படுகின்றன.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScoresHint",
+      "source": "Otherwise only the rank is visible (not the points).",
+      "translation": "இல்லையெனில் தரவரிசை மட்டுமே தெரியும் (புள்ளிகள் தெரியாது).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.someone",
+      "source": "A member",
+      "translation": "ஒரு உறுப்பினர்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncError",
+      "source": "Sync failed",
+      "translation": "ஒத்திசைவு தோல்வியடைந்தது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadgeEarned",
+      "source": "Team badge unlocked for this session.",
+      "translation": "இந்த அமர்வுக்கான அணிச் சின்னம் திறக்கப்பட்டது.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactCourage",
+      "source": "Keep going",
+      "translation": "தொடர்ந்து செல்லுங்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "ஒரு குறிச்சொல்லை இணைக்கவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachUnavailable",
+      "source": "Attaching two concepts to each other is not possible yet: the repository exposes no concept → concept relation write. The button is therefore not shown, rather than shown with no effect.",
+      "translation": "இரண்டு கருத்துருக்களை ஒன்றோடொன்று இணைப்பது இன்னும் சாத்தியமில்லை: இந்தக் களஞ்சியம், கருத்துரு → கருத்துரு என்ற எழுதும் தொடர்பை வெளிப்படுத்தவில்லை. எனவே, அந்தப் பொத்தான் எந்த விளைவும் இல்லாமல் காட்டப்படுவதற்குப் பதிலாக, காட்டப்படவில்லை.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "இந்தக் கருத்து உள்ளூர் சொற்பொருள் தளத்தில் இனி இல்லை, அல்லது அந்தத் தளம் இன்னும் நிறுவப்படவில்லை.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "கருத்துக்கள்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "அடித்தளத்தில் உள்ளது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installed",
+      "source": "installed",
+      "translation": "நிறுவப்பட்டது",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.newTag",
+      "source": "New tag",
+      "translation": "புதிய குறி",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestionsDesc",
+      "source": "Suggestions come from the local semantic base. Until it is installed, your own tags remain the only source.",
+      "translation": "பரிந்துரைகள் உள்ளூர் சொற்பொருள் தளத்திலிருந்து வருகின்றன. அது நிறுவப்படும் வரை, உங்களுடைய குறிச்சொற்களே ஒரே ஆதாரமாக இருக்கும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "தனிப்பட்ட குறிச்சொல் இல்லை: முதலில் ஒன்றை உருவாக்கவும்.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noVersesInBranch",
+      "source": "No verse attached to this tag yet.",
+      "translation": "இந்தக் குறிச்சொல்லுடன் இன்னும் எந்த வசனமும் இணைக்கப்படவில்லை.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "மனப்பாடம் செய்யப்படவில்லை",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "translation": "ஒரு கிளையை மதிப்பாய்வு செய்யவும்",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRef",
+      "source": "Verse reference",
+      "translation": "வசனக் குறிப்பு",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

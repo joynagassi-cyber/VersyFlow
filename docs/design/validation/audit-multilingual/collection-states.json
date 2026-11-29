@@ -1,0 +1,38 @@
+[
+  {
+    "locale": "fr",
+    "width": 390,
+    "scenario": "corrupt",
+    "passed": true
+  },
+  {
+    "locale": "fr",
+    "width": 390,
+    "scenario": "create",
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "scenario": "corrupt",
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "scenario": "create",
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "width": 320,
+    "scenario": "corrupt",
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "width": 320,
+    "scenario": "create",
+    "passed": true
+  }
+]

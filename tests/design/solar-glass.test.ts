@@ -35,10 +35,11 @@ describe('fonds et icônes', () => {
     expect(hits).toEqual([]);
   });
   it('applique le verre aux cartes principales sans cibler les champs', () => {
-    expect(readFileSync('app/(tabs)/index.tsx', 'utf8')).toMatch(/className="[^"]*g[123]/);
+    // Supplied V2 home uses opaque theme surfaces, not the former glass cards.
+    expect(readFileSync('app/(tabs)/index.tsx', 'utf8')).toContain('border-border bg-surface');
     expect(readFileSync('app/(tabs)/progress.tsx', 'utf8')).toMatch(/className="[^"]*g[123]/);
     expect(readFileSync('app/(tabs)/settings.tsx', 'utf8')).toMatch(/className="[^"]*g[123]/);
-    expect(readFileSync('app/settings/appearance.tsx', 'utf8')).toMatch(/className="[^"]*g[123]/);
+    expect(readFileSync('app/settings/appearance.tsx', 'utf8')).toContain('appearance-section mb-6 border-b border-border');
     for (const p of [ 'app/analytics/dashboard.tsx']) {
       expect(readFileSync(p, 'utf8')).toMatch(/className="[^"]*glass/);
     }

@@ -25,7 +25,8 @@ import { persist } from 'zustand/middleware';
 export type ChallengeKind = 'passage' | 'collectif' | 'serie';
 export type ChallengeUnit = 'verses' | 'reviews' | 'days';
 export type SessionMode = 'flashcard' | 'writing' | 'masking';
-export type ActivityKind = 'challenge-done' | 'level-up' | 'missed' | 'challenge-started';
+export type ActivityKind =
+  'challenge-done' | 'level-up' | 'missed' | 'challenge-started';
 export type ResetDay = 'monday' | 'sunday' | 'first-of-month';
 
 export interface FamilyChallenge {
@@ -98,21 +99,50 @@ export interface FamilyRoomState {
   settings: Record<string, FamilyRoomSettings>;
 
   createChallenge: (
-    input: Pick<FamilyChallenge, 'familyId' | 'title' | 'kind' | 'unit' | 'passage' | 'target' | 'durationDays' | 'participants'>,
+    input: Pick<
+      FamilyChallenge,
+      | 'familyId'
+      | 'title'
+      | 'kind'
+      | 'unit'
+      | 'passage'
+      | 'target'
+      | 'durationDays'
+      | 'participants'
+    >,
   ) => FamilyChallenge;
   joinChallenge: (challengeId: string, participant: string) => void;
-  advanceChallenge: (challengeId: string, participant: string, amount?: number) => void;
+  advanceChallenge: (
+    challengeId: string,
+    participant: string,
+    amount?: number,
+  ) => void;
   completeChallenge: (challengeId: string) => void;
 
-  planSession: (input: Pick<FamilySession, 'familyId' | 'passage' | 'mode' | 'participants'>) => FamilySession;
+  planSession: (
+    input: Pick<
+      FamilySession,
+      'familyId' | 'passage' | 'mode' | 'participants'
+    > & { startNow?: boolean },
+  ) => FamilySession;
   startSession: (sessionId: string) => void;
   endSession: (sessionId: string) => void;
-  recordCards: (sessionId: string, participant: string, known: number, total: number) => void;
+  recordCards: (
+    sessionId: string,
+    participant: string,
+    known: number,
+    total: number,
+  ) => void;
 
-  addActivity: (input: Pick<FamilyActivityEntry, 'familyId' | 'actor' | 'kind' | 'target'>) => void;
+  addActivity: (
+    input: Pick<FamilyActivityEntry, 'familyId' | 'actor' | 'kind' | 'target'>,
+  ) => void;
   react: (activityId: string, reaction: string) => void;
 
-  updateSettings: (familyId: string, patch: Partial<FamilyRoomSettings>) => void;
+  updateSettings: (
+    familyId: string,
+    patch: Partial<FamilyRoomSettings>,
+  ) => void;
   settingsFor: (familyId: string) => FamilyRoomSettings;
 
   /** Efface l'état d'une famille (quitter / réinitialiser). */
@@ -131,6 +161,24 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
       settings: {},
 
       createChallenge: (input) => {
+        if (
+          !input.familyId ||
+          !input.title.trim() ||
+          input.title.trim().length > 60 ||
+          !input.passage.trim() ||
+          input.passage.length > 80 ||
+          !Number.isInteger(input.target) ||
+          input.target < 1 ||
+          input.target > 9999 ||
+          ![3, 7, 14, 30].includes(input.durationDays) ||
+          !['passage', 'collectif', 'serie'].includes(input.kind) ||
+          !['verses', 'reviews', 'days'].includes(input.unit) ||
+          !input.participants.length ||
+          input.participants.some((name) => !name.trim()) ||
+          new Set(input.participants).size !== input.participants.length
+        )
+          throw new Error('Invalid challenge');
+        const before = get();
         const challenge: FamilyChallenge = {
           ...input,
           id: uid('ch'),
@@ -138,13 +186,35 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
           progress: Object.fromEntries(input.participants.map((p) => [p, 0])),
           status: 'active',
         };
-        set((state) => ({ challenges: [challenge, ...state.challenges] }));
-        get().addActivity({
-          familyId: challenge.familyId,
-          actor: challenge.participants[0] ?? '',
-          kind: 'challenge-started',
-          target: challenge.title,
-        });
+        try {
+          set((state) => ({
+            challenges: [challenge, ...state.challenges],
+            activities: [
+              {
+                id: uid('ac'),
+                at: Date.now(),
+                reactions: {},
+                familyId: challenge.familyId,
+                actor: challenge.participants[0],
+                kind: 'challenge-started' as const,
+                target: challenge.title,
+              },
+              ...state.activities,
+            ].slice(0, 100),
+          }));
+        } catch (error) {
+          // Zustand persist updates memory before synchronous localStorage writes.
+          // Restore the previous memory snapshot as well when the write fails.
+          try {
+            set({
+              challenges: before.challenges,
+              activities: before.activities,
+            });
+          } catch {
+            /* Original storage failure remains authoritative. */
+          }
+          throw error;
+        }
         return challenge;
       },
 
@@ -164,14 +234,33 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
       advanceChallenge: (challengeId, participant, amount = 1) =>
         set((state) => ({
           challenges: state.challenges.map((c) => {
-            if (c.id !== challengeId) return c;
-            const next = Math.min(c.target, (c.progress[participant] ?? 0) + amount);
+            if (
+              c.id !== challengeId ||
+              c.status === 'done' ||
+              !c.participants.includes(participant) ||
+              !Number.isFinite(amount) ||
+              amount <= 0
+            )
+              return c;
+            const next = Math.min(
+              c.target,
+              (c.progress[participant] ?? 0) + Math.floor(amount),
+            );
             return { ...c, progress: { ...c.progress, [participant]: next } };
           }),
         })),
 
       completeChallenge: (challengeId) => {
         const challenge = get().challenges.find((c) => c.id === challengeId);
+        if (
+          !challenge ||
+          challenge.status === 'done' ||
+          !challenge.participants.length ||
+          !challenge.participants.every(
+            (p) => (challenge.progress[p] ?? 0) >= challenge.target,
+          )
+        )
+          return;
         set((state) => ({
           challenges: state.challenges.map((c) =>
             c.id === challengeId ? { ...c, status: 'done' } : c,
@@ -188,37 +277,76 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
       },
 
       planSession: (input) => {
+        if (
+          !input.familyId ||
+          !input.passage.trim() ||
+          input.passage.trim().length > 80 ||
+          !['flashcard', 'writing', 'masking'].includes(input.mode) ||
+          !input.participants.length ||
+          input.participants.some(
+            (p) =>
+              !p.name.trim() ||
+              !['online', 'offline', 'invited', 'declined'].includes(p.state),
+          ) ||
+          new Set(input.participants.map((p) => p.name)).size !==
+            input.participants.length
+        )
+          throw new Error('Invalid session');
+        const before = get();
+        const { startNow, ...data } = input;
         const session: FamilySession = {
-          ...input,
+          ...data,
           id: uid('se'),
           createdAt: Date.now(),
-          startedAt: null,
+          startedAt: startNow ? Date.now() : null,
           endedAt: null,
           cards: {},
           pending: 0,
         };
-        set((state) => ({ sessions: [session, ...state.sessions] }));
+        try {
+          set((state) => ({ sessions: [session, ...state.sessions] }));
+        } catch (error) {
+          try {
+            set({ sessions: before.sessions });
+          } catch {
+            /* Keep original failure. */
+          }
+          throw error;
+        }
         return session;
       },
 
       startSession: (sessionId) =>
         set((state) => ({
           sessions: state.sessions.map((s) =>
-            s.id === sessionId ? { ...s, startedAt: s.startedAt ?? Date.now() } : s,
+            s.id === sessionId
+              ? { ...s, startedAt: s.startedAt ?? Date.now() }
+              : s,
           ),
         })),
 
       endSession: (sessionId) =>
         set((state) => ({
           sessions: state.sessions.map((s) =>
-            s.id === sessionId ? { ...s, endedAt: Date.now() } : s,
+            s.id === sessionId && !s.endedAt
+              ? { ...s, endedAt: Date.now() }
+              : s,
           ),
         })),
 
       recordCards: (sessionId, participant, known, total) =>
         set((state) => ({
           sessions: state.sessions.map((s) =>
-            s.id === sessionId
+            s.id === sessionId &&
+            !s.endedAt &&
+            s.participants.some((p) => p.name === participant) &&
+            Number.isFinite(known) &&
+            Number.isFinite(total) &&
+            total >= 0 &&
+            known >= 0 &&
+            known <= total &&
+            Number.isInteger(total) &&
+            Number.isInteger(known)
               ? { ...s, cards: { ...s.cards, [participant]: { known, total } } }
               : s,
           ),
@@ -236,7 +364,13 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
         set((state) => ({
           activities: state.activities.map((a) =>
             a.id === activityId
-              ? { ...a, reactions: { ...a.reactions, [reaction]: (a.reactions[reaction] ?? 0) + 1 } }
+              ? {
+                  ...a,
+                  reactions: {
+                    ...a.reactions,
+                    [reaction]: (a.reactions[reaction] ?? 0) + 1,
+                  },
+                }
               : a,
           ),
         })),
@@ -245,7 +379,10 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
         set((state) => ({
           settings: {
             ...state.settings,
-            [familyId]: { ...(state.settings[familyId] ?? DEFAULT_SETTINGS), ...patch },
+            [familyId]: {
+              ...(state.settings[familyId] ?? DEFAULT_SETTINGS),
+              ...patch,
+            },
           },
         })),
 

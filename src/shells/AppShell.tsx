@@ -1,3 +1,5 @@
+import { useAppearanceStore } from '@/store/appearance-store';
+import { useTranslation } from 'react-i18next';
 /**
  * AppShell — le seul aiguillage de structure de l'application.
  *
@@ -13,7 +15,7 @@
  * exactement la même bascule puisqu'elle a une largeur de viewport réelle.
  */
 
-import { useMemo } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { MobileShell } from '@/shells/MobileShell';
 import { DesktopShell } from '@/shells/DesktopShell';
@@ -24,6 +26,10 @@ import { isReadingRoute } from '@/shells/panel-routes';
 import { useRouteFocus } from '@/hooks/useRouteFocus';
 
 export function AppShell() {
+  const { t } = useTranslation();
+  const focusMode = useAppearanceStore((s) => s.focusMode);
+  const setFocusMode = useAppearanceStore((s) => s.setFocusMode);
+  const start = useRef<{ x: number; y: number } | null>(null);
   const kind = useShellKind();
   const isDesktop = useIsDesktop();
   const { pathname } = useLocation();
@@ -31,16 +37,57 @@ export function AppShell() {
   // coquilles (même `Outlet`, même contenu).
   useRouteFocus();
 
+  const focused = focusMode && pathname.startsWith('/bible/');
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-bible-focus', focused);
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFocusMode(false);
+    };
+    if (focused) document.addEventListener('keydown', key);
+    return () => {
+      document.documentElement.removeAttribute('data-bible-focus');
+      document.removeEventListener('keydown', key);
+    };
+  }, [focused, setFocusMode]);
   const hasSidePanel = isDesktop && isReadingRoute(pathname);
 
   const contextValue = useMemo<ShellContextValue>(
-    () => ({ kind, hasSidePanel }),
+    () => ({ kind, hasSidePanel, withinShell: true }),
     [kind, hasSidePanel],
   );
 
   return (
     <ShellContext.Provider value={contextValue}>
-      {kind === 'mobile' ? <MobileShell /> : <DesktopShell />}
+      <div
+        className="shell-host"
+        onTouchStart={(e) => {
+          const p = e.touches[0];
+          start.current = { x: p.clientX, y: p.clientY };
+        }}
+        onTouchEnd={(e) => {
+          const p = e.changedTouches[0],
+            s = start.current;
+          start.current = null;
+          if (
+            focused &&
+            s &&
+            s.y - p.clientY > 60 &&
+            Math.abs(p.clientX - s.x) < 60
+          )
+            setFocusMode(false);
+        }}
+      >
+        {kind === 'mobile' ? <MobileShell /> : <DesktopShell />}
+        {focused && (
+          <button
+            type="button"
+            className="focus-exit touch-target"
+            onClick={() => setFocusMode(false)}
+          >
+            {t('bible.leaveFocus', 'Quitter le mode focus')}
+          </button>
+        )}
+      </div>
     </ShellContext.Provider>
   );
 }

@@ -40,6 +40,14 @@ export interface ChapterSemanticTags {
   community: Community | null;
 }
 
+/** Canonicalize stored USFM aliases without changing the requested numbers. */
+export function normalizeVerseKey(key: string): string {
+  const match = /^([a-z0-9]+):(\d+):(\d+)$/i.exec(key);
+  if (!match) return key;
+  const id = match[1].toLowerCase();
+  return `${USFM_BOOK_ALIASES[id] ?? id}:${match[2]}:${match[3]}`;
+}
+
 /**
  * Format a canonical verse key (`bookId:chapter:verse`) for display.
  * Accepts alphanumeric book ids (e.g. `1co`), falls back to the raw key.

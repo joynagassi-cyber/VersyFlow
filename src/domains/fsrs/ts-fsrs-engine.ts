@@ -4,14 +4,10 @@
  * See docs/13-fsrs-domain.md
  */
 
-import {
-  fsrs,
-  createEmptyCard,
-  dateDiffInDays,
-  type Card,
-} from 'ts-fsrs';
+import { fsrs, createEmptyCard, type Card } from 'ts-fsrs';
+import { estimateRecall } from './retention';
 import type { IFsrsEngine, FsrsState, FsrsReview } from './engine';
-import { Rating as DomainRating } from './engine';
+import type { Rating as DomainRating } from './engine';
 
 export class TsFsrsEngine implements IFsrsEngine {
   private f = fsrs();
@@ -48,9 +44,7 @@ export class TsFsrsEngine implements IFsrsEngine {
 
   /** Estimate recall probability from stability and elapsed days */
   private calcRecallProb(card: Card): number {
-    if (card.stability <= 0) return 0;
-    const exponent = -0.9 * (card.elapsed_days / card.stability);
-    return Math.pow(Math.E, exponent);
+    return estimateRecall(card.stability, card.elapsed_days) ?? 0;
   }
 
   async newState(_requestedRetries: number): Promise<FsrsState> {
@@ -62,7 +56,10 @@ export class TsFsrsEngine implements IFsrsEngine {
     return { ...state };
   }
 
-  async review(state: FsrsState, domainRating: DomainRating): Promise<FsrsReview> {
+  async review(
+    state: FsrsState,
+    domainRating: DomainRating,
+  ): Promise<FsrsReview> {
     const card = this.fromFsrsState(state);
     // ts-fsrs `next()` expects its own `Grade` (numeric, 1..4); our domain
     // `Rating` enum maps 1:1 by value.
@@ -88,7 +85,7 @@ export class TsFsrsEngine implements IFsrsEngine {
 
   getDueItems(states: FsrsState[], _now: Date): string[] {
     return states
-      .filter(s => s.lastInterval > 0 && s.elapsedDays >= s.lastInterval)
+      .filter((s) => s.lastInterval > 0 && s.elapsedDays >= s.lastInterval)
       .map((_, i) => `item-${i}`);
   }
 }
