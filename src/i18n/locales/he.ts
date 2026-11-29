@@ -1463,7 +1463,7 @@ export const he = {
     downloadFailed: 'הורדה נכשלה',
     downloadNeeded: 'התרגום אינו זמין במצב אופליין',
     emptyVerse: 'פסוק ריק בתרגום זה',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "בחר פסוק {n}",
     notePlaceholder: 'כתוב הערה על פסוק זה…',
     noteTitle: 'הערה אישית',
     verses: 'פסוקים'
@@ -1882,7 +1882,7 @@ export const he = {
     signOutConfirm: 'האם בטוח שתרצה להתנתק?',
     signOutTitle: 'התנתקות',
     toDownload: 'להורדה',
-    verseBar: {"title":"Avec ce verset…","memorize":"Mémoriser","copy":"Copier","note":"Note","tag":"Taguer","tagTo":"Taguer ce verset avec le concept","tagPlaceholder":"ex. foi, pardon, Éternel…","tagHint":"Ajouté immédiatement à votre arbre sémantique","tagSaved":"Tagué — concept ajouté à votre arbre sémantique","compare":"Comparer","highlight":"Surligner","highlightCleared":"Surlignage retiré"}
+    verseBar: {"title":"עם פסוק זה…","memorize":"שינון","copy":"העתקה","note":"הערה","tag":"תיוג","tagTo":"תיוג פסוק זה עם מושג","tagPlaceholder":"למשל: אמונה, סליחה, חסד…","tagHint":"מתווסף מיד לעץ הסמנטי שלך","tagSaved":"תויג — המושג נוסף לעץ הסמנטי שלך","compare":"השוואה","highlight":"הדגשה","highlightCleared":"ההדגשה הוסרה"}
   },
   profile: {
 // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.

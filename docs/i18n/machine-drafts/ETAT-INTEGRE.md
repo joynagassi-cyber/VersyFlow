@@ -1,27 +1,27 @@
 # Lot mondial intégré — 25 novembre 2026
 
-## Résultat dans l’application
+## Résultat dans l’application (mise à jour du 29 novembre 2026)
 
-**44 langues sur 45 ont une valeur cible directe pour chaque clé anglaise de référence.** Le test `structural-completion.test.ts` lit les vrais dictionnaires i18next, pas le texte anglais retourné par le fallback. Les catégories plurielles CLDR requises sont également présentes dans ces 44 langues.
+**45 langues sur 45 ont désormais une valeur cible directe pour chaque clé anglaise de référence** (`missing: 0, variables: 0` sur l’audit structurel `npm run i18n:audit`). Le test `structural-completion.test.ts` lit les vrais dictionnaires i18next, pas le texte anglais retourné par le fallback. Les catégories plurielles CLDR requises sont présentes dans les 45 langues.
 
 | Mesure | Résultat |
 |---|---:|
-| Absences avant ce lot | 55 378 |
-| Absences restantes | **562** |
+| Absences initiales avant les lots | 55 378 |
+| Absences restantes (au 29/11/2026) | **0** |
 | Twi restant | 0 |
-| Dzongkha restant | 562 |
+| Dzongkha restant | **0** (562 entrées complétées le 29/11/2026) |
 | Divergences de variables, audit structurel | **0** |
-| Entrées intégrées | 54 894 |
+| Erreurs dures d’audit de résidus (`i18n:audit-residue`) | **0** |
+| Entrées intégrées cumulées | 55 456 |
 | Dont traductions automatiques | 52 273 |
-| Dont textes rédigés par l’assistant | 2 142 |
+| Dont textes rédigés par l’assistant | 2 704 |
 | Dont noms techniques invariants | 473 |
 | Dont formes françaises `many` réutilisées | 6 |
 | Corrections contextuelles de valeurs machine déjà intégrées | 69 |
+| Corrections de résidus inter-langues / corruptions (29/11/2026) | 553 |
 | Approbations linguistiques natives enregistrées | **Aucune** |
 
-Les 54 894 entrées dépassent de 78 la baisse du compteur structurel : ces 78 entrées sont des catégories plurielles propres aux cibles, pas des clés supplémentaires présentes dans la référence anglaise. Les 69 corrections contextuelles ne sont pas comptées une deuxième fois comme des ajouts. Au cumul, les corrections cibles rédigées hors FR/EN passent de 2 150 à **4 292** ; les traductions machine ne sont pas requalifiées en rédaction humaine.
-
-**Les dictionnaires intégrés sont non approuvés nativement. Zéro manque structurel n’est pas une preuve de qualité linguistique. La publication mondiale reste bloquée.**
+**Les dictionnaires intégrés sont non approuvés nativement (`nativeReviewed: false`). Zéro manque structurel n’est pas une preuve de qualité linguistique (`worldwideReleaseReady: false`). De plus, ~390 entrées anciennes préexistantes de `tw.ts` (antérieures au lot du 25/11/2026) reposent sur une base chichewa (`ny`) dont seules les 26 corruptions de répétition ont été réparées en twi : la réécriture native complète du socle ancien twi et la revue native des 45 langues restent obligatoires avant publication mondiale.**
 
 ## Ce qui a été intégré et protégé
 

@@ -1472,7 +1472,7 @@ export const hi = {
     downloadFailed: 'डाउनलोड असफल',
     downloadNeeded: 'अनुवाद ऑफ़लाइन उपलब्ध नहीं',
     emptyVerse: 'इस अनुवाद में खाली आयत',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "पद {n} चुनें",
     notePlaceholder: 'इस आयत पर नोट लिखें…',
     noteTitle: 'निजी नोट',
     verses: 'श्लोक'

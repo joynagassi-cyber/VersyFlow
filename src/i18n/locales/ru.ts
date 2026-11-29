@@ -1201,7 +1201,7 @@ export const ru = {
     notifications: 'Уведомления',
     history: 'История повторений',
     compare: 'Сравнение переводов',
-    themeImage: "Thèmes d'image"
+    themeImage: "Фоновые темы"
   },
   search: {
 // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
@@ -1411,7 +1411,7 @@ export const ru = {
     family: 'Семья',
     familyDesc: 'Поделиться',
     recentVerses: 'Недавно заученные',
-    encouragementCaption: 'La parole de Dieu est utile et importante, un héritage éternel qui perdure à travers les temps.',
+    encouragementCaption: "Слово Божье полезно и важно — вечное наследие, пребывающее сквозь века.",
     encouragementTitle: 'Вечное наследие',
     exploreDesc: 'Книга и глава',
     notes: 'Заметки и теги',
@@ -1470,7 +1470,7 @@ export const ru = {
     downloadFailed: 'Не удалось скачать',
     downloadNeeded: 'Перевод недоступен в автономном режиме',
     emptyVerse: 'Пустой стих в этом переводе',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "Выбрать стих {n}",
     notePlaceholder: 'Напишите заметку к этому стиху...',
     noteTitle: 'Личная заметка',
     verses: 'стихов'
@@ -1552,7 +1552,7 @@ export const ru = {
     tapSelect: 'Нажмите для выбора',
     contextFamilyDesc: 'Общий прогресс',
     emptyMembers: 'Нет участников',
-    enterCode: "Entrez le code d'invitation",
+    enterCode: "Введите код приглашения",
     expiryHint: 'Код действует 7 дней.',
     familyActive: 'Активно',
     familyName: 'Название семьи',
@@ -1864,8 +1864,8 @@ export const ru = {
     sessionReminders: 'Сессия и напоминания',
     family: 'Семья',
     familyActive: 'Активная семья',
-    themeImage: "Thèmes d'image",
-    themeImagesCount: "{count} thèmes d'image",
+    themeImage: "Фоновые темы",
+    themeImagesCount: "{count} фоновых тем",
     themeReset: 'Фон по умолчанию',
     themeWhite: 'Чистый белый #FFFFFF',
     themeBlack: 'Чистый чёрный #121212',
@@ -1928,7 +1928,7 @@ export const ru = {
     createProfile: 'Создать профиль',
     manageProfiles: 'Управлять профилями',
     select: 'Профиль',
-    who: "Qui apprend aujourd'hui ?",
+    who: "Кто занимается сегодня?",
     selectHint: 'Выберите профиль, чтобы продолжить',
     active: 'Активен',
     avatar: 'Выберите аватар',
@@ -1963,7 +1963,7 @@ export const ru = {
     email: 'Электронная почта',
     password: 'Пароль',
     loginCta: 'Войти',
-    noAccount: "Pas encore de compte ? S'inscrire",
+    noAccount: "Ещё нет аккаунта? Зарегистрироваться",
     skip: 'Продолжить без аккаунта',
     localNote: 'Ваш прогресс сохраняется локально',
     loginError: 'Не удалось войти',
@@ -1979,7 +1979,7 @@ export const ru = {
     verifyCode: 'Введите код подтверждения',
     sendCode: 'Отправить код',
     confirm: 'Подтвердить',
-    resend: 'Pas reçu le code ? Réenvoyer',
+    resend: "Не получили код? Отправить снова",
     code: 'Код подтверждения (6 цифр)',
     verifySuccess: 'Подтверждение успешно!',
     verifySuccessHint: 'Вы теперь вошли в свой аккаунт.',
@@ -1988,7 +1988,7 @@ export const ru = {
     sendError: 'Не удалось отправить код',
     fillFields: 'Пожалуйста, заполните все поля',
     welcome: 'Добро пожаловать в VersyFlow',
-    welcomeSubtitle: 'Connectez-vous pour synchroniser vos mémorisations sur le cloud, ou continuez en mode local.'
+    welcomeSubtitle: "Войдите, чтобы синхронизировать заучивание в облаке, или продолжайте локально."
   },
   mastery: {
 // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.

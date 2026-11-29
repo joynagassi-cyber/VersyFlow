@@ -1461,7 +1461,7 @@ export const lo = {
     downloadFailed: 'ການດາວໂຫຼດສູນເສຍຄວາມສຳເຊັດ',
     downloadNeeded: 'ການແປພາສາບໍ່ມີໃນທາງຍ້ອນການ',
     emptyVerse: 'ຫົວຂໍ້ຫວ່າງໆໃນການແປພາສານີ້',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "ເລືອກຂໍ້ທີ {n}",
     notePlaceholder: 'ຂຽນໝາຍເຫດກ່ຽວກັບຫົວຂໍ້ນີ້...',
     noteTitle: 'ໝາຍເຫດສ່ວນຕົວ',
     verses: 'ຫົວຂໍ້'
@@ -1868,7 +1868,7 @@ export const lo = {
     themeImage: 'ຫົວຂໍ້ຮູບພາບ',
     themeImagesCount: '{count} ຫົວຂໍ້ຮູບພາບ',
     themeReset: 'ພື້ນຫຼັກມາດຕະຖານ',
-    themeWhite: 'ແດງແຈ້ງ #FFFFFF',
+    themeWhite: "ສີຂາວສົດ #FFFFFF",
     themeBlack: 'ແດງເທົ່າ #121212',
     themeResetHint: 'ພື້ນຫຼັກຂອງອັພຕໍ່ສະຫຼອງແດງ ຫຼື ແດງເທົ່າ; ມີພຽງຫົວຂໍ້ຮູບພາບທີ່ປ່ຽນມັນ.',
     themePick: 'ເລືອກຫົວຂໍ້',

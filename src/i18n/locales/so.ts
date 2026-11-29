@@ -1481,7 +1481,7 @@ export const so = {
     downloadFailed: 'Soo-daahasho fashilmay',
     downloadNeeded: "Turjumaad la'aan markii la saaray",
     emptyVerse: 'Maqal madhan turjumaadan',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "Dooro aayadda {n}",
     notePlaceholder: 'Fiiro maqalkan ku qor...',
     noteTitle: 'Fiiro shakhsi ah',
     verses: 'maqaal'

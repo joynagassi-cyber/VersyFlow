@@ -1466,7 +1466,7 @@ export const ja = {
     downloadFailed: 'ダウンロードに失敗しました',
     downloadNeeded: 'この訳はオフラインでは利用できません',
     emptyVerse: 'この訳には空の節があります',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "節 {n} を選択",
     notePlaceholder: 'この節についてのメモを書いてください...',
     noteTitle: '個人メモ',
     verses: '節'

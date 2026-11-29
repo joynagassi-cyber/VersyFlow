@@ -656,7 +656,7 @@ export const zh = {
 "streakSummary": "分析窗口内活跃天数的矩阵",
 "verses": "诗歌",
 "memoryTitle": "了解您的记忆",
-"memoryVerse": "Verse 分析结果",
+"memoryVerse": "经文分析结果",
 "memoryDisclaimer": "回忆概率由 FSRS 估算，并非实际测量结果。记录的间隔重复训练会根据其计算出的稳定性重置曲线；任何一次中断都可能降低稳定性。",
 "memoryEmpty": "您的曲线将在首次保存的记忆练习后出现。不会添加任何虚拟曲线。",
 "memoryNow": "今日预计召回率",
@@ -1462,7 +1462,7 @@ export const zh = {
     downloadFailed: '下载失败',
     downloadNeeded: '此译本离线不可用',
     emptyVerse: '此译本中该节为空',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "选择第 {n} 节经文",
     notePlaceholder: '在此写下关于这节经文的笔记...',
     noteTitle: '个人笔记',
     verses: '节经文'

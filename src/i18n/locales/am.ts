@@ -1430,7 +1430,7 @@ export const am = {
   },
   bible: {
 // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
-"bookCount": "{count} book {plural}",
+"bookCount": "{count} መጽሐፍ{plural}",
 
 // Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.
 "fontSize": "የጽሑፍ መጠን",
@@ -1481,7 +1481,7 @@ export const am = {
     downloadFailed: 'ውራ ዘገበ',
     downloadNeeded: 'ትርጉም ያለ ኢነርት አይገኝም',
     emptyVerse: 'በዚህ ትርጉም ባዶ ማጣሪያ',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "ቁጥር {n} ይምረጡ",
     notePlaceholder: 'ስለዚህ ማጣሪያ ማስታወሻ ይጻፉ...',
     noteTitle: 'የገዛዎ ማስታወሻ',
     verses: 'ማጣሪያዎች'

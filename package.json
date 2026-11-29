@@ -14,7 +14,7 @@
     "preview:mock": "vite preview --mode mock",
     "start": "serve -s www -l ${PORT:-3000}",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
-    "lint": "eslint . --ext .ts,.tsx",
+    "lint": "node --max-old-space-size=4096 ./node_modules/eslint/bin/eslint.js . --ext .ts,.tsx",
     "test": "vitest run",
     "bible:build": "tsx -r ./scripts/tsconfig-alias-hook.cjs scripts/bible/build-bible.ts",
     "bible:catalog": "npx tsx scripts/bible/generate-dataset-catalog.ts",
@@ -47,6 +47,7 @@
     "bible:split": "node scripts/bible/split-lsg.mjs",
     "bible:repair": "node scripts/bible/repair-lsg-text.mjs",
     "i18n:audit": "node scripts/design/audit-locale-resources.cjs",
+    "i18n:audit-residue": "node scripts/i18n/audit-language-residue.cjs",
     "i18n:check-generated": "node scripts/i18n/build-script-fonts.cjs --check && node scripts/i18n/build-calendar-data.cjs --check",
     "i18n:release-check": "node scripts/i18n/check-world-release.cjs"
   },

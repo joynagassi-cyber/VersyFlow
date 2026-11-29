@@ -1,7 +1,7 @@
 # Audit UX/UI Playbook 2026 — application à VersyFlow
 
 Généré par `node scripts/audit-playbook.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-11-28 15:48 (UTC).
+Exécuté le 2026-11-29 16:12 (UTC).
 
 **Bilan : 43 vérifiés · 9 partiels · 0 en échec · 25 non vérifiables ici** (77 règles).
 
@@ -46,7 +46,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | F06 | F | MAJOR | **PASS** | Action primaire unique et échappatoire possible | 9 annulations, 39 retours |
 | G01 | G | BLOCKING | **PASS** | La langue de la page est déclarée | `lang` statique sur `<html>` + synchronisation i18n à l’exécution |
 | G02 | G | BLOCKING | **PASS** | Aucune largeur de texte figée : la chaîne la plus longue tient | aucune largeur fixe > 320 px ; retours à la ligne assurés |
-| G03 | G | MAJOR | **PASS** | Un seul format de nombre par écran, celui de la langue | 21 formats locaux via `Intl` |
+| G03 | G | MAJOR | **PASS** | Un seul format de nombre par écran, celui de la langue | 17 formats locaux via `Intl` |
 | G04 | G | MAJOR | **PASS** | Pas de texte de remplissage, pas de promesse invérifiable | aucun lorem ipsum, aucun « bientôt disponible » |
 | G05 | G | MAJOR | **PASS** | En RTL la mise en page se retourne sans casser les icônes directionnelles | tout est logique (126 classes `ps/pe/ms/me/start/end`), 56 icônes directionnelles miroirées en RTL |
 | G06 | G | MINOR | **PASS** | Dates et heures relatives ou localisées | 22 format(s) relatif(s)/localisé(s) |

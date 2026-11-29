@@ -7,7 +7,7 @@ règle dans le mauvais fichier.
 | Document | Ce qu'il contient | Quand le lire |
 | --- | --- | --- |
 | [`design/DESIGN-SYSTEM.md`](design/DESIGN-SYSTEM.md) | Le contrat **d'usage** : 8 tailles de texte, grille d'espacement de 4, rayons, ombres, couleur, icônes, cinq états, mouvement, planchers d'accessibilité, paliers responsive. Vérifié par `node scripts/audit-playbook.mjs`. | Avant d'écrire un écran |
-| [`design/design-system.md`](design/design-system.md) | Le contrat **de jetons** : format des couleurs (pas de triplet HSL), pont `--color-*`, animation `@property` 0,8 s, alpha Tailwind, recette de verre, contrastes mesurés. Vérifié par les tests de `tests/design/`. | Avant de toucher `src/styles/` ou un jeton |
+| [`design/design-tokens.md`](design/design-tokens.md) | Le contrat **de jetons** : format des couleurs (pas de triplet HSL), pont `--color-*`, animation `@property` 0,8 s, alpha Tailwind, recette de verre, contrastes mesurés. Vérifié par les tests de `tests/design/`. | Avant de toucher `src/styles/` ou un jeton |
 | [`06-design-system.md`](06-design-system.md) | La **direction artistique** d'origine (mood board, intention). Document de référence produit, non exécutable. | Pour comprendre l'intention |
 | [`07-design-tokens.md`](07-design-tokens.md) | La **liste** des jetons (nom, rôle, valeur par défaut). | Pour retrouver un nom |
 | [`design/PLAYBOOK-AUDIT.md`](design/PLAYBOOK-AUDIT.md) | Le **rapport** des 77 règles UX/UI, généré. Ne pas éditer à la main. | Pour savoir ce qui est vérifié, partiel ou non vérifiable ici |

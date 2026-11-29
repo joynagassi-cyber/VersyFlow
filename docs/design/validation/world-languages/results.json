@@ -3,7 +3,7 @@
     "locale": "fr",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "samedi 28 novembre",
+    "calendarHeader": "dimanche 29 novembre",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -26,7 +26,7 @@
     "locale": "en",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Saturday, November 28",
+    "calendarHeader": "Sunday, November 29",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -48,7 +48,7 @@
     "locale": "ar",
     "expectedDirection": "rtl",
     "homeTargetResources": true,
-    "calendarHeader": "السبت، 28 نوفمبر",
+    "calendarHeader": "الأحد، 29 نوفمبر",
     "calendarDigits": "latn",
     "pluralCategories": [
       "zero",
@@ -74,7 +74,7 @@
     "locale": "de",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Samstag, 28. November",
+    "calendarHeader": "Sonntag, 29. November",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -96,7 +96,7 @@
     "locale": "zh",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "11月28日星期六",
+    "calendarHeader": "11月29日星期日",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -117,7 +117,7 @@
     "locale": "es",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "sábado, 28 de noviembre",
+    "calendarHeader": "domingo, 29 de noviembre",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -140,7 +140,7 @@
     "locale": "pt",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "sábado, 28 de novembro",
+    "calendarHeader": "domingo, 29 de novembro",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -163,7 +163,7 @@
     "locale": "id",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Sabtu, 28 November",
+    "calendarHeader": "Minggu, 29 November",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -184,7 +184,7 @@
     "locale": "ms",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Sabtu, 28 November",
+    "calendarHeader": "Ahad, 29 November",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -205,7 +205,7 @@
     "locale": "vi",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Thứ Bảy, 28 tháng 11",
+    "calendarHeader": "Chủ Nhật, 29 tháng 11",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -227,7 +227,7 @@
     "locale": "hi",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "शनिवार, 28 नवंबर",
+    "calendarHeader": "रविवार, 29 नवंबर",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -249,7 +249,7 @@
     "locale": "sw",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Jumamosi, 28 Novemba",
+    "calendarHeader": "Jumapili, 29 Novemba",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -271,7 +271,7 @@
     "locale": "ta",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "நவம்பர் 28, சனி",
+    "calendarHeader": "நவம்பர் 29, ஞாயிறு",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -293,7 +293,7 @@
     "locale": "te",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "28 నవంబర్, శనివారం",
+    "calendarHeader": "29 నవంబర్, ఆదివారం",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -315,7 +315,7 @@
     "locale": "th",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "วันเสาร์ที่ 28 พฤศจิกายน",
+    "calendarHeader": "วันอาทิตย์ที่ 29 พฤศจิกายน",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -336,7 +336,7 @@
     "locale": "tr",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "28 Kasım Cumartesi",
+    "calendarHeader": "29 Kasım Pazar",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -358,7 +358,7 @@
     "locale": "ru",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "суббота, 28 ноября",
+    "calendarHeader": "воскресенье, 29 ноября",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -382,7 +382,7 @@
     "locale": "ja",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "11月28日(土曜日)",
+    "calendarHeader": "11月29日(日曜日)",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -403,7 +403,7 @@
     "locale": "ko",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "11월 28일 토요일",
+    "calendarHeader": "11월 29일 일요일",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -424,7 +424,7 @@
     "locale": "he",
     "expectedDirection": "rtl",
     "homeTargetResources": true,
-    "calendarHeader": "יום שבת, 28 בנובמבר",
+    "calendarHeader": "יום ראשון, 29 בנובמבר",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -447,7 +447,7 @@
     "locale": "nl",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "zaterdag 28 november",
+    "calendarHeader": "zondag 29 november",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -469,7 +469,7 @@
     "locale": "pl",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "sobota, 28 listopada",
+    "calendarHeader": "niedziela, 29 listopada",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -493,7 +493,7 @@
     "locale": "it",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "sabato 28 novembre",
+    "calendarHeader": "domenica 29 novembre",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -516,7 +516,7 @@
     "locale": "fa",
     "expectedDirection": "rtl",
     "homeTargetResources": true,
-    "calendarHeader": "شنبه ۷ آذر",
+    "calendarHeader": "یکشنبه ۸ آذر",
     "calendarDigits": "arabext",
     "pluralCategories": [
       "one",
@@ -538,7 +538,7 @@
     "locale": "bn",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "শনিবার ২৮ নভেম্বর",
+    "calendarHeader": "রবিবার ২৯ নভেম্বর",
     "calendarDigits": "beng",
     "pluralCategories": [
       "one",
@@ -560,7 +560,7 @@
     "locale": "ur",
     "expectedDirection": "rtl",
     "homeTargetResources": true,
-    "calendarHeader": "ہفتہ، 28 نومبر",
+    "calendarHeader": "اتوار، 29 نومبر",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -582,7 +582,7 @@
     "locale": "am",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "ቅዳሜ፣ ኖቬምበር 28",
+    "calendarHeader": "እሑድ፣ ኖቬምበር 29",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -604,7 +604,7 @@
     "locale": "ne",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "नोभेम्बर २८, शनिबार",
+    "calendarHeader": "नोभेम्बर २९, आइतबार",
     "calendarDigits": "deva",
     "pluralCategories": [
       "one",
@@ -626,7 +626,7 @@
     "locale": "ha",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Asabar, Nuwamba 28",
+    "calendarHeader": "Lahadi, Nuwamba 29",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -648,7 +648,7 @@
     "locale": "yo",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "28 Oṣù Bélú, Ọjọ́ Àbámẹ́ta",
+    "calendarHeader": "29 Oṣù Bélú, Ọjọ́ Àìkú",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -669,7 +669,7 @@
     "locale": "ku",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "28 mijdar, şemî",
+    "calendarHeader": "29 mijdar, yekşem",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -691,7 +691,7 @@
     "locale": "ps",
     "expectedDirection": "rtl",
     "homeTargetResources": true,
-    "calendarHeader": "Azar 7, Sat",
+    "calendarHeader": "Azar 8, Sun",
     "calendarDigits": "arabext",
     "pluralCategories": [
       "one",
@@ -713,7 +713,7 @@
     "locale": "sd",
     "expectedDirection": "rtl",
     "homeTargetResources": true,
-    "calendarHeader": "نومبر ٢٨, ڇنڇر",
+    "calendarHeader": "نومبر ٢٩, آچر",
     "calendarDigits": "arab",
     "pluralCategories": [
       "one",
@@ -735,7 +735,7 @@
     "locale": "ml",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "നവംബർ 28, ശനിയാഴ്‌ച",
+    "calendarHeader": "നവംബർ 29, ഞായറാഴ്‌ച",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -757,7 +757,7 @@
     "locale": "si",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "ඉල් 28 සෙනසුරාදා",
+    "calendarHeader": "ඉල් 29 ඉරිදා",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -779,7 +779,7 @@
     "locale": "km",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "សៅរ៍ 28 វិច្ឆិកា",
+    "calendarHeader": "អាទិត្យ 29 វិច្ឆិកា",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -800,7 +800,7 @@
     "locale": "lo",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "ວັນເສົາ 28 ພະຈິກ",
+    "calendarHeader": "ວັນອາທິດ 29 ພະຈິກ",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -821,7 +821,7 @@
     "locale": "my",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "နိုဝင်ဘာ ၂၈၊ စနေ",
+    "calendarHeader": "နိုဝင်ဘာ ၂၉၊ တနင်္ဂနွေ",
     "calendarDigits": "mymr",
     "pluralCategories": [
       "other"
@@ -842,7 +842,7 @@
     "locale": "zh-Hant",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "11月28日星期六",
+    "calendarHeader": "11月29日星期日",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -863,7 +863,7 @@
     "locale": "fil",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Sabado, Nobyembre 28",
+    "calendarHeader": "Linggo, Nobyembre 29",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -885,7 +885,7 @@
     "locale": "ig",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Satọdee, 28 Novemba",
+    "calendarHeader": "Sọndee, 29 Novemba",
     "calendarDigits": "latn",
     "pluralCategories": [
       "other"
@@ -906,7 +906,7 @@
     "locale": "tw",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Memeneda, Obubuo 28",
+    "calendarHeader": "Sun, Obubuo 29",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -928,7 +928,7 @@
     "locale": "so",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Sabti, Noofeembar 28",
+    "calendarHeader": "Axad, Noofeembar 29",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",
@@ -950,7 +950,7 @@
     "locale": "dz",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "གཟའ་ཉི་མ་, སྤྱི་ཟླ་བཅུ་གཅིག་པ་ ཚེ་༢༨",
+    "calendarHeader": "གཟའ་ཟླ་བ་, སྤྱི་ཟླ་བཅུ་གཅིག་པ་ ཚེ་༢༩",
     "calendarDigits": "tibt",
     "pluralCategories": [
       "other"
@@ -971,7 +971,7 @@
     "locale": "st",
     "expectedDirection": "ltr",
     "homeTargetResources": true,
-    "calendarHeader": "Pudungwana 28, Moqebelo",
+    "calendarHeader": "Pudungwana 29, Sontaha",
     "calendarDigits": "latn",
     "pluralCategories": [
       "one",

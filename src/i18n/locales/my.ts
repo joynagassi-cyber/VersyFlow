@@ -500,7 +500,7 @@ export const my = {
 "accent": "အသံထွက်",
 "accentHint": "ခလုတ်များ၊ တက်ကြွသော အရာများ၊ တိုးတက်မှု၊ ခလုတ်များနှင့် veil အတွက် အသံထွက်တစ်ခု။",
 "imageAccentHint": "၎င်း၏ အသံထွက်ကို ထုတ်ယူရန် ပုံတစ်ပုံကို ရွေးချယ်ပါ။ မဟုတ်ပါက theme အသံထွက်သည် အသက်ဝင်နေမည်ဖြစ်သည်။",
-"accentPreview": "Active preview",
+"accentPreview": "လက်ရှိ နမူနာကြည့်ရန်",
 "button": "ခလုတ်",
 "imageUnavailable": "ပုံ မရရှိနိုင်ပါ",
 "background": "နောက်ခံ",
@@ -1477,7 +1477,7 @@ export const my = {
     downloadFailed: 'ဒေါင်းလုဒ်တန်ဖိုးမအောင်မြင်',
     downloadNeeded: 'ဘာသာပြန်ကိုအွန်လိုင်း မဖြစ်တော့မီမရရှိနိုင်',
     emptyVerse: 'ဤဘာသာပြန်တွင်ဝါက်ပေါ်လွင်နေသည်',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "အပိုဒ်ငယ် {n} ကို ရွေးပါ",
     notePlaceholder: 'ဤဝါက်အတွက်မှတ်ချက်ကိုရေးရန်...',
     noteTitle: 'ကိုယ်ပိုင်မှတ်ချက်',
     verses: 'ဝါက်များ'

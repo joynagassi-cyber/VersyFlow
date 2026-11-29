@@ -661,7 +661,7 @@ export const ur = {
 "cardMastery": "مہارت",
 "cardMasteryHint": "{{mastered}} / {{total}} آیات",
 "cardMoreThanYesterday": "+{{count}} بمقابلہ کل",
-"cardReviewsUnit": "rev",
+"cardReviewsUnit": "دہرائی",
 "cardSameAsYesterday": "کل کی طرح",
 "cardStreak": "اسٹریک",
 "cardStreakRing": "30 دن کی",
@@ -1461,7 +1461,7 @@ export const ur = {
     downloadFailed: 'ڈاؤن لوڈ نامیاسپ',
     downloadNeeded: 'ترجمہ آف لائن دستیاب نہیں',
     emptyVerse: 'اس ترجمے میں خالی آیت',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "آیت {n} منتخب کریں",
     notePlaceholder: 'اس آیت پر نوٹ لکھیں...',
     noteTitle: 'ذاتی نوٹ',
     verses: 'آئیں'

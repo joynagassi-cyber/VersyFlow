@@ -1474,7 +1474,7 @@ export const pt = {
     downloadFailed: 'Falha no download',
     downloadNeeded: 'Tradução não disponível offline',
     emptyVerse: 'Versículo vazio nesta tradução',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "Selecionar o versículo {n}",
     notePlaceholder: 'Escreva uma nota sobre este versículo...',
     noteTitle: 'Nota pessoal',
     verses: 'versículos'
@@ -1513,7 +1513,7 @@ export const pt = {
     activeSessionPersonalDescription: 'Retomar sua sessão pessoal em andamento?',
     completePrompt: 'Complete este versículo:',
     downloadingTranslation: 'Baixando a tradução…',
-    flashcards: 'Flashcards',
+    flashcards: "Cartões de memória",
     fullVerse: 'Versículo completo',
     mastered: 'Domínio',
     review: 'Para revisar',
@@ -1848,7 +1848,7 @@ export const pt = {
     reminders: 'Lembretes',
     privacy: 'Privacidade',
     data: 'Dados',
-    backup: 'Backup',
+    backup: "Cópia de segurança",
     helpSupport: 'Ajuda e Suporte',
     privacyPolicy: 'Política de privacidade',
     privacyPolicyHint: 'Ver nossas condições',
@@ -2082,7 +2082,7 @@ export const pt = {
 "chooseVerse": "Selecione um versículo",
 "restartReveal": "Recomeçar",
 
-    flashcard: 'Flashcard',
+    flashcard: "Cartão de memória",
     reveal: 'Revelar',
     chooseMethod: 'Escolher um método',
     start: 'Começar'

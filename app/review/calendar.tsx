@@ -258,7 +258,7 @@ export default function ReviewCalendarScreen() {
         <button
           onClick={() => shiftMonth(-1)}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-surface shadow-sm"
-          aria-label="Mois précédent"
+          aria-label={t('setup.previousPage', 'Mois précédent')}
         >
           <DuoIcon icon={ChevronLeft} size={20} className="directional text-primary" />
         </button>
@@ -268,7 +268,7 @@ export default function ReviewCalendarScreen() {
         <button
           onClick={() => shiftMonth(1)}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-surface shadow-sm"
-          aria-label="Mois suivant"
+          aria-label={t('setup.nextPage', 'Mois suivant')}
         >
           <DuoIcon icon={ChevronRight} size={20} className="directional text-primary" />
         </button>

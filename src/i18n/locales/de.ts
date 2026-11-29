@@ -1476,7 +1476,7 @@ export const de = {
     downloadFailed: 'Herunterladen fehlgeschlagen',
     downloadNeeded: 'Übersetzung nicht offline verfügbar',
     emptyVerse: 'Verset leer in dieser Übersetzung',
-    selectVerseAria: 'Sélectionner le verset {n}',
+    selectVerseAria: "Vers {n} auswählen",
     notePlaceholder: 'Schreibe eine Notiz zu diesem Vers…',
     noteTitle: 'Persönliche Notiz',
     verses: 'Verse'
@@ -1607,7 +1607,7 @@ export const de = {
     title: 'Semantisches Gedächtnis',
     subtitle: 'Konzepte, Verse und Communities',
     concept: 'Konzept',
-    community: 'Community',
+    community: "Themengruppe",
     related: 'Verwandte Konzepte',
     tags: 'Konzepte',
     concepts: 'Konzepte',
@@ -1677,7 +1677,7 @@ export const de = {
 
     yourProgress: 'Dein Fortschritt',
     versesMemorized: 'Vers{e} memoriert{e}',
-    inProgress: 'In Progress',
+    inProgress: "In Bearbeitung",
     toReview: 'Zu Überprüfen',
     streak: 'Serie',
     retention: 'Beziehung',

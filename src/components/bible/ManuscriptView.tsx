@@ -142,7 +142,7 @@ export function ManuscriptView({
                 role="button"
                 tabIndex={0}
                 aria-pressed={isSelected}
-                aria-label={`${t('bible.selectVerseAria', { n: verse.number, defaultValue: `Sélectionner le verset ${verse.number}` })} : ${verse.text ?? ''}`}
+                aria-label={`${t('bible.selectVerseAria', { n: verse.number })} : ${verse.text ?? ''}`}
                 onClick={() => onToggleVerse(verse.number)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
