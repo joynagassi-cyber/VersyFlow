@@ -1,9 +1,9 @@
 # Rapport d’audit — plan « Interface web + thèmes »
 
 Généré par `node scripts/audit-plan.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-11-29 16:12 (UTC).
+Exécuté le 2026-11-29 18:34 (UTC).
 
-**Bilan : 16 PASS · 2 PARTIEL · 0 FAIL · 4 non vérifiable(s).**
+**Bilan : 18 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiable(s).**
 
 | ID | § | Verdict | Contrôle | Mesure |
 | --- | --- | --- | --- | --- |
@@ -12,12 +12,12 @@ Exécuté le 2026-11-29 16:12 (UTC).
 | C03 | §2.1 | **PASS** | Le pont --color-* suit les jetons dynamiques (dont --color-on-primary) | 78/78 blocs conformes |
 | C04 | §2.3 | **PASS** | Toutes les paires texte/fond atteignent 4,5:1 (AA) | 390 paires · pire 4.50:1 (kodama-grove/dark muted-foreground/card = 4.50:1) · 0 échec(s) |
 | C05 | §2.4 | **PASS** | Palette atomique et transitions de page Motion à 400 ms, mouvement réduit respecté | 4 jetons typés · initiales invalides: 0 · horloge 400ms: true · Motion: true · palette atomique: true · reduced-motion: true |
-| C06 | §2.5 | **PARTIAL** | Alpha dérivable sur les variables ; recette de verre 40 % + 40 px + voile | helper: true · 24 jetons dérivables · .surface-glass: false · consommée 0× · voile en background-image: false |
+| C06 | §2.5 | **PASS** | Alpha dérivable sur les variables ; surfaces var(--gc) à plancher AA >= 0.80 | helper: true · 24 jetons dérivables · --glass-alpha-min: 0.8 · surfaces var(--gc): true |
 | C07 | §9.2 | **PASS** | Modes « transparence réduite » et « contraste élevé » pilotables et appliqués | css: true · store: true · interrupteurs: true · attributs posés: true |
 | C08 | §3.3 | **PASS** | Aucune couleur littérale dans le code d’interface (hors exception documentée) | 175 fichiers d’interface scannés · 0 ligne(s) fautive(s) |
 | C09 | §6.1 | **PASS** | Deux seuils, un rôle chacun (768 px rail, 1100 px bureau), une seule navigation montée | seuils: true · montage exclusif: true · zéro px en dur: true · shells: lus |
 | C10 | §6.2 | **PASS** | Rail : une variable de largeur, repli accessible, état actif non colorimétrique | variable unique: true · largeur: true · repli sr-only: true · aria: true · Solar : true |
-| C11 | §6.4 | **PARTIAL** | Mesure de lecture définie et appliquée à tous les écrans de contenu | 79/86 écrans couverts (classe directe ou coquille) · coquilles: ok · jetons présents |
+| C11 | §6.4 | **PASS** | Mesure de lecture définie et appliquée à tous les écrans de contenu | 85/85 écrans couverts (classe directe ou coquille) · coquilles: ok · jetons présents |
 | C12 | §5.1 | **PASS** | Une seule bibliothèque d’icônes (Solar) | 187/187 fichiers sans Lucide · 0 à migrer |
 | C13 | §4.4 | **PASS** | Accent d’image : trois rôles, texte choisi par contraste, pas de promesse pendante | 3 rôles: true · garde-fou de chargement: true · texte au ratio: true |
 | C14 | §11.2 | **PASS** | Chaque famille de contrat a un test dédié | 74 fichiers · 7/7 familles couvertes |
@@ -42,7 +42,7 @@ Exécuté le 2026-11-29 16:12 (UTC).
 - C03 : `grep -c "color-on-primary: var(--primary-foreground)" src/styles/tweakcn-presets.css`
 - C04 : `node scripts/apply-preset-contrast.mjs --check`
 - C05 : `npx vitest run tests/design/motion*.test*`
-- C06 : `grep -o "surface-glass{[^}]*}" www/assets/*.css (après build)`
+- C06 : `npx vitest run tests/design/contrast-surfaces.test.ts`
 - C07 : `grep -n "data-transparency" src/styles/globals.css src/theme/resolve-theme.ts src/components/ThemeManager.tsx`
 - C08 : `npx vitest run tests/design/no-hardcoded-colors.test.ts`
 - C09 : `npx vitest run tests/design/desktop-shell.test.ts`

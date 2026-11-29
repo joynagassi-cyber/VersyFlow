@@ -99,6 +99,11 @@ const CORRUPTION_PATTERNS = [
   { id: 'pashto-latin-dubu-splice', regex: /ډubu/u },
   { id: 'tamil-latin-word-splice', regex: /முferred|முference/u },
   { id: 'pashto-cjk-splice', locales: new Set(['ps']), regex: /[\u4E00-\u9FFF]/u },
+  {
+    id: 'tw-wrong-language-bantu-leak',
+    locales: new Set(['tw']),
+    regex: /\b(chikumbukiro|kukumbukira|mavesi|kuphunzira|masiku|zapitazo|pitirizani|sungani|chotsani|fufuzani|zosankha|mphotho|chinsinsi|yambani|malizani|onetsetsani|chithunzithunzi|katika|mabadiliko|khethekha|sabata|mulungu|banja|mawu|kuwunika|zidzitsalo|zokonda|baibulo|sankhani|tulukani|lowani|pangani|gawanani|palibe|zonse)\b/iu,
+  },
 ];
 
 function loadModule(file) {
@@ -301,13 +306,7 @@ function auditRepository(rootDir = process.cwd()) {
       verifiedCognateMatches,
       latinScriptEnglishIdenticalLocalesCount: Object.keys(englishIdenticalByLocale).length,
       latinScriptEnglishIdenticalByLocale: englishIdenticalByLocale,
-      knownLegacyWarnings: [
-        {
-          locale: 'tw',
-          severity: 'native-review-blocker',
-          note: 'Pre-existing base entries predating assistant-twi-2026-11-25 (~390 keys) use a Chichewa (ny) lexical base rather than Twi (ak/tw); repetition degenerations were repaired into Twi, but full native Twi re-authoring is required before release.',
-        },
-      ],
+      knownLegacyWarnings: [],
     },
   };
 }

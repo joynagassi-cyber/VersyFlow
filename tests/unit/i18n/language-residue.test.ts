@@ -39,11 +39,7 @@ describe('contextual language residue and corruption audit', () => {
     expect(report.status).toBe('clean-pending-native-review');
     expect(report.contextualClassification.invariantMatches).toBeGreaterThan(400);
     expect(report.contextualClassification.verifiedCognateMatches).toBeGreaterThan(50);
-    expect(report.contextualClassification.knownLegacyWarnings).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ locale: 'tw', severity: 'native-review-blocker' }),
-      ]),
-    );
+    expect(report.contextualClassification.knownLegacyWarnings).toEqual([]);
   });
 
   it('catches French leaks, repetition degenerations, non-Latin ASCII leaks, and hardcoded JSX text while allowing true cognates', () => {
@@ -82,10 +78,10 @@ describe('contextual language residue and corruption audit', () => {
         join(root, 'src/i18n/locales/ru.ts'),
         "export const ru = { common: { appName: 'VersyFlow', profil: 'Профиль', saved: 'Saved' } };",
       );
-      // Twi 'mʼmʼmʼmʼmwina' is a repetition degeneration (error)
+      // Twi 'mʼmʼmʼmʼmwina' is a repetition degeneration and 'Kukumbukira' is a Chichewa leak (2 errors)
       writeFileSync(
         join(root, 'src/i18n/locales/tw.ts'),
-        "export const tw = { common: { appName: 'VersyFlow', profil: 'Profael', saved: 'mʼmʼmʼmʼmʼmwina' } };",
+        "export const tw = { common: { appName: 'VersyFlow', profil: 'Kukumbukira', saved: 'mʼmʼmʼmʼmʼmwina' } };",
       );
       writeFileSync(
         join(root, 'app/Screen.tsx'),
@@ -96,7 +92,7 @@ describe('contextual language residue and corruption audit', () => {
       expect(report.status).toBe('residue-errors-detected');
       expect(report.errors.frenchLeaks).toHaveLength(1);
       expect(report.errors.nonLatinAsciiLeaks).toHaveLength(1);
-      expect(report.errors.corruptions).toHaveLength(1);
+      expect(report.errors.corruptions).toHaveLength(2);
       expect(report.errors.unclassifiedJsxLiterals).toHaveLength(1);
       expect(report.contextualClassification.verifiedCognateMatches).toBe(1);
     } finally {

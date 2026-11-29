@@ -114,7 +114,7 @@
     "i18next-browser-languagedetector": "^8.2.1",
     "ionicons": "^7.0.0",
     "motion": "^14.7.1",
-    "postcss": "8.4.49",
+    "postcss": "^8.5.34",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-i18next": "^15.0.0",

@@ -1,0 +1,3342 @@
+{
+  "batchId": "assistant-twi-legacy-reauthor-2026-11-29",
+  "integratedAt": "2026-11-29T05:15:00Z",
+  "locale": "tw",
+  "targetFile": "src/i18n/locales/tw.ts",
+  "bundlePath": "docs/i18n/machine-drafts/assistant-twi-legacy-reauthor-2026-11-29/tw.json",
+  "bundleSha256": "86cb4d5a1ac6a80e86bf8813c097d38a05c632d49b73a798533a523db3dfd20a",
+  "nativeReviewed": false,
+  "totalKeysReplaced": 555,
+  "entries": [
+    {
+      "key": "common.skip",
+      "before": "Fa ho",
+      "after": "Twa ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.back",
+      "before": "Firi",
+      "after": "San kɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.done",
+      "before": "A yɛ den",
+      "after": "Awie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.loading",
+      "before": "Ɛho hwee...",
+      "after": "Ɛrebue...",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.error",
+      "before": "Anidie",
+      "after": "Mfomsoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.cancel",
+      "before": "Sa",
+      "after": "Twa mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.confirm",
+      "before": "Asey",
+      "after": "Si so dua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.delete",
+      "before": "Hwehwɛ",
+      "after": "Pepa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.save",
+      "before": "Dɔ no",
+      "after": "Kora",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.close",
+      "before": "Tu kyɛ",
+      "after": "To mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.retry",
+      "before": "Yɛ bio",
+      "after": "San sɔ hwɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.saved",
+      "before": "Yasungulidwa",
+      "after": "Yɛakora",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.saving",
+      "before": "Ikusungula…",
+      "after": "Ɛrekora…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.remove",
+      "before": "Chotsani",
+      "after": "Yi firi hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.backToHome",
+      "before": "Bwerera ku nyumba",
+      "after": "San kɔ Ahaban",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.navHome",
+      "before": "Nyumba",
+      "after": "Ahaban",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.navBible",
+      "before": "Bibulaya",
+      "after": "Twerɛ Kronkron",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.navStats",
+      "before": "Kukumbukira",
+      "after": "Nkontabuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.navSettings",
+      "before": "Zokonda",
+      "after": "Nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.active",
+      "before": "Yokonda",
+      "after": "Ɛreyɛ adwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.download",
+      "before": "Tsayulani",
+      "after": "Twe",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.off",
+      "before": "Zatsimbitsidwa",
+      "after": "Adum",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.on",
+      "before": "Zayimbidwa",
+      "after": "Asɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.online",
+      "before": "Zokonda zidasinthidwa ndi akaunti yanu",
+      "after": "Yɛakora nhyehyɛeɛ yi aka w’akaont ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.profil",
+      "before": "Profailo",
+      "after": "Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "common.select",
+      "before": "Sankhani",
+      "after": "Fa di dwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.menu",
+      "before": "Kuyendetsa",
+      "after": "Akwankyerɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.account",
+      "before": "Akaunti",
+      "after": "Akaont",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.explore",
+      "before": "Baibulo",
+      "after": "Twerɛ Kronkron",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.memorize",
+      "before": "Kukumbukira",
+      "after": "Adwene mu nkaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.review",
+      "before": "Kuwunika",
+      "after": "Ntimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.semantic",
+      "before": "Kukumbukira kwamtundu",
+      "after": "Nteaseɛ mu nkaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.analytics",
+      "before": "Kukumbukira",
+      "after": "Nkontabuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.collections",
+      "before": "Zogulidwa",
+      "after": "Nkyekyɛmu akuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.achievements",
+      "before": "Zopatsira",
+      "after": "Abasobɔdeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.search",
+      "before": "Fufuzani",
+      "after": "Hwehwɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.family",
+      "before": "Banja",
+      "after": "Abusua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.profile",
+      "before": "Profailo",
+      "after": "Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.theme",
+      "before": "Mtundu ndi kutentha",
+      "after": "Ahosuo ne su",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.settings",
+      "before": "Zokonda",
+      "after": "Nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.signOut",
+      "before": "Tulukani",
+      "after": "Pue firi mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.mastery",
+      "before": "Kukhala ndi zokonda",
+      "after": "Nimdeɛ mu denhyɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.notifications",
+      "before": "Zidziwitso",
+      "after": "Nkaebɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.history",
+      "before": "Kuwunikira",
+      "after": "Ntimu abakɔsɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.compare",
+      "before": "Linganizani mawu",
+      "after": "Toto nkyerɛaseɛ ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "nav.themeImage",
+      "before": "Mitundu yosankhidwa ndi zithunzi",
+      "after": "Mfoni ahosuo nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.placeholder",
+      "before": "Fufuzani mawu…",
+      "after": "Hwehwɛ nkyekyɛmu bi…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.popular",
+      "before": "Zofufuzidwa kwambiri",
+      "after": "Nhwehwɛmu a agye din",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.recent",
+      "before": "Zofufuzidwa kale",
+      "after": "Nhwehwɛmu a ɛbaa nnansa yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.results",
+      "before": "Zotsatira {plural}",
+      "after": "mmuaeɛ{plural}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.noResults",
+      "before": "Palibe zotsatira",
+      "after": "Mmuaeɛ biara nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.noResultsHint",
+      "before": "Yesani mawu enieni kapena mawu enieni.",
+      "after": "Sɔ twerɛsɛm anaa asɛmfua foforɔ hwɛ.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.memorize",
+      "before": "Kukumbukirani",
+      "after": "Kae",
+      "nativeReviewed": false
+    },
+    {
+      "key": "search.save",
+      "before": "Sungani",
+      "after": "Kora",
+      "nativeReviewed": false
+    },
+    {
+      "key": "sync.idle",
+      "before": "Kusintha",
+      "after": "Nkabom",
+      "nativeReviewed": false
+    },
+    {
+      "key": "sync.connecting",
+      "before": "Kutembenuka…",
+      "after": "Ɛreka abɔ mu…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "sync.lastSynced",
+      "before": "Yasintha",
+      "after": "Aka abɔ mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "sync.error",
+      "before": "Kusintha kusasamala",
+      "after": "Nkabom mfomsoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.title",
+      "before": "Kukumbukira",
+      "after": "Adwene mu nkaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.loading",
+      "before": "Kutembenuza mawu…",
+      "after": "Ɛrebue nkyekyɛmu no…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.openBible",
+      "before": "Yambani Baibulo",
+      "after": "Bue Twerɛ Kronkron",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.compare",
+      "before": "Linganizani",
+      "after": "Toto ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.dueNow",
+      "before": "lero",
+      "after": "ɛnnɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.dueTomorrow",
+      "before": "mawa",
+      "after": "ɔkyena",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.chooseTranslation",
+      "before": "Mawu",
+      "after": "Nkyerɛaseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.autoProgressive",
+      "before": "Kokha",
+      "after": "Ankasa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.autoHint",
+      "before": "Mawu ofanana = omwe mumasalira kwambiri",
+      "after": "Nsɛmfua a yɛde si so = deɛ wo werɛ taa firi paa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.manualPick",
+      "before": "Ine ndikusankha",
+      "after": "Me ara meyi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.signedHint",
+      "before": "Ochokera = onani ndi keyboard",
+      "after": "Deɛ wɔatwa aseɛ = twerɛ wɔ kii-bɔɔd so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.verify",
+      "before": "Onani",
+      "after": "Hwɛ mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.result",
+      "before": "Zotsatira",
+      "after": "MMUAEƐ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.diffWord",
+      "before": "Kusintha kwa mawu omwe mumasalira",
+      "after": "nsɛmfua mmaako mmaako ntotoho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.wordsMasked",
+      "before": "Mawu osatsekera",
+      "after": "nsɛmfua a wɔakata so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.flip",
+      "before": "Kokani katete",
+      "after": "Dane krataafa no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.fullscreen",
+      "before": "Kutsatira onse",
+      "after": "Trɛ mu hyɛ skrin ma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.exitFullscreen",
+      "before": "Kupulumutsa kutuluka",
+      "after": "Fi skrin mu trɛw mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.cardsBack",
+      "before": "Pakati · Onani mʼmawu ofalitsa",
+      "after": "Akyire · hyɛ nsɛmfua atitire no nso",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.cardsHint",
+      "before": "Onani mʼmawu · Sopani mʼmawu osatseka",
+      "after": "Mia so dane · twetwe kɔ deɛ ɛdi hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.cardsRecommendation",
+      "before": "Zabwino! Mtundu wolemba unakonzedwa bwino.",
+      "after": "Mo ne yɔ! Yɛkamfo Twerɛ kwan no kyerɛ wo.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.didYouRemember",
+      "before": "Ndinkakumbukira?",
+      "after": "MEKAEƐ AMPA?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.passNextMode",
+      "before": "Pitani ku mtundu wotsatira",
+      "after": "Kɔ adesua kwan a ɛdi hɔ so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.prev",
+      "before": "Pofanana",
+      "after": "Deɛ ɛtwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.revealDone",
+      "before": "Mawu onse awonekera",
+      "after": "Nkyekyɛmu no nyinaa ada adi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.revealNext",
+      "before": "Onetsani mʼmawu ofunika",
+      "after": "Yi kyɛfa a ɛdi hɔ adi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.revealProgress",
+      "before": "Mawu {current} / {total}",
+      "after": "Kyɛfa {current} / {total}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.revealRecommendation",
+      "before": "Mtundu wotsatira ukufanana kuti mupeze mawu: {{next}}",
+      "after": "Yɛkamfo adesua kwan a ɛdi hɔ yi na ahyɛ wo nkaeɛ den: {{next}}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.tapToReveal",
+      "before": "Sinthani kutuluka",
+      "after": "Mia so na ɛnda adi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.titleCase",
+      "before": "MWAU WA BIBLE",
+      "after": "NKYEKYƐMU ATIFI ASƐM",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.writeFromMemory",
+      "before": "Lembani mawu mwachikumbukiro",
+      "after": "Twerɛ nkyekyɛmu no firi w’adwene mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.writePlaceholder",
+      "before": "Lembani mawu…",
+      "after": "Twerɛ nkyekyɛmu no…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.writingRecall",
+      "before": "Kukumbukira kwa mawu",
+      "after": "Adwene mu twerɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.youWrote",
+      "before": "Mwalemba",
+      "after": "Wotwerɛɛ sɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "workspace.commentWasIt",
+      "before": "Nchiwofanana?",
+      "after": "ƐYƐƐ SƐN?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.title",
+      "before": "Zidziwitso",
+      "after": "Nkaebɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.markAllRead",
+      "before": "Zosembedwa zonse",
+      "after": "Hyɛ nyinaa sɛ woakenkan",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.allTab",
+      "before": "Zonse",
+      "after": "Nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.unreadTab",
+      "before": "Zosembedwa",
+      "after": "Deɛ wonkenkaneeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.empty",
+      "before": "Palibe zidziwitso",
+      "after": "Nkaebɔ biara nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.emptyAll",
+      "before": "Zidziwitso zanu zikuyeza pano",
+      "after": "Wo nkaebɔ ahorow bɛpue wɔ ha",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.emptyUnread",
+      "before": "Mwamwa zonse!",
+      "after": "Woakenkan biribiara awie!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.daysAgo",
+      "before": "Zaka {d} zapitazo",
+      "after": "nna {d} a atwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.dueMessage",
+      "before": "Mawu akubwera — yambani zithunzi.",
+      "after": "Nkyekyɛmu bi aso ntimu berɛ — hyɛ ntimu ase.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.dueTitle",
+      "before": "Mawu {count} {plural} akumana nazo",
+      "after": "Nkyekyɛmu {count}{plural} retwɛn ntimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.hoursAgo",
+      "before": "Maola {h} apitazo",
+      "after": "nnɔnhwere {h} a atwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.justNow",
+      "before": "Pano tsopano",
+      "after": "Seesei ara",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.memorizedTitle",
+      "before": "Mawu akukumbukidwa",
+      "after": "Woakae nkyekyɛmu no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.milestoneLive",
+      "before": "Mʼmʼmakatete atsopano atumikira",
+      "after": "Woabue nkonimdie agyiraehyɛdeɛ foforɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.milestoneMessage",
+      "before": "Mawu {count} akukumbukidwa",
+      "after": "Woakae nkyekyɛmu {count}{plural}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.milestoneTitle",
+      "before": "Mʼmʼmakatete akwanitsa",
+      "after": "Woadu botaeɛ ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.minAgo",
+      "before": "Masiku {min} zapitazo",
+      "after": "simma {min} a atwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.reviewDoneTitle",
+      "before": "Kuwunika kwamaliza",
+      "after": "Ntimu no awie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.streakLive",
+      "before": "Kukhulupiritsa kwakwanira",
+      "after": "Wo ntoatoasoɔ akɔ anim",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.streakMessage",
+      "before": "Kukhulupiritsa kwanu kukuyenda. Sisinthe!",
+      "after": "Wo da biara ntimu ntoatoasoɔ da so te ase. Kɔ so ara!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.streakTitle",
+      "before": "Masiku {count} {plural} okhulupiritsa",
+      "after": "Nna {count}{plural} ntoatoasoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.today",
+      "before": "Lero",
+      "after": "Ɛnnɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notifications.unread",
+      "before": "Zosembedwa",
+      "after": "wonkenkaneeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.welcome",
+      "before": "Mwanezidwa pa VersyFlow",
+      "after": "Akwaaba ba VersyFlow",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.selectLanguage",
+      "before": "Sankhani chinenero",
+      "after": "Yi wo kasa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.selectTranslation",
+      "before": "Sankhani mawu a mʼBaibulo",
+      "after": "Yi wo Twerɛ Kronkron nkyerɛaseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.selectTranslationHint",
+      "before": "Khethekha kufanekishwa kwe-translation",
+      "after": "Di kan yi nkyerɛaseɛ su no, na afei yi nkyerɛaseɛ ankasa no.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.versionType",
+      "before": "Kufanekishwa",
+      "after": "Nkyerɛaseɛ su",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.versionTypeClassical",
+      "before": "Klasiki",
+      "after": "Tete deɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.versionTypeModern",
+      "before": "Kilijuliki",
+      "after": "Nnɛɛmma deɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.versionTypeRevised",
+      "before": "Kifanyilia",
+      "after": "Deɛ wɔasiesie mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.remoteVersion",
+      "before": "Huchakuliwa",
+      "after": "Ɛhia sɛ wotwe",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.byLanguageSubtitle",
+      "before": "katika {{language}}",
+      "after": "wɔ {{language}} mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.langVersionsCount",
+      "before": "{{count}} mabadiliko",
+      "after": "nkyerɛaseɛ {{count}}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.rtlWarning",
+      "before": "Mʼmawu a mʼkuwerenga ndi kumanja",
+      "after": "App no bɛdane akɔ nifa-kɔ-benkum akenkan mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.slide1Title",
+      "before": "Mawu a mʼBaibulo",
+      "after": "Yi wo nkyerɛaseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.slide2Title",
+      "before": "Kukumbukira kwanzeru",
+      "after": "Fa nyansahu kwan kae adeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.slide2Desc",
+      "before": "Kukumbukira kwanzeru ndi Rust",
+      "after": "FSRS nyansahu nhyehyɛeɛ a wɔahyɛ mu den wɔ Rust mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.slide3Title",
+      "before": "Kutetezeka mawu",
+      "after": "Di wo nkɔsoɔ akyi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.slide3Desc",
+      "before": "Mawu a mʼBaibulo okhutiriza",
+      "after": "Nkontabuo mu nsɛm pɛpɛɛpɛ ne da biara ntoatoasoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.defaultTranslation",
+      "before": "Mawu a mʼBaibulo ofanana",
+      "after": "Nkyerɛaseɛ titire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.fsrsDesc",
+      "before": "Onani FSRS: nzeru zosinthira zomwe zimapangidwa kuti muiyezi mʼBaibulo mwakanthawi kake.",
+      "after": "Hunu FSRS: nyansahu nhyehyɛeɛ a ɛsua sɛdeɛ w’adwene kae adeɛ na aboa wo ma woakora Twerɛ Kronkron mu nsɛm daa.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.fsrsTitle",
+      "before": "Zidziwitso za kukumbukira",
+      "after": "Adwene mu nkaeɛ nyansahu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.getStarted",
+      "before": "Yambani kukumbukira",
+      "after": "Hyɛ nkaeɛ ase",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.reminderDesc",
+      "before": "Sankhani nthu ndi kuchuluka kuti tidziwitse.",
+      "after": "Yi berɛ ne mpɛn dodow a wopɛ sɛ yɛkae wo.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.reminderEnabled",
+      "before": "Zikumbukirani zayimbidwa",
+      "after": "Nkaebɔ asɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.reminderFrequency",
+      "before": "Kutengeka kwa zikumbukirani",
+      "after": "Nkaebɔ mpɛn dodow",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.reminderTime",
+      "before": "Nthawi ya zikumbukirani",
+      "after": "Nkaebɔ berɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.reminderTitle",
+      "before": "Zikumbukirani",
+      "after": "Nkaebɔ ahorow",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.sessionDesc",
+      "before": "Sankhani mawu a mʼBaibulo pa zithunzi.",
+      "after": "Yi nkyekyɛmu dodow a wopɛ sɛ wosua wɔ adesua baako biara mu.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.sessionFocusDesc",
+      "before": "Kufanikizidwa mʼmawu omwe mumasalira kwambiri kuti muwone mʼmawu ofunika.",
+      "after": "Ɛkata nsɛmfua a wo werɛ taa firi paa no so ankasa na ama w’adwene asi so.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.sessionFocusTitle",
+      "before": "Kukonza mʼmawu ofunika",
+      "after": "Adwene-si-so kwan",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.sessionGoal",
+      "before": "Mawu a mʼBaibulo pa zithunzi",
+      "after": "Adesua biara botaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.sessionTitle",
+      "before": "Kusintha kwa zithunzi",
+      "after": "Adesua nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "onboarding.tagline",
+      "before": "Kukumbukira kwa mʼBaibulo",
+      "after": "Twerɛ Kronkron nkaeɛ a ɛyɛ mmerɛ na ɛtim",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.greeting",
+      "before": "Mwanezi",
+      "after": "Akwaaba",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.reviewDue",
+      "before": "Mawu {count} {plural} odzifumikira",
+      "after": "Nkyekyɛmu {count}{plural} retwɛn ntimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.streak",
+      "before": "Masiku {count} {plural} okhulupiritsa!",
+      "after": "Nna {count}{plural} ntoatoasoɔ!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.explore",
+      "before": "Onani mʼBaibulo",
+      "after": "Hwehwɛ Twerɛ Kronkron mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.dailyVerse",
+      "before": "Mawu a mʼBaibulo a lero",
+      "after": "Ɛnnɛ Nkyekyɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.noReviews",
+      "before": "Zonse zili bwino!",
+      "after": "Woawie ntimu nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.goodJob",
+      "before": "Zabwino",
+      "after": "Adwuma pa!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.passageDesc",
+      "before": "Mawu angapo",
+      "after": "Nkyekyɛmu ntoatoasoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.review",
+      "before": "Wunika",
+      "after": "Timu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.progress",
+      "before": "Kutuluka",
+      "after": "Nkɔsoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.progressDesc",
+      "before": "Kukumbukira",
+      "after": "Nkontabuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.family",
+      "before": "Banja",
+      "after": "Abusua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.familyDesc",
+      "before": "Kugawana",
+      "after": "Kyɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.recentVerses",
+      "before": "Zakukumbukira kale",
+      "after": "Deɛ woakae nnansa yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.encouragementTitle",
+      "before": "Dziedzwa Lofunika",
+      "after": "Daa agyapadeɛ kronkron",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.notes",
+      "before": "Zolemba ndi zina",
+      "after": "Nkyerɛwdeɛ ne agyiraehyɛdeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.streakLabel",
+      "before": "Masiku okhulupiritsa",
+      "after": "Nna ntoatoasoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.bibleVersions",
+      "before": "Mawu a mʼBaibulo",
+      "after": "Twerɛ Kronkron Nkyerɛaseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "home.bibleVersionsDesc",
+      "before": "Tsayulidwa",
+      "after": "Deɛ woatwe",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.explorer",
+      "before": "Onani mʼBaibulo",
+      "after": "Twerɛ Kronkron Nhwehwɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.chapter",
+      "before": "Mʼchikondowa",
+      "after": "Ti",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.verse",
+      "before": "Mawu",
+      "after": "Nkyekyɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.memorize",
+      "before": "Kumbukirani mawu",
+      "after": "Kae nkyekyɛmu yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.favorite",
+      "before": "Kukonda",
+      "after": "Fa ka deɛ mepɛ ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.search",
+      "before": "Fufuzani…",
+      "after": "Hwehwɛ twerɛsɛm…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.oldTestament",
+      "before": "Chalera Chakale",
+      "after": "Apam Dada",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.newTestament",
+      "before": "Chalera Chatsopano",
+      "after": "Apam Foforɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.verseCount",
+      "before": "Mawu {count} {plural}",
+      "after": "Nkyekyɛmu {count}{plural}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.chapterCount",
+      "before": "Chapita {count} {plural}",
+      "after": "Ti {count}{plural}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.downloadFailed",
+      "before": "Tsayula kosaonekera",
+      "after": "Twe no ankɔ yie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.downloadNeeded",
+      "before": "Mawu a mʼBaibulo osatovewa popanda intaneti",
+      "after": "Saa nkyerɛaseɛ yi nni afiri yi so berɛ a intanɛt nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.emptyVerse",
+      "before": "Mawu osasokera mawu awa",
+      "after": "Nkyekyɛmu yi mu da hɔ wɔ saa nkyerɛaseɛ yi mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.notePlaceholder",
+      "before": "Lembani zolemba pa mawu awa…",
+      "after": "Twerɛ nkyerɛwdeɛ fa nkyekyɛmu yi ho…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "bible.verses",
+      "before": "mawu",
+      "after": "nkyekyɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.memorizing",
+      "before": "Kukumbukira",
+      "after": "Adwene mu nkaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.allWordsRevealed",
+      "before": "Mawu onse awonekera",
+      "after": "Nsɛmfua no nyinaa ada adi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.iMemorized",
+      "before": "Ndakumbuka mawu",
+      "after": "Makae awie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.needMoreTime",
+      "before": "Ntchito yodzidalira",
+      "after": "Mehia berɛ kakra bio",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.tapToReveal",
+      "before": "Sinthani kutuluka",
+      "after": "Mia so na ɛnda adi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.timeElapsed",
+      "before": "Mawu: {seconds}s",
+      "after": "Berɛ: {seconds}s",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.verseComplete",
+      "before": "Mawu akukonza!",
+      "after": "Woakae nkyekyɛmu no!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.startingPassage",
+      "before": "Kuyamba mawu…",
+      "after": "Ɛrehyɛ twerɛsɛm no ase…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.verseReference",
+      "before": "Mawu a mʼBaibulo",
+      "after": "Nkyekyɛmu twerɛsɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.verseOf",
+      "before": "Mawu {{current}} / {{total}}",
+      "after": "Nkyekyɛmu {{current}} wɔ {{total}} mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.ratingAgain",
+      "before": "Yambaninso",
+      "after": "San yɛ bio",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.ratingHard",
+      "before": "Zovuta",
+      "after": "Ɛyɛ den",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.ratingGood",
+      "before": "Zabwino",
+      "after": "Ɛyɛ papa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.ratingEasy",
+      "before": "Zosavuta",
+      "after": "Ɛyɛ mmerɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.goBack",
+      "before": "Bwererani",
+      "after": "San kɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.proceed",
+      "before": "Pitani",
+      "after": "Toa so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.passageComplete",
+      "before": "Mawu amaliza!",
+      "after": "Twerɛsɛm no nyinaa awie!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.activeSessionTitle",
+      "before": "Kuti ikukonza",
+      "after": "Adesua a ɛrekɔ so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.saveAndContinue",
+      "before": "Sungani & Pitirizani",
+      "after": "Kora na Toa so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.activeSessionDescription",
+      "before": "Muli ndi zithunzi yotumikira. Kuyitanso?",
+      "after": "Adesua bi rekɔ so dada. Wopɛ sɛ wotoa so?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.activeSessionPersonalDescription",
+      "before": "Kuyitanso zithunzi yanu?",
+      "after": "Wopɛ sɛ wotoa w’ankasa adesua a ɛrekɔ so no so?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.completePrompt",
+      "before": "Kwanizani mawu awa:",
+      "after": "Wie nkyekyɛmu yi:",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.downloadingTranslation",
+      "before": "Tsayulani mawu a mʼBaibulo…",
+      "after": "Ɛretwe Twerɛ Kronkron nkyerɛaseɛ no…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.flashcards",
+      "before": "Zokopera",
+      "after": "Nkaeɛ krataafa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.fullVerse",
+      "before": "Mawu onse",
+      "after": "Nkyekyɛmu mu nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.mastered",
+      "before": "Kukhala ndi zokonda",
+      "after": "Nimdeɛ mu denhyɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.review",
+      "before": "Kuwunika",
+      "after": "Deɛ wobɛtimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.swipeLeft",
+      "before": "Sokani kumanzere: kuwunika",
+      "after": "Twetwe kɔ benkum: san timu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.swipeRight",
+      "before": "Sokani kumanja: kukhala ndi zokonda",
+      "after": "Twetwe kɔ nifa: makae yie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.tapToBack",
+      "before": "Kutuluka kutuluka",
+      "after": "Mia so san kɔ akyire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.tapToFlip",
+      "before": "Kutuluka kutuluka",
+      "after": "Mia so hwɛ fã a ɛdi hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "session.toMemorize",
+      "before": "Kukumbukira",
+      "after": "Deɛ wobɛkae",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.invite",
+      "before": "Yitanani",
+      "after": "To nsa frɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.inviteCodeCopied",
+      "before": "Kodi yokopa yotuluka!",
+      "after": "Yɛafa koodu no agu so!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.shareTitle",
+      "before": "Gawanani",
+      "after": "Kyɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.generateCode",
+      "before": "Pangani kodzi",
+      "after": "Yi koodu foforɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.join",
+      "before": "Lowani",
+      "after": "Kɔ mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.joinButton",
+      "before": "Lowani banja lanu",
+      "after": "Bɛka Abusua ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.scanQR",
+      "before": "QR kodzi",
+      "after": "Hwɛ QR Koodu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.or",
+      "before": "kapena",
+      "after": "anaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.members",
+      "before": "Amene ali panjira",
+      "after": "Abusua mma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.noFamily",
+      "before": "Palibe banja",
+      "after": "Abusua kuo biara nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.roleOwner",
+      "before": "Amene anakonza",
+      "after": "Kuo farebae",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.inviteMember",
+      "before": "Yitanani amene ali panjira",
+      "after": "To nsa frɛ abusua ba",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.contextFamily",
+      "before": "Banja",
+      "after": "Abusua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.contextMyProfile",
+      "before": "Profailo yanga",
+      "after": "Me Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.createFamily",
+      "before": "Pangani banja",
+      "after": "Hyehyɛ Abusua kuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.selectProfile",
+      "before": "Profailo",
+      "after": "Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.selectLearner",
+      "before": "Fufuzani",
+      "after": "Yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.familyMember",
+      "before": "Amene ali panjira a banja",
+      "after": "Abusua ba",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.myProfile",
+      "before": "Profailo yanga",
+      "after": "Me Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.tapSelect",
+      "before": "Sankhani kuti fufuze",
+      "after": "Mia so yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.contextFamilyDesc",
+      "before": "Kutuluka kopangidwa",
+      "after": "Nkɔsoɔ a mokyɛ abɔ mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.emptyMembers",
+      "before": "Palibe amene ali panjira",
+      "after": "Kuo mma biara nni mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.enterCode",
+      "before": "Lembani kodzi yokopa",
+      "after": "Twerɛ nsatoɔ koodu no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.expiryHint",
+      "before": "Kodi ikupirira masiku 7.",
+      "after": "Koodu yi bɛtwa mu wɔ nna 7 akyi.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.familyActive",
+      "before": "Yokonda",
+      "after": "Ɛreyɛ adwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.familyName",
+      "before": "Dzina la banja",
+      "after": "Abusua din",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.familyNamePlaceholder",
+      "before": "Pofanana banja ya Martin",
+      "after": "Sɛ ebia: Mensah Abusua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.invalidCode",
+      "before": "Kodi osafunika",
+      "after": "Koodu no nyɛ papa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.inviteCode",
+      "before": "Kodzili yokopa",
+      "after": "Nsatoɔ koodu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.inviteHint",
+      "before": "Gawanani kodzi kapena kuthumbula",
+      "after": "Kyɛ koodu no anaa link no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.noFamiliesYet",
+      "before": "Palibe banja pano",
+      "after": "Abusua kuo biara nni hɔ ɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.noFamilyHint",
+      "before": "Yambani ku lowa kapena kupanga banja.",
+      "after": "Hyɛ aseɛ kɔ abusua kuo bi mu anaa hyehyɛ foforɔ.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.profileActive",
+      "before": "Profailo yoyenda",
+      "after": "Profael a ɛreyɛ adwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.roleAdmin",
+      "before": "Woyangʼana",
+      "after": "Kwankyerɛfoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.roleMember",
+      "before": "Wopezera",
+      "after": "Kuo ba",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.scannerDesc",
+      "before": "Kuwerenga QR kudzathokha masiku angʼono.",
+      "after": "QR koodu nhwehwɛmu bɛba nnansa yi ara.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.shareCode",
+      "before": "Gawanani kodzi",
+      "after": "Kyɛ koodu no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.shareDesc",
+      "before": "Lowani banja langa la VersyFlow",
+      "after": "Bɛka me VersyFlow abusua kuo ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "family.signedInRequired",
+      "before": "Lowani kuti mutha ku lowa banja",
+      "after": "Bue w’akaont ansa na woatumi akɔ abusua kuo mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.analyzing",
+      "before": "Kuyereza…",
+      "after": "Ɛrehwehwɛ mu…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.finish",
+      "before": "Chenjetsani",
+      "after": "Wie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.substitutions",
+      "before": "Mawu ofanana",
+      "after": "Nsɛmfua nsakraeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.loading",
+      "before": "Kuyereza…",
+      "after": "Ɛrebue…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.available",
+      "before": "Onani",
+      "after": "Ɛwɔ hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.addVersion",
+      "before": "Onjezani mawu",
+      "after": "Fa nkyerɛaseɛ ka ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.versions",
+      "before": "mawu",
+      "after": "nkyerɛaseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.active",
+      "before": "Yokonda",
+      "after": "Ɛreyɛ adwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.loadingTranslation",
+      "before": "Kuyereza mawu a mʼBaibulo…",
+      "after": "Ɛrebue nkyerɛaseɛ no…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.unavailable",
+      "before": "Mawu osatovewa",
+      "after": "Nkyekyɛmu no nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.allAdded",
+      "before": "Mawu onse ofanana atha kofananizidwa.",
+      "after": "Wɔafa nkyerɛaseɛ a ɛwɔ hɔ nyinaa aka ho dada.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.accuracyScore",
+      "before": "Kusamaliza mawu",
+      "after": "Pɛpɛɛpɛyɛ mma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.fragilePortions",
+      "before": "Zokhudza mawu ofanana",
+      "after": "Mmeaeɛ a ɛhia denhyɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.missingWords",
+      "before": "Mawu osafunika",
+      "after": "Nsɛmfua a ɛyeraeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.result",
+      "before": "Zotsatira",
+      "after": "Mmuaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "comparison.reviewQueue",
+      "before": "Onani kuwunika",
+      "after": "Hwɛ ntimu nhyehyɛeɛ no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.title",
+      "before": "Kukumbukira kwamtundu",
+      "after": "Nteaseɛ mu Nkaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.concept",
+      "before": "Mawu",
+      "after": "Adwene titire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.related",
+      "before": "Mawu ofanana",
+      "after": "Adwene a ɛbata ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.tags",
+      "before": "Mawu",
+      "after": "Adwene atitire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.concepts",
+      "before": "Mawu",
+      "after": "Adwene atitire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.myConcepts",
+      "before": "Mawu anga",
+      "after": "M’adwene atitire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.myConceptsEmpty",
+      "before": "Palibe mawu otsatira. Gwiritsani ntchito « Taguer » pa mawu a mʼBaibulo kuti mupange.",
+      "after": "Wonnya nhyɛɛ adwene titire biara agyiraeɛ. Mia \"Hyɛ agyiraeɛ\" wɔ nkyekyɛmu bi so fa hyehyɛ wo deɛ.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.verses",
+      "before": "Mawu {count}",
+      "after": "Nkyekyɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.crossRefs",
+      "before": "Kuwunika mawu",
+      "after": "Twerɛsɛm nkabom",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.openVerse",
+      "before": "Yambani mawu",
+      "after": "Bue nkyekyɛmu no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.openConcept",
+      "before": "Yambani mawu",
+      "after": "Bue adwene titire no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.primary",
+      "before": "Kwanje",
+      "after": "Titire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.labels",
+      "before": "Zina zokhudza",
+      "after": "Kasa afoforɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.noConcepts",
+      "before": "Palibe mawu ofanana",
+      "after": "Adwene titire biara nni hɔ seesei",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.noRelated",
+      "before": "Palibe mawu ofanana",
+      "after": "Nkabom tẽẽ biara nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.noVerses",
+      "before": "Palibe mawu ofanana",
+      "after": "Nkyekyɛmu biara mmata ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.noCrossRefs",
+      "before": "Palibe kuwunika mawu",
+      "after": "Twerɛsɛm nkabom biara nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.expected",
+      "before": "Mawu ofanana",
+      "after": "Nsɛm ankasa a ɛsɛ sɛ ɛba",
+      "nativeReviewed": false
+    },
+    {
+      "key": "semantic.relatedTo",
+      "before": "Kukhudzidwa ndi",
+      "after": "Ɛbata ho ne",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.title",
+      "before": "Kulemba mawu",
+      "after": "Adwene mu Twerɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.placeholder",
+      "before": "Lembani mawu mwakukumbukira…",
+      "after": "Twerɛ nkyekyɛmu no firi w’adwene mu…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.compare",
+      "before": "Linganizani",
+      "after": "Toto ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.reset",
+      "before": "Yambaninso",
+      "after": "San hyɛ aseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.matchScore",
+      "before": "Kufanana",
+      "after": "Nsɛsoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.correct",
+      "before": "Kwenekere",
+      "after": "Ɛyɛ nokorɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.wrong",
+      "before": "Kusiyana",
+      "after": "Mfomsoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.missing",
+      "before": "Kusokera",
+      "after": "Deɛ ɛyeraeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "recallWriting.extraWords",
+      "before": "Mawu osavuta",
+      "after": "Nsɛmfua a ɛboro so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.todayReviews",
+      "before": "Kuwunika lero",
+      "after": "Ɛnnɛ Ntimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.historyEmpty",
+      "before": "Palibe kuwunika kosungidwa",
+      "after": "Ntimu abakɔsɛm biara nni hɔ ɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.historyEmptyHint",
+      "before": "Wunikani mawu a mʼBaibulo kuti mupange.",
+      "after": "Timu nkyekyɛmu ahorow na fa hyehyɛ w’abakɔsɛm.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.overdue",
+      "before": "Kumaliza",
+      "after": "Berɛ atwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.dueSoon",
+      "before": "Kubwera",
+      "after": "Berɛ rebɛso",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.totalDue",
+      "before": "{count} ophatikizidwa",
+      "after": "{count} retwɛn",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.estimatedTime",
+      "before": "~ {minutes} mphindi",
+      "after": "~simma {minutes}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.startReview",
+      "before": "Yambani kuwunika",
+      "after": "Hyɛ Ntimu Ase",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.iRecalled",
+      "before": "Ndaikumbukira",
+      "after": "Mekaeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.almost",
+      "before": "Kuchuluka",
+      "after": "Ɛkaa kakraa bi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.forgot",
+      "before": "Ndasalosa mawu onse",
+      "after": "Me werɛ firiiɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.correct",
+      "before": "Kwenekere!",
+      "after": "Ɛyɛ nokorɛ!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.summary",
+      "before": "Zotsatira",
+      "after": "Adesua Mmuaeɛ Tɔfa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.easy",
+      "before": "Zosavuta",
+      "after": "Ɛyɛ mmerɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.hard",
+      "before": "Zovuta",
+      "after": "Ɛyɛ den",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.again",
+      "before": "Ponse",
+      "after": "San yɛ bio",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.good",
+      "before": "Zabwino",
+      "after": "Ɛyɛ papa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "review.goQueue",
+      "before": "Onani kuwunika",
+      "after": "Hwɛ ntimu nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.yourProgress",
+      "before": "Kutuloza kwanu",
+      "after": "Wo Nkɔsoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.versesMemorized",
+      "before": "Mawu akukumbukidwa {plural}",
+      "after": "Nkyekyɛmu{plural} a woakae{plural}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.inProgress",
+      "before": "Ikutengera",
+      "after": "Deɛ ɛrekɔ so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.toReview",
+      "before": "Kuwunika",
+      "after": "Deɛ wobɛtimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.streak",
+      "before": "Kukhulupiritsa",
+      "after": "Ntoatoasoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.retention",
+      "before": "Kukumbukira",
+      "after": "Nkaeɛ tumi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.thisWeek",
+      "before": "Pobadwira",
+      "after": "Nnawɔtwe yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.lastWeek",
+      "before": "Pobadwira pambuyo",
+      "after": "Nnawɔtwe a ɛtwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.recentVerses",
+      "before": "Mawu akukumbukidwa kale",
+      "after": "Nkyekyɛmu a ɛbaa nnansa yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.needsStrengthening",
+      "before": "Kuzindikitsa",
+      "after": "Ɛhia denhyɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.mastered",
+      "before": "Kukonza",
+      "after": "Deɛ medii so nkonim",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.due",
+      "before": "Kuwunika",
+      "after": "Deɛ berɛ aso",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.avgSession",
+      "before": "Nthawi ya session",
+      "after": "Adesua biara berɛ susudua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.consecutive",
+      "before": "Kukhulupiritsa mʼkati mʼkati",
+      "after": "Da biara ntoatoasoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.days",
+      "before": "masiku",
+      "after": "nna",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.empty",
+      "before": "Palibe kutuluka kosungidwa",
+      "after": "Nkɔsoɔ biara nni hɔ ɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.emptyHint",
+      "before": "Yambani kukumbukira mawu a mʼBaibulo.",
+      "after": "Hyɛ aseɛ kae Twerɛ Kronkron nkyekyɛmu.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.loading",
+      "before": "Kutuluka kwa zidzitsalo…",
+      "after": "Ɛrebue nkontabuo…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.sessionMetrics",
+      "before": "Zidzitsalo za session",
+      "after": "Adesua nkontabuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.startNow",
+      "before": "Yambani",
+      "after": "Hyɛ aseɛ seesei",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.totalVerses",
+      "before": "Mawu",
+      "after": "Nkyekyɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.trend",
+      "before": "Kutsegula kwa sabata",
+      "after": "Nnawɔtwe nkɔsoɔ su",
+      "nativeReviewed": false
+    },
+    {
+      "key": "progress.vsLastWeek",
+      "before": "kuposa sabata yathutha",
+      "after": "de toto nnawɔtwe a ɛtwam ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.settings",
+      "before": "Zokonda",
+      "after": "Nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.uiLanguage",
+      "before": "Chinenero cha mawu",
+      "after": "App no Kasa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.bibleTranslation",
+      "before": "Mawu a mʼBaibulo",
+      "after": "Twerɛ Kronkron Nkyerɛaseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.theme",
+      "before": "Mtundu",
+      "after": "Ahosuo su",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.light",
+      "before": "Kuwala",
+      "after": "Hann",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.dark",
+      "before": "Chodzala",
+      "after": "Sum",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.dataManagement",
+      "before": "Kukonza mawu",
+      "after": "Nsɛm ne Koraeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.storageUsed",
+      "before": "Mawu osasokera",
+      "after": "Koraeɛ a afa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.exportData",
+      "before": "Tulutsani mawu",
+      "after": "Yi me nsɛm kora",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.about",
+      "before": "Zokhudza",
+      "after": "VersyFlow ho nsɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.version",
+      "before": "Mawu",
+      "after": "Nsiesieɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.documentation",
+      "before": "Zokhudza mawu",
+      "after": "Nkyerɛkyerɛmu nwoma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.resetProgress",
+      "before": "Chotsani kutulosa",
+      "after": "Pepa nkɔsoɔ nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.resetConfirmTitle",
+      "before": "Kufuna?",
+      "after": "Wopɛ sɛ woyɛ saa ampa?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.resetConfirmText",
+      "before": "Kutha kutulutsa mawu onse ndi zolemba zanu.",
+      "after": "Yei bɛpepa wo nkyekyɛmu a woakae ne w’abakɔsɛm NYINAA.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.availableTranslations",
+      "before": "Mawu ofanana",
+      "after": "Nkyerɛaseɛ a ɛwɔ hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.availableTranslationsHint",
+      "before": "Tsongolani mawu ofanana",
+      "after": "Nkyerɛaseɛ a ɛka app no ho yɛ adwuma a intanɛt nni hɔ. Deɛ aka no wɔ hɔ ma nkyerɛkyerɛmu nko ara seesei.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.aboutDescription",
+      "before": "VersyFlow ikukuthandizani kukumbukira mawu a Baibulo ndi FSRS.",
+      "after": "VersyFlow boa wo ma wokae Twerɛ Kronkron nkyekyɛmu nam ntimu nyansahu (FSRS) so.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.links",
+      "before": "Zithumbula",
+      "after": "Akwan ahorow",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.supportLink",
+      "before": "Kuthandiza",
+      "after": "Mmoa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.credits",
+      "before": "Zogawa",
+      "after": "Ayeyi ne nkamfoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.creditMission",
+      "before": "Zopangidwa ndi kuti Mulungu aioneke",
+      "after": "Yɛde ɔdɔ na ɛyɛeɛ, de ahyɛ Onyankopɔn animuonyam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.creditEngine",
+      "before": "FSRS yakutengera ndi Dmytro Gutman",
+      "after": "Dmytro Gutman na ɔyɛɛ FSRS nhyehyɛeɛ no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.privacyTitle",
+      "before": "Zokhazikika & Zokhwawa",
+      "after": "Nsɛm ne Kokoam Bammɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.anonymousAnalytics",
+      "before": "Gawanani zidzitsalo zosalongosora",
+      "after": "Kyɛ nkontabuo a wo din nni mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.crashReports",
+      "before": "Ziphatso za ku chituka",
+      "after": "Mfomsoɔ amanneɛbɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.downloadData",
+      "before": "Tsayulani mawu anga",
+      "after": "Twe me nsɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.deleteAccount",
+      "before": "Chotsani akaunti yanga",
+      "after": "Pepa m’akaont",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.profile",
+      "before": "Profailo",
+      "after": "Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.sync",
+      "before": "Kusintha",
+      "after": "Nkabom",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.session",
+      "before": "Sesi",
+      "after": "Adesua berɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.reminders",
+      "before": "Zikumbukirani",
+      "after": "Nkaebɔ ahorow",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.privacy",
+      "before": "Kukhazika",
+      "after": "Kokoam bammɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.data",
+      "before": "Zolemba",
+      "after": "Me nsɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.backup",
+      "before": "Kukhazika mawu",
+      "after": "Nsɛm koraeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.helpSupport",
+      "before": "Kuthandiza & Kuthandiza",
+      "after": "Mmoa ne nkyerɛkyerɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.privacyPolicy",
+      "before": "Mawu a kukhazika",
+      "after": "Kokoam Bammɔ Nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.privacyPolicyHint",
+      "before": "Onani mawu a zolinga",
+      "after": "Kenkan yɛn mmara ne nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.navigation",
+      "before": "Kuyendetsa",
+      "after": "Akwankyerɛ baa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.tabHidden",
+      "before": "Ikudandaula",
+      "after": "Ahinta",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeMode",
+      "before": "Mtundu",
+      "after": "Ahosuo su",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeLight",
+      "before": "Kuwala",
+      "after": "Hann",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeDark",
+      "before": "Chodzala",
+      "after": "Sum",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.accentColor",
+      "before": "Mtundu wochuluka",
+      "after": "Ahosuo titire",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.accent",
+      "before": "Mtundu",
+      "after": "Ahosuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.display",
+      "before": "Kuwala",
+      "after": "Nsɛm kyerɛbea",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.verseNumbers",
+      "before": "Nambala za mawu a mʼBaibulo",
+      "after": "Nkyekyɛmu nɔma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.focusMode",
+      "before": "Mtundu wokumana",
+      "after": "Adwene-si-so kwan",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.reading",
+      "before": "Kuwulula",
+      "after": "Akenkan",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.sessionReminders",
+      "before": "Session ndi zikumbukirani",
+      "after": "Adesua ne Nkaebɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.family",
+      "before": "Banja",
+      "after": "Abusua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.familyActive",
+      "before": "Banja loyenda",
+      "after": "Abusua a ɛreyɛ adwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeImage",
+      "before": "Mitundu yamachitete",
+      "after": "Mfoni ahosuo nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeImagesCount",
+      "before": "Mitundu {count} yamachitete",
+      "after": "Ahosuo nhyehyɛeɛ {count}",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeReset",
+      "before": "Kuzizira kwanzeru",
+      "after": "San fa mfitiaseɛ deɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeWhite",
+      "before": "Mwalo wa #FFFFFF",
+      "after": "Fitaa Kronkron #FFFFFF",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeBlack",
+      "before": "Chofunda cha #121212",
+      "after": "Tuntum Kronkron #121212",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeResetHint",
+      "before": "Kuzizira kwa app kumapita kwa mwalu kapena chothira chokha; mitundu yamachitete iyasintha.",
+      "after": "Mfitiaseɛ akyi ahosuo, ahosuo titire nko ara",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themePick",
+      "before": "Sankhani mtundu",
+      "after": "Yi ahosuo su bi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.themeApplied",
+      "before": "Mtundu wasinthidwa",
+      "after": "Yɛde adi dwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.aide",
+      "before": "Kuthandiza",
+      "after": "Mmoa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.apparence",
+      "before": "Kuwala",
+      "after": "Ahosuo ne su",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.compte",
+      "before": "Akaunti",
+      "after": "Akaont",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.confidentialite",
+      "before": "Kukhazika",
+      "after": "Kokoam bammɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.connected",
+      "before": "Kokhazika",
+      "after": "Abue mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.downloadTranslations",
+      "before": "Tsayulani mawu a mʼBaibulo angati",
+      "after": "Twe Twerɛ Kronkron nkyerɛaseɛ foforɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.localAvailable",
+      "before": "Ikutengera",
+      "after": "Afiri yi so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.localCount",
+      "before": "Mawu {count} {plural} a kutengera",
+      "after": "Nkyerɛaseɛ {count}{plural} wɔ afiri yi so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.localMode",
+      "before": "Mtundu wokhazika",
+      "after": "Afiri so dwumadie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.localUser",
+      "before": "Wogwiritsa",
+      "after": "Osuani",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.localVersions",
+      "before": "Zotengera",
+      "after": "Ɛwɔ afiri yi so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.profil",
+      "before": "Profailo",
+      "after": "Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.reminderConfig",
+      "before": "Zikumbukirani za kuwunika",
+      "after": "Ntimu nkaebɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.sessionConfig",
+      "before": "Kusinthana kwa session",
+      "after": "Adesua nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.signOut",
+      "before": "Tulukani",
+      "after": "Pue firi mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.signOutConfirm",
+      "before": "Mukumva mtima wa kutuluka?",
+      "after": "Wopɛ sɛ wopue firi w’akaont mu ampa?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.signOutTitle",
+      "before": "Tulukani",
+      "after": "Pue firi mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.toDownload",
+      "before": "Kutengera",
+      "after": "Deɛ wobɛtumi atwe",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.verseBar",
+      "before": "Kuchulutsa chotsekedwa",
+      "after": "Yɛayi agyiraeɛ no afiri so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.connected",
+      "before": "Kokhazika",
+      "after": "Abue mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.local",
+      "before": "Kokhazika",
+      "after": "Afiri yi so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.setName",
+      "before": "Sinthani dzina",
+      "after": "Twerɛ din bi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.preferences",
+      "before": "Zokonda",
+      "after": "Deɛ mepɛ nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.activeProfile",
+      "before": "Profailo yoyenda",
+      "after": "Profael a ɛreyɛ adwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.createProfile",
+      "before": "Pangani profailo",
+      "after": "Hyehyɛ profael foforɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.manageProfiles",
+      "before": "Kukonza profailo",
+      "after": "Hwɛ profael ahorow so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.select",
+      "before": "Profailo",
+      "after": "Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.who",
+      "before": "Wopeza lero?",
+      "after": "Hwan na ɔresua adeɛ ɛnnɛ?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.selectHint",
+      "before": "Sankhani profailo yanu kuti mupitirize",
+      "after": "Yi wo profael na toa so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.active",
+      "before": "Yokonda",
+      "after": "Ɛreyɛ adwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.avatar",
+      "before": "Sankhani avatar",
+      "after": "Yi mfoni agyiraehyɛdeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.displayName",
+      "before": "Dzina la kumvetsera",
+      "after": "Din a ɛbɛda adi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.namePlaceholder",
+      "before": "Pofanira Sarah, David…",
+      "after": "sɛ ebia Akosua, Kwame…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.nameError",
+      "before": "Dzina losafula (zosakwanira 2)",
+      "after": "Din no yɛ tiaa dodo (anyɛ yie koraa atwerɛdeɛ 2)",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.createError",
+      "before": "Kupanga profailo kosaoneka",
+      "after": "Yɛantumi anhyehyɛ profael no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.createCta",
+      "before": "Pangani profailo yanga",
+      "after": "Hyehyɛ me profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.create",
+      "before": "Pangani profailo",
+      "after": "Hyehyɛ profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "profile.confirmSignOut",
+      "before": "Mukufuna kutuluka?",
+      "after": "Wopɛ sɛ wopue firi mu?",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notFound.title",
+      "before": "Pekhinu silikutuloza",
+      "after": "Krataafa yi nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notFound.subtitle",
+      "before": "Kuthumbula kungakhale kofunda kapena phekhu kutsatiridwa.",
+      "after": "Ebia link no asɛe anaa yɛayi krataafa no afiri ha.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "notFound.back",
+      "before": "Bwerera pa nyumba",
+      "after": "San kɔ Ahaban",
+      "nativeReviewed": false
+    },
+    {
+      "key": "errors.translationReset",
+      "before": "Mawu a mʼBaibulo akubwerera LSG",
+      "after": "Yɛasan de nkyerɛaseɛ no asi LSG so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "errors.verseNotFound",
+      "before": "Mawu a mʼBaibulo osatheka mʼmwamba",
+      "after": "Nkyekyɛmu yi nni saa nkyerɛaseɛ yi mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "errors.wasmFailed",
+      "before": "Kagwiro ka mawu kawonongedwa. Kagwiro kagwiro kwavomerezedwa.",
+      "after": "Ntimu afiri no adum. Yɛde nhyehyɛeɛ mmerɛ reboa.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "errors.databaseCorrupt",
+      "before": "Database yawonongedwa. Kuyereza…",
+      "after": "Nsɛm koraeɛ no asɛe. Yɛresan asiesie afiri koraeɛ dada mu…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "errors.unknownError",
+      "before": "Kutukira kosaonekera",
+      "after": "Mfomsoɔ bi a yɛnhwɛ anim asi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "errors.notFound",
+      "before": "Pekhinu silikutuloza",
+      "after": "Krataafa yi nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.login",
+      "before": "Lowani",
+      "after": "Bue w’akaont",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.loginSubtitle",
+      "before": "Pitani ku dashboard yanu",
+      "after": "Kɔ wo dwumadie pon so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.email",
+      "before": "Email",
+      "after": "Email adrɛs",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.password",
+      "before": "Chinsinsi",
+      "after": "Ahintasɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.loginCta",
+      "before": "Lowani",
+      "after": "Bue mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.noAccount",
+      "before": "Palibe akaunti? Lowani",
+      "after": "Wonni akaont ɛ? Twerɛ wo din",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.skip",
+      "before": "Pitirizani osati akaunti",
+      "after": "Toa so a akaont nka ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.localNote",
+      "before": "Kutuloza kwanu kulosedwa mkati",
+      "after": "Yɛkora wo nkɔsoɔ wɔ w’afiri yi ara so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.loginError",
+      "before": "Kulowa kosaoneka",
+      "after": "Akaont bue no ankɔ yie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.signup",
+      "before": "Pangani akaunti",
+      "after": "Bue akaont foforɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.signupSubtitle",
+      "before": "Lowani kuti mupange njira yanu",
+      "after": "Bɛka yɛn ho na hyɛ w’akwantuo no ase",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.signupCta",
+      "before": "Lowani",
+      "after": "Twerɛ wo din",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.hasAccount",
+      "before": "Muli ndi akaunti? Lowani",
+      "after": "Wowɔ akaont dada? Bue mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.signupError",
+      "before": "Kulowa kosaoneka",
+      "after": "Din twerɛ no ankɔ yie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.signupSuccess",
+      "before": "Kulowa kokhalitsa!",
+      "after": "Yɛatwerɛ wo din awie!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.signupSuccessHint",
+      "before": "Email yolowetsedwa yathunthithwa.",
+      "after": "Yɛamena email a wode bɛsi so dua akɔ w’adrɛs so.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.verify",
+      "before": "Onani email yanu",
+      "after": "Si w’email so dua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.verifyHint",
+      "before": "Lembani email kuti mutenge kodzi",
+      "after": "Twerɛ w’email na yɛmmena wo koodu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.verifyCode",
+      "before": "Lembani kodzi yokhazika",
+      "after": "Twerɛ nhwɛmu koodu no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.sendCode",
+      "before": "Tumizani kodzi",
+      "after": "Mena koodu no",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.confirm",
+      "before": "Onani",
+      "after": "Si so dua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.resend",
+      "before": "Simutenge kodzi? Tumizaninso",
+      "after": "Woannya koodu no? San mena bio",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.code",
+      "before": "Kodzi yokhazika (manambala 6)",
+      "after": "Nhwɛmu koodu (nɔma 6)",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.verifySuccess",
+      "before": "Kukhazika kokhalitsa!",
+      "after": "Nhwɛmu no adi mu!",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.verifySuccessHint",
+      "before": "Muli kokhazika kwanu pano.",
+      "after": "Seesei woabue w’akaont mu.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.invalidEmail",
+      "before": "Email osatovewa",
+      "after": "Email adrɛs yi nyɛ papa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.codeError",
+      "before": "Kodi osafunika (manambala 6)",
+      "after": "Koodu no nyɛ papa (nɔma 6)",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.sendError",
+      "before": "Kutuma kodzi kosaoneka",
+      "after": "Koodu no amena ankɔ yie",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.fillFields",
+      "before": "Zindani mawu onse",
+      "after": "Yɛsrɛ wo hyɛ nsɛm no nyinaa ma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.welcome",
+      "before": "Tikukambirana pa VersyFlow",
+      "after": "Akwaaba ba VersyFlow",
+      "nativeReviewed": false
+    },
+    {
+      "key": "auth.welcomeSubtitle",
+      "before": "Lowani kuti mutha kusintha zokumbukira pa cloud, kapena pitirizani popanda intaneti.",
+      "after": "Bue w’akaont na fa wo nkaeɛ nyinaa kora omununkum mu, anaa toa so wɔ w’afiri yi ara so.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.stats",
+      "before": "Zidzitsalo",
+      "after": "Nkontabuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.memorized",
+      "before": "Mawu akukumbukidwa",
+      "after": "Nkyekyɛmu a woakae",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.streak",
+      "before": "Kukhulupiritsa",
+      "after": "Ntoatoasoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.avgStability",
+      "before": "Kukhazikika kwapangʼono",
+      "after": "Nkaeɛ tim-tumi susudua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.reviews",
+      "before": "Kuwunika",
+      "after": "Ntimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.mastered",
+      "before": "Kukonza",
+      "after": "Deɛ medii so nkonim",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.stabilityRequired",
+      "before": "Kukhazikika kofunika",
+      "after": "Nkaeɛ tim-tumi a ɛhia",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.tips",
+      "before": "Zokopa kuti mutha kupitiriza",
+      "after": "Afotu a ɛbɛma woakɔ anim",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.tip1",
+      "before": "Wunikani mawu kuti mutha kukhulupiritsa",
+      "after": "Timu wo nkyekyɛmu daa na wo ntoatoasoɔ no antwa mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.tip2",
+      "before": "Kumbukirani mawu 1-2 pa sabata",
+      "after": "Kae nkyekyɛmu 1 kɔsi 2 da biara",
+      "nativeReviewed": false
+    },
+    {
+      "key": "mastery.tip3",
+      "before": "Gwiritsani ntchito zokopa zosiyana zokumbukira",
+      "after": "Fa nkaeɛ akwan ahorow di dwuma",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.all",
+      "before": "Zonse",
+      "after": "Nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.memorized",
+      "before": "Ikukhala ndi mawu",
+      "after": "Ɛwɔ nkaeɛ mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.favorites",
+      "before": "Zokonda",
+      "after": "Deɛ mepɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.empty",
+      "before": "Palibe zokonda",
+      "after": "Nkyekyɛmu kuo biara nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.emptyHint",
+      "before": "Pangani zokonda zanu yoyamba.",
+      "after": "Hyehyɛ wo nkyekyɛmu kuo a ɛdi kan.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.create",
+      "before": "Pangani zokonda",
+      "after": "Hyehyɛ nkyekyɛmu kuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.createHint",
+      "before": "Kukonza mawu ofanana",
+      "after": "Hyehyɛ nkyekyɛmu a wopɛ paa wɔ akuo mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.verses",
+      "before": "mawu",
+      "after": "nkyekyɛmu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.noVerses",
+      "before": "Palibe mawu pa zokonda pano",
+      "after": "Nkyekyɛmu biara nni saa kuo yi mu ɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.namePlaceholder",
+      "before": "Dzina la zokonda",
+      "after": "Kuo no din",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.emptyFavorites",
+      "before": "Ata ebiase",
+      "after": "Wonnya nhyɛɛ deɛ wopɛ biara ɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "collections.emptyFavoritesHint",
+      "before": "Ebiase benu kɛ seŋi nna wo dea maa",
+      "after": "Sɛ womia akoma agyiraehyɛdeɛ no so wɔ nkyekyɛmu baa no mu a, deɛ wopɛ nyinaa bɛpue wɔ ha.",
+      "nativeReviewed": false
+    },
+    {
+      "key": "achievements.overall",
+      "before": "Kutuloza konse",
+      "after": "Nkɔsoɔ nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "achievements.unlockedOn",
+      "before": "zopatsira zothuluka",
+      "after": "abasobɔdeɛ a woabue",
+      "nativeReviewed": false
+    },
+    {
+      "key": "achievements.condition",
+      "before": "Zokhudza",
+      "after": "Deɛ ɛhia",
+      "nativeReviewed": false
+    },
+    {
+      "key": "achievements.unlockedAt",
+      "before": "Yotuluka",
+      "after": "Woabue",
+      "nativeReviewed": false
+    },
+    {
+      "key": "achievements.showAll",
+      "before": "Onani zopatsira zonse",
+      "after": "Hwɛ abasobɔdeɛ nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "achievements.howTo",
+      "before": "Mmene mungatulutse zopatsira",
+      "after": "Sɛdeɛ wobɛbue abasobɔdeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "achievements.tip2",
+      "before": "Pitirizani kukhulupiritsa kwanu",
+      "after": "Kura wo da biara ntoatoasoɔ mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.title",
+      "before": "Kutuloza",
+      "after": "Nkɔsoɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.loading",
+      "before": "Kutuluka kwa zidzitsalo…",
+      "after": "Ɛrebue nkontabuo…",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.versesMemorized",
+      "before": "Mawu akukumbukidwa",
+      "after": "Nkyekyɛmu a woakae",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.mastered",
+      "before": "Kukonza",
+      "after": "Deɛ medii so nkonim",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.streak",
+      "before": "Kukhulupiritsa (masiku)",
+      "after": "Ntoatoasoɔ (nna)",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.retention30",
+      "before": "Kukumbukira kwa masiku 30",
+      "after": "Nna 30 mu nkaeɛ tumi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.noData",
+      "before": "Palibe zokhazikika",
+      "after": "Nkaeɛ nkontabuo biara nni hɔ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.noDataHint",
+      "before": "Yambani kukumbukira kuti muwone",
+      "after": "Hyɛ aseɛ kae nkyekyɛmu na hunu wo nkɔsoɔ mfonini",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.weeklyTrend",
+      "before": "Kutsegula kwa sabata",
+      "after": "Nnawɔtwe nkɔsoɔ su",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.thisWeek",
+      "before": "Pobadwira",
+      "after": "Nnawɔtwe yi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.lastWeek",
+      "before": "Pobadwira pambuyo",
+      "after": "Nnawɔtwe a ɛtwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.betterThan",
+      "before": "Kosavuta kuposa",
+      "after": "Ɛyɛ papa sen",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.worseThan",
+      "before": "Kovuta kuposa",
+      "after": "Ɛba fam sen",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.inProgress",
+      "before": "Ikutengera",
+      "after": "Deɛ ɛrekɔ so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.toReview",
+      "before": "Kuwunika",
+      "after": "Deɛ wobɛtimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "analytics.totalTime",
+      "before": "Nthawi yonse ya kuphunzira",
+      "after": "Adesua berɛ nyinaa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "memory.flashcard",
+      "before": "Zokopera",
+      "after": "Nkaeɛ krataafa",
+      "nativeReviewed": false
+    },
+    {
+      "key": "memory.reveal",
+      "before": "Onetsani",
+      "after": "Yi adi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "memory.chooseMethod",
+      "before": "Sankhani mwalu",
+      "after": "Yi adesua kwan bi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "memory.start",
+      "before": "Yambani",
+      "after": "Hyɛ aseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.today",
+      "before": "Lero",
+      "after": "Ɛnnɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.yesterday",
+      "before": "Kale",
+      "after": "Nnora",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.mastered",
+      "before": "Kukhala ndi zokonda",
+      "after": "Deɛ medii so nkonim",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.inProgress",
+      "before": "Ikutengera",
+      "after": "Deɛ ɛrekɔ so",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.reviews",
+      "before": "Kuwunika",
+      "after": "Ntimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.stability",
+      "before": "Kukhazikika",
+      "after": "Tim-tumi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.success",
+      "before": "Kukhazika",
+      "after": "Nkonimdie susudua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.difficulty",
+      "before": "Kovuta",
+      "after": "Denyɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.stats",
+      "before": "Zidzitsalo",
+      "after": "Nkontabuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.retention",
+      "before": "Kukhazika kwazaka",
+      "after": "Nkaeɛ tumi susudua",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.goodEasy",
+      "before": "Zabwino / Zosavuta",
+      "after": "Papa / Mmerɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.toReview",
+      "before": "Kuwunika",
+      "after": "Deɛ wobɛtimu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.daysOfStability",
+      "before": "masiku okhazika",
+      "after": " nna tim-tumi",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.backQueue",
+      "before": "Bwerera kuwunika",
+      "after": "San kɔ ntimu nhyehyɛeɛ mu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.daysAgo",
+      "before": "Zaka {count} zapitazo",
+      "after": "nna {count} a atwam",
+      "nativeReviewed": false
+    },
+    {
+      "key": "history.goQueue",
+      "before": "Onani kuwunika",
+      "after": "Hwɛ ntimu nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.title",
+      "before": "Kulowa kwachangu",
+      "after": "Akwan ntɛmntɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.open",
+      "before": "Yambani kulowa kwachangu",
+      "after": "Bue akwan ntɛmntɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.memorize",
+      "before": "Kukumbukira",
+      "after": "Kae",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.review",
+      "before": "Wunikani",
+      "after": "Timu",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.explore",
+      "before": "Onani",
+      "after": "Hwehwɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.compare",
+      "before": "Linganizani",
+      "after": "Toto ho",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.semantic",
+      "before": "Kukumbukira kwamtundu",
+      "after": "Nteaseɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.collections",
+      "before": "Zokonda",
+      "after": "Akuo",
+      "nativeReviewed": false
+    },
+    {
+      "key": "dock.search",
+      "before": "Fufuzani",
+      "after": "Hwehwɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settingsTab.data",
+      "before": "Zolemba",
+      "after": "Me nsɛm",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settingsTab.params",
+      "before": "Zokonda",
+      "after": "Nhyehyɛeɛ",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settingsTab.profile",
+      "before": "Profailo",
+      "after": "Profael",
+      "nativeReviewed": false
+    },
+    {
+      "key": "settings.fontSize",
+      "before": "Kukula kwa mawu",
+      "after": "Atwerɛdeɛ kɛseyɛ",
+      "nativeReviewed": false
+    }
+  ]
+}

@@ -19,9 +19,10 @@
 | Dont formes françaises `many` réutilisées | 6 |
 | Corrections contextuelles de valeurs machine déjà intégrées | 69 |
 | Corrections de résidus inter-langues / corruptions (29/11/2026) | 553 |
+| Réécriture twi du socle hérité chichewa/swahili/zoulou (`tw.ts`, 29/11/2026) | 555 |
 | Approbations linguistiques natives enregistrées | **Aucune** |
 
-**Les dictionnaires intégrés sont non approuvés nativement (`nativeReviewed: false`). Zéro manque structurel n’est pas une preuve de qualité linguistique (`worldwideReleaseReady: false`). De plus, ~390 entrées anciennes préexistantes de `tw.ts` (antérieures au lot du 25/11/2026) reposent sur une base chichewa (`ny`) dont seules les 26 corruptions de répétition ont été réparées en twi : la réécriture native complète du socle ancien twi et la revue native des 45 langues restent obligatoires avant publication mondiale.**
+**Les dictionnaires intégrés sont non approuvés nativement (`nativeReviewed: false`). Zéro manque structurel et zéro fuite chichewa/swahili/zoulou dans `tw.ts` ne remplacent pas une preuve de qualité linguistique : la revue humaine native nominative des 45 langues reste obligatoire avant publication mondiale (`worldwideReleaseReady: false`).**
 
 ## Ce qui a été intégré et protégé
 

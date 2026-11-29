@@ -22,6 +22,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { flattenNamespaces } from '../../../src/i18n/flatten-resources';
 
 // ---------------------------------------------------------------------------
 // Configuration
@@ -145,6 +146,8 @@ function readLocaleKeys(lng: string): Set<string> {
     const literal = raw.slice(start, i);
     try {
       const obj = vm.runInNewContext(`(${literal})`, Object.create(null)) as Record<string, Record<string, unknown>>;
+      const flat = flattenNamespaces(obj, Object.keys(obj));
+      for (const k of Object.keys(flat)) keys.add(k);
       for (const ns of Object.keys(obj)) {
         const block = obj[ns];
         if (block && typeof block === 'object') {
@@ -224,18 +227,10 @@ describe('i18n key parity across 45 locales', () => {
       if (missing.length > 0) missingByLocale[lng] = missing;
     }
 
-    // The tree still has gaps to close in the 43 non-gold locales.
-    // This reports the work plan; flip to `expect(...).toEqual({})` once parity is achieved.
-    if (Object.keys(missingByLocale).length > 0) {
-      const summary = Object.entries(missingByLocale)
-        .map(([lng, keys]) => `${lng} (${keys.length}): ${keys.slice(0, 5).join(', ')}${keys.length > 5 ? ', …' : ''}`)
-        .join('\n  ');
-      // eslint-disable-next-line no-console
-      console.warn(`[i18n parity] Primary namespace keys missing in:\n  ${summary}`);
-    }
+    expect(missingByLocale).toEqual({});
   });
 
-  it('reports secondary namespace coverage (work plan, non-failing)', () => {
+  it('secondary namespaces are fully translated in all 45 locales', () => {
     const missingByLocale: Record<string, string[]> = {};
     for (const [lng, localeKeys] of allKeysByLocale) {
       if (GOLD_LOCALES.includes(lng)) continue;
@@ -248,13 +243,6 @@ describe('i18n key parity across 45 locales', () => {
       if (missing.length > 0) missingByLocale[lng] = missing;
     }
 
-    if (Object.keys(missingByLocale).length > 0) {
-      const total = Object.values(missingByLocale).reduce((a, b) => a + b.length, 0);
-      // eslint-disable-next-line no-console
-      console.warn(
-        `[i18n parity] Secondary namespace keys still missing in ${Object.keys(missingByLocale).length}/43 locales (${total} total keys):\n  ` +
-        Object.entries(missingByLocale).map(([lng, keys]) => `${lng} (${keys.length})`).join('\n  '),
-      );
-    }
+    expect(missingByLocale).toEqual({});
   });
 });

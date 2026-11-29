@@ -8,7 +8,7 @@ Parcours inventoriés : **16** — actifs **16**, partiels **0**, absents **0**.
 | Parcours | Routes | Tests | Données | État |
 | --- | --- | --- | --- | --- |
 | Démarrage et onboarding | 8 | `tests/api/navigation-api.test.ts`<br>`tests/design/mobile-navigation-catalog.test.tsx`<br>`tests/design/onboarding-journey.test.tsx`<br>+6 | — | **actif** |
-| Authentification | 3 | `tests/api/navigation-api.test.ts`<br>`tests/design/family-challenge-list.test.tsx`<br>`tests/design/family-reference.test.tsx`<br>+4 | — | **actif** |
+| Authentification | 3 | `tests/api/navigation-api.test.ts`<br>`tests/design/family-challenge-list.test.tsx`<br>`tests/design/family-reference.test.tsx`<br>+5 | — | **actif** |
 | Accueil et navigation | 6 | `tests/api/navigation-api.test.ts`<br>`tests/design/batch-navigation.test.ts`<br>`tests/design/home-reference.test.tsx`<br>+15 | — | **actif** |
 | Explorer la Bible | 5 | `tests/api/navigation-api.test.ts`<br>`tests/design/batch-navigation.test.ts`<br>`tests/design/bible-book-names.test.ts`<br>+41 | présentes | **actif** |
 | Lire un chapitre | 2 | `tests/api/navigation-api.test.ts`<br>`tests/design/app-shells.test.ts`<br>`tests/design/bible-book-names.test.ts`<br>+33 | présentes | **actif** |
