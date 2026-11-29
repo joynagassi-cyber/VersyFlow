@@ -2,30 +2,70 @@ import { goBackSafely } from '@/lib/navigation';
 import { BackgroundControls } from '@/components/ui/BackgroundControls';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { Sun01Icon, Moon01Icon, ComputerIcon, Tick01Icon, StarIcon, PartyPopperIcon } from '@/components/ui/solar-icons';
+import {
+  Sun01Icon,
+  Moon01Icon,
+  ComputerIcon,
+  Tick01Icon,
+  StarIcon,
+  PartyPopperIcon,
+} from '@/components/ui/solar-icons';
 
-function Check({ size = 18, className }: { size?: number; className?: string }) {
-  return <DuoIcon icon={Tick01Icon} size={size} className={className} color="currentColor" />;
+function Check({
+  size = 20,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <DuoIcon
+      icon={Tick01Icon}
+      size={size}
+      className={className}
+      color="currentColor"
+    />
+  );
 }
+import { useShellContext } from '@/shells/shell-context';
 import { IonPage } from '@ionic/react';
 import { Switch } from '@/components/ui/Switch';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft01Icon } from '@/components/ui/solar-icons';
 import { useEffect, useState, type CSSProperties } from 'react';
-import HomeScreen from '../(tabs)/index';
+
 import { useAppearanceStore } from '@/store/appearance-store';
 import { GRADIENTS } from '@/theme/gradients';
 import { DEFAULT_PRESET, PRESET_CATALOG } from '@/theme/preset-catalog';
 import { FIXED_ACCENTS } from '@/theme/fixed-accents';
-import { APPEARANCE_UI_FONTS, APPEARANCE_READING_FONTS, findBibleFont, findUiFont, loadBibleFont } from '@/theme/theme-fonts';
-import { themeLandscapeUrl, themePortraitUrl, themeThumbUrl } from '@/theme/theme-catalog';
+import {
+  APPEARANCE_UI_FONTS,
+  APPEARANCE_READING_FONTS,
+  findBibleFont,
+  findUiFont,
+  loadBibleFont,
+} from '@/theme/theme-fonts';
+import {
+  themeLandscapeUrl,
+  themePortraitUrl,
+  themeThumbUrl,
+} from '@/theme/theme-catalog';
 import { THEME_CATEGORIES } from '@/theme/theme-catalog';
-import { APP_ICONS, APP_ICON_FAMILIES, DEFAULT_APP_ICON_ID, findAppIcon, getAppIconUrl } from '@/theme/app-icons';
+import {
+  APP_ICONS,
+  APP_ICON_FAMILIES,
+  DEFAULT_APP_ICON_ID,
+  findAppIcon,
+  getAppIconUrl,
+} from '@/theme/app-icons';
 import { cn } from '@/lib/utils';
 
 type ThemeMode = 'light' | 'dark' | 'system';
 type AppearanceTab = 'background' | 'colors' | 'icon' | 'text' | 'glass';
-const BACKGROUND_GRADIENTS = GRADIENTS.filter((gradient) => !['sunny-morning', 'malibu-beach', 'true-sunset'].includes(gradient.id));
+const BACKGROUND_GRADIENTS = GRADIENTS.filter(
+  (gradient) =>
+    !['sunny-morning', 'malibu-beach', 'true-sunset'].includes(gradient.id),
+);
 
 const FONT_SIZE_MIN = 14;
 const FONT_SIZE_MAX = 22;
@@ -36,10 +76,23 @@ const LETTER_SPACING_MAX = 0.12;
 const LINE_LENGTH_MIN = 28;
 const LINE_LENGTH_MAX = 80;
 
-function Section({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
+function Section({
+  title,
+  children,
+  action,
+}: {
+  title: string;
+  children: React.ReactNode;
+  action?: React.ReactNode;
+}) {
   return (
-    <section className="g2 appearance-section mb-5 p-4">
-      <div className="appearance-section-heading"><h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-text-muted">{title}</h2>{action}</div>
+    <section className="appearance-section mb-6 border-b border-border px-0 pb-6 pt-2">
+      <div className="appearance-section-heading flex-wrap">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-text-muted">
+          {title}
+        </h2>
+        {action}
+      </div>
       {children}
     </section>
   );
@@ -47,7 +100,15 @@ function Section({ title, children, action }: { title: string; children: React.R
 
 /** Un interrupteur, une implémentation : `ui/Switch` (rôle, cible 40 px,
  *  pouce `--on-primary`). L'écran ne redessine pas la sienne. */
-function Toggle({ on, onChange, label }: { on: boolean; onChange: () => void; label: string }) {
+function Toggle({
+  on,
+  onChange,
+  label,
+}: {
+  on: boolean;
+  onChange: () => void;
+  label: string;
+}) {
   return <Switch checked={on} onCheckedChange={onChange} label={label} />;
 }
 
@@ -82,8 +143,12 @@ function SliderRow({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="appearance-range"
-        style={{ '--range-progress': `${Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100))}%` } as CSSProperties}
+        className="appearance-range !h-12 !my-0 !py-5 bg-clip-content"
+        style={
+          {
+            '--range-progress': `${Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100))}%`,
+          } as CSSProperties
+        }
         aria-label={label}
       />
     </div>
@@ -91,13 +156,35 @@ function SliderRow({
 }
 
 export default function AppearanceScreen() {
+  const { withinShell } = useShellContext();
+  const Frame = withinShell ? 'div' : IonPage;
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<AppearanceTab>('background');
-  const [category, setCategory] = useState('all');
+  const [tab, setTab] = useState<AppearanceTab>('colors');
+  const [themeQuery, setThemeQuery] = useState('');
+  const [allThemes, setAllThemes] = useState(false);
+  const filteredThemes = PRESET_CATALOG.filter((preset) =>
+    preset.label
+      .toLocaleLowerCase()
+      .includes(themeQuery.trim().toLocaleLowerCase()),
+  );
+  const [previewExpanded, setPreviewExpanded] = useState(false);
+  const [category, setCategory] = useState(THEME_CATEGORIES[0].id);
   const themeMode = useAppearanceStore((s) => s.themeMode);
   const colorThemeId = useAppearanceStore((s) => s.colorThemeId);
   const presetId = useAppearanceStore((s) => s.presetId);
+  const selectedPreset = PRESET_CATALOG.find(
+    (preset) => preset.id === (presetId ?? DEFAULT_PRESET),
+  );
+  const visibleThemes =
+    themeQuery || allThemes
+      ? filteredThemes
+      : [
+          ...(selectedPreset ? [selectedPreset] : []),
+          ...filteredThemes.filter(
+            (preset) => preset.id !== selectedPreset?.id,
+          ),
+        ].slice(0, 8);
   const fixedAccentId = useAppearanceStore((s) => s.fixedAccentId);
   const setFixedAccentId = useAppearanceStore((s) => s.setFixedAccentId);
   const setPreset = useAppearanceStore((s) => s.setPreset);
@@ -110,12 +197,16 @@ export default function AppearanceScreen() {
   const appIconId = useAppearanceStore((s) => s.appIconId);
   const setAppIconId = useAppearanceStore((s) => s.setAppIconId);
   const selectedIcon = findAppIcon(appIconId);
-  const selectedIconFamily = APP_ICON_FAMILIES.find((item) => item.id === selectedIcon.family);
+  const selectedIconFamily = APP_ICON_FAMILIES.find(
+    (item) => item.id === selectedIcon.family,
+  );
   const showVerseNumbers = useAppearanceStore((s) => s.showVerseNumbers);
   const focusMode = useAppearanceStore((s) => s.focusMode);
   const reducedTransparency = useAppearanceStore((s) => s.reducedTransparency);
   const highContrast = useAppearanceStore((s) => s.highContrast);
-  const setReducedTransparency = useAppearanceStore((s) => s.setReducedTransparency);
+  const setReducedTransparency = useAppearanceStore(
+    (s) => s.setReducedTransparency,
+  );
   const setHighContrast = useAppearanceStore((s) => s.setHighContrast);
   const bibleVerseLayout = useAppearanceStore((s) => s.bibleVerseLayout);
   const bibleContinuous = useAppearanceStore((s) => s.bibleContinuous);
@@ -133,7 +224,9 @@ export default function AppearanceScreen() {
   const setBibleFontFamily = useAppearanceStore((s) => s.setBibleFontFamily);
   const setBibleFontSize = useAppearanceStore((s) => s.setBibleFontSize);
   const setBibleLineHeight = useAppearanceStore((s) => s.setBibleLineHeight);
-  const setBibleLetterSpacing = useAppearanceStore((s) => s.setBibleLetterSpacing);
+  const setBibleLetterSpacing = useAppearanceStore(
+    (s) => s.setBibleLetterSpacing,
+  );
   const setBibleLineLength = useAppearanceStore((s) => s.setBibleLineLength);
   const resetTextSettings = useAppearanceStore((s) => s.resetTextSettings);
   const [fontLoadFailed, setFontLoadFailed] = useState(false);
@@ -145,438 +238,1084 @@ export default function AppearanceScreen() {
     if (tab !== 'text') return;
     let active = true;
     setFontLoading(true);
-    void Promise.allSettled([...APPEARANCE_READING_FONTS, ...APPEARANCE_UI_FONTS].map((font) => loadBibleFont(font.id))).then((results) => {
+    void Promise.allSettled(
+      [...APPEARANCE_READING_FONTS, ...APPEARANCE_UI_FONTS].map((font) =>
+        loadBibleFont(font.id),
+      ),
+    ).then((results) => {
       if (!active) return;
       setFontLoadFailed(results.some((result) => result.status === 'rejected'));
       setFontLoading(false);
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [tab]);
-  const [previewMode, setPreviewMode] = useState<'light' | 'dark'>(() =>
-    themeMode === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : themeMode,
-  );
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => setPreviewMode(themeMode === 'system' ? (media.matches ? 'dark' : 'light') : themeMode);
-    sync();
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
-  }, [themeMode]);
-  const previewBackground = backgroundType === 'image' && colorThemeId
-    ? `url("${themePortraitUrl(colorThemeId)}")`
-    : backgroundType === 'gradient' ? GRADIENTS.find((g) => g.id === gradientId)?.css ?? 'none' : 'none';
+  const previewBackground =
+    backgroundType === 'image' && colorThemeId
+      ? `url("${themePortraitUrl(colorThemeId)}")`
+      : backgroundType === 'gradient'
+        ? (GRADIENTS.find((g) => g.id === gradientId)?.css ?? 'none')
+        : 'none';
   const tabs: { id: AppearanceTab; label: string }[] = [
+    { id: 'colors', label: t('settingsPolish.style', 'Style') },
     { id: 'background', label: t('appearanceEditor.background', 'Fond') },
-    { id: 'colors', label: t('appearanceEditor.colors', 'Couleurs') },
     { id: 'icon', label: t('settings.appIconTab', 'Icône') },
     { id: 'text', label: t('appearanceEditor.text', 'Texte') },
-    { id: 'glass', label: t('appearanceEditor.glass', 'Glass') },
+    { id: 'glass', label: t('practicePolish.material') },
   ];
 
-  const themeOptions: { value: ThemeMode; label: string; Icon: typeof Sun01Icon }[] = [
-    { value: 'light', label: t('settings.themeLight', 'Clair'), Icon: Sun01Icon },
-    { value: 'dark', label: t('settings.themeDark', 'Sombre'), Icon: Moon01Icon },
-    { value: 'system', label: t('settings.themeSystem', 'Système'), Icon: ComputerIcon },
+  const themeOptions: {
+    value: ThemeMode;
+    label: string;
+    Icon: typeof Sun01Icon;
+  }[] = [
+    {
+      value: 'light',
+      label: t('settings.themeLight', 'Clair'),
+      Icon: Sun01Icon,
+    },
+    {
+      value: 'dark',
+      label: t('settings.themeDark', 'Sombre'),
+      Icon: Moon01Icon,
+    },
+    {
+      value: 'system',
+      label: t('settings.themeSystem', 'Système'),
+      Icon: ComputerIcon,
+    },
   ];
 
   return (
-    <IonPage className="appearance-shell">
-      <header className="appearance-header">
-        <button type="button" onClick={() => goBackSafely(navigate)} aria-label={t('common.back', 'Retour')}><DuoIcon icon={ArrowLeft01Icon} size={24}  className="directional" /></button>
-        <h1 className="toolbar-title">{t('nav.theme', 'Thème et apparence')}</h1>
+    <Frame className="appearance-shell">
+      <header className="appearance-header border-b border-border">
+        <button
+          type="button"
+          onClick={() => goBackSafely(navigate)}
+          className="touch-target !min-h-12 !min-w-12"
+          aria-label={t('common.back', 'Retour')}
+        >
+          <DuoIcon icon={ArrowLeft01Icon} size={24} className="directional" />
+        </button>
+        <h1 className="toolbar-title">
+          {t('nav.theme', 'Thème et apparence')}
+        </h1>
       </header>
-      <div className="app-canvas appearance-page h-full overflow-y-auto p-4 pb-24"><div className="appearance-editor screen-column">
-        <aside className="appearance-preview" data-theme={previewMode}>
-          <div className="appearance-preview-heading"><strong>{t('appearanceEditor.preview', 'Aperçu')}</strong>
-            <div className="appearance-preview-actions" role="group" aria-label={t('appearanceEditor.previewMode', 'Mode de l’aperçu')}>
-              <button type="button" aria-pressed={previewMode === 'light'} onClick={() => setPreviewMode('light')}>{t('settings.light', 'Clair')}</button>
-              <button type="button" aria-pressed={previewMode === 'dark'} onClick={() => setPreviewMode('dark')}>{t('settings.dark', 'Sombre')}</button>
-              <button type="button" className="appearance-apply" onClick={() => setThemeMode(previewMode)}>{t('appearanceEditor.apply', 'Appliquer')}</button>
-            </div>
-          </div>
-          <div className="appearance-preview-window" data-preview-background={backgroundType}>
-            <div className="appearance-preview-image" aria-hidden="true" style={{ backgroundImage: previewBackground }} />
-            <div className="appearance-mini-stage" aria-hidden="true" ref={(node) => node?.setAttribute('inert', '')}><HomeScreen /></div>
-          </div>
-        </aside>
-        <div className="appearance-controls">
-          <nav className="appearance-tabs" aria-label={t('settings.theme', 'Thème')}>
-            {tabs.map((item) => <button type="button" key={item.id} aria-pressed={tab === item.id} onClick={() => setTab(item.id)}>{item.label}</button>)}
-          </nav>
-        {tab === 'colors' && <>
-        <Section title={t('appearanceEditor.accent', 'Accent')} action={<button type="button" className="appearance-reset" onClick={() => setFixedAccentId(null)}>{t('appearanceEditor.reset', 'Réinitialiser')}</button>}>
-          <p className="appearance-hint">{t('appearanceEditor.accentHint', 'Un seul accent pour les boutons, éléments actifs, progrès, interrupteurs et voile.')}</p>
-          <div className="appearance-accent-choices" role="group" aria-label={t('appearanceEditor.accent', 'Accent')}>
-            <button type="button" className="appearance-accent-auto" aria-pressed={fixedAccentId === null} onClick={() => setFixedAccentId(null)}>
-              {t('appearanceEditor.fromImage', 'Depuis l’image')}{fixedAccentId === null && <Check size={18} />}
-            </button>
-            <div className="appearance-accent-swatches">
-              {FIXED_ACCENTS.map((option) => <button type="button" key={option.id} aria-label={option.label} title={option.label} aria-pressed={fixedAccentId === option.id} onClick={() => setFixedAccentId(option.id)}>
-                <span className="appearance-accent-swatch" style={{ backgroundColor: option.color }} />
-                {fixedAccentId === option.id && <Check size={16} />}
-              </button>)}
-            </div>
-          </div>
-          {fixedAccentId === null && backgroundType !== 'image' && <p className="appearance-hint appearance-accent-note">{t('appearanceEditor.imageAccentHint', 'Choisissez une image pour en extraire l’accent ; sinon l’accent du thème reste actif.')}</p>}
-        </Section>
-        <Section title={t('appearanceEditor.accentPreview', 'Aperçu de l’accent')}>
-          <div className="appearance-accent-examples" aria-label={t('appearanceEditor.accentPreview', 'Aperçu de l’accent')}>
-            <span className="appearance-example-button">{t('appearanceEditor.button', 'Bouton')}</span>
-            <span className="appearance-example-active">{t('appearanceEditor.activeTab', 'Onglet actif')}</span>
-            <span className="appearance-example-ring" role="img" aria-label={t('appearanceEditor.progressRing', 'Anneau de progression')} />
-          </div>
-        </Section>
-        <details className="appearance-existing"><summary>{t('appearanceEditor.existingThemes', 'Modes et thèmes existants')}</summary>
-        <Section title={t('settings.themeMode', 'Mode')}>
-          <div className="flex flex-col gap-2">
-            {themeOptions.map(({ value, label, Icon }) => {
-              const active = themeMode === value;
-              return (
-                <button
-                  key={value}
-                  onClick={() => setThemeMode(value)}
-                  aria-pressed={active}
-                  className={cn(
-                    'appearance-mode flex items-center gap-3 rounded-xl p-3 text-start transition',
-                    active && 'is-active',
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'flex h-9 w-9 items-center justify-center rounded-full',
-                      'appearance-mode-icon',
-                    )}
-                  >
-                    <DuoIcon icon={Icon} size={20} />
-                  </span>
-                  <span className="flex-1 text-sm font-medium">
-                    {label}
-                  </span>
-                  {active && <Check size={18} />}
-                </button>
-              );
-            })}
-          </div>
-        </Section>
-
-        {/* ── Plateforme de personnalisation ─────────────────────────────
-            Tout le style de l'app vient d'ici : preset tweakcn (couleurs),
-            fond dégradé (webgradients) ou image (accent extrait de l'image).
-            Aucun style n'est codé en dur dans les écrans. */}
-        <Section title={t('settings.themePreset', 'Thème')}>
-          {/* Aperçus professionnels : chaque carte est une miniature
-              d'écran (en-tête, carte de verset, bouton, onglets) dessinée
-              avec les VRAIS tokens du thème — l'utilisateur voit exactement
-              à quoi l'app ressemblera avant de choisir. */}
-          <div className="grid grid-cols-2 gap-3">
-            {PRESET_CATALOG.map((preset) => {
-              const active = (presetId ?? DEFAULT_PRESET) === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  onClick={() => setPreset(preset.id)}
-                  aria-pressed={active}
-                  className="appearance-preset-choice"
-                >
-                  <span>{preset.label}</span>
-                  {preset.hybrid && <small>{t('settings.hybrid', 'Fusion')}</small>}
-                  {preset.darkOnly && <small>{t('settings.darkOnly', 'Sombre')}</small>}
-                  {active && <Check size={16} /> }
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-2xs leading-relaxed text-text-muted">
-            {t('settings.themePresetHint', 'Thèmes officiels tweakcn — le mode Clair/Sombre ci-dessus choisit la variante de chaque thème.')}
-          </p>
-        </Section>
-        </details>
-        </>}
-        {tab === 'background' && <Section title={t('settings.background', "Fond de l'app")} action={<button type="button" className="appearance-reset" onClick={() => { setBackgroundType('none'); setCategory('all'); }}>{t('appearanceEditor.reset', 'Réinitialiser')}</button>}>
-          <div className="appearance-segment mb-4 flex gap-2">
-            {(
-              [
-                { value: 'none', label: t('settings.bgNone', 'Aucun') },
-                { value: 'gradient', label: t('settings.bgGradient', 'Dégradé') },
-                { value: 'image', label: t('settings.bgImage', 'Image') },
-              ] as const
-            ).map((opt) => (
+      <div className="app-canvas appearance-page h-full overflow-y-auto p-4 pb-24">
+        <div className="appearance-editor screen-column">
+          <aside className="appearance-preview !static !top-0 !border-0 !p-0 md:!sticky">
+            <div className="appearance-preview-heading">
+              <strong>{t('appearanceEditor.preview', 'Aperçu')}</strong>
               <button
-                key={opt.value}
-                onClick={() => opt.value === 'gradient' ? setGradient(GRADIENTS.some((g) => g.id === gradientId) ? gradientId : GRADIENTS[0].id) : setBackgroundType(opt.value)}
-                aria-pressed={backgroundType === opt.value}
-                className="appearance-segment-button"
+                type="button"
+                aria-expanded={previewExpanded}
+                aria-controls="appearance-reading-preview"
+                onClick={() => setPreviewExpanded((value) => !value)}
+                className="touch-target min-h-12 text-sm underline underline-offset-4 md:hidden"
               >
-                {opt.label}
+                {t(
+                  previewExpanded
+                    ? 'settingsPolish.hidePreview'
+                    : 'settingsPolish.showPreview',
+                )}
               </button>
-            ))}
-          </div>
-
-          {backgroundType === 'gradient' && <>
-            {gradientId && !BACKGROUND_GRADIENTS.some((g) => g.id === gradientId) && <p className="appearance-hint">{t('appearanceEditor.currentGradient', 'Dégradé actuel')} : {gradientId.replace(/-/g, ' ')}</p>}
-            <div className="appearance-gradient-grid" role="group" aria-label={t('settings.bgGradient', 'Dégradé')}>
-              {BACKGROUND_GRADIENTS.map((g) => {
-                const active = gradientId === g.id;
-                const gradientName = g.id.replace(/^colorbase-/, '').replace(/-/g, ' ');
-                return (
-                  <button
-                    type="button"
-                    key={g.id}
-                    onClick={() => setGradient(g.id)}
-                    aria-pressed={active}
-                    className="appearance-gradient-option"
-                  >
-                    <span
-                      style={{ backgroundImage: g.css }}
+              <span className="text-xs text-text-secondary" role="status">
+                {t('settingsPolish.liveAppearance')}
+              </span>
+            </div>
+            <div
+              id="appearance-reading-preview"
+              className={cn(
+                'appearance-preview-window !h-auto min-h-64',
+                !previewExpanded && 'hidden md:block',
+              )}
+              data-preview-background={backgroundType}
+            >
+              <div
+                className="appearance-preview-image"
+                aria-hidden="true"
+                style={{ backgroundImage: previewBackground }}
+              />
+              <div
+                className="relative z-10 px-6 py-10"
+                data-appearance-reading-preview
+              >
+                <p className="mb-8 text-xs font-medium uppercase tracking-widest">
+                  {t('settingsPolish.readingPreview')}
+                </p>
+                <p className="mb-4 text-sm">
+                  {t('settingsPolish.previewReference')}
+                </p>
+                <blockquote
+                  className="break-words"
+                  style={{
+                    fontFamily: findBibleFont(bibleFontFamily)?.family,
+                    fontSize: bibleFontSize,
+                    lineHeight: bibleLineHeight,
+                    letterSpacing: `${bibleLetterSpacing}em`,
+                    maxWidth: `${bibleLineLength}ch`,
+                  }}
+                >
+                  {t('settingsPolish.previewVerse')}
+                </blockquote>
+                <div className="mt-8 border-t border-current pt-5 text-sm opacity-75">
+                  {t('settingsPolish.previewHint')}
+                </div>
+              </div>
+            </div>
+          </aside>
+          <div className="appearance-controls [&_button]:min-h-12 [&_summary]:min-h-12 [&_summary]:py-3 [&_summary]:cursor-pointer">
+            <h2 className="mb-3 font-serif text-3xl text-text-primary">
+              {t('practicePolish.appearanceTitle')}
+            </h2>
+            <p className="mb-6 max-w-prose text-base leading-relaxed text-text-secondary">
+              {t('settingsPolish.appearanceIntro')}
+            </p>
+            <Section title={t('settings.themeMode', 'Mode')}>
+              <div className="grid grid-cols-3 gap-2">
+                {themeOptions.map(({ value, label, Icon }) => {
+                  const active = themeMode === value;
+                  return (
+                    <button
+                      key={value}
+                      onClick={() => setThemeMode(value)}
+                      aria-pressed={active}
                       className={cn(
-                        'appearance-gradient',
-                        g.className,
+                        'appearance-mode flex min-h-16 flex-row items-center justify-center gap-2 !rounded-sm p-3 text-center transition',
                         active && 'is-active',
                       )}
                     >
-                      {active && <Check size={20} className="appearance-thumbnail-check" />}
-                    </span>
-                    <span className="appearance-gradient-name">{gradientName}</span>
-                  </button>
-                );
-              })}
-            </div></>}
-
-          {backgroundType === 'image' && (
-            <div className="appearance-image-picker">
-              <p className="appearance-hint">{t('appearanceEditor.calmImages', 'Les images calmes donnent de meilleurs résultats')}</p>
-              <div className="appearance-categories" role="group" aria-label={t('appearanceEditor.categories', 'Catégories')}>
-                <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>{t('appearanceEditor.all', 'Tous')}</button>
-                {THEME_CATEGORIES.map((cat) => <button type="button" key={cat.id} aria-pressed={category === cat.id} onClick={() => setCategory(cat.id)}>{t(`appearanceEditor.cat_${cat.id}`, cat.name)}</button>)}
+                      <span
+                        className={cn(
+                          'flex h-9 w-9 items-center justify-center rounded-full',
+                          'appearance-mode-icon',
+                        )}
+                      >
+                        <DuoIcon icon={Icon} size={20} />
+                      </span>
+                      <span className="flex-1 text-sm font-medium">
+                        {label}
+                      </span>
+                      {active && <Check size={20} />}
+                    </button>
+                  );
+                })}
               </div>
-              <div className="appearance-image-grid">
-                {THEME_CATEGORIES.filter((cat) => category === 'all' || category === cat.id).flatMap((cat) => cat.themes.map((entry) => {
-                  const active = colorThemeId === entry.id;
-                  const available = entry.id !== 'obj-miroir'; // Both original images are absent from the catalog assets.
-                  const title = t(`appearanceEditor.theme_${entry.id}`, entry.name);
-                  return <button type="button" key={entry.id} onClick={() => setColorTheme(entry.id)} aria-pressed={active} disabled={!available} className="appearance-image-option">
-                    <span className={cn('appearance-thumbnail', active && 'is-active')}>
-                      {available ? <picture><source type="image/webp" srcSet={themeThumbUrl(entry.id)} />
-                        <img src={themeLandscapeUrl(entry.id)} alt="" loading="lazy" decoding="async" /></picture> : <span className="appearance-image-unavailable">{t('appearanceEditor.imageUnavailable', 'Image indisponible')}</span>}
-                      {active && <Check size={20} className="appearance-thumbnail-check" />}
-                    </span><span className="appearance-image-title">{title}</span>
-                  </button>;
-                }))}
-              </div>
-            </div>
-          )}
+            </Section>
 
-          {backgroundType === 'none' && (
-            <p className="text-2xs leading-relaxed text-text-muted">
-              {t('settings.bgNoneHint', 'Le fond suit simplement le thème choisi ci-dessus.')}
-            </p>
-          )}
-        </Section>}
-
-        {tab === 'icon' && (
-          <Section
-            title={t('settings.appIconSection', "Icône de l'application")}
-            action={
-              appIconId !== DEFAULT_APP_ICON_ID ? (
-                <button type="button" className="appearance-reset" onClick={() => setAppIconId(DEFAULT_APP_ICON_ID)}>
-                  {t('appearanceEditor.reset', 'Réinitialiser')}
-                </button>
-              ) : undefined
-            }
-          >
-            <div className="mb-4 flex items-center gap-4 rounded-2xl border border-border/60 p-3">
-              <img
-                src={getAppIconUrl(selectedIcon.id)}
-                alt={selectedIcon.name}
-                className="h-16 w-16 shrink-0 rounded-[22%] object-cover shadow-card ring-1 ring-border/70"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="card-title truncate">{selectedIcon.name}</p>
-                <p className="mt-0.5 text-xs text-text-muted">
-                  {selectedIconFamily ? t(selectedIconFamily.labelKey, selectedIconFamily.defaultLabel) : ''}
-                </p>
-                <span
-                  className={cn(
-                    'mt-1.5 inline-flex items-center gap-1 rounded-full bg-surface-tint px-2.5 py-0.5 text-2xs font-semibold',
-                    selectedIcon.tier === 'premium' ? 'text-warning' : 'text-primary',
-                  )}
+            <nav
+              className="appearance-tabs !flex-wrap"
+              aria-label={t('settings.theme', 'Thème')}
+            >
+              {tabs.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  aria-pressed={tab === item.id}
+                  onClick={() => setTab(item.id)}
                 >
-                  {selectedIcon.tier === 'premium' && <DuoIcon icon={StarIcon} size={16} color="currentColor" />}
-                  {selectedIcon.tier === 'seasonal' && <DuoIcon icon={PartyPopperIcon} size={16} color="currentColor" />}
-                  {selectedIcon.tier === 'free' && t('settings.appIconFree', 'Par défaut')}
-                  {selectedIcon.tier === 'seasonal' && t('settings.appIconSeasonal', 'Édition saisonnière offerte')}
-                  {selectedIcon.tier === 'premium' && t('settings.appIconPremium', 'Collection')}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-5">
-              {APP_ICON_FAMILIES.map((family) => {
-                const familyIcons = APP_ICONS.filter((item) => item.family === family.id);
-                if (familyIcons.length === 0) return null;
-                return (
-                  <div key={family.id}>
-                    <p className="mb-2.5 text-2xs font-bold uppercase tracking-wider text-text-muted">
-                      {t(family.labelKey, family.defaultLabel)}
-                    </p>
-                    <div className="grid grid-cols-4 gap-4 sm:gap-5">
-                      {familyIcons.map((icon) => {
-                        const active = selectedIcon.id === icon.id;
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+            {tab === 'colors' && (
+              <>
+                <div className="appearance-existing">
+                  <Section title={t('practicePolish.palettes')}>
+                    <label className="mb-4 block text-sm text-text-secondary">
+                      <span className="mb-2 block">
+                        {t('practicePolish.searchThemes')}
+                      </span>
+                      <input
+                        type="search"
+                        value={themeQuery}
+                        onChange={(event) => setThemeQuery(event.target.value)}
+                        className="min-h-12 w-full rounded-sm border border-border bg-background px-3 text-text-primary"
+                      />
+                    </label>
+                    <div className="grid grid-cols-2 gap-3">
+                      {visibleThemes.map((preset) => {
+                        const active =
+                          backgroundType === 'none' &&
+                          !fixedAccentId &&
+                          (presetId ?? DEFAULT_PRESET) === preset.id;
                         return (
                           <button
-                            key={icon.id}
-                            type="button"
-                            onClick={() => setAppIconId(icon.id)}
+                            key={preset.id}
+                            onClick={() => setPreset(preset.id)}
                             aria-pressed={active}
-                            aria-label={icon.name}
-                            title={icon.name}
-                            className="group relative mx-auto aspect-square w-full max-w-[82px] transition-transform active:scale-95"
+                            className="appearance-preset-choice"
                           >
-                            <div
-                              className={cn(
-                                'relative h-full w-full overflow-hidden rounded-[22%] shadow-card ring-1 transition',
-                                active ? 'ring-2 ring-primary' : 'ring-border/60 group-hover:ring-primary/50',
-                              )}
+                            <span
+                              className="appearance-palette"
+                              aria-hidden="true"
                             >
-                              <img src={getAppIconUrl(icon.id)} alt={icon.name} loading="lazy" className="h-full w-full object-cover" />
-                              {icon.tier === 'premium' && (
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute bottom-0 end-0 flex h-5 w-6 items-center justify-center rounded-tl-lg bg-warning text-on-primary shadow-sm"
-                                >
-                                  <DuoIcon icon={StarIcon} size={16} color="currentColor" />
-                                </span>
+                              {[preset.swatch, preset.muted, preset.accent].map(
+                                (color, index) => (
+                                  <i
+                                    key={index}
+                                    style={{ backgroundColor: color }}
+                                  />
+                                ),
                               )}
-                            </div>
-                            {active && (
-                              <span
-                                aria-hidden="true"
-                                className="absolute -end-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-on-primary shadow-card ring-2 ring-surface"
-                              >
-                                <Check size={12} />
-                              </span>
+                            </span>
+                            <span>{preset.label}</span>
+                            {preset.hybrid && (
+                              <small>{t('settings.hybrid', 'Fusion')}</small>
                             )}
+                            {preset.darkOnly && (
+                              <small>{t('settings.darkOnly', 'Sombre')}</small>
+                            )}
+                            {active && <Check size={16} />}
                           </button>
                         );
                       })}
                     </div>
+                    {!visibleThemes.length && (
+                      <p className="py-4 text-sm text-text-secondary">
+                        {t('practicePolish.noThemes')}
+                      </p>
+                    )}
+                    {!themeQuery && (
+                      <button
+                        type="button"
+                        className="mt-4 min-h-12 text-sm text-text-primary underline underline-offset-4"
+                        aria-expanded={allThemes}
+                        onClick={() => setAllThemes((value) => !value)}
+                      >
+                        {t(
+                          allThemes
+                            ? 'practicePolish.lessThemes'
+                            : 'practicePolish.allThemes',
+                          { count: PRESET_CATALOG.length },
+                        )}
+                      </button>
+                    )}
+                    <p className="mt-3 text-2xs leading-relaxed text-text-muted">
+                      {t(
+                        'settings.themePresetHint',
+                        'Thèmes officiels tweakcn — le mode Clair/Sombre ci-dessus choisit la variante de chaque thème.',
+                      )}
+                    </p>
+                  </Section>
+                </div>
+                <Section
+                  title={t('appearanceEditor.accent', 'Accent')}
+                  action={
+                    <button
+                      type="button"
+                      className="appearance-reset"
+                      onClick={() => setFixedAccentId(null)}
+                    >
+                      {t('appearanceEditor.reset', 'Réinitialiser')}
+                    </button>
+                  }
+                >
+                  <p className="appearance-hint">
+                    {t(
+                      'appearanceEditor.accentHint',
+                      'Un seul accent pour les boutons, éléments actifs, progrès, interrupteurs et voile.',
+                    )}
+                  </p>
+                  <div
+                    className="appearance-accent-choices"
+                    role="group"
+                    aria-label={t('appearanceEditor.accent', 'Accent')}
+                  >
+                    <button
+                      type="button"
+                      className="appearance-accent-auto"
+                      aria-pressed={fixedAccentId === null}
+                      onClick={() => setFixedAccentId(null)}
+                    >
+                      {t('settingsPolish.automaticAccent')}
+                      {fixedAccentId === null && <Check size={20} />}
+                    </button>
+                    <div className="appearance-accent-swatches">
+                      {FIXED_ACCENTS.map((option) => (
+                        <button
+                          type="button"
+                          key={option.id}
+                          aria-label={option.label}
+                          title={option.label}
+                          aria-pressed={fixedAccentId === option.id}
+                          onClick={() => setFixedAccentId(option.id)}
+                        >
+                          <span
+                            className="appearance-accent-swatch"
+                            style={{ backgroundColor: option.color }}
+                          />
+                          {fixedAccentId === option.id && <Check size={16} />}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                );
-              })}
-            </div>
-            <p className="mt-4 text-2xs leading-relaxed text-text-muted">
-              {t(
-                'settings.appIconHint',
-                "Sur mobile, modifie l'icône de l'écran d'accueil. Sur navigateur et bureau, met à jour l'icône d'onglet et la marque de l'application.",
-              )}
-            </p>
-          </Section>
-        )}
+                  {fixedAccentId === null && backgroundType !== 'image' && (
+                    <p className="appearance-hint appearance-accent-note">
+                      {t(
+                        'appearanceEditor.imageAccentHint',
+                        'Choisissez une image pour en extraire l’accent ; sinon l’accent du thème reste actif.',
+                      )}
+                    </p>
+                  )}
+                </Section>
+                <Section
+                  title={t(
+                    'appearanceEditor.accentPreview',
+                    'Aperçu de l’accent',
+                  )}
+                >
+                  <div
+                    className="appearance-accent-examples"
+                    aria-label={t(
+                      'appearanceEditor.accentPreview',
+                      'Aperçu de l’accent',
+                    )}
+                  >
+                    <span className="appearance-example-button">
+                      {t('appearanceEditor.button', 'Bouton')}
+                    </span>
+                    <span className="appearance-example-active">
+                      {t('appearanceEditor.activeTab', 'Onglet actif')}
+                    </span>
+                    <span
+                      className="appearance-example-ring"
+                      role="img"
+                      aria-label={t(
+                        'appearanceEditor.progressRing',
+                        'Anneau de progression',
+                      )}
+                    />
+                  </div>
+                </Section>
+              </>
+            )}
+            {tab === 'background' && (
+              <Section
+                title={t('settings.background', "Fond de l'app")}
+                action={
+                  <button
+                    type="button"
+                    className="appearance-reset"
+                    onClick={() => {
+                      setBackgroundType('none');
+                      setCategory('all');
+                    }}
+                  >
+                    {t('appearanceEditor.reset', 'Réinitialiser')}
+                  </button>
+                }
+              >
+                <div className="appearance-segment mb-4 flex gap-2">
+                  {(
+                    [
+                      { value: 'none', label: t('settings.bgNone', 'Aucun') },
+                      {
+                        value: 'gradient',
+                        label: t('settings.bgGradient', 'Dégradé'),
+                      },
+                      { value: 'image', label: t('settings.bgImage', 'Image') },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.value}
+                      onClick={() =>
+                        opt.value === 'gradient'
+                          ? setGradient(
+                              GRADIENTS.some((g) => g.id === gradientId)
+                                ? gradientId
+                                : GRADIENTS[0].id,
+                            )
+                          : setBackgroundType(opt.value)
+                      }
+                      aria-pressed={backgroundType === opt.value}
+                      className="appearance-segment-button"
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
 
-        {tab === 'glass' && (
-          <Section title={t('appearanceEditor.glass', 'Glass')}>
-            <p className="appearance-hint">{t('appearanceEditor.glassHint', 'Réglez le flou, la transparence et le voile. L’aperçu utilise les surfaces de l’accueil.')}</p>
-            {(backgroundType !== 'image' || !colorThemeId) && <p className="appearance-glass-note" role="status">{t('appearanceEditor.glassNeedsImage', 'Ces réglages sont enregistrés et s’appliqueront lorsque vous choisirez une image de fond.')}</p>}
-            <BackgroundControls showPreview={false} />
-          </Section>
-        )}
+                {backgroundType === 'gradient' && (
+                  <>
+                    {gradientId &&
+                      !BACKGROUND_GRADIENTS.some(
+                        (g) => g.id === gradientId,
+                      ) && (
+                        <p className="appearance-hint">
+                          {t(
+                            'appearanceEditor.currentGradient',
+                            'Dégradé actuel',
+                          )}{' '}
+                          : {gradientId.replace(/-/g, ' ')}
+                        </p>
+                      )}
+                    <div
+                      className="appearance-gradient-grid"
+                      role="group"
+                      aria-label={t('settings.bgGradient', 'Dégradé')}
+                    >
+                      {BACKGROUND_GRADIENTS.map((g) => {
+                        const active = gradientId === g.id;
+                        const gradientName = g.id
+                          .replace(/^colorbase-/, '')
+                          .replace(/-/g, ' ');
+                        return (
+                          <button
+                            type="button"
+                            key={g.id}
+                            onClick={() => setGradient(g.id)}
+                            aria-pressed={active}
+                            className="appearance-gradient-option"
+                          >
+                            <span
+                              style={{ backgroundImage: g.css }}
+                              className={cn(
+                                'appearance-gradient',
+                                g.className,
+                                active && 'is-active',
+                              )}
+                            >
+                              {active && (
+                                <Check
+                                  size={20}
+                                  className="appearance-thumbnail-check"
+                                />
+                              )}
+                            </span>
+                            <span className="appearance-gradient-name">
+                              {gradientName}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
 
-        {tab === 'text' && <>
-        <Section title={t('settings.uiFont', "Police de l'interface")} action={<button type="button" className="appearance-reset" onClick={resetTextSettings}>{t('appearanceEditor.resetText', 'Réinitialiser le texte')}</button>}>
-          <p className="appearance-hint">{t('appearanceEditor.uiFontHint', 'Choisissez la police des éléments de l’interface.')}</p>
-          {!APPEARANCE_UI_FONTS.some((font) => font.id === uiFontId) && <p className="appearance-font-legacy">{t('appearanceEditor.currentFont', 'Police actuelle : {{font}}', { font: findUiFont(uiFontId).label })}</p>}
-          <div className="appearance-font-grid" role="group" aria-label={t('settings.uiFont', "Police de l'interface")}>
-            {APPEARANCE_UI_FONTS.map((font) => <button type="button" key={font.id} onClick={() => setUiFontId(font.id)} aria-pressed={uiFontId === font.id} className="appearance-choice appearance-font-card" aria-label={font.id === 'system' ? t('appearanceEditor.themeFont', 'Police du thème') : font.label}>
-              <span aria-hidden="true" className="appearance-font-sample" style={{ fontFamily: font.family || 'var(--theme-font-sans, var(--font-sans))' }}><strong>Ag</strong><span>{t('appearanceEditor.psalmText', "L’Éternel est mon berger : je ne manquerai de rien.")}</span></span>
-              <span className="appearance-font-name">{font.id === 'system' ? t('appearanceEditor.themeFont', 'Police du thème') : font.label}</span>
-              <span className="appearance-font-caption">{t('appearanceEditor.psalmRef', 'Psaume 23:1 · Louis Segond')}</span>
-            </button>)}
-          </div>
-        </Section>
-        <Section title={t('settings.reading', 'Lecture')}>
-          <div className="reading-preferences">
-            <fieldset><legend>{t('bible.verseLayout', 'Présentation des versets')}</legend>
-              <div className="reading-preferences-options">
-                <button type="button" aria-pressed={bibleVerseLayout === 'flow'} onClick={() => setBibleVerseLayout('flow')}>{t('bible.verseFlow', 'Texte ensemble')}</button>
-                <button type="button" aria-pressed={bibleVerseLayout === 'blocks'} onClick={() => setBibleVerseLayout('blocks')}>{t('bible.verseBlocks', 'Versets en blocs')}</button>
-              </div>
-            </fieldset>
-            <fieldset><legend>{t('bible.readingMode', 'Défilement des chapitres')}</legend>
-              <div className="reading-preferences-options">
-                <button type="button" aria-pressed={bibleContinuous} onClick={() => setBibleContinuous(true)}>{t('bible.continuousMode', 'Lecture continue')}</button>
-                <button type="button" aria-pressed={!bibleContinuous} onClick={() => setBibleContinuous(false)}>{t('bible.chapterMode', 'Chapitre par chapitre')}</button>
-              </div>
-            </fieldset>
-          </div>
-          <p className="appearance-hint">{t('appearanceEditor.readingFontHint', 'Choisissez la police des passages bibliques.')}</p>
-          {fontLoading && (
-            <p role="status" className="appearance-font-legacy">
-              {t('appearanceEditor.fontsLoading', 'Chargement des polices…')}
-            </p>
-          )}
-          {fontLoadFailed && <p role="status" className="appearance-font-legacy">{t('appearanceEditor.fontLoadError', 'Certaines polices ne sont pas disponibles ; une police de secours est affichée.')}</p>}
-          {!APPEARANCE_READING_FONTS.some((font) => font.id === bibleFontFamily) && <p className="appearance-font-legacy">{t('appearanceEditor.currentFont', 'Police actuelle : {{font}}', { font: findBibleFont(bibleFontFamily).label })}</p>}
-          <div className="appearance-font-grid" role="group" aria-label={t('settings.reading', 'Lecture')}>
-            {APPEARANCE_READING_FONTS.map((font) => <button type="button" key={font.id} onClick={() => setBibleFontFamily(font.id)} aria-pressed={bibleFontFamily === font.id} className="appearance-choice appearance-font-card" aria-label={font.label}>
-              <span aria-hidden="true" className="appearance-font-sample" style={{ fontFamily: font.family }}><strong>Ag</strong><span>{t('appearanceEditor.psalmText', "L’Éternel est mon berger : je ne manquerai de rien.")}</span></span>
-              <span className="appearance-font-name">{font.label}</span>
-              <span className="appearance-font-caption">{t('appearanceEditor.psalmRef', 'Psaume 23:1 · Louis Segond')}</span>
-            </button>)}
-          </div>
-          <div className="appearance-reading-controls">
-            <SliderRow label={t('settings.reading.size', 'Taille')} value={bibleFontSize} display={`${bibleFontSize} px`} min={FONT_SIZE_MIN} max={FONT_SIZE_MAX} step={1} onChange={setBibleFontSize} />
-            {bibleFontSize > FONT_SIZE_MAX && <p className="appearance-font-legacy">{t('appearanceEditor.legacySize', 'Votre taille enregistrée est conservée ; le curseur propose 14 à 22 px.')}</p>}
-            <SliderRow label={t('settings.reading.lineHeight', 'Interlignage')} value={bibleLineHeight} display={bibleLineHeight.toFixed(2)} min={LINE_HEIGHT_MIN} max={LINE_HEIGHT_MAX} step={0.05} onChange={setBibleLineHeight} />
-            <SliderRow label={t('settings.reading.letterSpacing', 'Espacement des lettres')} value={bibleLetterSpacing} display={`${bibleLetterSpacing.toFixed(3)} em`} min={LETTER_SPACING_MIN} max={LETTER_SPACING_MAX} step={0.005} onChange={setBibleLetterSpacing} />
-            <SliderRow label={t('settings.reading.lineLength', 'Largeur de colonne')} value={bibleLineLength} display={`${bibleLineLength} em`} min={LINE_LENGTH_MIN} max={LINE_LENGTH_MAX} step={1} onChange={setBibleLineLength} />
-          </div>
-          <div className="appearance-reading-preview">
-            <span className="appearance-font-caption">{t('appearanceEditor.liveReading', 'Aperçu de lecture')} · {t('appearanceEditor.psalmRef', 'Psaume 23:1 · Louis Segond')}</span>
-            <p style={{ fontFamily: findBibleFont(bibleFontFamily).family, fontSize: `${bibleFontSize}px`, lineHeight: bibleLineHeight, letterSpacing: `${bibleLetterSpacing}em`, maxWidth: `${bibleLineLength}em` }}>{t('appearanceEditor.psalmText', "L’Éternel est mon berger : je ne manquerai de rien.")}</p>
-          </div>
-        </Section>
-        </>}
-        {tab === 'glass' && <Section title={t('settings.display', 'Affichage')}>
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-text-primary">
-                {t('settings.verseNumbers', 'Numéros de versets')}
-              </span>
-              <Toggle label={t('settings.verseNumbers', 'Numéros de versets')} on={showVerseNumbers} onChange={toggleVerseNumbers} />
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-text-primary">
-                {t('settings.focusMode', 'Mode concentration')}
-              </span>
-              <Toggle label={t('settings.focusMode', 'Mode concentration')} on={focusMode} onChange={() => setFocusMode(!focusMode)} />
-            </div>
+                {backgroundType === 'image' && (
+                  <div className="appearance-image-picker">
+                    <p className="appearance-hint">
+                      {t(
+                        'appearanceEditor.calmImages',
+                        'Les images calmes donnent de meilleurs résultats',
+                      )}
+                    </p>
+                    <div
+                      className="appearance-categories"
+                      role="group"
+                      aria-label={t(
+                        'appearanceEditor.categories',
+                        'Catégories',
+                      )}
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={category === 'all'}
+                        onClick={() => setCategory('all')}
+                      >
+                        {t('appearanceEditor.all', 'Tous')}
+                      </button>
+                      {THEME_CATEGORIES.map((cat) => (
+                        <button
+                          type="button"
+                          key={cat.id}
+                          aria-pressed={category === cat.id}
+                          onClick={() => setCategory(cat.id)}
+                        >
+                          {t(`appearanceEditor.cat_${cat.id}`, cat.name)}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="appearance-image-grid">
+                      {THEME_CATEGORIES.filter(
+                        (cat) => category === 'all' || category === cat.id,
+                      ).flatMap((cat) =>
+                        cat.themes.map((entry) => {
+                          const active = colorThemeId === entry.id;
+                          const available = entry.id !== 'obj-miroir'; // Both original images are absent from the catalog assets.
+                          const title = t(
+                            `appearanceEditor.theme_${entry.id}`,
+                            entry.name,
+                          );
+                          return (
+                            <button
+                              type="button"
+                              key={entry.id}
+                              onClick={() => setColorTheme(entry.id)}
+                              aria-pressed={active}
+                              disabled={!available}
+                              className="appearance-image-option"
+                            >
+                              <span
+                                className={cn(
+                                  'appearance-thumbnail',
+                                  active && 'is-active',
+                                )}
+                              >
+                                {available ? (
+                                  <picture>
+                                    <source
+                                      type="image/webp"
+                                      srcSet={themeThumbUrl(entry.id)}
+                                    />
+                                    <img
+                                      src={themeLandscapeUrl(entry.id)}
+                                      alt=""
+                                      loading="lazy"
+                                      decoding="async"
+                                    />
+                                  </picture>
+                                ) : (
+                                  <span className="appearance-image-unavailable">
+                                    {t(
+                                      'appearanceEditor.imageUnavailable',
+                                      'Image indisponible',
+                                    )}
+                                  </span>
+                                )}
+                                {active && (
+                                  <Check
+                                    size={20}
+                                    className="appearance-thumbnail-check"
+                                  />
+                                )}
+                              </span>
+                              <span className="appearance-image-title">
+                                {title}
+                              </span>
+                            </button>
+                          );
+                        }),
+                      )}
+                    </div>
+                  </div>
+                )}
 
-            <div className="flex items-center justify-between gap-3 py-2">
-              <span className="flex-1 text-sm font-medium text-text-primary">
-                {t('settings.reducedTransparency', 'Réduire la transparence')}
-                <span className="mt-0.5 block text-xs font-normal text-text-muted">
-                  {t('settings.reducedTransparencyHint', 'Surfaces opaques, sans effet Glass.')}
-                </span>
-              </span>
-              <Toggle
-                label={t('settings.reducedTransparency', 'Réduire la transparence')}
-                on={reducedTransparency}
-                onChange={() => setReducedTransparency(!reducedTransparency)}
-              />
-            </div>
+                {backgroundType === 'none' && (
+                  <p className="text-2xs leading-relaxed text-text-muted">
+                    {t(
+                      'settings.bgNoneHint',
+                      'Le fond suit simplement le thème choisi ci-dessus.',
+                    )}
+                  </p>
+                )}
+              </Section>
+            )}
 
-            <div className="flex items-center justify-between gap-3 py-2">
-              <span className="flex-1 text-sm font-medium text-text-primary">
-                {t('settings.highContrast', 'Contraste élevé')}
-                <span className="mt-0.5 block text-xs font-normal text-text-muted">
-                  {t('settings.highContrastHint', 'Contours renforcés, fond décoratif atténué.')}
-                </span>
-              </span>
-              <Toggle label={t('settings.highContrast', 'Contraste élevé')} on={highContrast} onChange={() => setHighContrast(!highContrast)} />
-            </div>
+            {tab === 'icon' && (
+              <Section
+                title={t('settings.appIconSection', "Icône de l'application")}
+                action={
+                  appIconId !== DEFAULT_APP_ICON_ID ? (
+                    <button
+                      type="button"
+                      className="appearance-reset"
+                      onClick={() => setAppIconId(DEFAULT_APP_ICON_ID)}
+                    >
+                      {t('appearanceEditor.reset', 'Réinitialiser')}
+                    </button>
+                  ) : undefined
+                }
+              >
+                <div className="mb-4 flex items-center gap-4 rounded-2xl border border-border/60 p-3">
+                  <img
+                    src={getAppIconUrl(selectedIcon.id)}
+                    alt={selectedIcon.name}
+                    className="h-16 w-16 shrink-0 rounded-[22%] object-cover shadow-card ring-1 ring-border/70"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="card-title truncate">{selectedIcon.name}</p>
+                    <p className="mt-0.5 text-xs text-text-muted">
+                      {selectedIconFamily
+                        ? t(
+                            selectedIconFamily.labelKey,
+                            selectedIconFamily.defaultLabel,
+                          )
+                        : ''}
+                    </p>
+                    <span
+                      className={cn(
+                        'mt-1.5 inline-flex items-center gap-1 rounded-full bg-surface-tint px-2.5 py-0.5 text-2xs font-semibold',
+                        selectedIcon.tier === 'premium'
+                          ? 'text-warning'
+                          : 'text-primary',
+                      )}
+                    >
+                      {selectedIcon.tier === 'premium' && (
+                        <DuoIcon
+                          icon={StarIcon}
+                          size={16}
+                          color="currentColor"
+                        />
+                      )}
+                      {selectedIcon.tier === 'seasonal' && (
+                        <DuoIcon
+                          icon={PartyPopperIcon}
+                          size={16}
+                          color="currentColor"
+                        />
+                      )}
+                      {selectedIcon.tier === 'free' &&
+                        t('settings.appIconFree', 'Par défaut')}
+                      {selectedIcon.tier === 'seasonal' &&
+                        t(
+                          'settings.appIconSeasonal',
+                          'Édition saisonnière offerte',
+                        )}
+                      {selectedIcon.tier === 'premium' &&
+                        t('settings.appIconPremium', 'Collection')}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-5">
+                  {APP_ICON_FAMILIES.map((family) => {
+                    const familyIcons = APP_ICONS.filter(
+                      (item) => item.family === family.id,
+                    );
+                    if (familyIcons.length === 0) return null;
+                    return (
+                      <div key={family.id}>
+                        <p className="mb-2.5 text-2xs font-bold uppercase tracking-wider text-text-muted">
+                          {t(family.labelKey, family.defaultLabel)}
+                        </p>
+                        <div className="grid grid-cols-4 gap-4 sm:gap-5">
+                          {familyIcons.map((icon) => {
+                            const active = selectedIcon.id === icon.id;
+                            return (
+                              <button
+                                key={icon.id}
+                                type="button"
+                                onClick={() => setAppIconId(icon.id)}
+                                aria-pressed={active}
+                                aria-label={icon.name}
+                                title={icon.name}
+                                className="group relative mx-auto aspect-square w-full max-w-[82px] transition-transform active:scale-95"
+                              >
+                                <div
+                                  className={cn(
+                                    'relative h-full w-full overflow-hidden rounded-[22%] shadow-card ring-1 transition',
+                                    active
+                                      ? 'ring-2 ring-primary'
+                                      : 'ring-border/60 group-hover:ring-primary/50',
+                                  )}
+                                >
+                                  <img
+                                    src={getAppIconUrl(icon.id)}
+                                    alt={icon.name}
+                                    loading="lazy"
+                                    className="h-full w-full object-cover"
+                                  />
+                                  {icon.tier === 'premium' && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="absolute bottom-0 end-0 flex h-5 w-6 items-center justify-center rounded-tl-lg bg-warning text-on-primary shadow-sm"
+                                    >
+                                      <DuoIcon
+                                        icon={StarIcon}
+                                        size={16}
+                                        color="currentColor"
+                                      />
+                                    </span>
+                                  )}
+                                </div>
+                                {active && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -end-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-on-primary shadow-card ring-2 ring-surface"
+                                  >
+                                    <Check size={12} />
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="mt-4 text-2xs leading-relaxed text-text-muted">
+                  {t(
+                    'settings.appIconHint',
+                    "Sur mobile, modifie l'icône de l'écran d'accueil. Sur navigateur et bureau, met à jour l'icône d'onglet et la marque de l'application.",
+                  )}
+                </p>
+              </Section>
+            )}
+
+            {tab === 'glass' && (
+              <Section title={t('appearanceEditor.glass', 'Glass')}>
+                <p className="appearance-hint">
+                  {t(
+                    'appearanceEditor.glassHint',
+                    'Réglez le flou, la transparence et le voile. L’aperçu utilise les surfaces de l’accueil.',
+                  )}
+                </p>
+                {(backgroundType !== 'image' || !colorThemeId) && (
+                  <p className="appearance-glass-note" role="status">
+                    {t(
+                      'appearanceEditor.glassNeedsImage',
+                      'Ces réglages sont enregistrés et s’appliqueront lorsque vous choisirez une image de fond.',
+                    )}
+                  </p>
+                )}
+                <BackgroundControls showPreview={false} />
+              </Section>
+            )}
+
+            {tab === 'text' && (
+              <>
+                <Section
+                  title={t('settings.uiFont', "Police de l'interface")}
+                  action={
+                    <button
+                      type="button"
+                      className="appearance-reset"
+                      onClick={resetTextSettings}
+                    >
+                      {t(
+                        'appearanceEditor.resetText',
+                        'Réinitialiser le texte',
+                      )}
+                    </button>
+                  }
+                >
+                  <p className="appearance-hint">
+                    {t(
+                      'appearanceEditor.uiFontHint',
+                      'Choisissez la police des éléments de l’interface.',
+                    )}
+                  </p>
+                  {!APPEARANCE_UI_FONTS.some(
+                    (font) => font.id === uiFontId,
+                  ) && (
+                    <p className="appearance-font-legacy">
+                      {t(
+                        'appearanceEditor.currentFont',
+                        'Police actuelle : {{font}}',
+                        { font: findUiFont(uiFontId).label },
+                      )}
+                    </p>
+                  )}
+                  <div
+                    className="appearance-font-grid"
+                    role="group"
+                    aria-label={t('settings.uiFont', "Police de l'interface")}
+                  >
+                    {APPEARANCE_UI_FONTS.map((font) => (
+                      <button
+                        type="button"
+                        key={font.id}
+                        onClick={() => setUiFontId(font.id)}
+                        aria-pressed={uiFontId === font.id}
+                        className="appearance-choice appearance-font-card"
+                        aria-label={
+                          font.id === 'system'
+                            ? t('appearanceEditor.themeFont', 'Police du thème')
+                            : font.label
+                        }
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="appearance-font-sample"
+                          style={{
+                            fontFamily:
+                              font.family ||
+                              'var(--theme-font-sans, var(--font-sans))',
+                          }}
+                        >
+                          <strong>Ag</strong>
+                          <span>
+                            {t(
+                              'appearanceEditor.psalmText',
+                              'L’Éternel est mon berger : je ne manquerai de rien.',
+                            )}
+                          </span>
+                        </span>
+                        <span className="appearance-font-name">
+                          {font.id === 'system'
+                            ? t('appearanceEditor.themeFont', 'Police du thème')
+                            : font.label}
+                        </span>
+                        <span className="appearance-font-caption">
+                          {t(
+                            'appearanceEditor.psalmRef',
+                            'Psaume 23:1 · Louis Segond',
+                          )}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </Section>
+                <Section title={t('settings.reading', 'Lecture')}>
+                  <div className="reading-preferences">
+                    <fieldset>
+                      <legend>
+                        {t('bible.verseLayout', 'Présentation des versets')}
+                      </legend>
+                      <div className="reading-preferences-options">
+                        <button
+                          type="button"
+                          aria-pressed={bibleVerseLayout === 'flow'}
+                          onClick={() => setBibleVerseLayout('flow')}
+                        >
+                          {t('bible.verseFlow', 'Texte ensemble')}
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={bibleVerseLayout === 'blocks'}
+                          onClick={() => setBibleVerseLayout('blocks')}
+                        >
+                          {t('bible.verseBlocks', 'Versets en blocs')}
+                        </button>
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend>
+                        {t('bible.readingMode', 'Défilement des chapitres')}
+                      </legend>
+                      <div className="reading-preferences-options">
+                        <button
+                          type="button"
+                          aria-pressed={bibleContinuous}
+                          onClick={() => setBibleContinuous(true)}
+                        >
+                          {t('bible.continuousMode', 'Lecture continue')}
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={!bibleContinuous}
+                          onClick={() => setBibleContinuous(false)}
+                        >
+                          {t('bible.chapterMode', 'Chapitre par chapitre')}
+                        </button>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <p className="appearance-hint">
+                    {t(
+                      'appearanceEditor.readingFontHint',
+                      'Choisissez la police des passages bibliques.',
+                    )}
+                  </p>
+                  {fontLoading && (
+                    <p role="status" className="appearance-font-legacy">
+                      {t(
+                        'appearanceEditor.fontsLoading',
+                        'Chargement des polices…',
+                      )}
+                    </p>
+                  )}
+                  {fontLoadFailed && (
+                    <p role="status" className="appearance-font-legacy">
+                      {t(
+                        'appearanceEditor.fontLoadError',
+                        'Certaines polices ne sont pas disponibles ; une police de secours est affichée.',
+                      )}
+                    </p>
+                  )}
+                  {!APPEARANCE_READING_FONTS.some(
+                    (font) => font.id === bibleFontFamily,
+                  ) && (
+                    <p className="appearance-font-legacy">
+                      {t(
+                        'appearanceEditor.currentFont',
+                        'Police actuelle : {{font}}',
+                        { font: findBibleFont(bibleFontFamily).label },
+                      )}
+                    </p>
+                  )}
+                  <div
+                    className="appearance-font-grid"
+                    role="group"
+                    aria-label={t('settings.reading', 'Lecture')}
+                  >
+                    {APPEARANCE_READING_FONTS.map((font) => (
+                      <button
+                        type="button"
+                        key={font.id}
+                        onClick={() => setBibleFontFamily(font.id)}
+                        aria-pressed={bibleFontFamily === font.id}
+                        className="appearance-choice appearance-font-card"
+                        aria-label={font.label}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="appearance-font-sample"
+                          style={{ fontFamily: font.family }}
+                        >
+                          <strong>Ag</strong>
+                          <span>
+                            {t(
+                              'appearanceEditor.psalmText',
+                              'L’Éternel est mon berger : je ne manquerai de rien.',
+                            )}
+                          </span>
+                        </span>
+                        <span className="appearance-font-name">
+                          {font.label}
+                        </span>
+                        <span className="appearance-font-caption">
+                          {t(
+                            'appearanceEditor.psalmRef',
+                            'Psaume 23:1 · Louis Segond',
+                          )}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="appearance-reading-controls">
+                    <SliderRow
+                      label={t('settings.reading.size', 'Taille')}
+                      value={bibleFontSize}
+                      display={`${bibleFontSize} px`}
+                      min={FONT_SIZE_MIN}
+                      max={FONT_SIZE_MAX}
+                      step={1}
+                      onChange={setBibleFontSize}
+                    />
+                    {bibleFontSize > FONT_SIZE_MAX && (
+                      <p className="appearance-font-legacy">
+                        {t(
+                          'appearanceEditor.legacySize',
+                          'Votre taille enregistrée est conservée ; le curseur propose 14 à 22 px.',
+                        )}
+                      </p>
+                    )}
+                    <SliderRow
+                      label={t('settings.reading.lineHeight', 'Interlignage')}
+                      value={bibleLineHeight}
+                      display={bibleLineHeight.toFixed(2)}
+                      min={LINE_HEIGHT_MIN}
+                      max={LINE_HEIGHT_MAX}
+                      step={0.05}
+                      onChange={setBibleLineHeight}
+                    />
+                    <SliderRow
+                      label={t(
+                        'settings.reading.letterSpacing',
+                        'Espacement des lettres',
+                      )}
+                      value={bibleLetterSpacing}
+                      display={`${bibleLetterSpacing.toFixed(3)} em`}
+                      min={LETTER_SPACING_MIN}
+                      max={LETTER_SPACING_MAX}
+                      step={0.005}
+                      onChange={setBibleLetterSpacing}
+                    />
+                    <SliderRow
+                      label={t(
+                        'settings.reading.lineLength',
+                        'Largeur de colonne',
+                      )}
+                      value={bibleLineLength}
+                      display={`${bibleLineLength} em`}
+                      min={LINE_LENGTH_MIN}
+                      max={LINE_LENGTH_MAX}
+                      step={1}
+                      onChange={setBibleLineLength}
+                    />
+                  </div>
+                  <div className="appearance-reading-preview">
+                    <span className="appearance-font-caption">
+                      {t('appearanceEditor.liveReading', 'Aperçu de lecture')} ·{' '}
+                      {t(
+                        'appearanceEditor.psalmRef',
+                        'Psaume 23:1 · Louis Segond',
+                      )}
+                    </span>
+                    <p
+                      style={{
+                        fontFamily: findBibleFont(bibleFontFamily).family,
+                        fontSize: `${bibleFontSize}px`,
+                        lineHeight: bibleLineHeight,
+                        letterSpacing: `${bibleLetterSpacing}em`,
+                        maxWidth: `${bibleLineLength}em`,
+                      }}
+                    >
+                      {t(
+                        'appearanceEditor.psalmText',
+                        'L’Éternel est mon berger : je ne manquerai de rien.',
+                      )}
+                    </p>
+                  </div>
+                </Section>
+              </>
+            )}
+            {tab === 'glass' && (
+              <Section title={t('settings.display', 'Affichage')}>
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-text-primary">
+                      {t('settings.verseNumbers', 'Numéros de versets')}
+                    </span>
+                    <Toggle
+                      label={t('settings.verseNumbers', 'Numéros de versets')}
+                      on={showVerseNumbers}
+                      onChange={toggleVerseNumbers}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-text-primary">
+                      {t('settings.focusMode', 'Mode concentration')}
+                    </span>
+                    <Toggle
+                      label={t('settings.focusMode', 'Mode concentration')}
+                      on={focusMode}
+                      onChange={() => setFocusMode(!focusMode)}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <span className="flex-1 text-sm font-medium text-text-primary">
+                      {t(
+                        'settings.reducedTransparency',
+                        'Réduire la transparence',
+                      )}
+                      <span className="mt-0.5 block text-xs font-normal text-text-muted">
+                        {t(
+                          'settings.reducedTransparencyHint',
+                          'Surfaces opaques, sans effet Glass.',
+                        )}
+                      </span>
+                    </span>
+                    <Toggle
+                      label={t(
+                        'settings.reducedTransparency',
+                        'Réduire la transparence',
+                      )}
+                      on={reducedTransparency}
+                      onChange={() =>
+                        setReducedTransparency(!reducedTransparency)
+                      }
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <span className="flex-1 text-sm font-medium text-text-primary">
+                      {t('settings.highContrast', 'Contraste élevé')}
+                      <span className="mt-0.5 block text-xs font-normal text-text-muted">
+                        {t(
+                          'settings.highContrastHint',
+                          'Contours renforcés, fond décoratif atténué.',
+                        )}
+                      </span>
+                    </span>
+                    <Toggle
+                      label={t('settings.highContrast', 'Contraste élevé')}
+                      on={highContrast}
+                      onChange={() => setHighContrast(!highContrast)}
+                    />
+                  </div>
+                </div>
+              </Section>
+            )}
           </div>
-        </Section>}
-      </div></div></div>
-    </IonPage>
+        </div>
+      </div>
+    </Frame>
   );
 }

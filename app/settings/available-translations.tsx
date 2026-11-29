@@ -73,11 +73,10 @@ export default function AvailableTranslationsScreen() {
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const loadStatsFor = (id: string) => {
-    setExpanded((prev) => new Set(prev).add(id));
-    if (stats[id]) return; // already fetched (even null = not available)
+    if (Object.prototype.hasOwnProperty.call(stats, id)) return; // already fetched (even null = not available)
     void getTranslationStats(id).then((result) => {
       setStats((prev) => ({ ...prev, [id]: result }));
-    });
+    }).catch(() => setStats((prev) => ({...prev, [id]: null})));
   };
   const toggleDetail = (id: string) => {
     setExpanded((prev) => {
@@ -92,7 +91,10 @@ export default function AvailableTranslationsScreen() {
   // Auto-open the detail of the active translation so the user sees its
   // chapter/verse count without an extra tap.
   useEffect(() => {
-    if (bibleTranslation) loadStatsFor(bibleTranslation);
+    if (bibleTranslation) {
+      setExpanded((prev) => new Set(prev).add(bibleTranslation));
+      loadStatsFor(bibleTranslation);
+    }
   }, [bibleTranslation]);
 
   // Sonde de disponibilité : on lit l'index de la traduction (structure seule),
@@ -346,14 +348,16 @@ export default function AvailableTranslationsScreen() {
             <button
               type="button"
               onClick={() => toggleDetail(entry.id)}
-              className="mt-2 flex items-center gap-1 text-xs font-semibold text-primary"
+              aria-expanded={expanded.has(entry.id)}
+              aria-controls={`translation-detail-${entry.id}`}
+              className="touch-target mt-2 flex min-h-12 items-center gap-2 text-sm font-semibold text-primary"
             >
               <DuoIcon icon={ChevronDown} size={16} className={cn('transition-transform', expanded.has(entry.id) && 'rotate-180')} />
               {t('settings.translationDetail', 'Détail')}
             </button>
             {expanded.has(entry.id) && (
-              <div className="mt-2 rounded-xl bg-surface-tint px-3 py-2 text-xs text-text-secondary">
-                {stats[entry.id] ? (
+              <div id={`translation-detail-${entry.id}`} className="mt-2 border-t border-border py-3 text-sm text-text-secondary">
+                {!Object.prototype.hasOwnProperty.call(stats, entry.id) ? <div role="status" aria-label={t('common.loading')}><Skeleton className="h-4 w-40" /></div> : stats[entry.id] ? (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span>
                       {t('settings.translationChapters', { count: stats[entry.id]!.chapters })}

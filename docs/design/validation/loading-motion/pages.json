@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/tabs/home",
+    "height": 1420,
+    "shapes": 47,
+    "surfaces": 12
+  },
+  {
+    "path": "/tabs/settings?tab=profile",
+    "height": 1460,
+    "shapes": 45,
+    "surfaces": 22
+  },
+  {
+    "path": "/settings/appearance",
+    "height": 1590,
+    "shapes": 53,
+    "surfaces": 27
+  }
+]

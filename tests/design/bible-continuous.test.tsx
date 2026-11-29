@@ -40,8 +40,9 @@ describe('manuscrit biblique continu', () => {
     expect(host.querySelectorAll('.reading-chapter')).toHaveLength(2);
     // La lettrine flottante a cédé la place à un numéral de chapitre posé en
     // marge : elle décalait le premier verset de deux lignes à chaque chapitre.
-    expect(host.querySelectorAll('.chapter-numeral')).toHaveLength(2);
-    expect(host.querySelectorAll('.verse-flow-number')).toHaveLength(0);
+    expect(host.querySelectorAll('.chapter-number')).toHaveLength(2);
+    expect(host.querySelectorAll('.chapter-numeral')).toHaveLength(0);
+    expect(host.querySelectorAll('.verse-flow-number')).toHaveLength(2);
     expect(host.textContent).toContain('Genèse');
     expect(host.textContent).toContain('Exode');
     const verse = host.querySelectorAll('.manuscript-verse')[1] as HTMLElement;

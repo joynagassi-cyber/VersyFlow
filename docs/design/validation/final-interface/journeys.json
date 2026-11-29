@@ -1,0 +1,51 @@
+[
+  {
+    "script": "audit-onboarding.cjs",
+    "exitCode": 0,
+    "passed": true,
+    "stdout": "DONE 3 / 3\n",
+    "stderr": ""
+  },
+  {
+    "script": "audit-backup.cjs",
+    "exitCode": 0,
+    "passed": true,
+    "stdout": "DONE 3 / 3\n",
+    "stderr": ""
+  },
+  {
+    "script": "audit-family-sessions.cjs",
+    "exitCode": 0,
+    "passed": true,
+    "stdout": "DONE 3 / 3\n",
+    "stderr": ""
+  },
+  {
+    "script": "audit-family-forms.cjs",
+    "exitCode": 0,
+    "passed": true,
+    "stdout": "DONE 3 / 3\n",
+    "stderr": ""
+  },
+  {
+    "script": "audit-family-challenge-results.cjs",
+    "exitCode": 0,
+    "passed": true,
+    "stdout": "DONE 3 / 3\n",
+    "stderr": ""
+  },
+  {
+    "script": "audit-family-points.cjs",
+    "exitCode": 0,
+    "passed": true,
+    "stdout": "DONE 3 / 3\n",
+    "stderr": ""
+  },
+  {
+    "script": "audit-family-challenge-list.cjs",
+    "exitCode": 0,
+    "passed": true,
+    "stdout": "DONE 3 / 3\n",
+    "stderr": ""
+  }
+]

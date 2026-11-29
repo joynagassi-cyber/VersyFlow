@@ -221,23 +221,19 @@ describe('squelettes — géométrie', () => {
     expect(container.querySelectorAll('.divide-y > div').length).toBe(6);
   });
 
-  it('le lecteur biblique dessine le flot continu par défaut (option flow)', () => {
-    const { container } = render(<BibleReaderSkeleton label="…" />);
-    // Lettrine de chapitre + 12 lignes de flot, pas de gouttières de verset.
-    expect(container.querySelector('.h-14.w-10')).not.toBeNull();
-    expect(container.querySelectorAll('.rounded-md.h-4, .h-4.rounded-md').length).toBeGreaterThanOrEqual(12);
-    expect(container.querySelectorAll('.w-4.shrink-0.rounded-sm').length).toBe(0);
-    // La vraie surface de lecture, pas une carte générique.
-    expect(container.querySelector('.bible-card.reading-card')).not.toBeNull();
+  it('le lecteur garde le livre et le chapitre réels au-dessus du texte attendu', () => {
+    const { container, getByText } = render(<BibleReaderSkeleton label="Ouverture de Genèse 3…" bookName="Genèse" chapter={3} translation="LSG" />);
+    expect(getByText('Genèse')).toBeTruthy();
+    expect(container.querySelector('.chapter-number')?.textContent).toBe('3');
+    expect(container.querySelectorAll('.verse-text-skeleton-line').length).toBeGreaterThanOrEqual(9);
+    expect(container.querySelector('.bible-card,.reading-card')).toBeNull();
+    expect(container.querySelector('.chapter-numeral')).toBeNull();
   });
 
-  it('le lecteur biblique dessine des versets numérotés en option blocks', () => {
+  it('le lecteur réserve davantage de paragraphes pour les blocs sans ajouter une carte', () => {
     const { container } = render(<BibleReaderSkeleton label="…" layout="blocks" />);
-    // Cinq gouttières de numéro, une par verset factice.
-    const gutters = container.querySelectorAll('.w-4.shrink-0.rounded-sm');
-    expect(gutters.length).toBe(5);
-    expect(blocks(container).length).toBeGreaterThan(15);
-    expect(container.querySelector('.h-14.w-10')).toBeNull();
+    expect(container.querySelectorAll('.verse-text-skeleton-paragraph')).toHaveLength(4);
+    expect(container.querySelector('.bible-card,.reading-card')).toBeNull();
   });
 
   it('la file de révision garde ses pastilles et ses deux sections', () => {
@@ -376,21 +372,13 @@ describe('squelettes — géométrie', () => {
     expect(dash).toContain('stat-card--wide-visual');
   });
 
-  it('l’amorçage montre la coquille, pas un mot centré', () => {
+  it('l’amorçage ne dessine plus de faux contenu avant de connaître l’écran', () => {
     const html = readFileSync(join(root, 'index.html'), 'utf8');
     const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
-    // La forme est là avant même le premier octet de JS applicatif.
-    expect(html).toContain('id="boot-splash"');
     expect(html).toMatch(/id="boot-splash"[^>]*role="status"[^>]*aria-busy="true"/);
-    expect(html.match(/class="bs-card"/g)?.length).toBe(3);
-    expect(html.match(/class="bs-pill"/g)?.length).toBe(5);
-    // Même matériau : un balayage, coupé si le mouvement est réduit.
-    expect(html).toContain('@keyframes bs-sweep');
-    expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]{0,400}animation: none/);
-    // Plus aucune couleur de marque en dur (l'ancien splash écrivait #d81b60).
-    expect(html).not.toContain('#d81b60');
-    expect(html).not.toMatch(/font-size:\s*22px/);
-    // Le repli Suspense ne laisse plus un écran vide.
+    expect(html).toContain('boot-wordmark');
+    expect(html).not.toContain('bs-card');
+    expect(html).not.toContain('bs-pill');
     expect(main).toContain('<Suspense fallback={<BootSplash />}>');
     expect(main).not.toContain('<Suspense fallback={null}>');
   });

@@ -122,6 +122,12 @@ describe('coquilles — ce qui est réellement monté selon la largeur', () => {
     expect(has('[aria-label="Recherche"]')).toBe(false);
   });
 
+  it('767 px : conserve uniquement la navigation mobile', async () => {
+    await renderShell(767);
+    expect(has('.desktop-rail')).toBe(false);
+    expect(has('nav[aria-label="Navigation principale"]')).toBe(true);
+  });
+
   it('768 px : contexte tablette — rail monté, onglets bas absents', async () => {
     await renderShell(768);
 
@@ -141,8 +147,10 @@ describe('coquilles — ce qui est réellement monté selon la largeur', () => {
     expect(has('[aria-label="Recherche"]')).toBe(true);
     expect(has('[aria-label="Notifications"]')).toBe(true);
     expect(has('[aria-label="Ouvrir le menu"]')).toBe(false);
-    // Le FAB « nouvelle session » du mobile n'est pas dupliqué sur le bureau.
-    expect(has('[aria-label="Nouvelle session de mémorisation"]')).toBe(false);
+    // L'action partagée existe une seule fois, dans le rail, pas en FAB.
+    const newSession = '[aria-label="Nouvelle session de mémorisation"]';
+    expect(count(newSession)).toBe(1);
+    expect(has(`.desktop-rail ${newSession}`)).toBe(true);
   });
 
   it('les trois largeurs montent chacune une seule coquille', async () => {

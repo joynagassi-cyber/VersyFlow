@@ -1,0 +1,501 @@
+{
+  "nativeReviewed": false,
+  "status": "machine-context-corrected-native-review-pending",
+  "corrections": [
+    {
+      "locale": "ar",
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "before": "مراجعة فرع",
+      "after": "تدرب على استرجاع فرع"
+    },
+    {
+      "locale": "ar",
+      "key": "tree.reviseNode",
+      "source": "Review this node",
+      "before": "مراجعة هذه العقدة",
+      "after": "تدرب على استرجاع هذه العقدة"
+    },
+    {
+      "locale": "ar",
+      "key": "tree.reviseTitle",
+      "source": "Review: {{name}}",
+      "before": "مراجعة: {{name}}",
+      "after": "تدريب الاسترجاع: {{name}}"
+    },
+    {
+      "locale": "ar",
+      "key": "reviewCalendar.reviewedCount",
+      "source": "{{count}} review(s)",
+      "before": "مراجعة (مراجعات) {{count}}",
+      "after": "جلسة/جلسات تدريب على الذاكرة {{count}}"
+    },
+    {
+      "locale": "ar",
+      "key": "reviewCalendar.reviewed",
+      "source": "Last review",
+      "before": "آخر مراجعة",
+      "after": "آخر جلسة تدريب على الذاكرة"
+    },
+    {
+      "locale": "ar",
+      "key": "reviewCalendar.reviewRated",
+      "source": "Review rated “{{rating}}”",
+      "before": "تم تقييم المراجعة بـ \"{{rating}}\"",
+      "after": "جلسة تدريب على الذاكرة مصنفة بـ \"{{rating}}\""
+    },
+    {
+      "locale": "ar",
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "before": "لم يتم تسجيل أي مراجعة حتى الآن.",
+      "after": "لم يتم تسجيل أي جلسة تدريب على الذاكرة حتى الآن."
+    },
+    {
+      "locale": "ar",
+      "key": "reviewCalendar.legacyReview",
+      "source": "Last known review ({{count}} total)",
+      "before": "آخر مراجعة معروفة (إجمالي {{count}})",
+      "after": "آخر جلسة تدريب على الذاكرة (إجمالي {{count}})"
+    },
+    {
+      "locale": "ar",
+      "key": "reviewCalendar.legacyShort",
+      "source": "Last known review",
+      "before": "آخر مراجعة معروفة",
+      "after": "آخر جلسة تدريب على الذاكرة"
+    },
+    {
+      "locale": "ar",
+      "key": "weeklyReminders.reviewBody",
+      "source": "Take a moment to review the verses you are learning.",
+      "before": "خذ لحظة لمراجعة الآيات التي تتعلمها.",
+      "after": "خصص لحظة لتدريب نفسك على استذكار آيات الكتاب المقدس التي تتعلمها."
+    },
+    {
+      "locale": "ar",
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "before": "محاكاة مراجعة",
+      "after": "محاكاة جلسة تدريب الذاكرة"
+    },
+    {
+      "locale": "ar",
+      "key": "demo.statReviews",
+      "source": "Fictional reviews",
+      "before": "مراجعات خيالية",
+      "after": "جلسات تكرار متباعد افتراضية"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "before": "سهولة المراجعة",
+      "after": "سهولة الاستذكار"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.memoryReview",
+      "source": "Recorded review",
+      "before": "مراجعة مسجلة",
+      "after": "جلسة تدريب ذاكرة مسجلة"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.areaSummary",
+      "source": "Peak of {{peak}} reviews in a day.",
+      "before": "ذروة مراجعات {{peak}} في يوم واحد.",
+      "after": "ذروة جلسات التكرار المتباعد {{peak}} في اليوم."
+    },
+    {
+      "locale": "ar",
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "before": "عدد المراجعات يوميًا",
+      "after": "جلسات التكرار المتباعد يوميًا"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.cardEaseHint",
+      "source": "Reviews rated “good” or “easy”",
+      "before": "تقييمات \"جيد\" أو \"سهل\"",
+      "after": "جلسات تدريب الذاكرة المصنفة \"جيدة\" أو \"سهلة\""
+    },
+    {
+      "locale": "ar",
+      "key": "stats.cardToday",
+      "source": "Reviews today",
+      "before": "التقييمات اليوم",
+      "after": "جلسات التكرار المتباعد اليوم"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.gaugeSubtitle",
+      "source": "Share of days with at least one review",
+      "before": "نسبة الأيام التي تحتوي على تقييم واحد على الأقل",
+      "after": "نسبة الأيام التي تضمنت جلسة تدريب ذاكرة واحدة على الأقل"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "before": "مراجعات {{count}} على مدار 26 أسبوعًا الماضية",
+      "after": "جلسات التكرار المتباعد {{count}} خلال الأسابيع الـ 26 الماضية"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.heatmapTitle",
+      "source": "Review consistency",
+      "before": "اتساق المراجعة",
+      "after": "اتساق جلسة تدريب الذاكرة"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.inactiveDays",
+      "source": "days without review",
+      "before": "أيام بدون مراجعة",
+      "after": "أيام بدون جلسة تدريب الذاكرة"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.totalReviews",
+      "source": "Reviews",
+      "before": "المراجعات",
+      "after": "جلسات التكرار المتباعد"
+    },
+    {
+      "locale": "ar",
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "before": "توزيع المراجعات على مدار أيام الأسبوع.",
+      "after": "توزيع جلسات تدريب الذاكرة على مدار أيام الأسبوع السبعة."
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.todayRatio",
+      "source": "{{done}} of {{total}} members reviewed today",
+      "before": "تمت مراجعة بيانات الأعضاء {{done}} من {{total}} اليوم",
+      "after": "تدرب أعضاء {{done}} من أصل {{total}} على التذكر اليوم"
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "before": "تمت المراجعة · {{when}}",
+      "after": "تدرب على التذكر · {{when}}"
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.notYetReviewed",
+      "source": "Not reviewed yet",
+      "before": "لم تتم المراجعة بعد",
+      "after": "لم يتدرب على التذكر بعد"
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "before": "تم إكمال مراجعة FSRS",
+      "after": "جلسة تدريب على الذاكرة FSRS مكتمل"
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.leaderSource",
+      "source": "Local leaderboard: it adds up challenge points for this family on this device. Members’ reviews are not yet compared across devices.",
+      "before": "لوحة المتصدرين المحلية: تجمع نقاط التحدي لهذه المجموعة على هذا الجهاز. لم تتم مقارنة تقييمات الأعضاء بين الأجهزة بعد.",
+      "after": "لوحة المتصدرين المحلية: تجمع نقاط التحدي لهذه المجموعة على هذا الجهاز. لم تتم مقارنة جلسات التكرار المتباعد للأعضاء بين الأجهزة بعد."
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.noCognitiveData",
+      "source": "Detailed review data is only shown to the owner and admins, and only once review sync is active. A dash means “not measured yet”, not “zero”.",
+      "before": "لا تُعرض بيانات المراجعة التفصيلية إلا للمالك والمشرفين، وذلك فقط بعد تفعيل مزامنة المراجعة. الشرطة تعني \"لم يتم القياس بعد\"، وليس \"صفر\".",
+      "after": "لا تُعرض بيانات جلسة تدريب الذاكرة التفصيلية إلا للمالك والمسؤولين، وفقط بعد تفعيل مزامنة جلسة تدريب الذاكرة. الشرطة تعني \"لم يتم القياس بعد\"، وليس \"صفر\"."
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.reviews",
+      "source": "Reviews",
+      "before": "المراجعات",
+      "after": "جلسات التكرار المتباعد"
+    },
+    {
+      "locale": "ar",
+      "key": "familyPlus.unitReviews",
+      "source": "reviews",
+      "before": "مراجعات",
+      "after": "جلسات التكرار المتباعد"
+    },
+    {
+      "locale": "it",
+      "key": "reviewCalendar.reviewed",
+      "source": "Last review",
+      "before": "Ultima revisione",
+      "after": "Ultima sessione di pratica di memoria"
+    },
+    {
+      "locale": "it",
+      "key": "reviewCalendar.reviewedCount",
+      "source": "{{count}} review(s)",
+      "before": "{{count}} revisione(i)",
+      "after": "Sessione(i) di pratica di memoria {{count}}"
+    },
+    {
+      "locale": "it",
+      "key": "reviewCalendar.reviewRated",
+      "source": "Review rated “{{rating}}”",
+      "before": "Revisione valutata “{{rating}}”",
+      "after": "Sessione di pratica di memoria valutata “{{rating}}”"
+    },
+    {
+      "locale": "it",
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "before": "Nessuna revisione registrata ancora.",
+      "after": "Nessuna sessione di pratica di memoria registrata al momento."
+    },
+    {
+      "locale": "it",
+      "key": "reviewCalendar.legacyReview",
+      "source": "Last known review ({{count}} total)",
+      "before": "Ultima recensione nota ({{count}} totale)",
+      "after": "Ultima sessione di pratica di memoria nota (totale {{count}})"
+    },
+    {
+      "locale": "it",
+      "key": "reviewCalendar.legacyShort",
+      "source": "Last known review",
+      "before": "Ultima recensione nota",
+      "after": "Ultima sessione di pratica di memoria nota"
+    },
+    {
+      "locale": "it",
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "before": "Rivedi un ramo",
+      "after": "Esercitazione di richiamo di un ramo"
+    },
+    {
+      "locale": "it",
+      "key": "tree.reviseNode",
+      "source": "Review this node",
+      "before": "Rivedi questo nodo",
+      "after": "Esercitazione di richiamo di questo nodo"
+    },
+    {
+      "locale": "it",
+      "key": "tree.reviseTitle",
+      "source": "Review: {{name}}",
+      "before": "Rivedi: {{name}}",
+      "after": "Esercitazione di richiamo: {{name}}"
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.noCognitiveData",
+      "source": "Detailed review data is only shown to the owner and admins, and only once review sync is active. A dash means “not measured yet”, not “zero”.",
+      "before": "I dati dettagliati delle recensioni sono visibili solo al proprietario e agli amministratori, e solo dopo l'attivazione della sincronizzazione delle recensioni. Un trattino indica \"non ancora misurato\", non \"zero\".",
+      "after": "I dati dettagliati delle sessioni di pratica di memoria vengono mostrati solo al proprietario e agli amministratori, e solo quando la sincronizzazione delle sessioni di pratica di memoria è attiva. Un trattino significa \"non ancora misurato\", non \"zero\"."
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.unitReviews",
+      "source": "reviews",
+      "before": "recensioni",
+      "after": "Sessioni di ripetizione spaziata"
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.todayRatio",
+      "source": "{{done}} of {{total}} members reviewed today",
+      "before": "{{done}} dei membri {{total}} esaminati oggi",
+      "after": "{{done}} dei membri {{total}} hanno praticato il richiamo oggi"
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "before": "Revisionato · {{when}}",
+      "after": "Richiamo praticato · {{when}}"
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.notYetReviewed",
+      "source": "Not reviewed yet",
+      "before": "Non ancora revisionato",
+      "after": "Richiamo non ancora praticato"
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "before": "Revisione FSRS completata",
+      "after": "Sessione di pratica di memoria FSRS completata"
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.leaderSource",
+      "source": "Local leaderboard: it adds up challenge points for this family on this device. Members’ reviews are not yet compared across devices.",
+      "before": "Classifica locale: somma i punti sfida per questa famiglia su questo dispositivo. Le recensioni dei membri non vengono ancora confrontate tra i dispositivi.",
+      "after": "Locale Classifica: somma i punti sfida per questa famiglia su questo dispositivo. Le sessioni di ripetizione spaziata dei membri non vengono ancora confrontate tra i dispositivi."
+    },
+    {
+      "locale": "it",
+      "key": "familyPlus.reviews",
+      "source": "Reviews",
+      "before": "Revisioni",
+      "after": "Sessioni di ripetizione spaziata"
+    },
+    {
+      "locale": "it",
+      "key": "settingsHub.reviewHint",
+      "source": "Review queue",
+      "before": "Coda di revisione",
+      "after": "Coda delle sessioni di pratica di memoria"
+    },
+    {
+      "locale": "it",
+      "key": "settingsHub.progressHint",
+      "source": "In progress and due for review",
+      "before": "In corso e in attesa di revisione",
+      "after": "Apprendimento in corso e in programma per la pratica di memoria"
+    },
+    {
+      "locale": "it",
+      "key": "settingsHub.historyHint",
+      "source": "Past reviews",
+      "before": "Revisioni precedenti",
+      "after": "Sessioni di ripetizione spaziata precedenti"
+    },
+    {
+      "locale": "it",
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "before": "Simula un ripasso",
+      "after": "Simula una sessione di pratica mnemonica"
+    },
+    {
+      "locale": "it",
+      "key": "demo.statReviews",
+      "source": "Fictional reviews",
+      "before": "Recensioni di fantasia",
+      "after": "Sessioni di ripetizione spaziata fittizie"
+    },
+    {
+      "locale": "it",
+      "key": "stats.gaugeSubtitle",
+      "source": "Share of days with at least one review",
+      "before": "Percentuale di giorni con almeno una recensione",
+      "after": "Percentuale di giorni con almeno una sessione di pratica di memoria"
+    },
+    {
+      "locale": "it",
+      "key": "stats.memoryReview",
+      "source": "Recorded review",
+      "before": "Revisione registrata",
+      "after": "Sessione di pratica di memoria registrata"
+    },
+    {
+      "locale": "it",
+      "key": "stats.areaSummary",
+      "source": "Peak of {{peak}} reviews in a day.",
+      "before": "Picco di {{peak}} recensioni in un giorno.",
+      "after": "Picco di sessioni di ripetizione spaziata {{peak}} in un giorno."
+    },
+    {
+      "locale": "it",
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "before": "Revisioni al giorno",
+      "after": "Sessioni di ripetizione spaziata al giorno"
+    },
+    {
+      "locale": "it",
+      "key": "stats.cardEaseHint",
+      "source": "Reviews rated “good” or “easy”",
+      "before": "Recensioni valutate \"buone\" o \"facili\"",
+      "after": "Sessioni di pratica di memoria valutate come \"buone\" o \"facili\""
+    },
+    {
+      "locale": "it",
+      "key": "stats.cardToday",
+      "source": "Reviews today",
+      "before": "Recensioni di oggi",
+      "after": "Sessioni di ripetizione spaziata oggi"
+    },
+    {
+      "locale": "it",
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "before": "Recensioni di {{count}} nelle ultime 26 settimane",
+      "after": "Sessioni di ripetizione spaziata {{count}} nelle ultime 26 settimane"
+    },
+    {
+      "locale": "it",
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "before": "Recensioni totali di {{total}}, cella più densa su {{max}}.",
+      "after": "Sessioni di ripetizione spaziata {{total}} in totale, cella più densa in {{max}}."
+    },
+    {
+      "locale": "it",
+      "key": "stats.heatmapTitle",
+      "source": "Review consistency",
+      "before": "Coerenza della revisione",
+      "after": "Coerenza delle sessioni di pratica mnemonica"
+    },
+    {
+      "locale": "it",
+      "key": "stats.inactiveDays",
+      "source": "days without review",
+      "before": "Giorni senza revisione",
+      "after": "Giorni senza sessioni di pratica mnemonica"
+    },
+    {
+      "locale": "it",
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "before": "Facilità di revisione",
+      "after": "Facilità di richiamo a memoria"
+    },
+    {
+      "locale": "it",
+      "key": "stats.totalReviews",
+      "source": "Reviews",
+      "before": "Revisioni",
+      "after": "Sessioni di ripetizione spaziata"
+    },
+    {
+      "locale": "it",
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "before": "Distribuzione delle revisioni nei sette giorni della settimana.",
+      "after": "Distribuzione delle sessioni di pratica mnemonica nei sette giorni della settimana."
+    },
+    {
+      "locale": "it",
+      "key": "setup.fsrsDescription",
+      "source": "Spaced reviews help you revisit a passage after an interval adapted to your responses.",
+      "before": "Le revisioni distanziate ti aiutano a rileggere un brano dopo un intervallo di tempo adeguato alle tue reazioni.",
+      "after": "La ripetizione spaziata ti aiuta a ripassare un brano biblico dopo un intervallo adattato alle tue risposte."
+    },
+    {
+      "locale": "it",
+      "key": "setup.fsrsBody",
+      "source": "After each review, indicate how easily you recalled the passage. VersyFlow uses this response to schedule your next review. This is a learning aid, not a measure of your faith.",
+      "before": "Dopo ogni ripasso, indica con quanta facilità hai ricordato il brano. VersyFlow utilizza questa risposta per programmare il ripasso successivo. Questo strumento è un ausilio all'apprendimento, non una misura della tua fede.",
+      "after": "Dopo ogni sessione di pratica di memoria, indica con quanta facilità hai ricordato il brano. VersyFlow utilizza questa risposta per programmare la tua prossima sessione di pratica di memorizzazione. Si tratta di uno strumento di supporto all'apprendimento, non di una misura della tua fede."
+    }
+  ],
+  "files": [
+    {
+      "file": "src/i18n/locales/ar.ts",
+      "beforeSha256": "17adfb9a248c69df1cefd7ec1dfb4e0ef6a2992f8d70a030390bb10cd7806b20",
+      "afterSha256": "1eb59af0eeb8aad793d9d63893b9737a59c2d4c97527d33bb803f1e8082898c3"
+    },
+    {
+      "file": "src/i18n/locales/it.ts",
+      "beforeSha256": "c03748330be927a42790d1ad5aa61232dd6dfd8317c440bf7e59fcddbb9d1e9e",
+      "afterSha256": "17626693e90c02dd78d23d043e9af07aafd3578e5c09c089bf83cccc3962983b"
+    }
+  ]
+}

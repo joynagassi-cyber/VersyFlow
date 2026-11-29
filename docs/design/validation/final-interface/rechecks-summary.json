@@ -1,0 +1,6 @@
+{
+  "routes": 95,
+  "cases": 15,
+  "issues": [],
+  "scope": "Initial mock render only; redirects are recorded, not counted as target screen coverage. Empty/error/offline/loading and mutations require separate scenarios."
+}

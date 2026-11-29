@@ -8,8 +8,6 @@
     'app/(tabs)/auth/index.tsx': '.onboard-auth h1',
     'app/(tabs)/auth/login.tsx': '.onboard-auth h1',
     'app/(tabs)/auth/signup.tsx': '.onboard-auth h1',
-    'app/onboarding/welcome.tsx': '.journey-copy h1',
-    'app/onboarding/journey.tsx': '.journey-copy h1',
     'src/components/layout/FullScreenPage.tsx': '.full-screen-title h1',
   };
 
@@ -133,18 +131,18 @@ describe('thème — les surfaces historiques suivent le fond actif', () => {
     );
   });
 
-  it('les cartes `bg-surface` reçoivent le liseré et l’ombre du thème', () => {
+  it('les cartes historiques reçoivent une règle fine, sans ombre', () => {
     expect(globals).toMatch(
-      /\.app-canvas[\s\S]{0,240}?\.bg-surface:is\(\[class~='shadow-sm'\][\s\S]{0,400}?border:\s*1px solid var\(--color-border\)/,
+      /\.app-canvas[\s\S]{0,240}?\.bg-surface:is\(\[class~='shadow-sm'\][\s\S]{0,400}?@apply rounded-sm border-0 border-b border-border shadow-none/,
     );
     expect(globals).toMatch(
-      /\.app-canvas[\s\S]{0,240}?\.bg-surface:is\(\[class~='shadow-sm'\][\s\S]{0,400}?box-shadow:\s*inset 0 1px 0 var\(--hi\)/,
+      /\.app-canvas[\s\S]{0,240}?\.bg-surface:is\(\[class~='shadow-sm'\][\s\S]{0,400}?shadow-none/,
     );
   });
 
-  it('sur fond image, ces mêmes cartes deviennent du verre', () => {
+  it('sur fond image, les cartes gardent un fond lisible sans flou', () => {
     expect(globals).toMatch(
-      /html\[data-bg='image'\][\s\S]{0,200}?\.app-canvas[\s\S]{0,240}?\.bg-surface:is\([\s\S]{0,320}?backdrop-filter:\s*blur\(var\(--gb\)\)/,
+      /html\[data-bg='image'\][\s\S]{0,200}?\.app-canvas[\s\S]{0,240}?\.bg-surface:is\([\s\S]{0,320}?backdrop-filter:\s*none/,
     );
   });
 
@@ -175,13 +173,13 @@ describe('thème — typographie', () => {
 
   it('le titre d’une carte premium reprend la serif du preset', () => {
     expect(globals).toMatch(
-      /:is\(\.g1,\s*\.g2,\s*\.g3\)\s*:is\(h2,\s*h3\)[\s\S]{0,200}?font-family:\s*var\(--font-serif,\s*Georgia\)/,
+      /:is\(\.g1,\s*\.g2,\s*\.g3\)\s*:is\(h2,\s*h3\)[\s\S]{0,200}?font-family:\s*(?:var\(--locale-font,[^)]*\),\s*)?var\(--font-serif,\s*Georgia\)/,
     );
   });
 
   it('les micro-capitales restent en sans-serif (libellés, pas titres)', () => {
     const rule = globals.slice(globals.indexOf('.section-label,'));
-    expect(rule.slice(0, rule.indexOf('}'))).toMatch(/font-family:\s*var\(--font-sans,\s*Inter\)/);
+    expect(rule.slice(0, rule.indexOf('}'))).toMatch(/font-family:\s*(?:var\(--locale-font,[^)]*\),\s*)?var\(--font-sans,\s*Inter\)/);
     expect(globals).toMatch(
       /:is\(h1,\s*h2,\s*h3\):not\(\.section-label\):not\(\.stat-label\)/,
     );
@@ -258,6 +256,8 @@ describe('thème — aucun contrôle décoratif', () => {
       const code = stripCodeComments(text);
       for (const { tag, index } of buttonTags(code)) {
         if (/onClick|onSubmit|onPointerDown|type="submit"|type=\{['"]submit/.test(tag)) continue;
+        // Both the Radix namespace and our shared alias inject the click handler.
+        if (/<(?:Dialog\.Trigger|DialogTrigger)\s+asChild>\s*$/.test(code.slice(Math.max(0,index-100),index))) continue;
         // Un bouton piloté par un parent (`<Field button={…}>`) reste valide.
         if (/disabled|aria-disabled/.test(tag)) continue;
         const line = code.slice(0, index).split('\n').length;

@@ -23,34 +23,42 @@ import {
 
 export type ThemeMode = 'light' | 'dark';
 
-function applyThemeAttributes(mode: ThemeMode) {
-  const root = document.documentElement;
-  root.setAttribute('data-theme', mode);
-  const colors = getThemeColors(mode);
-  root.style.setProperty('--ion-color-primary', colors.primary);
-  root.style.setProperty('--ion-background-color', colors.background);
-  root.style.setProperty('--ion-toolbar-background', colors.surface);
-  root.style.setProperty('--ion-text-color', colors.textPrimary);
-  root.style.setProperty('--ion-item-background', colors.surface);
-  root.style.setProperty('--ion-card-background', colors.surface);
-}
-
 export function useTheme() {
   const choice = useAppearanceStore((s) => s.themeMode);
   const setChoice = useAppearanceStore((s) => s.setThemeMode);
-  const [systemDark, setSystemDark] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches);
-  const themeMode: ThemeMode = choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
-  useEffect(() => { applyThemeAttributes(themeMode); }, [themeMode]);
+  const [systemDark, setSystemDark] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      !!window.matchMedia?.('(prefers-color-scheme: dark)').matches,
+  );
+  const themeMode: ThemeMode =
+    choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
+    const onChange = (event: MediaQueryListEvent) =>
+      setSystemDark(event.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
   const setThemeMode = (mode: ThemeMode) => setChoice(mode);
 
   const isDark = themeMode === 'dark';
-  const colors = useMemo(() => getThemeColors(themeMode), [themeMode]);
+  const colors = useMemo(
+    () => ({
+      ...getThemeColors(themeMode),
+      primary: 'var(--color-primary)',
+      primaryLight: 'var(--color-primary-light)',
+      primaryDark: 'var(--color-primary-dark)',
+      background: 'var(--color-background)',
+      surface: 'var(--color-surface)',
+      surfaceTint: 'var(--color-surface-tint)',
+      surfaceElevated: 'var(--color-surface-elevated)',
+      border: 'var(--color-border)',
+      textPrimary: 'var(--color-text-primary)',
+      textSecondary: 'var(--color-text-secondary)',
+    }),
+    [themeMode],
+  );
 
   return {
     colors,

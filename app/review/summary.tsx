@@ -9,11 +9,6 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
-  FlameIcon as Flame,
-  TrendingUpIcon as TrendingUp,
-  CheckmarkCircle01Icon as CheckCircle,
-  Clock01Icon as Clock,
-  BookOpen01Icon as BookOpen,
   AlertCircleIcon as AlertCircle,
 } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
@@ -72,7 +67,7 @@ export default function ReviewSummaryScreen() {
     );
   }
 
-  if (failed) {
+  if (failed || !stats) {
     return (
       <FullScreenPage title={t('review.summary', 'Résumé de session')} backPath="/review/queue">
         <div role="alert" className="g2 flex flex-col items-start gap-3 p-5">
@@ -82,8 +77,8 @@ export default function ReviewSummaryScreen() {
           </p>
           <p className="text-sm text-text-muted">
             {t(
-              'review.summaryUnavailableHint',
-              'Les statistiques n’ont pas pu être lues. Votre séance reste enregistrée.',
+              'practice.summaryReadError',
+              'Les statistiques n’ont pas pu être lues. Réessayez pour consulter votre cheminement.',
             )}
           </p>
           <Button variant="default" onClick={() => setAttempt((n) => n + 1)}>
@@ -94,63 +89,28 @@ export default function ReviewSummaryScreen() {
     );
   }
 
-  const mastered = stats?.masteredVerses ?? 0;
-  const inProgress = stats?.inProgressVerses ?? 0;
-  const total = stats?.totalVerses ?? 0;
-  const retention = total > 0 ? Math.round((mastered / total) * 100) : 0;
-
   const statCards = [
-    { value: total, label: t('progress.versesMemorized', 'Verset(s) mémorisé(s)'), icon: <DuoIcon icon={BookOpen} size={16} /> },
-    { value: mastered, label: t('progress.mastered', 'Maîtrisé(s)'), icon: <DuoIcon icon={CheckCircle} size={16} /> },
-    { value: inProgress, label: t('progress.inProgress', 'En cours'), icon: <DuoIcon icon={Clock} size={16} /> },
-    { value: retention + '%', label: t('progress.retention', 'Rétention'), icon: <DuoIcon icon={TrendingUp} size={16} /> },
+    { value: stats.totalVerses, label: t('progress.totalVerses', 'Versets') },
+    { value: stats.masteredVerses, label: t('progress.versesMastered', 'Versets maîtrisés') },
+    { value: stats.inProgressVerses, label: t('progress.inProgress', 'En cours') },
   ];
 
   return (
     <FullScreenPage title={t('review.summary', 'Résumé de session')} backPath="/review/queue">
-      {/* Streak hero */}
-      {/* Série : un chiffre clé, pas un aplat d'accent. Le libellé est une
-          micro-capitale du système, la valeur suit `.stat-value` (serif,
-          tabulaire, encre d'accent lisible sur les 39 presets). */}
-      <div className="g1 mb-5 flex flex-col items-center p-6 text-center">
-        <span className="section-label flex items-center gap-1.5">
-          <DuoIcon icon={Flame} size={16} />
-          {t('progress.streak', 'Série quotidienne')}
-        </span>
-        <span className="stat-value mt-2 text-5xl">{stats?.streakCount ?? 0}</span>
-        <span className="mt-1 text-sm text-text-muted">
-          {t('home.streak', { count: stats?.streakCount ?? 0 })}
-        </span>
-      </div>
-
-      {/* Stat grid */}
-      <div className="mb-5 grid grid-cols-2 gap-3">
-        {statCards.map((card) => (
-          <div key={card.label} className="g2 flex flex-col items-center p-4">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-tint text-primary">
-              {card.icon}
-            </span>
-            <p className="stat-value mt-2 text-2xl">{card.value}</p>
-            <p className="text-xs text-text-muted">{card.label}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Retention bar */}
-      <div className="g2 mb-5 p-4">
-        <p className="text-base font-semibold text-text-primary">
-          {t('progress.retention', 'Taux de rétention')}
-        </p>
-        <div className="mt-3 flex items-center gap-3">
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-tint">
-            <div className="h-full rounded-full bg-primary" style={{ width: `${retention}%` }} />
-          </div>
-          <span className="text-lg font-bold text-primary">{retention}%</span>
-        </div>
-        <p className="mt-2 text-center text-xs text-text-muted">
-          {t('progress.mastered', 'Verset(s) maîtrisé(s)')} : {mastered}
-        </p>
-      </div>
+      {/* §06 / §27 : le bilan global ne prétend pas mesurer cette séance. */}
+      <section className="py-8" aria-labelledby="review-overview">
+        <p className="section-label">{t('practice.sessionEnd')}</p>
+        <h2 id="review-overview" className="mt-4 font-serif text-2xl">{t('practice.journeyOverview')}</h2>
+        <p className="mt-4 max-w-prose text-base leading-relaxed text-text-secondary">{t('practice.globalStatsHint')}</p>
+        <dl className="my-8 divide-y divide-border border-y border-border">
+          {statCards.map((card) => (
+            <div key={card.label} className="flex flex-wrap items-baseline justify-between gap-4 py-5">
+              <dt className="text-base text-text-secondary">{card.label}</dt>
+              <dd className="stat-value text-2xl">{card.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       {/* Actions */}
       <div className="flex flex-col gap-3">

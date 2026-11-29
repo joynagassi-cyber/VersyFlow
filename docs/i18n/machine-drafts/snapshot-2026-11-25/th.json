@@ -1,0 +1,876 @@
+{
+  "locale": "th",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.destination34",
+      "source": "Languages",
+      "translation": "ภาษา",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination37",
+      "source": "Privacy",
+      "translation": "ความเป็นส่วนตัว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "แคตตาล็อกธีม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "สดุดี 119:105",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.searchThemes",
+      "source": "Find a theme",
+      "translation": "ค้นหาธีม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.memberEvents_other",
+      "source": "{{count, worldInteger}} members with recorded activity",
+      "translation": "สมาชิก {{count, worldInteger}} ที่มีการบันทึกกิจกรรม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity",
+      "source": "Activity",
+      "translation": "กิจกรรม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "ส่งกำลังใจให้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_level-up",
+      "source": "reached a new level",
+      "translation": "ก้าวสู่ระดับใหม่",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryMask",
+      "source": "Try masking",
+      "translation": "ลองใช้หน้ากากดู",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.currentVerse",
+      "source": "Verse {{current}} of {{total}} — {{reference}}",
+      "translation": "ข้อ {{current}} ของ {{total}} — {{reference}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.resumeReview",
+      "source": "Resume my review",
+      "translation": "ดำเนินการรีวิวของฉันต่อ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleUnavailable",
+      "source": "This translation is not available on this device. Choose an available translation.",
+      "translation": "ไม่สามารถใช้งานคำแปลนี้ได้บนอุปกรณ์นี้ โปรดเลือกคำแปลที่มีอยู่",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "ต้องโหลดเนื้อหาทั้งหมดให้เสร็จก่อนจึงจะเริ่มได้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.openReviewQueue",
+      "source": "View my reviews",
+      "translation": "ดูรีวิวของฉัน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.step",
+      "source": "Step {{current}} of {{total}}",
+      "translation": "ขั้นตอน {{current}} ของ {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "ภาษาที่เลือก:",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "ชัดเจน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.edit",
+      "source": "Edit",
+      "translation": "แก้ไข",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "พระวจนะของพระองค์เป็นเหมือนตะเกียงส่องทางให้ข้าพเจ้า เป็นแสงส่องทางให้ข้าพเจ้า",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "การกักเก็บที่ดีที่สุด",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noRecentVerses",
+      "source": "No verse memorised yet",
+      "translation": "ยังไม่ได้ท่องจำบทใดเลย",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuous",
+      "source": "Continuous reading",
+      "translation": "การอ่านอย่างต่อเนื่อง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousMode",
+      "source": "Continuous reading",
+      "translation": "การอ่านอย่างต่อเนื่อง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.gold",
+      "source": "Honey",
+      "translation": "น้ำผึ้ง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousReading",
+      "source": "Continuous reading",
+      "translation": "การอ่านอย่างต่อเนื่อง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "รูปลักษณ์ การแปล ข้อมูล ความเป็นส่วนตัว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNone",
+      "source": "None",
+      "translation": "ไม่มี",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.export",
+      "source": "Export my data",
+      "translation": "ส่งออกข้อมูลของฉัน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconFree",
+      "source": "Default",
+      "translation": "ค่าเริ่มต้น",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "เส้นขอบชัดเจนขึ้น พื้นหลังตกแต่งจางลง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.letterSpacing",
+      "source": "Letter spacing",
+      "translation": "ระยะห่างระหว่างตัวอักษร",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "ตั้งเวลาเตือนไว้แล้ว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "กำลังตรวจสอบคำแปลที่มีอยู่…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "ยิ่งระดับสูงขึ้น ก็ยิ่งต้องจดจำคำศัพท์มากขึ้น",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "ค่าที่คาดหวัง: {{word}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "คำที่ระลึกได้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "กำลังโหลดรายการโปรด…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "ยังไม่มีความสำเร็จใดๆ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "ด้านหน้า: คำขึ้นต้น ด้านหลัง: บทกวีทั้งบท",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.restartReveal",
+      "source": "Start over",
+      "translation": "เริ่มต้นใหม่",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.totalReviews",
+      "source": "Recorded reviews",
+      "translation": "รีวิวที่บันทึกไว้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "กรองตามบทกวี",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailable",
+      "source": "History unavailable right now",
+      "translation": "ประวัติการใช้งานไม่พร้อมใช้งานในขณะนี้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "กลับไปที่รายการอ้างอิงของคุณเพื่อเลือกรายการอื่น",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "แนวคิด",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collapse",
+      "source": "Collapse",
+      "translation": "ทรุด",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_mask",
+      "source": "Hide",
+      "translation": "ซ่อน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.hideText",
+      "source": "Hide text",
+      "translation": "ซ่อนข้อความ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "แสดงข้อความ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "แสดงข้อความและเลือกให้คะแนนก่อนดำเนินการต่อ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.list",
+      "source": "Loading the list…",
+      "translation": "กำลังโหลดรายการ…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introTitle",
+      "source": "A journey that begins with you",
+      "translation": "การเดินทางที่เริ่มต้นจากคุณ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "ทุกอย่างพร้อมแล้ว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "ตัวเลือกของคุณจะปรากฏขึ้นทันที คุณสามารถเปลี่ยนแปลงได้ในภายหลัง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewActivity",
+      "source": "Activity",
+      "translation": "กิจกรรม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activityViews",
+      "source": "Activity view",
+      "translation": "มุมมองกิจกรรม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisEase",
+      "source": "Ease",
+      "translation": "ผ่อนปรน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistencyHint",
+      "source": "{{active}} active days out of {{days}}",
+      "translation": "{{active}} จำนวนวันที่ใช้งานจาก {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardEase",
+      "source": "Ease",
+      "translation": "ผ่อนปรน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "ข้อมูลสมมติที่เก็บไว้ในหน่วยความจำเท่านั้น การเปลี่ยนแปลงจะหายไปเมื่อคุณออกจากหน้าจอนี้และไม่มีผลกระทบต่อครอบครัวของคุณในชีวิตจริง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "พื้นที่สำหรับครอบครัวที่แท้จริง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitLongPreview",
+      "source": "Back to demo session",
+      "translation": "กลับสู่เซสชันสาธิต",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.demo",
+      "source": "Demo: fictional schedule saved; no notifications scheduled or cancelled.",
+      "translation": "ตัวอย่าง: บันทึกตารางเวลาจำลองแล้ว ไม่มีการแจ้งเตือนใด ๆ ที่ถูกกำหนดเวลาหรือยกเลิก",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "ใช้เวลาสักครู่ในการท่องจำข้อความจากพระคัมภีร์",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "ชัดเจน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_doux",
+      "source": "Soft",
+      "translation": "อ่อนนุ่ม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassAccessible",
+      "source": "Accessibility preferences make surfaces opaque. Your settings remain saved.",
+      "translation": "การตั้งค่าการเข้าถึงจะทำให้พื้นผิวบางส่วนทึบแสง การตั้งค่าของคุณจะยังคงถูกบันทึกไว้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassBlur",
+      "source": "Glass blur",
+      "translation": "กระจกเบลอ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "ตัวอย่างสำเนียง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.button",
+      "source": "Button",
+      "translation": "ปุ่ม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "แท็บที่ใช้งานอยู่",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "แหวนแห่งความก้าวหน้า",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageUnavailable",
+      "source": "Image unavailable",
+      "translation": "รูปภาพไม่พร้อมใช้งาน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glass",
+      "source": "Glass",
+      "translation": "กระจก",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "ภาพที่สงบจะให้ผลลัพธ์ที่ดีกว่า",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "อารามและซุ้มประตู",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordMastered",
+      "source": "Mastered verse",
+      "translation": "บทกวีที่เชี่ยวชาญ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "คะแนนเหล่านี้คำนวณจากความคืบหน้าที่บันทึกไว้บนอุปกรณ์นี้ ไม่มีการมอบเหรียญรางวัลหรือคะแนนสะสมจากระยะไกล",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localParticipantState",
+      "source": "Participant recorded locally",
+      "translation": "ผู้เข้าร่วมบันทึกข้อมูลในพื้นที่",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "ตัวนับเหล่านี้จะคงอยู่บนอุปกรณ์นี้ ไม่มีผลลัพธ์หรือคำตอบแบบข้อความอิสระใด ๆ ถูกส่งไปยังเซิร์ฟเวอร์",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unnamedMember",
+      "source": "Unnamed member",
+      "translation": "สมาชิกนิรนาม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconHeart",
+      "source": "Heart",
+      "translation": "หัวใจ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "ไม่สามารถคำนวณคะแนนได้หากโปรไฟล์ไม่ได้เปิดใช้งานอยู่",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.overview",
+      "source": "Overview",
+      "translation": "ภาพรวม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leader",
+      "source": "leading",
+      "translation": "นำหน้า",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityTitle",
+      "source": "Activity",
+      "translation": "กิจกรรม",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "กลับไปหาครอบครัว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "ไม่พบความท้าทาย",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "ความคืบหน้าของแต่ละคนจะถูกบันทึกไว้ในอุปกรณ์ของตนเอง ที่นี่คุณจะเห็นเฉพาะข้อมูลที่ป้อนในอุปกรณ์นี้เท่านั้น",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.connectedCount",
+      "source": "{{connected}} of {{total}} online",
+      "translation": "{{connected}} ของ {{total}} ออนไลน์",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "สีปัจจุบัน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.duration",
+      "source": "Duration",
+      "translation": "ระยะเวลา",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.durationLabel",
+      "source": "Duration",
+      "translation": "ระยะเวลา",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "ภารกิจสำเร็จลุล่วง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "translation": "การตรวจสอบ FSRS เสร็จสมบูรณ์แล้ว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.firstName",
+      "source": "First name",
+      "translation": "ชื่อจริง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.justNow",
+      "source": "just now",
+      "translation": "เมื่อสักครู่นี้เอง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "{{name}} เป็นตัวนำในช่วงเวลานี้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "{{done}} ของ {{total}} เสร็จสิ้นแล้ว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeLabel",
+      "source": "Session type",
+      "translation": "ประเภทเซสชัน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.neverSynced",
+      "source": "Never synced",
+      "translation": "ไม่เคยซิงค์",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "ความท้าทาย เซสชัน และฟีดกิจกรรมจะถูกบันทึกไว้ในอุปกรณ์นี้ ในโหมดโลคอล จะไม่มีเซิร์ฟเวอร์ระยะไกลที่จะส่งข้อมูลไป: ข้อมูลจะอยู่ที่นี่ และสามารถส่งออกข้อมูลสำรองได้จาก การตั้งค่า › ข้อมูล",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodMonth",
+      "source": "Month",
+      "translation": "เดือน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScores",
+      "source": "Show detailed scores",
+      "translation": "แสดงคะแนนโดยละเอียด",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.someone",
+      "source": "A member",
+      "translation": "สมาชิก",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadgeEarned",
+      "source": "Team badge unlocked for this session.",
+      "translation": "ปลดล็อกตราสัญลักษณ์ทีมสำหรับรอบนี้แล้ว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.upToDate",
+      "source": "Up to date",
+      "translation": "อัปเดตล่าสุด",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorAmber",
+      "source": "Amber",
+      "translation": "แอมเบอร์",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineTitle",
+      "source": "One device is enough",
+      "translation": "อุปกรณ์เพียงชิ้นเดียวก็เพียงพอแล้ว",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityLevelUp",
+      "source": "reached a new level",
+      "translation": "ก้าวสู่ระดับใหม่",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "ติดป้ายกำกับ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "แนวคิดนี้ไม่มีอยู่ในฐานข้อมูลความหมายท้องถิ่นอีกต่อไป หรือฐานข้อมูลยังไม่ได้ติดตั้ง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "แนวคิด",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "อยู่ในฐาน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installed",
+      "source": "installed",
+      "translation": "ติดตั้ง",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "ไม่มีป้ายกำกับหลายภาษาในข้อมูลที่ติดตั้งไว้",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestions",
+      "source": "No suggestion available",
+      "translation": "ไม่มีข้อเสนอแนะใดๆ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "ไม่มีแท็กส่วนตัว: สร้างแท็กก่อน",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "ไม่ได้ท่องจำ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTag",
+      "source": "Pick a tag",
+      "translation": "เลือกแท็ก",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "translation": "ตรวจสอบสาขา",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRef",
+      "source": "Verse reference",
+      "translation": "การอ้างอิงข้อพระคัมภ์",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "รูปแบบหนังสือ:บท:ข้อ เหมือนกันทุกฉบับแปล (ยอห์น:3:16 = ยอห์น 3:16)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

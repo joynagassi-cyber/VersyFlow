@@ -1,0 +1,12 @@
+{
+  "scope": "Final interface stabilization, not exhaustive language, device or backend certification. Full route matrix predates final fixes; changed routes and targeted journeys rechecked on final mock build.",
+  "globalTests": { "command": "npx vitest run", "exitCode": 0, "files": 240, "tests": 2060, "seconds": 444.67 },
+  "verify": { "command": "npm run verify", "exitCode": 0, "designFiles": 122, "designTests": 823, "designSeconds": 201.86, "lintErrors": 0, "lintWarnings": 160 },
+  "productionBuild": { "command": "npm run build", "exitCode": 0, "viteSeconds": 15.63 },
+  "mockBuild": { "command": "npm run build:mock", "exitCode": 0, "viteSeconds": 15.19 },
+  "initialMatrix": { "urls": 95, "cases": 285, "detectedIssues": 0, "evidence": "summary.json" },
+  "finalRouteRechecks": { "cases": 15, "detectedIssues": 0, "evidence": "rechecks-summary.json" },
+  "finalJourneys": { "scripts": 7, "localeRuns": 21, "allPassed": true, "evidence": "journeys.json" },
+  "diffCheck": { "command": "git diff --check", "exitCode": 0 },
+  "limitations": ["Incomplete non-FR/EN localization", "No complete physical-device or screen-reader certification", "No remote authorization or transaction guarantees", "Legacy name-keyed participants", "One theme missing a visual in provenance manifest", "Static audit partial/unmeasured criteria remain"]
+}

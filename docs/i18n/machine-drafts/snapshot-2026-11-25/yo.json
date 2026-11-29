@@ -1,0 +1,925 @@
+{
+  "locale": "yo",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moved",
+      "source": "Order saved",
+      "translation": "Ti fi aṣẹ pamọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.fixedPage",
+      "source": "Fixed",
+      "translation": "Ti a ti ṣe atunṣe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.bottomBar",
+      "source": "Bottom bar",
+      "translation": "Pẹpẹ ìsàlẹ̀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.removePage",
+      "source": "Remove {{page}} from shortcuts",
+      "translation": "Yọ {{page}} kuro ninu awọn ọna abuja",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.addPage",
+      "source": "Add {{page}} to shortcuts",
+      "translation": "Fi {{page}} kun awọn ọna abuja",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.contextHelp",
+      "source": "These screens are listed here but open from their parent page: their content requires a selection or an ongoing session.",
+      "translation": "Àwọn ìbòjú yìí ni a kọ síbí ṣùgbọ́n wọ́n ṣí sílẹ̀ láti ojú ìwé òbí wọn: àkóónú wọn nílò àṣàyàn tàbí ìpàdé tí ń lọ lọ́wọ́.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination23",
+      "source": "Challenges",
+      "translation": "Àwọn ìpèníjà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination35",
+      "source": "Backup",
+      "translation": "Àtìlẹ́yìn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination45",
+      "source": "Create a tag",
+      "translation": "Ṣẹ̀dá àmì kan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination51",
+      "source": "New memorization",
+      "translation": "Ìrántí tuntun",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewVerse",
+      "source": "Thy word is a lamp unto my feet, and a light unto my path.",
+      "translation": "Ọ̀rọ̀ rẹ ni fìtílà fún ẹsẹ̀ mi, àti ìmọ́lẹ̀ sí ipa ọ̀nà mi.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "Àwọn àyọkà rẹ, àwọn ìwífún àti ìgbòkègbodò rẹ ni a tọ́jú ní agbègbè nínú àpù yìí. Ìṣiṣẹ́pọ̀ láti ọ̀nà jíjìn kò sí. Fi àfikún ránṣẹ́ kí o tó yí àwọn ẹ̀rọ padà.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.resources",
+      "source": "Resources",
+      "translation": "Àwọn ohun àlùmọ́nì",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_word",
+      "source": "Word by word",
+      "translation": "Ọrọ nipasẹ ọrọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardFront",
+      "source": "Front · Recall the text",
+      "translation": "Iwaju · Ranti ọrọ naa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.appearanceTitle",
+      "source": "Your reading space",
+      "translation": "Ààyè kíkà rẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_one",
+      "source": "{{count, worldInteger}} verse reviewed today",
+      "translation": "Àtúnyẹ̀wò ẹsẹ {{count, worldInteger}} lónìí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityHint",
+      "source": "Challenges and reactions are recorded on this device.",
+      "translation": "A gba àwọn ìpèníjà àti ìṣesí wọn sílẹ̀ lórí ẹ̀rọ yìí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealProgress",
+      "source": "{{current}} of {{total}} parts revealed",
+      "translation": "Àwọn ẹ̀yà {{current}} ti {{total}} tí a ṣí payá",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.hideLast",
+      "source": "Hide the last part",
+      "translation": "Fi apa ikẹhin pamọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chooseVerse",
+      "source": "Choose a verse",
+      "translation": "Yan ẹsẹ kan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.progressIntro",
+      "source": "A record of your journey, without speed targets or comparisons with others.",
+      "translation": "Àkọsílẹ̀ ìrìn àjò rẹ, láìsí àwọn ibi tí o fẹ́ sáré tàbí àfiwé pẹ̀lú àwọn ẹlòmíràn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.returnToPassage",
+      "source": "Return to Scripture",
+      "translation": "Pada si Iwe Mimọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.reviewError",
+      "source": "Your review queue is unavailable",
+      "translation": "Àkójọ àtúnyẹ̀wò rẹ kò sí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.passageUnavailableHint",
+      "source": "The complete passage could not be read. Try again or return to the Bible to choose another passage.",
+      "translation": "A kò le ka gbogbo ẹsẹ náà tán. Gbìyànjú lẹ́ẹ̀kan síi tàbí kí o padà sí Bíbélì láti yan ẹsẹ mìíràn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languagePages",
+      "source": "Language pages",
+      "translation": "Àwọn ojú ìwé èdè",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.nextPage",
+      "source": "Next",
+      "translation": "Itele",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.page",
+      "source": "Page {{current}} of {{total}}",
+      "translation": "Ojú ìwé {{current}} ti {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.returning",
+      "source": "I already have a space · Sign in",
+      "translation": "Mo ti ni aaye kan tẹlẹ · Wọlé",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleHint",
+      "source": "Begin with a translation whose text is available on this device.",
+      "translation": "Bẹ̀rẹ̀ pẹ̀lú ìtumọ̀ tí ọ̀rọ̀ rẹ̀ wà lórí ẹ̀rọ yìí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Title",
+      "source": "Backed by research",
+      "translation": "Ti a ṣe atilẹyin nipasẹ iwadii",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.welcomeTitle",
+      "source": "Memorise the Word, at your own pace",
+      "translation": "Kọ́ Ọ̀rọ̀ náà sórí, ní ìṣísẹ̀ ara rẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsMonth1",
+      "source": "Month 1",
+      "translation": "Oṣù 1",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.month1",
+      "source": "Month 1",
+      "translation": "Oṣù 1",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noMemorizedYet",
+      "source": "No memorized verse yet",
+      "translation": "Kò sí ẹsẹ tí a ti kọ́ sí orí síbẹ̀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakKeepGoing",
+      "source": "keep going at your own pace",
+      "translation": "tẹsiwaju ni iyara tirẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.quickSettings",
+      "source": "Reading settings",
+      "translation": "Àwọn ètò kíkà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.leaveFocus",
+      "source": "Leave focus mode",
+      "translation": "Fi ipo idojukọ silẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.translationNotShipped",
+      "source": "This translation is not bundled with the app.",
+      "translation": "Ìtumọ̀ yìí kò ní ìsopọ̀ mọ́ àpù náà.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "Ìfihàn aládàáṣe nínú {{seconds}}s",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.noFlashcardsHint",
+      "source": "Cards fill up with the verses you memorise on this device.",
+      "translation": "Àwọn káàdì kún fún àwọn ẹsẹ tí o kọ́ sórí lórí ẹ̀rọ yìí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.cardsUnavailable",
+      "source": "Cards unavailable right now",
+      "translation": "Àwọn káàdì kò sí ní ìsinsìnyí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "Ìfihàn aládàáṣe nínú {{seconds}}s",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.unavailable",
+      "source": "Statistics unavailable",
+      "translation": "Àwọn ìṣirò kò sí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.invalidFile",
+      "source": "Invalid or unsupported backup. Use a VersyFlow version 1 file or a legacy record array, no larger than 10 MB. Nothing was imported.",
+      "translation": "Àfikún tí kò tọ́ tàbí tí kò ní àtìlẹ́yìn. Lo fáìlì VersyFlow version 1 tàbí àkójọ àkọsílẹ̀ àtẹ̀yìnwá, tí kò tó 10 MB. Kò sí ohunkóhun tí a kó wọlé.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.title",
+      "source": "Backup",
+      "translation": "Àtìlẹ́yìn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "Retiro, Mecha & Cyber-HUD",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.sanctuary",
+      "source": "Treasures, Wax Seal & Arcade",
+      "translation": "Àwọn Ìṣúra, Èdìdì Wax àti Arcade",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.size",
+      "source": "Size",
+      "translation": "Iwọn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineHeight",
+      "source": "Line height",
+      "translation": "Gíga ìlà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.source-serif-4",
+      "source": "Source Serif 4",
+      "translation": "Orísun Serif 4",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langVersionsCount",
+      "source": "{{count}} version",
+      "translation": "Àtúnṣe {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationDetail",
+      "source": "Details",
+      "translation": "Àwọn àlàyé",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationChapters",
+      "source": "{{count}} chapter",
+      "translation": "Orí {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataSection",
+      "source": "Data & Sync",
+      "translation": "Dátà àti Ìmúṣiṣẹ́pọ̀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationBottomBar",
+      "source": "Bottom bar",
+      "translation": "Pẹpẹ ìsàlẹ̀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.testNotification",
+      "source": "Test a local notification",
+      "translation": "Ṣe idanwo iwifunni agbegbe kan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagSaved",
+      "source": "Tagged — concept added to your semantic tree",
+      "translation": "Àwọn tí a fi àmì sí — èrò tí a fi kún igi ìtumọ̀ rẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.highlight",
+      "source": "Highlight",
+      "translation": "Àmì síi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notInBuild",
+      "source": "Not included",
+      "translation": "Kò sí nínú rẹ̀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "Ngbaradi wiwa…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevel",
+      "source": "Masking level",
+      "translation": "Ipele fifi bo oju bo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.levelValue",
+      "source": "Level {{level}} / 3",
+      "translation": "Ipele {{level}} / 3",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskedWordInput",
+      "source": "Masked word {{index}}",
+      "translation": "Ọ̀rọ̀ tí a fi bò mọ́lẹ̀ {{index}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.retry",
+      "source": "Try again",
+      "translation": "Gbiyanju lẹẹkansi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referencePlaceholder",
+      "source": "Book chapter:verse",
+      "translation": "Orí ìwé: ẹsẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.statsUnavailable",
+      "source": "Statistics unavailable",
+      "translation": "Àwọn ìṣirò kò sí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYet",
+      "source": "No verse worked on yet",
+      "translation": "Kò sí ẹsẹ kankan tó ṣiṣẹ́ lórí rẹ̀ síbẹ̀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYetHint",
+      "source": "Memorize a first verse: achievements unlock as you review.",
+      "translation": "Kọ́ ẹsẹ àkọ́kọ́ sórí: àwọn àṣeyọrí ṣí sílẹ̀ bí o ṣe ń ṣe àtúnyẹ̀wò.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncremental",
+      "source": "Incremental reveal",
+      "translation": "Ìfihàn àfikún",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "Yan ẹsẹ kan ninu Bibeli: ọna naa yoo kan ọrọ rẹ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.legacyNotice",
+      "source": "Last known review ({{count}} total) — earlier sessions are not reconstructed.",
+      "translation": "Àtúnyẹ̀wò tí a mọ̀ kẹ́yìn (àpapọ̀ {{count}}) — a kò tún àwọn ìpàdé ìṣáájú kọ́.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.versions",
+      "source": "Versions",
+      "translation": "Àwọn ẹ̀yà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticIntro",
+      "source": "Explore the ideas connecting your passages. Your own concepts stay separate from the references included with the app.",
+      "translation": "Ṣawari awọn ero ti o so awọn ẹsẹ rẹ pọ. Awọn ero tirẹ wa ni iyatọ si awọn itọkasi ti a fi kun pẹlu app naa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionSaveError",
+      "source": "The collection could not be saved. Your name is still here: try again.",
+      "translation": "A ko le fi àkójọ náà pamọ́. Orúkọ rẹ ṣì wà níbí: gbìyànjú lẹ́ẹ̀kan síi.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.demoBible",
+      "source": "In the local demo, only the bundled Louis Segond translation is available on this device.",
+      "translation": "Nínú àfihàn àdúgbò, ìtumọ̀ Louis Segond tí a so pọ̀ nìkan ló wà lórí ẹ̀rọ yìí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeLabel",
+      "source": "WELCOME HOME",
+      "translation": "Ẹ KÁÀBỌ̀ SÍLÉ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signInTitle",
+      "source": "Welcome back",
+      "translation": "ku aabọ pada",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleTitle",
+      "source": "The Bible, close at hand",
+      "translation": "Bíbélì, tó sún mọ́ wa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressTitle",
+      "source": "Every step matters",
+      "translation": "Igbesẹ kọọkan ṣe pataki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successDesc",
+      "source": "Your space is ready. The next part of your journey starts now.",
+      "translation": "Àyè rẹ ti ṣetán. Apá ìrìnàjò rẹ tó tẹ̀lé bẹ̀rẹ̀ nísinsìnyí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.retry",
+      "source": "Try again",
+      "translation": "Gbiyanju lẹẹkansi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisVolume",
+      "source": "Volume",
+      "translation": "Iwọn didun",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksTitle",
+      "source": "Most practised books",
+      "translation": "Àwọn ìwé tí a ti kọ́ jùlọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "−{{count}} ni àná",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreakRing",
+      "source": "of 30 d",
+      "translation": "ti 30 ọjọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.inactiveDays",
+      "source": "days without review",
+      "translation": "awọn ọjọ laisi atunyẹwo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.peakDay",
+      "source": "single-day record",
+      "translation": "àkọsílẹ̀ ọjọ́ kan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeStarted",
+      "source": "Fictional challenge in progress",
+      "translation": "Ìpèníjà ìtàn àròsọ ń lọ lọ́wọ́",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyStartChallenge",
+      "source": "Start fictional challenge",
+      "translation": "Bẹ̀rẹ̀ ìpèníjà ìtàn àròsọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.notice",
+      "source": "Sample data for this screen only. Your real data is not changed.",
+      "translation": "Àpẹẹrẹ dátà fún ìbòjú yìí nìkan. A kò yípadà dátà gidi rẹ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "N ṣe àtúntò…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorization",
+      "source": "Bible memorization",
+      "translation": "Ìrántí Bíbélì",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.days",
+      "source": "Days",
+      "translation": "Àwọn ọjọ́",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPresets",
+      "source": "Glass presets",
+      "translation": "Àwọn ètò dígí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_bgBlur",
+      "source": "Image blur",
+      "translation": "Àwọ̀rán tí kò wúwo mọ́",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewBackground",
+      "source": "The background shows through the card.",
+      "translation": "Àkọlé náà fi hàn nípasẹ̀ káàdì náà.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-sanctuaire-bois",
+      "source": "Quiet Sanctuary",
+      "translation": "Ibi Mímọ́ Tí Ó Dákẹ́",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsPartial",
+      "source": "Partial total: only challenges are available. Memorization records are loading or could not be read.",
+      "translation": "Àròpọ̀ díẹ̀: àwọn ìpèníjà nìkan ló wà. Àwọn àkọsílẹ̀ ìkọ́kọ́rí ń kó jọ tàbí a kò lè kà wọ́n.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionLabel",
+      "source": "On this device",
+      "translation": "Lórí ẹ̀rọ yìí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconFire",
+      "source": "Flame",
+      "translation": "Iná",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFeed",
+      "source": "Family feed",
+      "translation": "Àkójọ oúnjẹ ìdílé",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.youMemorizeAs",
+      "source": "You are memorising as",
+      "translation": "O n ranti bi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfileDesc",
+      "source": "Create a profile to memorise: it stays on this device and can join the family.",
+      "translation": "Ṣẹ̀dá ìwífún kan láti fi pamọ́: ó dúró lórí ẹ̀rọ yìí ó sì lè dara pọ̀ mọ́ ìdílé náà.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeKind",
+      "source": "Challenge type",
+      "translation": "Irú ìpèníjà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeTabs",
+      "source": "Challenge filters",
+      "translation": "Àwọn Àlẹ̀mọ́ Ìpèníjà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengesTitle",
+      "source": "Team challenges",
+      "translation": "Àwọn ìpèníjà ẹgbẹ́",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.devicesHonest",
+      "source": "Only one device is known today. Other devices will appear once multi-device sync is wired: it is not simulated here.",
+      "translation": "Ẹ̀rọ kan ṣoṣo ni a mọ̀ lónìí. Àwọn ẹ̀rọ mìíràn yóò fara hàn nígbà tí a bá ti so ìṣọ̀kan ẹ̀rọ púpọ̀ pọ̀: a kò ṣe àfarawé rẹ̀ níbí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.fromChallenges",
+      "source": "Challenges",
+      "translation": "Àwọn ìpèníjà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderSource",
+      "source": "Local leaderboard: it adds up challenge points for this family on this device. Members’ reviews are not yet compared across devices.",
+      "translation": "Àkójọ ìdarí agbègbè: ó ń ṣàfikún àwọn kókó ìpèníjà fún ìdílé yìí lórí ẹ̀rọ yìí. A kò tí ì fi àwọn àtúnyẹ̀wò àwọn ọmọ ẹgbẹ́ wéra pẹ̀lú àwọn ẹ̀rọ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderboardTitle",
+      "source": "Leaderboard",
+      "translation": "Àkójọ Ìdarí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.live",
+      "source": "Live",
+      "translation": "Lóògbé",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeMasking",
+      "source": "Masking",
+      "translation": "Ṣíṣe ìbòjú",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myCard",
+      "source": "My card",
+      "translation": "Káàdì mi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallenges",
+      "source": "No challenge in this tab",
+      "translation": "Kò sí ìpèníjà nínú tábìlì yìí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengesDesc",
+      "source": "Create a challenge and track the progress saved on this device.",
+      "translation": "Ṣẹ̀dá ìpèníjà kan kí o sì tọ́pasẹ̀ ìlọsíwájú tí a fipamọ́ lórí ẹ̀rọ yìí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notKnown",
+      "source": "Missed it",
+      "translation": "Mo padanu rẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingChanges",
+      "source": "changes",
+      "translation": "awọn iyipada",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBonus",
+      "source": "Team bonus",
+      "translation": "Ẹ̀bùn ẹgbẹ́",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.you",
+      "source": "you",
+      "translation": "iwọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceTitle",
+      "source": "Everyone at their own pace",
+      "translation": "Gbogbo eniyan ni iyara tiwọn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankTitle",
+      "source": "Leaderboard and challenges",
+      "translation": "Ipò aṣáájú àti àwọn ìpèníjà",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankBody",
+      "source": "Keep each other motivated.",
+      "translation": "Jẹ́ kí ara yín ní ìtara.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "A ka igi kan lati inu tag kan: ṣii “Awọn afi mi”.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.subtitle",
+      "source": "Semantic trees",
+      "translation": "Àwọn igi ìtumọ̀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestionsSub",
+      "source": "Next branches to explore",
+      "translation": "Àwọn ẹ̀ka tó tẹ̀lé láti ṣe àwárí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.masteryUnavailable",
+      "source": "Mastery levels could not be read for this passage.",
+      "translation": "A ko le ka awọn ipele oye fun iwe yii.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.emptyDesc",
+      "source": "A note is added from the verse reader: it stays private on this device.",
+      "translation": "A fi àkọsílẹ̀ kan kún un láti ọ̀dọ̀ ẹni tó ń ka ẹsẹ náà: ó dúró ní ìkọ̀kọ̀ lórí ẹ̀rọ yìí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.delete",
+      "source": "Delete the note",
+      "translation": "Pa akọsilẹ rẹ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.noDates",
+      "source": "The creation date is not stored in the current format: it will appear once notes have their own entity. No date is shown meanwhile.",
+      "translation": "A kò tọ́jú ọjọ́ ìṣẹ̀dá náà ní ọ̀nà tí a gbà ń lò ó: yóò fara hàn nígbà tí àwọn àkọsílẹ̀ bá ní ohun tiwọn. Kò sí ọjọ́ tí a fi hàn ní àkókò yìí.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.addFromBible",
+      "source": "Add a note from the Bible",
+      "translation": "Fi àkọsílẹ̀ kan kún un láti inú Bíbélì",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

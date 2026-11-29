@@ -1,26 +1,26 @@
 # Audit UX/UI Playbook 2026 — application à VersyFlow
 
 Généré par `node scripts/audit-playbook.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-11-23 15:10 (UTC).
+Exécuté le 2026-11-28 15:48 (UTC).
 
-**Bilan : 47 vérifiés · 7 partiels · 0 en échec · 23 non vérifiables ici** (77 règles).
+**Bilan : 43 vérifiés · 9 partiels · 0 en échec · 25 non vérifiables ici** (77 règles).
 
 Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *partiel* = une partie est mesurée, le reste demande un appareil ou un navigateur ; *non vérifiable ici* = la preuve exige un rendu réel, et la façon de le vérifier est indiquée.
 
 | ID | § | Niveau | Verdict | Règle | Mesure |
 | --- | --- | --- | --- | --- | --- |
-| A01 | A | BLOCKING | **PASS** | Un seul titre de niveau 1 par écran, sans niveau sauté | 91 écrans analysés, 0 h1 en double |
-| A02 | A | BLOCKING | **PASS** | Chaque région de navigation est un repère nommé | main nommé, 6/6 nav nommés, 5 repères main |
-| A03 | A | MAJOR | **PASS** | L'état actif se voit autrement qu'en gras | 12 `aria-current`, 16 style(s) actif dédié(s) |
+| A01 | A | BLOCKING | **PASS** | Un seul titre de niveau 1 par écran, sans niveau sauté | 92 écrans analysés, 0 h1 en double |
+| A02 | A | BLOCKING | **PASS** | Chaque région de navigation est un repère nommé | main nommé, 12/12 nav nommés, 5 repères main |
+| A03 | A | MAJOR | **PASS** | L'état actif se voit autrement qu'en gras | 17 `aria-current`, 21 style(s) actif dédié(s) |
 | A04 | A | MAJOR | **PASS** | Cinq entrées au plus dans une barre principale | 4 onglets déclarés |
-| A05 | A | MAJOR | **PASS** | Retour = écran précédent, pas l'accueil | 24 retours utilisent l'historique |
+| A05 | A | MAJOR | **PASS** | Retour = écran précédent, pas l'accueil | 23 retours utilisent l'historique |
 | A06 | A | BLOCKING | **UNVERIFIABLE** | Un seul objectif et une action primaire par écran | jugement de conception : compte les actions primaires visibles sur l’écran rendu |
-| B01 | B | BLOCKING | **PASS** | Texte courant ≥ 4,5:1 sur son fond réel |  |
-| B02 | B | BLOCKING | **PASS** | Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1 | tous les couples titre ≥ Infinity:1 |
-| B03 | B | BLOCKING | **PASS** | Icônes porteuses de sens, bordures et focus ≥ 3:1 | 31 contours de focus, icônes colorées par jeton |
-| B04 | B | BLOCKING | **PASS** | L'information n'est jamais portée par la couleur seule | 69 états exposés en ARIA, 143 libellés textuels |
+| B01 | B | BLOCKING | **UNVERIFIABLE** | Texte courant ≥ 4,5:1 sur son fond réel | aucun couple de couleurs résolu statiquement |
+| B02 | B | BLOCKING | **UNVERIFIABLE** | Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1 | aucun couple de couleurs résolu statiquement |
+| B03 | B | BLOCKING | **PASS** | Icônes porteuses de sens, bordures et focus ≥ 3:1 | 34 contours de focus, icônes colorées par jeton |
+| B04 | B | BLOCKING | **PASS** | L'information n'est jamais portée par la couleur seule | 73 états exposés en ARIA, 190 libellés textuels |
 | B05 | B | MAJOR | **PASS** | Le mode sombre est un second jeu de jetons, pas un filtre | bloc `[data-theme="dark"]` dédié, aucun filtre inverseur |
-| B06 | B | MAJOR | **PASS** | Rien ne disparaît en contraste élevé ni en niveaux de gris | 17 règles de contraste élevé |
+| B06 | B | MAJOR | **PASS** | Rien ne disparaît en contraste élevé ni en niveaux de gris | 18 règles de contraste élevé |
 | C01 | C | BLOCKING | **PASS** | Rien d'utile sous 12 px à l'échelle par défaut | plancher mesuré : 12px (échelle), aucune taille arbitraire sous 12px |
 | C02 | C | MAJOR | **PARTIAL** | Le texte tient à 200 % sans perte ni défilement horizontal | zoom autorisé (maximum-scale=5) ; rendu à 200 % non mesuré sans navigateur |
 | C03 | C | MAJOR | **UNVERIFIABLE** | Le texte suit la taille système jusqu’à 200 % | nécessite un appareil iOS/Android avec Dynamic Type activé |
@@ -35,30 +35,30 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | D07 | D | MAJOR | **UNVERIFIABLE** | Gestes système préservés | nécessite iOS/Android |
 | E01 | E | BLOCKING | **PASS** | Les cinq états existent : vide, chargement, erreur, succès, limite | vide (`EmptyState`), chargement (`ScreenSkeleton` + 25 formes d’écran), erreur (`ErrorBoundary`), succès, limite : présents |
 | E02 | E | BLOCKING | **PASS** | L'état vide propose une action | `EmptyState` accepte une action |
-| E03 | E | MAJOR | **PASS** | L'erreur dit quoi faire, pas seulement ce qui a échoué | 28 messages d'erreur orientés action |
-| E04 | E | MAJOR | **PASS** | Le chargement réserve la place du contenu, sans saut | 25 formes d’écran, 5 familles au repli de route (place réservée par écran) |
-| E05 | E | MAJOR | **PASS** | Un état désactivé explique pourquoi et comment l’activer | 5 élément(s) désactivé(s) relié(s) à une explication (106 attributs disabled) |
+| E03 | E | MAJOR | **PASS** | L'erreur dit quoi faire, pas seulement ce qui a échoué | 27 messages d'erreur orientés action |
+| E04 | E | MAJOR | **PASS** | Le chargement réserve la place du contenu, sans saut | 26 formes d’écran, 5 familles au repli de route (place réservée par écran) |
+| E05 | E | MAJOR | **PASS** | Un état désactivé explique pourquoi et comment l’activer | 25 élément(s) désactivé(s) relié(s) à une explication (134 attributs disabled) |
 | F01 | F | BLOCKING | **PASS** | Chaque champ a un libellé visible relié au programme | tous les champs portent un nom accessible (`aria-label`, `aria-labelledby` ou `<label>` englobant) |
 | F02 | F | BLOCKING | **UNVERIFIABLE** | Le message d'erreur est sous son champ et nomme la règle | position du message non mesurable sans rendu |
-| F03 | F | BLOCKING | **PASS** | Le champ fautif porte `aria-invalid` et l’erreur est annoncée | 2 `aria-invalid`, 27 zone(s) live |
+| F03 | F | BLOCKING | **PASS** | Le champ fautif porte `aria-invalid` et l’erreur est annoncée | 4 `aria-invalid`, 51 zone(s) live |
 | F04 | F | MAJOR | **UNVERIFIABLE** | Le formulaire ne demande que ce qu’il utilise | jugement de conception |
-| F05 | F | MAJOR | **PASS** | Clavier adapté (`type`, `inputMode`) et autocomplétion | 6 types adaptés, 1 inputMode, 6 autocomplete |
-| F06 | F | MAJOR | **PASS** | Action primaire unique et échappatoire possible | 6 annulations, 50 retours |
+| F05 | F | MAJOR | **PASS** | Clavier adapté (`type`, `inputMode`) et autocomplétion | 12 types adaptés, 1 inputMode, 8 autocomplete |
+| F06 | F | MAJOR | **PASS** | Action primaire unique et échappatoire possible | 9 annulations, 39 retours |
 | G01 | G | BLOCKING | **PASS** | La langue de la page est déclarée | `lang` statique sur `<html>` + synchronisation i18n à l’exécution |
 | G02 | G | BLOCKING | **PASS** | Aucune largeur de texte figée : la chaîne la plus longue tient | aucune largeur fixe > 320 px ; retours à la ligne assurés |
-| G03 | G | MAJOR | **PASS** | Un seul format de nombre par écran, celui de la langue | 12 formats locaux via `Intl` |
+| G03 | G | MAJOR | **PASS** | Un seul format de nombre par écran, celui de la langue | 21 formats locaux via `Intl` |
 | G04 | G | MAJOR | **PASS** | Pas de texte de remplissage, pas de promesse invérifiable | aucun lorem ipsum, aucun « bientôt disponible » |
-| G05 | G | MAJOR | **PASS** | En RTL la mise en page se retourne sans casser les icônes directionnelles | tout est logique (134 classes `ps/pe/ms/me/start/end`), 73 icônes directionnelles miroirées en RTL |
-| G06 | G | MINOR | **PASS** | Dates et heures relatives ou localisées | 25 format(s) relatif(s)/localisé(s) |
-| H01 | H | BLOCKING | **PASS** | Tout est utilisable au clavier, focus visible, sans piège | lien d’évitement, 41 règles `:focus-visible`, fermeture Échap |
+| G05 | G | MAJOR | **PASS** | En RTL la mise en page se retourne sans casser les icônes directionnelles | tout est logique (126 classes `ps/pe/ms/me/start/end`), 56 icônes directionnelles miroirées en RTL |
+| G06 | G | MINOR | **PASS** | Dates et heures relatives ou localisées | 22 format(s) relatif(s)/localisé(s) |
+| H01 | H | BLOCKING | **PARTIAL** | Tout est utilisable au clavier, focus visible, sans piège | lien d’évitement, 43 règles focus et dialogues gérés ; menu mobile testé au clavier, campagne de toutes les pages restante |
 | H02 | H | BLOCKING | **PASS** | Chaque image a un texte alternatif ou est décorative | toutes les balises `<img>` portent `alt` ou `aria-hidden` |
 | H03 | H | BLOCKING | **PASS** | Chaque commande a un nom accessible, icônes comprises | aucun bouton sans nom accessible détecté |
 | H04 | H | BLOCKING | **PASS** | Le focus est déplacé après navigation, sans le voler | gestionnaire de focus monté 1 fois (coquille commune aux deux formats), contrat testé |
 | H05 | H | MAJOR | **UNVERIFIABLE** | Zoom système et navigateur testés à 200 % | rendu à 200 % non mesurable sans navigateur |
-| H06 | H | MAJOR | **PASS** | Les composants exposent rôles et états exacts | 52 rôles explicites posés |
+| H06 | H | MAJOR | **PASS** | Les composants exposent rôles et états exacts | 101 rôles explicites posés |
 | I01 | I | MAJOR | **PASS** | Aucune image ou police bloquante au premier écran | polices auto-hébergées en `font-display: swap` |
 | I02 | I | MAJOR | **PARTIAL** | Pas de décalage de mise en page à l’arrivée du contenu (CLS ≤ 0,1) | squelettes à la géométrie réelle (25 formes, repli de route par famille) ; CLS non mesuré sans navigateur |
-| I03 | I | BLOCKING | **PASS** | Le réglage « réduire le mouvement » est respecté | 10 blocs `prefers-reduced-motion`, dont un pour les animations nommées |
+| I03 | I | BLOCKING | **PASS** | Le réglage « réduire le mouvement » est respecté | 14 blocs `prefers-reduced-motion`, dont un pour les animations nommées |
 | I04 | I | MAJOR | **PASS** | Aucune animation > 400 ms sans raison, aucune boucle infinie | 4 animation(s) au-delà de 400 ms, toutes déclarées dans `JUSTIFIED_LONG_ANIMATIONS` et jouées une seule fois |
 | I05 | I | MINOR | **UNVERIFIABLE** | Premier rendu utile < 2,5 s sur réseau médian | mesure réseau réelle non reproductible ici |
 | J01 | J | BLOCKING | **PARTIAL** | Android : edge-to-edge et encoches gérées | `viewport-fit=cover` et encoches déclarés ; rendu Android non testé |
@@ -77,10 +77,10 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | J14 | J | MAJOR | **UNVERIFIABLE** | Linux : thème sombre et contraste élevé suivis | cible Linux non construite |
 | J15 | J | BLOCKING | **PARTIAL** | Web : utilisable de 320 à 1920 px sans défilement horizontal | aucune largeur > 320 px ; contrôle de rendu à 320/390/768/1280 non fait |
 | J16 | J | MAJOR | **PASS** | Web : zones sûres et zoom de page non bloqué | `viewport-fit=cover`, insets `env(...)`, zoom autorisé (5×) |
-| K01 | K | BLOCKING | **PASS** | Aucune case pré-cochée, refuser aussi simple qu’accepter | 2 interrupteurs de consentement, état exposé par `role="switch"`, aucun pré-coché |
+| K01 | K | BLOCKING | **PARTIAL** | Aucune case pré-cochée, refuser aussi simple qu’accepter | aucun contrôle de consentement dans cette version locale ; notice affichée, audit juridique et des éventuelles collectes hors de ce contrôle statique |
 | K02 | K | BLOCKING | **PASS** | Aucune promesse inventée, aucun chiffre sans source ni date | mode démo signalé à l’écran, sources bibliques documentées et datées |
 | K03 | K | MAJOR | **UNVERIFIABLE** | Le total, frais inclus, est visible avant engagement | aucun parcours payant dans l’application aujourd’hui |
-| K04 | K | MAJOR | **PASS** | On peut quitter un parcours sans perdre son travail | 37 mécanismes de persistance/brouillon |
+| K04 | K | MAJOR | **PASS** | On peut quitter un parcours sans perdre son travail | 28 mécanismes de persistance/brouillon |
 | L01 | L | BLOCKING | **PASS** | Des jetons partout, aucune couleur codée en dur dans un écran | aucune couleur hexadécimale dans les écrans |
 | L02 | L | BLOCKING | **PASS** | Le résultat sépare vérifié / estimé / non fait | ce rapport sépare PASS, PARTIAL (mesuré en partie), FAIL, UNVERIFIABLE (non fait) et n’accorde aucune réussite par défaut |
 | L03 | L | MAJOR | **PASS** | Chaque case cochée repose sur une preuve reproductible | chaque règle est recalculée par `node scripts/audit-playbook.mjs` sur l’état du dépôt |
@@ -92,6 +92,8 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | ID | Règle | Pourquoi | Comment |
 | --- | --- | --- | --- |
 | A06 | Un seul objectif et une action primaire par écran | jugement de conception : compte les actions primaires visibles sur l’écran rendu | revoir les 91 écrans (docs/plan/journeys) ou un test d’utilisateur |
+| B01 | Texte courant ≥ 4,5:1 sur son fond réel | aucun couple de couleurs résolu statiquement | mesurer les couleurs calculées sur les surfaces rendues |
+| B02 | Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1 | aucun couple de couleurs résolu statiquement | mesurer les couleurs calculées des titres dans le navigateur |
 | C03 | Le texte suit la taille système jusqu’à 200 % | nécessite un appareil iOS/Android avec Dynamic Type activé | tester sur appareil avec la taille de police système à 200 % |
 | D04 | Windows : 40 × 40 epx en tactile | cible Windows non construite (pas d’empaquetage Electron/Tauri dans le dépôt) | empaqueter puis tester au doigt sur Windows |
 | D05 | Bureau : souris 22–28 pt, cibles espacées | espacement réel entre cibles non mesurable sans rendu | inspection dans le navigateur, onglet Accessibilité |

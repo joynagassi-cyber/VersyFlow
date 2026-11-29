@@ -37,6 +37,7 @@ import { useIsDesktop } from '@/hooks/useIsDesktop';
  * section (c'est ce qu'on lit dans un fil d'Ariane) ; aucun nom inventé.
  */
 const SECTION_LABELS: { prefix: string; key: string; fallback: string }[] = [
+  { prefix: '/tabs/memorization', key: 'shell.memorization', fallback: 'Mémorisation' },
   { prefix: '/tabs/home', key: 'nav.home', fallback: 'Accueil' },
   { prefix: '/tabs/explore', key: 'nav.explore', fallback: 'Explorer' },
   { prefix: '/tabs/progress', key: 'nav.progress', fallback: 'Progrès' },

@@ -90,6 +90,18 @@ export class MockDb {
         this.state = next;
         this.emit();
       });
+      // A hard navigation can happen immediately after a successful import,
+      // before the debounced write. Flush synchronously while storage is live.
+      const flushPending = () => {
+        if (this.persistTimer === null) return;
+        clearTimeout(this.persistTimer);
+        this.persistTimer = null;
+        this.persist();
+      };
+      window.addEventListener('pagehide', flushPending);
+      if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPending();
+      });
     }
   }
 

@@ -1,0 +1,1051 @@
+{
+  "locale": "ig",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moveBefore",
+      "source": "Choose the row to insert this page before.",
+      "translation": "Họrọ ahịrị ị ga-etinye ibe a tupu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.allPages",
+      "source": "All available pages",
+      "translation": "Ibe niile dị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverFileError",
+      "source": "Choose a JPEG, PNG or WebP image smaller than 8 MB.",
+      "translation": "Họrọ onyonyo JPEG, PNG ma ọ bụ WebP nke pere mpe karịa 8 MB.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "Nchọta Wikimedia Commons nke ọha, enweghị akaụntụ ma ọ bụ igodo. A na-eziga okwu ọchụchọ gị na Wikimedia; ịhọrọ onyonyo na-ebugo ya site na sava ha.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination26",
+      "source": "Family activity",
+      "translation": "Ihe omume ezinụlọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination40",
+      "source": "Bible versions",
+      "translation": "Nsụgharị Baịbụl",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination43",
+      "source": "Semantic memory",
+      "translation": "Ebe nchekwa mkpụrụokwu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.automaticAccent",
+      "source": "Automatic · theme or image",
+      "translation": "Akpaaka · isiokwu ma ọ bụ onyonyo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.newWindow",
+      "source": "Opens a new window",
+      "translation": "Na-emepe windo ọhụrụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_verse",
+      "source": "Whole verse",
+      "translation": "Amaokwu zuru ezu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardBack",
+      "source": "Back · Check your recall",
+      "translation": "Laghachi · Lelee ncheta gị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.palettes",
+      "source": "Interface palette",
+      "translation": "Palette ihu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "Ọ dịghị isiokwu ndị dabara na nchọta a.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityEmpty",
+      "source": "Your shared story begins here. Family activity will appear as you take part in challenges.",
+      "translation": "Akụkọ gị gbasara onwe gị na-amalite ebe a. Ihe omume ezinụlọ ga-apụta ka ị na-esonye na ihe ịma aka.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.verseNumber",
+      "source": "Verse {{number}}",
+      "translation": "Amaokwu {{number}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.individualRating",
+      "source": "In this exercise, a rating applies only to the displayed verse. Choose another verse to continue the passage.",
+      "translation": "N'ime ihe omume a, ọkwa ahụ metụtara naanị amaokwu egosiri. Họrọ amaokwu ọzọ iji gaa n'ihu na paragraf ahụ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.ratingSaved",
+      "source": "Your rating was saved for this verse.",
+      "translation": "E chekwara ọkwa gị maka amaokwu a.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chooseVerseHint",
+      "source": "Reading opens at this verse. A subtle marker will show it briefly, then disappear.",
+      "translation": "Ọgụgụ ihe na-amalite n'amaokwu a. Ihe nrịbama dị nro ga-egosi ya nwa oge, wee pụọ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.openVerse",
+      "source": "Open verse {{verse}}",
+      "translation": "Mepee amaokwu {{verse}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.loadingPassage",
+      "source": "Opening {{book}}, chapter {{chapter}}…",
+      "translation": "Na-emepe {{book}}, isiakwụkwọ {{chapter}}…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chapterReadError",
+      "source": "The text could not be read. Passages already opened remain available.",
+      "translation": "A pụghị ịgụ ederede ahụ. E mepelarị akụkụ ndị ahụ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.openCalendar",
+      "source": "View my review calendar",
+      "translation": "Lee kalenda nyocha m",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.detailedStats",
+      "source": "View detailed statistics",
+      "translation": "Lee ọnụọgụgụ zuru ezu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.passageUnavailable",
+      "source": "This passage is unavailable",
+      "translation": "Akụkụ a adịghị adị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.nextReviewLabel",
+      "source": "Next review",
+      "translation": "Nyocha na-esote",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays_one",
+      "source": "In {{days}} day",
+      "translation": "Na ụbọchị {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.ratingSaveError",
+      "source": "Your response could not be saved. The passage is still here: select your rating again to retry.",
+      "translation": "Enweghị ike ịchekwa azịza gị. Nkebi a ka dị ebe a: họrọ ọkwa gị ọzọ iji nwaa ọzọ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.suggestedLanguages",
+      "source": "Start here",
+      "translation": "Malite ebe a",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noLanguage",
+      "source": "No language found. Try its name or language code.",
+      "translation": "Achọtaghị asụsụ ọ bụla. Nwaa aha ya ma ọ bụ koodu asụsụ ya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.showSuggestions",
+      "source": "Back to suggestions",
+      "translation": "Laghachi na aro ndị a tụrụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.showAllLanguages",
+      "source": "View all {{count}} languages",
+      "translation": "Lee asụsụ {{count}} niile",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeKicker",
+      "source": "A space for Scripture",
+      "translation": "Oghere maka Akwụkwọ Nsọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.readyTitle",
+      "source": "Your space is ready.",
+      "translation": "Oghere gị dị njikere.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noBible",
+      "source": "No translation is bundled on this device. An available translation is needed to continue.",
+      "translation": "Enweghị nsụgharị ọ bụla dị na ngwaọrụ a. A chọrọ ntụgharị asụsụ dịnụ iji gaa n'ihu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.fsrsTitle",
+      "source": "Return at the right time",
+      "translation": "Lọghachi n'oge kwesịrị ekwesị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.fsrsDescription",
+      "source": "Spaced reviews help you revisit a passage after an interval adapted to your responses.",
+      "translation": "Nyocha ndị e tinyere n'ime oghere na-enyere gị aka ileghachi anya n'otu ebe mgbe oge ụfọdụ dabara na azịza gị gasịrị.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.copy",
+      "source": "Copy",
+      "translation": "Detuo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Desc",
+      "source": "No time wasted on what you already know. Focus on what still needs your attention.",
+      "translation": "Anaghị m egbu oge n'ihe ị maara. Lekwasị anya n'ihe ka chọrọ nlebara anya gị.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakWeekLabel",
+      "source": "Streak over the last seven days, in universal time",
+      "translation": "Mee ihe n'ime ụbọchị asaa gara aga, n'oge ụwa niile",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.newVerseDesc",
+      "source": "New verse",
+      "translation": "Amaokwu ọhụrụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.notesDesc",
+      "source": "Semantic memory",
+      "translation": "Ebe nchekwa mkpụrụokwu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.memorizeDesc",
+      "source": "New verse",
+      "translation": "Amaokwu ọhụrụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.enterFocus",
+      "source": "Read without distractions",
+      "translation": "Gụọ ihe n'enweghị ihe ndọpụ uche",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.previousChapter",
+      "source": "Previous chapter",
+      "translation": "Isiakwụkwọ gara aga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.noResults",
+      "source": "No results for",
+      "translation": "Enweghị nsonaazụ maka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.memorizeVerse",
+      "source": "Memorise a verse",
+      "translation": "Buru amaokwu n'isi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteredSingle",
+      "source": "Mastered",
+      "translation": "Emechaala nke ọma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.uiFont",
+      "source": "Interface font",
+      "translation": "Mkpisi ihu nke interface",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.deleteAccountHint",
+      "source": "Deleting the account requires a connected session: it is not possible offline from this device, so that unsynced data is never deleted.",
+      "translation": "Ihichapụ akaụntụ ahụ chọrọ nnọkọ ejikọrọ: ọ gaghị ekwe omume ịnọ n'ịntanetị na ngwaọrụ a, nke mere na a gaghị ehichapụ data na-anaghị ejikọta.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.accountRequired",
+      "source": "Sign in to a local account to export or import passages.",
+      "translation": "Banye na akaụntụ mpaghara iji bupu ma ọ bụ bubata ụzọ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSeasonal",
+      "source": "Free seasonal edition",
+      "translation": "Mbipụta oge efu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.cosmos",
+      "source": "Cosmos, Moon & Stained Glass",
+      "translation": "Cosmos, Ọnwa na iko agba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.bitter",
+      "source": "Bitter",
+      "translation": "Ilu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.merriweather",
+      "source": "Merriweather",
+      "translation": "Merrieweather",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.versions",
+      "source": "Bible versions",
+      "translation": "Nsụgharị Baịbụl",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationPushHint",
+      "source": "Enables push reminders on this device (no server) using the times above.",
+      "translation": "Na-eme ka ncheta nrụgide dị na ngwaọrụ a (enweghị sava) site na iji oge dị n'elu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.copy",
+      "source": "Copy",
+      "translation": "Detuo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagHint",
+      "source": "Added immediately to your semantic tree",
+      "translation": "Agbakwunyere ozugbo na osisi nkọwa gị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataStats",
+      "source": "My statistics",
+      "translation": "Ọnụọgụ m",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotInBuildHint",
+      "source": "This version is not included in this build.",
+      "translation": "Ụdị a adịghị na nrụpụta a.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "comparison.language",
+      "source": "Comparison language",
+      "translation": "Asụsụ ntụnyere",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.brandHome",
+      "source": "VersyFlow — Home",
+      "translation": "VersyFlow — Ebe Obibi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wrongCount",
+      "source": "to review",
+      "translation": "inyocha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notifications.loading",
+      "source": "Loading notifications…",
+      "translation": "Na-ebugo ọkwa…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.unavailable",
+      "source": "Achievements unavailable right now",
+      "translation": "Mmezu adịghị ugbu a",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.emptyDesc",
+      "source": "Your review sessions will appear here chronologically after your first review.",
+      "translation": "Oge nyocha gị ga-apụta ebe a n'usoro oge niile mgbe nyocha mbụ gị gasịrị.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.avgStability",
+      "source": "Avg. stability",
+      "translation": "Nkwụsi ike nkezi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.conceptMissing",
+      "source": "This concept was not found",
+      "translation": "Achọtaghị echiche a",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readError",
+      "source": "This content could not be read",
+      "translation": "Enweghị ike ịgụ ọdịnaya a",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.recallBeforeReveal",
+      "source": "Take a moment to recall the passage, then show the text to compare with the original.",
+      "translation": "Were obere oge cheta akụkụ akwụkwọ nsọ ahụ, wee gosi akụkụ akwụkwọ nsọ ahụ ka o jiri ya tụnyere nke mbụ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeKicker",
+      "source": "A journey of faith, one verse at a time.",
+      "translation": "Njem okwukwe, otu amaokwu n'otu oge.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeTitle",
+      "source": "Keep the Word close to your heart.",
+      "translation": "Debe Okwu ahụ n'obi gị.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.confirmEmail",
+      "source": "Check your email to confirm your account, then sign in.",
+      "translation": "Lelee ozi email gị iji kwado akaụntụ gị, wee banye.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introDesc",
+      "source": "Discover how VersyFlow supports you, then create a space that feels like yours.",
+      "translation": "Chọpụta otu VersyFlow si akwado gị, wee mepụta oghere dị ka nke gị.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleDesc",
+      "source": "Explore the books and find the passages that accompany you.",
+      "translation": "Chọpụta akwụkwọ ndị ahụ ma chọta amaokwu ndị na-eso gị.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeDesc",
+      "source": "Personalize your profile and the colors of your space.",
+      "translation": "Mee ka profaịlụ gị na agba nke oghere gị bụrụ nke ahaziri iche.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.profileTitle",
+      "source": "Your space, your story",
+      "translation": "Oghere gị, akụkọ gị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryFuture",
+      "source": "In 14 days, without another review",
+      "translation": "N'ime ụbọchị iri na anọ, na-enweghị nyocha ọzọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryHistory",
+      "source": "Estimate based on your reviews",
+      "translation": "Atụmatụ dabere na nyocha gị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.again",
+      "source": "Again",
+      "translation": "Ọzọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "translation": "Nyocha kwa ụbọchị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisConsistency",
+      "source": "Consistency",
+      "translation": "Ndakọrịta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistency",
+      "source": "Consistency",
+      "translation": "Ndakọrịta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardSameAsYesterday",
+      "source": "Same as yesterday",
+      "translation": "Otu ihe ahụ ụnyaahụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.good",
+      "source": "Good",
+      "translation": "Ọ dị mma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mastered",
+      "source": "Mastered",
+      "translation": "Emechaala nke ọma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.stabilityTitle",
+      "source": "Average stability per period",
+      "translation": "Nkezi nkwụsi ike kwa oge",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.totalReviews",
+      "source": "Reviews",
+      "translation": "Nyocha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySubtitle",
+      "source": "Where your practice concentrates",
+      "translation": "Ebe omume gị na-elekwasị anya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyKicker",
+      "source": "Demo space",
+      "translation": "Oghere ngosi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enter",
+      "source": "View demo",
+      "translation": "Lee ngosi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.panelTitle",
+      "source": "Demo mode",
+      "translation": "Ụdị ngosi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveTitle",
+      "source": "You are on your real data",
+      "translation": "Ị nọ na ezigbo data gị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.activeBody",
+      "source": "Demo in progress: some data is fictional and stored separately. Full isolation across all journeys remains unverified; avoid using personal data while testing.",
+      "translation": "Ngosi na-aga n'ihu: ụfọdụ data bụ akụkọ ifo ma chekwaa ha iche iche. A ka na-enyochaghị nkewa zuru oke n'ime njem niile; zere iji data nkeonwe mgbe ị na-anwale.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveBody",
+      "source": "The demo is off. Returning to live mode activates configured real services and data.",
+      "translation": "Agbanyụrụ ihe ngosi ahụ. Ịlaghachi na ọnọdụ ndụ na-eme ka ọrụ na data ndị edobere n'ezie rụọ ọrụ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.startedAt",
+      "source": "Demo started on {{date}}.",
+      "translation": "Mmalite ngosi ahụ malitere na {{date}}.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitHint",
+      "source": "Leaving the demo reloads the app on your real data. To come back: open /settings/data and choose “View demo”, or add ?data=mock to the address.",
+      "translation": "Ịhapụ ihe ngosi ahụ na-ebughachi ngwa ahụ na ezigbo data gị. Iji laghachi azụ: mepee /settings/data wee họrọ \"View demo\", ma ọ bụ tinye ?data=mock na adreesị ahụ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.time",
+      "source": "Time",
+      "translation": "Oge",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.timeline",
+      "source": "Activity for this day",
+      "translation": "Ihe omume maka ụbọchị a",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "translation": "E dekọbeghị nyocha ọ bụla.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.openHistory",
+      "source": "Open full history",
+      "translation": "Mepee akụkọ ihe mere eme zuru oke",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassAlpha",
+      "source": "Glass opacity",
+      "translation": "Mkpuchi iko",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_veilAlpha",
+      "source": "Veil",
+      "translation": "Ákwà mgbochi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accent",
+      "source": "Accent",
+      "translation": "Àkwà olu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.all",
+      "source": "All",
+      "translation": "Ihe niile",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-vie",
+      "source": "Photos · Life & Leisure",
+      "translation": "Foto · Ndụ na Ntụrụndụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-victoire-croix",
+      "source": "Victory at the Cross",
+      "translation": "Mmeri n'Obe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-mer-galilee",
+      "source": "Peace on Galilee",
+      "translation": "Udo dịrị na Galili",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-colline",
+      "source": "Hillside Chapel",
+      "translation": "Ụlọ Ekpere Ugwu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-arche-jerusalem",
+      "source": "Stones of Jerusalem",
+      "translation": "Nkume Jeruselem",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.reviewHint",
+      "source": "Review queue",
+      "translation": "Nyochaa ahịrị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.danger",
+      "source": "Danger zone",
+      "translation": "Mpaghara ihe egwu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localTieNote",
+      "source": "Same score: ties are sorted by completed challenges, started challenges, then name. {{name}} appears first.",
+      "translation": "Otu akara ahụ: a na-ahazi akara ndị ahụ site na ihe ịma aka emechara, ihe ịma aka malitere, wee kpọọ aha. {{name}} pụtara na mbụ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconMoon",
+      "source": "Moon",
+      "translation": "Ọnwa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noParticipantsHint",
+      "source": "This session’s points appear as soon as a member finishes their part.",
+      "translation": "Isi ihe dị na nnọkọ a na-apụta ozugbo onye otu mechara akụkụ nke ya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sections",
+      "source": "Family sections",
+      "translation": "Ngalaba ezinụlọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activeProfile",
+      "source": "Active",
+      "translation": "Na-arụ ọrụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "translation": "Nyochaa · {{when}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.advance",
+      "source": "Advance by one",
+      "translation": "Gaa n'ihu otu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.all",
+      "source": "All",
+      "translation": "Ihe niile",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.badges",
+      "source": "Badges",
+      "translation": "Akara ngosi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDetailTitle",
+      "source": "Challenge",
+      "translation": "Ihe Ịma Aka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeSuccess",
+      "source": "Challenge complete!",
+      "translation": "Ihe ịma aka emechara!",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.continueAddProfile",
+      "source": "Continue · add my profile",
+      "translation": "Gaa n'ihu · tinye profaịlụ m",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySession",
+      "source": "Family session",
+      "translation": "Nzukọ ezinụlọ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.hoursAgo",
+      "source": "{{count}} h ago",
+      "translation": "{{count}} awa gara aga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.mastered",
+      "source": "Mastered",
+      "translation": "Emechaala nke ọma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.nameRequired",
+      "source": "Give your family a name to continue.",
+      "translation": "Nye ezinụlọ gị aha ka ha gaa n'ihu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noParticipants",
+      "source": "No participant recorded for this session.",
+      "translation": "Enweghị onye sonyere e dekọrọ maka nnọkọ a.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notInvited",
+      "source": "Not invited",
+      "translation": "Akpọghịghị ya òkù",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notMeasured",
+      "source": "not measured",
+      "translation": "a tụọghị ya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notSyncedYet",
+      "source": "Not synced yet",
+      "translation": "Emebeghị mmekọrịta ahụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodWeek",
+      "source": "Week",
+      "translation": "Izu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailable",
+      "source": "No active memorisation profile: points cannot be calculated on this device yet.",
+      "translation": "Enweghị profaịlụ ebe nchekwa na-arụ ọrụ: enweghị ike ịgbakọ isi ihe na ngwaọrụ a.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetSunday",
+      "source": "Every Sunday",
+      "translation": "Kwa Sọnde",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resultsProvisional",
+      "source": "Challenge in progress: the score is 50 × progress / target, rounded and capped at 25 points. Once the challenge is closed, each participant counts for 50 points in this local ranking.",
+      "translation": "Ihe ịma aka na-aga n'ihu: akara ahụ bụ 50 × ọganihu / ihe mgbaru ọsọ, agbakọtara ma mechie ya na isi 25. Ozugbo emechara ihe ịma aka ahụ, onye ọ bụla sonyere ga-agụta isi 50 na ọkwa mpaghara a.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviews",
+      "source": "Reviews",
+      "translation": "Nyocha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleOwner",
+      "source": "Owner",
+      "translation": "Onye nwe ya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionNotFound",
+      "source": "Session not found",
+      "translation": "Ahụghị nnọkọ ahụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unitReviews",
+      "source": "reviews",
+      "translation": "nyocha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branchOf",
+      "source": "Branch of your tree",
+      "translation": "Alaka nke osisi gị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptLanguages",
+      "source": "Concept languages",
+      "translation": "Asụsụ echiche",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.keepAsPersonal",
+      "source": "Keep as a personal concept",
+      "translation": "Debe dị ka echiche nkeonwe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noBaseConcepts",
+      "source": "The semantic base is not installed on this device yet: type a concept name to create your own.",
+      "translation": "E tinyebeghị ntọala nkọwa okwu na ngwaọrụ a: pịnye aha echiche iji mepụta nke gị.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.nodeSubtitle",
+      "source": "Node detail",
+      "translation": "Nkọwa nke node",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.startSession",
+      "source": "Start the session",
+      "translation": "Malite nnọkọ ahụ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.versesOf",
+      "source": "Verses of this tag",
+      "translation": "Amaokwu nke mkpado a",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.yourTag",
+      "source": "Your tag",
+      "translation": "Akara gị",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.empty",
+      "source": "No notes yet",
+      "translation": "Enwebeghị ihe ndetu ọ bụla",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

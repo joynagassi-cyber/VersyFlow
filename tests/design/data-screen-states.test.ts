@@ -23,7 +23,7 @@ const read = (p: string) => readFileSync(join(root, p), 'utf8');
 const DATA_SCREENS = [
   'app/achievements/index.tsx',
   'app/mastery/index.tsx',
-  'app/profile/index.tsx',
+  'src/components/profile/ProfileContent.tsx',
 ];
 
 describe('E01 — un écran de données montre son chargement, son échec, son vide', () => {

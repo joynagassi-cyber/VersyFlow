@@ -1,0 +1,904 @@
+{
+  "locale": "ko",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.mobileOnly",
+      "source": "Bottom bar customisation is available on mobile. Desktop destinations remain in the sidebar.",
+      "translation": "모바일에서는 하단 바를 사용자 지정할 수 있습니다. 데스크톱 버전은 사이드바에 그대로 유지됩니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination34",
+      "source": "Languages",
+      "translation": "언어",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination37",
+      "source": "Privacy",
+      "translation": "은둔",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "테마 카탈로그",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "시편 119:105",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.memberEvents_other",
+      "source": "{{count, worldInteger}} members with recorded activity",
+      "translation": "{{count, worldInteger}} 멤버는 활동 기록이 있습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity",
+      "source": "Activity",
+      "translation": "활동",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "격려의 메시지를 보냅니다",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "가족을 위한 공간",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_level-up",
+      "source": "reached a new level",
+      "translation": "새로운 수준에 도달했다",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryMask",
+      "source": "Try masking",
+      "translation": "마스킹을 시도해 보세요",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.bibleUnavailable",
+      "source": "This translation is not available on this device. Choose an available translation.",
+      "translation": "이 기기에서는 해당 번역을 사용할 수 없습니다. 사용 가능한 번역을 선택하세요.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "전체 내용이 로드되어야 시작할 수 있습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.openReviewQueue",
+      "source": "View my reviews",
+      "translation": "내 리뷰 보기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.step",
+      "source": "Step {{current}} of {{total}}",
+      "translation": "{{current}}의 단계 {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "선택된 언어:",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "분명한",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.edit",
+      "source": "Edit",
+      "translation": "편집하다",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "주의 말씀은 내 발의 등불이요 내 길의 빛이니이다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "최적의 유지",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.firstVerseHint",
+      "source": "Pick a passage: it becomes your verse of the day, in the translation you chose.",
+      "translation": "구절 하나를 선택하세요. 그러면 그 구절이 당신이 선택한 번역본으로 된 오늘의 말씀이 됩니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noRecentVerses",
+      "source": "No verse memorised yet",
+      "translation": "아직 외운 구절은 ​​없습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuous",
+      "source": "Continuous reading",
+      "translation": "연속 읽기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousMode",
+      "source": "Continuous reading",
+      "translation": "연속 읽기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.gold",
+      "source": "Honey",
+      "translation": "꿀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousReading",
+      "source": "Continuous reading",
+      "translation": "연속 읽기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "외관, 번역, 데이터, 개인정보 보호",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNone",
+      "source": "None",
+      "translation": "없음",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.export",
+      "source": "Export my data",
+      "translation": "내 데이터를 내보내기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exported",
+      "source": "{{count}} verse(s) exported",
+      "translation": "{{count}} 구절이 내보내졌습니다",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconFree",
+      "source": "Default",
+      "translation": "기본",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.playful",
+      "source": "Pop, 3D & Mascot",
+      "translation": "팝, 3D & 마스코트",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.engraved",
+      "source": "Carved in Creation",
+      "translation": "창조 속에 새겨진",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "윤곽선은 더욱 뚜렷하게, 장식 배경은 흐릿하게 처리했습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.letterSpacing",
+      "source": "Letter spacing",
+      "translation": "글자 간격",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "알림 예약됨",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "사용 가능한 번역을 확인하는 중…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "레벨이 높을수록 기억해야 할 단어가 더 많아집니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "예상값: {{word}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "회상된 단어들",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "즐겨찾기 불러오는 중…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "앞면: 첫 구절. 뒷면: 전체 구절.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.restartReveal",
+      "source": "Start over",
+      "translation": "처음부터 다시 시작",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.totalReviews",
+      "source": "Recorded reviews",
+      "translation": "녹화된 리뷰",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "구절별로 필터링",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "참고 자료 목록으로 돌아가서 다른 항목을 선택하세요.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "개념",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.suggested",
+      "source": "Suggested exercise",
+      "translation": "추천 운동",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_mask",
+      "source": "Hide",
+      "translation": "숨다",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.hideText",
+      "source": "Hide text",
+      "translation": "텍스트 숨기기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "텍스트 표시",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.rateAfterReveal",
+      "source": "After showing the text, rate your recall.",
+      "translation": "텍스트를 보여준 후, 기억력을 평가해 보세요.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "텍스트를 표시하고 계속 진행하기 전에 평점을 선택하세요.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.list",
+      "source": "Loading the list…",
+      "translation": "목록을 불러오는 중…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "준비 완료",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "선택 사항은 즉시 표시됩니다. 나중에 변경할 수 있습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewActivity",
+      "source": "Activity",
+      "translation": "활동",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activityViews",
+      "source": "Activity view",
+      "translation": "활동 보기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisEase",
+      "source": "Ease",
+      "translation": "쉬움",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistencyHint",
+      "source": "{{active}} active days out of {{days}}",
+      "translation": "{{active}} 활성 일수 ({{days}} 제외)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardEase",
+      "source": "Ease",
+      "translation": "쉬움",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "translation": "리뷰는 일주일 내내 고르게 배포됩니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "이는 가상의 데이터이며, 메모리에만 저장됩니다. 화면을 나가면 변경 사항은 사라지며, 실제 가족에게는 영향을 미치지 않습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "진정한 가족 공간",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitLongPreview",
+      "source": "Back to demo session",
+      "translation": "데모 세션으로 돌아가기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.demo",
+      "source": "Demo: fictional schedule saved; no notifications scheduled or cancelled.",
+      "translation": "데모: 가상의 일정이 저장되었습니다. 알림은 예약되거나 취소되지 않았습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "잠시 시간을 내어 성경 구절 하나를 암송해 보세요.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "분명한",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_doux",
+      "source": "Soft",
+      "translation": "부드러운",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassAccessible",
+      "source": "Accessibility preferences make surfaces opaque. Your settings remain saved.",
+      "translation": "접근성 설정을 통해 표면을 불투명하게 만들 수 있습니다. 설정은 저장됩니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassBlur",
+      "source": "Glass blur",
+      "translation": "유리 흐림 현상",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "액센트 미리보기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.button",
+      "source": "Button",
+      "translation": "단추",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "활성 탭",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "진행 링",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageUnavailable",
+      "source": "Image unavailable",
+      "translation": "이미지를 사용할 수 없습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glass",
+      "source": "Glass",
+      "translation": "유리",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.reset",
+      "source": "Reset",
+      "translation": "다시 놓기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "차분한 이미지가 더 나은 결과를 가져옵니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.progressHint",
+      "source": "In progress and due for review",
+      "translation": "진행 중이며 검토 예정입니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordMastered",
+      "source": "Mastered verse",
+      "translation": "숙달된 구절",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "이 점수는 저장된 진행 상황을 바탕으로 이 기기에서 계산됩니다. 배지나 원격 점수는 부여되지 않습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localParticipantState",
+      "source": "Participant recorded locally",
+      "translation": "참가자는 현지에서 녹음되었습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unnamedMember",
+      "source": "Unnamed member",
+      "translation": "이름 없는 회원",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconHeart",
+      "source": "Heart",
+      "translation": "마음",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "프로필이 활성화되어 있지 않으면 포인트를 계산할 수 없습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leader",
+      "source": "leading",
+      "translation": "주요한",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfile",
+      "source": "No profile on this device",
+      "translation": "이 기기에는 프로필이 없습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityTitle",
+      "source": "Activity",
+      "translation": "활동",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "가족에게 돌아가기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "각 사용자의 진행 상황은 사용자 본인의 기기에 저장됩니다. 여기서는 해당 기기에 입력된 내용만 볼 수 있습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.connectedCount",
+      "source": "{{connected}} of {{total}} online",
+      "translation": "{{connected}}와 {{total}}의 온라인",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "현재 색상",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.duration",
+      "source": "Duration",
+      "translation": "지속",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.durationLabel",
+      "source": "Duration",
+      "translation": "지속",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "도전 과제 완료",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "translation": "FSRS 검토 완료",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.finishSession",
+      "source": "End the session",
+      "translation": "세션을 종료하세요",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.firstName",
+      "source": "First name",
+      "translation": "이름",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.justNow",
+      "source": "just now",
+      "translation": "방금",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "{{name}}가 이 기간 동안 선두를 차지했습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.levels",
+      "source": "Levels",
+      "translation": "레벨",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "{{done}}와 {{total}}가 완료되었습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeLabel",
+      "source": "Session type",
+      "translation": "세션 유형",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.neverSynced",
+      "source": "Never synced",
+      "translation": "동기화되지 않음",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "도전 과제, 세션 및 활동 피드는 이 기기에 저장됩니다. 로컬 모드에서는 데이터를 전송할 원격 서버가 없으므로 모든 데이터는 여기에 저장되며, 설정 > 데이터에서 백업을 내보낼 수 있습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodMonth",
+      "source": "Month",
+      "translation": "월",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetLabel",
+      "source": "Reset",
+      "translation": "다시 놓기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScores",
+      "source": "Show detailed scores",
+      "translation": "자세한 점수 보기",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.someone",
+      "source": "A member",
+      "translation": "회원",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadgeEarned",
+      "source": "Team badge unlocked for this session.",
+      "translation": "이번 세션에서 팀 배지가 획득되었습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.upToDate",
+      "source": "Up to date",
+      "translation": "최신 정보",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorAmber",
+      "source": "Amber",
+      "translation": "호박색",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityLevelUp",
+      "source": "reached a new level",
+      "translation": "새로운 수준에 도달했다",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addVerse",
+      "source": "Add a verse",
+      "translation": "구절을 추가하세요",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "태그를 부착하세요",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "개념",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataEmpty",
+      "source": "No semantic data installed on this device: the tree is empty, and the screen does not pretend otherwise.",
+      "translation": "이 장치에는 의미 데이터가 설치되어 있지 않습니다. 트리는 비어 있으며 화면에도 이를 그대로 표시합니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "베이스에 존재함",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.installed",
+      "source": "installed",
+      "translation": "설치됨",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.newTag",
+      "source": "New tag",
+      "translation": "새 태그",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "설치된 데이터에 다국어 레이블이 없습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestions",
+      "source": "No suggestion available",
+      "translation": "추천할 만한 내용이 없습니다.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "개인 태그가 없습니다. 먼저 만드세요.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "암기하지 않음",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTag",
+      "source": "Pick a tag",
+      "translation": "태그를 선택하세요",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "translation": "지점을 검토하세요",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "책:장:절 순서로 되어 있으며, 모든 번역본에서 동일합니다 (joh:3:16 = John 3:16).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

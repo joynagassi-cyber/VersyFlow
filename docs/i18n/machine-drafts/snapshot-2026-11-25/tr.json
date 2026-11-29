@@ -1,0 +1,799 @@
+{
+  "locale": "tr",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationPageHint",
+      "source": "Choose the pages shown in your mobile navigation and their order.",
+      "translation": "Mobil navigasyonunuzda gösterilen sayfaları ve sıralamalarını seçin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.fixedPage",
+      "source": "Fixed",
+      "translation": "Sabit",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.mobileOnly",
+      "source": "Bottom bar customisation is available on mobile. Desktop destinations remain in the sidebar.",
+      "translation": "Alt çubuk özelleştirmesi mobil cihazlarda mevcuttur. Masaüstü bilgisayarlardaki hedefler kenar çubuğunda kalır.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.uploadCover",
+      "source": "Upload my own image",
+      "translation": "Kendi resmimi yükle",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination39",
+      "source": "Reminders",
+      "translation": "Hatırlatmalar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.style",
+      "source": "Style",
+      "translation": "Stil",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "Mezmur 119:105",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.resources",
+      "source": "Resources",
+      "translation": "Kaynaklar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.privacyLocal",
+      "source": "Your space stays local",
+      "translation": "Mekanınız yerel kalır.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.levelHint",
+      "source": "Choose how much each tap reveals. Changing the level restarts the exercise.",
+      "translation": "Her dokunuşta ne kadar bilgi ortaya çıkarılacağını seçin. Seviyeyi değiştirmek egzersizi yeniden başlatır.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity",
+      "source": "Activity",
+      "translation": "Aktivite",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.noChallenge",
+      "source": "A passage to share, a challenge to live together.",
+      "translation": "Paylaşılacak bir geçit, birlikte yaşanacak bir meydan okuma.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.joinChallenge",
+      "source": "View challenge",
+      "translation": "Meydan okumayı görüntüle",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familySettings",
+      "source": "Settings",
+      "translation": "Ayarlar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealTitle",
+      "source": "Reveal the passage",
+      "translation": "Geçidi ortaya çıkar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryMask",
+      "source": "Try masking",
+      "translation": "Maskelemeyi deneyin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionEndHint",
+      "source": "Take a moment to read this passage again, or return to it in a future session.",
+      "translation": "Lütfen bu pasajı tekrar okumak için biraz zaman ayırın veya ileriki bir derste tekrar gözden geçirin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.openReviewQueue",
+      "source": "View my reviews",
+      "translation": "Yorumlarımı görüntüle",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.localNotice",
+      "source": "Your space is kept on this device. Sign-in currently uses a local identity, without cloud sync.",
+      "translation": "Alanınız bu cihazda saklanmaktadır. Oturum açma işlemi şu anda bulut senkronizasyonu olmadan yerel bir kimlik kullanılarak gerçekleştirilmektedir.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleLater",
+      "source": "The interface language and Bible language are separate choices. You can change translations later.",
+      "translation": "Arayüz dili ve İncil dili ayrı seçeneklerdir. Çevirileri daha sonra değiştirebilirsiniz.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.actionFailed",
+      "source": "The action failed. Try again.",
+      "translation": "İşlem başarısız oldu. Tekrar deneyin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.edit",
+      "source": "Edit",
+      "translation": "Düzenlemek",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.welcomeTitle",
+      "source": "Memorise the Word, at your own pace",
+      "translation": "Kelimeyi kendi hızınızda ezberleyin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.firstVerseTitle",
+      "source": "Your first verse",
+      "translation": "İlk dizeniz",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.firstVerseHint",
+      "source": "Pick a passage: it becomes your verse of the day, in the translation you chose.",
+      "translation": "Bir pasaj seçin: Seçtiğiniz çeviriyle, o pasaj günün ayeti olur.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakRing",
+      "source": "{{done}} of the last 7 days",
+      "translation": "Son 7 günün {{done}}'i",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuous",
+      "source": "Continuous reading",
+      "translation": "Sürekli okuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousMode",
+      "source": "Continuous reading",
+      "translation": "Sürekli okuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightRemove",
+      "source": "remove",
+      "translation": "kaldırmak",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousReading",
+      "source": "Continuous reading",
+      "translation": "Sürekli okuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.noFlashcards",
+      "source": "No cards to review",
+      "translation": "İncelenecek kart yok.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryTitle",
+      "source": "Mastery",
+      "translation": "Ustalık",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.invalidFile",
+      "source": "Invalid or unsupported backup. Use a VersyFlow version 1 file or a legacy record array, no larger than 10 MB. Nothing was imported.",
+      "translation": "Geçersiz veya desteklenmeyen yedekleme. Lütfen VersyFlow sürüm 1 dosyasını veya 10 MB'tan büyük olmayan eski bir kayıt dizisini kullanın. Hiçbir şey içe aktarılmadı.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.export",
+      "source": "Export my data",
+      "translation": "Verilerimi dışa aktar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.engraved",
+      "source": "Carved in Creation",
+      "translation": "Yaratılışta oyulmuş",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "Daha belirgin hatlar, soluklaştırılmış dekoratif arka plan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langVersionsCount",
+      "source": "{{count}} version",
+      "translation": "{{count}} sürümü",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "Semantik Öğrenme",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.devSection",
+      "source": "Testing & Development",
+      "translation": "Test ve Geliştirme",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.note",
+      "source": "Note",
+      "translation": "Not",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.versionTypeBadge",
+      "source": "Version type",
+      "translation": "Sürüm türü",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "comparison.autoLanguage",
+      "source": "Active version language",
+      "translation": "Aktif sürüm dili",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.emptyMembersHint",
+      "source": "Invite the first person: the streak and the leaderboard fill up from their first review.",
+      "translation": "İlk kişiyi davet edin: seri ve liderlik tablosu, onların ilk yorumuyla doluyor.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.status.new",
+      "source": "New",
+      "translation": "Yeni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceRight",
+      "source": "Reference correct",
+      "translation": "Referans doğru",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notifications.unavailable",
+      "source": "Notifications unavailable right now",
+      "translation": "Bildirimler şu anda kullanılamıyor.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.defaultSlogan",
+      "source": "A verse meditated daily takes lasting root.",
+      "translation": "Her gün üzerinde düşünülen bir ayet, kalıcı bir kök salar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYetHint",
+      "source": "Memorize a first verse: achievements unlock as you review.",
+      "translation": "İlk dizeyi ezberleyin: tekrar ettikçe başarımların kilidi açılacaktır.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodSmartDesc",
+      "source": "Harder words stay hidden longer.",
+      "translation": "Zor sözler daha uzun süre gizli kalır.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.restartReveal",
+      "source": "Start over",
+      "translation": "Baştan başla",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.allVerses",
+      "source": "All verses",
+      "translation": "Tüm ayetler",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailable",
+      "source": "History unavailable right now",
+      "translation": "Geçmiş bilgilere şu anda erişilemiyor.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.semanticIntro",
+      "source": "Explore the ideas connecting your passages. Your own concepts stay separate from the references included with the app.",
+      "translation": "Metinlerinizi birbirine bağlayan fikirleri keşfedin. Kendi kavramlarınız, uygulamayla birlikte gelen referanslardan ayrı kalır.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionNameHint",
+      "source": "Up to 60 characters. Choose an easy-to-find name.",
+      "translation": "En fazla 60 karakter. Kolay bulunabilen bir isim seçin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_mask",
+      "source": "Hide",
+      "translation": "Saklamak",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.rateAfterReveal",
+      "source": "After showing the text, rate your recall.",
+      "translation": "Metni gösterdikten sonra hatırlama oranınızı değerlendirin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.list",
+      "source": "Loading the list…",
+      "translation": "Liste yükleniyor…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.visualCaption",
+      "source": "The Word accompanies you every day.",
+      "translation": "Söz her gün size eşlik eder.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.reviewTitle",
+      "source": "Review at the right time",
+      "translation": "Doğru zamanda gözden geçirin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "Seçiminiz hemen görünür. Daha sonra değiştirebilirsiniz.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryNow",
+      "source": "Estimated recall today",
+      "translation": "Bugünkü tahmini geri çağırma sayısı",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewActivity",
+      "source": "Activity",
+      "translation": "Aktivite",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisMastery",
+      "source": "Mastery",
+      "translation": "Ustalık",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMastery",
+      "source": "Mastery",
+      "translation": "Ustalık",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMoreThanYesterday",
+      "source": "+{{count}} vs yesterday",
+      "translation": "+{{count}} dünkü duruma kıyasla",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeekDown",
+      "source": "−{{count}} % vs last week",
+      "translation": "−{{count}} % geçen haftaya göre",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.new",
+      "source": "New",
+      "translation": "Yeni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "Kurgusal veriler, yalnızca bellekte saklanır. Bu ekrandan ayrıldığınızda değişiklikler kaybolur ve gerçek ailenizi etkilemez.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "Gerçek aile alanı açın",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.entering",
+      "source": "Opening…",
+      "translation": "Açılış…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.demo",
+      "source": "Demo: fictional schedule saved; no notifications scheduled or cancelled.",
+      "translation": "Demo: Kurgusal bir program kaydedildi; hiçbir bildirim planlanmadı veya iptal edilmedi.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "Bir anınızı ayırıp İncil'den bir pasajı ezberleyin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.legacyShort",
+      "source": "Last known review",
+      "translation": "Son bilinen inceleme",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPresets",
+      "source": "Glass presets",
+      "translation": "Cam ön ayarları",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_equilibre",
+      "source": "Balanced",
+      "translation": "Dengeli",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_doux",
+      "source": "Soft",
+      "translation": "Yumuşak",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassCustom",
+      "source": "Custom",
+      "translation": "Gelenek",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassAccessible",
+      "source": "Accessibility preferences make surfaces opaque. Your settings remain saved.",
+      "translation": "Erişilebilirlik tercihleri ​​yüzeyleri opak hale getirir. Ayarlarınız kaydedilir.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassBlur",
+      "source": "Glass blur",
+      "translation": "Cam bulanıklığı",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.transparent",
+      "source": "Transparent",
+      "translation": "Şeffaf",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.currentFont",
+      "source": "Current font: {{font}}",
+      "translation": "Geçerli yazı tipi: {{font}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.categories",
+      "source": "Categories",
+      "translation": "Kategoriler",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "Sakin görüntüler daha iyi sonuçlar verir.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.progressHint",
+      "source": "In progress and due for review",
+      "translation": "Devam ediyor ve gözden geçirilmesi gerekiyor.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconHeart",
+      "source": "Heart",
+      "translation": "Kalp",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.runningChallenge",
+      "source": "Challenge in progress",
+      "translation": "Devam eden mücadele",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfile",
+      "source": "No profile on this device",
+      "translation": "Bu cihazda profil bulunmuyor.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfileDesc",
+      "source": "Create a profile to memorise: it stays on this device and can join the family.",
+      "translation": "Kaydedilecek bir profil oluşturun: bu profil bu cihazda kalır ve aileye katılabilir.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noAlias",
+      "source": "No alias yet",
+      "translation": "Henüz takma ad yok.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityTitle",
+      "source": "Activity",
+      "translation": "Aktivite",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "translation": "FSRS incelemesi tamamlandı",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.finishSession",
+      "source": "End the session",
+      "translation": "Oturumu sonlandırın",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.firstName",
+      "source": "First name",
+      "translation": "İlk adı",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.justNow",
+      "source": "just now",
+      "translation": "Şu anda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindSerieDesc",
+      "source": "No missed day",
+      "translation": "Hiçbir gün kaçırılmadı.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.liveHint",
+      "source": "Snapshot shared · your answers are in the last upload to the local collector.",
+      "translation": "Paylaşılan ekran görüntüsü · yanıtlarınız yerel toplayıcıya yapılan son yüklemede yer alıyor.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "{{done}} of {{total}} tamamlandı.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.participantsShort",
+      "source": "participants",
+      "translation": "katılımcılar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodMonth",
+      "source": "Month",
+      "translation": "Ay",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pts",
+      "source": "pts",
+      "translation": "puan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScores",
+      "source": "Show detailed scores",
+      "translation": "Ayrıntılı puanları göster",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.targetLabel",
+      "source": "Goal",
+      "translation": "Amaç",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBonus",
+      "source": "Team bonus",
+      "translation": "Takım bonusu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.thisPhone",
+      "source": "This phone",
+      "translation": "Bu telefon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.upToDate",
+      "source": "Up to date",
+      "translation": "Güncel",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineTitle",
+      "source": "One device is enough",
+      "translation": "Tek bir cihaz yeterli.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addVerse",
+      "source": "Add a verse",
+      "translation": "Bir ayet ekleyin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataEmpty",
+      "source": "No semantic data installed on this device: the tree is empty, and the screen does not pretend otherwise.",
+      "translation": "Bu cihazda yüklü herhangi bir anlamsal veri yok: ağaç boş ve ekran da aksini iddia etmiyor.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mastery",
+      "source": "Mastery",
+      "translation": "Ustalık",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "Yüklenen verilerde çok dilli etiket bulunmamaktadır.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestions",
+      "source": "No suggestion available",
+      "translation": "Öneri bulunamadı.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.rootTag",
+      "source": "root tag",
+      "translation": "kök etiket",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.unavailable",
+      "source": "Notes unavailable right now",
+      "translation": "Notlar şu anda mevcut değil.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/bible",
+    "viewport": 320,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/bible/chapter",
+    "viewport": 320,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/family/select-profile",
+    "viewport": 320,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/comparison/result",
+    "viewport": 320,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/memory/start",
+    "viewport": 320,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/bible",
+    "viewport": 390,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/bible/book",
+    "viewport": 390,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/bible/chapter",
+    "viewport": 390,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/family/select-profile",
+    "viewport": 390,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/comparison/result",
+    "viewport": 390,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/memory/start",
+    "viewport": 390,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  },
+  {
+    "path": "/bible/chapter",
+    "viewport": 768,
+    "error": "locator.waitFor: Error: strict mode violation: locator('.route-page') resolved to 2 elements:"
+  }
+]

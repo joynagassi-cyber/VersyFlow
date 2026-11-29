@@ -161,7 +161,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(option.value)}
             aria-pressed={active}
             className={cn(
-              'flex min-h-9 flex-1 items-center justify-center rounded-full px-3 text-xs font-semibold',
+              'flex min-h-12 min-w-0 flex-1 items-center justify-center rounded-full px-3 text-xs font-semibold',
               'transition-colors duration-[var(--motion-fast)]',
               active ? 'bg-surface text-primary shadow-sm' : 'text-text-muted',
             )}

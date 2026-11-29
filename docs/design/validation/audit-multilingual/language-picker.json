@@ -1,0 +1,104 @@
+[
+  {
+    "width": 320,
+    "mode": "light",
+    "locale": "ar",
+    "bounds": {
+      "x": 12,
+      "y": 110,
+      "right": 308,
+      "bottom": 790
+    },
+    "search": true,
+    "selection": true,
+    "escape": true,
+    "focusRestored": true,
+    "empty": true,
+    "automatic": true
+  },
+  {
+    "width": 320,
+    "mode": "dark",
+    "locale": "ar",
+    "bounds": {
+      "x": 12,
+      "y": 110,
+      "right": 308,
+      "bottom": 790
+    },
+    "search": true,
+    "selection": true,
+    "escape": true,
+    "focusRestored": true,
+    "empty": true,
+    "automatic": true
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "locale": "fr",
+    "bounds": {
+      "x": 12,
+      "y": 110,
+      "right": 378,
+      "bottom": 790
+    },
+    "search": true,
+    "selection": true,
+    "escape": true,
+    "focusRestored": true,
+    "empty": true,
+    "automatic": true
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "locale": "fr",
+    "bounds": {
+      "x": 12,
+      "y": 110,
+      "right": 378,
+      "bottom": 790
+    },
+    "search": true,
+    "selection": true,
+    "escape": true,
+    "focusRestored": true,
+    "empty": true,
+    "automatic": true
+  },
+  {
+    "width": 1440,
+    "mode": "light",
+    "locale": "en",
+    "bounds": {
+      "x": 480,
+      "y": 110,
+      "right": 960,
+      "bottom": 790
+    },
+    "search": true,
+    "selection": true,
+    "escape": true,
+    "focusRestored": true,
+    "empty": true,
+    "automatic": true
+  },
+  {
+    "width": 1440,
+    "mode": "dark",
+    "locale": "en",
+    "bounds": {
+      "x": 480,
+      "y": 110,
+      "right": 960,
+      "bottom": 790
+    },
+    "search": true,
+    "selection": true,
+    "escape": true,
+    "focusRestored": true,
+    "empty": true,
+    "automatic": true
+  }
+]

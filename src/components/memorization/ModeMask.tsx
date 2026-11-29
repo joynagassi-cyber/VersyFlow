@@ -206,7 +206,7 @@ export function ModeMask({
 
   return (
     <div className="space-y-3">
-      <div className="mem-card">
+      <div className="mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none before:!hidden after:!hidden">
         <div className="mb-4 flex items-center justify-between gap-2">
           <span className="mem-case">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/></svg>
@@ -367,27 +367,14 @@ export function ModeMask({
 
       {checks && (
         <div
-          className={cn('mem-card relative', score >= 0.9 && 'overflow-hidden')}
+          className={cn('mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none relative', score >= 0.9 && 'overflow-hidden')}
           style={
             score >= 0.9
               ? { background: 'color-mix(in srgb, var(--color-success) 8%, var(--color-surface))' }
               : undefined
           }
         >
-          {score >= 0.9 && (
-            <div className="mem-confetti">
-              {[0, 1, 2, 3, 4].map((index) => (
-                <span
-                  key={index}
-                  style={{
-                    left: `${15 + index * 15}%`,
-                    background: index % 2 === 0 ? 'var(--color-primary)' : 'var(--color-success)',
-                    animationDelay: `${index * 120}ms`,
-                  }}
-                />
-              ))}
-            </div>
-          )}
+
           <div className="mb-3 flex items-center justify-between">
             <span className="mem-label">
               {t('workspace.result', 'RÉSULTAT')} · {t('workspace.wordsFound', 'mots retrouvés')}

@@ -3,12 +3,15 @@ import '@/dev/mock/install-isolation';
 // En mode mock, toute requête hors origine est refusée AVANT de partir : le
 // frontend ne peut pas joindre le backend, même par accident. Installé avant
 // tout autre module pour intercepter les clients créés à l'import.
+import { loadScriptFont } from '@/i18n/script-fonts';
 import { installNetworkGuard } from '@/dev/network-guard';
 
 installNetworkGuard();
 // Pose `html[data-platform]` AVANT le premier rendu : c'est ce qui allume la
 // cible tactile de 48 dp sur Android (playbook D03) et rien sur un ordinateur.
 import { installTouchPlatform } from '@/lib/touch-platform';
+import { restoreOnboardingCompletion } from '@/onboarding/completion';
+import { useOnboardingCompleted } from '@/hooks/useOnboardingCompleted';
 import { readOnboardingProgress } from '@/onboarding/progress';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -27,9 +30,7 @@ import {
 import { I18nextProvider } from 'react-i18next';
 import { Suspense, lazy, useEffect } from 'react';
 import '@/styles/globals.css';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { RouteFallback } from '@/components/ui/RouteSkeletons';
-import { cn } from '@/lib/utils';
 import '@/styles/tweakcn-presets.css';
 import '@/styles/vendored-themes.css';
 import '@/styles/gradients.css';
@@ -53,13 +54,28 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
+// Cover Latin diacritics (including Yoruba/Vietnamese) and Cyrillic locally.
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-ext-500.css';
+import '@fontsource/inter/latin-ext-600.css';
+import '@fontsource/inter/latin-ext-700.css';
+import '@fontsource/inter/cyrillic-400.css';
+import '@fontsource/inter/cyrillic-500.css';
+import '@fontsource/inter/cyrillic-600.css';
+import '@fontsource/inter/cyrillic-700.css';
+import '@fontsource/inter/cyrillic-ext-400.css';
+import '@fontsource/inter/cyrillic-ext-500.css';
+import '@fontsource/inter/cyrillic-ext-600.css';
+import '@fontsource/inter/cyrillic-ext-700.css';
 import '@fontsource/noto-serif-georgian/latin-400.css';
 import '@fontsource/noto-serif-georgian/georgian-400.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 
 // Lazy loaded route pages
-const TabLayout = lazy(() => import('../app/(tabs)/_layout'));
+// Eager shell: navigation must not disappear while a screen chunk loads.
+import TabLayout from '../app/(tabs)/_layout';
 const HomePage = lazy(() => import('../app/(tabs)/index'));
+const MemorizationHome = lazy(() => import('../app/(tabs)/memorization'));
 const ExplorePage = lazy(() => import('../app/(tabs)/explore'));
 const ProgressPage = lazy(() => import('../app/(tabs)/progress'));
 const SettingsPage = lazy(() => import('../app/(tabs)/settings'));
@@ -73,20 +89,34 @@ const NotFound = lazy(() => import('../app/+not-found'));
 const OnboardingLayout = lazy(() => import('../app/onboarding/_layout'));
 const OnboardingWelcome = lazy(() => import('../app/onboarding/welcome'));
 const OnboardingJourney = lazy(() => import('../app/onboarding/journey'));
-const OnboardingLanguage = lazy(() => import('../app/onboarding/language-select'));
-const OnboardingTranslation = lazy(() => import('../app/onboarding/translation-select'));
-const OnboardingFsrs = lazy(() => import('../app/onboarding/fsrs-introduction'));
-const OnboardingSessionConfig = lazy(() => import('../app/onboarding/session-config'));
-const OnboardingReminderConfig = lazy(() => import('../app/onboarding/reminder-config'));
+const OnboardingLanguage = lazy(
+  () => import('../app/onboarding/language-select'),
+);
+const OnboardingTranslation = lazy(
+  () => import('../app/onboarding/translation-select'),
+);
+const OnboardingFsrs = lazy(
+  () => import('../app/onboarding/fsrs-introduction'),
+);
+const OnboardingSessionConfig = lazy(
+  () => import('../app/onboarding/session-config'),
+);
+const OnboardingReminderConfig = lazy(
+  () => import('../app/onboarding/reminder-config'),
+);
 
 // Bible
 const BibleExplorer = lazy(() => import('../app/bible/explorer'));
 
 // Memorization
 const MemorizationSession = lazy(() => import('../app/memorization/session'));
-const MemorizationFlashcard = lazy(() => import('../app/memorization/flashcard'));
+const MemorizationFlashcard = lazy(
+  () => import('../app/memorization/flashcard'),
+);
 const MemorizationConfirm = lazy(() => import('../app/memorization/confirm'));
-const MemorizationWorkspace = lazy(() => import('../app/memorization/workspace'));
+const MemorizationWorkspace = lazy(
+  () => import('../app/memorization/workspace'),
+);
 
 // Review
 const ReviewQueue = lazy(() => import('../app/review/queue'));
@@ -108,12 +138,20 @@ const FamilyLeaderboard = lazy(() => import('../app/family/leaderboard'));
 const FamilyPoints = lazy(() => import('../app/family/points'));
 const FamilyChallenges = lazy(() => import('../app/family/challenges/index'));
 const FamilyChallengeNew = lazy(() => import('../app/family/challenges/new'));
-const FamilyChallengeDetail = lazy(() => import('../app/family/challenges/detail'));
-const FamilyChallengeResults = lazy(() => import('../app/family/challenges/results'));
+const FamilyChallengeDetail = lazy(
+  () => import('../app/family/challenges/detail'),
+);
+const FamilyChallengeResults = lazy(
+  () => import('../app/family/challenges/results'),
+);
 const FamilySettings = lazy(() => import('../app/family/settings'));
-const FamilySessionPrepare = lazy(() => import('../app/family/session/prepare'));
+const FamilySessionPrepare = lazy(
+  () => import('../app/family/session/prepare'),
+);
 const FamilySessionLive = lazy(() => import('../app/family/session/live'));
-const FamilySessionSummary = lazy(() => import('../app/family/session/summary'));
+const FamilySessionSummary = lazy(
+  () => import('../app/family/session/summary'),
+);
 const FamilyActivity = lazy(() => import('../app/family/activity'));
 const FamilySync = lazy(() => import('../app/family/sync'));
 const NotesPage = lazy(() => import('../app/notes'));
@@ -127,7 +165,9 @@ const SettingsPrivacy = lazy(() => import('../app/settings/privacy'));
 const SettingsSession = lazy(() => import('../app/settings/session'));
 const SettingsReminders = lazy(() => import('../app/settings/reminders'));
 const SettingsIndex = lazy(() => import('../app/settings/index'));
-const SettingsAvailableTranslations = lazy(() => import('../app/settings/available-translations'));
+const SettingsAvailableTranslations = lazy(
+  () => import('../app/settings/available-translations'),
+);
 const SettingsThemePicker = lazy(() => import('../app/settings/theme-picker'));
 const SettingsNavigation = lazy(() => import('../app/settings/navigation'));
 const SettingsData = lazy(() => import('../app/settings/data'));
@@ -142,7 +182,9 @@ const ProfileIndex = lazy(() => import('../app/profile/index'));
 const ProfileCreate = lazy(() => import('../app/profile/create'));
 const ProfileSelect = lazy(() => import('../app/profile/select'));
 const CollectionsPage = lazy(() => import('../app/collections/index'));
-const ComparisonTranslation = lazy(() => import('../app/comparison/translation'));
+const ComparisonTranslation = lazy(
+  () => import('../app/comparison/translation'),
+);
 const ComparisonResult = lazy(() => import('../app/comparison/result'));
 const MemorizationStart = lazy(() => import('../app/memorization/start'));
 const MemoryFlashcard = lazy(() => import('../app/memory/flashcard'));
@@ -203,8 +245,14 @@ const DevLabShortcut = import.meta.env.DEV
   : null;
 
 import i18next, { initI18next } from '@/i18n/i18next-init';
-import { initializeSettingsStore, useSettingsStore } from '@/store/settings-store';
-import { initializeAppearanceStore, useAppearanceStore } from '@/store/appearance-store';
+import {
+  initializeSettingsStore,
+  useSettingsStore,
+} from '@/store/settings-store';
+import {
+  initializeAppearanceStore,
+  useAppearanceStore,
+} from '@/store/appearance-store';
 import { initializeUiStore } from '@/store/ui-store';
 import { ThemeManager } from '@/components/ThemeManager';
 import ErrorBoundary from '@/components/ErrorBoundary';
@@ -217,7 +265,11 @@ import { wireAppTelemetry } from '@/services/app-telemetry-wiring';
 import { wireStreakCoordinator } from '@/services/streak-wiring';
 import { notificationService } from '@/services/notification-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
-import { isRTL, DEFAULT_LANGUAGE, normalizeLocaleCode } from '@/domains/i18n/config';
+import {
+  isRTL,
+  DEFAULT_LANGUAGE,
+  normalizeLocaleCode,
+} from '@/domains/i18n/config';
 import { isMockMode } from '@/dev/mode';
 import { bootstrapDevBackend } from '@/dev/bootstrap';
 import { recordTestEvent } from '@/dev/local-backend';
@@ -250,7 +302,10 @@ type PreviewModule = typeof import('@/dev/preview-session');
 let previewModule: PreviewModule | null = null;
 
 function isPreviewFrame(): boolean {
-  return typeof window !== 'undefined' && typeof window.__VF_PREVIEW_ROLE__ === 'string';
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.__VF_PREVIEW_ROLE__ === 'string'
+  );
 }
 
 async function loadPreviewModule(): Promise<PreviewModule | null> {
@@ -279,7 +334,9 @@ const bootStoresPromise = (async () => {
   bootstrapDevBackend();
 
   await initI18next();
-  const activeLanguage = normalizeLocaleCode(i18next.language ?? DEFAULT_LANGUAGE);
+  const activeLanguage = normalizeLocaleCode(
+    i18next.language ?? DEFAULT_LANGUAGE,
+  );
   document.documentElement.dir = isRTL(activeLanguage) ? 'rtl' : 'ltr';
   await Promise.all([
     initializeSettingsStore(),
@@ -289,9 +346,13 @@ const bootStoresPromise = (async () => {
   ]);
   // Never treat the old local identity or a stale persisted flag as a session
   // for a new onboarding. Existing completed installations are not migrated.
-  if (!useSettingsStore.getState().onboardingCompleted && useAuthStore.getState().isAuthenticated) {
+  if (
+    !useSettingsStore.getState().onboardingCompleted &&
+    useAuthStore.getState().isAuthenticated
+  ) {
     await useAuthStore.getState().checkSession();
   }
+  restoreOnboardingCompletion(useAuthStore.getState().user?.userId);
   // Sync-side wiring runs after the stores are hydrated so the
   // `initializeSettingsStore()` side-effects above (language sync,
   // persisted flag restore) have already landed in the Zustand state.
@@ -300,7 +361,9 @@ const bootStoresPromise = (async () => {
   wireStreakCoordinator();
   wireSessionRefresh();
   if (!isMockMode()) {
-    void scheduleBootReminders().catch((error: unknown) => console.warn('[reminders] Échec de programmation', error));
+    void scheduleBootReminders().catch((error: unknown) =>
+      console.warn('[reminders] Échec de programmation', error),
+    );
   }
 })();
 
@@ -308,13 +371,14 @@ const bootStoresPromise = (async () => {
  *  the active UI language and the reminder config read from the store —
  *  the service itself stays dependency-injected (no store/i18next access). */
 async function scheduleBootReminders() {
-  const {
-    reminderEnabled,
-    reminderFrequency,
-    reminderTime,
-  } = useAppearanceStore.getState();
+  const { reminderEnabled, reminderFrequency, reminderTime } =
+    useAppearanceStore.getState();
   await notificationService.scheduleDailyReminders(
-    { enabled: reminderEnabled, frequency: reminderFrequency, time: reminderTime },
+    {
+      enabled: reminderEnabled,
+      frequency: reminderFrequency,
+      time: reminderTime,
+    },
     i18next.t('reminders.notificationBody', 'Temps de révision !'),
   );
 }
@@ -332,9 +396,7 @@ function wireSessionRefresh() {
 
 /** Guard: redirects to onboarding if it hasn't been completed yet */
 function RequireOnboarded() {
-  const onboardingCompleted = useSettingsStore(
-    (s) => s.onboardingCompleted,
-  );
+  const onboardingCompleted = useOnboardingCompleted();
   if (!onboardingCompleted) {
     return <Navigate to="/onboarding/welcome" replace />;
   }
@@ -344,17 +406,32 @@ function RequireOnboarded() {
 /** The welcome is public; every subsequent onboarding step requires a real session. */
 function RequireOnboardingAuth() {
   const authenticated = useAuthStore((s) => s.isAuthenticated);
-  return authenticated ? <Outlet /> : <Navigate to="/onboarding/welcome" replace />;
+  const completed = useOnboardingCompleted();
+  if (completed) return <Navigate to="/tabs/home" replace />;
+  return authenticated ? (
+    <Outlet />
+  ) : (
+    <Navigate to="/onboarding/welcome" replace />
+  );
 }
 
 /** Root redirect: onboarding or home depending on completion state */
 function RootRedirect() {
-  const onboardingCompleted = useSettingsStore(
-    (s) => s.onboardingCompleted,
-  );
+  const onboardingCompleted = useOnboardingCompleted();
   const user = useAuthStore((s) => s.user);
   const authenticated = useAuthStore((s) => s.isAuthenticated);
-  return <Navigate to={onboardingCompleted ? '/tabs/home' : authenticated ? readOnboardingProgress(user?.userId) : '/onboarding/welcome'} replace />;
+  return (
+    <Navigate
+      to={
+        onboardingCompleted
+          ? '/tabs/home'
+          : authenticated
+            ? readOnboardingProgress(user?.userId)
+            : '/onboarding/welcome'
+      }
+      replace
+    />
+  );
 }
 
 /** Applies RTL/LTR document direction whenever the i18n language changes */
@@ -364,6 +441,9 @@ function DirSync() {
       const lng = normalizeLocaleCode(i18next.language ?? DEFAULT_LANGUAGE);
       document.documentElement.dir = isRTL(lng) ? 'rtl' : 'ltr';
       document.documentElement.lang = lng;
+      void loadScriptFont(lng).catch((error) =>
+        console.warn('[i18n] Script font unavailable', error),
+      );
     };
     apply();
     i18next.on('languageChanged', apply);
@@ -423,7 +503,9 @@ function ComparisonResultRoute() {
   if (!state?.record || !state?.userAnswer) {
     return <Navigate to="/comparison/translation" replace />;
   }
-  return <ComparisonResult record={state.record} userAnswer={state.userAnswer} />;
+  return (
+    <ComparisonResult record={state.record} userAnswer={state.userAnswer} />
+  );
 }
 
 /**
@@ -467,166 +549,346 @@ function App() {
               répond « l'application est-elle prête ? » et garde `BootSplash`.
             */}
             <Suspense fallback={<RouteFallback />}>
-            <Routes>
-            <Route path="/" element={<RootRedirect />} />
+              <Routes>
+                <Route path="/" element={<RootRedirect />} />
 
-            {/* Onboarding (public) */}
-            <Route path="/onboarding" element={<OnboardingLayout />}>
-              <Route index element={<Navigate to="/onboarding/welcome" replace />} />
-              <Route path="welcome" element={<OnboardingWelcome />} />
-              <Route element={<RequireOnboardingAuth />}>
-              <Route path="language-select" element={<OnboardingLanguage />} />
-              <Route path="journey/:step" element={<OnboardingJourney />} />
-              <Route path="translation-select" element={<OnboardingTranslation />} />
-              <Route path="session-config" element={<OnboardingSessionConfig />} />
-              <Route path="reminder-config" element={<OnboardingReminderConfig />} />
-              <Route path="fsrs-introduction" element={<OnboardingFsrs />} />
-              </Route>
-            </Route>
+                {/* Onboarding (public) */}
+                <Route path="/onboarding" element={<OnboardingLayout />}>
+                  <Route
+                    index
+                    element={<Navigate to="/onboarding/welcome" replace />}
+                  />
+                  <Route path="welcome" element={<OnboardingWelcome />} />
+                  <Route element={<RequireOnboardingAuth />}>
+                    <Route
+                      path="language-select"
+                      element={<OnboardingLanguage />}
+                    />
+                    <Route
+                      path="journey/:step"
+                      element={<OnboardingJourney />}
+                    />
+                    <Route
+                      path="translation-select"
+                      element={<OnboardingTranslation />}
+                    />
+                    <Route
+                      path="session-config"
+                      element={<OnboardingSessionConfig />}
+                    />
+                    <Route
+                      path="reminder-config"
+                      element={<OnboardingReminderConfig />}
+                    />
+                    <Route
+                      path="fsrs-introduction"
+                      element={<OnboardingFsrs />}
+                    />
+                  </Route>
+                </Route>
 
-            <Route path="/auth/login" element={<AuthLogin />} />
-            <Route path="/auth/signup" element={<AuthSignup />} />
+                <Route path="/auth/login" element={<AuthLogin />} />
+                <Route path="/auth/signup" element={<AuthSignup />} />
 
-            {/* Main tabs (guarded by onboarding) */}
-            <Route element={<RequireOnboarded />}>
-              <Route path="/tabs" element={<TabLayout />}>
-                <Route index element={<Navigate to="/tabs/home" replace />} />
-                <Route path="home" element={<HomePage />} />
-                <Route path="explore" element={<ExplorePage />} />
-                <Route path="progress" element={<ProgressPage />} />
-                <Route path="settings" element={<SettingsPage />} />
-              </Route>
+                <Route path="/auth" element={<AuthGateRoute />} />
+                {/* All product routes share one persistent shell. */}
+                <Route element={<RequireOnboarded />}>
+                  <Route element={<TabLayout />}>
+                    <Route path="/tabs">
+                      <Route
+                        index
+                        element={<Navigate to="/tabs/home" replace />}
+                      />
+                      <Route path="home" element={<HomePage />} />
+                      <Route
+                        path="memorization"
+                        element={<MemorizationHome />}
+                      />
+                      <Route path="explore" element={<ExplorePage />} />
+                      <Route path="progress" element={<ProgressPage />} />
+                      <Route path="settings" element={<SettingsPage />} />
+                    </Route>
 
-              {/* Auth */}
-              <Route path="/auth" element={<AuthGateRoute />} />
+                    {/* Auth */}
 
-              {/* Bible — l'explorateur est piloté par l'URL : chaque vue EST une route.
+                    {/* Bible — l'explorateur est piloté par l'URL : chaque vue EST une route.
                   Une seule hiérarchie ; les anciens chemins redirigent (voir
                   `BibleLegacyRedirect`). */}
-              <Route path="/bible" element={<Navigate to="/bible/explorer" replace />} />
-              <Route path="/bible/explorer" element={<BibleExplorer />} />
-              <Route path="/bible/explorer/:bookId" element={<BibleExplorer />} />
-              <Route path="/bible/explorer/:bookId/:chapter" element={<BibleExplorer />} />
-              <Route path="/bible/book" element={<BibleLegacyRedirect />} />
-              <Route path="/bible/book/:bookId" element={<BibleLegacyRedirect />} />
-              <Route path="/bible/chapter" element={<BibleLegacyRedirect />} />
-              <Route path="/bible/chapter/:bookId/:chapterNumber" element={<BibleLegacyRedirect />} />
+                    <Route
+                      path="/bible"
+                      element={<Navigate to="/bible/explorer" replace />}
+                    />
+                    <Route path="/bible/explorer" element={<BibleExplorer />} />
+                    <Route
+                      path="/bible/explorer/:bookId"
+                      element={<BibleExplorer />}
+                    />
+                    <Route
+                      path="/bible/explorer/:bookId/:chapter"
+                      element={<BibleExplorer />}
+                    />
+                    <Route
+                      path="/bible/book"
+                      element={<BibleLegacyRedirect />}
+                    />
+                    <Route
+                      path="/bible/book/:bookId"
+                      element={<BibleLegacyRedirect />}
+                    />
+                    <Route
+                      path="/bible/chapter"
+                      element={<BibleLegacyRedirect />}
+                    />
+                    <Route
+                      path="/bible/chapter/:bookId/:chapterNumber"
+                      element={<BibleLegacyRedirect />}
+                    />
 
-              {/* Memorization */}
-              <Route path="/memorization/session" element={<MemorizationSession />} />
-              <Route path="/memorization/flashcard" element={<MemorizationFlashcard />} />
-              <Route path="/memorization/confirm" element={<MemorizationConfirm />} />
-              <Route path="/memorization/workspace" element={<MemorizationWorkspace />} />
+                    {/* Memorization */}
+                    <Route
+                      path="/memorization/session"
+                      element={<MemorizationSession />}
+                    />
+                    <Route
+                      path="/memorization/flashcard"
+                      element={<MemorizationFlashcard />}
+                    />
+                    <Route
+                      path="/memorization/confirm"
+                      element={<MemorizationConfirm />}
+                    />
+                    <Route
+                      path="/memorization/workspace"
+                      element={<MemorizationWorkspace />}
+                    />
 
-              {/* Review */}
-              <Route path="/review/queue" element={<ReviewQueue />} />
-              <Route path="/review/session" element={<ReviewSession />} />
-              <Route path="/review/summary" element={<ReviewSummary />} />
-              <Route path="/review/calendar" element={<ReviewCalendar />} />
-              <Route path="/review/history" element={<ReviewHistory />} />
+                    {/* Review */}
+                    <Route path="/review/queue" element={<ReviewQueue />} />
+                    <Route path="/review/session" element={<ReviewSession />} />
+                    <Route path="/review/summary" element={<ReviewSummary />} />
+                    <Route
+                      path="/review/calendar"
+                      element={<ReviewCalendar />}
+                    />
+                    <Route path="/review/history" element={<ReviewHistory />} />
 
-              {/* Family */}
-              <Route path="/family/home" element={<FamilyHome />} />
-              <Route path="/family/members" element={<FamilyMembers />} />
-              <Route path="/family/invite" element={<FamilyInvite />} />
-              <Route path="/family/join" element={<FamilyJoin />} />
-              <Route path="/family/presentation" element={<FamilyPresentation />} />
-              <Route path="/family/create" element={<FamilyCreate />} />
-              <Route path="/family/profile" element={<FamilyProfile />} />
-              {/* Un seul sélecteur de profil : `/profile/select` (profils locaux
+                    {/* Family */}
+                    <Route path="/family/home" element={<FamilyHome />} />
+                    <Route path="/family/members" element={<FamilyMembers />} />
+                    <Route path="/family/invite" element={<FamilyInvite />} />
+                    <Route path="/family/join" element={<FamilyJoin />} />
+                    <Route
+                      path="/family/presentation"
+                      element={<FamilyPresentation />}
+                    />
+                    <Route path="/family/create" element={<FamilyCreate />} />
+                    <Route path="/family/profile" element={<FamilyProfile />} />
+                    {/* Un seul sélecteur de profil : `/profile/select` (profils locaux
                   + membres de la famille en lecture seule). L'URL familiale
                   redirige pour ne pas casser les liens existants. */}
-              <Route path="/family/select-profile" element={<Navigate to="/profile/select" replace />} />
-              <Route path="/family/member/:accountId" element={<FamilyMember />} />
-              <Route path="/family/leaderboard" element={<FamilyLeaderboard />} />
-              <Route path="/family/points" element={<FamilyPoints />} />
-              <Route path="/family/challenges" element={<FamilyChallenges />} />
-              <Route path="/family/challenges/new" element={<FamilyChallengeNew />} />
-              <Route path="/family/challenges/:challengeId" element={<FamilyChallengeDetail />} />
-              <Route path="/family/challenges/:challengeId/results" element={<FamilyChallengeResults />} />
-              <Route path="/family/settings" element={<FamilySettings />} />
-              <Route path="/family/session/prepare" element={<FamilySessionPrepare />} />
-              <Route path="/family/session/live" element={<FamilySessionLive />} />
-              <Route path="/family/session/summary" element={<FamilySessionSummary />} />
-              <Route path="/family/activity" element={<FamilyActivity />} />
-              <Route path="/family/sync" element={<FamilySync />} />
+                    <Route
+                      path="/family/select-profile"
+                      element={<Navigate to="/profile/select" replace />}
+                    />
+                    <Route
+                      path="/family/member/:accountId"
+                      element={<FamilyMember />}
+                    />
+                    <Route
+                      path="/family/leaderboard"
+                      element={<FamilyLeaderboard />}
+                    />
+                    <Route path="/family/points" element={<FamilyPoints />} />
+                    <Route
+                      path="/family/challenges"
+                      element={<FamilyChallenges />}
+                    />
+                    <Route
+                      path="/family/challenges/new"
+                      element={<FamilyChallengeNew />}
+                    />
+                    <Route
+                      path="/family/challenges/:challengeId"
+                      element={<FamilyChallengeDetail />}
+                    />
+                    <Route
+                      path="/family/challenges/:challengeId/results"
+                      element={<FamilyChallengeResults />}
+                    />
+                    <Route
+                      path="/family/settings"
+                      element={<FamilySettings />}
+                    />
+                    <Route
+                      path="/family/session/prepare"
+                      element={<FamilySessionPrepare />}
+                    />
+                    <Route
+                      path="/family/session/live"
+                      element={<FamilySessionLive />}
+                    />
+                    <Route
+                      path="/family/session/summary"
+                      element={<FamilySessionSummary />}
+                    />
+                    <Route
+                      path="/family/activity"
+                      element={<FamilyActivity />}
+                    />
+                    <Route path="/family/sync" element={<FamilySync />} />
 
-              {/* Settings sub-pages */}
-              <Route path="/settings" element={<SettingsIndex />} />
-              <Route path="/settings/languages" element={<SettingsLanguages />} />
-              <Route path="/settings/appearance" element={<SettingsAppearance />} />
-              <Route path="/settings/backup" element={<SettingsBackup />} />
-              <Route path="/settings/about" element={<SettingsAbout />} />
-              <Route path="/settings/privacy" element={<SettingsPrivacy />} />
-              <Route path="/settings/session" element={<SettingsSession />} />
-              <Route path="/settings/reminders" element={<SettingsReminders />} />
-              <Route path="/settings/available-translations" element={<SettingsAvailableTranslations />} />
-              <Route path="/settings/theme-picker" element={<SettingsThemePicker />} />
-              <Route path="/settings/navigation" element={<SettingsNavigation />} />
-              <Route path="/settings/data" element={<SettingsData />} />
+                    {/* Settings sub-pages */}
+                    <Route path="/settings" element={<SettingsIndex />} />
+                    <Route
+                      path="/settings/languages"
+                      element={<SettingsLanguages />}
+                    />
+                    <Route
+                      path="/settings/appearance"
+                      element={<SettingsAppearance />}
+                    />
+                    <Route
+                      path="/settings/backup"
+                      element={<SettingsBackup />}
+                    />
+                    <Route path="/settings/about" element={<SettingsAbout />} />
+                    <Route
+                      path="/settings/privacy"
+                      element={<SettingsPrivacy />}
+                    />
+                    <Route
+                      path="/settings/session"
+                      element={<SettingsSession />}
+                    />
+                    <Route
+                      path="/settings/reminders"
+                      element={<SettingsReminders />}
+                    />
+                    <Route
+                      path="/settings/available-translations"
+                      element={<SettingsAvailableTranslations />}
+                    />
+                    <Route
+                      path="/settings/theme-picker"
+                      element={<SettingsThemePicker />}
+                    />
+                    <Route
+                      path="/settings/navigation"
+                      element={<SettingsNavigation />}
+                    />
+                    <Route path="/settings/data" element={<SettingsData />} />
 
-              {/* Misc */}
-              <Route path="/search" element={<SearchPage />} />
-              <Route path="/notifications" element={<NotificationsPage />} />
-              <Route path="/notes" element={<NotesPage />} />
-              <Route path="/mastery" element={<MasteryPage />} />
-              <Route path="/achievements" element={<AchievementsPage />} />
-              <Route path="/analytics/dashboard" element={<AnalyticsDashboard />} />
-              <Route path="/profile" element={<ProfileIndex />} />
-              <Route path="/profile/create" element={<ProfileCreate />} />
-              <Route path="/profile/select" element={<ProfileSelect />} />
-              <Route path="/collections" element={<CollectionsPage />} />
-              <Route path="/comparison/translation" element={<ComparisonTranslation />} />
-              <Route path="/comparison/result" element={<ComparisonResultRoute />} />
-              {/* Mémorisation — deux familles, deux rôles, aucun doublon :
+                    {/* Misc */}
+                    <Route path="/search" element={<SearchPage />} />
+                    <Route
+                      path="/notifications"
+                      element={<NotificationsPage />}
+                    />
+                    <Route path="/notes" element={<NotesPage />} />
+                    <Route path="/mastery" element={<MasteryPage />} />
+                    <Route
+                      path="/achievements"
+                      element={<AchievementsPage />}
+                    />
+                    <Route
+                      path="/analytics/dashboard"
+                      element={<AnalyticsDashboard />}
+                    />
+                    <Route path="/profile" element={<ProfileIndex />} />
+                    <Route path="/profile/create" element={<ProfileCreate />} />
+                    <Route path="/profile/select" element={<ProfileSelect />} />
+                    <Route path="/collections" element={<CollectionsPage />} />
+                    <Route
+                      path="/comparison/translation"
+                      element={<ComparisonTranslation />}
+                    />
+                    <Route
+                      path="/comparison/result"
+                      element={<ComparisonResultRoute />}
+                    />
+                    {/* Mémorisation — deux familles, deux rôles, aucun doublon :
                     `memorization/*` conduit la session et l'atelier de méthode,
                     `memory/*` les exercices ciblés (flashcard, écriture). Les
                     anciennes URL gardent un sens : `/memory/start` devient
                     l'atelier de méthode, sans exiger d'état de routeur. */}
-              <Route path="/memorization/start" element={<MemorizationStart />} />
-              <Route path="/memory/start" element={<Navigate to="/memorization/start" replace />} />
-              <Route path="/memory/flashcard" element={<MemoryFlashcard />} />
-              <Route path="/memory/recall-writing" element={<MemoryRecallWriting />} />
+                    <Route
+                      path="/memorization/start"
+                      element={<MemorizationStart />}
+                    />
+                    <Route
+                      path="/memory/start"
+                      element={<Navigate to="/memorization/start" replace />}
+                    />
+                    <Route
+                      path="/memory/flashcard"
+                      element={<MemoryFlashcard />}
+                    />
+                    <Route
+                      path="/memory/recall-writing"
+                      element={<MemoryRecallWriting />}
+                    />
 
-              {/* Semantic tree views */}
-              <Route path="/semantic" element={<SemanticIndex />} />
-              <Route path="/semantic/concept" element={<SemanticConcept />} />
-              <Route path="/semantic/verse" element={<SemanticVerse />} />
-              <Route path="/semantic/community" element={<SemanticCommunity />} />
-              <Route path="/semantic/tags" element={<SemanticTags />} />
-              <Route path="/semantic/tags/new" element={<SemanticTagNew />} />
-              <Route path="/semantic/tree" element={<SemanticTree />} />
-              <Route path="/semantic/node" element={<SemanticNode />} />
-              <Route path="/semantic/suggestions" element={<SemanticSuggestions />} />
-              <Route path="/semantic/review" element={<SemanticReview />} />
-              <Route path="/semantic/attach" element={<SemanticAttach />} />
-              <Route path="/semantic/data" element={<SemanticData />} />
-            </Route>
+                    {/* Semantic tree views */}
+                    <Route path="/semantic" element={<SemanticIndex />} />
+                    <Route
+                      path="/semantic/concept"
+                      element={<SemanticConcept />}
+                    />
+                    <Route path="/semantic/verse" element={<SemanticVerse />} />
+                    <Route
+                      path="/semantic/community"
+                      element={<SemanticCommunity />}
+                    />
+                    <Route path="/semantic/tags" element={<SemanticTags />} />
+                    <Route
+                      path="/semantic/tags/new"
+                      element={<SemanticTagNew />}
+                    />
+                    <Route path="/semantic/tree" element={<SemanticTree />} />
+                    <Route path="/semantic/node" element={<SemanticNode />} />
+                    <Route
+                      path="/semantic/suggestions"
+                      element={<SemanticSuggestions />}
+                    />
+                    <Route
+                      path="/semantic/review"
+                      element={<SemanticReview />}
+                    />
+                    <Route
+                      path="/semantic/attach"
+                      element={<SemanticAttach />}
+                    />
+                    <Route path="/semantic/data" element={<SemanticData />} />
+                  </Route>
+                </Route>
 
-            {/* Dev panel — reachable without onboarding (mock testing) */}
-            <Route path="/dev" element={<DevPanel />} />
+                {/* Dev panel — reachable without onboarding (mock testing) */}
+                <Route path="/dev" element={<DevPanel />} />
 
-            {/* Public routes */}
-            {/*
+                {/* Public routes */}
+                {/*
               Laboratoire responsive (dev uniquement) : hors du garde
               d'onboarding, justement pour pouvoir l'ouvrir sans session et
               sans dépendre de l'état persisté d'un vrai utilisateur.
             */}
-            {import.meta.env.DEV && ResponsivePreview && (
-              <Route path="/__dev/responsive-preview" element={<ResponsivePreview />} />
-            )}
+                {import.meta.env.DEV && ResponsivePreview && (
+                  <Route
+                    path="/__dev/responsive-preview"
+                    element={<ResponsivePreview />}
+                  />
+                )}
 
-            {import.meta.env.DEV && DuotoneLab && (
-              <Route path="/__dev/duotone" element={<DuotoneLab />} />
-            )}
+                {import.meta.env.DEV && DuotoneLab && (
+                  <Route path="/__dev/duotone" element={<DuotoneLab />} />
+                )}
 
-            {import.meta.env.DEV && IconPillLab && (
-              <Route path="/__dev/icon-pill" element={<IconPillLab />} />
-            )}
+                {import.meta.env.DEV && IconPillLab && (
+                  <Route path="/__dev/icon-pill" element={<IconPillLab />} />
+                )}
 
-            <Route path="/splash" element={<SplashRoute />} />
-            <Route path="*" element={<NotFound />} />
-            </Routes>
+                <Route path="/splash" element={<SplashRoute />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
             </Suspense>
 
             {/* Raccourci de développement vers les coques d'appareils : présent
@@ -661,138 +923,74 @@ const root = createRoot(rootElement);
  * the store and the translations are ready before the first paint.
  */
 function BootSplash() {
-  /**
-   * Le même dessin que le splash de `index.html` : à cet instant, `globals.css`
-   * est chargé, donc le squelette reprend le matériau commun (`.skeleton`).
-   * Il sert aussi de repli `Suspense` : sans lui, un chunk paresseux affichait
-   * un écran vide entre le splash statique et l'écran réel.
-   */
-  const bar = (width: string) => <Skeleton className={cn('h-3 rounded-full', width)} />;
+  // Hydration has no known screen shape: do not invent cards or navigation.
   return (
-    <div className="flex min-h-screen flex-col gap-4 px-4 pt-4" role="status" aria-live="polite" aria-busy="true">
-      <span className="sr-only">Chargement de VersyFlow…</span>
-      <div aria-hidden="true" className="flex flex-1 flex-col gap-4">
-        <div className="flex min-h-11 items-center gap-3">
-          <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
-          {bar('w-2/5')}
-          <Skeleton className="ms-auto h-3 w-1/4 rounded-full" />
-        </div>
-        {[3, 3, 2].map((lines, index) => (
-          <div key={index} className="g2 flex flex-col gap-3 rounded-2xl p-4">
-            {Array.from({ length: lines }, (_, line) => (
-              <Skeleton
-                key={line}
-                className={cn('h-3 rounded-full', line === 0 ? 'w-3/5' : 'w-full')}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
-      <div aria-hidden="true" className="flex shrink-0 items-center justify-between gap-2 pb-3">
-        {Array.from({ length: 5 }, (_, index) => (
-          <Skeleton key={index} className="h-7 w-11 rounded-full" />
-        ))}
-      </div>
+    <div
+      className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-text-primary"
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <p className="font-serif text-3xl tracking-wide">VersyFlow</p>
+      <p className="text-sm text-text-secondary">
+        {i18next.t('reader.openingApp', 'Ouverture de votre espace…')}
+      </p>
     </div>
   );
 }
 
 /**
- * Précharge TOUTES les pages paresseuses après le premier rendu (au repos,
- * dans l'ordre) : chaque chunk est déjà en cache quand l'utilisateur
- * navigue, donc aucun écran d'attente n'apparaît lors des transitions.
+ * Warm only common destinations, sequentially and at idle. Flooding every
+ * route chunk competed with the active page and made loading timings noisy.
  */
 function preloadAllPages() {
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? ''))
+    return;
+  const pages = [
+    () => import('../app/(tabs)/index'),
+    () => import('../app/bible/explorer'),
+    () => import('../app/(tabs)/memorization'),
+    () => import('../app/(tabs)/settings'),
+  ];
+  let index = 0;
+  let cancelled = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let idleHandle: number | undefined;
   const load = () => {
-    void import('../app/(tabs)/_layout');
-    void import('../app/(tabs)/auth');
-    void import('../app/(tabs)/auth/login');
-    void import('../app/(tabs)/auth/signup');
-    void import('../app/(tabs)/explore');
-    void import('../app/(tabs)/index');
-    void import('../app/(tabs)/progress');
-    void import('../app/(tabs)/settings');
-    void import('../app/+not-found');
-    void import('../app/achievements/index');
-    void import('../app/analytics/dashboard');
-    void import('../app/bible/explorer');
-    void import('../app/collections/index');
-    void import('../app/comparison/result');
-    void import('../app/comparison/translation');
-    void import('../app/family/home');
-    void import('../app/family/invite');
-    void import('../app/family/join');
-    void import('../app/family/members');
-    void import('../app/family/activity');
-    void import('../app/family/challenges/detail');
-    void import('../app/family/challenges/index');
-    void import('../app/family/challenges/new');
-    void import('../app/family/challenges/results');
-    void import('../app/family/create');
-    void import('../app/family/leaderboard');
-    void import('../app/family/member');
-    void import('../app/family/points');
-    void import('../app/family/presentation');
-    void import('../app/family/profile');
-    void import('../app/family/session/live');
-    void import('../app/family/session/prepare');
-    void import('../app/family/session/summary');
-    void import('../app/family/settings');
-    void import('../app/family/sync');
-    void import('../app/mastery/index');
-    void import('../app/memorization/confirm');
-    void import('../app/memorization/flashcard');
-    void import('../app/memorization/session');
-    void import('../app/memorization/workspace');
-    void import('../app/memory/flashcard');
-    void import('../app/memory/recall-writing');
-    void import('../app/memorization/start');
-    void import('../app/notifications');
-    void import('../app/onboarding/_layout');
-    void import('../app/onboarding/fsrs-introduction');
-    void import('../app/onboarding/language-select');
-    void import('../app/onboarding/reminder-config');
-    void import('../app/onboarding/session-config');
-    void import('../app/onboarding/translation-select');
-    void import('../app/onboarding/welcome');
-    void import('../app/profile/create');
-    void import('../app/profile/index');
-    void import('../app/profile/select');
-    void import('../app/review/History');
-    void import('../app/review/calendar');
-    void import('../app/review/queue');
-    void import('../app/review/session');
-    void import('../app/review/summary');
-    void import('../app/search/index');
-    void import('../app/semantic/community');
-    void import('../app/semantic/concept');
-    void import('../app/semantic/index');
-    void import('../app/semantic/verse');
-    void import('../app/semantic/attach');
-    void import('../app/semantic/data');
-    void import('../app/semantic/node');
-    void import('../app/semantic/review');
-    void import('../app/semantic/suggestions');
-    void import('../app/semantic/tags');
-    void import('../app/semantic/tags/new');
-    void import('../app/semantic/tree');
-    void import('../app/notes');
-    void import('../app/settings/about');
-    void import('../app/settings/appearance');
-    void import('../app/settings/available-translations');
-    void import('../app/settings/backup');
-    void import('../app/settings/data');
-    void import('../app/settings/index');
-    void import('../app/settings/languages');
-    void import('../app/settings/navigation');
-    void import('../app/settings/privacy');
-    void import('../app/settings/reminders');
-    void import('../app/settings/session');
-    void import('../app/settings/theme-picker');
-    void import('../app/splash');
+    if (cancelled) return;
+    if (document.querySelector('.route-scene[data-route-loading]')) {
+      timer = setTimeout(schedule, 1000);
+      return;
+    }
+    const next = pages[index++];
+    if (!next) return;
+    void next()
+      .catch(() => {})
+      .finally(schedule);
   };
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(load);
-  else setTimeout(load, 600);
+  const schedule = () => {
+    if (cancelled || index >= pages.length) return;
+    if (typeof requestIdleCallback === 'function')
+      idleHandle = requestIdleCallback(load);
+    else timer = setTimeout(load, 600);
+  };
+  schedule();
+  return () => {
+    cancelled = true;
+    if (timer !== undefined) clearTimeout(timer);
+    if (idleHandle !== undefined && typeof cancelIdleCallback === 'function')
+      cancelIdleCallback(idleHandle);
+  };
+}
+
+function IdleRouteWarmup() {
+  useEffect(preloadAllPages, []);
+  return null;
 }
 
 let rendered = false;
@@ -803,10 +1001,10 @@ function renderApp() {
     <I18nextProvider i18n={i18next}>
       <Suspense fallback={<BootSplash />}>
         <App />
+        <IdleRouteWarmup />
       </Suspense>
     </I18nextProvider>,
   );
-  preloadAllPages();
   // Le pont n'est branché que dans une frame de prévisualisation : il relaie
   // la navigation et le thème envoyés par le laboratoire.
   if (import.meta.env.DEV && previewModule?.isPreviewRequest()) {
@@ -823,7 +1021,10 @@ const bootTimeout = new Promise<void>((resolve) => {
     resolve();
   }, 2000);
 });
-Promise.race([bootStoresPromise, bootTimeout]).then(renderApp, (error: unknown) => {
-  console.error('Failed to initialise i18n/stores at boot:', error);
-  renderApp();
-});
+Promise.race([bootStoresPromise, bootTimeout]).then(
+  renderApp,
+  (error: unknown) => {
+    console.error('Failed to initialise i18n/stores at boot:', error);
+    renderApp();
+  },
+);

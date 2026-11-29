@@ -20,7 +20,7 @@ describe('navigation et libellés Bible', () => {
     expect([0, 1, 2].map((n) => formatChapterCount('{count} verse{plural}', n, 'en'))).toEqual(['0 verses', '1 verse', '2 verses']);
   });
   it('évite la deuxième entrée Bible dans le rail quand son onglet existe', () => {
-    const rail = readFileSync('src/components/navigation/DesktopRail.tsx', 'utf8');
+    const rail = readFileSync('src/components/navigation/DesktopRail.tsx', 'utf8').replace(/\s+/g, ' ');
     expect(rail).toContain("item.path === '/bible/explorer' && visibleTabs.includes('explore')");
     expect(rail).toContain("tab.id === 'explore' && location.pathname.startsWith('/bible/')");
   });

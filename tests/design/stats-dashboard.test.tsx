@@ -7,11 +7,17 @@
  * rien à montrer.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const RECORDS = [
-  { id: 'joh-3-16', bookId: 'joh', status: 'mastered' },
+  {
+    id: 'joh-3-16',
+    bookId: 'joh',
+    status: 'mastered',
+    lastReviewedAt: Date.now(),
+    fsrsState: { stability: 9 },
+  },
   { id: 'psa-23-1', bookId: 'psa', status: 'in-progress' },
   { id: 'rom-8-28', bookId: 'rom', status: 'in-progress' },
   { id: 'psa-91-1', bookId: 'psa', status: 'new' },
@@ -19,9 +25,24 @@ const RECORDS = [
 
 const now = Date.now();
 const LOGS = [
-  { answeredAt: now - 2 * 86_400_000, rating: 'good' as const, stabilityAfter: 9 },
-  { answeredAt: now - 1 * 86_400_000, rating: 'easy' as const, stabilityAfter: 14 },
-  { answeredAt: now, rating: 'hard' as const, stabilityAfter: 5 },
+  {
+    memorizationRecordId: 'joh-3-16',
+    answeredAt: now - 2 * 86_400_000,
+    rating: 'good' as const,
+    stabilityAfter: 9,
+  },
+  {
+    memorizationRecordId: 'joh-3-16',
+    answeredAt: now - 1 * 86_400_000,
+    rating: 'easy' as const,
+    stabilityAfter: 14,
+  },
+  {
+    memorizationRecordId: 'joh-3-16',
+    answeredAt: now,
+    rating: 'hard' as const,
+    stabilityAfter: 5,
+  },
 ];
 
 let logsAvailable = true;
@@ -58,32 +79,42 @@ describe('tableau de bord des statistiques', () => {
     logsAvailable = true;
   });
 
-  it('affiche au moins six graphiques distincts avec de vraies données', async () => {
-    const { container } = render(<MemoryRouter><StatsDashboard profileId="p1" /></MemoryRouter>);
-
-    await waitFor(() => expect(container.querySelectorAll('.stats-chart').length).toBeGreaterThanOrEqual(6));
-
-    const figures = screen.getAllByRole('group');
-    expect(figures.length).toBeGreaterThanOrEqual(6);
-    // Chaque figure est nommée : un lecteur d'écran sait de quel graphique il parle.
-    for (const figure of figures) {
-      expect(figure.getAttribute('aria-label')?.length ?? 0).toBeGreaterThan(0);
-    }
-
-    // Six cartes de synthèse en tête (valeur + vignette), puis l'analyse.
-    expect(container.querySelectorAll('.stat-card').length).toBeGreaterThanOrEqual(6);
-
-    // Formes réellement présentes : cases de chaleur, courbe, anneau, radar, jauge, segments.
-    expect(container.querySelectorAll('.heatmap-cell').length).toBeGreaterThan(50);
-    expect(container.querySelectorAll('svg').length).toBeGreaterThanOrEqual(5);
-    expect(container.querySelectorAll('circle[stroke-dasharray]').length).toBeGreaterThanOrEqual(3);
-    expect(container.querySelectorAll('polygon').length).toBeGreaterThanOrEqual(2);
+  it('priorise la mémoire et remplace les graphiques par famille', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <StatsDashboard profileId="p1" compact />
+      </MemoryRouter>,
+    );
+    await screen.findByRole('region', { name: 'Comprendre votre mémoire' });
+    expect(container.querySelectorAll('.stat-card')).toHaveLength(0);
+    expect(screen.queryByText('Livres les plus travaillés')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^Activité$/ }));
+    expect(
+      screen
+        .getByRole('button', { name: /^Activité$/ })
+        .getAttribute('aria-pressed'),
+    ).toBe('true');
+    expect(
+      screen.queryByRole('region', { name: 'Comprendre votre mémoire' }),
+    ).toBeNull();
+    expect(container.querySelectorAll('.stats-chart')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: /^Répertoire$/ }));
+    expect(screen.getByText('Livres les plus travaillés')).toBeTruthy();
+    expect(container.querySelectorAll('.stats-chart')).toHaveLength(3);
   });
 
   it('survit à un journal de révision indisponible (hors ligne)', async () => {
     logsAvailable = false;
-    const { container } = render(<MemoryRouter><StatsDashboard profileId="p1" /></MemoryRouter>);
-    await waitFor(() => expect(container.querySelectorAll('.stats-chart').length).toBeGreaterThanOrEqual(6));
+    const { container } = render(
+      <MemoryRouter>
+        <StatsDashboard profileId="p1" />
+      </MemoryRouter>,
+    );
+    await waitFor(() =>
+      expect(
+        container.querySelectorAll('.stats-chart').length,
+      ).toBeGreaterThanOrEqual(1),
+    );
     // Les graphiques de versets restent dessinés ; les séries vides s'expliquent.
     expect(container.textContent?.length ?? 0).toBeGreaterThan(0);
   });

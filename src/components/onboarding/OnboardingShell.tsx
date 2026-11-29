@@ -1,15 +1,10 @@
-/**
- * OnboardingShell — coquille premium de l'onboarding, entièrement pilotée
- * par le thème actif (preset tweakcn / fond personnalisé) : grand titre
- * serif, carte en verre teinté, progression animée (Motion, respectant
- * `prefers-reduced-motion`), retour arrière et CTA pill accessibles.
- * Aucune couleur propre : tout vient des variables du thème.
- */
+import { PAGE_MOTION } from '@/design/motion-tokens';
+/** Shared editorial setup: one title, five honest steps, a reachable action. */
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { ArrowLeft01Icon, SparklesIcon } from '@/components/ui/solar-icons';
-import { cn } from '@/lib/utils';
+import { ArrowLeft01Icon } from '@/components/ui/solar-icons';
 
 interface OnboardingShellProps {
   step: number;
@@ -26,94 +21,97 @@ interface OnboardingShellProps {
 
 export function OnboardingShell({
   step,
-  totalSteps = 6,
+  totalSteps = 5,
   title,
   subtitle,
   onBack,
-  backLabel = 'Retour',
+  backLabel,
   onSkip,
-  skipLabel = 'Passer',
+  skipLabel,
   children,
   footer,
 }: OnboardingShellProps) {
+  const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
-
+  const position = Math.min(Math.max(step, 1), totalSteps);
   return (
-    <div className="screen-column-narrow flex min-h-full flex-col px-6 pb-8 pt-4">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          {onBack && (
+    <main
+      aria-labelledby="setup-title"
+      className="screen-column-narrow mx-auto flex min-h-full w-full flex-col px-6 pt-6 md:px-10 md:pt-10"
+    >
+      <header className="mb-8 border-b border-border pb-6">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-serif text-xl tracking-wide text-text-primary">
+            VersyFlow
+          </span>
+          <span className="text-sm text-text-secondary">
+            {t('setup.step', { current: position, total: totalSteps })}
+          </span>
+        </div>
+        <div
+          role="progressbar"
+          aria-label={t('setup.progress')}
+          aria-valuemin={1}
+          aria-valuemax={totalSteps}
+          aria-valuenow={position}
+          className="h-1 overflow-hidden rounded-full bg-border"
+        >
+          <span
+            className="block h-full bg-primary"
+            style={{ width: `${(position / totalSteps) * 100}%` }}
+          />
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          {onBack ? (
             <button
               type="button"
               onClick={onBack}
-              aria-label={backLabel}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-text-secondary shadow-sm transition hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="touch-target inline-flex min-h-12 items-center gap-2 text-sm text-text-secondary"
             >
-              <DuoIcon icon={ArrowLeft01Icon} size={20}  className="directional" />
+              <DuoIcon
+                icon={ArrowLeft01Icon}
+                size={20}
+                className="directional"
+              />
+              {backLabel || t('common.back')}
+            </button>
+          ) : (
+            <span />
+          )}
+          {onSkip && (
+            <button
+              type="button"
+              onClick={onSkip}
+              className="touch-target min-h-12 text-sm text-text-secondary underline underline-offset-4"
+            >
+              {skipLabel || t('common.skip')}
             </button>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-2xs font-bold text-primary">
-            <DuoIcon icon={SparklesIcon} size={16} />
-            VersyFlow · {step}/{totalSteps}
-          </span>
         </div>
-        {onSkip && (
-          <button
-            type="button"
-            onClick={onSkip}
-            className="rounded-lg px-2 py-1 text-sm font-semibold text-text-muted transition hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:opacity-60"
-          >
-            {skipLabel}
-          </button>
-        )}
-      </div>
-
+      </header>
       <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 0.45, ease: 'easeOut' }}
-        className="mt-8"
+        initial={reducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reducedMotion ? 0 : PAGE_MOTION.duration }}
+        className="flex-1 pb-8"
       >
-        <h1 className="font-serif text-display font-normal leading-[1.08] tracking-tight text-text-primary">
+        <h1
+          id="setup-title"
+          className="page-title max-w-prose break-words font-serif text-3xl font-normal leading-tight text-text-primary md:text-4xl"
+        >
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-3 text-sm leading-relaxed text-text-secondary">{subtitle}</p>
+          <p className="mt-4 max-w-prose text-base leading-relaxed text-text-secondary">
+            {subtitle}
+          </p>
         )}
+        <div className="mt-8">{children}</div>
       </motion.div>
-
-      <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 0.5, delay: 0.08, ease: 'easeOut' }}
-        className="mt-6 flex-1"
-      >
-        {children}
-      </motion.div>
-
-      <div className="mt-8">
-        <div
-          className="mb-6 flex items-center gap-1.5"
-          role="progressbar"
-          aria-valuemin={1}
-          aria-valuemax={totalSteps}
-          aria-valuenow={step}
-          aria-label={`Étape ${step} sur ${totalSteps}`}
-        >
-          {Array.from({ length: totalSteps }).map((_, i) => (
-            <span
-              key={i}
-              className={cn(
-                'h-1.5 rounded-full transition-all duration-300',
-                i < step ? 'w-6 bg-primary' : 'w-1.5 bg-border',
-              )}
-            />
-          ))}
-        </div>
+      <footer className="sticky bottom-0 z-10 border-t border-border bg-background py-4 pb-[max(1rem,env(safe-area-inset-bottom))] [&_button]:min-h-12 [&_button]:whitespace-normal">
         {footer}
-      </div>
-    </div>
+      </footer>
+    </main>
   );
 }
-
 export default OnboardingShell;

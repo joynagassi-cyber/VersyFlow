@@ -1,3 +1,5 @@
+import { FamilyMembersSkeleton } from '@/components/ui/ScreenSkeletons';
+import { useFamilyParticipants } from '@/hooks/useFamilyParticipants';
 /**
  * Famille — Créer un défi (kit `m11_famille_cr_er_un_d_fi`).
  *
@@ -8,10 +10,13 @@
  * sans objectif ni sans participant.
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChampionIcon as Trophy, Tick02Icon as Tick } from '@/components/ui/solar-icons';
+import {
+  ChampionIcon as Trophy,
+  Tick02Icon as Tick,
+} from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
@@ -22,7 +27,11 @@ import {
   Segmented,
 } from '@/components/family/FamilyKit';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
-import { useFamilyRoomStore, type ChallengeKind, type ChallengeUnit } from '@/store/family-room-store';
+import {
+  useFamilyRoomStore,
+  type ChallengeKind,
+  type ChallengeUnit,
+} from '@/store/family-room-store';
 import { cn } from '@/lib/utils';
 
 const KINDS: { value: ChallengeKind; unit: ChallengeUnit; target: number }[] = [
@@ -34,9 +43,13 @@ const KINDS: { value: ChallengeKind; unit: ChallengeUnit; target: number }[] = [
 const DURATIONS = [3, 7, 14, 30];
 
 export default function FamilyChallengeNewScreen() {
+  const room = useFamilyRoom();
+  return <ChallengeForm key={room.familyId ?? 'none'} room={room} />;
+}
+function ChallengeForm({ room }: { room: ReturnType<typeof useFamilyRoom> }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { family, familyId, members } = useFamilyRoom();
+  const { family, familyId, members, loading, error, reload, signedOut } = room;
   const createChallenge = useFamilyRoomStore((s) => s.createChallenge);
 
   const [kind, setKind] = useState<ChallengeKind>('passage');
@@ -44,27 +57,45 @@ export default function FamilyChallengeNewScreen() {
   const [passage, setPassage] = useState('');
   const [target, setTarget] = useState('6');
   const [duration, setDuration] = useState(14);
-  const [participants, setParticipants] = useState<string[]>(
-    members.map((m) => m.name),
-  );
+  const { selected, toggle } = useFamilyParticipants(members);
+  const participants = selected.map((member) => member.name);
+  const [saveError, setSaveError] = useState(false);
+  const lock = useRef(false);
 
   const unit = KINDS.find((k) => k.value === kind)?.unit ?? 'verses';
   const canLaunch =
-    Boolean(familyId) && title.trim().length > 0 && participants.length > 0 && Number(target) > 0;
+    Boolean(familyId) &&
+    !signedOut &&
+    !loading &&
+    !error &&
+    title.trim().length > 0 &&
+    title.trim().length <= 60 &&
+    participants.length > 0 &&
+    Number.isInteger(Number(target)) &&
+    Number(target) > 0 &&
+    Number(target) <= 9999;
 
   const launch = () => {
-    if (!familyId || !canLaunch) return;
-    const created = createChallenge({
-      familyId,
-      title: title.trim(),
-      kind,
-      unit,
-      passage: passage.trim() || t('familyPlus.passageFallback', 'Passage libre'),
-      target: Math.max(1, Number(target)),
-      durationDays: duration,
-      participants,
-    });
-    navigate(`/family/challenges/${created.id}`);
+    if (!familyId || !canLaunch || lock.current) return;
+    lock.current = true;
+    setSaveError(false);
+    try {
+      const created = createChallenge({
+        familyId,
+        title: title.trim(),
+        kind,
+        unit,
+        passage:
+          passage.trim() || t('familyPlus.passageFallback', 'Passage libre'),
+        target: Math.max(1, Number(target)),
+        durationDays: duration,
+        participants,
+      });
+      navigate(`/family/challenges/${created.id}`);
+    } catch {
+      setSaveError(true);
+      lock.current = false;
+    }
   };
 
   return (
@@ -73,7 +104,13 @@ export default function FamilyChallengeNewScreen() {
       subtitle={family?.name}
       backPath="/family/challenges"
     >
-      <div className="space-y-4">
+      <form
+        className="space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          launch();
+        }}
+      >
         <SectionCard title={t('familyPlus.challengeKind', 'Type de défi')}>
           <div className="flex flex-col gap-2">
             {KINDS.map((k) => {
@@ -105,27 +142,40 @@ export default function FamilyChallengeNewScreen() {
                     </span>
                     <span className="block text-xs text-text-muted">
                       {k.value === 'passage'
-                        ? t('familyPlus.kindPassageDesc', 'Tous mémorisent le même passage')
+                        ? t(
+                            'familyPlus.kindPassageDesc',
+                            'Tous mémorisent le même passage',
+                          )
                         : k.value === 'collectif'
-                          ? t('familyPlus.kindCollectifDesc', 'Atteindre un total ensemble')
+                          ? t(
+                              'familyPlus.kindCollectifDesc',
+                              'Atteindre un total ensemble',
+                            )
                           : t('familyPlus.kindSerieDesc', 'Aucun jour manqué')}
                     </span>
                   </span>
-                  {active && <DuoIcon icon={Tick} size={16} className="text-primary" />}
+                  {active && (
+                    <DuoIcon icon={Tick} size={16} className="text-primary" />
+                  )}
                 </button>
               );
             })}
           </div>
         </SectionCard>
 
-        <SectionCard title={t('familyPlus.challengeTitleLabel', 'Titre du défi')}>
+        <SectionCard
+          title={t('familyPlus.challengeTitleLabel', 'Titre du défi')}
+        >
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             maxLength={60}
-            placeholder={t('familyPlus.challengeTitlePlaceholder', 'Psaume 23 en 14 jours')}
+            placeholder={t(
+              'familyPlus.challengeTitlePlaceholder',
+              'Psaume 23 en 14 jours',
+            )}
             aria-label={t('familyPlus.challengeTitleLabel', 'Titre du défi')}
-            className="w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-text-primary placeholder:text-text-placeholder focus:outline-none focus:ring-1 focus:ring-primary"
+            className="min-h-12 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-text-primary placeholder:text-text-placeholder focus:outline-none focus:ring-1 focus:ring-primary"
           />
         </SectionCard>
 
@@ -136,7 +186,7 @@ export default function FamilyChallengeNewScreen() {
             maxLength={80}
             placeholder={t('familyPlus.passagePlaceholder', 'Psaumes 23:1-6')}
             aria-label={t('familyPlus.passageLabel', 'Passage')}
-            className="w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-text-primary placeholder:text-text-placeholder focus:outline-none focus:ring-1 focus:ring-primary"
+            className="min-h-12 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-text-primary placeholder:text-text-placeholder focus:outline-none focus:ring-1 focus:ring-primary"
           />
         </SectionCard>
 
@@ -144,10 +194,12 @@ export default function FamilyChallengeNewScreen() {
           <div className="flex items-center gap-3">
             <input
               value={target}
-              onChange={(e) => setTarget(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+              onChange={(e) =>
+                setTarget(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))
+              }
               inputMode="numeric"
               aria-label={t('familyPlus.targetLabel', 'Objectif')}
-              className="w-24 rounded-xl border border-border bg-background px-4 py-2 text-center text-base tabular-nums text-text-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              className="min-h-12 w-24 rounded-xl border border-border bg-background px-4 py-2 text-center text-base tabular-nums text-text-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
             <span className="text-sm text-text-muted">
               {unit === 'verses'
@@ -175,37 +227,51 @@ export default function FamilyChallengeNewScreen() {
           title={t('familyPlus.participantsLabel', 'Participants')}
           action={
             <span className="text-xs tabular-nums text-text-muted">
-              {participants.length} / {members.length}
+              <bdi dir="ltr">
+                {participants.length} / {members.length}
+              </bdi>
             </span>
           }
         >
-          {members.length === 0 ? (
+          {loading ? (
+            <FamilyMembersSkeleton label={t('common.loading')} />
+          ) : error ? null : members.length === 0 ? (
             <HintNote>
-              {t('familyPlus.noMembersYet', 'Aucun membre chargé : invitez d’abord la famille.')}
+              {t(
+                'familyPlus.noMembersYet',
+                'Aucun membre chargé : invitez d’abord la famille.',
+              )}
             </HintNote>
           ) : (
             <div className="flex flex-wrap gap-2">
               {members.map((member) => {
-                const active = participants.includes(member.name);
+                const active = selected.some(
+                  (value) => value.accountId === member.accountId,
+                );
                 return (
                   <button
                     key={member.accountId}
                     type="button"
                     aria-pressed={active}
-                    onClick={() =>
-                      setParticipants((prev) =>
-                        prev.includes(member.name)
-                          ? prev.filter((n) => n !== member.name)
-                          : [...prev, member.name],
-                      )
+                    onClick={() => toggle(member.accountId)}
+                    disabled={
+                      !member.hasProfile ||
+                      members.filter((value) => value.name === member.name)
+                        .length !== 1
                     }
                     className={cn(
-                      'flex items-center gap-2 rounded-full border px-2 py-1.5 text-xs font-semibold transition',
-                      active ? 'border-primary bg-surface-tint text-primary' : 'border-border text-text-muted',
+                      'flex min-h-12 max-w-full min-w-0 items-center gap-2 rounded-full border px-2 py-1.5 text-xs font-semibold transition',
+                      active
+                        ? 'border-primary bg-surface-tint text-primary'
+                        : 'border-border text-text-muted',
                     )}
                   >
-                    <MemberAvatar name={member.name} size={22} muted={!active} />
-                    {member.name}
+                    <MemberAvatar
+                      name={member.name}
+                      size={22}
+                      muted={!active}
+                    />
+                    <span className="min-w-0 break-words">{member.name}</span>
                   </button>
                 );
               })}
@@ -213,15 +279,39 @@ export default function FamilyChallengeNewScreen() {
           )}
         </SectionCard>
 
-        <HintNote>
-          {t('familyPlus.bonusPoints', '+50 pts bonus')} ·{' '}
-          {t('familyPlus.teamBadge', 'Badge d’équipe')}
-        </HintNote>
-
-        <Button className="w-full" disabled={!canLaunch} onClick={launch}>
+        {error && (
+          <div role="alert">
+            <p>{t('family.loadFailed')}</p>
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-12"
+              onClick={reload}
+            >
+              {t('common.retry')}
+            </Button>
+          </div>
+        )}
+        <p
+          id="challenge-form-hint"
+          className="text-sm leading-relaxed text-text-secondary"
+        >
+          {t('familyPlus.formRequirements')}
+        </p>
+        {saveError && (
+          <p role="alert" className="text-sm text-error">
+            {t('common.actionFailed')}
+          </p>
+        )}
+        <Button
+          className="min-h-12 w-full"
+          disabled={!canLaunch}
+          aria-describedby="challenge-form-hint"
+          type="submit"
+        >
           {t('familyPlus.launchChallenge', 'Lancer le défi')}
         </Button>
-      </div>
+      </form>
     </FullScreenPage>
   );
 }

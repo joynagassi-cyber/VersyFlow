@@ -1,3 +1,5 @@
+import { EmptyState } from '@/components/ui/EmptyState';
+import { LocalReadError } from '@/components/ui/LocalReadError';
 /**
  * Semantic Tree Views — Community Detail
  *
@@ -24,7 +26,10 @@ import { useCommunityView } from '@/hooks/useSemanticViews';
 import { formatVerseKey } from '@/hooks/useSemanticTags';
 
 function displayLabel(
-  concept: { canonical_name: string; labels_by_language: Record<string, string> },
+  concept: {
+    canonical_name: string;
+    labels_by_language: Record<string, string>;
+  },
   lang: string,
 ): string {
   const labels = concept.labels_by_language ?? {};
@@ -39,13 +44,23 @@ export default function CommunityView() {
   const communityId = params.get('communityId') ?? undefined;
   const lang = i18n.language ?? 'fr';
 
-  const { data, loading, notFound } = useCommunityView(communityId);
+  const { data, loading, notFound, error, retry } =
+    useCommunityView(communityId);
+
+  if (error)
+    return (
+      <FullScreenPage title={t('semantic.community')}>
+        <LocalReadError onRetry={retry} />
+      </FullScreenPage>
+    );
 
   if (loading) {
     return (
       <FullScreenPage title={t('semantic.community', 'Communauté')}>
         <div className="p-4">
-          <SemanticCommunitySkeleton label={t('common.loading', 'Chargement…')} />
+          <SemanticCommunitySkeleton
+            label={t('common.loading', 'Chargement…')}
+          />
         </div>
       </FullScreenPage>
     );
@@ -54,9 +69,13 @@ export default function CommunityView() {
   if (notFound || !data) {
     return (
       <FullScreenPage title={t('semantic.community', 'Communauté')}>
-        <div className="p-8 text-center">
-          <p className="text-sm text-text-muted">{t('errors.verseNotFound', 'Communauté non trouvée')}</p>
-        </div>
+        <EmptyState
+          tone="inline"
+          title={t('journey.communityMissing')}
+          description={t('journey.semanticMissingHint')}
+          actionLabel={t('semantic.title')}
+          onAction={() => navigate('/semantic')}
+        />
       </FullScreenPage>
     );
   }
@@ -65,7 +84,7 @@ export default function CommunityView() {
 
   return (
     <FullScreenPage title={community.name} subtitle={community.description}>
-      <div className="screen-column min-h-full overflow-y-auto bg-background p-4 pb-24">
+      <div className="mx-auto max-w-prose space-y-8 py-6 pb-16">
         {/* Header */}
         <div className="mb-4 flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full icon-chip">
@@ -75,7 +94,9 @@ export default function CommunityView() {
             <h2 className="page-title">{community.name}</h2>
             <p className="text-xs text-text-muted">
               {community.source}
-              {typeof community.coherence === 'number' ? ` · ${Math.round(community.coherence * 100)}%` : ''}
+              {typeof community.coherence === 'number'
+                ? ` · ${Math.round(community.coherence * 100)}%`
+                : ''}
             </p>
           </div>
         </div>
@@ -90,25 +111,37 @@ export default function CommunityView() {
         <section className="mb-5">
           <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-text-tertiary">
             <DuoIcon icon={BrainCircuit} size={16} className="text-primary" />
-            {t('semantic.concept', 'Concept')}s — {concepts.length}
+            {t('journey.concepts')} — {concepts.length}
           </h2>
           {concepts.length === 0 ? (
-            <p className="empty-line">{t('semantic.noConcepts', 'Aucun concept rattaché')}</p>
+            <p className="empty-line">
+              {t('semantic.noConcepts', 'Aucun concept rattaché')}
+            </p>
           ) : (
             <div className="flex flex-col gap-2">
               {concepts.map(({ concept }) => (
                 <button
                   key={concept.id}
-                  onClick={() => navigate(`/semantic/concept?conceptId=${encodeURIComponent(concept.id)}`)}
-                  className="g2 flex items-center justify-between p-3 text-start transition-transform active:scale-[0.99]"
+                  onClick={() =>
+                    navigate(
+                      `/semantic/concept?conceptId=${encodeURIComponent(concept.id)}`,
+                    )
+                  }
+                  className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div>
                     <p className="text-sm font-semibold text-text-primary">
                       {displayLabel(concept, lang)}
                     </p>
-                    <p className="text-xs text-text-muted">{concept.canonical_name}</p>
+                    <p className="text-xs text-text-muted">
+                      {concept.canonical_name}
+                    </p>
                   </div>
-                  <DuoIcon icon={ChevronRight} size={16} className="directional text-primary" />
+                  <DuoIcon
+                    icon={ChevronRight}
+                    size={16}
+                    className="directional text-primary"
+                  />
                 </button>
               ))}
             </div>
@@ -119,20 +152,32 @@ export default function CommunityView() {
         <section>
           <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-text-tertiary">
             <DuoIcon icon={BookMarked} size={16} className="text-primary" />
-            {t('semantic.verses', 'Verset{count}', { count: sampleVerseKeys.length })}
+            {t('tree.versesCount', { count: sampleVerseKeys.length })}
           </h2>
           {sampleVerseKeys.length === 0 ? (
-            <p className="empty-line">{t('semantic.noVerses', 'Aucun verset lié')}</p>
+            <p className="empty-line">
+              {t('semantic.noVerses', 'Aucun verset lié')}
+            </p>
           ) : (
             <div className="flex flex-col gap-2">
               {sampleVerseKeys.map((key) => (
                 <button
                   key={key}
-                  onClick={() => navigate(`/semantic/verse?verseRef=${encodeURIComponent(key)}`)}
-                  className="g2 flex items-center justify-between p-3 text-start transition-transform active:scale-[0.99]"
+                  onClick={() =>
+                    navigate(
+                      `/semantic/verse?verseRef=${encodeURIComponent(key)}`,
+                    )
+                  }
+                  className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
-                  <p className="text-sm font-semibold text-text-primary">{formatVerseKey(key)}</p>
-                  <DuoIcon icon={ChevronRight} size={16} className="directional text-primary" />
+                  <p className="text-sm font-semibold text-text-primary">
+                    {formatVerseKey(key)}
+                  </p>
+                  <DuoIcon
+                    icon={ChevronRight}
+                    size={16}
+                    className="directional text-primary"
+                  />
                 </button>
               ))}
             </div>

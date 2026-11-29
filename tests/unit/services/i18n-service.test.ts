@@ -6,7 +6,7 @@
  * language registry from `@/domains/i18n/config` (single source of truth),
  * so the assertions below mirror that domain shape: `SUPPORTED_LANGUAGES`
  * is an array of `Language` objects (code, name, displayName, rtl), and
- * `isRTL` follows the domain's RTL set (ar, he, ur, ps — Persian is LTR).
+ * `isRTL` follows the domain's script-based RTL set (ar, he, fa, ur, ps, sd).
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -58,6 +58,11 @@ describe('I18nService', () => {
       const instance = I18nService.getInstance();
       instance.setLanguage('en');
       expect(i18next.changeLanguage).toHaveBeenCalledWith('en');
+    });
+
+    it.each([['zh_TW', 'zh-Hant'], ['fa-IR', 'fa'], ['EN-us', 'en']])('normalizes %s for programmatic selection', (input, expected) => {
+      I18nService.getInstance().setLanguage(input);
+      expect(i18next.changeLanguage).toHaveBeenCalledWith(expected);
     });
 
     it('handles RTL languages', () => {
@@ -120,10 +125,10 @@ describe('I18nService', () => {
       expect(instance.isRTL()).toBe(true);
     });
 
-    it('returns false for Persian (fa) — LTR in the domain registry', () => {
+    it('returns true for the shipped Persian script', () => {
       (i18next as any).language = 'fa';
       const instance = I18nService.getInstance();
-      expect(instance.isRTL()).toBe(false);
+      expect(instance.isRTL()).toBe(true);
     });
 
     it('returns false for French', () => {
@@ -147,17 +152,19 @@ describe('I18nService', () => {
 });
 
 describe('isRTL() standalone function', () => {
-  it('returns true for the domain RTL set: ar, he, ur, ps', () => {
+  it('returns true for the domain RTL set: ar, he, fa, ur, ps, sd', () => {
     expect(isRTL('ar')).toBe(true);
     expect(isRTL('he')).toBe(true);
     expect(isRTL('ur')).toBe(true);
     expect(isRTL('ps')).toBe(true);
+    expect(isRTL('fa')).toBe(true);
+    expect(isRTL('sd')).toBe(true);
   });
 
-  it('returns false for LTR languages incl. Persian', () => {
+  it('returns false for Latin-script languages', () => {
     expect(isRTL('fr')).toBe(false);
     expect(isRTL('en')).toBe(false);
-    expect(isRTL('fa')).toBe(false);
+    expect(isRTL('ku')).toBe(false);
   });
 
   it('returns false for unknown languages', () => {

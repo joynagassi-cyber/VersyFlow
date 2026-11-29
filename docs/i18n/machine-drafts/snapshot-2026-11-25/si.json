@@ -1,0 +1,904 @@
+{
+  "locale": "si",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.findPage",
+      "source": "Find a page",
+      "translation": "පිටුවක් සොයා ගන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.contextPages",
+      "source": "Screens linked to a verse, family or session",
+      "translation": "පදයකට, පවුලකට හෝ සැසියකට සම්බන්ධ කර ඇති තිර",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverCropped",
+      "source": "Cropped image",
+      "translation": "කප්පාදු කළ රූපය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverUnavailable",
+      "source": "Remote image unavailable: showing a local cover.",
+      "translation": "දුරස්ථ රූපය නොමැත: දේශීය කවරයක් පෙන්වයි.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination22",
+      "source": "Family points",
+      "translation": "පවුල් කරුණු",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination29",
+      "source": "Create a profile",
+      "translation": "පැතිකඩක් සාදන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination33",
+      "source": "Appearance",
+      "translation": "පෙනුම",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination38",
+      "source": "Session settings",
+      "translation": "සැසි සැකසුම්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination44",
+      "source": "Tags",
+      "translation": "ටැග්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination49",
+      "source": "Semantic data",
+      "translation": "අර්ථකථන දත්ත",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination52",
+      "source": "Flashcards",
+      "translation": "ෆ්ලෑෂ් කාඩ්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.plainBackground",
+      "source": "No background image",
+      "translation": "පසුබිම් රූපයක් නැත",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyStart",
+      "source": "Begin together",
+      "translation": "එක්ව ආරම්භ කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassageHint",
+      "source": "Choose a Bible passage to begin, at your own pace.",
+      "translation": "ඔබේම වේගයෙන් ආරම්භ කිරීමට බයිබල් ඡේදයක් තෝරන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.earlierReviews",
+      "source": "To revisit",
+      "translation": "නැවත බැලීමට",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.chooseTranslation",
+      "source": "Choose a translation",
+      "translation": "පරිවර්තනයක් තෝරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeDescription",
+      "source": "Find the passages that accompany you and learn to keep them in memory, at your own pace.",
+      "translation": "ඔබ සමඟ එන ඡේද සොයාගෙන ඒවා ඔබේම වේගයෙන් මතකයේ තබා ගැනීමට ඉගෙන ගන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeReturn",
+      "source": "Return to it through review.",
+      "translation": "සමාලෝචනය හරහා එයට ආපසු යන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.begin",
+      "source": "Prepare my space",
+      "translation": "මගේ ඉඩ සූදානම් කරන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileTitle",
+      "source": "What should we call you?",
+      "translation": "අපි ඔබව හැඳින්විය යුත්තේ කුමක් ලෙසද?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.unavailableBibles",
+      "source": "These translations are listed in the catalogue, but their text is not bundled here. They cannot be selected to begin.",
+      "translation": "මෙම පරිවර්තන නාමාවලියෙහි ලැයිස්තුගත කර ඇත, නමුත් ඒවායේ පෙළ මෙහි එකතු කර නොමැත. ආරම්භ කිරීමට ඒවා තෝරා ගත නොහැක.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.viewProgress",
+      "source": "View progress",
+      "translation": "ප්‍රගතිය බලන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.reviewsDue",
+      "source": "Reviews due",
+      "translation": "ලැබිය යුතු සමාලෝචන",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.fontSize",
+      "source": "Text size",
+      "translation": "පෙළ ප්‍රමාණය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColor",
+      "source": "Highlight colour",
+      "translation": "උද්දීපන වර්ණය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.sky",
+      "source": "Sky",
+      "translation": "අහස",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterLoading",
+      "source": "Loading chapter…",
+      "translation": "පරිච්ඡේදය පූරණය වෙමින්…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.masteredCount",
+      "source": "mastered",
+      "translation": "ප්‍රගුණ කළා",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.summaryUnavailableHint",
+      "source": "Statistics could not be read. Your session is still recorded.",
+      "translation": "සංඛ්‍යාලේඛන කියවිය නොහැක. ඔබගේ සැසිය තවමත් පටිගත කර ඇත.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.noComparison",
+      "source": "No comparison available",
+      "translation": "සංසන්දනයක් නොමැත",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.inProgressSingle",
+      "source": "In progress",
+      "translation": "ප්රගතියේ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.result",
+      "source": "{{count}} passage(s) added · {{skipped}} already present or duplicated.",
+      "translation": "{{count}} ඡේදය(ය) එකතු කරන ලදී · {{skipped}} දැනටමත් පවතී හෝ අනුපිටපත් කර ඇත.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.cloud",
+      "source": "Cloud sync",
+      "translation": "වලාකුළු සමමුහුර්තකරණය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconPremium",
+      "source": "Collection",
+      "translation": "එකතුව",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.seasonal",
+      "source": "Seasons & Celebrations",
+      "translation": "සෘතු සහ සැමරුම්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.playfair-display",
+      "source": "Playfair Display",
+      "translation": "Playfair සංදර්ශකය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotAvailable",
+      "source": "Stats unavailable",
+      "translation": "සංඛ්‍යාලේඛන නොමැත",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appSection",
+      "source": "App",
+      "translation": "යෙදුම",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appearanceSection",
+      "source": "Appearance & Reading",
+      "translation": "පෙනුම සහ කියවීම",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataActivities",
+      "source": "My activities",
+      "translation": "මගේ ක්‍රියාකාරකම්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataHighlights",
+      "source": "My highlights",
+      "translation": "මගේ කැපී පෙනෙන අවස්ථා",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataSemanticTags",
+      "source": "My semantic tags",
+      "translation": "මගේ අර්ථකථන ටැග්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.unknownLanguageGroup",
+      "source": "Other versions",
+      "translation": "වෙනත් අනුවාද",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.localAnswersHint",
+      "source": "In local mode, session answers stay here: there is no remote server to send them to.",
+      "translation": "දේශීය ප්‍රකාරයේදී, සැසි පිළිතුරු මෙහි පවතී: ඒවා යැවීමට දුරස්ථ සේවාදායකයක් නොමැත.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "semantic.translationUnavailable",
+      "source": "This translation is not shipped on this device; semantic cues are still shown.",
+      "translation": "මෙම පරිවර්තනය මෙම උපාංගයේ නැව්ගත කර නැත; අර්ථකථන ඉඟි තවමත් පෙන්වනු ලැබේ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.expandRail",
+      "source": "Expand navigation",
+      "translation": "සංචාලනය පුළුල් කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.autoFlipIn",
+      "source": "Auto-flip in {{seconds}}s",
+      "translation": "{{seconds}}s හි ස්වයංක්‍රීයව පෙරළීම",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskMode",
+      "source": "Masking mode",
+      "translation": "ආවරණ මාදිලිය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualMaskHint",
+      "source": "Tap a word to mask or unmask it.",
+      "translation": "වචනයක් ආවරණය කිරීමට හෝ ඉවත් කිරීමට එයට තට්ටු කරන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceExpected",
+      "source": "Expected reference: {{reference}}",
+      "translation": "අපේක්ෂිත යොමුව: {{reference}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.slogan",
+      "source": "Your slogan",
+      "translation": "ඔබේ සටන් පාඨය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYetHint",
+      "source": "Start a memorization session: mastery appears after the first one.",
+      "translation": "කටපාඩම් කිරීමේ සැසියක් ආරම්භ කරන්න: පළමු සැසියෙන් පසුව ප්‍රවීණත්වය දිස්වේ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailableHint",
+      "source": "Levels could not be read. Nothing was erased.",
+      "translation": "මට්ටම් කියවිය නොහැකි විය. කිසිවක් මැකී නැත.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.favoritesUnavailable",
+      "source": "Your favorites could not be read. Your data is intact.",
+      "translation": "ඔබගේ ප්‍රියතමයන් කියවිය නොහැක. ඔබගේ දත්ත නොවෙනස්ව පවතී.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "analytics.reload",
+      "source": "Refresh",
+      "translation": "නැවුම් කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodSmart",
+      "source": "Adaptive masking",
+      "translation": "අනුවර්තී ආවරණ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.communityMissing",
+      "source": "This community was not found",
+      "translation": "මෙම ප්‍රජාව හමු නොවීය.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionNameError",
+      "source": "Enter a name between 1 and 60 characters.",
+      "translation": "අක්ෂර 1 ත් 60 ත් අතර නමක් ඇතුළත් කරන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.chooseExercise",
+      "source": "Choose an exercise",
+      "translation": "ව්‍යායාමයක් තෝරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.reader",
+      "source": "Loading the text…",
+      "translation": "පෙළ පූරණය වෙමින්...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.exercise",
+      "source": "Preparing the exercise…",
+      "translation": "අභ්‍යාසය සූදානම් කරමින්...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.dashboard",
+      "source": "Loading the numbers…",
+      "translation": "අංක පූරණය වෙමින්…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.saveError",
+      "source": "Your space could not be saved. Please try again.",
+      "translation": "ඔබේ ඉඩ සුරැකිය නොහැක. කරුණාකර නැවත උත්සාහ කරන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.demoNotice",
+      "source": "Local demo: use fictional credentials, not a personal password. This account will not be synced.",
+      "translation": "දේශීය නිරූපණය: පුද්ගලික මුරපදයක් නොව, කල්පිත අක්තපත්‍ර භාවිතා කරන්න. මෙම ගිණුම සමමුහුර්ත නොවනු ඇත.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.password",
+      "source": "Password",
+      "translation": "මුරපදය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.memorizeDesc",
+      "source": "Choose your verses and move at your own pace, one session at a time.",
+      "translation": "ඔබේ පද තෝරාගෙන ඔබේම වේගයෙන්, වරකට එක සැසියකට ගමන් කරන්න.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reminders.weeklySavedWeb",
+      "source": "On Web browsers, your schedule is saved locally; background notifications require the mobile app.",
+      "translation": "වෙබ් බ්‍රව්සර්වල, ඔබගේ කාලසටහන දේශීයව සුරකිනු ලැබේ; පසුබිම් දැනුම්දීම් සඳහා ජංගම යෙදුම අවශ්‍ය වේ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewLibrary",
+      "source": "Collection",
+      "translation": "එකතුව",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaSubtitle",
+      "source": "Over the last {{days}} days",
+      "translation": "පසුගිය {{days}} දින තුළ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardReviewsUnit",
+      "source": "rev.",
+      "translation": "එළි.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.inProgress",
+      "source": "In progress",
+      "translation": "ප්රගතියේ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.masteredShort",
+      "source": "mastered",
+      "translation": "ප්‍රගුණ කළා",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "translation": "පහසුව සමාලෝචනය කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSummary",
+      "source": "{{mastered}} mastered, {{learning}} in progress, {{fresh}} new.",
+      "translation": "{{mastered}} ප්‍රගුණ කර ඇත, {{learning}} ක්‍රියාත්මක වෙමින් පවතී, {{fresh}} නව.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusTitle",
+      "source": "Verses by status",
+      "translation": "තත්ත්වය අනුව පද",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakSummary",
+      "source": "Matrix of active days across the analysed window.",
+      "translation": "විශ්ලේෂණය කරන ලද කවුළුව පුරා ක්‍රියාකාරී දිනවල අනුකෘතිය.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.thisWeekShort",
+      "source": "This wk",
+      "translation": "මේ සතියේ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallenge",
+      "source": "Test challenge",
+      "translation": "පරීක්ෂණ අභියෝගය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.badge",
+      "source": "Demo",
+      "translation": "නිරූපණය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.reset",
+      "source": "Reset demo",
+      "translation": "නිරූපණය යළි පිහිටුවන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.title",
+      "source": "Weekly schedule",
+      "translation": "සතිපතා කාලසටහන",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.dueCount",
+      "source": "{{count}} due",
+      "translation": "{{count}} නියමිතයි",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewedCount",
+      "source": "{{count}} review(s)",
+      "translation": "{{count}} සමාලෝචන(ය)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_opaque",
+      "source": "Opaque",
+      "translation": "පාරාන්ධ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.opaque",
+      "source": "Opaque",
+      "translation": "පාරාන්ධ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "වීදුරුව නැවත සකසන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.text",
+      "source": "Text",
+      "translation": "පෙළ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.currentGradient",
+      "source": "Current gradient",
+      "translation": "වත්මන් අනුක්‍රමණය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_lumieres",
+      "source": "Light",
+      "translation": "ආලෝකය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.analyticsHint",
+      "source": "Charts and retention",
+      "translation": "ප්‍රස්ථාර සහ රඳවා ගැනීම",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.collectionsHint",
+      "source": "Organize your verses",
+      "translation": "ඔබේ පද සංවිධානය කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.summaryLocalScoring",
+      "source": "These answers are reported locally. They do not award FSRS points, team bonuses or badges.",
+      "translation": "මෙම පිළිතුරු දේශීයව වාර්තා කෙරේ. ඔවුන් FSRS ලකුණු, කණ්ඩායම් ප්‍රසාද දීමනා හෝ ලාංඡන ප්‍රදානය නොකරයි.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeActionHint",
+      "source": "Only participants can advance. The challenge can be completed once every participant reaches the target.",
+      "translation": "ඉදිරියට යා හැක්කේ සහභාගිවන්නන්ට පමණි. සෑම සහභාගිවන්නෙකුම ඉලක්කයට ළඟා වූ පසු අභියෝගය සම්පූර්ණ කළ හැකිය.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.rankingLabel",
+      "source": "Rank and points",
+      "translation": "ශ්‍රේණිය සහ ලකුණු",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.change",
+      "source": "Change",
+      "translation": "වෙනස් කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createProfile",
+      "source": "Create a profile",
+      "translation": "පැතිකඩක් සාදන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.behind",
+      "source": "Behind",
+      "translation": "පිටුපස",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createFamilyCta",
+      "source": "Create my family",
+      "translation": "මගේ පවුල සාදන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createTitle",
+      "source": "Create my family",
+      "translation": "මගේ පවුල සාදන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dangerZone",
+      "source": "Sensitive area",
+      "translation": "සංවේදී ප්‍රදේශය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.eachOwnDevice",
+      "source": "Everyone on their own device",
+      "translation": "තමන්ගේම උපාංගයේ සිටින සෑම කෙනෙකුම",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnStreak",
+      "source": "Streak day",
+      "translation": "ස්ට්‍රීක් දිනය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistory",
+      "source": "No challenge points yet. Verse points add up from your very first memorisation.",
+      "translation": "තවමත් අභියෝගාත්මක කරුණු නොමැත. පද්‍ය කරුණු එකතු වන්නේ ඔබේ පළමු කටපාඩම් කිරීමෙන් ය.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.invited",
+      "source": "Invited",
+      "translation": "ආරාධනා කරන ලදී",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.memberNotFound",
+      "source": "This member is no longer part of the active family (or their profile is no longer readable).",
+      "translation": "මෙම සාමාජිකයා තවදුරටත් ක්‍රියාකාරී පවුලේ කොටසක් නොවේ (නැතහොත් ඔවුන්ගේ පැතිකඩ තවදුරටත් කියවිය නොහැක).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengeForMember",
+      "source": "This member is not taking part in any running challenge.",
+      "translation": "මෙම සාමාජිකයා කිසිදු දිවීමේ අභියෝගයකට සහභාගී නොවේ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.points",
+      "source": "points",
+      "translation": "ලකුණු",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationHero",
+      "source": "Memorise together",
+      "translation": "එකට මතක තබා ගන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionSummaryTitle",
+      "source": "Session finished",
+      "translation": "සැසිය අවසන් විය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step1of2",
+      "source": "Step 1 of 2",
+      "translation": "පියවර 2න් 1",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabActive",
+      "source": "Running",
+      "translation": "දුවනවා",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tapToFlip",
+      "source": "Tap to flip the card",
+      "translation": "කාඩ්පත පෙරළීමට තට්ටු කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unitDays",
+      "source": "days",
+      "translation": "දින",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorSky",
+      "source": "Sky",
+      "translation": "අහස",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineBody",
+      "source": "Offline, no account needed.",
+      "translation": "නොබැඳි, ගිණුමක් අවශ්‍ය නොවේ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactKeepGoing",
+      "source": "Continue",
+      "translation": "ඉදිරියට යන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branches",
+      "source": "Branches",
+      "translation": "ශාඛා",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.communities",
+      "source": "Communities",
+      "translation": "ප්‍රජාවන්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataMeasured",
+      "source": "These figures are read from the local SQLite base when the screen opens. No version number is shown: the base does not expose one.",
+      "translation": "තිරය ​​විවෘත වන විට මෙම සංඛ්‍යා දේශීය SQLite පදනමෙන් කියවනු ලැබේ. කිසිදු අනුවාද අංකයක් නොපෙන්වයි: පදනම එකක් නිරාවරණය නොකරයි.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataTitle",
+      "source": "Semantic data",
+      "translation": "අර්ථකථන දත්ත",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.decisionTitle",
+      "source": "Decision",
+      "translation": "තීරණය",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mine",
+      "source": "My tags",
+      "translation": "මගේ ටැග්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.myTags",
+      "source": "My tags",
+      "translation": "මගේ ටැග්",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.offlineNote",
+      "source": "The semantic base is local: it works offline and makes no network call when it opens.",
+      "translation": "අර්ථකථන පදනම දේශීයයි: එය නොබැඳිව ක්‍රියා කරන අතර එය විවෘත වූ විට ජාල ඇමතුමක් ලබා නොදේ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.relations",
+      "source": "Relations",
+      "translation": "සබඳතා",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseNode",
+      "source": "Review this node",
+      "translation": "මෙම නෝඩය සමාලෝචනය කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.openVerse",
+      "source": "Open the chapter",
+      "translation": "පරිච්ඡේදය විවෘත කරන්න",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.unavailableDesc",
+      "source": "The notebook could not be read on this device. Your notes are not deleted.",
+      "translation": "මෙම උපාංගයේ සටහන් පොත කියවිය නොහැක. ඔබගේ සටහන් මකා නොදමනු ලැබේ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

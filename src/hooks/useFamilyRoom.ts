@@ -13,6 +13,7 @@
  *    techniques, jamais des noms inventés.
  */
 
+import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useFamilyService } from '@/hooks/useFamilyService';
@@ -43,6 +44,7 @@ export interface FamilyRoomContext {
 }
 
 export function useFamilyRoom(): FamilyRoomContext {
+  const { t } = useTranslation();
   const families = useFamilySyncStore((s) => s.families);
   const activeFamilyId = useFamilySyncStore((s) => s.activeFamilyId);
   const { activeProfile } = useActiveProfile();
@@ -54,6 +56,8 @@ export function useFamilyRoom(): FamilyRoomContext {
     [families, activeFamilyId],
   );
 
+  const scope = family && userId ? `${userId}:${family.id}` : '';
+  const [loadedScope, setLoadedScope] = useState('');
   const [members, setMembers] = useState<FamilyMemberView[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,28 +68,35 @@ export function useFamilyRoom(): FamilyRoomContext {
   useEffect(() => {
     if (!family || !userId) {
       setMembers([]);
+      setLoading(false);
+      setLoadedScope('');
       setError(null);
       return;
     }
     let cancelled = false;
     setLoading(true);
+    setLoadedScope(scope);
+    setMembers([]);
     setError(null);
 
-    getMembersScoped(family.id)
+    Promise.resolve()
+      .then(() => getMembersScoped(family.id))
       .then((rows) => {
         if (cancelled) return;
         setMembers(
           rows.map((row) => ({
             accountId: row.accountId,
-            name: row.profile?.displayName?.trim() || row.accountId,
+            name:
+              row.profile?.displayName?.trim() ||
+              t('familyPlus.unnamedMember', 'Membre sans nom'),
             role: row.role,
             hasProfile: Boolean(row.profile),
           })),
         );
       })
-      .catch((e: unknown) => {
+      .catch(() => {
         if (cancelled) return;
-        setError(e instanceof Error ? e.message : String(e));
+        setError(t('family.loadFailed', 'Membres indisponibles'));
         setMembers([]);
       })
       .finally(() => {
@@ -95,17 +106,21 @@ export function useFamilyRoom(): FamilyRoomContext {
     return () => {
       cancelled = true;
     };
-  }, [family, userId, getMembersScoped, tick]);
+  }, [family, userId, getMembersScoped, tick, scope, t]);
 
-  const me = activeProfile?.displayName?.trim() || members[0]?.name || '';
+  const currentScope = scope === loadedScope;
+  const me =
+    activeProfile?.accountId === userId
+      ? activeProfile.displayName?.trim() || ''
+      : '';
 
   return {
     family,
     familyId: family?.id ?? null,
-    members,
+    members: currentScope ? members : [],
     me,
-    loading,
-    error,
+    loading: !!scope && (!currentScope || loading),
+    error: currentScope ? error : null,
     reload,
     signedOut: !userId,
   };

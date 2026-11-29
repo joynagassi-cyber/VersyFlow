@@ -1,0 +1,834 @@
+{
+  "locale": "nl",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationHelp",
+      "source": "The first five pages appear in the bottom bar. The rest appear in More. Home and Bible are fixed. Tap a grip, then a destination, or drag the grip.",
+      "translation": "De eerste vijf pagina's verschijnen in de onderste balk. De rest verschijnt onder 'Meer'. Home en Bijbel zijn vast. Tik op een greep, vervolgens op een bestemming, of sleep de greep.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.editCover",
+      "source": "Change cover",
+      "translation": "Omslag wijzigen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPlaceholder",
+      "source": "Mountains, forest, sea…",
+      "translation": "Bergen, bos, zee…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverEmpty",
+      "source": "No reusable landscape found. Try English keywords.",
+      "translation": "Geen herbruikbaar landschap gevonden. Probeer Engelse zoekwoorden.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination5",
+      "source": "Calendar",
+      "translation": "Kalender",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination9",
+      "source": "Notes",
+      "translation": "Notities",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination27",
+      "source": "Family sync",
+      "translation": "Familie synchronisatie",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.readingPreview",
+      "source": "Reading preview",
+      "translation": "Leesvoorproefje",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.appearanceIntro",
+      "source": "Choose a theme, then adjust your reading. Every change is immediately visible throughout the interface.",
+      "translation": "Kies een thema en pas vervolgens je leeservaring aan. Elke wijziging is direct zichtbaar in de interface.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.languageHint",
+      "source": "Search for your language or browse a few at a time. This choice does not change your Bible translation.",
+      "translation": "Zoek naar uw taal of blader door een paar vertalingen tegelijk. Deze keuze verandert niets aan uw Bijbelvertaling.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.version",
+      "source": "Version {{version}}",
+      "translation": "Versie {{version}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.deleteUnavailable",
+      "source": "Remote account deletion is not offered in this local version. Use the backup and data tools to manage information on this device.",
+      "translation": "Het verwijderen van accounts op afstand wordt niet aangeboden in deze lokale versie. Gebruik de back-up- en gegevenstools om informatie op dit apparaat te beheren.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.allThemes",
+      "source": "Explore all {{count}} themes",
+      "translation": "Ontdek alle {{count}}-thema's",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendar",
+      "source": "Calendar",
+      "translation": "Kalender",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyIntro",
+      "source": "One passage, each at their own pace.",
+      "translation": "Eén passage, ieder in zijn eigen tempo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.cheer",
+      "source": "Well done",
+      "translation": "Goed gedaan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyStartHint",
+      "source": "Create your family or join your loved ones to share your passages.",
+      "translation": "Creëer je eigen gemeenschap of sluit je aan bij je dierbaren om samen deze bijzondere momenten te beleven.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_missed",
+      "source": "has not reviewed recently",
+      "translation": "heeft recent geen beoordeling ontvangen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.passageNavigation",
+      "source": "Verses to practice",
+      "translation": "Verzen om te oefenen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryWriting",
+      "source": "Try writing",
+      "translation": "Probeer te schrijven",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.openingApp",
+      "source": "Opening your space…",
+      "translation": "Je ruimte openstellen…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassage",
+      "source": "Your first passage",
+      "translation": "Uw eerste passage",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.readPassage",
+      "source": "Read this passage",
+      "translation": "Lees deze passage.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionEnd",
+      "source": "End of session",
+      "translation": "Einde van de sessie",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageHint",
+      "source": "Choose the interface language. You can change it later in settings.",
+      "translation": "Kies de interfacetaal. Je kunt deze later in de instellingen wijzigen.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.reminderEnableHint",
+      "source": "Enable reminders above to choose a frequency and time.",
+      "translation": "Schakel hierboven herinneringen in om een ​​frequentie en tijdstip te kiezen.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.welcomeSubtitle",
+      "source": "Anchored verses, spaced review and tracked progress — nothing around the text.",
+      "translation": "Verankerde verzen, gespreide herhaling en bijgehouden voortgang — niets rondom de tekst.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.selectLanguageHint",
+      "source": "This language will be used for the interface and will filter suggested Bible translations.",
+      "translation": "Deze taal wordt gebruikt voor de interface en zal de voorgestelde Bijbelvertalingen filteren.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.naturalForgetting",
+      "source": "Natural forgetting without review",
+      "translation": "Natuurlijk vergeten zonder herziening",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.today",
+      "source": "Today",
+      "translation": "Vandaag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseBlocks",
+      "source": "Verse blocks",
+      "translation": "Versblokken",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterMode",
+      "source": "One chapter at a time",
+      "translation": "Hoofdstuk voor hoofdstuk",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.accent",
+      "source": "Theme accent",
+      "translation": "Thema-accent",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.cardsUnavailableHint",
+      "source": "Verses could not be read on this device. Nothing was erased.",
+      "translation": "Op dit apparaat konden geen verzen worden gelezen. Er werd niets gewist.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.due",
+      "source": "Reviews to do",
+      "translation": "Te doen beoordelingen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNoneHint",
+      "source": "The theme background, with no image or gradient.",
+      "translation": "De thema-achtergrond, zonder afbeelding of kleurverloop.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exportFailed",
+      "source": "Export is not possible right now",
+      "translation": "Exporteren is momenteel niet mogelijk.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSection",
+      "source": "App Icon",
+      "translation": "App-pictogram",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrast",
+      "source": "High contrast",
+      "translation": "Hoog contrast",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.spectral",
+      "source": "Spectral",
+      "translation": "Spectraal",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.whatsNew",
+      "source": "What's new",
+      "translation": "Wat is er nieuw?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probeFailed",
+      "source": "The “on device / to download” status could not be determined. Translations included in this build remain usable.",
+      "translation": "De status \"op apparaat / te downloaden\" kon niet worden vastgesteld. De vertalingen in deze build blijven bruikbaar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.loadFailed",
+      "source": "Members unavailable",
+      "translation": "Leden niet beschikbaar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.generateFailed",
+      "source": "The code could not be created. Try again in a moment.",
+      "translation": "De code kon niet worden aangemaakt. Probeer het over een moment opnieuw.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.progressPage",
+      "source": "Statistics & progress",
+      "translation": "Statistieken en voortgang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.expandRail",
+      "source": "Expand navigation",
+      "translation": "Navigatie uitbreiden",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.autoFlipIn",
+      "source": "Auto-flip in {{seconds}}s",
+      "translation": "Automatisch omdraaien in {{seconds}}s",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualMaskHint",
+      "source": "Tap a word to mask or unmask it.",
+      "translation": "Tik op een woord om het te verbergen of weer zichtbaar te maken.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.changePhoto",
+      "source": "Change profile photo",
+      "translation": "Profielfoto wijzigen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.sloganPlaceholder",
+      "source": "e.g. “Sharp mind, strong faith”",
+      "translation": "bijv. \"Scherp verstand, sterk geloof\"",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.sloganHint",
+      "source": "Optional — shown under your name on your profile (60 characters max).",
+      "translation": "Optioneel — wordt onder je naam op je profiel weergegeven (maximaal 60 tekens).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.loading",
+      "source": "Loading mastery…",
+      "translation": "Laadbeheersing…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.revealFromMemory",
+      "source": "Recall the verse word by word, without reading it.",
+      "translation": "Herhaal het vers woord voor woord, zonder het te lezen.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodProgressive",
+      "source": "Progressive masking",
+      "translation": "Progressieve maskering",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosen",
+      "source": "No verse selected",
+      "translation": "Geen vers geselecteerd",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.lastKnown",
+      "source": "Last known",
+      "translation": "Laatst bekende",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailableDesc",
+      "source": "Reviews could not be read on this device. Nothing was erased.",
+      "translation": "Recensies konden niet op dit apparaat worden gelezen. Er is niets verwijderd.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.finishPractice",
+      "source": "Finish practice",
+      "translation": "Oefening afronden",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.workspace",
+      "source": "Loading the verse…",
+      "translation": "Het vers wordt geladen…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.shareDesc",
+      "source": "Invitations and group learning are still in development.",
+      "translation": "Uitnodigingen en groepsleren zijn nog in ontwikkeling.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeTitle",
+      "source": "A space that feels like you",
+      "translation": "Een ruimte die als jezelf aanvoelt.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryDisclaimer",
+      "source": "Recall probability estimated by FSRS, not a measured result. Recorded reviews reset the curve using their calculated stability; a lapse may reduce stability.",
+      "translation": "De recall-kans wordt geschat door FSRS, niet is een gemeten resultaat. Geregistreerde reviews resetten de curve met behulp van hun berekende stabiliteit; een terugval kan de stabiliteit verminderen.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryEmpty",
+      "source": "Your curve will appear after the first saved review. No fictional curve is added.",
+      "translation": "Je curve verschijnt na de eerste opgeslagen beoordeling. Er wordt geen fictieve curve toegevoegd.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryToday",
+      "source": "Today",
+      "translation": "Vandaag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryScope",
+      "source": "Visible history: up to 30 days. The dotted reference preserves the stability of the first known point; it is neither a measurement nor a guaranteed gain. Without logs, only the latest saved state is projected.",
+      "translation": "Zichtbare geschiedenis: tot 30 dagen. De stippellijn geeft de stabiliteit van het eerst bekende punt weer; het is geen meting en ook geen gegarandeerde winst. Zonder logboeken wordt alleen de laatst opgeslagen status weergegeven.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksSubtitle",
+      "source": "Your top six books",
+      "translation": "Jouw zes favoriete boeken",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeek",
+      "source": "This week",
+      "translation": "Deze week",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeSubtitle",
+      "source": "Share of days with at least one review",
+      "translation": "Aantal dagen met ten minste één beoordeling",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeSummary",
+      "source": "{{pct}} % active days.",
+      "translation": "{{pct}} % actieve dagen.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.loading",
+      "source": "Building charts…",
+      "translation": "Grafieken maken…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSummary",
+      "source": "{{easy}} easy, {{good}} good, {{hard}} hard, {{again}} again.",
+      "translation": "{{easy}} makkelijk, {{good}} goed, {{hard}} moeilijk, {{again}} opnieuw.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noReviewsHint",
+      "source": "Your cells will fill from the first session.",
+      "translation": "Je cellen zullen zich al vanaf de eerste sessie vullen.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noVerses",
+      "source": "No verses memorised",
+      "translation": "Geen verzen uit het hoofd geleerd",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyName",
+      "source": "Horizon family",
+      "translation": "Horizon-familie",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyActivity",
+      "source": "Test activity",
+      "translation": "Testactiviteit",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "translation": "Simuleer een beoordeling",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exit",
+      "source": "Exit demo",
+      "translation": "Demo verlaten",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_one",
+      "source": "{{count}} demo key cleared, database re-seeded.",
+      "translation": "De demo-sleutel {{count}} is gewist en de database is opnieuw gevuld.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.web",
+      "source": "Schedule saved. Background notifications are not scheduled in the browser.",
+      "translation": "Het schema is opgeslagen. Achtergrondmeldingen worden niet in de browser gepland.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.legacyReview",
+      "source": "Last known review ({{count}} total)",
+      "translation": "Laatst bekende beoordeling ({{count}} totaal)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.readingFontHint",
+      "source": "Choose the font for Bible passages.",
+      "translation": "Kies het lettertype voor de Bijbelpassages.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.liveReading",
+      "source": "Reading preview",
+      "translation": "Leesvoorproefje",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_foi-victoire",
+      "source": "Faith & Victory",
+      "translation": "Geloof en Overwinning",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_sagesse",
+      "source": "Wisdom",
+      "translation": "Wijsheid",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_fraternite",
+      "source": "Fellowship",
+      "translation": "Gemeenschap",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_chemins",
+      "source": "Paths",
+      "translation": "Paden",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-cotiere",
+      "source": "Chapel by the Sea",
+      "translation": "Kapel aan zee",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.progress",
+      "source": "Progress",
+      "translation": "Voortgang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.privacyHint",
+      "source": "Telemetry and data",
+      "translation": "Telemetrie en gegevens",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.calculatedScale",
+      "source": "Local calculation scale",
+      "translation": "Lokale rekenschaal",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionActions",
+      "source": "Local self-report: each answer adds one card seen. Only an active participant can answer; a finished session cannot be changed.",
+      "translation": "Lokale zelfrapportage: elk antwoord telt mee voor één bekeken kaart. Alleen een actieve deelnemer kan antwoorden; een afgesloten sessie kan niet meer worden gewijzigd.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalCount",
+      "source": "{{count}} answers on this device",
+      "translation": "{{count}} geeft antwoorden op dit apparaat",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconSun",
+      "source": "Sun",
+      "translation": "Zon",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFilter",
+      "source": "Filter activity",
+      "translation": "Filteractiviteit",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasPlaceholder",
+      "source": "Keeper of Psalm 23",
+      "translation": "Bewaarder van Psalm 23",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createFamilyCta",
+      "source": "Create my family",
+      "translation": "Creëer mijn gezin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createTitle",
+      "source": "Create my family",
+      "translation": "Creëer mijn gezin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindCollectif",
+      "source": "Shared goal",
+      "translation": "Gemeenschappelijk doel",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindSerie",
+      "source": "Team streak",
+      "translation": "Teamreeks",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.linkedDevices",
+      "source": "Linked devices",
+      "translation": "Gekoppelde apparaten",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.openSession",
+      "source": "Open the session",
+      "translation": "Open de sessie",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passageFallback",
+      "source": "Free passage",
+      "translation": "Gratis doorgang",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodLabel",
+      "source": "Period",
+      "translation": "Periode",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationSub",
+      "source": "Everyone keeps their own pace, the family keeps the course.",
+      "translation": "Iedereen houdt zijn eigen tempo aan, het gezin blijft op koers.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactionsNote",
+      "source": "Preset reactions only, no free text: nobody can write something hurtful in the feed.",
+      "translation": "Alleen vooraf ingestelde reacties, geen vrije tekst: niemand kan iets kwetsends in de feed schrijven.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.rewardTitle",
+      "source": "Rewards",
+      "translation": "Beloningen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step2of2",
+      "source": "Step 2 of 2",
+      "translation": "Stap 2 van 2",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.thisWeek",
+      "source": "This week",
+      "translation": "Deze week",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorEmerald",
+      "source": "Emerald",
+      "translation": "Smaragd",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactCheer",
+      "source": "Well done",
+      "translation": "Goed gedaan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityMissed",
+      "source": "has not reviewed recently",
+      "translation": "heeft recent geen beoordeling ontvangen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.createPersonalTag",
+      "source": "Create “{{name}}”",
+      "translation": "Maak “{{name}}” aan.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.measured",
+      "source": "Measured",
+      "translation": "Gemeten",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noProvenance",
+      "source": "The base provides no provenance for this node.",
+      "translation": "De database biedt geen herkomstinformatie voor dit knooppunt.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.saveTags",
+      "source": "Save · {{count}} tags",
+      "translation": "Opslaan · {{count}} tags",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.searchConcept",
+      "source": "Search or create a concept",
+      "translation": "Zoek of creëer een concept.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.versesCount",
+      "source": "{{count}} verses",
+      "translation": "{{count}} verzen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.title",
+      "source": "Notes",
+      "translation": "Notities",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

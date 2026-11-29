@@ -25,11 +25,13 @@ const root = join(__dirname, '../..');
 const read = (...parts: string[]) => readFileSync(join(root, ...parts), 'utf8');
 
 const SHELL_DIR = join(root, 'src', 'shells');
-const shellFiles = readdirSync(SHELL_DIR).filter((name) => name.endsWith('.tsx'));
+const shellFiles = readdirSync(SHELL_DIR).filter((name) =>
+  name.endsWith('.tsx'),
+);
 
 describe('scaffolding — trois contextes, deux seuils', () => {
   it('réutilise les seuils publiés au lieu d’en inventer de nouveaux', () => {
-    expect(TABLET_MIN_WIDTH).toBe(700);
+    expect(TABLET_MIN_WIDTH).toBe(768);
     expect(DESKTOP_MIN_WIDTH).toBe(1100);
 
     const hook = read('src', 'hooks', 'useShell.ts');
@@ -41,24 +43,29 @@ describe('scaffolding — trois contextes, deux seuils', () => {
 
   it('nomme les trois contextes attendus', () => {
     const hook = read('src', 'hooks', 'useShell.ts');
-    expect(hook).toMatch(/export type ShellKind = 'mobile' \| 'tablet' \| 'desktop'/);
+    expect(hook).toMatch(
+      /export type ShellKind = 'mobile' \| 'tablet' \| 'desktop'/,
+    );
   });
 });
 
 describe('scaffolding — un seul shell monté', () => {
   it('aiguille MobileShell ou DesktopShell, jamais les deux', () => {
     const appShell = read('src', 'shells', 'AppShell.tsx');
-    expect(appShell).toMatch(/kind === 'mobile' \? <MobileShell \/> : <DesktopShell \/>/);
+    expect(appShell).toMatch(
+      /kind === 'mobile' \? <MobileShell \/> : <DesktopShell \/>/,
+    );
   });
 
   it('garde chaque navigation dans son propre shell', () => {
     const mobile = read('src', 'shells', 'MobileShell.tsx');
     const desktop = read('src', 'shells', 'DesktopShell.tsx');
 
-    for (const shared of ['HamburgerMenu', 'QuickDock', 'BottomTabs']) {
+    for (const shared of ['HamburgerMenu', 'BottomTabs']) {
       expect(mobile).toMatch(new RegExp(`<${shared} />`));
       expect(desktop).not.toMatch(new RegExp(`<${shared}`));
     }
+    expect(mobile).not.toContain('<QuickDock');
     expect(desktop).toMatch(/<DesktopRail \/>/);
     expect(mobile).not.toMatch(/DesktopRail/);
   });
@@ -75,7 +82,12 @@ describe('scaffolding — un seul shell monté', () => {
   it('ne contient plus de structure dans le layout de route', () => {
     const layout = read('app', '(tabs)', '_layout.tsx');
     expect(layout).toMatch(/<AppShell \/>/);
-    for (const gone of ['DesktopRail', 'BottomTabs', 'QuickDock', 'HamburgerMenu']) {
+    for (const gone of [
+      'DesktopRail',
+      'BottomTabs',
+      'QuickDock',
+      'HamburgerMenu',
+    ]) {
       expect(layout).not.toMatch(new RegExp(gone));
     }
   });
@@ -90,7 +102,7 @@ describe('scaffolding — pas de duplication métier', () => {
       /from '@\/domains\//,
       /from '@\/infrastructure\//,
       /memorization-service/,
-      /cloud-sync/,          // aucun service de synchronisation distant
+      /cloud-sync/, // aucun service de synchronisation distant
       /from '@\/store\/(?!appearance-store|ui-store)/,
     ];
     for (const [index, name] of shellFiles.entries()) {
@@ -107,7 +119,10 @@ describe('scaffolding — pas de duplication métier', () => {
   it('les deux shells montent le même Outlet, donc les mêmes écrans', () => {
     for (const name of ['MobileShell.tsx', 'DesktopShell.tsx']) {
       const source = read('src', 'shells', name);
-      expect(source).toMatch(/<Outlet \/>/);
+      expect(source).toMatch(/<RouteContent \/>/);
+      expect(read('src', 'shells', 'RouteContent.tsx')).toContain(
+        'useOutlet()',
+      );
     }
     // Et aucun répertoire d'écrans « desktop » dupliqué n'a été créé.
     const screens = readdirSync(join(root, 'app'));
@@ -140,7 +155,9 @@ describe('panneau secondaire — monté seulement où il sert', () => {
 describe('laboratoire de prévisualisation — development only', () => {
   it('n’est importé que sous import.meta.env.DEV', () => {
     const main = read('src', 'main.tsx');
-    expect(main).toMatch(/import\.meta\.env\.DEV\s*\?\s*lazy\(\(\) => import\('\.\.\/app\/__dev\/responsive-preview'\)\)/);
+    expect(main).toMatch(
+      /import\.meta\.env\.DEV\s*\?\s*lazy\(\(\) => import\('\.\.\/app\/__dev\/responsive-preview'\)\)/,
+    );
     expect(main).toMatch(/\{import\.meta\.env\.DEV && ResponsivePreview && \(/);
   });
 
@@ -172,7 +189,9 @@ describe('laboratoire de prévisualisation — development only', () => {
 
   it('ne synchronise que route, thème et rechargement', () => {
     const session = read('src', 'dev', 'preview-session.ts');
-    const handled = [...session.matchAll(/case '(vf:preview:[a-z]+)'/g)].map((m) => m[1]).sort();
+    const handled = [...session.matchAll(/case '(vf:preview:[a-z]+)'/g)]
+      .map((m) => m[1])
+      .sort();
     // `hello` n'est qu'un accusé de réception (re-demande d'état) : il ne
     // transporte aucune donnée applicative.
     expect(handled).toEqual([

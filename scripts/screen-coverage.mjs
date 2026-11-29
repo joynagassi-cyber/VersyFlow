@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+import { declaredRoutePaths } from './design/route-inventory.mjs';
 /**
  * screen-coverage — chaque prototype Stitch a-t-il un écran réel ?
  *
@@ -172,36 +172,11 @@ const MAP = {
 
 const main = readFileSync(MAIN, 'utf8');
 
-/**
- * Chemins réellement déclarés, **imbrication comprise** : react-router monte
- * `<Route path="home">` sous `<Route path="/tabs">`, donc le chemin utile est
- * `/tabs/home`. L'analyse est ligne à ligne (chaque `<Route>` occupe une ligne
- * dans `src/main.tsx`), ce qui évite de se faire piéger par les `>` des
- * éléments JSX passés en `element={…}`.
+/** Chemins imbriqués lus via l’AST TypeScript, y compris JSX multiligne.
+ * Les routes absolues repartent de la racine et les gardes sans path
+ * n’ajoutent aucun segment. Voir scripts/design/route-inventory.test.mjs.
  */
-function declaredRoutePaths(source) {
-  const paths = new Set();
-  const stack = [];
-  for (const line of source.split('\n')) {
-    if (!line.includes('<Route')) {
-      if (line.includes('</Route>')) stack.pop();
-      continue;
-    }
-    const own = /\bpath="([^"]*)"/.exec(line)?.[1] ?? null;
-    const selfClosing = /\/\s*>\s*$/.test(line.trim());
-    if (own !== null && own !== '*') {
-      const resolved = [...stack, own]
-        .filter(Boolean)
-        .join('/')
-        .replace(/\/+/g, '/');
-      paths.add(resolved.startsWith('/') ? resolved : `/${resolved}`);
-    }
-    if (!selfClosing) stack.push(own ?? '');
-  }
-  return paths;
-}
-
-const declaredRoutes = declaredRoutePaths(main);
+const declaredRoutes = new Set(declaredRoutePaths(main));
 
 const kitFolders = readdirSync(KIT, { withFileTypes: true })
   .filter((d) => d.isDirectory())

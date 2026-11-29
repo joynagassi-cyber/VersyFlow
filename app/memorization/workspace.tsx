@@ -1,3 +1,6 @@
+import { parsePracticeSelection } from '@/domains/memorization/practice-passage';
+import { Button } from '@/components/ui/button';
+import { LocalReadError } from '@/components/ui/LocalReadError';
 import { goBackSafely } from '@/lib/navigation';
 /**
  * Memorization Workspace — unified verse practice screen (unified croquis D/E/F/G).
@@ -31,8 +34,14 @@ import {
 } from '@/components/ui/solar-icons';
 
 import { useSettingsStore } from '@/store/settings-store';
-import { useMemorizationWorkspace, parseWorkspaceReference } from '@/hooks/useMemorizationWorkspace';
-import { ModeSwitcher, type ModeId } from '@/components/memorization/ModeSwitcher';
+import {
+  useMemorizationWorkspace,
+  parseWorkspaceReference,
+} from '@/hooks/useMemorizationWorkspace';
+import {
+  ModeSwitcher,
+  type ModeId,
+} from '@/components/memorization/ModeSwitcher';
 import { ModeReveal } from '@/components/memorization/ModeReveal';
 import { ModeMask } from '@/components/memorization/ModeMask';
 import { ModeCards } from '@/components/memorization/ModeCards';
@@ -55,7 +64,10 @@ function statusTone(
   return workspaceStatusTone({ record, nextReviewAt });
 }
 
-function statusLabel(tone: StatusTone, t: ReturnType<typeof useTranslation>['t']): string {
+function statusLabel(
+  tone: StatusTone,
+  t: ReturnType<typeof useTranslation>['t'],
+): string {
   switch (tone) {
     case 'new':
       return t('workspace.status.new', 'Nouveau');
@@ -66,7 +78,10 @@ function statusLabel(tone: StatusTone, t: ReturnType<typeof useTranslation>['t']
   }
 }
 
-function formatDue(due: Date | null, t: ReturnType<typeof useTranslation>['t']): string | null {
+function formatDue(
+  due: Date | null,
+  t: ReturnType<typeof useTranslation>['t'],
+): string | null {
   if (!due) return null;
   const days = Math.ceil((due.getTime() - Date.now()) / 86_400_000);
   if (days <= 0) return t('workspace.dueNow', "aujourd'hui");
@@ -82,14 +97,30 @@ export default function MemorizationWorkspace() {
 
   const coords = useMemo(() => {
     const reference = params.get('reference');
-    if (reference) return parseWorkspaceReference(reference);
+    if (reference && !params.get('bookId')) {
+      const parsed = parseWorkspaceReference(reference);
+      return parsed
+        ? {
+            ...parsed,
+            translationId: params.get('translationId') || parsed.translationId,
+          }
+        : null;
+    }
     const bookId = params.get('bookId');
     const chapter = parseInt(params.get('chapter') ?? '', 10);
-    const verse = parseInt(params.get('verse') ?? '', 10);
-    if (!bookId || !chapter || !verse) return null;
+    const verseNumbers = parsePracticeSelection(
+      params.get('verses') ??
+        (params.get('verseEnd')
+          ? `${params.get('verseStart') || params.get('verse')}-${params.get('verseEnd')}`
+          : params.get('verseStart') || params.get('verse') || ''),
+    );
+    const verse = verseNumbers?.[0];
+    if (!bookId || !chapter || !verse || !verseNumbers) return null;
     const translationId =
-      (params.get('translationId') ?? useSettingsStore.getState().bibleTranslation) || 'lsg';
-    return { bookId, chapter, verse, translationId };
+      (params.get('translationId') ??
+        useSettingsStore.getState().bibleTranslation) ||
+      'lsg';
+    return { bookId, chapter, verse, verseNumbers, translationId };
   }, [params]);
 
   const workspace = useMemorizationWorkspace(
@@ -103,9 +134,12 @@ export default function MemorizationWorkspace() {
     // After "Révéler" is revealed fully, recommend "Masquer"; after
     // "Masquer" verified ≥ 0.9, recommend "Cartes"; after "Cartes"
     // rated with Bon/Facile, recommend "Écrire".
-    if (mode === 'reveal') return lastScore !== null && lastScore >= 0.9 ? 'mask' : null;
-    if (mode === 'mask') return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
-    if (mode === 'cards') return lastScore !== null && lastScore >= 0.9 ? 'write' : null;
+    if (mode === 'reveal')
+      return lastScore !== null && lastScore >= 0.9 ? 'mask' : null;
+    if (mode === 'mask')
+      return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
+    if (mode === 'cards')
+      return lastScore !== null && lastScore >= 0.9 ? 'write' : null;
     return null;
   }, [mode, lastScore]);
 
@@ -129,21 +163,14 @@ export default function MemorizationWorkspace() {
       const next = { ...coords, translationId: id };
       // Force a re-run by mutating the URL search params.
       navigate(
-        `/memorization/workspace?bookId=${next.bookId}&chapter=${next.chapter}&verse=${next.verse}&translationId=${id}`,
+        `/memorization/workspace?bookId=${next.bookId}&chapter=${next.chapter}&verses=${next.verseNumbers?.join(',') || next.verse}&translationId=${id}`,
         { replace: true },
       );
     }
   };
 
-  const {
-    status,
-    statusMessage,
-    referenceLabel,
-    verseText,
-    record,
-    nextReviewAt,
-    rate,
-  } = workspace;
+  const { status, referenceLabel, verseText, record, nextReviewAt, rate } =
+    workspace;
 
   const tone = statusTone(record, nextReviewAt);
   const dueLabel = formatDue(nextReviewAt, t);
@@ -184,55 +211,127 @@ export default function MemorizationWorkspace() {
       <div className="flex min-h-full flex-col">
         {/* Top app bar (mirrors the croquis D/E/F) */}
         <ShellHeader
-          title={referenceLabel}
+          title={
+            mode === 'write'
+              ? t('workspace.writingRecall', 'Rappel par écriture')
+              : workspace.passageReference
+          }
           subtitle={`${statusLabel(tone, t)}${dueLabel ? ` · ${dueLabel}` : ''}`}
           onBack={() => goBackSafely(navigate)}
           right={
-            <button
-              onClick={() => navigate(`/comparison/translation?bookId=${coords.bookId}&chapter=${coords.chapter}&verse=${coords.verse}`)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-text-primary shadow-sm active:scale-95"
-              aria-label={t('workspace.compare', 'Comparer')}
-            >
-              <DuoIcon icon={ArrowLeftRight} size={20} />
-            </button>
+            mode !== 'write' && (
+              <button
+                onClick={() =>
+                  navigate(
+                    `/comparison/translation?bookId=${coords.bookId}&chapter=${coords.chapter}&verse=${workspace.verses[workspace.activeVerseIndex]?.number ?? coords.verse}`,
+                  )
+                }
+                className="touch-target flex min-h-12 min-w-12 items-center justify-center rounded-sm text-text-secondary"
+                aria-label={t('workspace.compare', 'Comparer')}
+              >
+                <DuoIcon icon={ArrowLeftRight} size={20} />
+              </button>
+            )
           }
           subtitleExtra={
-            <TranslationMenu translationId={coords.translationId} onSelect={changeTranslation} />
+            <TranslationMenu
+              translationId={coords.translationId}
+              onSelect={changeTranslation}
+            />
           }
+        />
+
+        {/* Stable method navigation, before the exercise on every viewport. */}
+        <ModeSwitcher
+          active={mode}
+          onChange={(next) => {
+            setMode(next);
+            setLastScore(null);
+          }}
+          recommendedNext={recommendedNext}
         />
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-4 pb-40">
+        <div
+          className="mx-auto w-full max-w-prose flex-1 px-4 pb-12 sm:px-6"
+          aria-busy={status === 'loading'}
+        >
           {status === 'loading' && (
             <div className="py-4">
-              <WorkspaceSkeleton label={t('workspace.loading', 'Chargement du verset...')} />
+              <WorkspaceSkeleton
+                label={t('workspace.loading', 'Chargement du verset...')}
+              />
             </div>
           )}
 
-          {status === 'error' && (
-            <div className="g2 p-6 text-center">
-              <p className="text-sm text-error">
-                {statusMessage ?? t('errors.verseNotFound', 'Verset non disponible')}
-              </p>
-            </div>
-          )}
+          {status === 'error' && <LocalReadError onRetry={workspace.retry} />}
 
           {status === 'ready' && (
             <div className="space-y-3 pt-2">
-              {mode === 'reveal' && <ModeReveal {...modeProps} />}
-              {mode === 'mask' && <ModeMask {...modeProps} />}
-              {mode === 'cards' && <ModeCards {...modeProps} />}
-              {mode === 'write' && <ModeWrite {...modeProps} />}
+              {mode !== 'reveal' && workspace.verses.length > 1 && (
+                <nav
+                  aria-label={t('rehearsal.passageNavigation')}
+                  className="space-y-4 border-b border-border py-6"
+                >
+                  <p role="status" className="text-sm text-text-secondary">
+                    {t(
+                      mode === 'write'
+                        ? 'practicePolish.passagePosition'
+                        : 'rehearsal.currentVerse',
+                      {
+                        current: workspace.activeVerseIndex + 1,
+                        total: workspace.verses.length,
+                        reference: referenceLabel,
+                      },
+                    )}
+                  </p>
+                  <p className="text-sm text-text-secondary">
+                    {t('rehearsal.individualRating')}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {workspace.verses.map((verse, index) => (
+                      <Button
+                        key={verse.number}
+                        variant={
+                          workspace.activeVerseIndex === index
+                            ? 'secondary'
+                            : 'ghost'
+                        }
+                        className="min-h-12"
+                        aria-pressed={workspace.activeVerseIndex === index}
+                        onClick={() => {
+                          workspace.selectVerse(index);
+                          setLastScore(null);
+                        }}
+                      >
+                        {t('rehearsal.verseNumber', {
+                          number: mode === 'write' ? index + 1 : verse.number,
+                        })}
+                      </Button>
+                    ))}
+                  </div>
+                </nav>
+              )}
+
+              {mode === 'reveal' && (
+                <ModeReveal
+                  {...modeProps}
+                  referenceLabel={workspace.passageReference}
+                  verses={workspace.verses}
+                />
+              )}
+              {mode === 'mask' && (
+                <ModeMask key={referenceLabel} {...modeProps} />
+              )}
+              {mode === 'cards' && (
+                <ModeCards key={referenceLabel} {...modeProps} />
+              )}
+              {mode === 'write' && (
+                <ModeWrite key={referenceLabel} {...modeProps} />
+              )}
             </div>
           )}
         </div>
-
-        {/* Floating 4-mode switcher (collapsed by default) */}
-        <ModeSwitcher
-          active={mode}
-          onChange={setMode}
-          recommendedNext={recommendedNext}
-        />
       </div>
     </FullScreenPage>
   );
@@ -256,18 +355,21 @@ function ShellHeader({
   right?: React.ReactNode;
   onBack: () => void;
 }) {
+  const { t } = useTranslation();
   return (
-    <header className="sticky top-0 z-30 bg-gradient-to-b from-background via-background to-transparent">
+    <header className="border-b border-border bg-background">
       <div className="flex items-center justify-between gap-2 px-4 pb-2 pt-4">
         <button
           onClick={onBack}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-text-primary shadow-sm active:scale-95"
-          aria-label="Retour"
+          className="touch-target flex min-h-12 min-w-12 items-center justify-center rounded-sm text-text-secondary"
+          aria-label={t('common.back')}
         >
-          <DuoIcon icon={ArrowLeft} size={20}  className="directional" />
+          <DuoIcon icon={ArrowLeft} size={20} className="directional" />
         </button>
         <div className="flex min-w-0 flex-1 flex-col items-center">
-          <h1 className="truncate text-lg font-semibold text-text-primary">{title}</h1>
+          <h1 className="page-title break-words !font-normal text-text-primary">
+            {title}
+          </h1>
           {subtitle && (
             <div className="mt-0.5 flex items-center gap-1 text-xs text-text-muted">
               {subtitleExtra}
@@ -276,7 +378,9 @@ function ShellHeader({
             </div>
           )}
         </div>
-        <div className="flex h-10 w-10 items-center justify-center">{right}</div>
+        <div className="flex h-10 w-10 items-center justify-center">
+          {right}
+        </div>
       </div>
     </header>
   );

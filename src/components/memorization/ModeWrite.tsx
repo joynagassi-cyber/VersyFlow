@@ -86,8 +86,12 @@ export function ModeWrite({
     setGivenReference('');
   };
 
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const handleRate = async (value: number | string) => {
-    await onRate(value as FsrsRating);
+    if (saving) return;
+    setSaving(true); setSaveError(false);
+    try { await onRate(value as FsrsRating); } catch { setSaveError(true); } finally { setSaving(false); }
   };
 
   const originalWords = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
@@ -98,7 +102,7 @@ export function ModeWrite({
           case du bas, sinon la question contient sa réponse. */}
 
       {/* The write area */}
-      <div className="mem-card">
+      <div className="mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none before:!hidden after:!hidden">
         <div className="mb-3 flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-tint text-primary">
             <DuoIcon icon={PenLine} size={16} />
@@ -112,7 +116,9 @@ export function ModeWrite({
             </p>
           </div>
         </div>
+        <label htmlFor="mem-write-text" className="mb-2 block text-sm text-text-secondary">{t('workspace.writePlaceholder')}</label>
         <textarea
+          id="mem-write-text"
           value={written}
           onChange={(e) => setWritten(e.target.value)}
           rows={4}
@@ -179,22 +185,8 @@ export function ModeWrite({
 
       {/* Diff result — original on the left, written on the right */}
       {verified && (
-        <div className={cn('mem-card relative', verified.matchScore >= 0.9 && 'overflow-hidden')} style={verified.matchScore >= 0.9 ? { background: 'color-mix(in srgb, var(--color-success) 8%, var(--color-surface))' } : undefined}>
+        <div className={cn('mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none relative', verified.matchScore >= 0.9 && 'overflow-hidden')} style={verified.matchScore >= 0.9 ? { background: 'color-mix(in srgb, var(--color-success) 8%, var(--color-surface))' } : undefined}>
           {/* Soft confetti burst on a successful verify (≥ 90 %) */}
-          {verified.matchScore >= 0.9 && (
-            <div className="mem-confetti">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <span
-                  key={i}
-                  style={{
-                    left: `${15 + i * 15}%`,
-                    background: i % 2 === 0 ? 'var(--color-primary)' : 'var(--color-success)',
-                    animationDelay: `${i * 120}ms`,
-                  }}
-                />
-              ))}
-            </div>
-          )}
           <div className="mb-3 flex items-center justify-between">
             <span className="mem-label">{t('workspace.result', 'RÉSULTAT')} · {t('workspace.diffWord', 'diff mot à mot')}</span>
             {/* Verdict séparé : le texte et la référence ne se compensent pas. */}
@@ -265,7 +257,8 @@ export function ModeWrite({
 
           {/* 4 FSRS buttons at the bottom of the mode */}
           <p className="mem-label mt-4">{t('workspace.commentWasIt', 'COMMENT C\'ÉTAIT ?')}</p>
-          <RatingBar options={options} onSelect={(v) => void handleRate(v)} />
+          <RatingBar disabled={saving} options={options} onSelect={(v) => void handleRate(v)} />
+          {saveError && <p role="alert" className="mt-3 text-sm text-error">{t('practice.ratingSaveError')}</p>}
         </div>
       )}
     </div>

@@ -1,0 +1,925 @@
+{
+  "locale": "sd",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.findPage",
+      "source": "Find a page",
+      "translation": "هڪ صفحو ڳوليو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverUnavailable",
+      "source": "Remote image unavailable: showing a local cover.",
+      "translation": "ريموٽ تصوير دستياب ناهي: مقامي ڪَوَر ڏيکاريندي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination20",
+      "source": "Family profile",
+      "translation": "خانداني پروفائل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination29",
+      "source": "Create a profile",
+      "translation": "پروفائل ٺاهيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination33",
+      "source": "Appearance",
+      "translation": "ظاهر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination38",
+      "source": "Session settings",
+      "translation": "سيشن سيٽنگون",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination44",
+      "source": "Tags",
+      "translation": "ٽيگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.showPreview",
+      "source": "Show preview",
+      "translation": "ڏيک ڏيکاريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.readingPreview",
+      "source": "Reading preview",
+      "translation": "پڙهڻ جو ڏيک",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.liveAppearance",
+      "source": "Changes saved automatically",
+      "translation": "تبديليون خودڪار طريقي سان محفوظ ٿيون.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.appearanceIntro",
+      "source": "Choose a theme, then adjust your reading. Every change is immediately visible throughout the interface.",
+      "translation": "هڪ موضوع چونڊيو، پوءِ پنهنجي پڙهڻ کي ترتيب ڏيو. هر تبديلي فوري طور تي انٽرفيس ۾ نظر اچي ٿي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyStart",
+      "source": "Begin together",
+      "translation": "گڏجي شروع ڪريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_missed",
+      "source": "has not reviewed recently",
+      "translation": "تازو جائزو نه ورتو آهي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassage",
+      "source": "Your first passage",
+      "translation": "توهان جو پهريون اقتباس",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.readPassage",
+      "source": "Read this passage",
+      "translation": "هي اقتباس پڙهو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.noSessionHint",
+      "source": "Open a passage from the Bible to begin a session.",
+      "translation": "سيشن شروع ڪرڻ لاءِ بائيبل مان هڪ اقتباس کوليو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionEnd",
+      "source": "End of session",
+      "translation": "سيشن جو اختتام",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.searchLanguageExample",
+      "source": "Français, English, العربية…",
+      "translation": "Français, انگريزي, العربية…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageCatalogue",
+      "source": "All languages",
+      "translation": "سڀ ٻوليون",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeDescription",
+      "source": "Find the passages that accompany you and learn to keep them in memory, at your own pace.",
+      "translation": "توهان سان گڏ ايندڙ اقتباسات ڳوليو ۽ انهن کي پنهنجي رفتار سان يادگيري ۾ رکڻ سکو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.unavailableBibles",
+      "source": "These translations are listed in the catalogue, but their text is not bundled here. They cannot be selected to begin.",
+      "translation": "اهي ترجما ڪيٽلاگ ۾ درج ٿيل آهن، پر انهن جو متن هتي شامل نه آهي. انهن کي شروع ڪرڻ لاءِ چونڊيو نٿو وڃي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit1Desc",
+      "source": "Review each verse just before you forget it: maximum retention for minimal effort.",
+      "translation": "هر آيت کي وسارڻ کان اڳ ان جو جائزو وٺو: گهٽ ۾ گهٽ ڪوشش سان وڌ ۾ وڌ برقرار رکڻ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.naturalForgetting",
+      "source": "Natural forgetting without review",
+      "translation": "جائزو وٺڻ کان سواءِ قدرتي وسارڻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.dataUnavailable",
+      "source": "Data unavailable",
+      "translation": "ڊيٽا دستياب ناهي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.viewProgress",
+      "source": "View progress",
+      "translation": "ترقي ڏسو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.fontSize",
+      "source": "Text size",
+      "translation": "متن جي سائيز",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterMode",
+      "source": "One chapter at a time",
+      "translation": "هڪ وقت ۾ هڪ باب",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColor",
+      "source": "Highlight colour",
+      "translation": "رنگ نمايان ڪريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.leaf",
+      "source": "Leaf",
+      "translation": "پتي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.sky",
+      "source": "Sky",
+      "translation": "آسمان",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterLoading",
+      "source": "Loading chapter…",
+      "translation": "باب لوڊ ٿي رهيو آهي...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "review.summaryUnavailableHint",
+      "source": "Statistics could not be read. Your session is still recorded.",
+      "translation": "انگ اکر پڙهي نه سگهيا. توهان جو سيشن اڃا تائين رڪارڊ ٿيل آهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryExplanation",
+      "source": "Mastered verses out of all memorized verses",
+      "translation": "سڀني حفظ ڪيل آيتن مان مهارت حاصل ڪيل آيتون",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.avgReview",
+      "source": "Average time per review",
+      "translation": "في جائزو سراسري وقت",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.result",
+      "source": "{{count}} passage(s) added · {{skipped}} already present or duplicated.",
+      "translation": "{{count}} پيرا(ز) شامل ڪيا ويا · {{skipped}} اڳ ۾ ئي موجود يا نقل ٿيل.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.cloud",
+      "source": "Cloud sync",
+      "translation": "ڪلائوڊ سنڪ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSection",
+      "source": "App Icon",
+      "translation": "ايپ آئڪن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconPremium",
+      "source": "Collection",
+      "translation": "گڏ ڪرڻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.lora",
+      "source": "Lora",
+      "translation": "لورا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.playfair-display",
+      "source": "Playfair Display",
+      "translation": "پلي فيئر ڊسپلي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appSection",
+      "source": "App",
+      "translation": "ايپ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appearanceSection",
+      "source": "Appearance & Reading",
+      "translation": "ظاهر ۽ پڙهڻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataHighlights",
+      "source": "My highlights",
+      "translation": "منهنجا نمايان واقعا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataSemanticTags",
+      "source": "My semantic tags",
+      "translation": "منهنجا سيمينٽڪ ٽيگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.unknownLanguageGroup",
+      "source": "Other versions",
+      "translation": "ٻيا نسخا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.loadFailed",
+      "source": "Members unavailable",
+      "translation": "ميمبر موجود نه آهن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.progressPage",
+      "source": "Statistics & progress",
+      "translation": "شماريات ۽ ترقي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.autoFlipIn",
+      "source": "Auto-flip in {{seconds}}s",
+      "translation": "{{seconds}}s ۾ خودڪار فلپ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceExpected",
+      "source": "Expected reference: {{reference}}",
+      "translation": "متوقع حوالو: {{reference}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.changePhoto",
+      "source": "Change profile photo",
+      "translation": "پروفائل فوٽو تبديل ڪريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.slogan",
+      "source": "Your slogan",
+      "translation": "توهان جو نعرو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYetHint",
+      "source": "Start a memorization session: mastery appears after the first one.",
+      "translation": "يادگيري جو سيشن شروع ڪريو: پهرين کان پوءِ مهارت ظاهر ٿئي ٿي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "collections.favoritesUnavailable",
+      "source": "Your favorites could not be read. Your data is intact.",
+      "translation": "توهان جا پسنديده پڙهي نه سگهيا. توهان جو ڊيٽا برقرار آهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.revealFromMemory",
+      "source": "Recall the verse word by word, without reading it.",
+      "translation": "آيت کي لفظ بہ لفظ ياد ڪريو، بغير پڙهڻ جي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosen",
+      "source": "No verse selected",
+      "translation": "ڪو به شعر منتخب نه ڪيو ويو آهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.communityMissing",
+      "source": "This community was not found",
+      "translation": "هي ڪميونٽي نه ملي هئي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionDuplicate",
+      "source": "A collection already has this name.",
+      "translation": "هڪ مجموعو اڳ ۾ ئي هي نالو رکي ٿو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.freeRecallHint",
+      "source": "Free practice to recall your passages. This view does not change your mastery level or review schedule.",
+      "translation": "توهان جي اقتباسن کي ياد ڪرڻ لاءِ مفت مشق. هي نظارو توهان جي مهارت جي سطح يا جائزو شيڊول کي تبديل نٿو ڪري.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.freeRecallEnd",
+      "source": "You have gone through your passages. Find scheduled reviews in your queue.",
+      "translation": "توهان پنهنجا اقتباس پڙهي چڪا آهيو. پنهنجي قطار ۾ شيڊول ٿيل جائزو ڳوليو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.exercise",
+      "source": "Preparing the exercise…",
+      "translation": "مشق جي تياري...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.workspace",
+      "source": "Loading the verse…",
+      "translation": "شعر لوڊ ٿي رهيو آهي...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.dashboard",
+      "source": "Loading the numbers…",
+      "translation": "نمبر لوڊ ٿي رهيا آهن...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.saveError",
+      "source": "Your space could not be saved. Please try again.",
+      "translation": "توهان جي جاءِ محفوظ نه ٿي سگهي. مهرباني ڪري ٻيهر ڪوشش ڪريو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.shareDesc",
+      "source": "Invitations and group learning are still in development.",
+      "translation": "دعوت ناما ۽ گروپ سکيا اڃا ترقي هيٺ آهن.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeTitle",
+      "source": "A space that feels like you",
+      "translation": "هڪ اهڙي جاءِ جيڪا توهان وانگر محسوس ٿئي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successTitle",
+      "source": "Congratulations, you have taken a big step!",
+      "translation": "مبارڪون هجن، توهان هڪ وڏو قدم کنيو آهي!",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reminders.weeklySavedWeb",
+      "source": "On Web browsers, your schedule is saved locally; background notifications require the mobile app.",
+      "translation": "ويب برائوزرن تي، توهان جو شيڊول مقامي طور تي محفوظ ڪيو ويندو آهي؛ پس منظر جي اطلاعن لاءِ موبائل ايپ جي ضرورت هوندي آهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryVerse",
+      "source": "Verse analysed",
+      "translation": "آيت جو تجزيو ڪيو ويو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryDisclaimer",
+      "source": "Recall probability estimated by FSRS, not a measured result. Recorded reviews reset the curve using their calculated stability; a lapse may reduce stability.",
+      "translation": "FSRS پاران اندازو ڪيل ياد ڪرڻ جو امڪان، ماپيل نتيجو نه. رڪارڊ ٿيل جائزو پنهنجي حساب ڪيل استحڪام کي استعمال ڪندي وکر کي ري سيٽ ڪن ٿا؛ هڪ ليپس استحڪام کي گهٽائي سگھي ٿو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewLibrary",
+      "source": "Collection",
+      "translation": "گڏ ڪرڻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksSummary",
+      "source": "Books ranked by number of memorised verses.",
+      "translation": "ياد ڪيل آيتن جي تعداد جي لحاظ کان ڪتابن جي درجه بندي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardReviewsUnit",
+      "source": "rev.",
+      "translation": "ٻيهر.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.loading",
+      "source": "Building charts…",
+      "translation": "چارٽ ٺاهي رهيا آهن…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSummary",
+      "source": "{{easy}} easy, {{good}} good, {{hard}} hard, {{again}} again.",
+      "translation": "{{easy}} آسان، {{good}} سٺو، {{hard}} سخت، {{again}} ٻيهر.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noVerses",
+      "source": "No verses memorised",
+      "translation": "ڪا به آيت ياد ناهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusTitle",
+      "source": "Verses by status",
+      "translation": "حيثيت جي لحاظ کان آيتون",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.thisWeekShort",
+      "source": "This wk",
+      "translation": "هن هفتي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyMembers",
+      "source": "Fictional members",
+      "translation": "افسانوي ميمبر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "translation": "هڪ جائزو نقل ڪريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallenge",
+      "source": "Test challenge",
+      "translation": "ٽيسٽ چئلينج",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.title",
+      "source": "Weekly schedule",
+      "translation": "هفتيوار شيڊول",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.web",
+      "source": "Schedule saved. Background notifications are not scheduled in the browser.",
+      "translation": "شيڊول محفوظ ڪيو ويو. پس منظر جي اطلاعن کي برائوزر ۾ شيڊول نه ڪيو ويو آهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.reviewBody",
+      "source": "Take a moment to review the verses you are learning.",
+      "translation": "جيڪي آيتون توهان سکي رهيا آهيو انهن جو جائزو وٺڻ لاءِ ڪجهه وقت ڪڍو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.dueCount",
+      "source": "{{count}} due",
+      "translation": "{{count}} واجب الادا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewRated",
+      "source": "Review rated “{{rating}}”",
+      "translation": "جائزو \"{{rating}}\" جي درجه بندي ڪئي وئي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "شيشي کي ري سيٽ ڪريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.liveReading",
+      "source": "Reading preview",
+      "translation": "پڙهڻ جو ڏيک",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.currentGradient",
+      "source": "Current gradient",
+      "translation": "موجوده گريڊينٽ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_villes",
+      "source": "Cities",
+      "translation": "شهر",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_lumieres",
+      "source": "Light",
+      "translation": "روشني",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.analyticsHint",
+      "source": "Charts and retention",
+      "translation": "چارٽ ۽ برقرار رکڻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.collectionsHint",
+      "source": "Organize your verses",
+      "translation": "پنهنجا شعر ترتيب ڏيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.privacyHint",
+      "source": "Telemetry and data",
+      "translation": "ٽيلي ميٽري ۽ ڊيٽا",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.calculatedScale",
+      "source": "Local calculation scale",
+      "translation": "مقامي حساب ڪتاب جو پيمانو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.summaryLocalScoring",
+      "source": "These answers are reported locally. They do not award FSRS points, team bonuses or badges.",
+      "translation": "اهي جواب مقامي طور تي رپورٽ ڪيا ويندا آهن. اهي FSRS پوائنٽس، ٽيم بونس يا بيج نه ڏيندا آهن.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeActionHint",
+      "source": "Only participants can advance. The challenge can be completed once every participant reaches the target.",
+      "translation": "صرف شرڪت ڪندڙ اڳتي وڌي سگهن ٿا. چئلينج مڪمل ٿي سگهي ٿو جڏهن هر شرڪت ڪندڙ هدف تائين پهچي ٿو.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLeaf",
+      "source": "Leaf",
+      "translation": "پتي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconSun",
+      "source": "Sun",
+      "translation": "سج",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createProfile",
+      "source": "Create a profile",
+      "translation": "پروفائل ٺاهيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFilter",
+      "source": "Filter activity",
+      "translation": "سرگرمي فلٽر ڪريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorLabel",
+      "source": "Colour",
+      "translation": "رنگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createFamilyCta",
+      "source": "Create my family",
+      "translation": "منهنجو خاندان ٺاهيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createTitle",
+      "source": "Create my family",
+      "translation": "منهنجو خاندان ٺاهيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dangerZone",
+      "source": "Sensitive area",
+      "translation": "حساس علائقو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.daysAgo",
+      "source": "{{count}} d ago",
+      "translation": "{{count}} ڏينهن اڳ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.eachOwnDevice",
+      "source": "Everyone on their own device",
+      "translation": "هرڪو پنهنجي پنهنجي ڊوائيس تي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnStreak",
+      "source": "Streak day",
+      "translation": "اسٽريڪ ڏينهن",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistory",
+      "source": "No challenge points yet. Verse points add up from your very first memorisation.",
+      "translation": "اڃا تائين ڪو به چئلينج پوائنٽ ناهي. توهان جي پهرين ياداشت مان آيت پوائنٽس شامل ٿين ٿا.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.invited",
+      "source": "Invited",
+      "translation": "دعوت ڏنل",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindPassageDesc",
+      "source": "Everyone memorises the same passage",
+      "translation": "هر ڪو ساڳيو اقتباس ياد ڪري ٿو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.memberNotFound",
+      "source": "This member is no longer part of the active family (or their profile is no longer readable).",
+      "translation": "هي ميمبر هاڻي فعال خاندان جو حصو نه آهي (يا انهن جو پروفائل هاڻي پڙهڻ لائق نه آهي).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.openSession",
+      "source": "Open the session",
+      "translation": "سيشن کوليو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationHero",
+      "source": "Memorise together",
+      "translation": "گڏجي ياد ڪريو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactionsNote",
+      "source": "Preset reactions only, no free text: nobody can write something hurtful in the feed.",
+      "translation": "صرف اڳواٽ رد عمل، مفت متن نه: ڪو به فيڊ ۾ ڪجهه نقصانڪار نٿو لکي سگهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionSummaryTitle",
+      "source": "Session finished",
+      "translation": "سيشن ختم ٿيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOffline",
+      "source": "Offline · memorising locally",
+      "translation": "آف لائن · مقامي طور تي ياد ڪرڻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step1of2",
+      "source": "Step 1 of 2",
+      "translation": "قدم 1 مان 2",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorIndigo",
+      "source": "Indigo",
+      "translation": "انڊگو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorSky",
+      "source": "Sky",
+      "translation": "آسمان",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineBody",
+      "source": "Offline, no account needed.",
+      "translation": "آف لائن، ڪنهن به اڪائونٽ جي ضرورت ناهي.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactKeepGoing",
+      "source": "Continue",
+      "translation": "جاري رکو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityMissed",
+      "source": "has not reviewed recently",
+      "translation": "تازو جائزو نه ورتو آهي",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branches",
+      "source": "Branches",
+      "translation": "شاخون",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.createPersonalTag",
+      "source": "Create “{{name}}”",
+      "translation": "\"{{name}}\" ٺاهيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.decisionTitle",
+      "source": "Decision",
+      "translation": "فيصلو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mine",
+      "source": "My tags",
+      "translation": "منهنجا ٽيگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.myTags",
+      "source": "My tags",
+      "translation": "منهنجا ٽيگ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.searchConcept",
+      "source": "Search or create a concept",
+      "translation": "هڪ تصور ڳوليو يا ٺاهيو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesNote",
+      "source": "These are the sources the domain can trace (per-concept provenance). Detailed credits (licences, URLs) live in the provenance manifest shipped with the datasets.",
+      "translation": "اهي ذريعا آهن جيڪي ڊومين ڳولي سگهي ٿو (في-تصور جي اصليت). تفصيلي ڪريڊٽ (لائسنس، URL) ڊيٽاسيٽس سان گڏ موڪليل اصليت جي منشور ۾ رهن ٿا.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefPlaceholder",
+      "source": "joh:3:16",
+      "translation": "جُون:3:16",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.openVerse",
+      "source": "Open the chapter",
+      "translation": "باب کوليو",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

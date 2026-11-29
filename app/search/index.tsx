@@ -1,5 +1,5 @@
 // Fixed: UX — search-index load failure now shows a visible error hint + retry
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -53,7 +53,10 @@ function quickMatch(row: SearchRow, q: string): boolean {
   const m = q.match(/^(.*?)\s*(\d.*)?$/);
   const bookPart = (m?.[1] ?? q).trim();
   const refPart = (m?.[2] ?? '').replace(/^:+/, '');
-  const bookHit = !bookPart || row.bookLower.startsWith(bookPart) || row.bookLower.includes(bookPart);
+  const bookHit =
+    !bookPart ||
+    row.bookLower.startsWith(bookPart) ||
+    row.bookLower.includes(bookPart);
   const refHit = !refPart || `${row.chapter}:${row.verse}`.includes(refPart);
   return bookHit && refHit;
 }
@@ -61,6 +64,8 @@ function quickMatch(row: SearchRow, q: string): boolean {
 export default function SearchScreen() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const [indexAttempt, setIndexAttempt] = useState(0);
+  const translationId = useSettingsStore((s) => s.bibleTranslation) || 'lsg';
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [showHistory, setShowHistory] = useState(true);
@@ -77,58 +82,68 @@ export default function SearchScreen() {
     }
   });
 
-  const buildIndex = (booksData: Awaited<ReturnType<typeof loadTranslationBooks>>) => {
-    if (!booksData) return;
-    const rows: SearchRow[] = [];
-    for (const book of booksData) {
-      const bookName = book.name.fr;
-      const bookLower = bookName.toLowerCase();
-      for (const ch of book.chapters ?? []) {
-        for (const v of ch.verses ?? []) {
-          const reference = `${bookName} ${ch.number}:${v.number}`;
-          rows.push({
-            id: book.id + '-' + ch.number + '-' + v.number,
-            reference,
-            refLower: reference.toLowerCase(),
-            book: bookName,
-            bookLower,
-            chapter: ch.number,
-            verse: v.number,
-            text: v.text,
-            textLower: v.text.toLowerCase(),
-            relevance: 0,
-          });
+  const buildIndex = useCallback(
+    (booksData: Awaited<ReturnType<typeof loadTranslationBooks>>) => {
+      if (!booksData) return;
+      const rows: SearchRow[] = [];
+      for (const book of booksData) {
+        const bookName = book.name.fr;
+        const bookLower = bookName.toLowerCase();
+        for (const ch of book.chapters ?? []) {
+          for (const v of ch.verses ?? []) {
+            const reference = `${bookName} ${ch.number}:${v.number}`;
+            rows.push({
+              id: book.id + '-' + ch.number + '-' + v.number,
+              reference,
+              refLower: reference.toLowerCase(),
+              book: bookName,
+              bookLower,
+              chapter: ch.number,
+              verse: v.number,
+              text: v.text,
+              textLower: v.text.toLowerCase(),
+              relevance: 0,
+            });
+          }
         }
       }
-    }
-    setIndex(rows);
-  };
+      setIndex(rows);
+    },
+    [],
+  );
 
   useEffect(() => {
     let cancelled = false;
     setIndexError(null);
     setIndexing(true);
-    const translationId = useSettingsStore.getState().bibleTranslation || 'lsg';
-    void loadTranslationBooks(translationId).then((booksData) => {
-      if (cancelled) return;
-      if (!booksData) {
-        setIndexError(t('errors.unknownError', 'Impossible de charger la recherche'));
-        return;
-      }
-      buildIndex(booksData);
-      // Tant que l'index n'est pas bâti, une recherche ne peut rien trouver :
-      // afficher « Aucun résultat » à cet instant serait faux.
-      setIndexing(false);
-    }).catch(() => {
-      if (!cancelled) {
-        setIndexError(t('errors.unknownError', 'Impossible de charger la recherche'));
+    setIndex([]);
+    void loadTranslationBooks(translationId)
+      .then((booksData) => {
+        if (cancelled) return;
+        if (!booksData) {
+          setIndexing(false);
+          setIndexError(
+            t('errors.unknownError', 'Impossible de charger la recherche'),
+          );
+          return;
+        }
+        buildIndex(booksData);
+        // Tant que l'index n'est pas bâti, une recherche ne peut rien trouver :
+        // afficher « Aucun résultat » à cet instant serait faux.
         setIndexing(false);
-      }
-    });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setIndexError(
+            t('errors.unknownError', 'Impossible de charger la recherche'),
+          );
+          setIndexing(false);
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [indexAttempt, translationId, t, buildIndex]);
 
   const recordHistory = (term: string) => {
     setSearchHistory((prev) => {
@@ -153,14 +168,27 @@ export default function SearchScreen() {
     const q = raw.trim().toLowerCase();
     if (q.length < 2) return null;
     const matches = index
-      .filter((r) => r.refLower.includes(q) || r.bookLower.includes(q) || r.textLower.includes(q))
-      .sort((a, b) =>
-        (b.refLower.startsWith(q) ? 1 : 0) - (a.refLower.startsWith(q) ? 1 : 0),
+      .filter(
+        (r) =>
+          r.refLower.includes(q) ||
+          r.bookLower.includes(q) ||
+          r.textLower.includes(q),
+      )
+      .sort(
+        (a, b) =>
+          (b.refLower.startsWith(q) ? 1 : 0) -
+          (a.refLower.startsWith(q) ? 1 : 0),
       )
       .slice(0, 25)
       .map((r) => ({ ...r, relevance: r.refLower.startsWith(q) ? 100 : 60 }))
       .map(({ id, reference, book, chapter, verse, text, relevance }) => ({
-        id, reference, book, chapter, verse, text, relevance,
+        id,
+        reference,
+        book,
+        chapter,
+        verse,
+        text,
+        relevance,
       }));
     return matches;
   };
@@ -212,18 +240,33 @@ export default function SearchScreen() {
       .slice(0, 25)
       .map((r) => ({ ...r, relevance: 100 }))
       .map(({ id, reference: ref, book, chapter, verse, text, relevance }) => ({
-        id, reference: ref, book, chapter, verse, text, relevance,
+        id,
+        reference: ref,
+        book,
+        chapter,
+        verse,
+        text,
+        relevance,
       }));
     setResults(matches);
     if (matches.length > 0) recordHistory(reference);
   };
 
   const openResult = (result: SearchResult) => {
-    const qs = new URLSearchParams({ reference: result.reference, text: result.text }).toString();
+    const qs = new URLSearchParams({
+      reference: result.reference,
+      text: result.text,
+    }).toString();
     navigate('/memorization/session?' + qs);
   };
 
-  const SUGGESTIONS = ['Jean 3:16', 'Psaume 23', 'Genèse 1', 'Romains 8:28', 'Philippiens 4:13'];
+  const SUGGESTIONS = [
+    'Jean 3:16',
+    'Psaume 23',
+    'Genèse 1',
+    'Romains 8:28',
+    'Philippiens 4:13',
+  ];
 
   return (
     <FullScreenPage title={t('nav.search', 'Recherche')} showBack>
@@ -241,7 +284,10 @@ export default function SearchScreen() {
             autoCapitalize="sentences"
           />
           {query && (
-            <button onClick={() => handleSearch('')} aria-label={t('common.clear', 'Effacer')}>
+            <button
+              onClick={() => handleSearch('')}
+              aria-label={t('common.clear', 'Effacer')}
+            >
               <DuoIcon icon={X} size={20} className="text-text-muted" />
             </button>
           )}
@@ -249,16 +295,21 @@ export default function SearchScreen() {
 
         {/* Index load failure hint */}
         {indexError && (
-          <div className="glass mt-4 flex items-center gap-3 rounded-2xl p-4">
-            <DuoIcon icon={AlertCircle} size={20} className="shrink-0 text-error" />
+          <div
+            role="alert"
+            className="glass mt-4 flex items-center gap-3 rounded-2xl p-4"
+          >
+            <DuoIcon
+              icon={AlertCircle}
+              size={20}
+              className="shrink-0 text-error"
+            />
             <p className="flex-1 text-sm text-error">{indexError}</p>
             <button
               onClick={() => {
-                setIndexError(null);
-                setIndex([]);
-                window.location.reload();
+                setIndexAttempt((n) => n + 1);
               }}
-              className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary active:opacity-90"
+              className="min-h-12 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary active:opacity-90"
             >
               {t('common.retry', 'Réessayer')}
             </button>
@@ -298,7 +349,9 @@ export default function SearchScreen() {
                 className="flex w-full items-center gap-3 border-b border-[color:var(--color-divider)] py-3 text-start"
               >
                 <DuoIcon icon={Clock} size={16} className="text-text-muted" />
-                <span className="flex-1 text-base text-text-primary">{item}</span>
+                <span className="flex-1 text-base text-text-primary">
+                  {item}
+                </span>
               </button>
             ))}
           </div>
@@ -307,7 +360,9 @@ export default function SearchScreen() {
         {/* Results */}
         {results.length > 0 ? (
           <div className="mt-5 space-y-3 pb-6">
-            <p className="text-sm text-text-muted">{results.length} {t('search.results', 'resultat(s)')}</p>
+            <p className="text-sm text-text-muted">
+              {results.length} {t('search.results', 'resultat(s)')}
+            </p>
             {results.map((result) => (
               <div key={result.id} className="glass bible-card rounded-2xl p-4">
                 <div className="mb-2 flex items-center justify-between">
@@ -325,7 +380,9 @@ export default function SearchScreen() {
                     {result.relevance}%
                   </span>
                 </div>
-                <p className="line-clamp-2 text-sm text-text-secondary">{result.text}</p>
+                <p className="line-clamp-2 text-sm text-text-secondary">
+                  {result.text}
+                </p>
                 <div className="mt-3 flex gap-2">
                   <button
                     onClick={() => openResult(result)}
@@ -341,15 +398,21 @@ export default function SearchScreen() {
         ) : query.length >= 2 && indexing ? (
           // L'index se construit : « aucun résultat » serait un mensonge
           // pendant cette fenêtre.
-          <div className="mt-10 flex items-center justify-center gap-2 text-sm text-text-muted" role="status">
+          <div
+            className="mt-10 flex items-center justify-center gap-2 text-sm text-text-muted"
+            role="status"
+          >
             <DuoIcon icon={Search} size={16} />
             {t('search.indexing', 'Preparation de la recherche…')}
           </div>
-        ) : query.length >= 2 ? (
+        ) : query.length >= 2 && !indexError ? (
           <div className="mt-10">
             <EmptyState
               title={t('search.noResults', 'Aucun resultat')}
-              description={t('search.noResultsHint', 'Essayez une autre reference ou un mot-cle.')}
+              description={t(
+                'search.noResultsHint',
+                'Essayez une autre reference ou un mot-cle.',
+              )}
               showLogo={false}
             />
           </div>

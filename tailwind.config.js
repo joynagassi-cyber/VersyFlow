@@ -92,11 +92,12 @@ const config = {
       // l'interface reste identique si le CSS du preset n'est pas encore chargé.
       fontFamily: {
         sans: [
+          'var(--locale-font, "VersyFlow Script Fallback")',
           'var(--font-sans, Inter)', '-apple-system', 'BlinkMacSystemFont',
-          'SF Pro Text', 'Roboto', 'Segoe UI', 'sans-serif',
+          'SF Pro Text', 'Roboto', 'Segoe UI', 'var(--locale-font, sans-serif)', 'sans-serif',
         ],
-        serif: ['var(--font-serif, "Source Serif 4")', 'Georgia', 'serif'],
-        mono: ['var(--font-mono, ui-monospace)', 'SFMono-Regular', 'monospace'],
+        serif: ['var(--locale-font, "VersyFlow Script Fallback")', 'var(--font-serif, "Source Serif 4")', 'Georgia', 'var(--locale-font, serif)', 'serif'],
+        mono: ['var(--locale-font, "VersyFlow Script Fallback")', 'var(--font-mono, ui-monospace)', 'SFMono-Regular', 'var(--locale-font, monospace)', 'monospace'],
       },
       // Échelle typographique explicite (interface). Les tailles de contenu
       // biblique restent pilotées par les réglages de lecture (theme-fonts.ts).

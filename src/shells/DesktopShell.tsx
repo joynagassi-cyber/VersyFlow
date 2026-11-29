@@ -1,3 +1,4 @@
+import { RouteContent } from './RouteContent';
 /**
  * DesktopShell — la structure de bureau (et de tablette) de VersyFlow.
  *
@@ -16,8 +17,9 @@
  * mêmes services, les mêmes règles métier.
  */
 
+import { InsetGroup } from '@/components/ui/InsetGroup';
 import { IonPage } from '@ionic/react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DesktopRail } from '@/components/navigation/DesktopRail';
 import { DesktopHeader } from '@/shells/DesktopHeader';
@@ -39,20 +41,24 @@ export function DesktopShell() {
     <>
       <SkipLink />
       <DesktopRail />
-      <IonPage>
-        <div
+      <IonPage className="desktop-shell">
+        <InsetGroup
+          variant="panel"
           id="main-content"
-          className="app-main app-canvas flex h-full flex-col overflow-hidden bg-background"
+          className="desktop-inset app-main app-canvas flex h-full flex-col overflow-hidden bg-background"
         >
           <DesktopHeader />
 
           <div className="flex min-h-0 flex-1">
-            <main className="min-h-0 min-w-0 flex-1 overflow-hidden" aria-label={t('shell.mainRegion', 'Contenu de l’écran')}>
-              <Outlet />
+            <main
+              className="relative min-h-0 min-w-0 flex-1 overflow-hidden"
+              aria-label={t('shell.mainRegion', 'Contenu de l’écran')}
+            >
+              <RouteContent />
             </main>
             {hasPanel && <ReadingPanel />}
           </div>
-        </div>
+        </InsetGroup>
       </IonPage>
     </>
   );

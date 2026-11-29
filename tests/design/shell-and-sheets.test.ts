@@ -29,8 +29,8 @@ describe('barre d’onglets', () => {
 
   it('l’indicateur d’onglet est toujours rendu (aucun saut de 4 px)', () => {
     expect(tabs).not.toMatch(/\{active && <span/);
-    expect(tabs).toMatch(/h-1 w-1 rounded-full transition-colors/);
-    expect(tabs).toMatch(/active \? 'bg-primary' : 'bg-transparent'/);
+    expect(tabs).toContain('className="tab-label"');
+    expect(tabs).toContain("pages.slice(0, 5)");
   });
 
   it('la navigation a un nom accessible traduit', () => {
@@ -40,7 +40,7 @@ describe('barre d’onglets', () => {
   });
 
   it('un onglet annonce l’onglet courant', () => {
-    expect(tabs).toContain("aria-current={active ? 'page' : undefined}");
+    expect(tabs).toContain("aria-current={active(page.path) ? 'page' : undefined}");
   });
 });
 

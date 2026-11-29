@@ -1,0 +1,49 @@
+{
+  "status": "machine-translated-native-review-pending",
+  "nativeReviewed": false,
+  "locales": [
+    {
+      "locale": "ar",
+      "provider": "Reuse of the existing Arabic count-neutral label; missing CLDR forms only",
+      "bundleSha256": "e3d9124e009594eac64e365fd558f1ed3ab25484b1e2d7efdf28c15fc4f61df8",
+      "beforeSha256": "1eb59af0eeb8aad793d9d63893b9737a59c2d4c97527d33bb803f1e8082898c3",
+      "afterSha256": "a480667115dae328ef61e5ac622d5228904d730c5a094bc2059839ae453d5798",
+      "accepted": [
+        {
+          "key": "demo.cleared_few",
+          "source": "{{count}} demo keys cleared, database re-seeded.",
+          "translation": "تمت إزالة مفاتيح العرض التجريبي: {{count}}. تمت إعادة ضبط قاعدة البيانات باستخدام بيانات العرض التجريبي.",
+          "status": "machine-translated-native-review-pending",
+          "pluralStrategy": "count-neutral-label",
+          "translationInput": "Demo keys removed: {{count}}. Database reset with demo data."
+        },
+        {
+          "key": "demo.cleared_many",
+          "source": "{{count}} demo keys cleared, database re-seeded.",
+          "translation": "تمت إزالة مفاتيح العرض التجريبي: {{count}}. تمت إعادة ضبط قاعدة البيانات باستخدام بيانات العرض التجريبي.",
+          "status": "machine-translated-native-review-pending",
+          "pluralStrategy": "count-neutral-label",
+          "translationInput": "Demo keys removed: {{count}}. Database reset with demo data."
+        },
+        {
+          "key": "demo.cleared_two",
+          "source": "{{count}} demo keys cleared, database re-seeded.",
+          "translation": "تمت إزالة مفاتيح العرض التجريبي: {{count}}. تمت إعادة ضبط قاعدة البيانات باستخدام بيانات العرض التجريبي.",
+          "status": "machine-translated-native-review-pending",
+          "pluralStrategy": "count-neutral-label",
+          "translationInput": "Demo keys removed: {{count}}. Database reset with demo data."
+        },
+        {
+          "key": "demo.cleared_zero",
+          "source": "{{count}} demo keys cleared, database re-seeded.",
+          "translation": "تمت إزالة مفاتيح العرض التجريبي: {{count}}. تمت إعادة ضبط قاعدة البيانات باستخدام بيانات العرض التجريبي.",
+          "status": "machine-translated-native-review-pending",
+          "pluralStrategy": "count-neutral-label",
+          "translationInput": "Demo keys removed: {{count}}. Database reset with demo data."
+        }
+      ],
+      "rejected": []
+    }
+  ],
+  "total": 4
+}

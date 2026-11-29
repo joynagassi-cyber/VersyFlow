@@ -12,7 +12,10 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import { getReviewLogRepository, getSyncUserIdProvider } from '@/infrastructure/repository/mode-repositories';
+import {
+  getReviewLogRepository,
+  getSyncUserIdProvider,
+} from '@/infrastructure/repository/mode-repositories';
 import { StreakService } from '@/services/streak-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 import {
@@ -42,7 +45,13 @@ export interface StatsChartData {
   stability: { label: string; value: number }[];
   books: { book: string; count: number }[];
   consistencyPct: number;
-  totals: { verses: number; mastered: number; reviews: number; streak: number; longestStreak: number };
+  totals: {
+    verses: number;
+    mastered: number;
+    reviews: number;
+    streak: number;
+    longestStreak: number;
+  };
 }
 
 const EMPTY: StatsChartData = {
@@ -62,31 +71,53 @@ const EMPTY: StatsChartData = {
   totals: { verses: 0, mastered: 0, reviews: 0, streak: 0, longestStreak: 0 },
 };
 
-export function useStatsCharts(profileId: string, windowDays = 30): StatsChartData {
+export function useStatsCharts(
+  profileId: string,
+  windowDays = 30,
+): StatsChartData {
   const [data, setData] = useState<StatsChartData>({ ...EMPTY, loading: true });
 
   useEffect(() => {
     let cancelled = false;
     setData((current) => ({ ...current, loading: true }));
 
+    setData({ ...EMPTY, loading: true });
     const load = async () => {
       try {
         const service = getMemorizationService(profileId);
-        const [records, streak] = await Promise.all([
+        const [allRecords, streak] = await Promise.all([
           service.getAllMemorized(),
           new StreakService(service, profileId).calculateStreak(),
         ]);
 
+        // With no selected learner, `default` is the current account view.
+        // Explicit profiles exclude other learners; legacy unassigned rows stay visible.
+        const records = allRecords.filter(
+          (record) =>
+            profileId === 'default' ||
+            !record.learnerProfileId ||
+            record.learnerProfileId === profileId,
+        );
+        const recordIds = new Set(
+          records.flatMap((record) => [
+            record.id,
+            `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`,
+          ]),
+        );
         let logs: ReviewLike[] = [];
         try {
           const userId = await getSyncUserIdProvider().resolveUserId();
           if (userId) {
             const entries = await getReviewLogRepository().listByUser(userId);
-            logs = entries.map((entry) => ({
-              answeredAt: entry.answeredAt,
-              rating: entry.rating,
-              stabilityAfter: entry.stabilityAfter,
-            }));
+            logs = entries
+              .filter((entry) => recordIds.has(entry.memorizationRecordId))
+              .map((entry) => ({
+                memorizationRecordId: entry.memorizationRecordId,
+                stabilityBefore: entry.stabilityBefore,
+                answeredAt: entry.answeredAt,
+                rating: entry.rating,
+                stabilityAfter: entry.stabilityAfter,
+              }));
           }
         } catch {
           // Journal indisponible (offline sans migration) : on garde les
@@ -150,7 +181,9 @@ export function useWeekdayLabels(locale: string): string[] {
   return useMemo(
     () =>
       Array.from({ length: 7 }, (_, index) =>
-        new Date(2024, 0, 1 + index).toLocaleDateString(locale, { weekday: 'narrow' }),
+        new Date(2024, 0, 1 + index).toLocaleDateString(locale, {
+          weekday: 'narrow',
+        }),
       ),
     [locale],
   );

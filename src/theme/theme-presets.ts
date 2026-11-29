@@ -1,8 +1,11 @@
 /** Identifiant d'accent libre (preset tweakcn ou thème image). */
 export type AccentKey = string;
 
-import { findThemeById as catalogFindThemeById, type ThemeCatalogEntry } from './theme-catalog';
-import { extractImageAccent } from './image-accent';
+import {
+  findThemeById as catalogFindThemeById,
+  type ThemeCatalogEntry,
+} from './theme-catalog';
+import { bestTextOn, extractImageAccent } from './image-accent';
 import { useAppearanceStore } from '@/store/appearance-store';
 import {
   ACCENT_VARS,
@@ -13,7 +16,9 @@ import {
   type ThemePlan,
 } from './resolve-theme';
 
-export function findThemeById(id: string | null | undefined): ThemeCatalogEntry | null {
+export function findThemeById(
+  id: string | null | undefined,
+): ThemeCatalogEntry | null {
   return catalogFindThemeById(id);
 }
 
@@ -35,6 +40,7 @@ export const DEFAULT_ACCENT: AccentKey = 'lara-red';
  */
 export function colorThemeValues(hex: string): AccentValues {
   return {
+    primaryForeground: bestTextOn(hex),
     primary: hex,
     primaryLight: hex,
     primaryDark: hex,
@@ -53,13 +59,35 @@ export function applyAccentPreset(
   void key;
   if (!colorThemeId) return;
   const theme = findThemeById(colorThemeId);
-  const fallback = theme ? colorThemeValues(theme.color) : colorThemeValues('#e6067a');
+  if (!theme) return;
+  const fallback = colorThemeValues(theme.color);
   const src = themeImagePath(colorThemeId);
+  const mode = useAppearanceStore.getState().themeMode;
+  const isCurrent = () => {
+    const state = useAppearanceStore.getState();
+    const dark =
+      state.themeMode === 'dark' ||
+      (state.themeMode === 'system' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return (
+      state.backgroundType === 'image' &&
+      state.colorThemeId === colorThemeId &&
+      state.themeMode === mode &&
+      dark === isDark &&
+      themeImagePath(colorThemeId) === src
+    );
+  };
   // On pose tout de suite les couleurs du catalogue (aucun flash), puis on
   // affine avec la palette réellement extraite de l'illustration.
   const applyImageAccent = (values: AccentValues) => {
+    if (!isCurrent()) return;
     // Check at write time: an extraction may finish after the user chose a fixed accent.
-    const plan = accentPlan(values, src, isDark, !!useAppearanceStore.getState().fixedAccentId);
+    const plan = accentPlan(
+      values,
+      src,
+      isDark,
+      !!useAppearanceStore.getState().fixedAccentId,
+    );
     applyThemeToDocument(plan);
   };
   applyImageAccent(fallback);
@@ -71,9 +99,19 @@ export function applyAccentPreset(
 }
 
 /** Plan partiel : accent + illustration (appliqué par l'unique écrivain). */
-export function accentPlan(values: AccentValues, src: string, isDark: boolean, preserveFixedTint = false): ThemePlan {
-  const vars: Record<string, string> = { ...accentVars(values), '--theme-image': `url(${src})` };
-  if (preserveFixedTint) delete vars['--tint'];
+export function accentPlan(
+  values: AccentValues,
+  src: string,
+  isDark: boolean,
+  preserveFixedTint = false,
+): ThemePlan {
+  const vars: Record<string, string> = {
+    ...accentVars(values),
+    '--theme-image': `url(${src})`,
+  };
+  if (preserveFixedTint) {
+    for (const key of ACCENT_VARS) delete vars[key];
+  }
   return {
     attributes: {
       'data-theme-image': 'on',

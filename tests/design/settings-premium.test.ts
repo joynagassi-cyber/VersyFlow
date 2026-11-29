@@ -4,19 +4,53 @@ import { readFileSync } from 'node:fs';
 describe('Réglages premium', () => {
   const source = readFileSync('app/(tabs)/settings.tsx', 'utf8');
   it('conserve les trois sections et rend leur sélection accessible', () => {
-    for (const id of ['data', 'params', 'profile']) expect(source).toContain(`id: '${id}'`);
+    for (const id of ['data', 'params', 'profile'])
+      expect(source).toContain(`id: '${id}'`);
     expect(source).toContain('aria-pressed={tab === d.id}');
-    // Le nom accessible de l'interrupteur de visibilité d'onglet vit désormais
-    // sur la commande partagée `ui/Switch` (rôle, état et cible de 40 px).
-    expect(source).toMatch(/<Switch[\s\S]{0,200}?label=\{t\(tabItem\.labelKey, tabItem\.label\)\}/);
+    expect(source).not.toContain('<NavigationEditor');
+    expect(source).toContain("navigate('/settings/navigation')");
+    expect(source).toContain('settings.navigationSection');
+    const hub = readFileSync('app/settings/index.tsx', 'utf8');
+    expect(hub).toContain("to: '/settings/navigation'");
+    const dedicated = readFileSync('app/settings/navigation.tsx', 'utf8');
+    expect(dedicated).toContain('<NavigationEditor />');
+    expect(source).not.toContain('<Switch');
+    expect(source).toContain('<ProfileContent />');
+    expect(source).not.toContain("navigate('/profile')");
+    expect(source).not.toContain('function ProfileTab');
+    const profile = readFileSync(
+      'src/components/profile/ProfileContent.tsx',
+      'utf8',
+    );
+    expect(profile).toContain('<ProfileCover');
+    expect(readFileSync('app/profile/index.tsx', 'utf8')).toContain(
+      '/tabs/settings?tab=profile',
+    );
+    for (const route of [
+      '/profile/select',
+      '/profile/create',
+      '/settings/backup',
+    ])
+      expect(profile).toContain(route);
   });
-  it('place le panneau partagé hors du header flouté', () => {
+  it('remplace le panneau flottant par un seul accès à l’éditeur', () => {
     const panel = readFileSync('src/components/ui/BackgroundPanel.tsx', 'utf8');
-    expect(panel).toContain('createPortal(<aside');
-    expect(panel).toContain('document.body');
+    expect(panel).toContain("navigate('/settings/appearance')");
+    expect(panel).not.toContain('createPortal');
+    expect(panel).toContain('<ThemeAppearanceIcon');
   });
   it('conserve les destinations et utilise les surfaces du contrat', () => {
-    for (const route of ['/analytics/dashboard', '/tabs/progress', '/review/queue', '/settings/backup', '/review/history', '/collections', '/settings/session', '/settings/reminders', '/profile/select']) expect(source).toContain(route);
+    for (const route of [
+      '/analytics/dashboard',
+      '/tabs/progress',
+      '/review/queue',
+      '/settings/backup',
+      '/review/history',
+      '/collections',
+      '/settings/session',
+      '/settings/reminders',
+    ])
+      expect(source).toContain(route);
     // Un seul hub : l'onglet ne recopie plus apparence / confidentialité / à-propos,
     // il y renvoie en une ligne.
     expect(source).toContain("navigate('/settings')");

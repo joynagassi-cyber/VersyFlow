@@ -38,6 +38,14 @@ export default defineConfig({
     // Explicit single entry (index.html) so entry discovery is deterministic.
     rollupOptions: {
       input: resolve(__dirname, 'index.html'),
+      output: {
+        manualChunks: {
+          'vendor-motion': ['motion/react'],
+          'skeleton-layouts': [
+            resolve(__dirname, 'src/design/route-layouts.json'),
+          ],
+        },
+      },
     },
   },
   server: {

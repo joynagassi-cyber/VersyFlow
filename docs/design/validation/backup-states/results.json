@@ -1,0 +1,44 @@
+[
+  {
+    "locale": "fr",
+    "width": 390,
+    "mode": "light",
+    "initialCount": 8,
+    "invalidRejected": true,
+    "cancelNoWrite": true,
+    "existingPreserved": true,
+    "added": 1,
+    "fileDuplicateSkipped": true,
+    "reimportIdempotent": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "mode": "dark",
+    "initialCount": 8,
+    "invalidRejected": true,
+    "cancelNoWrite": true,
+    "existingPreserved": true,
+    "added": 1,
+    "fileDuplicateSkipped": true,
+    "reimportIdempotent": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "width": 320,
+    "mode": "dark",
+    "initialCount": 8,
+    "invalidRejected": true,
+    "cancelNoWrite": true,
+    "existingPreserved": true,
+    "added": 1,
+    "fileDuplicateSkipped": true,
+    "reimportIdempotent": true,
+    "errors": [],
+    "passed": true
+  }
+]

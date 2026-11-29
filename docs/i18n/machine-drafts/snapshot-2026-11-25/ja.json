@@ -1,0 +1,897 @@
+{
+  "locale": "ja",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationHelp",
+      "source": "The first five pages appear in the bottom bar. The rest appear in More. Home and Bible are fixed. Tap a grip, then a destination, or drag the grip.",
+      "translation": "最初の5ページは下部のバーに表示されます。残りのページは「その他」に表示されます。「ホーム」と「聖書」は固定されています。グリップをタップしてから目的のページを選択するか、グリップをドラッグしてください。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.editCover",
+      "source": "Change cover",
+      "translation": "カバーを変更する",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPlaceholder",
+      "source": "Mountains, forest, sea…",
+      "translation": "山、森、海…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverEmpty",
+      "source": "No reusable landscape found. Try English keywords.",
+      "translation": "再利用可能な風景が見つかりませんでした。英語のキーワードで検索してください。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination5",
+      "source": "Calendar",
+      "translation": "カレンダー",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination9",
+      "source": "Notes",
+      "translation": "注記",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination27",
+      "source": "Family sync",
+      "translation": "ファミリー同期",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.appearanceIntro",
+      "source": "Choose a theme, then adjust your reading. Every change is immediately visible throughout the interface.",
+      "translation": "テーマを選択し、読書環境を調整してください。変更内容はインターフェース全体に即座に反映されます。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.languageHint",
+      "source": "Search for your language or browse a few at a time. This choice does not change your Bible translation.",
+      "translation": "ご希望の言語を検索するか、一度に数言語ずつ閲覧してください。この選択によって聖書の翻訳が変わることはありません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.allThemes",
+      "source": "Explore all {{count}} themes",
+      "translation": "{{count}} のすべてのテーマを見る",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendar",
+      "source": "Calendar",
+      "translation": "カレンダー",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyIntro",
+      "source": "One passage, each at their own pace.",
+      "translation": "各自のペースで、一箇所ずつ通る。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyStartHint",
+      "source": "Create your family or join your loved ones to share your passages.",
+      "translation": "家族を作ったり、愛する人たちと繋がって、あなたの人生の旅路を共有しましょう。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_missed",
+      "source": "has not reviewed recently",
+      "translation": "最近レビューされていません",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.passageNavigation",
+      "source": "Verses to practice",
+      "translation": "練習すべき聖句",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryWriting",
+      "source": "Try writing",
+      "translation": "書いてみてください",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.openingApp",
+      "source": "Opening your space…",
+      "translation": "あなたの空間を開放する…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.firstPassage",
+      "source": "Your first passage",
+      "translation": "最初の通過",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.readPassage",
+      "source": "Read this passage",
+      "translation": "この文章を読んでください",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.sessionEnd",
+      "source": "End of session",
+      "translation": "セッション終了",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageHint",
+      "source": "Choose the interface language. You can change it later in settings.",
+      "translation": "インターフェース言語を選択してください。設定画面で後から変更できます。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.searchLanguageExample",
+      "source": "Français, English, العربية…",
+      "translation": "フランス語、英語、イタリア語…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileTitle",
+      "source": "What should we call you?",
+      "translation": "あなたのことを何と呼べばいいですか？",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.enter",
+      "source": "Open my space",
+      "translation": "私のスペースを開く",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.unavailableBibles",
+      "source": "These translations are listed in the catalogue, but their text is not bundled here. They cannot be selected to begin.",
+      "translation": "これらの翻訳はカタログに掲載されていますが、本文はここには含まれていません。そのため、選択して開始することはできません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.reminderEnableHint",
+      "source": "Enable reminders above to choose a frequency and time.",
+      "translation": "上記でリマインダーを有効にして、頻度と時間を選択してください。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.welcomeSubtitle",
+      "source": "Anchored verses, spaced review and tracked progress — nothing around the text.",
+      "translation": "中心となる聖句、間隔を空けた復習、進捗状況の追跡――テキスト以外のものは一切なし。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.selectLanguageHint",
+      "source": "This language will be used for the interface and will filter suggested Bible translations.",
+      "translation": "この言語はインターフェースに使用され、提案される聖書翻訳をフィルタリングします。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.naturalForgetting",
+      "source": "Natural forgetting without review",
+      "translation": "復習なしの自然忘却",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.today",
+      "source": "Today",
+      "translation": "今日",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.dataUnavailable",
+      "source": "Data unavailable",
+      "translation": "データがありません",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterNotInTranslation",
+      "source": "This chapter is not present in this translation.",
+      "translation": "この章は、この翻訳版には含まれていません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseLayout",
+      "source": "Verse layout",
+      "translation": "詩のレイアウト",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseBlocks",
+      "source": "Verse blocks",
+      "translation": "詩のブロック",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.chapterMode",
+      "source": "One chapter at a time",
+      "translation": "一章ずつ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.accent",
+      "source": "Theme accent",
+      "translation": "テーマアクセント",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.cardsUnavailableHint",
+      "source": "Verses could not be read on this device. Nothing was erased.",
+      "translation": "この端末では詩を読むことができませんでした。データは消去されていません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryExplanation",
+      "source": "Mastered verses out of all memorized verses",
+      "translation": "暗記したすべての詩句の中から、マスターした詩句",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgNoneHint",
+      "source": "The theme background, with no image or gradient.",
+      "translation": "画像やグラデーションのない、テーマの背景。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.hybrid",
+      "source": "Hybrid",
+      "translation": "ハイブリッド",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exportFailed",
+      "source": "Export is not possible right now",
+      "translation": "現在、輸出はできません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSection",
+      "source": "App Icon",
+      "translation": "アプリのアイコン",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.spectral",
+      "source": "Spectral",
+      "translation": "スペクトル",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appSection",
+      "source": "App",
+      "translation": "アプリ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.whatsNew",
+      "source": "What's new",
+      "translation": "新着情報",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationSchedule",
+      "source": "Schedule reminders",
+      "translation": "スケジュールリマインダー",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.loadFailed",
+      "source": "Members unavailable",
+      "translation": "メンバーが利用できません",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.generateFailed",
+      "source": "The code could not be created. Try again in a moment.",
+      "translation": "コードを作成できませんでした。しばらくしてからもう一度お試しください。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.progressPage",
+      "source": "Statistics & progress",
+      "translation": "統計と進捗状況",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.expandRail",
+      "source": "Expand navigation",
+      "translation": "ナビゲーションを展開する",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.manualMaskHint",
+      "source": "Tap a word to mask or unmask it.",
+      "translation": "単語をタップすると、非表示または表示が切り替わります。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.changePhoto",
+      "source": "Change profile photo",
+      "translation": "プロフィール写真を変更する",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.slogan",
+      "source": "Your slogan",
+      "translation": "あなたのスローガン",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.sloganPlaceholder",
+      "source": "e.g. “Sharp mind, strong faith”",
+      "translation": "例：「鋭い頭脳、強い信仰心」",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.sloganHint",
+      "source": "Optional — shown under your name on your profile (60 characters max).",
+      "translation": "任意項目 — プロフィールのあなたの名前の下に表示されます（最大60文字）。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.loading",
+      "source": "Loading mastery…",
+      "translation": "マスタリーを読み込み中…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.revealFromMemory",
+      "source": "Recall the verse word by word, without reading it.",
+      "translation": "詩を読まずに、一語一句思い出してください。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosen",
+      "source": "No verse selected",
+      "translation": "詩は選択されていません",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailableDesc",
+      "source": "Reviews could not be read on this device. Nothing was erased.",
+      "translation": "この端末ではレビューを読むことができませんでした。データは消去されていません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.communityMissing",
+      "source": "This community was not found",
+      "translation": "このコミュニティは見つかりませんでした",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.freeRecallHint",
+      "source": "Free practice to recall your passages. This view does not change your mastery level or review schedule.",
+      "translation": "文章を復習するための無料練習です。この表示は、習熟度や復習スケジュールには影響しません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.workspace",
+      "source": "Loading the verse…",
+      "translation": "詩を読み込んでいます…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signIn",
+      "source": "Sign in",
+      "translation": "サインイン",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeTitle",
+      "source": "A space that feels like you",
+      "translation": "あなたらしさを感じられる空間",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successTitle",
+      "source": "Congratulations, you have taken a big step!",
+      "translation": "おめでとうございます！大きな一歩を踏み出しましたね！",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryDisclaimer",
+      "source": "Recall probability estimated by FSRS, not a measured result. Recorded reviews reset the curve using their calculated stability; a lapse may reduce stability.",
+      "translation": "FSRSによって推定された想起確率であり、測定結果ではありません。記録されたレビューは、計算された安定性に基づいて曲線をリセットします。レビューの中断は安定性を低下させる可能性があります。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryToday",
+      "source": "Today",
+      "translation": "今日",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryScope",
+      "source": "Visible history: up to 30 days. The dotted reference preserves the stability of the first known point; it is neither a measurement nor a guaranteed gain. Without logs, only the latest saved state is projected.",
+      "translation": "表示可能な履歴：最大30日間。点線で示された参照点は、最初に確認された時点の安定性を維持するものであり、測定値でもなければ、確実な改善を保証するものでもありません。ログがない場合、最新の保存状態のみが表示されます。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activeDays",
+      "source": "active days",
+      "translation": "アクティブな日々",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksSubtitle",
+      "source": "Your top six books",
+      "translation": "あなたのお気に入りの本6冊",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeek",
+      "source": "This week",
+      "translation": "今週",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeSubtitle",
+      "source": "Share of days with at least one review",
+      "translation": "少なくとも1件のレビューがあった日の割合",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeSummary",
+      "source": "{{pct}} % active days.",
+      "translation": "{{pct}} % アクティブ日数。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixSummary",
+      "source": "{{easy}} easy, {{good}} good, {{hard}} hard, {{again}} again.",
+      "translation": "{{easy}} 簡単、{{good}} 良好、{{hard}} 難しい、{{again}} 再び。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noReviewsHint",
+      "source": "Your cells will fill from the first session.",
+      "translation": "初回セッションから細胞が満たされます。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noVerses",
+      "source": "No verses memorised",
+      "translation": "詩は暗記していません",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyName",
+      "source": "Horizon family",
+      "translation": "ホライゾンファミリー",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyActivity",
+      "source": "Test activity",
+      "translation": "テスト活動",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "translation": "レビューをシミュレーションする",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exit",
+      "source": "Exit demo",
+      "translation": "デモを終了する",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_one",
+      "source": "{{count}} demo key cleared, database re-seeded.",
+      "translation": "{{count}}のデモキーがクリアされ、データベースが再シードされました。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.title",
+      "source": "Weekly schedule",
+      "translation": "週間スケジュール",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.web",
+      "source": "Schedule saved. Background notifications are not scheduled in the browser.",
+      "translation": "スケジュールは保存されました。バックグラウンド通知はブラウザでスケジュール設定されません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.reviewRated",
+      "source": "Review rated “{{rating}}”",
+      "translation": "レビューの評価「{{rating}}」",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.legacyReview",
+      "source": "Last known review ({{count}} total)",
+      "translation": "最終確認レビュー（{{count}} 合計）",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.readingFontHint",
+      "source": "Choose the font for Bible passages.",
+      "translation": "聖書箇所に使用するフォントを選択してください。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_foi-victoire",
+      "source": "Faith & Victory",
+      "translation": "信仰と勝利",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_villes",
+      "source": "Cities",
+      "translation": "都市",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_sagesse",
+      "source": "Wisdom",
+      "translation": "知恵",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_fraternite",
+      "source": "Fellowship",
+      "translation": "フェローシップ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_lumieres",
+      "source": "Light",
+      "translation": "ライト",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_chemins",
+      "source": "Paths",
+      "translation": "パス",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-cotiere",
+      "source": "Chapel by the Sea",
+      "translation": "海辺の礼拝堂",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.privacyHint",
+      "source": "Telemetry and data",
+      "translation": "テレメトリとデータ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.calculatedScale",
+      "source": "Local calculation scale",
+      "translation": "ローカル計算スケール",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.formSelect",
+      "source": "Select",
+      "translation": "選択",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionActions",
+      "source": "Local self-report: each answer adds one card seen. Only an active participant can answer; a finished session cannot be changed.",
+      "translation": "ローカル自己申告：回答ごとに閲覧したカードが1枚追加されます。回答できるのはアクティブな参加者のみです。終了したセッションは変更できません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeActionHint",
+      "source": "Only participants can advance. The challenge can be completed once every participant reaches the target.",
+      "translation": "参加者のみが次の段階に進むことができます。すべての参加者が目標を達成した時点で、チャレンジは完了となります。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalCount",
+      "source": "{{count}} answers on this device",
+      "translation": "{{count}} はこのデバイスで回答します",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.otherMembers",
+      "source": "Other family members",
+      "translation": "その他の家族",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFilter",
+      "source": "Filter activity",
+      "translation": "フィルターアクティビティ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createFamilyCta",
+      "source": "Create my family",
+      "translation": "私の家族を作る",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.createTitle",
+      "source": "Create my family",
+      "translation": "私の家族を作る",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.eachOwnDevice",
+      "source": "Everyone on their own device",
+      "translation": "各自のデバイスを使用",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindCollectif",
+      "source": "Shared goal",
+      "translation": "共通の目標",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembers",
+      "source": "No members yet",
+      "translation": "まだメンバーはいません",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.openSession",
+      "source": "Open the session",
+      "translation": "セッションを開く",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passageFallback",
+      "source": "Free passage",
+      "translation": "無料通行",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodLabel",
+      "source": "Period",
+      "translation": "期間",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.points",
+      "source": "points",
+      "translation": "ポイント",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationSub",
+      "source": "Everyone keeps their own pace, the family keeps the course.",
+      "translation": "誰もが自分のペースで進むが、家族は歩み続ける。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactionsNote",
+      "source": "Preset reactions only, no free text: nobody can write something hurtful in the feed.",
+      "translation": "あらかじめ設定されたリアクションのみで、自由記述は不可：フィードに傷つけるような内容を書き込むことはできません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.rewardTitle",
+      "source": "Rewards",
+      "translation": "報酬",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step2of2",
+      "source": "Step 2 of 2",
+      "translation": "ステップ2/2",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.thisWeek",
+      "source": "This week",
+      "translation": "今週",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorIndigo",
+      "source": "Indigo",
+      "translation": "インジゴ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorEmerald",
+      "source": "Emerald",
+      "translation": "エメラルド",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityMissed",
+      "source": "has not reviewed recently",
+      "translation": "最近レビューされていません",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.measured",
+      "source": "Measured",
+      "translation": "測定済み",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noProvenance",
+      "source": "The base provides no provenance for this node.",
+      "translation": "このノードの由来に関する情報は、データベースには提供されていません。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.saveTags",
+      "source": "Save · {{count}} tags",
+      "translation": "保存 · {{count}} タグ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.searchConcept",
+      "source": "Search or create a concept",
+      "translation": "コンセプトを検索または作成する",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.solidBranches",
+      "source": "Solid",
+      "translation": "固体",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesNote",
+      "source": "These are the sources the domain can trace (per-concept provenance). Detailed credits (licences, URLs) live in the provenance manifest shipped with the datasets.",
+      "translation": "これらは、ドメインが追跡可能な情報源（概念ごとの来歴）です。詳細なクレジット情報（ライセンス、URLなど）は、データセットに同梱されている来歴マニフェストに記載されています。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefPlaceholder",
+      "source": "joh:3:16",
+      "translation": "ヨハネ3:16",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.versesCount",
+      "source": "{{count}} verses",
+      "translation": "{{count}} 詩",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.title",
+      "source": "Notes",
+      "translation": "注記",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

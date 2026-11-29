@@ -155,6 +155,7 @@ describe('routes et liens', () => {
     expect(tabs.map((route) => route.full).sort()).toEqual([
       '/tabs/explore',
       '/tabs/home',
+      '/tabs/memorization',
       '/tabs/progress',
       '/tabs/settings',
     ]);

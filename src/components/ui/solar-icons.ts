@@ -66,7 +66,7 @@ export { HandHeartIcon as HeartHandshakeIcon } from '@solar-icons/react/linear/h
 export { HeartIcon as HeartIcon } from '@solar-icons/react/linear/heart';
 export { QuestionCircleIcon as HelpCircleIcon } from '@solar-icons/react/linear/question-circle';
 export { BranchingPathsDownIcon as HierarchyIcon } from '@solar-icons/react/linear/branching-paths-down';
-export { PenIcon as HighlighterIcon } from '@solar-icons/react/linear/pen';
+export { HighlighterIcon } from './HighlighterIcon';
 export { HistoryIcon as HistoryIcon } from '@solar-icons/react/linear/history';
 export { HomeSmileIcon as Home01Icon } from '@solar-icons/react/linear/home-smile';
 export { InfoCircleIcon as InformationCircleIcon } from '@solar-icons/react/linear/info-circle';
@@ -144,3 +144,6 @@ export { UserRoundedIcon as UserRoundIcon } from '@solar-icons/react/linear/user
 export { UsersGroupRoundedIcon as UsersIcon } from '@solar-icons/react/linear/users-group-rounded';
 export { UsersGroupRoundedIcon as UsersRoundIcon } from '@solar-icons/react/linear/users-group-rounded';
 export { PaintRollerIcon } from '@solar-icons/react/linear/paint-roller';
+
+export { MenuDotsIcon as MoreHorizontalIcon } from '@solar-icons/react/linear/menu-dots';
+export { SortVerticalIcon as DragHandleIcon } from '@solar-icons/react/linear/sort-vertical';

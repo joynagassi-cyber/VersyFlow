@@ -1,0 +1,992 @@
+[
+  {
+    "locale": "fr",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "samedi 28 novembre",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "many",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Saturday, November 28",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "expectedDirection": "rtl",
+    "homeTargetResources": true,
+    "calendarHeader": "السبت، 28 نوفمبر",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "zero",
+      "one",
+      "two",
+      "few",
+      "many",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Arabic",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "de",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Samstag, 28. November",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "zh",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "11月28日星期六",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans SC",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "es",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "sábado, 28 de noviembre",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "many",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "pt",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "sábado, 28 de novembro",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "many",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "id",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Sabtu, 28 November",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ms",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Sabtu, 28 November",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "vi",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Thứ Bảy, 28 tháng 11",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "hi",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "शनिवार, 28 नवंबर",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Devanagari",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "sw",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Jumamosi, 28 Novemba",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ta",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "நவம்பர் 28, சனி",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Tamil",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "te",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "28 నవంబర్, శనివారం",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Telugu",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "th",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "วันเสาร์ที่ 28 พฤศจิกายน",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Thai",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "tr",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "28 Kasım Cumartesi",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ru",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "суббота, 28 ноября",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ja",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "11月28日(土曜日)",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans JP",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ko",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "11월 28일 토요일",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans KR",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "he",
+    "expectedDirection": "rtl",
+    "homeTargetResources": true,
+    "calendarHeader": "יום שבת, 28 בנובמבר",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "two",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Hebrew",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "nl",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "zaterdag 28 november",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "pl",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "sobota, 28 listopada",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "it",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "sabato 28 novembre",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "many",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "fa",
+    "expectedDirection": "rtl",
+    "homeTargetResources": true,
+    "calendarHeader": "شنبه ۷ آذر",
+    "calendarDigits": "arabext",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Arabic",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "bn",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "শনিবার ২৮ নভেম্বর",
+    "calendarDigits": "beng",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Bengali",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ur",
+    "expectedDirection": "rtl",
+    "homeTargetResources": true,
+    "calendarHeader": "ہفتہ، 28 نومبر",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Arabic",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "am",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "ቅዳሜ፣ ኖቬምበር 28",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Ethiopic",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ne",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "नोभेम्बर २८, शनिबार",
+    "calendarDigits": "deva",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Devanagari",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ha",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Asabar, Nuwamba 28",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "yo",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "28 Oṣù Bélú, Ọjọ́ Àbámẹ́ta",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ku",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "28 mijdar, şemî",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ps",
+    "expectedDirection": "rtl",
+    "homeTargetResources": true,
+    "calendarHeader": "Azar 7, Sat",
+    "calendarDigits": "arabext",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Arabic",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "sd",
+    "expectedDirection": "rtl",
+    "homeTargetResources": true,
+    "calendarHeader": "نومبر ٢٨, ڇنڇر",
+    "calendarDigits": "arab",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Arabic",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ml",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "നവംബർ 28, ശനിയാഴ്‌ച",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Malayalam",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "si",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "ඉල් 28 සෙනසුරාදා",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Sinhala",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "km",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "សៅរ៍ 28 វិច្ឆិកា",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Khmer",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "lo",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "ວັນເສົາ 28 ພະຈິກ",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Lao",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "my",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "နိုဝင်ဘာ ၂၈၊ စနေ",
+    "calendarDigits": "mymr",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans Myanmar",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "zh-Hant",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "11月28日星期六",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Sans TC",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "fil",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Sabado, Nobyembre 28",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ig",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Satọdee, 28 Novemba",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "tw",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Memeneda, Obubuo 28",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "so",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Sabti, Noofeembar 28",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "dz",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "གཟའ་ཉི་མ་, སྤྱི་ཟླ་བཅུ་གཅིག་པ་ ཚེ་༢༨",
+    "calendarDigits": "tibt",
+    "pluralCategories": [
+      "other"
+    ],
+    "scriptFont": {
+      "family": "VersyFlow Noto Serif Tibetan",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "st",
+    "expectedDirection": "ltr",
+    "homeTargetResources": true,
+    "calendarHeader": "Pudungwana 28, Moqebelo",
+    "calendarDigits": "latn",
+    "pluralCategories": [
+      "one",
+      "other"
+    ],
+    "scriptFont": {
+      "family": "",
+      "loaded": true
+    },
+    "drawerTargetResources": true,
+    "desktopSidebarTargetResources": true,
+    "localStatusTargetResources": true,
+    "dueCountNativeDigits": true,
+    "moreTargetResources": true,
+    "errors": [],
+    "passed": true
+  }
+]

@@ -1,0 +1,1086 @@
+{
+  "locale": "it",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationHelp",
+      "source": "The first five pages appear in the bottom bar. The rest appear in More. Home and Bible are fixed. Tap a grip, then a destination, or drag the grip.",
+      "translation": "Le prime cinque pagine appaiono nella barra inferiore. Le restanti appaiono in Altro. Home e Bibbia sono fisse. Tocca un punto di controllo, quindi una destinazione oppure trascina il punto di controllo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.allPages",
+      "source": "All available pages",
+      "translation": "Tutte le pagine disponibili",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverFileError",
+      "source": "Choose a JPEG, PNG or WebP image smaller than 8 MB.",
+      "translation": "Scegli un'immagine JPEG, PNG o WebP di dimensioni inferiori a 8 MB.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPlaceholder",
+      "source": "Mountains, forest, sea…",
+      "translation": "Montagne, foreste, mare…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination5",
+      "source": "Calendar",
+      "translation": "Calendario",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination27",
+      "source": "Family sync",
+      "translation": "Sincronizzazione familiare",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination47",
+      "source": "Suggestions",
+      "translation": "Suggerimenti",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.hidePreview",
+      "source": "Hide preview",
+      "translation": "Anteprima multipla",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.galleryHint",
+      "source": "Choose a setting for reading. Background images and readability settings remain independent.",
+      "translation": "Scegli un'impostazione per la lettura. Le immagini di sfondo e le impostazioni di leggibilità rimangono indipendenti.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.version",
+      "source": "Version {{version}}",
+      "translation": "Versione {{version}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.projectCode",
+      "source": "Project source on GitHub",
+      "translation": "Codice sorgente del progetto su GitHub",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.privacyHint",
+      "source": "This version sends neither usage analytics nor crash reports to a server. There are no pretend consent switches: these services are not offered.",
+      "translation": "Questa versione non invia a nessun server né dati analitici sull'utilizzo né segnalazioni di arresti anomali. Non sono presenti opzioni di consenso simulato: questi servizi non vengono offerti.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.backup",
+      "source": "Back up and export",
+      "translation": "Backup ed esportazione",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.palettes",
+      "source": "Interface palette",
+      "translation": "Tavolozza dell'interfaccia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.lessThemes",
+      "source": "Show fewer themes",
+      "translation": "Mostra meno temi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.memoryNav",
+      "source": "Memory",
+      "translation": "Memoria",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendar",
+      "source": "Calendar",
+      "translation": "Calendario",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyIntro",
+      "source": "One passage, each at their own pace.",
+      "translation": "Un brano, ognuno al proprio ritmo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.join",
+      "source": "Join a family",
+      "translation": "Unisciti a una famiglia",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityEmpty",
+      "source": "Your shared story begins here. Family activity will appear as you take part in challenges.",
+      "translation": "La vostra storia condivisa inizia qui. Man mano che parteciperete alle sfide, verranno mostrate le attività familiari.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.notRevealed",
+      "source": "Not revealed yet",
+      "translation": "Non ancora rivelato",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryWriting",
+      "source": "Try writing",
+      "translation": "Prova a scrivere",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chooseVerseHint",
+      "source": "Reading opens at this verse. A subtle marker will show it briefly, then disappear.",
+      "translation": "La lettura inizia da questo verso. Un piccolo indicatore lo mostrerà brevemente, per poi scomparire.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.openVerse",
+      "source": "Open verse {{verse}}",
+      "translation": "Verso aperto {{verse}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.loadingPassage",
+      "source": "Opening {{book}}, chapter {{chapter}}…",
+      "translation": "Apertura {{book}}, capitolo {{chapter}}…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.detailedStats",
+      "source": "View detailed statistics",
+      "translation": "Visualizza statistiche dettagliate",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.searchLabel",
+      "source": "Search for a book",
+      "translation": "Cerca un libro",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays_other",
+      "source": "In {{days}} days",
+      "translation": "In {{days}} giorni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays",
+      "source": "In {{days}} days",
+      "translation": "In {{days}} giorni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.ratingSaveError",
+      "source": "Your response could not be saved. The passage is still here: select your rating again to retry.",
+      "translation": "Impossibile salvare la tua risposta. Il brano è ancora presente: seleziona nuovamente la tua valutazione per riprovare.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.searchLanguage",
+      "source": "Find a language",
+      "translation": "Trova una lingua",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noLanguage",
+      "source": "No language found. Try its name or language code.",
+      "translation": "Nessuna lingua trovata. Prova con il nome o il codice lingua.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.showAllLanguages",
+      "source": "View all {{count}} languages",
+      "translation": "Visualizza tutte le lingue {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeKicker",
+      "source": "A space for Scripture",
+      "translation": "Uno spazio per le Scritture",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeTitle",
+      "source": "Read. Keep. Return.",
+      "translation": "Leggi. Conserva. Restituisci.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.readyTitle",
+      "source": "Your space is ready.",
+      "translation": "Il tuo spazio è pronto.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.enter",
+      "source": "Open my space",
+      "translation": "Apri il mio spazio",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.fsrsDescription",
+      "source": "Spaced reviews help you revisit a passage after an interval adapted to your responses.",
+      "translation": "Le revisioni distanziate ti aiutano a rileggere un brano dopo un intervallo di tempo adeguato alle tue reazioni.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.fsrsBody",
+      "source": "After each review, indicate how easily you recalled the passage. VersyFlow uses this response to schedule your next review. This is a learning aid, not a measure of your faith.",
+      "translation": "Dopo ogni ripasso, indica con quanta facilità hai ricordato il brano. VersyFlow utilizza questa risposta per programmare il ripasso successivo. Questo strumento è un ausilio all'apprendimento, non una misura della tua fede.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.welcomeSubtitle",
+      "source": "Anchored verses, spaced review and tracked progress — nothing around the text.",
+      "translation": "Versetti guidati, revisione intervallata e monitoraggio dei progressi: niente di superfluo intorno al testo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsDay1",
+      "source": "Day 1",
+      "translation": "Giorno 1",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.day1",
+      "source": "Day 1",
+      "translation": "Giorno 1",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.weekAria",
+      "source": "Streak over the last seven days in universal time",
+      "translation": "Serie di giorni consecutivi negli ultimi sette giorni in tempo universale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseBlocks",
+      "source": "Verse blocks",
+      "translation": "Blocchi di versi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.previousChapter",
+      "source": "Previous chapter",
+      "translation": "Capitolo precedente",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.accent",
+      "source": "Theme accent",
+      "translation": "tema accent",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.memorizeVerse",
+      "source": "Memorise a verse",
+      "translation": "Impara a memoria un verso",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHub",
+      "source": "Open the full settings",
+      "translation": "Apri le impostazioni complete",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgGradient",
+      "source": "Gradient",
+      "translation": "Pendenza",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgImage",
+      "source": "Image",
+      "translation": "Immagine",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrast",
+      "source": "High contrast",
+      "translation": "Contrasto elevato",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.spectral",
+      "source": "Spectral",
+      "translation": "Spettrale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationVerses",
+      "source": "{{count}} verse",
+      "translation": "Versetto {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.semanticTree",
+      "source": "Semantic tree & modes",
+      "translation": "Albero semantico e modalità",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationSchedule",
+      "source": "Schedule reminders",
+      "translation": "Promemoria di pianificazione",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagTo",
+      "source": "Tag this verse with a concept",
+      "translation": "Etichetta questo verso con un concetto",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.highlightCleared",
+      "source": "Highlight removed",
+      "translation": "Evidenziazione rimossa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataStats",
+      "source": "My statistics",
+      "translation": "Le mie statistiche",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.probeFailed",
+      "source": "The “on device / to download” status could not be determined. Translations included in this build remain usable.",
+      "translation": "Non è stato possibile determinare lo stato \"presente sul dispositivo / da scaricare\". Le traduzioni incluse in questa build rimangono utilizzabili.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "comparison.language",
+      "source": "Comparison language",
+      "translation": "Lingua di confronto",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.generateFailed",
+      "source": "The code could not be created. Try again in a moment.",
+      "translation": "Impossibile generare il codice. Riprova tra un attimo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.collapseRail",
+      "source": "Collapse navigation",
+      "translation": "Comprimi la navigazione",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.status.due",
+      "source": "Due",
+      "translation": "Dovuto",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.sloganPlaceholder",
+      "source": "e.g. “Sharp mind, strong faith”",
+      "translation": "Ad esempio: \"Mente acuta, fede incrollabile\".",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.sloganHint",
+      "source": "Optional — shown under your name on your profile (60 characters max).",
+      "translation": "Facoltativo: visualizzato sotto il tuo nome sul profilo (massimo 60 caratteri).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.localPrivacyNote",
+      "source": "Your profile photo is stored on this device.",
+      "translation": "La tua foto del profilo è memorizzata su questo dispositivo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.unavailableHint",
+      "source": "Your progress could not be read on this device. Nothing is lost.",
+      "translation": "I tuoi progressi non sono stati visualizzati su questo dispositivo. Nessun problema.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodProgressive",
+      "source": "Progressive masking",
+      "translation": "Mascheratura progressiva",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.lastKnown",
+      "source": "Last known",
+      "translation": "Ultimo aggiornamento",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.emptyTitle",
+      "source": "No reviews recorded",
+      "translation": "Nessuna recensione registrata",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailableDesc",
+      "source": "Reviews could not be read on this device. Nothing was erased.",
+      "translation": "Non è stato possibile leggere le recensioni su questo dispositivo. Nulla è stato cancellato.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.finishPractice",
+      "source": "Finish practice",
+      "translation": "Terminare la pratica",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeMessage",
+      "source": "Resist the devil with the Word. Preserve an eternal legacy.",
+      "translation": "Resisti al diavolo con la Parola. Preserva un'eredità eterna.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeDesc",
+      "source": "Memorize Scripture, grow at your own pace and pass on what matters, together.",
+      "translation": "Imparate a memoria le Scritture, crescete al vostro ritmo e trasmettete insieme ciò che conta.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signIn",
+      "source": "Sign in",
+      "translation": "Registrazione",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.step",
+      "source": "YOUR JOURNEY",
+      "translation": "IL TUO VIAGGIO",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.memorizeTitle",
+      "source": "Keep the Word in your heart",
+      "translation": "Custodisci la Parola nel tuo cuore",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryEmpty",
+      "source": "Your curve will appear after the first saved review. No fictional curve is added.",
+      "translation": "La tua curva apparirà dopo la prima revisione salvata. Non viene aggiunta alcuna curva fittizia.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryScope",
+      "source": "Visible history: up to 30 days. The dotted reference preserves the stability of the first known point; it is neither a measurement nor a guaranteed gain. Without logs, only the latest saved state is projected.",
+      "translation": "Cronologia visibile: fino a 30 giorni. Il riferimento tratteggiato preserva la stabilità del primo punto noto; non rappresenta né una misurazione né un guadagno garantito. In assenza di registri, viene proiettato solo l'ultimo stato salvato.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.views",
+      "source": "Explore progress",
+      "translation": "Esplora i progressi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.viewMemory",
+      "source": "Memory",
+      "translation": "Memoria",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activeDays",
+      "source": "active days",
+      "translation": "giorni attivi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.again",
+      "source": "Again",
+      "translation": "Ancora",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisBreadth",
+      "source": "Breadth",
+      "translation": "Ampiezza",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardSameAsYesterday",
+      "source": "Same as yesterday",
+      "translation": "Come ieri",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeek",
+      "source": "This week",
+      "translation": "Questa settimana",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeSubtitle",
+      "source": "Share of days with at least one review",
+      "translation": "Percentuale di giorni con almeno una recensione",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeSummary",
+      "source": "{{pct}} % active days.",
+      "translation": "{{pct}} % giorni di attività.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noReviews",
+      "source": "No reviews recorded",
+      "translation": "Nessuna recensione registrata",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noReviewsHint",
+      "source": "Your cells will fill from the first session.",
+      "translation": "Le tue cellule si riempiranno fin dalla prima seduta.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyParent",
+      "source": "parent",
+      "translation": "genitore",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyActivity",
+      "source": "Test activity",
+      "translation": "Attività di prova",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exit",
+      "source": "Exit demo",
+      "translation": "Uscita dalla demo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveBody",
+      "source": "The demo is off. Returning to live mode activates configured real services and data.",
+      "translation": "La demo è disattivata. Il ritorno alla modalità live attiverà i servizi e i dati reali configurati.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.startedAt",
+      "source": "Demo started on {{date}}.",
+      "translation": "Demo avviata su {{date}}.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.startedUnknown",
+      "source": "Start date unknown.",
+      "translation": "Data di inizio sconosciuta.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.save",
+      "source": "Save schedule",
+      "translation": "Salva programma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassNeedsImage",
+      "source": "These settings are saved and will apply when you choose a background image.",
+      "translation": "Queste impostazioni vengono salvate e applicate quando si sceglie un'immagine di sfondo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.uiFontHint",
+      "source": "Choose the font for interface elements.",
+      "translation": "Scegli il carattere per gli elementi dell'interfaccia.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.readingFontHint",
+      "source": "Choose the font for Bible passages.",
+      "translation": "Scegli il carattere per i passi biblici.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.legacySize",
+      "source": "Your saved size is preserved; the slider offers 14 to 22 px.",
+      "translation": "Le dimensioni salvate vengono mantenute; il cursore offre un'escursione da 14 a 22 px.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_foi-victoire",
+      "source": "Faith & Victory",
+      "translation": "Fede e vittoria",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_architecture-sacree",
+      "source": "Sacred Architecture",
+      "translation": "Architettura sacra",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_sagesse",
+      "source": "Wisdom",
+      "translation": "Saggezza",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-tombeau-ouvert",
+      "source": "Empty Tomb at Dawn",
+      "translation": "Tomba vuota all'alba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-colline",
+      "source": "Hillside Chapel",
+      "translation": "Cappella sulla collina",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-cotiere",
+      "source": "Chapel by the Sea",
+      "translation": "Cappella in riva al mare",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-arche-jerusalem",
+      "source": "Stones of Jerusalem",
+      "translation": "Pietre di Gerusalemme",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.progress",
+      "source": "Progress",
+      "translation": "Progressi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.reviewHint",
+      "source": "Review queue",
+      "translation": "Coda di revisione",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeContributions",
+      "source": "Challenge contributions",
+      "translation": "Contributi di bilancio",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.formSelected",
+      "source": "Selected",
+      "translation": "Selezionato",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.formSelect",
+      "source": "Select",
+      "translation": "Selezionare",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalCount",
+      "source": "{{count}} answers on this device",
+      "translation": "Il modello {{count}} risponde a questo dispositivo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsToNext",
+      "source": "{{points}} points to the next tier.",
+      "translation": "{{points}} punta al livello successivo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.hubMeasured",
+      "source": "Streak, today’s participation and the leaderboard are computed on this device from the activity feed and local challenges. Anything not measured yet shows a dash.",
+      "translation": "La serie di attività, la partecipazione odierna e la classifica vengono calcolate su questo dispositivo in base al feed delle attività e alle sfide locali. Tutto ciò che non è ancora stato misurato viene visualizzato con un trattino.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activeProfile",
+      "source": "Active",
+      "translation": "Attivo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasPlaceholder",
+      "source": "Keeper of Psalm 23",
+      "translation": "Custode del Salmo 23",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeTitlePlaceholder",
+      "source": "Psalm 23 in 14 days",
+      "translation": "Salmo 23 in 14 giorni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindCollectif",
+      "source": "Shared goal",
+      "translation": "Obiettivo comune",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.kindSerie",
+      "source": "Team streak",
+      "translation": "Serie di squadra",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaveFamilyHint",
+      "source": "Leaving removes your membership on this device. Other members and their data are not deleted.",
+      "translation": "Uscendo dal dispositivo, il tuo account verrà rimosso. Gli altri utenti e i loro dati non verranno eliminati.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.memberTitle",
+      "source": "Member",
+      "translation": "Membro",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersDoneShort",
+      "source": "Finished",
+      "translation": "Finito",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeFlashcard",
+      "source": "Flashcard",
+      "translation": "Scheda didattica",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.namePlaceholder",
+      "source": "Star Family",
+      "translation": "Famiglia stellare",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noCognitiveData",
+      "source": "Detailed review data is only shown to the owner and admins, and only once review sync is active. A dash means “not measured yet”, not “zero”.",
+      "translation": "I dati dettagliati delle recensioni sono visibili solo al proprietario e agli amministratori, e solo dopo l'attivazione della sincronizzazione delle recensioni. Un trattino indica \"non ancora misurato\", non \"zero\".",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilySelectedBody",
+      "source": "Create a family or join one to set its reminders, points and privacy.",
+      "translation": "Crea una famiglia o unisciti a una già esistente per impostare promemoria, punti e privacy.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noParticipants",
+      "source": "No participant recorded for this session.",
+      "translation": "Nessun partecipante registrato per questa sessione.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notInvited",
+      "source": "Not invited",
+      "translation": "Non invitato",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.participantsLabel",
+      "source": "Participants",
+      "translation": "Partecipanti",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passageFallback",
+      "source": "Free passage",
+      "translation": "Passaggio gratuito",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.presentationSub",
+      "source": "Everyone keeps their own pace, the family keeps the course.",
+      "translation": "Ognuno procede al proprio ritmo, ma la famiglia mantiene la rotta.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleMember",
+      "source": "Member",
+      "translation": "Membro",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleOwner",
+      "source": "Owner",
+      "translation": "Proprietario",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step2of2",
+      "source": "Step 2 of 2",
+      "translation": "Fase 2 di 2",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabDone",
+      "source": "Finished",
+      "translation": "Finito",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.thisWeek",
+      "source": "This week",
+      "translation": "Questa settimana",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.unitReviews",
+      "source": "reviews",
+      "translation": "recensioni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.colorEmerald",
+      "source": "Emerald",
+      "translation": "Smeraldo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataSubtitle",
+      "source": "Base of the tree",
+      "translation": "Base dell'albero",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.links",
+      "source": "Verse links",
+      "translation": "Collegamenti ai versi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noBaseConcepts",
+      "source": "The semantic base is not installed on this device yet: type a concept name to create your own.",
+      "translation": "La base semantica non è ancora installata su questo dispositivo: digita il nome di un concetto per crearne uno tuo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTags",
+      "source": "No personal tag yet",
+      "translation": "Ancora nessun tag personale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.saveTags",
+      "source": "Save · {{count}} tags",
+      "translation": "Salva · Tag {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestions",
+      "source": "Suggestions",
+      "translation": "Suggerimenti",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestionsFilter",
+      "source": "Filter suggestions",
+      "translation": "Suggerimenti per il filtro",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.tagsSaved",
+      "source": "Tags saved: {{names}}",
+      "translation": "Tag salvati: {{names}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.versesCount",
+      "source": "{{count}} verses",
+      "translation": "{{count}} versi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.versesOf",
+      "source": "Verses of this tag",
+      "translation": "Versetti di questo tag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.whyThisLink",
+      "source": "Why this link",
+      "translation": "Perché questo link",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.yourTag",
+      "source": "Your tag",
+      "translation": "Il tuo tag",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.private",
+      "source": "Private",
+      "translation": "Privato",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays_many",
+      "source": "In {{days}} days",
+      "translation": "In {{days}} giorni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

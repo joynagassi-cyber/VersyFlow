@@ -93,32 +93,8 @@ describe('masquage — des cases vides, et des niveaux qui montent', () => {
   });
 });
 
-describe('flashcard — la référence d’abord, le texte au clic', () => {
-  const source = code(read('src/components/memorization/ModeCards.tsx'));
-
-  it('le recto ne porte que la référence', () => {
-    const front = source.slice(source.indexOf('mem-flashcard-face front'));
-    const verso = front.slice(0, front.indexOf('mem-flashcard-face back'));
-    expect(verso).toContain('mem-flashcard-reference');
-    expect(verso).not.toContain('{currentVerse}');
-  });
-
-  it('le verso porte le texte attendu', () => {
-    const back = source.slice(source.indexOf('mem-flashcard-face back'));
-    expect(back).toContain('{currentVerse}');
-  });
-
-  it('la carte interdit la sélection de texte', () => {
-    const rule = css.slice(css.indexOf('.mem-flashcard {'));
-    expect(rule.slice(0, 700)).toMatch(/user-select:\s*none/);
-  });
-
-  it('le retournement se défait au clavier, avec le focus déplacé', () => {
-    expect(source).toContain('mem-flashcard-face back');
-    expect(source).toMatch(/onClick=\{\(\) => setFlipped\(false\)\}/);
-    expect(source).toContain('backButton.current?.focus()');
-  });
-});
+// Flashcard behavior is exercised against the rendered component in
+// practice-passage.test.tsx and remaining-practice.test.tsx (not old 3D markup).
 
 describe('écrire — la référence se retrouve de mémoire', () => {
   const source = code(read('src/components/memorization/ModeWrite.tsx'));

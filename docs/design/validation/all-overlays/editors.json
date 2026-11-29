@@ -1,0 +1,322 @@
+[
+  {
+    "name": "comparison",
+    "width": 320,
+    "height": 568,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "reset",
+    "width": 320,
+    "height": 568,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "languages",
+    "width": 320,
+    "height": 568,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "cover",
+    "width": 320,
+    "height": 568,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "hamburger",
+    "width": 320,
+    "height": 568,
+    "mode": "light",
+    "inside": true,
+    "bg": "color(srgb 0.992157 0.992157 0.992157)",
+    "overflow": "hidden",
+    "horizontal": false
+  },
+  {
+    "name": "more",
+    "width": 320,
+    "height": 568,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(250, 250, 250)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "comparison",
+    "width": 320,
+    "height": 568,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "reset",
+    "width": 320,
+    "height": 568,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "languages",
+    "width": 320,
+    "height": 568,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "cover",
+    "width": 320,
+    "height": 568,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "hamburger",
+    "width": 320,
+    "height": 568,
+    "mode": "dark",
+    "inside": true,
+    "bg": "color(srgb 0.0941176 0.0941176 0.105882)",
+    "overflow": "hidden",
+    "horizontal": false
+  },
+  {
+    "name": "more",
+    "width": 320,
+    "height": 568,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(10, 10, 10)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "comparison",
+    "width": 390,
+    "height": 844,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "reset",
+    "width": 390,
+    "height": 844,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "languages",
+    "width": 390,
+    "height": 844,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "cover",
+    "width": 390,
+    "height": 844,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "hamburger",
+    "width": 390,
+    "height": 844,
+    "mode": "light",
+    "inside": true,
+    "bg": "color(srgb 0.992157 0.992157 0.992157)",
+    "overflow": "hidden",
+    "horizontal": false
+  },
+  {
+    "name": "more",
+    "width": 390,
+    "height": 844,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(250, 250, 250)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "comparison",
+    "width": 390,
+    "height": 844,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "reset",
+    "width": 390,
+    "height": 844,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "languages",
+    "width": 390,
+    "height": 844,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "cover",
+    "width": 390,
+    "height": 844,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "hamburger",
+    "width": 390,
+    "height": 844,
+    "mode": "dark",
+    "inside": true,
+    "bg": "color(srgb 0.0941176 0.0941176 0.105882)",
+    "overflow": "hidden",
+    "horizontal": false
+  },
+  {
+    "name": "more",
+    "width": 390,
+    "height": 844,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(10, 10, 10)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "comparison",
+    "width": 1440,
+    "height": 900,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "reset",
+    "width": 1440,
+    "height": 900,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "languages",
+    "width": 1440,
+    "height": 900,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "cover",
+    "width": 1440,
+    "height": 900,
+    "mode": "light",
+    "inside": true,
+    "bg": "rgb(253, 253, 253)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "comparison",
+    "width": 1440,
+    "height": 900,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "reset",
+    "width": 1440,
+    "height": 900,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "languages",
+    "width": 1440,
+    "height": 900,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  },
+  {
+    "name": "cover",
+    "width": 1440,
+    "height": 900,
+    "mode": "dark",
+    "inside": true,
+    "bg": "rgb(24, 24, 27)",
+    "overflow": "auto",
+    "horizontal": false
+  }
+]

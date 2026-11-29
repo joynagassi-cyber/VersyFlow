@@ -1,3 +1,9 @@
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 /**
  * VerseActionBar — barre flottante contextuelle de la lecture biblique.
  *
@@ -34,7 +40,7 @@ import {
   Copy01Icon as Copy,
   HeartIcon as Heart,
   HighlighterIcon as Highlighter,
-  PenLineIcon as PenLine,
+  NoteIcon as Note,
   Tag01Icon as Tag,
   ArrowLeftRightIcon as ArrowLeftRight,
   Cancel01Icon as Close,
@@ -47,7 +53,6 @@ import { getMemorizationService } from '@/services/memorization-service-factory'
 import {
   useHighlightStore,
   HIGHLIGHT_COLOR_IDS,
-  DEFAULT_HIGHLIGHT_COLOR,
   type HighlightColorId,
   type HighlightState,
 } from '@/store/highlight-store';
@@ -90,7 +95,8 @@ function ActionButton({
         tone === 'primary' && 'is-primary',
       )}
     >
-      <DuoIcon icon={Icon} size={20} />
+      <DuoIcon icon={Icon} size={24} />
+      <span className="verse-action-label">{label}</span>
     </button>
   );
 }
@@ -111,7 +117,10 @@ export default function VerseActionBar({
   const lang = i18next.language?.split('-')[0] ?? 'fr';
   const bookName = book?.name?.[lang] ?? book?.name?.fr ?? bookId;
 
-  const sortedVerses = useMemo(() => [...verses].sort((a, b) => a - b), [verses]);
+  const sortedVerses = useMemo(
+    () => [...verses].sort((a, b) => a - b),
+    [verses],
+  );
   const verse = sortedVerses[0];
   const isMulti = sortedVerses.length > 1;
   const reference = formatSelectionReference(bookName, chapter, sortedVerses);
@@ -127,7 +136,6 @@ export default function VerseActionBar({
   const marks = useHighlightStore((s: HighlightState) => s.marks);
   const markVerses = useHighlightStore((s: HighlightState) => s.mark);
   const clearMarks = useHighlightStore((s: HighlightState) => s.clear);
-  const toggleHighlight = useHighlightStore((s: HighlightState) => s.toggle);
 
   /** Couleur commune à toute la sélection, ou `null` si elle est hétérogène. */
   const commonColor = useMemo<HighlightColorId | null>(() => {
@@ -148,6 +156,16 @@ export default function VerseActionBar({
   const [isFavorite, setIsFavorite] = useState(false);
   const [favLoading, setFavLoading] = useState(false);
   const noteLoadedFor = useRef<string>('');
+  const toolTrigger = useRef<HTMLElement | null>(null);
+  const rememberTrigger = () => {
+    toolTrigger.current = document.activeElement as HTMLElement;
+  };
+  const restoreTrigger = (event: Event) => {
+    if (toolTrigger.current?.isConnected) {
+      event.preventDefault();
+      toolTrigger.current.focus();
+    }
+  };
 
   // Load the favorite flag when the verse changes (only for already-memorized
   // verses; otherwise the record doesn't exist yet and the flag is false).
@@ -230,7 +248,6 @@ export default function VerseActionBar({
     if (tagName.trim().length === 0) {
       // No name given: just mark the verse and route to its concept page
       // (where the user can browse/attach existing concepts).
-      if (marks[verseKey] == null) toggleHighlight(verseKey, DEFAULT_HIGHLIGHT_COLOR);
       navigate(`/semantic/verse?verseRef=${encodeURIComponent(verseKey)}`);
       return;
     }
@@ -347,7 +364,9 @@ export default function VerseActionBar({
         <div className="verse-bar-head">
           <span className="verse-bar-reference" title={reference}>
             <span className="verse-bar-reference-text">{reference}</span>
-            {countLabel && <span className="verse-bar-count">{countLabel}</span>}
+            {countLabel && (
+              <span className="verse-bar-count">{countLabel}</span>
+            )}
           </span>
           {onClearSelection && (
             <button
@@ -369,23 +388,32 @@ export default function VerseActionBar({
             tone="primary"
             onClick={() => {
               const params = new URLSearchParams();
-              params.set('reference', reference);
-              if (verseText) params.set('text', verseText);
+              params.set('bookId', bookId);
+              params.set('chapter', String(chapter));
+              params.set('verses', [...verses].sort((a, b) => a - b).join(','));
+              if (translationId) params.set('translationId', translationId);
               navigate(`/memorization/workspace?${params.toString()}`);
             }}
           />
           <ActionButton
             icon={Copy}
-            label={copied ? t('settings.verseBar.copied', 'Copié') : t('settings.verseBar.copy', 'Copier')}
+            label={
+              copied
+                ? t('settings.verseBar.copied', 'Copié')
+                : t('settings.verseBar.copy', 'Copier')
+            }
             active={copied}
             onClick={() => void copyToClipboard()}
           />
           <ActionButton
-            icon={PenLine}
+            icon={Note}
             label={t('settings.verseBar.note', 'Note')}
             active={noteOpen || noteSaved}
             onClick={() => {
+              rememberTrigger();
               setPaletteOpen(false);
+              setNoteOpen(false);
+              setTagOpen(false);
               void openNote();
             }}
           />
@@ -394,7 +422,9 @@ export default function VerseActionBar({
             label={t('settings.verseBar.tag', 'Taguer')}
             active={tagged || tagOpen}
             onClick={() => {
+              rememberTrigger();
               setPaletteOpen(false);
+              setNoteOpen(false);
               setTagOpen((o) => !o);
             }}
           />
@@ -404,6 +434,7 @@ export default function VerseActionBar({
             active={paletteOpen || commonColor != null}
             onClick={() => {
               setTagOpen(false);
+              setNoteOpen(false);
               setPaletteOpen((o) => !o);
             }}
           />
@@ -426,7 +457,11 @@ export default function VerseActionBar({
 
         {/* Palette de surlignage : cinq pastilles, l'accent en tête. */}
         {paletteOpen && (
-          <div className="verse-bar-palette" role="group" aria-label={t('bible.highlightColor', 'Couleur du surlignage')}>
+          <div
+            className="verse-bar-palette"
+            role="group"
+            aria-label={t('bible.highlightColor', 'Couleur du surlignage')}
+          >
             <span className="verse-bar-palette-label">
               {t('bible.highlightColor', 'Couleur du surlignage')}
             </span>
@@ -439,10 +474,18 @@ export default function VerseActionBar({
                     key={color}
                     type="button"
                     onClick={() => applyColor(color)}
-                    aria-label={applied ? `${name} — ${t('bible.highlightRemove', 'retirer')}` : name}
+                    aria-label={
+                      applied
+                        ? `${name} — ${t('bible.highlightRemove', 'retirer')}`
+                        : name
+                    }
                     aria-pressed={applied}
                     title={name}
-                    className={cn('hl-swatch', `hl-${color}`, applied && 'is-applied')}
+                    className={cn(
+                      'hl-swatch',
+                      `hl-${color}`,
+                      applied && 'is-applied',
+                    )}
                     data-hl={color}
                   >
                     {applied && <DuoIcon icon={Check} size={16} />}
@@ -465,75 +508,129 @@ export default function VerseActionBar({
           </div>
         )}
 
-        {tagOpen && (
-          <div className="verse-bar-field">
-            <p className="verse-bar-field-title">
-              {t('settings.verseBar.tagTo', 'Taguer ce verset avec le concept')}
-            </p>
-            <input
-              autoFocus
-              type="text"
-              aria-label={t('settings.verseBar.tagTo', 'Taguer ce verset avec le concept')}
-              value={tagName}
-              onChange={(e) => {
-                setTagName(e.target.value);
-                setTagged(false);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') void tagVerse();
-              }}
-              placeholder={t('settings.verseBar.tagPlaceholder', 'ex. foi, pardon, Éternel…')}
-              className="verse-bar-input"
-            />
-            <div className="verse-bar-field-actions">
-              <button type="button" className="verse-bar-ghost" onClick={() => setTagOpen(false)}>
-                {t('common.cancel', 'Annuler')}
-              </button>
-              <button
-                type="button"
-                onClick={() => void tagVerse()}
-                disabled={tagSaving}
-                className="verse-bar-primary"
-              >
-                {tagSaving ? t('common.saving', 'Enregistrement…') : t('common.save', 'Enregistrer')}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {noteOpen && (
-          <div className="verse-bar-field">
-            <div className="verse-bar-field-head">
+        <Dialog open={tagOpen} onOpenChange={setTagOpen}>
+          <DialogContent
+            className="reader-tool-dialog"
+            onCloseAutoFocus={restoreTrigger}
+          >
+            <DialogTitle>{t('settings.verseBar.tag', 'Taguer')}</DialogTitle>
+            <DialogDescription>
+              {reference}
+              {isMulti
+                ? ` · ${t('bible.firstSelectedVerse', 'Premier verset de la sélection')}`
+                : ''}
+            </DialogDescription>
+            <div className="verse-bar-field">
               <p className="verse-bar-field-title">
-                {t('bible.noteTitle', 'Note personnelle')} — {reference}
+                {t(
+                  'settings.verseBar.tagTo',
+                  'Taguer ce verset avec le concept',
+                )}
               </p>
-              {noteSaved ? (
-                <span className="verse-bar-saved">
-                  <DuoIcon icon={Check} size={16} /> {t('common.saved', 'Enregistré')}
-                </span>
-              ) : null}
+              <input
+                autoFocus
+                type="text"
+                aria-label={t(
+                  'settings.verseBar.tagTo',
+                  'Taguer ce verset avec le concept',
+                )}
+                value={tagName}
+                onChange={(e) => {
+                  setTagName(e.target.value);
+                  setTagged(false);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') void tagVerse();
+                }}
+                placeholder={t(
+                  'settings.verseBar.tagPlaceholder',
+                  'ex. foi, pardon, Éternel…',
+                )}
+                className="verse-bar-input"
+              />
+              <div className="verse-bar-field-actions">
+                <button
+                  type="button"
+                  className="verse-bar-ghost"
+                  onClick={() => setTagOpen(false)}
+                >
+                  {t('common.cancel', 'Annuler')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void tagVerse()}
+                  disabled={tagSaving}
+                  className="verse-bar-primary"
+                >
+                  {tagSaving
+                    ? t('common.saving', 'Enregistrement…')
+                    : t('common.save', 'Enregistrer')}
+                </button>
+              </div>
             </div>
-            <textarea
-              autoFocus
-              value={noteText}
-              onChange={(e) => {
-                setNoteText(e.target.value);
-                setNoteSaved(false);
-              }}
-              rows={3}
-              placeholder={t('bible.notePlaceholder', 'Écrivez une note sur ce verset...')}
-              className="verse-bar-textarea"
-            />
-            <div className="verse-bar-field-actions">
-              <button type="button" className="verse-bar-ghost" onClick={() => setNoteOpen(false)}>
-                {t('common.cancel', 'Annuler')}
-              </button>
-              <button type="button" onClick={() => void saveNote()} className="verse-bar-primary">
-                {t('common.save', 'Enregistrer')}
-              </button>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={noteOpen} onOpenChange={setNoteOpen}>
+          <DialogContent
+            className="reader-tool-dialog"
+            onCloseAutoFocus={restoreTrigger}
+          >
+            <DialogTitle>
+              {t('bible.noteTitle', 'Note personnelle')}
+            </DialogTitle>
+            <DialogDescription>
+              {reference}
+              {isMulti
+                ? ` · ${t('bible.firstSelectedVerse', 'Premier verset de la sélection')}`
+                : ''}
+            </DialogDescription>
+            <div className="verse-bar-field">
+              <div className="verse-bar-field-head">
+                <p className="verse-bar-field-title">
+                  {t('bible.noteTitle', 'Note personnelle')} — {reference}
+                </p>
+                {noteSaved ? (
+                  <span className="verse-bar-saved">
+                    <DuoIcon icon={Check} size={16} />{' '}
+                    {t('common.saved', 'Enregistré')}
+                  </span>
+                ) : null}
+              </div>
+              <textarea
+                autoFocus
+                value={noteText}
+                onChange={(e) => {
+                  setNoteText(e.target.value);
+                  setNoteSaved(false);
+                }}
+                aria-label={t('bible.noteTitle', 'Note personnelle')}
+                rows={5}
+                placeholder={t(
+                  'bible.notePlaceholder',
+                  'Écrivez une note sur ce verset...',
+                )}
+                className="verse-bar-textarea"
+              />
+              <div className="verse-bar-field-actions">
+                <button
+                  type="button"
+                  className="verse-bar-ghost"
+                  onClick={() => setNoteOpen(false)}
+                >
+                  {t('common.cancel', 'Annuler')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void saveNote()}
+                  className="verse-bar-primary"
+                >
+                  {t('common.save', 'Enregistrer')}
+                </button>
+              </div>
             </div>
-          </div>
-        )}
+          </DialogContent>
+        </Dialog>
       </div>
     </>
   );

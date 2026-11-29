@@ -1,0 +1,946 @@
+{
+  "locale": "zh-Hant",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationHelp",
+      "source": "The first five pages appear in the bottom bar. The rest appear in More. Home and Bible are fixed. Tap a grip, then a destination, or drag the grip.",
+      "translation": "前五頁顯示在底部欄。其餘頁面顯示在「更多」選單中。 「首頁」和「聖經」頁面位置固定。點選選單項，然後選擇目標位置，或拖曳選單項目。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverCropped",
+      "source": "Cropped image",
+      "translation": "裁剪後的影像",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localCovers",
+      "source": "Available offline",
+      "translation": "可離線使用",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination43",
+      "source": "Semantic memory",
+      "translation": "語意記憶",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination49",
+      "source": "Semantic data",
+      "translation": "語意數據",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_verse",
+      "source": "Whole verse",
+      "translation": "整節詩",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "沒有找到符合此搜尋條件的主題。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewEvents_one",
+      "source": "{{count, worldInteger}} recorded review",
+      "translation": "{{count, worldInteger}} 錄音評論",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_other",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "今天回顧的 {{count, worldInteger}} 詩句",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.members",
+      "source": "Members",
+      "translation": "成員",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-started",
+      "source": "started the challenge",
+      "translation": "開始挑戰",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealedHint",
+      "source": "The entire passage is now visible. This indicates a complete reading, not a measure of memorization.",
+      "translation": "現在整段文字都顯示出來了。這表明讀者已經完整閱讀過，而不是僅僅記住了原文。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.cardsTitle",
+      "source": "Recall the verse",
+      "translation": "回想一下這節經文",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.tryWriting",
+      "source": "Try writing",
+      "translation": "嘗試寫作",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.homeIntro",
+      "source": "A moment to read, keep and return to Scripture.",
+      "translation": "花一點時間閱讀、珍藏並重溫聖經。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.ratingSaveError",
+      "source": "Your response could not be saved. The passage is still here: select your rating again to retry.",
+      "translation": "您的回覆未能保存。段落仍然顯示：請再次選擇您的評分以重試。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.begin",
+      "source": "Prepare my space",
+      "translation": "準備好我的空間",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileDescription",
+      "source": "A name to recognise your personal space. No public profile to curate.",
+      "translation": "一個彰顯您個人空間的名稱。無需維護公開個人資料。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.readyTitle",
+      "source": "Your space is ready.",
+      "translation": "您的空間已準備就緒。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.otherBibles",
+      "source": "About other translations",
+      "translation": "關於其他譯文",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.edit",
+      "source": "Edit",
+      "translation": "編輯",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "你的話是我腳前的燈，是我路上的光。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsDay7",
+      "source": "Day 7",
+      "translation": "第7天",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.naturalForgetting",
+      "source": "Natural forgetting without review",
+      "translation": "自然遺忘，無需回顧",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.day7",
+      "source": "Day 7",
+      "translation": "第7天",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.firstVerseTitle",
+      "source": "Your first verse",
+      "translation": "你的第一節",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.notesDesc",
+      "source": "Semantic memory",
+      "translation": "語意記憶",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuous",
+      "source": "Continuous reading",
+      "translation": "連續閱讀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseNumbers",
+      "source": "Verse numbers",
+      "translation": "詩節編號",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseLayout",
+      "source": "Verse layout",
+      "translation": "詩句佈局",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseBlocks",
+      "source": "Verse blocks",
+      "translation": "詩節",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousMode",
+      "source": "Continuous reading",
+      "translation": "連續閱讀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.previousChapter",
+      "source": "Previous chapter",
+      "translation": "上一章",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.highlightColors.leaf",
+      "source": "Leaf",
+      "translation": "葉子",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousReading",
+      "source": "Continuous reading",
+      "translation": "連續閱讀",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteredSingle",
+      "source": "Mastered",
+      "translation": "精通",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "外觀、翻譯、資料、隱私",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bgImage",
+      "source": "Image",
+      "translation": "影像",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.import",
+      "source": "Import data",
+      "translation": "導入數據",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconTab",
+      "source": "Icon",
+      "translation": "圖示",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "復古、機甲與賽博朋克HUD",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.illustrated",
+      "source": "Illustrated Worlds & 3D Paper",
+      "translation": "插畫世界與3D紙藝",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reducedTransparency",
+      "source": "Reduce transparency",
+      "translation": "降低透明度",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.lora",
+      "source": "Lora",
+      "translation": "洛拉",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.bitter",
+      "source": "Bitter",
+      "translation": "苦的",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "已安排提醒",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.compare",
+      "source": "Compare",
+      "translation": "比較",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.collapseRail",
+      "source": "Collapse navigation",
+      "translation": "折疊導航",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskThisWord",
+      "source": "Mask this word",
+      "translation": "遮蓋這個詞",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.maskedWordInput",
+      "source": "Masked word {{index}}",
+      "translation": "掩碼詞 {{index}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notifications.loading",
+      "source": "Loading notifications…",
+      "translation": "正在載入通知…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.unavailable",
+      "source": "Mastery unavailable right now",
+      "translation": "目前無法獲得精通技能",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "尚未取得任何成就",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "analytics.reload",
+      "source": "Refresh",
+      "translation": "重新整理",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncrementalDesc",
+      "source": "The verse comes back in small groups of words.",
+      "translation": "這句詩以小組形式反覆出現。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.emptyTitle",
+      "source": "No reviews recorded",
+      "translation": "暫無評論",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.saveError",
+      "source": "Your space could not be saved. Please try again.",
+      "translation": "您的空間保存失敗，請重試。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressDesc",
+      "source": "Follow your progress and see how far you have come.",
+      "translation": "記錄你的進度，看看你已經走了多遠。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.title",
+      "source": "Something went wrong",
+      "translation": "出問題了",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.activeDaysHint",
+      "source": "{{active}} days out of {{days}}",
+      "translation": "{{active}} 天數 {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisStreak",
+      "source": "Streak",
+      "translation": "條紋",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisVolume",
+      "source": "Volume",
+      "translation": "體積",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "−{{count}} 與昨日",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreak",
+      "source": "Streak",
+      "translation": "條紋",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardWeekDown",
+      "source": "−{{count}} % vs last week",
+      "translation": "−{{count}} % 與上週相比",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mastered",
+      "source": "Mastered",
+      "translation": "精通",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "translation": "審查難度",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.noReviews",
+      "source": "No reviews recorded",
+      "translation": "暫無評論",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "學習平衡",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.stabilityTitle",
+      "source": "Average stability per period",
+      "translation": "每期平均穩定性",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSubtitle",
+      "source": "{{count}} verses in library",
+      "translation": "{{count}} 圖書館中的詩句",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyName",
+      "source": "Horizon family",
+      "translation": "地平線家族",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyParent",
+      "source": "parent",
+      "translation": "父母",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeReady",
+      "source": "Ready to memorize together?",
+      "translation": "準備好一起背誦了嗎？",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.limits",
+      "source": "Notifications are not scheduled in demo mode and the test collector is disabled; sync is inactive. Isolation of other journeys has not yet been fully verified.",
+      "translation": "演示模式下未安排通知，測試收集器已停用；同步功能為非活動狀態。其他行程的隔離功能尚未完全驗證。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "正在重置…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.entering",
+      "source": "Opening…",
+      "translation": "開場…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.cleared_other",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "{{count}} 演示金鑰已清除，資料庫已重新初始化。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorization",
+      "source": "Bible memorization",
+      "translation": "聖經背誦",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.web",
+      "source": "Schedule saved. Background notifications are not scheduled in the browser.",
+      "translation": "日程已儲存。瀏覽器未設定後台通知行程。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.error",
+      "source": "Could not schedule reminders. Check permissions and try again.",
+      "translation": "無法設定提醒。請檢查權限並重試。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.created",
+      "source": "Memorization added",
+      "translation": "新增記憶功能",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.createdCount",
+      "source": "{{count}} added",
+      "translation": "{{count}} 已新增",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "translation": "暫無評論。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPresets",
+      "source": "Glass presets",
+      "translation": "玻璃預設",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "重設玻璃",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.psalmRef",
+      "source": "Psalm 23:1 · King James Version",
+      "translation": "詩篇 23:1 · 詹姆斯國王欽定版",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "進度環",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "平靜的畫面效果更好",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-mer-galilee",
+      "source": "Peace on Galilee",
+      "translation": "加利利的和平",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.chooseLearner",
+      "source": "Choose who is learning",
+      "translation": "選擇學習對象",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsCalculationScope",
+      "source": "This total adds local records for the active profile (10 points per verse in progress, or 30 if mastered) and challenge scores for the selected family. Reviews and streak days are not counted here; no daily cap is applied to this total.",
+      "translation": "此總分包含目前活躍帳號的本地記錄（每首正在學習的詩歌得 10 分，或已掌握的詩歌得 30 分）以及所選詩歌類型的挑戰分數。評論數和連續天數不計入其中；此總分沒有每日上限。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionFormRequirements",
+      "source": "Choose a passage and at least one loaded participant. Missing profiles or identical names cannot be selected. The mode is a label for a local self-reported session, not a remote exercise.",
+      "translation": "選擇一段內容，並至少選擇一位已載入的參與者。無法選擇缺失的個人資料或同名參與者。此模式指的是本地自述會話，而非遠端練習。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalHint",
+      "source": "Local mode · answers stay on this device, like the family sessions.",
+      "translation": "本機模式 · 答案會保留在此裝置上，就像家庭會話一樣。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLabel",
+      "source": "Icon",
+      "translation": "圖示",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLeaf",
+      "source": "Leaf",
+      "translation": "葉子",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.change",
+      "source": "Change",
+      "translation": "改變",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.seeAll",
+      "source": "See all",
+      "translation": "看全部",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.membersCount",
+      "source": "{{count}} members",
+      "translation": "{{count}} 會員",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activeProfile",
+      "source": "Active",
+      "translation": "積極的",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.otherMembers",
+      "source": "Other family members",
+      "translation": "其他家庭成員",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "translation": "已審核 · {{when}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasPlaceholder",
+      "source": "Keeper of Psalm 23",
+      "translation": "詩篇23篇的守護者",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.behind",
+      "source": "Behind",
+      "translation": "在後面",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDone",
+      "source": "Completed",
+      "translation": "完全的",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "未找到挑戰",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "每個人的進度都保存在自己的設備上。這裡您只能看到在這個裝置上輸入的內容。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "目前顏色",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnStep",
+      "source": "Journey step completed",
+      "translation": "旅程步驟已完成",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.launchNewChallenge",
+      "source": "Start a new challenge",
+      "translation": "開啟新的挑戰",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaveFamilyHint",
+      "source": "Leaving removes your membership on this device. Other members and their data are not deleted.",
+      "translation": "退出作業將移除您在此裝置上的會員資格。其他會員及其資料不會被刪除。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.mastered",
+      "source": "Mastered",
+      "translation": "精通",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.members",
+      "source": "Members",
+      "translation": "成員",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myProfileTitle",
+      "source": "My profile",
+      "translation": "我的個人資料",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilyYet",
+      "source": "No active family: your profile already exists and will attach to the next family you create or join.",
+      "translation": "沒有活躍的家庭：您的個人資料已存在，將與您建立或加入的下一個家庭關聯。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembers",
+      "source": "No members yet",
+      "translation": "目前尚無成員",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodLabel",
+      "source": "Period",
+      "translation": "時期",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pts",
+      "source": "pts",
+      "translation": "點",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reactionsNote",
+      "source": "Preset reactions only, no free text: nobody can write something hurtful in the feed.",
+      "translation": "僅支援預設表情，不支援自由文字：任何人都無法在動態中發表傷人言論。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resultsTitle",
+      "source": "Results",
+      "translation": "結果",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.step2of2",
+      "source": "Step 2 of 2",
+      "translation": "步驟 2（共 2 步）",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.streak",
+      "source": "Streak",
+      "translation": "條紋",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.thisPhone",
+      "source": "This phone",
+      "translation": "這款手機",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineTitle",
+      "source": "One device is enough",
+      "translation": "一台設備就足夠了",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceTitle",
+      "source": "Everyone at their own pace",
+      "translation": "每個人都按自己的節奏來",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityStarted",
+      "source": "started the challenge",
+      "translation": "開始挑戰",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.dataTitle",
+      "source": "Semantic data",
+      "translation": "語意數據",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noAutoMerge",
+      "source": "No automatic matching: you choose.",
+      "translation": "沒有自動匹配：由您選擇。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "未記住",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "從標籤中讀取樹狀圖：開啟「我的標籤」。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesNote",
+      "source": "These are the sources the domain can trace (per-concept provenance). Detailed credits (licences, URLs) live in the provenance manifest shipped with the datasets.",
+      "translation": "這些是該領域可以追溯的來源（按概念追溯）。詳細的版權資訊（許可證、URL）包含在隨資料集一起提供的來源清單中。",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.startSession",
+      "source": "Start the session",
+      "translation": "開始會話",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.yourTag",
+      "source": "Your tag",
+      "translation": "您的標籤",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.tabVerse",
+      "source": "Label",
+      "translation": "標籤",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

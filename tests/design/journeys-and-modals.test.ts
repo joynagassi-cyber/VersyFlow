@@ -74,19 +74,19 @@ describe('L7 — feuille modale, deux formes', () => {
       'src/components/navigation/QuickDock.tsx',
     ]) {
       const src = read(file);
-      expect(src).toMatch(/modal-sheet"/);
-      expect(src).toMatch(/modal-sheet-panel/);
+      expect(src).toContain('<DialogContent');
+      expect(src).toContain('<DialogTitle');
       // Plus aucune feuille ne se colle elle-même en bas de l'écran.
       expect(src).not.toMatch(/fixed inset-x-0 bottom-0 max-h-\[82vh\]/);
     }
-    expect(read('src/components/navigation/QuickDock.tsx')).toMatch(/modal-sheet-handle/);
+    expect(read('src/components/ui/dialog.tsx')).toContain('DialogPrimitive.Close');
   });
 });
 
 describe('L8 — rail de tablette et en-tête', () => {
   it('le seuil tablette est 768 px et il pilote le rail', () => {
     const hook = read('src/hooks/useIsDesktop.ts');
-    expect(hook).toMatch(/TABLET_MIN_WIDTH\s*=\s*700/);
+    expect(hook).toMatch(/TABLET_MIN_WIDTH\s*=\s*768/);
     expect(hook).toMatch(/DESKTOP_MIN_WIDTH\s*=\s*1100/);
     expect(hook).toMatch(/export function useIsRail/);
 
@@ -99,14 +99,14 @@ describe('L8 — rail de tablette et en-tête', () => {
     expect(appShell).toMatch(/kind === 'mobile' \? <MobileShell \/> : <DesktopShell \/>/);
     expect(desktop).toMatch(/<DesktopRail \/>/);
     expect(mobile).toMatch(/<BottomTabs \/>/);
-    expect(mobile).toMatch(/<QuickDock \/>/);
+    expect(mobile).not.toContain('<QuickDock');
     // Et surtout : aucun des deux ne contient la navigation de l'autre.
     expect(desktop).not.toMatch(/BottomTabs|QuickDock|HamburgerMenu/);
     expect(mobile).not.toMatch(/DesktopRail/);
   });
 
-  it('le CSS applique le rail replié dès 768 px, dépliable à 1024 px', () => {
-    const tablet = globals.match(/@media \(min-width: 700px\) \{[\s\S]*?--rail:\s*var\(--rail-collapsed\);/);
+  it('le CSS applique le rail replié dès 768 px, dépliable à 1100 px', () => {
+    const tablet = globals.match(/@media \(min-width: 768px\) \{[\s\S]*?--rail:\s*var\(--rail-collapsed\);/);
     expect(tablet).not.toBeNull();
     const desktop = globals.match(
       /@media \(min-width: 1100px\) \{[\s\S]*?:root\[data-rail='expanded'\][\s\S]*?--rail:\s*var\(--rail-expanded\);/,
@@ -114,10 +114,11 @@ describe('L8 — rail de tablette et en-tête', () => {
     expect(desktop).not.toBeNull();
   });
 
-  it('le rail ne peut pas être déplié sur tablette (aucun choix inutile)', () => {
+  it('le rail reste repliable sur tablette comme sur bureau', () => {
     const rail = read('src/components/navigation/DesktopRail.tsx');
-    expect(rail).toMatch(/const collapsed = !isDesktop \|\| railMode === 'collapsed'/);
-    expect(rail).toMatch(/\{isDesktop && \(/);
+    expect(rail).toContain("const collapsed = railMode === 'collapsed'");
+    expect(rail).toContain('aria-controls="desktop-rail-navigation"');
+    expect(rail).not.toMatch(/\{isDesktop && \(/);
   });
 
   it('la largeur du rail reste une seule variable, écrite par le rail', () => {

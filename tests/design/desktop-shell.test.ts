@@ -119,7 +119,7 @@ describe('coquille bureau — largeur pilotée par une seule variable', () => {
     expect(appShell).toMatch(/kind === 'mobile' \? <MobileShell \/> : <DesktopShell \/>/);
 
     // Chaque navigation n'existe que dans SON shell.
-    for (const component of ['HamburgerMenu', 'QuickDock', 'BottomTabs']) {
+    for (const component of ['HamburgerMenu', 'BottomTabs']) {
       expect(mobile).toMatch(new RegExp(`<${component} />`));
       expect(desktop).not.toMatch(new RegExp(`<${component}`));
     }

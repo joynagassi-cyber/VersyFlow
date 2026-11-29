@@ -1,3 +1,4 @@
+import { BibleQuickSettings } from '@/components/bible/BibleQuickSettings';
 /**
  * Bible Explorer — livres → chapitres → versets
  *
@@ -16,25 +17,27 @@
  */
 
 import { useState, useMemo } from 'react';
-import { BibleExplorerSkeleton, BibleReaderSkeleton } from '@/components/ui/ScreenSkeletons';
-import { useNavigate, useParams } from 'react-router-dom';
+import {
+  BibleExplorerSkeleton,
+  BibleReaderSkeleton,
+} from '@/components/ui/ScreenSkeletons';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
   Search01Icon as Search,
   ChevronRightIcon as ChevronRight,
   BookOpen01Icon as BookOpen,
-  CrossIcon as Cross,
   Cancel01Icon as X,
-  AlertCircleIcon as AlertCircle,
 } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { formatChapterCount } from '@/lib/chapter-count';
 import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useBibleBooks, type BookMeta } from '@/hooks/useBibleBooks';
 import { useBibleData } from '@/hooks/useBibleData';
 import { bibleTranslationDisplayName } from '@/services/bible-translation-names';
+import BibleVersePicker from '@/components/bible/BibleVersePicker';
 import ContinuousBibleReader from '@/components/bible/ContinuousBibleReader';
 import { useAppearanceStore } from '@/store/appearance-store';
 
@@ -49,42 +52,61 @@ type ViewMode = 'books' | 'chapters' | 'verses';
 export default function BibleExplorerScreen() {
   const navigate = useNavigate();
   const params = useParams();
+  const [searchParams] = useSearchParams();
+  const choosingVerse = searchParams.get('chooseVerse') === '1';
+  const verseParam = Number(searchParams.get('verse'));
+  const initialVerse =
+    Number.isInteger(verseParam) && verseParam > 0 ? verseParam : undefined;
   const { t, i18n } = useTranslation();
   const continuous = useAppearanceStore((s) => s.bibleContinuous);
   const verseLayout = useAppearanceStore((s) => s.bibleVerseLayout);
   const [query, setQuery] = useState('');
 
   const { byId, translationId } = useBibleBooks();
-  const { index, status, error, getChapter, reload } = useBibleData();
+  const { index, status, getChapter, reload } = useBibleData();
 
   const rawBookId = params.bookId ?? null;
-  const selectedBookId = rawBookId != null && byId.has(rawBookId) ? rawBookId : null;
+  const selectedBookId =
+    rawBookId != null && byId.has(rawBookId) ? rawBookId : null;
   const chapterParam = Number(params.chapter);
   const selectedChapter =
-    selectedBookId && Number.isInteger(chapterParam) && chapterParam > 0 ? chapterParam : null;
+    selectedBookId && Number.isInteger(chapterParam) && chapterParam > 0
+      ? chapterParam
+      : null;
 
   const viewMode: ViewMode =
-    selectedBookId && selectedChapter != null ? 'verses' : selectedBookId ? 'chapters' : 'books';
+    selectedBookId && selectedChapter != null
+      ? 'verses'
+      : selectedBookId
+        ? 'chapters'
+        : 'books';
 
   const selectedBook: BookMeta | null =
-    selectedBookId != null ? byId.get(selectedBookId) ?? null : null;
+    selectedBookId != null ? (byId.get(selectedBookId) ?? null) : null;
 
   const filteredBooks = useMemo(() => {
     const q = query.trim().toLowerCase();
     const all = [...byId.values()];
     if (!q) return all;
-    return all.filter((b) => [b.displayName, b.id].some((n) => n?.toLowerCase().includes(q)));
+    return all.filter((b) =>
+      [b.displayName, b.id].some((n) => n?.toLowerCase().includes(q)),
+    );
   }, [query, byId]);
 
-  const oldTestamentFiltered = filteredBooks.filter((b) => b.testament === 'old');
-  const newTestamentFiltered = filteredBooks.filter((b) => b.testament === 'new');
+  const oldTestamentFiltered = filteredBooks.filter(
+    (b) => b.testament === 'old',
+  );
+  const newTestamentFiltered = filteredBooks.filter(
+    (b) => b.testament === 'new',
+  );
 
   const openBook = (id: string) => {
     navigate(`/bible/explorer/${id}`);
   };
 
   const openChapter = (chapter: number) => {
-    if (selectedBookId) navigate(`/bible/explorer/${selectedBookId}/${chapter}`);
+    if (selectedBookId)
+      navigate(`/bible/explorer/${selectedBookId}/${chapter}?chooseVerse=1`);
   };
 
   const translationLabel = bibleTranslationDisplayName(translationId);
@@ -95,14 +117,23 @@ export default function BibleExplorerScreen() {
       ? t('bible.explorer', 'Explorer la Bible')
       : viewMode === 'chapters' && selectedBook
         ? selectedBook.displayName
-        : t('bible.explorer', 'Bible');
+        : t('nav.bible', 'Bible');
 
   return (
     <FullScreenPage
+      right={<BibleQuickSettings />}
       title={title}
       column="narrow"
-      className={viewMode === 'verses' ? 'reading-screen' : undefined}
-      headerClassName={viewMode === 'verses' ? 'reading-header' : undefined}
+      className={
+        viewMode === 'verses'
+          ? 'reading-screen !h-auto min-h-0 flex-1 !bg-background !bg-none !px-6 !pb-16 md:!px-10'
+          : '!h-auto min-h-0 flex-1 !pb-16'
+      }
+      headerClassName={
+        viewMode === 'verses'
+          ? 'reading-header !m-0 !rounded-none !border-0 !border-b !border-border !bg-background !bg-none !shadow-none !backdrop-blur-none'
+          : undefined
+      }
       subtitle={
         viewMode === 'chapters' && selectedBook
           ? formatChapterCount(
@@ -125,28 +156,71 @@ export default function BibleExplorerScreen() {
             : '/tabs/explore'
       }
     >
-      {/* Search */}
-      {viewMode === 'books' && (
-        <div className="relative mb-4">
-          <DuoIcon icon={Search} size={20} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-text-muted" />
-          <Input
-            placeholder={t('bible.search', 'Rechercher un livre...')}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="ps-10 pe-9"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label={t('bible.clearSearch', 'Effacer la recherche')}
-              className="touch-target absolute end-1 top-1/2 -translate-y-1/2 rounded-full text-text-muted active:bg-surface-tint"
-            >
-              <DuoIcon icon={X} size={16} />
-            </button>
-          )}
+      {viewMode !== 'verses' && (
+        <p className="mb-6 text-sm text-text-secondary">{translationLabel}</p>
+      )}
+      {showUnavailable && (
+        <EmptyState
+          tone="inline"
+          title={t('practice.passageUnavailable')}
+          description={t('editorial.bibleUnavailable')}
+          actionLabel={
+            status === 'error'
+              ? t('common.retry')
+              : t('editorial.chooseTranslation')
+          }
+          onAction={() =>
+            status === 'error'
+              ? reload()
+              : navigate('/settings/available-translations')
+          }
+        />
+      )}
+      {viewMode === 'books' && !showUnavailable && (
+        <div className="mb-6">
+          <label
+            htmlFor="reader-book-search"
+            className="mb-2 block text-sm text-text-secondary"
+          >
+            {t('editorial.searchLabel')}
+          </label>
+          <div className="relative">
+            <DuoIcon
+              icon={Search}
+              size={20}
+              className="absolute start-3.5 top-1/2 -translate-y-1/2 text-text-muted"
+            />
+            <Input
+              id="reader-book-search"
+              type="search"
+              placeholder={t('bible.search', 'Rechercher un livre...')}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="ps-10 pe-12"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label={t('bible.clearSearch', 'Effacer la recherche')}
+                className="touch-target absolute end-1 top-1/2 -translate-y-1/2 rounded-full text-text-secondary"
+              >
+                <DuoIcon icon={X} size={16} />
+              </button>
+            )}
+          </div>
         </div>
       )}
+      {viewMode === 'books' &&
+        status === 'ready' &&
+        filteredBooks.length === 0 && (
+          <EmptyState
+            tone="inline"
+            title={t('bible.noResultsTitle', 'Aucun livre trouvé')}
+            actionLabel={t('common.clear')}
+            onAction={() => setQuery('')}
+          />
+        )}
 
       {/* Books */}
       {viewMode === 'books' && status === 'loading' && !index && (
@@ -155,28 +229,36 @@ export default function BibleExplorerScreen() {
           layout="books"
         />
       )}
-      {viewMode === 'books' && !(status === 'loading' && !index) && (
+      {viewMode === 'books' && status === 'ready' && (
         <>
           {[
             {
               key: 'old',
               label: t('bible.oldTestament', 'Ancien Testament'),
               list: oldTestamentFiltered,
-              icon: <DuoIcon icon={BookOpen} size={16} className="text-primary" />,
+              icon: (
+                <DuoIcon icon={BookOpen} size={16} className="text-primary" />
+              ),
               iconBg: 'bg-surface-tint',
             },
             {
               key: 'new',
               label: t('bible.newTestament', 'Nouveau Testament'),
               list: newTestamentFiltered,
-              icon: <DuoIcon icon={Cross} size={16} className="text-on-status" />,
-              iconBg: 'bg-success',
+              icon: (
+                <DuoIcon
+                  icon={BookOpen}
+                  size={16}
+                  className="text-text-secondary"
+                />
+              ),
+              iconBg: 'bg-surface-tint',
             },
           ].map((section) =>
             section.list.length === 0 ? null : (
               <section key={section.key} className="mb-6">
                 <div className="mb-3 flex items-center gap-3 px-1">
-                  <span className={cn('flex h-8 w-8 items-center justify-center rounded-full', section.iconBg)}>
+                  <span className="flex h-8 w-8 items-center justify-center text-text-secondary">
                     {section.icon}
                   </span>
                   <h2 className="card-title flex-1">{section.label}</h2>
@@ -193,19 +275,27 @@ export default function BibleExplorerScreen() {
                     <button
                       key={book.id}
                       onClick={() => openBook(book.id)}
-                      className="flex items-center justify-between rounded-xl bg-surface p-4 text-start shadow-sm"
+                      className="touch-target flex items-center justify-between gap-4 border-b border-border py-4 text-start"
                     >
                       <div>
-                        <p className="text-base font-semibold text-text-primary">{book.displayName}</p>
+                        <p className="text-base font-semibold text-text-primary">
+                          {book.displayName}
+                        </p>
                         <p className="text-sm text-text-muted">
                           {formatChapterCount(
-                            t('bible.chapterCount', { count: book.chapterCount }),
+                            t('bible.chapterCount', {
+                              count: book.chapterCount,
+                            }),
                             book.chapterCount,
                             i18n.resolvedLanguage || i18n.language,
                           )}
                         </p>
                       </div>
-                      <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
+                      <DuoIcon
+                        icon={ChevronRight}
+                        size={20}
+                        className="directional text-text-muted"
+                      />
                     </button>
                   ))}
                 </div>
@@ -216,21 +306,30 @@ export default function BibleExplorerScreen() {
       )}
 
       {/* Chapters */}
-      {viewMode === 'chapters' && selectedBook && status === 'loading' && !index && (
-        <BibleExplorerSkeleton
-          label={t('common.loading', 'Chargement des chapitres…')}
-          layout="chapters"
-        />
-      )}
-      {viewMode === 'chapters' && selectedBook && !(status === 'loading' && !index) && (
-        <div className="grid grid-cols-5 gap-2">
-          {Array.from({ length: selectedBook.chapterCount }, (_, i) => i + 1).map((chapter) => (
+      {viewMode === 'chapters' &&
+        selectedBook &&
+        status === 'loading' &&
+        !index && (
+          <BibleExplorerSkeleton
+            label={t('common.loading', 'Chargement des chapitres…')}
+            layout="chapters"
+          />
+        )}
+      {viewMode === 'chapters' && selectedBook && status === 'ready' && (
+        <div className="grid grid-cols-3 gap-3 pb-12 sm:grid-cols-5">
+          {(
+            index?.books.find((book) => book.id === selectedBook.id)
+              ?.chapterVerseCounts ?? []
+          ).map(({ number: chapter }) => (
             <button
               key={chapter}
               onClick={() => openChapter(chapter)}
-              className="flex flex-col items-center rounded-xl bg-surface py-3 shadow-sm"
+              aria-label={t('practice.openChapter', { chapter })}
+              className="touch-target flex min-h-12 flex-col items-center justify-center border-b border-border py-4"
             >
-              <span className="text-base font-semibold text-text-primary">{chapter}</span>
+              <span className="text-base font-semibold text-text-primary">
+                {chapter}
+              </span>
             </button>
           ))}
         </div>
@@ -239,46 +338,40 @@ export default function BibleExplorerScreen() {
       {/* Verses — manuscript flow */}
       {viewMode === 'verses' && selectedBook && selectedChapter && (
         <div className="flex flex-col gap-3">
-          {showUnavailable && (
-            <div className="flex items-start gap-3 rounded-2xl bg-surface p-4 shadow-sm">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-tint text-primary">
-                <DuoIcon icon={AlertCircle} size={20} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-text-primary">
-                  {t('bible.downloadFailed', 'Texte indisponible')}
-                </p>
-                <p className="text-xs text-text-muted">
-                  {translationLabel} ·{' '}
-                  {error ??
-                    t(
-                      'bible.translationNotShipped',
-                      'Cette traduction n’est pas livrée avec l’application.',
-                    )}
-                </p>
-              </div>
-              <button
-                onClick={reload}
-                className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-sm"
-              >
-                {t('common.retry', 'Réessayer')}
-              </button>
-            </div>
-          )}
-
           {/* Manuscript flow: the chapter as one continuous serif text,
               with tappable inline verse numbers. */}
           {status === 'loading' ? (
             <BibleReaderSkeleton
-              label={t('common.loading', 'Chargement du chapitre…')}
+              label={t('reader.loadingPassage', {
+                book: selectedBook.displayName,
+                chapter: selectedChapter,
+              })}
+              bookName={selectedBook.displayName}
+              chapter={selectedChapter}
+              translation={translationLabel}
               layout={verseLayout}
             />
-          ) : index ? (
+          ) : index && !showUnavailable && choosingVerse ? (
+            <BibleVersePicker
+              key={`${translationId}:${selectedBook.id}:${selectedChapter}`}
+              bookId={selectedBook.id}
+              bookName={selectedBook.displayName}
+              chapter={selectedChapter}
+              translation={translationLabel}
+              getChapter={getChapter}
+              onChoose={(verse) =>
+                navigate(
+                  `/bible/explorer/${selectedBook.id}/${selectedChapter}?verse=${verse}`,
+                )
+              }
+            />
+          ) : index && !showUnavailable ? (
             <ContinuousBibleReader
               key={`${translationId}:${selectedBook.id}:${selectedChapter}`}
               index={index}
               initialBookId={selectedBook.id}
               initialChapter={selectedChapter}
+              initialVerse={initialVerse}
               translationId={translationId}
               getChapter={getChapter}
             />

@@ -1,0 +1,114 @@
+[
+  {
+    "locale": "fr",
+    "mode": "light",
+    "script": "ar",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Sans Arabic\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Sans Arabic\", \"VersyFlow Script Fallback\", serif",
+      "direction": "rtl",
+      "lang": "fr",
+      "rootFont": "",
+      "overflow": false
+    }
+  },
+  {
+    "locale": "fr",
+    "mode": "light",
+    "script": "ja",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Sans JP\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Sans JP\", \"VersyFlow Script Fallback\", serif",
+      "direction": "ltr",
+      "lang": "fr",
+      "rootFont": "",
+      "overflow": false
+    }
+  },
+  {
+    "locale": "fr",
+    "mode": "light",
+    "script": "hi",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Sans Devanagari\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Sans Devanagari\", \"VersyFlow Script Fallback\", serif",
+      "direction": "ltr",
+      "lang": "fr",
+      "rootFont": "",
+      "overflow": false
+    }
+  },
+  {
+    "locale": "fr",
+    "mode": "light",
+    "script": "dz",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Serif Tibetan\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Serif Tibetan\", \"VersyFlow Script Fallback\", serif",
+      "direction": "ltr",
+      "lang": "fr",
+      "rootFont": "",
+      "overflow": false
+    }
+  },
+  {
+    "locale": "en",
+    "mode": "dark",
+    "script": "ar",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Sans Arabic\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Sans Arabic\", \"VersyFlow Script Fallback\", serif",
+      "direction": "rtl",
+      "lang": "en",
+      "rootFont": "",
+      "overflow": false
+    }
+  },
+  {
+    "locale": "en",
+    "mode": "dark",
+    "script": "ja",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Sans JP\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Sans JP\", \"VersyFlow Script Fallback\", serif",
+      "direction": "ltr",
+      "lang": "en",
+      "rootFont": "",
+      "overflow": false
+    }
+  },
+  {
+    "locale": "en",
+    "mode": "dark",
+    "script": "hi",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Sans Devanagari\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Sans Devanagari\", \"VersyFlow Script Fallback\", serif",
+      "direction": "ltr",
+      "lang": "en",
+      "rootFont": "",
+      "overflow": false
+    }
+  },
+  {
+    "locale": "en",
+    "mode": "dark",
+    "script": "dz",
+    "fixture": "Synthetic font test, NOT Scripture",
+    "passed": true,
+    "state": {
+      "family": "\"VersyFlow Noto Serif Tibetan\", \"VersyFlow Script Fallback\", \"Noto Serif Georgian\", ui-serif, serif, Georgia, \"VersyFlow Noto Serif Tibetan\", \"VersyFlow Script Fallback\", serif",
+      "direction": "ltr",
+      "lang": "en",
+      "rootFont": "",
+      "overflow": false
+    }
+  }
+]

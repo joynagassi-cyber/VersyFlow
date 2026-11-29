@@ -1,0 +1,36 @@
+{
+  "locale": "fr",
+  "status": "assistant-authored-native-review-pending",
+  "entries": [
+    {
+      "key": "reviewEvents_many",
+      "strategy": "reuse-correct-French-plural-form",
+      "nativeReviewed": false
+    },
+    {
+      "key": "memberEvents_many",
+      "strategy": "reuse-correct-French-plural-form",
+      "nativeReviewed": false
+    },
+    {
+      "key": "reviewedToday_many",
+      "strategy": "reuse-correct-French-plural-form",
+      "nativeReviewed": false
+    },
+    {
+      "key": "reviewInDays_many",
+      "strategy": "reuse-correct-French-plural-form",
+      "nativeReviewed": false
+    },
+    {
+      "key": "familyReviews_many",
+      "strategy": "reuse-correct-French-plural-form",
+      "nativeReviewed": false
+    },
+    {
+      "key": "cleared_many",
+      "strategy": "reuse-correct-French-plural-form",
+      "nativeReviewed": false
+    }
+  ]
+}

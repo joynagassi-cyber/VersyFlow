@@ -1,3 +1,5 @@
+import { VerseTextSkeleton } from '@/components/ui/Skeleton';
+import { LocalReadError } from '@/components/ui/LocalReadError';
 /**
  * Semantic Tree Views — Verse Detail
  *
@@ -24,8 +26,8 @@ import {
 } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { useVerseView } from '@/hooks/useSemanticViews';
-import { formatVerseKey } from '@/hooks/useSemanticTags';
-import { loadTranslationBooks } from '@/services/bible-text-service';
+import { formatVerseKey, normalizeVerseKey } from '@/hooks/useSemanticTags';
+import { loadBibleChapter } from '@/services/bible-text-service';
 import { useSettingsStore } from '@/store/settings-store';
 
 function displayLabel(
@@ -47,35 +49,35 @@ export default function VerseView() {
   // Une traduction absente n'est pas une panne : on le dit une fois, sous le
   // verset, au lieu d'afficher « Verset non disponible » qui laissait croire
   // que la référence était invalide.
+  const [textLoading, setTextLoading] = useState(true);
+  const [textAttempt, setTextAttempt] = useState(0);
   const [textUnavailable, setTextUnavailable] = useState(false);
 
-  const { cues, loading } = useVerseView(verseRef);
+  const { cues, loading, error, retry } = useVerseView(verseRef);
 
   useEffect(() => {
     let cancelled = false;
-    if (!verseRef) return;
-    loadTranslationBooks(translationId)
-      .then((books) => {
-        if (cancelled || !books) return;
-        const m = /^([a-z]+):(\d+):(\d+)$/i.exec(verseRef);
-        if (!m) return;
-        const bookId = m[1].toLowerCase();
-        const chapter = Number(m[2]);
-        const verse = Number(m[3]);
-        const book = books.find((b) => b.id === bookId);
-        const ch = book?.chapters.find((c) => c.number === chapter);
-        const v = ch?.verses.find((x) => x.number === verse);
-        if (!cancelled) setVerseText(v?.text ?? null);
-      })
-      .catch(() => {
-        if (!cancelled) setTextUnavailable(true);
-      });
+    setVerseText(null);
+    setTextUnavailable(false);
+    const match = /^([a-z0-9]+):(\d+):(\d+)$/i.exec(normalizeVerseKey(verseRef ?? ''));
+    if (!match) { setTextLoading(false); return; }
+    setTextLoading(true);
+    void loadBibleChapter(translationId, match[1].toLowerCase(), Number(match[2]))
+      .then(chapter => {
+        if (cancelled) return;
+        const text = chapter?.verses.find(verse => verse.number === Number(match[3]))?.text;
+        setVerseText(text ?? null);
+        setTextUnavailable(!text);
+      }).catch(() => { if (!cancelled) setTextUnavailable(true); })
+      .finally(() => { if (!cancelled) setTextLoading(false); });
     return () => {
       cancelled = true;
     };
-  }, [verseRef, translationId]);
+  }, [verseRef, translationId, textAttempt]);
 
   const lang = i18n.language ?? 'fr';
+
+  if (error) return <FullScreenPage title={t('semantic.title')}><LocalReadError onRetry={retry} /></FullScreenPage>;
 
   if (loading) {
     return (
@@ -92,18 +94,18 @@ export default function VerseView() {
   const community = cues?.community ?? null;
 
   return (
-    <FullScreenPage title={verseRef ? formatVerseKey(verseRef) : undefined} column="narrow">
-      <div className="screen-column min-h-full overflow-y-auto bg-background p-4 pb-24">
+    <FullScreenPage title={verseRef ? formatVerseKey(verseRef) : t('semantic.title')} column="narrow">
+      <div className="mx-auto max-w-prose space-y-8 py-6 pb-16">
         {/* Verse text */}
-        <div className="g2 mb-5 p-4">
+        <div className="mb-8 border-y border-border py-8">
           <div className="mb-2 flex items-center gap-2">
             <DuoIcon icon={FileText} size={16} className="text-primary" />
             <span className="text-sm font-semibold text-text-primary">
               {verseRef ? formatVerseKey(verseRef) : ''}
             </span>
           </div>
-          {verseText ? (
-            <p className="text-base leading-relaxed text-text-primary">{verseText}</p>
+          {textLoading ? <div role="status" aria-busy="true"><span className="sr-only">{t('journey.textLoading')}</span><VerseTextSkeleton paragraphs={1} /></div> : verseText ? (
+            <p className="font-serif text-2xl leading-relaxed text-text-primary">{verseText}</p>
           ) : (
             <p className="text-sm text-text-muted">{t('errors.verseNotFound', 'Verset non disponible')}</p>
           )}
@@ -115,13 +117,14 @@ export default function VerseView() {
               )}
             </p>
           )}
+          {textUnavailable && <button type="button" className="touch-target mt-4 min-h-12 text-primary underline underline-offset-4" onClick={() => setTextAttempt(n => n + 1)}>{t('common.retry')}</button>}
         </div>
 
         {/* Concepts */}
         <section className="mb-5">
           <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-text-tertiary">
             <DuoIcon icon={BrainCircuit} size={16} className="text-primary" />
-            {t('semantic.concept', 'Concept')}s — {t('semantic.related', 'Concepts liés')}
+            {t('journey.concepts')} — {t('semantic.related', 'Concepts liés')}
           </h2>
           {concepts.length === 0 ? (
             <p className="empty-line">{t('semantic.noConcepts', 'Aucun concept rattaché')}</p>
@@ -131,7 +134,7 @@ export default function VerseView() {
                 <button
                   key={concept.id}
                   onClick={() => navigate(`/semantic/concept?conceptId=${encodeURIComponent(concept.id)}`)}
-                  className="g2 flex items-center justify-between p-3 text-start transition-transform active:scale-[0.99]"
+                  className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div>
                     <p className="text-sm font-semibold text-text-primary">
@@ -162,7 +165,7 @@ export default function VerseView() {
                 <button
                   key={`${r.verseKey}-${r.relation.type}`}
                   onClick={() => navigate(`/semantic/verse?verseRef=${encodeURIComponent(r.verseKey)}`)}
-                  className="g2 flex items-center justify-between p-3 text-start transition-transform active:scale-[0.99]"
+                  className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div>
                     <p className="text-sm font-semibold text-text-primary">
@@ -186,7 +189,7 @@ export default function VerseView() {
           {community ? (
             <button
               onClick={() => navigate(`/semantic/community?communityId=${encodeURIComponent(community.id)}`)}
-              className="g2 flex items-center justify-between p-3 text-start transition-transform active:scale-[0.99] w-full"
+              className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start w-full"
             >
               <div>
                 <p className="text-sm font-semibold text-text-primary">{community.name}</p>

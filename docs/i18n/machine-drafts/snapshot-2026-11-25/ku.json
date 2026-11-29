@@ -1,0 +1,778 @@
+{
+  "locale": "ku",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationPageHint",
+      "source": "Choose the pages shown in your mobile navigation and their order.",
+      "translation": "Rûpelên ku di navîgasyona mobîla xwe de têne xuyang kirin û rêza wan hilbijêrin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.uploadCover",
+      "source": "Upload my own image",
+      "translation": "Wêneya min bar bike",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination34",
+      "source": "Languages",
+      "translation": "Ziman",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination37",
+      "source": "Privacy",
+      "translation": "Taybetî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination39",
+      "source": "Reminders",
+      "translation": "Bîranîn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.style",
+      "source": "Style",
+      "translation": "Awayî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "Zebûr 119:105",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.levelHint",
+      "source": "Choose how much each tap reveals. Changing the level restarts the exercise.",
+      "translation": "Hilbijêre ka her lêdan çiqas eşkere dike. Guhertina astê tetbîqatê ji nû ve dide destpêkirin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.searchThemes",
+      "source": "Find a theme",
+      "translation": "Mijarek bibîne",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.noChallenge",
+      "source": "A passage to share, a challenge to live together.",
+      "translation": "Dergehek ji bo parvekirinê, dijwariyek ji bo jiyana bi hev re.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.joinChallenge",
+      "source": "View challenge",
+      "translation": "Pêşbaziyê bibîne",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "Cihê malbata we",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familySettings",
+      "source": "Settings",
+      "translation": "Mîheng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_level-up",
+      "source": "reached a new level",
+      "translation": "gihîştiye astek nû",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealTitle",
+      "source": "Reveal the passage",
+      "translation": "Perçeyê eşkere bike",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.openChapter",
+      "source": "Open chapter {{chapter}}",
+      "translation": "Beşa {{chapter}} veke",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.localNotice",
+      "source": "Your space is kept on this device. Sign-in currently uses a local identity, without cloud sync.",
+      "translation": "Cihê te li ser vê cîhazê tê parastin. Têketin niha nasnameyek herêmî bikar tîne, bêyî senkronîzekirina ewr.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleLater",
+      "source": "The interface language and Bible language are separate choices. You can change translations later.",
+      "translation": "Zimanê navrûyê û zimanê Kitêba Pîroz vebijarkên cuda ne. Hûn dikarin wergeran paşê biguherînin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "Zelal",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.edit",
+      "source": "Edit",
+      "translation": "Weşandin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "Peyva te çirayek ji bo lingên min e, ronahiyek ji bo rêya min e.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.firstVerseTitle",
+      "source": "Your first verse",
+      "translation": "Ayeta te ya yekem",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.firstVerseHint",
+      "source": "Pick a passage: it becomes your verse of the day, in the translation you chose.",
+      "translation": "Perçeyek hilbijêre: ew dibe helbesta rojê, di wergera ku te hilbijartiye.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakRing",
+      "source": "{{done}} of the last 7 days",
+      "translation": "{{done}} di 7 rojên dawî de",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuous",
+      "source": "Continuous reading",
+      "translation": "Xwendina berdewam",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousMode",
+      "source": "Continuous reading",
+      "translation": "Xwendina berdewam",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.continuousReading",
+      "source": "Continuous reading",
+      "translation": "Xwendina berdewam",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.noFlashcards",
+      "source": "No cards to review",
+      "translation": "Kart tune ne ji bo nirxandinê",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteryTitle",
+      "source": "Mastery",
+      "translation": "Serwerî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.export",
+      "source": "Export my data",
+      "translation": "Daneyên min hinarde bike",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.exported",
+      "source": "{{count}} verse(s) exported",
+      "translation": "Ayetên {{count}} hatine hinardekirin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "Li ser mobîl, îkona ekrana sereke nûve dike. Li ser web û sermaseyê, favicona tabloyê û îkona marqeyê ya di nav sepanê de nûve dike.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.playful",
+      "source": "Pop, 3D & Mascot",
+      "translation": "Pop, 3D û Maskot",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "Şêweyên bihêztir, paşxaneya xemilandî ya tarîkirî.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.letterSpacing",
+      "source": "Letter spacing",
+      "translation": "Mesafeya tîpan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "Fêrbûna Semantîk",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.note",
+      "source": "Note",
+      "translation": "Not",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "comparison.autoLanguage",
+      "source": "Active version language",
+      "translation": "Zimanê guhertoya çalak",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "family.emptyMembersHint",
+      "source": "Invite the first person: the streak and the leaderboard fill up from their first review.",
+      "translation": "Kesê yekem vexwîne: rêze û tabloya lîdertiyê ji nirxandina wan a yekem ve tijî dibin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.status.new",
+      "source": "New",
+      "translation": "Nşh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.typeHint",
+      "source": "Type in the blanks: memory speaks, not the text.",
+      "translation": "Valahiyan binivîse: bîr diaxive, ne nivîs.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "Hîn tu destkeftî tune ne",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodSmartDesc",
+      "source": "Harder words stay hidden longer.",
+      "translation": "Peyvên dijwartir dirêjtir veşartî dimînin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.allVerses",
+      "source": "All verses",
+      "translation": "Hemû ayet",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.unavailable",
+      "source": "History unavailable right now",
+      "translation": "Dîrok niha berdest nîne",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionNameHint",
+      "source": "Up to 60 characters. Choose an easy-to-find name.",
+      "translation": "Heta 60 tîpan. Navekî ku bi hêsanî were dîtin hilbijêre.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.suggested",
+      "source": "Suggested exercise",
+      "translation": "Temrîna pêşniyarkirî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.mode_mask",
+      "source": "Hide",
+      "translation": "Veşartin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.hideText",
+      "source": "Hide text",
+      "translation": "Nivîsê veşêre",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "Berî berdewamkirinê nivîsê nîşan bide û nirxandinekê hilbijêre.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "loading.list",
+      "source": "Loading the list…",
+      "translation": "Lîsteyê tê barkirin…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signUpTitle",
+      "source": "Let’s begin together",
+      "translation": "Werin em bi hev re dest pê bikin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.visualCaption",
+      "source": "The Word accompanies you every day.",
+      "translation": "Peyv her roj bi te re ye.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "HEMÛ AMADE",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.reviewTitle",
+      "source": "Review at the right time",
+      "translation": "Nirxandin di dema rast de",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "Hilbijartina te tavilê xuya dibe. Tu dikarî paşê biguherînî.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryNow",
+      "source": "Estimated recall today",
+      "translation": "Tê texmînkirin ku îro were vegerandin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisMastery",
+      "source": "Mastery",
+      "translation": "Serwerî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMastery",
+      "source": "Mastery",
+      "translation": "Serwerî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMasteryHint",
+      "source": "{{mastered}} / {{total}} verses",
+      "translation": "{{mastered}} / {{total}} ayet",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardMoreThanYesterday",
+      "source": "+{{count}} vs yesterday",
+      "translation": "+{{count}} li gorî duh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.new",
+      "source": "New",
+      "translation": "Nşh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.statusSubtitle",
+      "source": "{{count}} verses in library",
+      "translation": "Ayetên {{count}} di pirtûkxaneyê de",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "Cihê malbatê yê rastîn vekin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enterLongPreview",
+      "source": "Simulate 6 months",
+      "translation": "6 mehan simul bike",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.entering",
+      "source": "Opening…",
+      "translation": "Dergeh…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.demo",
+      "source": "Demo: fictional schedule saved; no notifications scheduled or cancelled.",
+      "translation": "Demo: bernameyek xeyalî hat tomarkirin; ti agahdar nehatine plansazkirin an jî nehatine betalkirin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "Demekê veqetînin da ku beşek ji Kitêba Pîroz jiber bikin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "Zelal",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_equilibre",
+      "source": "Balanced",
+      "translation": "Hevsengkirî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_doux",
+      "source": "Soft",
+      "translation": "Nerm",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassCustom",
+      "source": "Custom",
+      "translation": "Hûnbunî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassBlur",
+      "source": "Glass blur",
+      "translation": "Tilbûna camê",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.transparent",
+      "source": "Transparent",
+      "translation": "Rohnî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.currentFont",
+      "source": "Current font: {{font}}",
+      "translation": "Fonta niha: {{font}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "Pêşdîtina Aksentê",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "Zengila pêşketinê",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.reset",
+      "source": "Reset",
+      "translation": "Vegerandin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.categories",
+      "source": "Categories",
+      "translation": "Kategorî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "Wêneyên aram encamên çêtir didin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cathedrale-lumiere",
+      "source": "Nave of Light",
+      "translation": "Naveya Ronahiyê",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "Keleh û Kemer",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-maison-paisible",
+      "source": "Peaceful Dwelling",
+      "translation": "Jiyana Aştiyane",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.progressHint",
+      "source": "In progress and due for review",
+      "translation": "Di pêşveçûnê de ye û ji bo nirxandinê ye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localRecordMastered",
+      "source": "Mastered verse",
+      "translation": "Beyteke masterkirî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localParticipantState",
+      "source": "Participant recorded locally",
+      "translation": "Beşdar li herêmî hat tomarkirin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "Xal bêyî profîlek çalak nayên hesibandin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leader",
+      "source": "leading",
+      "translation": "pêşengî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noLocalProfile",
+      "source": "No profile on this device",
+      "translation": "Li ser vê cîhazê profîl tune ye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noAlias",
+      "source": "No alias yet",
+      "translation": "Hîn navekî din tune",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "Pêşveçûna her kesî li ser cîhaza wî/wê tê hilanîn. Li vir hûn tenê dibînin ka çi li ser vê cîhazê hatiye nivîsandin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.connectedCount",
+      "source": "{{connected}} of {{total}} online",
+      "translation": "{{connected}} ji {{total}} serhêl",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "Pêşbazî qediya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "translation": "Nirxandina FSRS qediya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.justNow",
+      "source": "just now",
+      "translation": "tenê niha",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeLabel",
+      "source": "Session type",
+      "translation": "Cureyê rûniştinê",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pts",
+      "source": "pts",
+      "translation": "xal",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetLabel",
+      "source": "Reset",
+      "translation": "Vegerandin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showScores",
+      "source": "Show detailed scores",
+      "translation": "Pûanên berfireh nîşan bide",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.upToDate",
+      "source": "Up to date",
+      "translation": "Biroj",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarOfflineTitle",
+      "source": "One device is enough",
+      "translation": "Yek amûr bes e",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityLevelUp",
+      "source": "reached a new level",
+      "translation": "gihîştiye astek nû",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addVerse",
+      "source": "Add a verse",
+      "translation": "Ayetekê lê zêde bike",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "Ev têgeh êdî di bingeha semantîk a herêmî de tune ye, an jî bingeh hîn nehatiye sazkirin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "Di bingehê de heye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.mastery",
+      "source": "Mastery",
+      "translation": "Serwerî",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noSuggestions",
+      "source": "No suggestion available",
+      "translation": "Pêşniyarek tune ye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTag",
+      "source": "Pick a tag",
+      "translation": "Etiketek hilbijêre",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.rootTag",
+      "source": "root tag",
+      "translation": "etîketa root",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "Formata pirtûk:beş:ayet, di hemû wergeran de yek e (yûhenna:3:16 = Yûhenna 3:16).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

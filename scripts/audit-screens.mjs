@@ -163,7 +163,7 @@ function auditScreen(file, overrideSource) {
     'A01',
     'Un seul h1, porté par la coquille',
     'BLOCKING',
-    shellTitle || hasH1,
+    /return\s+<Navigate\b[^>]*\breplace/.test(src) ? null : shellTitle || hasH1,
     shellTitle ? `titre porté par \`${shellUsed}\`` : hasH1 ? 'h1 local' : 'aucun titre rendu',
   );
 
@@ -346,12 +346,12 @@ function auditScreen(file, overrideSource) {
   // suffixe doit compter.
   const LOADING_FLAG = /\w*(?:[Ll]oading|[Ii]ndexing|[Pp]reparing|[Pp]robing|[Bb]usy)\s*(?:&&|\?)/;
   const hasSkeleton =
-    /<\w*Skeleton\b/.test(src) ||
+    /<\w*Skeleton\w*\b/.test(src) ||
     LOADING_FLAG.test(src) ||
     (/useState<[^>]*\|\s*null>/.test(src) && /'–'|"—"|\u2014/.test(src));
 
   const hasError =
-    /role="alert"|role="status"/.test(src) ||
+    /role="alert"|<LocalReadError\b/.test(src) || /\w*[Ff]ailed\s*&&\s*\(\s*<(?:EmptyState|p)\b/.test(src) || /\w*[Ss]tatus\s*===\s*'error'\s*\?\s*\(\s*<EmptyState\b/.test(src) ||
     // Lever une erreur, pas l'effacer : `setLoadError(null)` remet l'écran
     // au repos et ne dit rien à l'utilisateur.
     /set(Load|Sync)?Error\((?!null|undefined|''|"")/.test(src) ||
@@ -568,25 +568,24 @@ function selfTest() {
   // 1. Retirer le squelette de chargement des favoris.
   mutate(
     'suppression de l’état de chargement',
-    (src) => src.replace(/\{favoritesLoading \? \([\s\S]*?\) : favoritesFailed/, '{favorites.length === 0 ? null : favoritesFailed'),
+    (src) => src.replace(/<SkeletonLines[^>]*\/>/g, '<span />'),
     { id: 'E01b' },
   );
 
   // 2. Retirer l'état d'erreur.
   mutate(
     'suppression de l’état d’erreur',
-    (src) => src.replace(/role="alert"/g, 'role="presentation"').replace(/favoritesFailed \? \([\s\S]*?\) : /, ''),
+    (src) => src.replace(/<LocalReadError\b/g, '<HiddenReadState').replace(/role="alert"/g, 'role="presentation"'),
     { id: 'E01c' },
   );
 
-  // 3. Une erreur avalée par un `catch` vide, remplacée par une liste vide :
-  //    l'écran affiche alors « Aucun favori » et ment sur la panne.
+  // 3. A record-read failure rendered as an empty success list must be seen.
   mutate(
     'panne affichée comme une liste vide',
-    (src) =>
-      src
-        .replace(/role="alert"/g, 'role="presentation"')
-        .replace(/setFavoritesFailed\(true\)/, 'setFavorites([])'),
+    (src) => src.replace(/<LocalReadError\b/g, '<HiddenReadState')
+      .replace(/setFavoriteStatus\('error'\)/g, "setFavoriteStatus('ready')")
+      .replace(/setStatus\('error'\)/g, "setStatus('ready')")
+      .replace(/role="alert"/g, 'role="presentation"'),
     { id: 'E01c' },
   );
 

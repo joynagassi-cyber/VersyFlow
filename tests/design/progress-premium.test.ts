@@ -15,6 +15,7 @@ describe('Progression premium', () => {
     expect(screen).toContain('stats?.weeklyTrend.lastWeek ?? 0');
     expect(screen).toContain("t('progress.noComparison'");
     expect(screen).toContain('g1 tab-heading progress-heading');
-    expect(screen).toContain('g2 progress-stat');
+    expect(screen).toContain('<details');
+    expect(screen).toContain("t('editorial.detailedStats')");
   });
 });

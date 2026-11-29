@@ -31,10 +31,9 @@ import {
   Layers01Icon as Layers,
   PenLineIcon as PenLine,
   Target01Icon as Target,
-  ChevronRightIcon as ChevronRight,
-  BookOpen01Icon as BookOpen,
 } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/button';
 import { BibleReaderSkeleton } from '@/components/ui/ScreenSkeletons';
 import { useBibleData } from '@/hooks/useBibleData';
@@ -96,7 +95,9 @@ export default function MemorizationStartScreen() {
   const chapter = Number(params.get('chapter') ?? 0);
   const verseStart = Number(params.get('verseStart') ?? params.get('verse') ?? 0);
   const verseEnd = Number(params.get('verseEnd') ?? 0) || verseStart;
-  const hasCoordinates = Boolean(bookId) && chapter > 0 && verseStart > 0;
+  const hasCoordinates = Boolean(bookId) && Number.isInteger(chapter) && chapter > 0
+    && Number.isInteger(verseStart) && verseStart > 0
+    && Number.isInteger(verseEnd) && verseEnd >= verseStart;
 
   const requested = params.get('strategy') as ExerciseStrategy | null;
   const [selected, setSelected] = useState<ExerciseStrategy>(
@@ -105,30 +106,35 @@ export default function MemorizationStartScreen() {
   const [verseText, setVerseText] = useState<string>('');
   const [loading, setLoading] = useState(hasCoordinates);
 
-  const { getChapter, status } = useBibleData();
+  const { getChapter, status, reload } = useBibleData();
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
 
   // L'aperçu vient du texte réel de la traduction active. Rien n'est fabriqué :
   // si le chapitre est absent, l'aperçu disparaît et l'écran le dit.
   useEffect(() => {
     let cancelled = false;
+    setVerseText('');
+    setFailed(false);
     if (!hasCoordinates) {
       setLoading(false);
       return;
     }
     setLoading(true);
+    if (status === 'loading') return;
+    if (status !== 'ready') { setFailed(true); setLoading(false); return; }
     void getChapter(bookId, chapter)
       .then((data) => {
         if (cancelled) return;
-        const byNumber = new Map((data?.verses ?? []).map((v) => [v.number, v.text]));
-        const words: string[] = [];
-        for (let v = verseStart; v <= verseEnd; v += 1) {
-          const text = byNumber.get(v);
-          if (text) words.push(text.trim());
+        const verses = (data?.verses ?? []).filter((v) => v.number >= verseStart && v.number <= verseEnd);
+        if (verses.length !== verseEnd - verseStart + 1) {
+          setFailed(true);
+          return;
         }
-        setVerseText(words.join(' '));
+        setVerseText(verses.map((v) => v.text.trim()).join(' '));
       })
       .catch(() => {
-        if (!cancelled) setVerseText('');
+        if (!cancelled) setFailed(true);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -136,13 +142,14 @@ export default function MemorizationStartScreen() {
     return () => {
       cancelled = true;
     };
-  }, [bookId, chapter, verseStart, verseEnd, hasCoordinates, getChapter]);
+  }, [bookId, chapter, verseStart, verseEnd, hasCoordinates, getChapter, status, attempt]);
 
   const start = () => {
     if (!hasCoordinates) {
       navigate('/bible/explorer');
       return;
     }
+    if (loading || failed || !verseText) return;
     const qs = new URLSearchParams({
       strategy: selected,
       bookId,
@@ -165,70 +172,44 @@ export default function MemorizationStartScreen() {
         {loading && <BibleReaderSkeleton label={t('common.loading', 'Chargement du verset…')} />}
 
         {!loading && verseText && (
-          <div className="g2 p-5">
+          <div className="border-b border-border py-6">
             <p className="text-sm font-semibold text-primary">
               {bookId} {chapter}:{verseStart}
               {verseEnd !== verseStart ? `-${verseEnd}` : ''}
             </p>
-            <p className="mt-2 font-serif text-base leading-relaxed text-text-primary">
+            <p className="mt-4 max-w-prose font-serif text-xl leading-relaxed text-text-primary">
               {verseText}
             </p>
           </div>
         )}
 
-        {!loading && !verseText && (
-          <div className="g2 flex flex-col gap-3 p-5" role="status">
-            <p className="flex items-center gap-2 text-sm font-semibold text-text-primary">
-              <DuoIcon icon={BookOpen} size={20} className="text-primary" />
-              {t('memory.noVerseChosen', 'Aucun verset choisi')}
-            </p>
-            <p className="text-sm text-text-muted">
-              {t(
-                'memory.noVerseChosenHint',
-                status === 'unavailable' || status === 'error'
-                  ? 'Le texte de cette traduction n’est pas livré : les méthodes restent disponibles, le passage ne peut pas être affiché.'
-                  : 'Choisissez un verset dans la Bible : la méthode s’appliquera à son texte.',
-              )}
-            </p>
-          </div>
+        {!loading && failed && (
+          <EmptyState tone="inline" title={t('practice.passageUnavailable')} description={t('practice.passageUnavailableHint')} actionLabel={t('common.retry')} onAction={() => { reload(); setAttempt((value) => value + 1); }} />
+        )}
+        {!loading && !hasCoordinates && (
+          <p className="max-w-prose text-base leading-relaxed text-text-secondary">{t('memory.noVerseChosenHint', 'Choisissez un verset dans la Bible : la méthode s’appliquera à son texte.')}</p>
         )}
 
-        <div className="space-y-2" role="group" aria-label={t('memory.chooseMethod', 'Choisir une méthode')}>
+        <fieldset className="space-y-2">
+          <legend className="mb-4 font-serif text-xl">{t('memory.chooseMethod', 'Choisir une méthode')}</legend>
           {STRATEGIES.map((s) => {
             const active = selected === s.id;
             const Icon = ICONS[s.id] ?? Eye;
             return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setSelected(s.id)}
-                aria-pressed={active}
-                className={
-                  'flex w-full items-center gap-4 rounded-2xl border-2 p-4 text-start transition ' +
-                  (active
-                    ? 'border-primary bg-surface shadow-sm'
-                    : 'border-transparent bg-surface shadow-sm')
-                }
-              >
-                <span
-                  className={
-                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ' +
-                    (active ? 'bg-primary text-on-primary' : 'bg-surface-tint text-primary')
-                  }
-                >
-                  <DuoIcon icon={Icon} size={24} />
-                </span>
+              <label key={s.id} className="flex min-h-12 cursor-pointer items-center gap-4 border-b border-border py-4 text-start">
+                <input type="radio" name="memory-method" value={s.id} checked={active} onChange={() => setSelected(s.id)} className="h-5 w-5 shrink-0 accent-primary" />
+                <DuoIcon icon={Icon} size={20} className="shrink-0 text-text-secondary" />
                 <span className="min-w-0 flex-1">
                   <span className="card-title block">{t(s.key, s.id)}</span>
                   <span className="text-sm text-text-muted">{t(s.detail, s.id)}</span>
                 </span>
-                {active ? <DuoIcon icon={ChevronRight} size={20} className="directional text-primary" /> : null}
-              </button>
+              </label>
             );
           })}
-        </div>
+        </fieldset>
 
-        <Button variant="default" className="w-full" onClick={start}>
+        {hasCoordinates && (loading || failed) && <p id="method-blocked" className="text-sm text-text-secondary">{t('practice.startBlocked')}</p>}
+        <Button variant="default" className="min-h-12 w-full whitespace-normal" disabled={hasCoordinates && (loading || failed || !verseText)} aria-describedby={hasCoordinates && (loading || failed) ? 'method-blocked' : undefined} onClick={start}>
           {hasCoordinates
             ? t('memory.start', 'Commencer')
             : t('memory.chooseVerse', 'Choisir un verset')}

@@ -4,18 +4,21 @@
  */
 
 import { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth-store';
-import { clearOnboardingReady, saveOnboardingProgress } from '@/onboarding/progress';
+import { useOnboardingCompleted } from '@/hooks/useOnboardingCompleted';
+import { saveOnboardingProgress } from '@/onboarding/progress';
 import { IonPage } from '@ionic/react';
 
 export default function OnboardingLayout() {
+  const completed = useOnboardingCompleted();
   const { pathname } = useLocation();
   const userId = useAuthStore((s) => s.user?.userId);
   useEffect(() => {
-    if (!userId) return;
-    try { if (pathname !== '/onboarding/journey/success') clearOnboardingReady(userId); saveOnboardingProgress(userId, pathname); } catch { /* Continue without overwriting real data. */ }
-  }, [userId, pathname]);
+    if (!userId || completed) return;
+    try { saveOnboardingProgress(userId, pathname); } catch { /* Continue without overwriting real data. */ }
+  }, [userId, pathname, completed]);
+  if (completed) return <Navigate to="/tabs/home" replace />;
   return (
     <IonPage>
       <div className="app-canvas onboarding-experience flex h-full overflow-hidden bg-background">

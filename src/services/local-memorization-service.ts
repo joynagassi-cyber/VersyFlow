@@ -14,15 +14,17 @@
  */
 
 import { MemorizationService } from '@/domains/memorization/service';
-import {
-  fsrsRatingToString,
-} from '@/domains/memorization/entities';
+import { fsrsRatingToString } from '@/domains/memorization/entities';
 import type {
   MemorizationRecord,
   ReviewLogEntry,
   WordPerformance,
 } from '@/domains/memorization/entities';
-import type { IFsrsEngine, Rating as FsrsRating, FsrsState } from '@/domains/fsrs';
+import type {
+  IFsrsEngine,
+  Rating as FsrsRating,
+  FsrsState,
+} from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
 import {
   getMemorizationRepository,
@@ -44,8 +46,10 @@ import type { WordPerformanceSnapshot } from '@/domains/memorization/entities';
  * we conservatively map "no data" to a neutral snapshot so the log row
  * is well-formed and the JSON column is valid.
  */
-function toWordPerformanceSnapshot(w: WordPerformance): WordPerformanceSnapshot {
-  const total = (w.totalAttempts ?? 0) || (w.correctRecalls + w.failedRecalls);
+function toWordPerformanceSnapshot(
+  w: WordPerformance,
+): WordPerformanceSnapshot {
+  const total = (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
   const recalled = w.failedRecalls === 0 && total > 0;
   return {
     wordIndex: w.wordIndex,
@@ -64,7 +68,10 @@ function toWordPerformanceSnapshot(w: WordPerformance): WordPerformanceSnapshot 
  */
 export interface MemorizationRepoLike {
   getById(userId: string, recordId: string): Promise<MemorizationRecord | null>;
-  listDueByUser(userId: string, beforeMs?: number): Promise<MemorizationRecord[]>;
+  listDueByUser(
+    userId: string,
+    beforeMs?: number,
+  ): Promise<MemorizationRecord[]>;
   listByUser(userId: string): Promise<MemorizationRecord[]>;
   upsert(
     userId: string,
@@ -117,7 +124,9 @@ export class LocalMemorizationService extends MemorizationService {
   private async ownerOrThrow(): Promise<string> {
     const id = await this.userIdProvider();
     if (!id) {
-      throw new Error('[LocalMemorizationService] no authenticated user; cannot persist review');
+      throw new Error(
+        '[LocalMemorizationService] no authenticated user; cannot persist review',
+      );
     }
     return id;
   }
@@ -159,16 +168,19 @@ export class LocalMemorizationService extends MemorizationService {
    * service's own profile id keeps the record shape stable for callers
    * and matches what the write path (`saveMemorizedRecord`) stores.
    */
-  private normalizeRecord(
-    record: MemorizationRecord,
-  ): MemorizationRecord {
-    if (record.learnerProfileId !== undefined && record.learnerProfileId !== '') {
+  private normalizeRecord(record: MemorizationRecord): MemorizationRecord {
+    if (
+      record.learnerProfileId !== undefined &&
+      record.learnerProfileId !== ''
+    ) {
       return record;
     }
     return { ...record, learnerProfileId: this.myProfileId };
   }
 
-  private normalizeRecords(records: MemorizationRecord[]): MemorizationRecord[] {
+  private normalizeRecords(
+    records: MemorizationRecord[],
+  ): MemorizationRecord[] {
     return records.map((r) => this.normalizeRecord(r));
   }
 
@@ -180,11 +192,26 @@ export class LocalMemorizationService extends MemorizationService {
   }
 
   /** All records for the current user (newest first), or [] when signed out. */
-  async getAllMemorized(profileId?: string): Promise<MemorizationRecord[]> {
+  async getAllMemorized(
+    profileId?: string,
+    expectedOwner?: string,
+  ): Promise<MemorizationRecord[]> {
+    void profileId;
+    const userId = await this.userIdProvider();
+    if (expectedOwner && userId !== expectedOwner)
+      throw new Error('Backup account changed');
+    if (!userId) return [];
+    return this.normalizeRecords(await this.repo.listByUser(userId));
+  }
+
+  /** All persisted review events for the current account, not NoopStorage. */
+  override async getAllReviewLogs(
+    profileId?: string,
+  ): Promise<ReviewLogEntry[]> {
     void profileId;
     const userId = await this.userIdProvider();
     if (!userId) return [];
-    return this.normalizeRecords(await this.repo.listByUser(userId));
+    return getReviewLogRepository().listByUser(userId);
   }
 
   /** Review logs for a record, read from the review_logs collection. */
@@ -218,9 +245,12 @@ export class LocalMemorizationService extends MemorizationService {
   async saveMemorizedRecord(
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>,
     profileId?: string,
+    expectedOwner?: string,
   ): Promise<void> {
     void profileId;
     const userId = await this.ownerOrThrow();
+    if (expectedOwner && userId !== expectedOwner)
+      throw new Error('Backup account changed');
     const full: MemorizationRecord = {
       id: recordUuidOf(record),
       ...record,
@@ -286,7 +316,8 @@ export class LocalMemorizationService extends MemorizationService {
       memorizationRecordId: recordId,
       answeredAt: Date.now(),
       rating: fsrsRatingToString(rating),
-      actualInterval: actualInterval ?? existing.fsrsState?.lastInterval ?? null,
+      actualInterval:
+        actualInterval ?? existing.fsrsState?.lastInterval ?? null,
       predictedInterval: predictedInterval ?? 0,
       stabilityBefore: stabilityBefore ?? 0,
       stabilityAfter: newFsrsState.stability,

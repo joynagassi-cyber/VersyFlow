@@ -1,0 +1,29 @@
+[
+  {
+    "locale": "fr",
+    "width": 390,
+    "orphanIgnored": true,
+    "boundedProgress": true,
+    "readOnly": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "orphanIgnored": true,
+    "boundedProgress": true,
+    "readOnly": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "width": 320,
+    "orphanIgnored": true,
+    "boundedProgress": true,
+    "readOnly": true,
+    "errors": [],
+    "passed": true
+  }
+]

@@ -27,13 +27,21 @@ const css = readFileSync(join(process.cwd(), 'src/styles/globals.css'), 'utf8');
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, fallback?: string | { count: number }) =>
-      typeof fallback === 'string' ? fallback : fallback ? `${fallback.count} versets` : key,
+      typeof fallback === 'string'
+        ? fallback
+        : fallback
+          ? `${fallback.count} versets`
+          : key,
     i18n: { language: 'fr', resolvedLanguage: 'fr' },
   }),
 }));
-vi.mock('@/hooks/useSemanticTags', () => ({ useChapterSemanticTags: () => ({ tags: null, loading: false }) }));
+vi.mock('@/hooks/useSemanticTags', () => ({
+  useChapterSemanticTags: () => ({ tags: null, loading: false }),
+}));
 vi.mock('@/components/bible/VerseActionBar', () => ({
-  default: ({ verses }: { verses: number[] }) => <output data-testid="bar">{verses.join(',')}</output>,
+  default: ({ verses }: { verses: number[] }) => (
+    <output data-testid="bar">{verses.join(',')}</output>
+  ),
 }));
 
 import {
@@ -65,8 +73,12 @@ describe('magasin de surlignage', () => {
   });
 
   it('relit le format versionné et rabat une couleur inconnue sur l’accent', () => {
-    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"gold"}}')).toEqual({ 'gen:1:1': 'gold' });
-    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"turquoise"}}')).toEqual({
+    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"gold"}}')).toEqual(
+      { 'gen:1:1': 'gold' },
+    );
+    expect(
+      parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"turquoise"}}'),
+    ).toEqual({
       'gen:1:1': DEFAULT_HIGHLIGHT_COLOR,
     });
   });
@@ -96,10 +108,14 @@ describe('magasin de surlignage', () => {
 
 describe('référence d’une sélection multiple', () => {
   it('abrège une plage continue', () => {
-    expect(formatSelectionReference('Genèse', 1, [3, 4, 5])).toBe('Genèse 1:3-5');
+    expect(formatSelectionReference('Genèse', 1, [3, 4, 5])).toBe(
+      'Genèse 1:3-5',
+    );
   });
   it('énumère les versets disjoints sans déborder', () => {
-    expect(formatSelectionReference('Genèse', 1, [9, 3, 5])).toBe('Genèse 1:3.5.9');
+    expect(formatSelectionReference('Genèse', 1, [9, 3, 5])).toBe(
+      'Genèse 1:3.5.9',
+    );
   });
   it('garde la forme simple pour un seul verset', () => {
     expect(formatSelectionReference('Genèse', 1, [1])).toBe('Genèse 1:1');
@@ -144,7 +160,13 @@ async function renderReader() {
   await act(async () => {
     root.render(
       <MemoryRouter>
-        <ContinuousBibleReader index={index} initialBookId="gen" initialChapter={3} translationId="lsg" getChapter={getChapter} />
+        <ContinuousBibleReader
+          index={index}
+          initialBookId="gen"
+          initialChapter={3}
+          translationId="lsg"
+          getChapter={getChapter}
+        />
       </MemoryRouter>,
     );
   });
@@ -161,25 +183,32 @@ describe('sélection multiple à l’écran', () => {
     for (const verse of verses) {
       await act(async () => verse.click());
     }
-    expect(verses.every((v) => v.getAttribute('aria-pressed') === 'true')).toBe(true);
+    expect(verses.every((v) => v.getAttribute('aria-pressed') === 'true')).toBe(
+      true,
+    );
     // La barre reçoit la sélection entière, pas seulement le dernier appui.
-    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe('1,2,3,4');
+    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe(
+      '1,2,3,4',
+    );
 
     // Second appui sur le deuxième : il sort de la sélection, les autres restent.
     await act(async () => verses[1].click());
     expect(verses[1].getAttribute('aria-pressed')).toBe('false');
-    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe('1,3,4');
+    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe(
+      '1,3,4',
+    );
 
     await act(async () => root.unmount());
     host.remove();
   });
 
-  it('le numéral de chapitre est rendu une fois, en marge du texte', async () => {
+  it('le chapitre reste dans l’en-tête, sans lettrine dans le texte', async () => {
     const { host, root } = await renderReader();
-    const numeral = host.querySelector('.chapter-numeral');
+    const numeral = host.querySelector('.chapter-number');
     expect(numeral?.textContent).toBe('3');
     // Les numéros de versets restent des exposants dans le flux.
-    expect(host.querySelectorAll('.verse-flow-number')).toHaveLength(3);
+    expect(host.querySelectorAll('.verse-flow-number')).toHaveLength(4);
+    expect(host.querySelector('.chapter-numeral')).toBeNull();
     await act(async () => root.unmount());
     host.remove();
   });
@@ -203,19 +232,21 @@ describe('contrat visuel — ce que le CSS doit garantir', () => {
   });
 
   it('le surlignage suit la couleur choisie via data-hl, jamais une constante', () => {
-    const body = rule('.manuscript-verse[data-hl] {');
+    const body = rule('.manuscript-verse[data-hl] .verse-highlight-text {');
     expect(body).toContain('var(--hl)');
     expect(body).not.toMatch(/--color-primary|#e6067a/);
-    // Un lavis, pas un bloc : la bande colorée n'occupe qu'une fraction de la
-    // hauteur de ligne.
-    expect(body).toMatch(/transparent 0 58%/);
+    // Full-height glyph wash, not the old stripe crossing the lower letters.
+    expect(body).toContain('background-color: color-mix');
+    expect(body).not.toContain('linear-gradient');
     expect(body).toContain('box-decoration-break: clone');
   });
 
   it('les cinq pastilles sont déclarées une seule fois, l’accent en tête', () => {
     expect(css).toContain("[data-hl='accent'] { --hl: var(--acc); }");
     for (const id of ['gold', 'leaf', 'sky', 'violet']) {
-      expect(css, `pastille manquante : ${id}`).toContain(`[data-hl='${id}'] { --hl: var(--hl-${id}); }`);
+      expect(css, `pastille manquante : ${id}`).toContain(
+        `[data-hl='${id}'] { --hl: var(--hl-${id}); }`,
+      );
     }
   });
 

@@ -1,0 +1,981 @@
+{
+  "locale": "ha",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moved",
+      "source": "Order saved",
+      "translation": "An adana oda",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.bottomBar",
+      "source": "Bottom bar",
+      "translation": "Sandunan ƙasa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.removePage",
+      "source": "Remove {{page}} from shortcuts",
+      "translation": "Cire {{page}} daga gajerun hanyoyi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.addPage",
+      "source": "Add {{page}} to shortcuts",
+      "translation": "Ƙara {{page}} zuwa gajerun hanyoyi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.contextHelp",
+      "source": "These screens are listed here but open from their parent page: their content requires a selection or an ongoing session.",
+      "translation": "An jera waɗannan allon a nan amma suna buɗewa daga shafin iyaye: abubuwan da ke ciki suna buƙatar zaɓi ko zaman ci gaba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination23",
+      "source": "Challenges",
+      "translation": "Kalubale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination53",
+      "source": "Written recall",
+      "translation": "Tunatarwa da aka rubuta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.mission",
+      "source": "Keep Scripture in memory",
+      "translation": "Ka tuna da Littafi Mai Tsarki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "Ana adana bayananka, bayanan martaba da ayyukanka a cikin wannan manhaja. Ba a samun daidaitawa daga nesa. Fitar da madadin kafin canza na'urori.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_word",
+      "source": "Word by word",
+      "translation": "Kalma bayan kalma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardFront",
+      "source": "Front · Recall the text",
+      "translation": "Gaba · Tuna da rubutun",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.appearanceTitle",
+      "source": "Your reading space",
+      "translation": "Wurin karatu naka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewedToday_one",
+      "source": "{{count, worldInteger}} verse reviewed today",
+      "translation": "An yi bitar ayar {{count, worldInteger}} a yau",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendarHint",
+      "source": "One dot = one member with recorded activity. Local data.",
+      "translation": "Digo ɗaya = memba ɗaya tare da ayyukan da aka yi rikodin. Bayanan gida.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activityHint",
+      "source": "Challenges and reactions are recorded on this device.",
+      "translation": "An rubuta ƙalubale da martani a kan wannan na'urar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.activity_challenge-started",
+      "source": "started the challenge",
+      "translation": "fara ƙalubalen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.hideLast",
+      "source": "Hide the last part",
+      "translation": "Ɓoye ɓangaren ƙarshe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealedHint",
+      "source": "The entire passage is now visible. This indicates a complete reading, not a measure of memorization.",
+      "translation": "Yanzu an ga dukkan nassin. Wannan yana nuna cikakken karatu, ba ma'aunin haddacewa ba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chooseVerse",
+      "source": "Choose a verse",
+      "translation": "Zaɓi aya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.loadError",
+      "source": "Your passages are unavailable",
+      "translation": "Ba a samun hanyoyinka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.journeyOverview",
+      "source": "Your journey",
+      "translation": "Tafiyarku",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.summaryReadError",
+      "source": "Statistics could not be read. Try again to view your journey.",
+      "translation": "Ba za a iya karanta ƙididdiga ba. Gwada sake don ganin tafiyarku.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languagePages",
+      "source": "Language pages",
+      "translation": "Shafukan harshe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.nextPage",
+      "source": "Next",
+      "translation": "Na gaba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.page",
+      "source": "Page {{current}} of {{total}}",
+      "translation": "Shafi na {{current}} na {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.returning",
+      "source": "I already have a space · Sign in",
+      "translation": "Ina da sarari · Shiga",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleHint",
+      "source": "Begin with a translation whose text is available on this device.",
+      "translation": "Fara da fassarar da rubutunta yake samuwa a wannan na'urar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.availableBibles",
+      "source": "Ready to read",
+      "translation": "A shirye don karatu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.expandCollapse",
+      "source": "Expand / collapse",
+      "translation": "Faɗaɗa / Rushewa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Title",
+      "source": "Backed by research",
+      "translation": "Bincike ya goyi bayansa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Desc",
+      "source": "Built on advanced cognitive research (Free Spaced Repetition Scheduler).",
+      "translation": "An gina shi akan bincike mai zurfi na fahimi (Mai tsara maimaitawa kyauta).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.noMemorizedYet",
+      "source": "No memorized verse yet",
+      "translation": "Babu wata aya da aka haddace tukuna",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.streakKeepGoing",
+      "source": "keep going at your own pace",
+      "translation": "ci gaba da tafiya bisa ga saurinka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseNumbers",
+      "source": "Verse numbers",
+      "translation": "Lambobin aya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.translationNotShipped",
+      "source": "This translation is not bundled with the app.",
+      "translation": "Ba a haɗa wannan fassarar da manhajar ba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.readingMode",
+      "source": "Chapter navigation",
+      "translation": "Kewaya babi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.noFlashcardsHint",
+      "source": "Cards fill up with the verses you memorise on this device.",
+      "translation": "Katuna suna cike da ayoyin da ka haddace a wannan na'urar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.cardsUnavailable",
+      "source": "Cards unavailable right now",
+      "translation": "Katunan ba su samuwa a yanzu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.sanctuary",
+      "source": "Treasures, Wax Seal & Arcade",
+      "translation": "Taskoki, Hatimin Kakin Shanu & Gidan Wasan Kwaikwayo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.illustrated",
+      "source": "Illustrated Worlds & 3D Paper",
+      "translation": "Duniyar Zane & Takarda ta 3D",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.size",
+      "source": "Size",
+      "translation": "Girman",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineHeight",
+      "source": "Line height",
+      "translation": "Tsawon layi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.source-serif-4",
+      "source": "Source Serif 4",
+      "translation": "Tushen Serif 4",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langCount",
+      "source": "{{count}} language",
+      "translation": "Harshen {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationDetail",
+      "source": "Details",
+      "translation": "Cikakkun bayanai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataSection",
+      "source": "Data & Sync",
+      "translation": "Bayanai & Daidaita",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationHint",
+      "source": "Choose which pages are visible in the bottom navigation bar. Hiding a page does not remove its feature.",
+      "translation": "Zaɓi waɗanne shafuka ne ake iya gani a cikin sandar kewayawa ta ƙasa. Ɓoye shafi ba ya cire fasalinsa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationBottomBar",
+      "source": "Bottom bar",
+      "translation": "Sandunan ƙasa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.testNotification",
+      "source": "Test a local notification",
+      "translation": "Gwada sanarwar gida",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.highlight",
+      "source": "Highlight",
+      "translation": "Haskakawa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notInBuild",
+      "source": "Not included",
+      "translation": "Ba a haɗa ba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "Ana shirya bincike…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.retry",
+      "source": "Try again",
+      "translation": "Gwada kuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.harmonizedCover",
+      "source": "Local harmonized cover",
+      "translation": "Murfin da ya dace na gida",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.ready",
+      "source": "You're identified",
+      "translation": "An gano ka",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "mastery.noneYet",
+      "source": "No verse worked on yet",
+      "translation": "Babu wata aya da ta yi aiki a kai tukuna",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodIncremental",
+      "source": "Incremental reveal",
+      "translation": "Ƙarin bayyanawa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodRecall",
+      "source": "Active recall",
+      "translation": "Tunawa mai aiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "Zaɓi aya a cikin Littafi Mai Tsarki: hanyar za ta shafi rubutunta.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.legacyNotice",
+      "source": "Last known review ({{count}} total) — earlier sessions are not reconstructed.",
+      "translation": "Sharhin da aka sani na ƙarshe (jimlar {{count}}) — ba a sake gina zaman da suka gabata ba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.family",
+      "source": "Family",
+      "translation": "Iyali",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.versions",
+      "source": "Versions",
+      "translation": "Sigogi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.collectionSaveError",
+      "source": "The collection could not be saved. Your name is still here: try again.",
+      "translation": "Ba za a iya adana tarin ba. Sunanka yana nan har yanzu: gwada kuma.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeLabel",
+      "source": "WELCOME HOME",
+      "translation": "MARABA DA GIDA",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleTitle",
+      "source": "The Bible, close at hand",
+      "translation": "Littafi Mai Tsarki, kusa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.reviewDesc",
+      "source": "Spaced repetition and FSRS adapt reviews to your progress.",
+      "translation": "Maimaitawar lokaci da FSRS suna daidaita bita zuwa ga ci gaban ku.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressTitle",
+      "source": "Every step matters",
+      "translation": "Kowane mataki yana da muhimmanci",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.successDesc",
+      "source": "Your space is ready. The next part of your journey starts now.",
+      "translation": "Wurinka ya shirya. Sashe na gaba na tafiyarka zai fara yanzu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.title",
+      "source": "Something went wrong",
+      "translation": "Wani abu ya faru ba daidai ba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.retry",
+      "source": "Try again",
+      "translation": "Gwada kuma",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryBaseline",
+      "source": "No review since the first known point",
+      "translation": "Babu wani bita tun lokacin da aka san wurin farko",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksTitle",
+      "source": "Most practised books",
+      "translation": "Littattafan da aka fi amfani da su",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "−{{count}} idan aka kwatanta da jiya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreakRing",
+      "source": "of 30 d",
+      "translation": "na kwanaki 30",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "translation": "Sharhin {{total}} a cikin jimilla, mafi yawan ƙwayoyin halitta a {{max}}.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.peakDay",
+      "source": "single-day record",
+      "translation": "rikodin kwana ɗaya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "Daidaiton koyo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeStarted",
+      "source": "Fictional challenge in progress",
+      "translation": "Ana ci gaba da ƙalubalantar almara",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyStartChallenge",
+      "source": "Start fictional challenge",
+      "translation": "Fara ƙalubalen almara",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.notice",
+      "source": "Sample data for this screen only. Your real data is not changed.",
+      "translation": "Samfurin bayanai na wannan allon kawai. Ba a canza ainihin bayananka ba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.isolationUnavailable",
+      "source": "Storage isolation is unavailable; the demo must not start.",
+      "translation": "Babu keɓancewa a ajiya; bai kamata a fara gwajin ba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statVerses",
+      "source": "Fictional verses",
+      "translation": "Ayoyin almara",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.lifetime",
+      "source": "Demo data stays in this browser until “Reset demo” or until you clear storage.",
+      "translation": "Bayanan gwaji suna ci gaba da kasancewa a cikin wannan burauzar har sai \"Sake saita demo\" ko har sai kun share ajiya.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.review",
+      "source": "Active recall",
+      "translation": "Tunawa mai aiki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorization",
+      "source": "Bible memorization",
+      "translation": "Haddace Littafi Mai Tsarki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.days",
+      "source": "Days",
+      "translation": "Kwanaki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.createdCount",
+      "source": "{{count}} added",
+      "translation": "An ƙara {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.historyTitle",
+      "source": "Recent history",
+      "translation": "Tarihin baya-bayan nan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewBackground",
+      "source": "The background shows through the card.",
+      "translation": "Bayanan baya suna bayyana ta cikin katin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.fontLoadError",
+      "source": "Some fonts are unavailable; a fallback font is shown.",
+      "translation": "Wasu fonts ba su samuwa; an nuna font na fallback.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentHint",
+      "source": "One accent for buttons, active items, progress, switches and the veil.",
+      "translation": "Lakabi ɗaya don maɓallai, abubuwan aiki, ci gaba, maɓallan da mayafin.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageAccentHint",
+      "source": "Choose an image to extract its accent; otherwise the theme accent remains active.",
+      "translation": "Zaɓi hoto don cire lafazinsa; in ba haka ba lafazin jigo zai ci gaba da aiki.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_evenements",
+      "source": "Events",
+      "translation": "Abubuwan da suka faru",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-bon-berger",
+      "source": "The Good Shepherd",
+      "translation": "Makiyayi Mai Kyau",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.backupHint",
+      "source": "Export or import",
+      "translation": "Fitarwa ko shigo da kaya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabNotStarted",
+      "source": "Not started",
+      "translation": "Ba a fara ba",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsPartial",
+      "source": "Partial total: only challenges are available. Memorization records are loading or could not be read.",
+      "translation": "Jimillar jimilla: ƙalubale ne kawai ake da su. Ana loda bayanan haddacewa ko kuma ba za a iya karantawa ba.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionLabel",
+      "source": "On this device",
+      "translation": "A kan wannan na'urar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconUsers",
+      "source": "Family",
+      "translation": "Iyali",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconFire",
+      "source": "Flame",
+      "translation": "Wuta",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFeed",
+      "source": "Family feed",
+      "translation": "Ciyarwar iyali",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.entriesCount",
+      "source": "{{count}} entrie(s)",
+      "translation": "Shigarwar {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.emptyHistoryTitle",
+      "source": "No scored challenge yet",
+      "translation": "Babu ƙalubalen da aka ci tukuna",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.youMemorizeAs",
+      "source": "You are memorising as",
+      "translation": "Kana haddacewa kamar",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.whoMemorizes",
+      "source": "Who is memorising?",
+      "translation": "Wa ke haddacewa?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notYetReviewed",
+      "source": "Not reviewed yet",
+      "translation": "Ba a sake duba shi ba tukuna",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeKind",
+      "source": "Challenge type",
+      "translation": "Nau'in ƙalubale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySection",
+      "source": "Family",
+      "translation": "Iyali",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.fromChallenges",
+      "source": "Challenges",
+      "translation": "Kalubale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderSource",
+      "source": "Local leaderboard: it adds up challenge points for this family on this device. Members’ reviews are not yet compared across devices.",
+      "translation": "Allon jagora na gida: yana ƙara ƙalubale ga wannan iyali akan wannan na'urar. Ba a kwatanta ra'ayoyin membobi a cikin na'urori ba tukuna.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaderboardTitle",
+      "source": "Leaderboard",
+      "translation": "Allon Jagora",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.live",
+      "source": "Live",
+      "translation": "Kai tsaye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.minutesAgo",
+      "source": "{{count}} min ago",
+      "translation": "{{count}} min da suka wuce",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeMasking",
+      "source": "Masking",
+      "translation": "Rufe fuska",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myCard",
+      "source": "My card",
+      "translation": "Katina na",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallenges",
+      "source": "No challenge in this tab",
+      "translation": "Babu ƙalubale a cikin wannan shafin",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengesDesc",
+      "source": "Create a challenge and track the progress saved on this device.",
+      "translation": "Ƙirƙiri ƙalubale kuma ku bi diddigin ci gaban da aka adana akan wannan na'urar.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notKnown",
+      "source": "Missed it",
+      "translation": "Na rasa shi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.onlineReady",
+      "source": "Online · ready",
+      "translation": "A yanar gizo · a shirye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.recentHistory",
+      "source": "Recent history",
+      "translation": "Tarihin baya-bayan nan",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.saveProfile",
+      "source": "Save",
+      "translation": "Ajiye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showAliases",
+      "source": "Show aliases",
+      "translation": "Nuna sunayen laƙabi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOnline",
+      "source": "Online · ready",
+      "translation": "A yanar gizo · a shirye",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncNow",
+      "source": "Sync now",
+      "translation": "Daidaita yanzu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadge",
+      "source": "Team badge",
+      "translation": "Alamar ƙungiya",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tieNote",
+      "source": "Tie broken by consistency: {{name}} leads.",
+      "translation": "An karya ƙulla ta hanyar daidaito: {{name}} jagorori.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.you",
+      "source": "you",
+      "translation": "kai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceTitle",
+      "source": "Everyone at their own pace",
+      "translation": "Kowa a yadda yake",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankTitle",
+      "source": "Leaderboard and challenges",
+      "translation": "Jagoranci da ƙalubale",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankBody",
+      "source": "Keep each other motivated.",
+      "translation": "Ku ci gaba da ƙarfafa juna.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityStarted",
+      "source": "started the challenge",
+      "translation": "fara ƙalubalen",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.baseConceptsTitle",
+      "source": "Concepts from the base",
+      "translation": "Ra'ayoyi daga tushe",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "Ana karanta itace daga alamar: buɗe \"Tags dina\".",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestionsSub",
+      "source": "Next branches to explore",
+      "translation": "Reshe na gaba da za a bincika",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.treeNotGraph",
+      "source": "Rendered as readable branches rather than a free canvas: the repository does not embed React Flow, and a hierarchy is easier to read with a keyboard and a screen reader.",
+      "translation": "An fassara shi a matsayin rassan da za a iya karantawa maimakon zane kyauta: ma'ajiyar ba ta saka React Flow ba, kuma tsarin tsari yana da sauƙin karantawa tare da madannai da mai karanta allo.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.tabLabel",
+      "source": "Grouping",
+      "translation": "Rukunin rukuni",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.delete",
+      "source": "Delete the note",
+      "translation": "Share bayanin kula",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.noDates",
+      "source": "The creation date is not stored in the current format: it will appear once notes have their own entity. No date is shown meanwhile.",
+      "translation": "Ba a adana ranar ƙirƙirar ba a tsarin da ake amfani da shi a yanzu: zai bayyana da zarar bayanan sun sami nasu abin. Babu wata ranar da aka nuna a halin yanzu.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.addFromBible",
+      "source": "Add a note from the Bible",
+      "translation": "Ƙara bayanin kula daga Littafi Mai Tsarki",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

@@ -1,35 +1,19 @@
-/**
- * ManuscriptView — rendu « manuscrit » d'un chapitre.
- *
- * Un seul bloc de texte serif continu, pas une carte par verset. Chaque verset
- * garde son numéro en exposant, sauf le premier : la lettrine porte le numéro
- * de chapitre, et afficher « 1 » juste après elle donnerait deux nombres
- * concurrents au même endroit.
- *
- * TROIS RÈGLES D'ÉTAT, ET AUCUNE AUTRE
- * ------------------------------------
- * 1. Survol d'une pastille → rien. Rien ne doit dépendre du survol pour être
- *    compris : sur mobile il n'existe pas.
- * 2. **Sélection** → un soulignement fin pointillé, et rien d'autre. Pas de
- *    fond (il entrait en collision avec le surlignage), pas de gras, pas de
- *    changement de couleur du texte. Une simple pression sélectionne, une
- *    seconde désélectionne.
- * 3. **Surlignage** → un lavis léger et fin, qui court sous le texte entier,
- *    espaces compris. La teinte vient de la pastille choisie, pas d'une
- *    constante : le premier choix est la couleur d'accent active.
- *
- * La différence entre les deux se lit donc sans couleur : un trait sous le
- * texte pour « je suis en train de choisir », un lavis derrière le texte pour
- * « c'est décidé ». Lisible en niveaux de gris, et pour un daltonien.
- */
+/** Scripture as an open editorial page. Chapter heading and subtle verse
+ * references stay separate from selection/highlights, which keep their
+ * existing keyboard and persistence contracts. */
 
 import { useMemo } from 'react';
+import { useScriptTextFonts } from '@/hooks/useScriptTextFonts';
+import { DEFAULT_BIBLE_TRANSLATIONS } from '@/domains/bible/registry';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
-import { formatChapterCount } from '@/lib/chapter-count';
+import { BibleChapterHeading } from './BibleChapterHeading';
 import type { BibleVerseData } from '@/domains/bible/repository-local';
 import type { ChapterSemanticTags } from '@/hooks/useSemanticTags';
-import { useHighlightStore, type HighlightState } from '@/store/highlight-store';
+import {
+  useHighlightStore,
+  type HighlightState,
+} from '@/store/highlight-store';
 import VerseSemanticTags from '@/components/semantic/VerseSemanticTags';
 import { useAppearanceStore } from '@/store/appearance-store';
 
@@ -37,12 +21,16 @@ interface ManuscriptViewProps {
   bookId: string;
   bookName?: string;
   translationId?: string;
+  /** Actual corpus language, independent of UI; useful for imported Han texts. */
+  textLanguage?: string;
   chapter: number;
   verses: BibleVerseData[];
   /** Chapter semantic tags (verse → concepts), already locale-resolved. */
   tags?: ChapterSemanticTags | null;
   /** Versets sélectionnés (multi-sélection : appui = ajoute, second appui = retire). */
   selectedVerses: number[];
+  arrivalVerse?: number | null;
+  isArrivalChapter?: boolean;
   onToggleVerse: (verse: number) => void;
   /** Show per-verse concept chips in-flow for the selected verse (default true). */
   showSemanticTags?: boolean;
@@ -54,18 +42,25 @@ export function ManuscriptView({
   bookId,
   bookName,
   translationId,
+  textLanguage,
   chapter,
   verses,
   tags,
   selectedVerses,
+  arrivalVerse,
+  isArrivalChapter = false,
   onToggleVerse,
   showSemanticTags = true,
   embedded = false,
   showBookTitle = true,
 }: ManuscriptViewProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const verseLayout = useAppearanceStore((s) => s.bibleVerseLayout);
   const showVerseNumbers = useAppearanceStore((s) => s.showVerseNumbers);
+  const textFontStyle = useScriptTextFonts(
+    verses.map(verse => verse.text).join(' '),
+    textLanguage ?? DEFAULT_BIBLE_TRANSLATIONS.find(item => item.id === translationId)?.language,
+  );
 
   const tagsByVerse = useMemo(
     () => new Map((tags?.entries ?? []).map((e) => [e.verse, e.concepts])),
@@ -76,10 +71,13 @@ export function ManuscriptView({
   // toucher. En montrer une ligne par verset rendrait la sélection multiple
   // illisible.
   const focusVerse = selectedVerses.length === 1 ? selectedVerses[0] : null;
-  const selectedConcepts = focusVerse != null ? tagsByVerse.get(focusVerse) ?? [] : [];
-  const selectedIsUser = focusVerse != null
-    ? (tags?.entries.find((e) => e.verse === focusVerse)?.source ?? null) === 'user'
-    : false;
+  const selectedConcepts =
+    focusVerse != null ? (tagsByVerse.get(focusVerse) ?? []) : [];
+  const selectedIsUser =
+    focusVerse != null
+      ? (tags?.entries.find((e) => e.verse === focusVerse)?.source ?? null) ===
+        'user'
+      : false;
 
   const marks = useHighlightStore((s: HighlightState) => s.marks);
   const selectedSet = useMemo(() => new Set(selectedVerses), [selectedVerses]);
@@ -87,44 +85,39 @@ export function ManuscriptView({
   if (verses.length === 0) {
     return (
       <p className="px-1 py-6 text-sm italic text-text-muted">
-        {t('errors.verseNotFound', 'Verset non disponible dans cette traduction')}
+        {t(
+          'errors.verseNotFound',
+          'Verset non disponible dans cette traduction',
+        )}
       </p>
     );
   }
 
   return (
     <div className="mx-auto w-full">
-      {/* Continuous manuscript text — .bible-card gets the premium
-         translucent/blur surface over the image theme (globals.css). */}
-      <article className={cn(embedded ? 'reading-chapter' : 'bible-card reading-card mx-auto')}>
-        {/* Le numéro de chapitre n'apparaît plus ici : il est déjà le grand
-            numéral posé en marge du texte. L'ancienne en-tête l'écrivait une
-            seconde fois (« Chapitre 3 »), juste au-dessus du « 3 » — deux
-            nombres concurrents pour une seule information. */}
-        <div
-          className={embedded ? 'reading-chapter-heading' : 'reading-card-heading'}
-          // Un chapitre de continuation n'a pas de titre : il n'a donc pas
-          // besoin du filet qui sépare une ouverture de ce qui précède.
-          data-continuation={embedded && !showBookTitle ? 'true' : undefined}
+      <article
+        data-arrival-target={isArrivalChapter ? 'true' : undefined}
+        data-reader-book={bookId}
+        data-reader-chapter={chapter}
+        className={cn(
+          'reading-chapter mx-auto w-full max-w-prose py-8 md:py-12',
+          embedded && 'border-b border-border',
+        )}
+      >
+        <BibleChapterHeading
+          bookName={bookName}
+          chapter={chapter}
+          translation={translationId}
+          showBookTitle={showBookTitle}
+        />
+        <p
+          dir="auto"
+          style={textFontStyle}
+          className={cn(
+            'verse-flow !mt-0 !max-w-full !text-start text-text-primary',
+            verseLayout === 'blocks' && 'verse-flow-blocks',
+          )}
         >
-          <div className="reading-meta">
-            {/* Le nom du livre n'apparaît qu'une fois : dans le titre quand il
-                y en a un, dans la ligne de métadonnées sinon. Il figurait dans
-                les deux, à deux lignes d'écart. */}
-            {bookName && !showBookTitle && <span>{bookName}</span>}
-            {translationId && <span className="reading-translation">{translationId.toUpperCase()}</span>}
-          </div>
-          {bookName && showBookTitle && <h2>{bookName}</h2>}
-          <p>{formatChapterCount(t('bible.verseCount', { count: verses.length }), verses.length, i18n.resolvedLanguage || i18n.language)}</p>
-        </div>
-
-        <p className={cn('verse-flow mt-6 text-text-primary', verseLayout === 'blocks' && 'verse-flow-blocks')}>
-          {/* Numéro de chapitre en grand, dans la marge du texte. Il ne se mêle
-              pas à la première ligne : la lettrine flottante décalait le
-              premier verset de deux lignes à chaque chapitre. */}
-          <span className="chapter-numeral" aria-label={`${t('bible.chapter', 'Chapitre')} ${chapter}`}>
-            {chapter}
-          </span>
           {verses.map((verse, i) => {
             const isSelected = selectedSet.has(verse.number);
             const markColor = marks[`${bookId}:${chapter}:${verse.number}`];
@@ -133,45 +126,68 @@ export function ManuscriptView({
                 key={verse.number}
                 className={cn(
                   'manuscript-verse',
+                  arrivalVerse === verse.number &&
+                    '!bg-primary/10 underline decoration-primary/40 decoration-2 underline-offset-4',
                   isSelected && 'is-selected',
                   markColor != null && 'is-highlighted',
-                  i > 0 && verseLayout === 'flow' && 'ms-2',
+                  i > 0 && verseLayout === 'flow' && 'ms-1',
                 )}
                 // La couleur du lavis est lue par le CSS via cet attribut :
                 // aucune teinte n'est écrite en JavaScript.
                 data-hl={markColor ?? undefined}
+                data-verse={verse.number}
+                data-arrival={
+                  arrivalVerse === verse.number ? 'true' : undefined
+                }
                 role="button"
                 tabIndex={0}
                 aria-pressed={isSelected}
                 aria-label={`${t('bible.selectVerseAria', { n: verse.number, defaultValue: `Sélectionner le verset ${verse.number}` })} : ${verse.text ?? ''}`}
                 onClick={() => onToggleVerse(verse.number)}
                 onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onToggleVerse(verse.number); }
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onToggleVerse(verse.number);
+                  }
                 }}
               >
-                {showVerseNumbers && verse.number !== 1 && (
-                  <sup className="verse-flow-number" aria-hidden="true">{verse.number}</sup>
-                )}
-                {verse.text ? verse.text : (
+                {verse.text ? (
+                  <>
+                    {showVerseNumbers && (
+                      <sup
+                        className="verse-flow-number !font-sans !font-normal !text-text-secondary"
+                        aria-hidden="true"
+                      >
+                        {verse.number}
+                      </sup>
+                    )}
+                    <span className="verse-highlight-text">{verse.text}</span>
+                  </>
+                ) : (
                   <em className="text-sm text-text-muted not-italic">
                     {t('bible.emptyVerse', 'Verset vide dans cette traduction')}
                   </em>
-                )}
-                {' '}
+                )}{' '}
               </span>
             );
           })}
         </p>
 
         {/* Semantic concepts for the selected verse, in-flow */}
-        {showSemanticTags && focusVerse != null && selectedConcepts.length > 0 && (
-          <div className="mt-5 border-t border-[color:var(--color-divider)] pt-4">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-text-muted">
-              {t('semantic.concepts', 'Concepts')} · {t('bible.verse', 'Verset')} {focusVerse}
-            </p>
-            <VerseSemanticTags concepts={selectedConcepts} userSource={selectedIsUser} />
-          </div>
-        )}
+        {showSemanticTags &&
+          focusVerse != null &&
+          selectedConcepts.length > 0 && (
+            <div className="mt-5 border-t border-[color:var(--color-divider)] pt-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-text-muted">
+                {t('semantic.concepts', 'Concepts')} ·{' '}
+                {t('bible.verse', 'Verset')} {focusVerse}
+              </p>
+              <VerseSemanticTags
+                concepts={selectedConcepts}
+                userSource={selectedIsUser}
+              />
+            </div>
+          )}
       </article>
     </div>
   );

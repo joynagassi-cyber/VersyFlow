@@ -1,0 +1,1044 @@
+{
+  "locale": "my",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moveBefore",
+      "source": "Choose the row to insert this page before.",
+      "translation": "ဤစာမျက်နှာကို ထည့်သွင်းရန် အတန်းကို ရွေးချယ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.navEnabled",
+      "source": "Your shortcuts, in order",
+      "translation": "သင့်ရဲ့ အတိုကောက်တွေ၊ အစီအစဉ်အတိုင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverFileError",
+      "source": "Choose a JPEG, PNG or WebP image smaller than 8 MB.",
+      "translation": "8 MB အောက်ငယ်သော JPEG၊ PNG သို့မဟုတ် WebP ပုံကို ရွေးချယ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "Wikimedia Commons အများသုံးရှာဖွေမှု၊ အကောင့် သို့မဟုတ် သော့ မလိုအပ်ပါ။ သင့်ရှာဖွေမှုစကားလုံးများကို Wikimedia သို့ပေးပို့သည်။ ပုံတစ်ပုံကို ရွေးချယ်ခြင်းဖြင့် ၎င်းတို့၏ဆာဗာများမှ ၎င်းကို ဖွင့်ပေးပါသည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverLoading",
+      "source": "Searching for images…",
+      "translation": "ပုံများကို ရှာဖွေနေသည်…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination43",
+      "source": "Semantic memory",
+      "translation": "အဓိပ္ပါယ်ဆိုင်ရာ မှတ်ဉာဏ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination47",
+      "source": "Suggestions",
+      "translation": "အကြံပြုချက်များ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination50",
+      "source": "Choose a method",
+      "translation": "နည်းလမ်းတစ်ခု ရွေးချယ်ပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.automaticAccent",
+      "source": "Automatic · theme or image",
+      "translation": "အလိုအလျောက် · အပြင်အဆင် သို့မဟုတ် ရုပ်ပုံ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.projectCode",
+      "source": "Project source on GitHub",
+      "translation": "GitHub ရှိ ပရောဂျက်ရင်းမြစ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.newWindow",
+      "source": "Opens a new window",
+      "translation": "ဝင်းဒိုးအသစ်တစ်ခု ဖွင့်သည်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.privacyHint",
+      "source": "This version sends neither usage analytics nor crash reports to a server. There are no pretend consent switches: these services are not offered.",
+      "translation": "ဤဗားရှင်းသည် အသုံးပြုမှု ခွဲခြမ်းစိတ်ဖြာမှု သို့မဟုတ် ပျက်စီးမှု အစီရင်ခံစာများကို ဆာဗာသို့ မပို့ပါ။ ဟန်ဆောင်သဘောတူညီချက် ခလုတ်များ မရှိပါ။ ဤဝန်ဆောင်မှုများကို ပေးဆောင်ထားခြင်း မရှိပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_verse",
+      "source": "Whole verse",
+      "translation": "ကဗျာတစ်ပုဒ်လုံး",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardBack",
+      "source": "Back · Check your recall",
+      "translation": "နောက်သို့ · သင့်ပြန်လည်သိမ်းဆည်းမှုကို စစ်ဆေးပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.palettes",
+      "source": "Interface palette",
+      "translation": "အင်တာဖေ့စ် ပါလက်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "ဤရှာဖွေမှုနှင့် ကိုက်ညီသော အပြင်အဆင်များ မရှိပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.lessThemes",
+      "source": "Show fewer themes",
+      "translation": "အပြင်အဆင်များ လျှော့ပြပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.join",
+      "source": "Join a family",
+      "translation": "မိသားစုတစ်စုထဲ ဝင်ပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.notRevealed",
+      "source": "Not revealed yet",
+      "translation": "မဖော်ထုတ်ရသေးပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.ratingSaved",
+      "source": "Your rating was saved for this verse.",
+      "translation": "ဤအပိုဒ်အတွက် သင့်အဆင့်သတ်မှတ်ချက်ကို သိမ်းဆည်းထားပါသည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.openVerse",
+      "source": "Open verse {{verse}}",
+      "translation": "ကျမ်းပိုဒ်ဖွင့် {{verse}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.detailedStats",
+      "source": "View detailed statistics",
+      "translation": "အသေးစိတ်စာရင်းအင်းများကိုကြည့်ပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.reviewIntro",
+      "source": "Return to the passages ready for review, at your own pace.",
+      "translation": "သင့်ကိုယ်ပိုင်အရှိန်အဟုန်ဖြင့် ပြန်လည်သုံးသပ်ရန် အသင့်ဖြစ်နေသော စာပိုဒ်များသို့ ပြန်သွားပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.searchLabel",
+      "source": "Search for a book",
+      "translation": "စာအုပ်တစ်အုပ်ကို ရှာဖွေပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays_one",
+      "source": "In {{days}} day",
+      "translation": "{{days}} နေ့မှာ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays_other",
+      "source": "In {{days}} days",
+      "translation": "{{days}} ရက်အတွင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays",
+      "source": "In {{days}} days",
+      "translation": "{{days}} ရက်အတွင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.ratingSaveError",
+      "source": "Your response could not be saved. The passage is still here: select your rating again to retry.",
+      "translation": "သင့်တုံ့ပြန်မှုကို သိမ်းဆည်း၍မရပါ။ စာပိုဒ်က ဤနေရာတွင် ရှိနေဆဲဖြစ်သည်- ပြန်လည်ကြိုးစားရန် သင့်အဆင့်သတ်မှတ်ချက်ကို ထပ်မံရွေးချယ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.searchLanguage",
+      "source": "Find a language",
+      "translation": "ဘာသာစကားတစ်ခု ရှာပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.suggestedLanguages",
+      "source": "Start here",
+      "translation": "ဤနေရာမှ စတင်ပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noLanguage",
+      "source": "No language found. Try its name or language code.",
+      "translation": "ဘာသာစကား မတွေ့ပါ။ ၎င်း၏အမည် သို့မဟုတ် ဘာသာစကားကုဒ်ကို စမ်းကြည့်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.showSuggestions",
+      "source": "Back to suggestions",
+      "translation": "အကြံပြုချက်များဆီသို့ ပြန်သွားရန်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.showAllLanguages",
+      "source": "View all {{count}} languages",
+      "translation": "{{count}} ဘာသာစကားအားလုံးကို ကြည့်ရှုပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeKicker",
+      "source": "A space for Scripture",
+      "translation": "ကျမ်းစာအတွက် နေရာတစ်ခု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeTitle",
+      "source": "Read. Keep. Return.",
+      "translation": "ဖတ်ပါ။ သိမ်းဆည်းပါ။ ပြန်ပို့ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.readyTitle",
+      "source": "Your space is ready.",
+      "translation": "သင့်နေရာ အဆင်သင့်ဖြစ်ပါပြီ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "common.copy",
+      "source": "Copy",
+      "translation": "မိတ္တူကူးပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Desc",
+      "source": "No time wasted on what you already know. Focus on what still needs your attention.",
+      "translation": "သင်သိပြီးသားအရာတွေအတွက် အချိန်မဖြုန်းပါနဲ့။ သင့်အာရုံစိုက်မှု လိုအပ်နေဆဲအရာတွေကို အာရုံစိုက်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.fsrsDay1",
+      "source": "Day 1",
+      "translation": "နေ့ ၁",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.day1",
+      "source": "Day 1",
+      "translation": "နေ့ ၁",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.notesDesc",
+      "source": "Semantic memory",
+      "translation": "အဓိပ္ပါယ်ဆိုင်ရာ မှတ်ဉာဏ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.weekAria",
+      "source": "Streak over the last seven days in universal time",
+      "translation": "စကြဝဠာအချိန်အတွင်း ပြီးခဲ့သည့် ခုနစ်ရက်အတွင်း ဆက်တိုက်ဖြစ်ပေါ်နေသည်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.previousChapter",
+      "source": "Previous chapter",
+      "translation": "ယခင်အခန်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.memorizeVerse",
+      "source": "Memorise a verse",
+      "translation": "ကဗျာတစ်ပုဒ်ကို မှတ်မိအောင်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.openHub",
+      "source": "Open the full settings",
+      "translation": "ဆက်တင်များအပြည့်အစုံကိုဖွင့်ပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.deleteAccountUnavailable",
+      "source": "Offline",
+      "translation": "အော့ဖ်လိုင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.deleteAccountHint",
+      "source": "Deleting the account requires a connected session: it is not possible offline from this device, so that unsynced data is never deleted.",
+      "translation": "အကောင့်ကိုဖျက်ရန်အတွက် ချိတ်ဆက်ထားသော session တစ်ခု လိုအပ်ပါသည်- ဤစက်ပစ္စည်းမှ အော့ဖ်လိုင်းဖြစ်ရန် မဖြစ်နိုင်ပါ၊ ထို့ကြောင့် ထပ်တူမထားသောဒေတာများကို ဘယ်သောအခါမှ ဖျက်မည်မဟုတ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.partial",
+      "source": "Import stopped: {{count}} passage(s) added, {{skipped}} skipped. Existing progress was not replaced. Select the file again to resume.",
+      "translation": "တင်သွင်းမှု ရပ်တန့်သွားသည်- {{count}} စာပိုဒ်(များ) ထည့်သွင်းပြီးပါပြီ၊ {{skipped}} ကို ကျော်သွားပါသည်။ ရှိပြီးသား တိုးတက်မှုကို အစားထိုးမထားပါ။ ဆက်လုပ်ရန် ဖိုင်ကို ထပ်မံရွေးချယ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.noto-serif",
+      "source": "Noto Serif",
+      "translation": "နိုတို စီရစ်ဖ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.bibleSection",
+      "source": "Bible",
+      "translation": "သမ္မာကျမ်းစာ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationPushHint",
+      "source": "Enables push reminders on this device (no server) using the times above.",
+      "translation": "အထက်ပါအချိန်များကို အသုံးပြု၍ ဤစက်ပစ္စည်း (ဆာဗာမရှိ) တွင် push သတိပေးချက်များကို ဖွင့်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.remindersDemoNote",
+      "source": "Demo mode: reminders are saved on this device only, no notification is actually scheduled.",
+      "translation": "သရုပ်ပြမုဒ်- သတိပေးချက်များကို ဤစက်ပစ္စည်းတွင်သာ သိမ်းဆည်းထားပြီး အကြောင်းကြားချက်ကို အမှန်တကယ် အချိန်ဇယားဆွဲထားခြင်း မရှိပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.copy",
+      "source": "Copy",
+      "translation": "မိတ္တူကူးပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tag",
+      "source": "Tag",
+      "translation": "တဂ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.tagHint",
+      "source": "Added immediately to your semantic tree",
+      "translation": "သင့်ရဲ့ semantic tree ထဲကို ချက်ချင်းထည့်လိုက်ပါပြီ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.highlightCleared",
+      "source": "Highlight removed",
+      "translation": "အထူးအသားပေးကို ဖယ်ရှားလိုက်ပါပြီ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.dataStats",
+      "source": "My statistics",
+      "translation": "ကျွန်ုပ်၏ စာရင်းအင်းများ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotInBuildHint",
+      "source": "This version is not included in this build.",
+      "translation": "ဒီဗားရှင်းကို ဒီတည်ဆောက်မှုမှာ မပါဝင်ပါဘူး။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "comparison.language",
+      "source": "Comparison language",
+      "translation": "နှိုင်းယှဉ်ဘာသာစကား",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.collapseRail",
+      "source": "Collapse navigation",
+      "translation": "လမ်းညွှန်ချက်ကို လျှော့ပြပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.bible",
+      "source": "Bible",
+      "translation": "သမ္မာကျမ်းစာ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.unavailableHint",
+      "source": "Your progress could not be read on this device. Nothing is lost.",
+      "translation": "သင့်တိုးတက်မှုကို ဤစက်ပစ္စည်းတွင် ဖတ်၍မရပါ။ ဘာမှဆုံးရှုံးသွားခြင်း မရှိပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodWritingDesc",
+      "source": "Write the verse, word by word, and see the gaps.",
+      "translation": "အခန်းငယ်ကို တစ်လုံးချင်းစီရေးပြီး ကွက်လပ်များကိုကြည့်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.avgStability",
+      "source": "Avg. stability",
+      "translation": "ပျမ်းမျှတည်ငြိမ်မှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeKicker",
+      "source": "A journey of faith, one verse at a time.",
+      "translation": "ယုံကြည်ခြင်းခရီး၊ တစ်ကြိမ်လျှင် ကျမ်းပိုဒ်တစ်ပိုဒ်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeTitle",
+      "source": "Keep the Word close to your heart.",
+      "translation": "နှုတ်ကပတ်တော်ကို သင့်နှလုံးသားနှင့် နီးကပ်စွာထားပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeMessage",
+      "source": "Resist the devil with the Word. Preserve an eternal legacy.",
+      "translation": "နှုတ်ကပတ်တော်အားဖြင့် မာရ်နတ်ကို တွန်းလှန်ပါ။ ထာဝရအမွေအနှစ်ကို ထိန်းသိမ်းပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeDesc",
+      "source": "Memorize Scripture, grow at your own pace and pass on what matters, together.",
+      "translation": "ကျမ်းစာကို ကျက်မှတ်ပါ၊ ကိုယ့်အရှိန်အဟုန်နဲ့ကိုယ် တိုးတက်ပါ၊ အရေးကြီးတဲ့အရာတွေကို အတူတကွ လက်ဆင့်ကမ်းပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introDesc",
+      "source": "Discover how VersyFlow supports you, then create a space that feels like yours.",
+      "translation": "VersyFlow က သင့်ကို ဘယ်လိုပံ့ပိုးပေးလဲဆိုတာ ရှာဖွေပြီး သင့်နေရာလို ခံစားရစေမယ့် နေရာတစ်ခုကို ဖန်တီးလိုက်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.step",
+      "source": "YOUR JOURNEY",
+      "translation": "သင့်ရဲ့ခရီး",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleDesc",
+      "source": "Explore the books and find the passages that accompany you.",
+      "translation": "စာအုပ်တွေကို စူးစမ်းလေ့လာပြီး သင့်နဲ့အတူ ပါလာတဲ့ စာပိုဒ်တွေကို ရှာဖွေပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.memorizeTitle",
+      "source": "Keep the Word in your heart",
+      "translation": "နှုတ်ကပတ်တော်ကို သင့်နှလုံးသားထဲမှာ သိမ်းဆည်းထားပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeDesc",
+      "source": "Personalize your profile and the colors of your space.",
+      "translation": "သင့်ပရိုဖိုင်နှင့် သင့်နေရာ၏ အရောင်များကို စိတ်ကြိုက်ပြင်ဆင်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.profileTitle",
+      "source": "Your space, your story",
+      "translation": "မင်းရဲ့နေရာ၊ မင်းရဲ့ဇာတ်လမ်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.views",
+      "source": "Explore progress",
+      "translation": "တိုးတက်မှုကို စူးစမ်းလေ့လာပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.again",
+      "source": "Again",
+      "translation": "ထပ်ပြီး",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "translation": "တစ်နေ့တာအတွက် သုံးသပ်ချက်များ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisBreadth",
+      "source": "Breadth",
+      "translation": "အကျယ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisConsistency",
+      "source": "Consistency",
+      "translation": "တသမတ်တည်းရှိမှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisStreak",
+      "source": "Streak",
+      "translation": "အစင်းကြောင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistency",
+      "source": "Consistency",
+      "translation": "တသမတ်တည်းရှိမှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardSameAsYesterday",
+      "source": "Same as yesterday",
+      "translation": "မနေ့ကနဲ့ အတူတူပဲ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardStreak",
+      "source": "Streak",
+      "translation": "အစင်းကြောင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.good",
+      "source": "Good",
+      "translation": "ကောင်းသည်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.stabilityTitle",
+      "source": "Average stability per period",
+      "translation": "ကာလတစ်ခုလျှင် ပျမ်းမျှတည်ငြိမ်မှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.totalReviews",
+      "source": "Reviews",
+      "translation": "သုံးသပ်ချက်များ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdayTitle",
+      "source": "Activity by day",
+      "translation": "နေ့အလိုက် လှုပ်ရှားမှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.enter",
+      "source": "View demo",
+      "translation": "သရုပ်ပြမှုကို ကြည့်ရှုပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.panelTitle",
+      "source": "Demo mode",
+      "translation": "သရုပ်ပြမုဒ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.activeBody",
+      "source": "Demo in progress: some data is fictional and stored separately. Full isolation across all journeys remains unverified; avoid using personal data while testing.",
+      "translation": "သရုပ်ပြမှု လုပ်ဆောင်နေဆဲဖြစ်သည်- အချို့သောဒေတာများသည် စိတ်ကူးယဉ်ဆန်ပြီး သီးခြားသိမ်းဆည်းထားသည်။ ခရီးစဉ်အားလုံးတွင် အပြည့်အဝ သီးခြားခွဲထားခြင်းကို အတည်မပြုရသေးပါ။ စမ်းသပ်နေစဉ် ကိုယ်ရေးကိုယ်တာဒေတာကို အသုံးပြုခြင်းရှောင်ကြဉ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveBody",
+      "source": "The demo is off. Returning to live mode activates configured real services and data.",
+      "translation": "သရုပ်ပြမှုကို ပိတ်ထားသည်။ တိုက်ရိုက်မုဒ်သို့ ပြန်သွားခြင်းသည် ပြင်ဆင်သတ်မှတ်ထားသော တကယ့်ဝန်ဆောင်မှုများနှင့် ဒေတာကို အသက်သွင်းသည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.startedAt",
+      "source": "Demo started on {{date}}.",
+      "translation": "{{date}} တွင် သရုပ်ပြမှုစတင်ပါပြီ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.startedUnknown",
+      "source": "Start date unknown.",
+      "translation": "စတင်မည့်ရက်စွဲ မသိရှိရသေးပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.save",
+      "source": "Save schedule",
+      "translation": "အချိန်ဇယားကို သိမ်းဆည်းပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "translation": "သုံးသပ်ချက် မှတ်တမ်းတင်ထားခြင်း မရှိသေးပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.openHistory",
+      "source": "Open full history",
+      "translation": "မှတ်တမ်းအပြည့်အစုံကို ဖွင့်ပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassNeedsImage",
+      "source": "These settings are saved and will apply when you choose a background image.",
+      "translation": "ဤဆက်တင်များကို သိမ်းဆည်းထားပြီး နောက်ခံပုံတစ်ပုံကို ရွေးချယ်သည့်အခါ သက်ရောက်မှုရှိပါမည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassAlpha",
+      "source": "Glass opacity",
+      "translation": "ဖန်သား မှုန်ဝါးမှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreview",
+      "source": "Reading surface preview",
+      "translation": "မျက်နှာပြင် အစမ်းကြည့်ရှုခြင်း ဖတ်ခြင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.all",
+      "source": "All",
+      "translation": "အားလုံး",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_architecture-sacree",
+      "source": "Sacred Architecture",
+      "translation": "သန့်ရှင်းသော ဗိသုကာပညာ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-vie",
+      "source": "Photos · Life & Leisure",
+      "translation": "ဓာတ်ပုံများ · ဘဝနှင့် အပန်းဖြေမှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.reviewHint",
+      "source": "Review queue",
+      "translation": "ပြန်လည်သုံးသပ်ရန် တန်းစီခြင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.danger",
+      "source": "Danger zone",
+      "translation": "အန္တရာယ်ဇုန်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localTieNote",
+      "source": "Same score: ties are sorted by completed challenges, started challenges, then name. {{name}} appears first.",
+      "translation": "ရမှတ်တူ- သရေကျမှုများကို ပြီးမြောက်သောစိန်ခေါ်မှုများ၊ စတင်ခဲ့သောစိန်ခေါ်မှုများ၊ ထို့နောက် အမည်အလိုက် စီထားသည်။ {{name}} သည် ဦးစွာပေါ်လာသည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeContributions",
+      "source": "Challenge contributions",
+      "translation": "စိန်ခေါ်မှုပံ့ပိုးမှုများ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localChallengeScores",
+      "source": "Local ranking · calculated points",
+      "translation": "ဒေသတွင်းအဆင့်သတ်မှတ်ချက် · တွက်ချက်ထားသောရမှတ်များ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.formSelected",
+      "source": "Selected",
+      "translation": "ရွေးချယ်ထားသော",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noParticipantsHint",
+      "source": "This session’s points appear as soon as a member finishes their part.",
+      "translation": "ဤအစည်းအဝေး၏ အချက်များသည် အဖွဲ့ဝင်တစ်ဦးသည် ၎င်းတို့၏အပိုင်းကို ပြီးမြောက်သည်နှင့် ပေါ်လာပါသည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familyStreak",
+      "source": "Family streak",
+      "translation": "မိသားစု အဆက်အစပ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.hubMeasured",
+      "source": "Streak, today’s participation and the leaderboard are computed on this device from the activity feed and local challenges. Anything not measured yet shows a dash.",
+      "translation": "Streak၊ ယနေ့ပါဝင်မှုနှင့် leaderboard တို့ကို ဤစက်တွင် activity feed နှင့် ဒေသတွင်းစိန်ခေါ်မှုများမှ တွက်ချက်သည်။ မတိုင်းတာရသေးသည့် မည်သည့်အရာမဆို dash ပြသည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "translation": "ပြန်လည်သုံးသပ်ထားသည် · {{when}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.all",
+      "source": "All",
+      "translation": "အားလုံး",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.allUpToDate",
+      "source": "Everything is up to date",
+      "translation": "အရာအားလုံး အပ်ဒိတ်ဖြစ်နေပါပြီ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.badges",
+      "source": "Badges",
+      "translation": "တံဆိပ်များ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDetailTitle",
+      "source": "Challenge",
+      "translation": "စိန်ခေါ်မှု",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeTitlePlaceholder",
+      "source": "Psalm 23 in 14 days",
+      "translation": "ဆာလံကျမ်း အခန်းကြီး ၂၃၊ ၁၄ ရက်အတွင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.continueAddProfile",
+      "source": "Continue · add my profile",
+      "translation": "ဆက်လုပ်ရန် · ကျွန်ုပ်၏ပရိုဖိုင်ကို ထည့်ပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySession",
+      "source": "Family session",
+      "translation": "မိသားစု အစည်းအဝေး",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.hoursAgo",
+      "source": "{{count}} h ago",
+      "translation": "{{count}} လွန်ခဲ့သော တစ်နာရီက",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.leaveFamilyHint",
+      "source": "Leaving removes your membership on this device. Other members and their data are not deleted.",
+      "translation": "ထွက်ခွာခြင်းသည် ဤစက်ပစ္စည်းရှိ သင်၏အသင်းဝင်မှုကို ဖယ်ရှားပေးပါသည်။ အခြားအဖွဲ့ဝင်များနှင့် ၎င်းတို့၏ဒေတာများကို ဖျက်မည်မဟုတ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.memberTitle",
+      "source": "Member",
+      "translation": "အဖွဲ့ဝင်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeFlashcard",
+      "source": "Flashcard",
+      "translation": "ဖလက်ရှ်ကတ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noCognitiveData",
+      "source": "Detailed review data is only shown to the owner and admins, and only once review sync is active. A dash means “not measured yet”, not “zero”.",
+      "translation": "အသေးစိတ်သုံးသပ်ချက်ဒေတာကို ပိုင်ရှင်နှင့် အက်ဒမင်များထံသာ ပြသပြီး သုံးသပ်ချက်ထပ်တူကျမှု အသက်ဝင်နေမှသာ ပြသပါသည်။ ဒက်ရှ်သည် “သုည” မဟုတ်ဘဲ “မတိုင်းတာရသေး” ဟု အဓိပ္ပာယ်ရသည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilySelectedBody",
+      "source": "Create a family or join one to set its reminders, points and privacy.",
+      "translation": "မိသားစုတစ်စု ဖန်တီးပါ သို့မဟုတ် မိသားစုတွင် ပါဝင်ပါ၊ ၎င်း၏ သတိပေးချက်များ၊ အမှတ်များနှင့် လျှို့ဝှက်ရေးကို သတ်မှတ်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notInvited",
+      "source": "Not invited",
+      "translation": "ဖိတ်ကြားမထားပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.offline",
+      "source": "Offline",
+      "translation": "အော့ဖ်လိုင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.participantsLabel",
+      "source": "Participants",
+      "translation": "ပါဝင်သူများ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.periodWeek",
+      "source": "Week",
+      "translation": "အပတ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsUnavailable",
+      "source": "No active memorisation profile: points cannot be calculated on this device yet.",
+      "translation": "မှတ်ဉာဏ်ပရိုဖိုင် အသက်မဝင်ပါ- ဤကိရိယာတွင် အမှတ်များကို တွက်ချက်၍မရသေးပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetSunday",
+      "source": "Every Sunday",
+      "translation": "တနင်္ဂနွေနေ့တိုင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resultsProvisional",
+      "source": "Challenge in progress: the score is 50 × progress / target, rounded and capped at 25 points. Once the challenge is closed, each participant counts for 50 points in this local ranking.",
+      "translation": "စိန်ခေါ်မှုလုပ်ဆောင်နေသည်- ရမှတ်သည် 50 × တိုးတက်မှု / ပစ်မှတ်ဖြစ်ပြီး၊ 25 မှတ်ဖြင့် လုံးဝန်းသည်။ စိန်ခေါ်မှုပိတ်သွားသည်နှင့် ပါဝင်သူတစ်ဦးစီသည် ဤဒေသဆိုင်ရာအဆင့်သတ်မှတ်ချက်တွင် 50 မှတ်အတွက် ရေတွက်သည်။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviews",
+      "source": "Reviews",
+      "translation": "သုံးသပ်ချက်များ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleMember",
+      "source": "Member",
+      "translation": "အဖွဲ့ဝင်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.roleOwner",
+      "source": "Owner",
+      "translation": "ပိုင်ရှင်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.streak",
+      "source": "Streak",
+      "translation": "အစင်းကြောင်း",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.branchOf",
+      "source": "Branch of your tree",
+      "translation": "မင်းရဲ့ သစ်ပင်ရဲ့ အကိုင်းအခက်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.conceptLanguages",
+      "source": "Concept languages",
+      "translation": "အယူအဆဘာသာစကားများ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noBaseConcepts",
+      "source": "The semantic base is not installed on this device yet: type a concept name to create your own.",
+      "translation": "ဤစက်ပစ္စည်းတွင် semantic base ကို မထည့်သွင်းရသေးပါ- သင့်ကိုယ်ပိုင် concept name ကို ဖန်တီးရန် ရိုက်ထည့်ပါ။",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.noTags",
+      "source": "No personal tag yet",
+      "translation": "ကိုယ်ပိုင်တံဆိပ် မကပ်ရသေးပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.nodeSubtitle",
+      "source": "Node detail",
+      "translation": "နုတ် အသေးစိတ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.nodeTitle",
+      "source": "Node",
+      "translation": "နုတ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestions",
+      "source": "Suggestions",
+      "translation": "အကြံပြုချက်များ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.versesOf",
+      "source": "Verses of this tag",
+      "translation": "ဒီ tag ရဲ့ ကဗျာပိုဒ်တွေ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.yourTag",
+      "source": "Your tag",
+      "translation": "သင့်ရဲ့ တဂ်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.subtitle",
+      "source": "Saved",
+      "translation": "သိမ်းဆည်းပြီးပါပြီ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.empty",
+      "source": "No notes yet",
+      "translation": "မှတ်စုများ မရှိသေးပါ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.private",
+      "source": "Private",
+      "translation": "သီးသန့်",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

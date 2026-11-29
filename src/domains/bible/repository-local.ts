@@ -156,6 +156,12 @@ export function parseTranslationData(
  * in-memory loader (tests).
  */
 export interface IBibleTextSource {
+  /** Optional chapter-level read: practice must not reconstruct the corpus. */
+  loadChapter?(
+    translationId: string,
+    bookId: string,
+    chapterNumber: number,
+  ): Promise<BibleChapterData | null>;
   /** Load the full local dataset for a translation id. Throws when missing. */
   load(translationId: string): Promise<BibleTranslationData>;
 }
@@ -253,6 +259,11 @@ export class LocalBibleRepository implements ILocalBibleRepository {
     bookId: string,
     chapterNumber: number,
   ): Promise<BibleChapterData | null> {
+    if (!Number.isInteger(chapterNumber) || chapterNumber < 1) return null;
+    if (this.canonicalOnly && !CANONICAL_BOOK_IDS.has(bookId)) return null;
+    if (this.source.loadChapter) {
+      return this.source.loadChapter(translationId, bookId, chapterNumber);
+    }
     const book = await this.getBook(translationId, bookId);
     return book?.chapters.find((c) => c.number === chapterNumber) ?? null;
   }

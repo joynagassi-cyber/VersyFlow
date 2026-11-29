@@ -22,11 +22,16 @@ export const SUPPORTED_LANGUAGES: Language[] = [
   // Batch A
   { code: 'es', name: 'Español', displayName: 'Espagnol', rtl: false },
   { code: 'pt', name: 'Português', displayName: 'Portugais', rtl: false },
-  { code: 'id', name: 'Bahasa Indonesia', displayName: 'Indonésien', rtl: false },
+  {
+    code: 'id',
+    name: 'Bahasa Indonesia',
+    displayName: 'Indonésien',
+    rtl: false,
+  },
   { code: 'ms', name: 'Bahasa Melayu', displayName: 'Malais', rtl: false },
   { code: 'vi', name: 'Tiếng Việt', displayName: 'Vietnamien', rtl: false },
   // Batch B
-  { code: 'hi', name: 'हिनदी', displayName: 'Hindi', rtl: false },
+  { code: 'hi', name: 'हिन्दी', displayName: 'Hindi', rtl: false },
   { code: 'sw', name: 'Kiswahili', displayName: 'Swahili', rtl: false },
   { code: 'ta', name: 'தமிழ்', displayName: 'Tamoul', rtl: false },
   { code: 'te', name: 'తెలుగు', displayName: 'Télougou', rtl: false },
@@ -41,7 +46,7 @@ export const SUPPORTED_LANGUAGES: Language[] = [
   { code: 'nl', name: 'Nederlands', displayName: 'Néerlandais', rtl: false },
   { code: 'pl', name: 'Polski', displayName: 'Polonais', rtl: false },
   { code: 'it', name: 'Italiano', displayName: 'Italien', rtl: false },
-  { code: 'fa', name: 'فارسی', displayName: 'Persan', rtl: false },
+  { code: 'fa', name: 'فارسی', displayName: 'Persan', rtl: true },
   { code: 'bn', name: 'বাংলা', displayName: 'Bengali', rtl: false },
   // Batch E
   { code: 'ur', name: 'اردو', displayName: 'Ourdou', rtl: true },
@@ -52,14 +57,19 @@ export const SUPPORTED_LANGUAGES: Language[] = [
   // Batch F
   { code: 'ku', name: 'Kurdî', displayName: 'Kurde', rtl: false },
   { code: 'ps', name: 'پښتو', displayName: 'Pachtoua', rtl: true },
-  { code: 'sd', name: 'سنڌي', displayName: 'Sindhi', rtl: false },
+  { code: 'sd', name: 'سنڌي', displayName: 'Sindhi', rtl: true },
   { code: 'ml', name: 'മലയാളം', displayName: 'Malayalam', rtl: false },
   { code: 'si', name: 'සිංහල', displayName: 'Sinhala', rtl: false },
   // Batch G
   { code: 'km', name: 'ខ្មែរ', displayName: 'Khmer', rtl: false },
   { code: 'lo', name: 'ລາວ', displayName: 'Lao', rtl: false },
   { code: 'my', name: 'မြန်မာ', displayName: 'Birman', rtl: false },
-  { code: 'zh-Hant', name: '繁體中文', displayName: 'Chinois traditionnel', rtl: false },
+  {
+    code: 'zh-Hant',
+    name: '繁體中文',
+    displayName: 'Chinois traditionnel',
+    rtl: false,
+  },
   { code: 'fil', name: 'Filipino', displayName: 'Filipino', rtl: false },
   // Batch H
   { code: 'ig', name: 'Igbo', displayName: 'Igbo', rtl: false },
@@ -72,40 +82,38 @@ export const SUPPORTED_LANGUAGES: Language[] = [
 export const DEFAULT_LANGUAGE = 'fr';
 export const FALLBACK_LANGUAGE = 'en';
 
-export const RTL_LANGUAGES = ['ar', 'he', 'ur', 'ps'];
+/** Direction follows the actual scripts shipped by our locale resources. */
+export const RTL_LANGUAGES = SUPPORTED_LANGUAGES.filter(
+  (language) => language.rtl,
+).map((language) => language.code);
 
 export function isRTL(code: string): boolean {
-  return RTL_LANGUAGES.includes(code);
+  return RTL_LANGUAGES.includes(normalizeLocaleCode(code));
 }
 
-/**
- * Normalizes a raw locale (e.g. `navigator.language` like `es-419`, `zh-CN`,
- * `fr-CA`, or a full BCP-47 tag) to the closest supported bare code, or
- * `DEFAULT_LANGUAGE` if none of the 45 codes matches.
- *
- * Strategy:
- *  1. Exact match against a supported code (case-insensitive, hyphens vs
- *     underscores normalized).
- *  2. Bare primary subtag match (`es-419` → `es`, `zh-CN` → `zh`) — used for
- *     the 44 non-regional codes; `zh-Hant` still needs the full region form.
- *  3. Region-qualified match when the bare subtag is `zh` (distinguishes
- *     `zh-Hant` from `zh-Hans`).
- *  4. Fallback to `DEFAULT_LANGUAGE`.
- */
+/** Resolve supported resources without discarding Traditional Chinese script. */
 export function normalizeLocaleCode(raw: string | null | undefined): string {
   if (!raw) return DEFAULT_LANGUAGE;
-
-  const lower = raw.toLowerCase().replace(/_/g, '-');
-  const codes = SUPPORTED_LANGUAGES.map((l) => l.code);
-  const exact = codes.find((c) => c.toLowerCase() === lower);
-  if (exact) return exact;
-
-  // `zh-Hant` is only reachable via the full region-qualified tag.
-  if (lower === 'zh-hant') return 'zh-Hant';
-
-  const bare = lower.split('-')[0];
-  const bareMatch = codes.find((c) => c.toLowerCase() === bare);
-  if (bareMatch) return bareMatch;
-
-  return DEFAULT_LANGUAGE;
+  const lower = raw.trim().toLowerCase().replace(/_/g, '-');
+  // Deprecated language aliases still emitted by some devices.
+  const parts = lower.split('-');
+  const bare =
+    ({ iw: 'he', in: 'id' } as Record<string, string>)[parts[0]] ?? parts[0];
+  if (bare === 'zh') {
+    if (parts.includes('hans')) return 'zh';
+    if (
+      parts.includes('hant') ||
+      parts.some((part) => ['tw', 'hk', 'mo'].includes(part))
+    )
+      return 'zh-Hant';
+    return 'zh';
+  }
+  const exact = SUPPORTED_LANGUAGES.find(
+    (language) => language.code.toLowerCase() === lower,
+  );
+  if (exact) return exact.code;
+  return (
+    SUPPORTED_LANGUAGES.find((language) => language.code === bare)?.code ??
+    DEFAULT_LANGUAGE
+  );
 }

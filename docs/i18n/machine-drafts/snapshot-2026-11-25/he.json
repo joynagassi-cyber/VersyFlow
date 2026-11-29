@@ -1,0 +1,932 @@
+{
+  "locale": "he",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.bottomBar",
+      "source": "Bottom bar",
+      "translation": "סרגל תחתון",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverSaveError",
+      "source": "Storage is full: your previous cover is preserved.",
+      "translation": "האחסון מלא: הכיסוי הקודם שלך נשמר.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination45",
+      "source": "Create a tag",
+      "translation": "צור תג",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination46",
+      "source": "Semantic tree",
+      "translation": "עץ סמנטי",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination53",
+      "source": "Written recall",
+      "translation": "תזכורת בכתב",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.mission",
+      "source": "Keep Scripture in memory",
+      "translation": "שמור את פסוק הקודש בזיכרון",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "הקטעים, הפרופילים והפעילות שלך מאוחסנים באופן מקומי באפליקציה זו. סנכרון מרחוק אינו זמין. יש לייצא גיבוי לפני החלפת מכשירים.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.revealLevel",
+      "source": "Reveal level",
+      "translation": "רמת חשיפה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_word",
+      "source": "Word by word",
+      "translation": "מילה במילה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.material",
+      "source": "Material",
+      "translation": "חוֹמֶר",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.appearanceTitle",
+      "source": "Your reading space",
+      "translation": "מרחב הקריאה שלך",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.memberEvents_one",
+      "source": "{{count, worldInteger}} member with recorded activity",
+      "translation": "חבר {{count, worldInteger}} עם פעילות מוקלטת",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.familyCalendarHint",
+      "source": "One dot = one member with recorded activity. Local data.",
+      "translation": "נקודה אחת = חבר אחד עם פעילות מתועדת. נתונים מקומיים.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealHint",
+      "source": "Recall the passage. Each press reveals the next part in its original order, keeping verses separate.",
+      "translation": "נזכיר את הקטע. כל לחיצה חושפת את החלק הבא בסדרו המקורי, תוך שמירה על פסוקים נפרדים.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.hideLast",
+      "source": "Hide the last part",
+      "translation": "הסתר את החלק האחרון",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.revealedHint",
+      "source": "The entire passage is now visible. This indicates a complete reading, not a measure of memorization.",
+      "translation": "הקטע כולו גלוי כעת. זה מצביע על קריאה מלאה, לא על מידה של שינון.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "rehearsal.cardsTitle",
+      "source": "Recall the verse",
+      "translation": "נזכיר את הפסוק",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.loadError",
+      "source": "Your passages are unavailable",
+      "translation": "הקטעים שלך אינם זמינים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.returnToPassage",
+      "source": "Return to Scripture",
+      "translation": "חזרה לכתבי הקודש",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.scheduleUnknown",
+      "source": "Check your review queue for passages to revisit.",
+      "translation": "בדוק את תור הביקורת שלך כדי למצוא קטעים שכדאי לך לחזור אליהם.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.journeyOverview",
+      "source": "Your journey",
+      "translation": "המסע שלך",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languageError",
+      "source": "The language could not be applied. Please try again.",
+      "translation": "לא ניתן היה להחיל את השפה. אנא נסה שוב.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.languagePages",
+      "source": "Language pages",
+      "translation": "דפי שפה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.nextPage",
+      "source": "Next",
+      "translation": "הַבָּא",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.page",
+      "source": "Page {{current}} of {{total}}",
+      "translation": "עמוד {{current}} מתוך {{total}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.welcomeRead",
+      "source": "Read a passage in context.",
+      "translation": "קרא קטע בהקשרו.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.profileNameHint",
+      "source": "Between 2 and 30 characters. A first name or nickname is enough.",
+      "translation": "בין 2 ל-30 תווים. שם פרטי או כינוי מספיקים.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.bibleHint",
+      "source": "Begin with a translation whose text is available on this device.",
+      "translation": "התחל עם תרגום שהטקסט שלו זמין במכשיר זה.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.availableBibles",
+      "source": "Ready to read",
+      "translation": "מוכן לקריאה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.reminderHint",
+      "source": "A reminder, only if you want one. You can continue without enabling notifications.",
+      "translation": "תזכורת, רק אם אתה רוצה. אתה יכול להמשיך בלי להפעיל התראות.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit3Desc",
+      "source": "Built on advanced cognitive research (Free Spaced Repetition Scheduler).",
+      "translation": "מבוסס על מחקר קוגניטיבי מתקדם (מתזמן חזרות במרווחים חופשיים).",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.verseNumbers",
+      "source": "Verse numbers",
+      "translation": "מספרי פסוקים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.readingMode",
+      "source": "Chapter navigation",
+      "translation": "ניווט פרקים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.nextChapter",
+      "source": "Next chapter",
+      "translation": "הפרק הבא",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "session.noFlashcardsHint",
+      "source": "Cards fill up with the verses you memorise on this device.",
+      "translation": "הכרטיסים מתמלאים בפסוקים שאתם משננים במכשיר הזה.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconTab",
+      "source": "Icon",
+      "translation": "אייקון",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "רטרו, מכה ו-HUD סייבר",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.illustrated",
+      "source": "Illustrated Worlds & 3D Paper",
+      "translation": "עולמות מאוירים ונייר תלת-ממדי",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.size",
+      "source": "Size",
+      "translation": "גוֹדֶל",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.reading.lineHeight",
+      "source": "Line height",
+      "translation": "גובה הקו",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.source-serif-4",
+      "source": "Source Serif 4",
+      "translation": "מקור סריף 4",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.eb-garamond",
+      "source": "EB Garamond",
+      "translation": "אי בי גארמונד",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.langCount",
+      "source": "{{count}} language",
+      "translation": "שפה {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationDetail",
+      "source": "Details",
+      "translation": "פרטים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationChapters",
+      "source": "{{count}} chapter",
+      "translation": "פרק {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationHint",
+      "source": "Choose which pages are visible in the bottom navigation bar. Hiding a page does not remove its feature.",
+      "translation": "בחר אילו דפים יהיו גלויים בסרגל הניווט התחתון. הסתרת דף אינה מסירה את התכונה שלו.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navigationBottomBar",
+      "source": "Bottom bar",
+      "translation": "סרגל תחתון",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.testNotification",
+      "source": "Test a local notification",
+      "translation": "בדיקת התראה מקומית",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "semantic.textsUnavailable",
+      "source": "Verse text is not shipped on this device; only references are shown.",
+      "translation": "טקסט הפסוק אינו נשלח במכשיר זה; מוצגים רק הפניות.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "מכין חיפוש...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.increaseMask",
+      "source": "Mask more words",
+      "translation": "מיסוך מילים נוספות",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "profile.harmonizedCover",
+      "source": "Local harmonized cover",
+      "translation": "כיסוי מקומי הרמוני",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.identify",
+      "source": "Who are you?",
+      "translation": "מי אתה?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "auth.ready",
+      "source": "You're identified",
+      "translation": "אתה מזוהה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodRecall",
+      "source": "Active recall",
+      "translation": "זיכרון אקטיבי",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.methodRecallDesc",
+      "source": "Recite from memory, then check.",
+      "translation": "לדקלם מהזיכרון, ואז לבדוק.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "בחר פסוק מהתנ\"ך: השיטה תחול על הטקסט שלו.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.legacyNotice",
+      "source": "Last known review ({{count}} total) — earlier sessions are not reconstructed.",
+      "translation": "סקירה אחרונה ידועה (סה\"כ {{count}}) - סשנים קודמים לא שוחזרו.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.family",
+      "source": "Family",
+      "translation": "מִשׁפָּחָה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "dock.versions",
+      "source": "Versions",
+      "translation": "גרסאות",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.shareTitle",
+      "source": "Share your journey",
+      "translation": "שתפו את המסע שלכם",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signInTitle",
+      "source": "Welcome back",
+      "translation": "ברוכים השבים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleTitle",
+      "source": "The Bible, close at hand",
+      "translation": "התנ\"ך, קרוב בהישג יד",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.progressDesc",
+      "source": "Follow your progress and see how far you have come.",
+      "translation": "עקבו אחר ההתקדמות שלכם ותראו כמה רחוק הגעת.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.profileDesc",
+      "source": "Choose a name and your illustration appears automatically.",
+      "translation": "בחרו שם והאיור שלכם יופיע אוטומטית.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "errorBoundary.home",
+      "source": "Home",
+      "translation": "בַּיִת",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryProjection",
+      "source": "Projection without another review",
+      "translation": "השלכה ללא סקירה נוספת",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryBaseline",
+      "source": "No review since the first known point",
+      "translation": "אין סקירה מאז הנקודה הידועה הראשונה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.booksTitle",
+      "source": "Most practised books",
+      "translation": "הספרים הכי מנוסים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "−{{count}} לעומת אתמול",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "translation": "ביקורות {{total}} בסך הכל, התא הצפוף ביותר ב-{{max}}.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.peakDay",
+      "source": "single-day record",
+      "translation": "שיא של יום אחד",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarSubtitle",
+      "source": "Six dimensions, normalised",
+      "translation": "שישה ממדים, מנורמלים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "איזון למידה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.streakSubtitle",
+      "source": "Each dot is one day",
+      "translation": "כל נקודה היא יום אחד",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyReviews_one",
+      "source": "{{count}} simulated review",
+      "translation": "סקירת סימולציה של {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statVerses",
+      "source": "Fictional verses",
+      "translation": "פסוקים בדיוניים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.statReviews",
+      "source": "Fictional reviews",
+      "translation": "ביקורות בדיוניות",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.lifetime",
+      "source": "Demo data stays in this browser until “Reset demo” or until you clear storage.",
+      "translation": "נתוני ההדגמה נשארים בדפדפן זה עד ל\"איפוס ההדגמה\" או עד שתפנה את האחסון.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "איפוס...",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.review",
+      "source": "Active recall",
+      "translation": "זיכרון אקטיבי",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.memorization",
+      "source": "Bible memorization",
+      "translation": "שינון תנ\"ך",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.createdCount",
+      "source": "{{count}} added",
+      "translation": "{{count}} נוסף",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.historyTitle",
+      "source": "Recent history",
+      "translation": "היסטוריה אחרונה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.psalmRef",
+      "source": "Psalm 23:1 · King James Version",
+      "translation": "תהילים כג:1 · תרגום המלך ג'יימס",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.fontLoadError",
+      "source": "Some fonts are unavailable; a fallback font is shown.",
+      "translation": "חלק מהגופנים אינם זמינים; מוצג גופן חלופי.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.accentHint",
+      "source": "One accent for buttons, active items, progress, switches and the veil.",
+      "translation": "הדגשה אחת לכפתורים, פריטים פעילים, התקדמות, מתגים והצעיף.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.imageAccentHint",
+      "source": "Choose an image to extract its accent; otherwise the theme accent remains active.",
+      "translation": "בחר תמונה כדי לחלץ את המבטא שלה; אחרת, מבטא הנושא נשאר פעיל.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_evenements",
+      "source": "Events",
+      "translation": "אירועים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-bon-berger",
+      "source": "The Good Shepherd",
+      "translation": "הרועה הטוב",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.backupHint",
+      "source": "Export or import",
+      "translation": "ייצוא או ייבוא",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tabNotStarted",
+      "source": "Not started",
+      "translation": "לא התחיל",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsPartial",
+      "source": "Partial total: only challenges are available. Memorization records are loading or could not be read.",
+      "translation": "סך הכל חלקי: רק אתגרים זמינים. רשומות שינון נטענות או שלא ניתן היה לקרוא אותן.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsCalculationScope",
+      "source": "This total adds local records for the active profile (10 points per verse in progress, or 30 if mastered) and challenge scores for the selected family. Reviews and streak days are not counted here; no daily cap is applied to this total.",
+      "translation": "סך הכל מוסיף שיאים מקומיים עבור הפרופיל הפעיל (10 נקודות לכל פסוק בתהליך, או 30 אם שולטים בו) וציוני אתגר עבור המשפחה שנבחרה. ביקורות וימי רצף אינם נספרים כאן; לא חלה מגבלה יומית על סך הכל זה.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localSessionLabel",
+      "source": "On this device",
+      "translation": "במכשיר הזה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconLabel",
+      "source": "Icon",
+      "translation": "אייקון",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconUsers",
+      "source": "Family",
+      "translation": "מִשׁפָּחָה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconHome",
+      "source": "Home",
+      "translation": "בַּיִת",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityFeed",
+      "source": "Family feed",
+      "translation": "הזנת משפחה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.entriesCount",
+      "source": "{{count}} entrie(s)",
+      "translation": "רשומה/רשומות {{count}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsProgress",
+      "source": "Progress to the next tier",
+      "translation": "התקדמות לרמה הבאה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.semanticTree",
+      "source": "Semantic tree",
+      "translation": "עץ סמנטי",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.whoMemorizes",
+      "source": "Who is memorising?",
+      "translation": "מי משנן?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notYetReviewed",
+      "source": "Not reviewed yet",
+      "translation": "טרם נבדק",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.aliasLabel",
+      "source": "My role (alias)",
+      "translation": "התפקיד שלי (שם בדוי)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.dailyCap",
+      "source": "Daily cap of {{cap}} points keeps it fair for everyone.",
+      "translation": "מגבלה יומית של נקודות {{cap}} שומרת על שווי הוגן לכולם.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySection",
+      "source": "Family",
+      "translation": "מִשׁפָּחָה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.modeMasking",
+      "source": "Masking",
+      "translation": "מִסוּך",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.myCard",
+      "source": "My card",
+      "translation": "הכרטיס שלי",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallenges",
+      "source": "No challenge in this tab",
+      "translation": "אין אתגר בכרטיסייה הזו",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noFamilyYet",
+      "source": "No active family: your profile already exists and will attach to the next family you create or join.",
+      "translation": "אין משפחה פעילה: הפרופיל שלך כבר קיים ויצורף למשפחה הבאה שתצור או תצטרף אליה.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.onlineReady",
+      "source": "Online · ready",
+      "translation": "מחובר · מוכן",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingChanges",
+      "source": "changes",
+      "translation": "שינויים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.recentHistory",
+      "source": "Recent history",
+      "translation": "היסטוריה אחרונה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.saveProfile",
+      "source": "Save",
+      "translation": "לְהַצִיל",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.showAliases",
+      "source": "Show aliases",
+      "translation": "הצג כינויים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateInvited",
+      "source": "Invited · waiting",
+      "translation": "מוזמן · ממתין",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.stateOnline",
+      "source": "Online · ready",
+      "translation": "מחובר · מוכן",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.syncNow",
+      "source": "Sync now",
+      "translation": "סנכרן עכשיו",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.teamBadge",
+      "source": "Team badge",
+      "translation": "תג הקבוצה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.tieNote",
+      "source": "Tie broken by consistency: {{name}} leads.",
+      "translation": "תיקו נשבר עקב עקביות: {{name}} מוביל.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.you",
+      "source": "you",
+      "translation": "אַתָה",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarPaceBody",
+      "source": "One memory curve per person.",
+      "translation": "עקומת זיכרון אחת לאדם.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankTitle",
+      "source": "Leaderboard and challenges",
+      "translation": "לוח הישגים ואתגרים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pillarRankBody",
+      "source": "Keep each other motivated.",
+      "translation": "שמרו אחד על השני מוטיבציה.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.orderWeakestFirst",
+      "source": "Order: weakest first. A verse that is not memorised comes before all others.",
+      "translation": "סדר: החלש ביותר ראשון. פסוק שאינו משנן קודם לכל האחרים.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "עץ נקרא מתג: פתח את \"התגים שלי\".",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.reviseTitle",
+      "source": "Review: {{name}}",
+      "translation": "סקירה: {{name}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.sourcesTitle",
+      "source": "Sources declared by the domain",
+      "translation": "מקורות שהוצהרו על ידי הדומיין",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.subtitle",
+      "source": "Semantic trees",
+      "translation": "עצים סמנטיים",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.suggestionsSub",
+      "source": "Next branches to explore",
+      "translation": "הענפים הבאים לבחון",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.treeNotGraph",
+      "source": "Rendered as readable branches rather than a free canvas: the repository does not embed React Flow, and a hierarchy is easier to read with a keyboard and a screen reader.",
+      "translation": "מוצג כענפים קריאים ולא כקנבס חופשי: המאגר אינו מטמיע את React Flow, והיררכיה קלה יותר לקריאה באמצעות מקלדת וקורא מסך.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}

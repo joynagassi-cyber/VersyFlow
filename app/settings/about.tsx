@@ -1,187 +1,97 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FullScreenPage } from '@/components/layout/FullScreenPage';
+import { Logo } from '@/components/brand/Logo';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
-  BookOpen01Icon as BookOpen,
-  ExternalLinkIcon as ExternalLink,
-  HeartIcon as Heart,
-  CpuIcon as Cpu,
-  SparklesIcon as Sparkles,
-  ChevronDownIcon as ChevronDown,
-  CheckmarkCircle01Icon as CheckCircle,
+  ExternalLinkIcon,
+  ChevronRightIcon,
 } from '@/components/ui/solar-icons';
-import { FullScreenPage } from '@/components/layout/FullScreenPage';
-import { Button } from '@/components/ui/button';
-import { Logo } from '@/components/brand/Logo';
-import { useAppearanceStore } from '@/store/appearance-store';
-import { notificationService } from '@/services/notification-service';
+import { version } from '../../package.json';
 
-// Fixed: Capacitor — test notification now requests permission just-in-time (ensurePermissions) before scheduling
-
-const VERSION = '0.1.0';
-
-/**
- * Feature changelog — a static list kept in this file. The "Nouveautés"
- * section below always shows the entries for the app version in use; new
- * releases append their entry to this array. (There is no per-user
- * "seen what's new" persistence — the section is a static changelog, not a
- * badge.)
- */
-const WHATS_NEW = [
-  {
-    version: VERSION,
-    title: 'Lecture premium & réglages fins',
-    items: [
-      '10 polices serif premium et réglages de taille, interlignage, espacement',
-      'Carte de lecture translucide sur fond de thème flouté',
-      'Barre de progression réelle pour le téléchargement des traductions',
-      'Tags sémantiques de tous les versets d\'un chapitre',
-      'Comparaison inter-traductions par langue cible',
-      'Nouvelle section Paramètres divisée par catégories',
-    ],
-  },
-];
-
+/** Factual product information; no placeholder support URLs or false test alerts. */
 export default function AboutScreen() {
   const { t } = useTranslation();
-  const reminderEnabled = useAppearanceStore((s) => s.reminderEnabled);
-  const reminderFrequency = useAppearanceStore((s) => s.reminderFrequency);
-  const reminderTime = useAppearanceStore((s) => s.reminderTime);
-  const [showWhatNew, setShowWhatNew] = useState(true);
-  const [scheduled, setScheduled] = useState(false);
-
-  const open = (url: string) => {
-    window.open(url, '_blank');
-  };
-
-  const testNotification = async () => {
-    try {
-      // User-initiated: request permission just-in-time, then schedule.
-      // The service is store/i18n-free — read the reminder config from the
-      // store and translate the body here, then pass both as arguments.
-      await notificationService.ensurePermissions(reminderEnabled);
-      await notificationService.scheduleDailyReminders(
-        {
-          enabled: reminderEnabled,
-          frequency: reminderFrequency,
-          time: reminderTime,
-        },
-        t('reminders.notificationBody', 'Temps de révision !'),
-      );
-      setScheduled(true);
-    } catch {
-      setScheduled(false);
-    }
-  };
-
+  const navigate = useNavigate();
   return (
     <FullScreenPage
-      title={t('settings.about', "A propos")}
-      showBack
+      title={t('settings.about', 'À propos')}
       backPath="/tabs/settings"
     >
-      <div className="screen-column space-y-4">
-        {/* Header */}
-        <div className="glass flex flex-col items-center gap-2 rounded-3xl p-6">
-          <Logo size={72} />
-          <p className="page-title">VersyFlow</p>
-          <p className="section-label">Version {VERSION}</p>
-        </div>
-
-        {/* What's new */}
-        <div className="glass rounded-2xl p-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="card-title flex items-center gap-2">
-              <DuoIcon icon={Sparkles} size={20} className="text-primary" />
-              {t('settings.whatsNew', 'Nouveautés')}
-            </h2>
-            <button
-              type="button"
-              className="touch-target -me-2 shrink-0 rounded-full text-text-muted active:bg-surface-tint"
-              onClick={() => setShowWhatNew((v) => !v)}
-              aria-expanded={showWhatNew}
-              aria-label={t('common.expandCollapse', 'Déplier / replier')}
-            >
-              <DuoIcon
-                icon={ChevronDown}
-                size={20}
-                className={'transition-transform ' + (showWhatNew ? 'rotate-180' : '')}
-              />
-            </button>
+      <div className="screen-column-narrow space-y-8 py-4">
+        <header className="flex items-center gap-5 border-b border-border pb-8">
+          <Logo size={56} />
+          <div>
+            <h2 className="font-serif text-3xl">VersyFlow</h2>
+            <p className="mt-2 text-sm text-text-secondary">
+              {t('settingsPolish.version', { version })}
+            </p>
           </div>
-          {showWhatNew &&
-            WHATS_NEW.map((entry, i) => (
-              <div key={i} className="mt-3">
-                <p className="text-xs font-bold text-primary">v{entry.version}</p>
-                <p className="mb-1.5 text-sm font-semibold text-text-primary">{entry.title}</p>
-                <ul className="flex flex-col gap-1">
-                  {entry.items.map((item, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm text-text-secondary">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          <Button
-            variant="outline"
-            className="mt-4 w-full"
-            onClick={() => void testNotification()}
-            disabled={scheduled}
-          >
-            {scheduled ? (
-              <>
-                <DuoIcon icon={CheckCircle} size={20} />
-                {t('settings.notificationScheduled', 'Rappel planifié')}
-              </>
-            ) : (
-              t('settings.testNotification', 'Tester une notification locale')
-            )}
-          </Button>
-        </div>
-
-        {/* About */}
-        <div className="glass rounded-2xl p-4">
-          <h2 className="card-title mb-2 flex items-center gap-2">
-            <DuoIcon icon={BookOpen} size={20} className="text-primary" />
-            {t('settings.about', "A propos")}
+        </header>
+        <section>
+          <h2 className="mb-3 font-serif text-xl">
+            {t('settingsPolish.mission')}
           </h2>
-          <p className="text-sm leading-relaxed text-text-secondary">
-            {t('settings.aboutDescription',
-              "VersyFlow vous aide a memoriser les versets bibliques grace a la science de la repetition espacee (FSRS).")}
+          <p className="max-w-prose text-base leading-relaxed text-text-secondary">
+            {t(
+              'settings.aboutDescription',
+              'VersyFlow vous aide à mémoriser les versets bibliques grâce à la répétition espacée (FSRS).',
+            )}
           </p>
-        </div>
-
-        {/* Links */}
-        <div className="glass overflow-hidden rounded-2xl">
-          {[
-            { label: t('settings.documentation', 'Documentation'), url: 'https://github.com/your-org/versyflow' },
-            { label: t('settings.supportLink', 'Support'), url: 'mailto:support@versyflow.com' },
-            { label: t('settings.privacyPolicy', 'Politique de confidentialite'), url: 'https://versyflow.com/privacy' },
-          ].map((l, i) => (
-            <button
-              key={i}
-              onClick={() => open(l.url)}
-              className="flex w-full items-center justify-between border-b border-[color:var(--color-divider)] px-4 py-3.5 last:border-0"
-            >
-              <span className="text-base font-medium text-primary">{l.label}</span>
-              <DuoIcon icon={ExternalLink} size={16} className="text-text-muted" />
-            </button>
-          ))}
-        </div>
-
-        {/* Credits */}
-        <div className="glass space-y-2 rounded-2xl p-4 text-center">
-          <p className="flex items-center justify-center gap-2 text-sm text-text-secondary">
-            <DuoIcon icon={Heart} size={16} className="text-primary" />
-            {t('settings.creditMission', 'Developpe avec amour pour la gloire de Dieu')}
+        </section>
+        <section className="border-t border-border pt-6">
+          <h2 className="mb-3 font-serif text-xl">
+            {t('settingsPolish.onThisDevice')}
+          </h2>
+          <p className="max-w-prose text-base leading-relaxed text-text-secondary">
+            {t('settingsPolish.localData')}
           </p>
-          <p className="flex items-center justify-center gap-2 text-sm text-text-muted">
-            <DuoIcon icon={Cpu} size={16} />
-            {t('settings.creditEngine', 'Moteur FSRS par Dmytro Gutman')}
-          </p>
-        </div>
+        </section>
+        <nav
+          aria-label={t('settingsPolish.resources')}
+          className="divide-y divide-border border-y border-border"
+        >
+          <a
+            href="https://github.com/joynagassi-cyber/VersyFlow"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="touch-target flex min-h-16 items-center justify-between gap-3 py-4 text-base"
+          >
+            <span>{t('settingsPolish.projectCode')}</span>
+            <DuoIcon icon={ExternalLinkIcon} size={20} />
+            <span className="sr-only">{t('settingsPolish.newWindow')}</span>
+          </a>
+          <button
+            type="button"
+            className="touch-target flex min-h-16 w-full items-center justify-between gap-3 py-4 text-start text-base"
+            onClick={() => navigate('/settings/privacy')}
+          >
+            <span>{t('settings.privacy', 'Confidentialité & données')}</span>
+            <DuoIcon
+              icon={ChevronRightIcon}
+              size={20}
+              className="directional"
+            />
+          </button>
+          <button
+            type="button"
+            className="touch-target flex min-h-16 w-full items-center justify-between gap-3 py-4 text-start text-base"
+            onClick={() => navigate('/settings/reminders')}
+          >
+            <span>{t('settings.reminders', 'Rappels & notifications')}</span>
+            <DuoIcon
+              icon={ChevronRightIcon}
+              size={20}
+              className="directional"
+            />
+          </button>
+        </nav>
+        <p className="text-sm leading-relaxed text-text-secondary">
+          {t(
+            'settings.creditMission',
+            'Développé avec amour pour la gloire de Dieu',
+          )}
+        </p>
       </div>
     </FullScreenPage>
   );

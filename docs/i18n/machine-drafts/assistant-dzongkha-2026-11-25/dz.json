@@ -1,0 +1,5122 @@
+{
+  "locale": "dz",
+  "sourceLocale": "en",
+  "nativeReviewed": false,
+  "provider": "assistant-authored; no native reviewer; no external translation engine",
+  "method": "Original assistant drafts of interface labels in Dzongkha. No third-party corpus copied. Biblical quotations and complex explanatory passages excluded from this label batch. Native terminology and in-context review required.",
+  "entries": [
+    {
+      "key": "settingsPolish.moveToEnd",
+      "source": "Move to the end",
+      "translation": "མཇུག་ལུ་སྤོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.moved",
+      "source": "Order saved",
+      "translation": "གོ་རིམ་བསྲུངས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.fixedPage",
+      "source": "Fixed",
+      "translation": "གནས་ས་བརྟན་བཟོས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.bottomBar",
+      "source": "Bottom bar",
+      "translation": "འོག་གི་ཐིག་ཁྲམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.movePage",
+      "source": "Move {{page}}",
+      "translation": "{{page}} སྤོ།",
+      "placeholders": [
+        "page"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.allPages",
+      "source": "All available pages",
+      "translation": "འཐོབ་ཚུགས་པའི་ཤོག་ལེབ་ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.findPage",
+      "source": "Find a page",
+      "translation": "ཤོག་ལེབ་ཅིག་འཚོལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.personalCover",
+      "source": "Personal cover",
+      "translation": "རང་གི་རྒྱབ་གཟུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.editCover",
+      "source": "Change cover",
+      "translation": "རྒྱབ་གཟུགས་སོར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverCropped",
+      "source": "Cropped image",
+      "translation": "མཐའ་བཏོགས་པའི་པར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.uploadCover",
+      "source": "Upload my own image",
+      "translation": "རང་གི་པར་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.searchCover",
+      "source": "Search for a cover",
+      "translation": "རྒྱབ་གཟུགས་ཅིག་འཚོལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverPlaceholder",
+      "source": "Mountains, forest, sea…",
+      "translation": "གངས་རི། ནགས་ཚལ། རྒྱ་མཚོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverLoading",
+      "source": "Searching for images…",
+      "translation": "པར་འཚོལ་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination5",
+      "source": "Calendar",
+      "translation": "ཟླ་ཐོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination9",
+      "source": "Notes",
+      "translation": "དྲན་ཐོ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination20",
+      "source": "Family profile",
+      "translation": "བཟའ་ཚང་གི་གསལ་བཤད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination22",
+      "source": "Family points",
+      "translation": "བཟའ་ཚང་གི་སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination23",
+      "source": "Challenges",
+      "translation": "གདོང་ལེན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination24",
+      "source": "Create a challenge",
+      "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination25",
+      "source": "Family settings",
+      "translation": "བཟའ་ཚང་གི་སྒྲིག་སྟངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination26",
+      "source": "Family activity",
+      "translation": "བཟའ་ཚང་གི་བྱ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination28",
+      "source": "Profile",
+      "translation": "རང་གི་གསལ་བཤད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination29",
+      "source": "Create a profile",
+      "translation": "གསལ་བཤད་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination30",
+      "source": "Choose a profile",
+      "translation": "གསལ་བཤད་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination32",
+      "source": "All settings",
+      "translation": "སྒྲིག་སྟངས་ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination33",
+      "source": "Appearance",
+      "translation": "འཆར་སྣང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination34",
+      "source": "Languages",
+      "translation": "སྐད་ཡིག་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination35",
+      "source": "Backup",
+      "translation": "རྒྱབ་ཐག་འདྲ་བཤུས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination36",
+      "source": "About",
+      "translation": "སྐོར་ལས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination37",
+      "source": "Privacy",
+      "translation": "སྒེར་གསང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination38",
+      "source": "Session settings",
+      "translation": "ལས་རིམ་གྱི་སྒྲིག་སྟངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination39",
+      "source": "Reminders",
+      "translation": "དྲན་བསྐུལ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination40",
+      "source": "Bible versions",
+      "translation": "དམ་པའི་གསུང་རབ་ཀྱི་ཐོན་རིམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination42",
+      "source": "Data",
+      "translation": "གནས་སྡུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination44",
+      "source": "Tags",
+      "translation": "ངོ་རྟགས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination45",
+      "source": "Create a tag",
+      "translation": "ངོ་རྟགས་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination47",
+      "source": "Suggestions",
+      "translation": "བསམ་འཆར་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination50",
+      "source": "Choose a method",
+      "translation": "ཐབས་ལམ་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination51",
+      "source": "New memorization",
+      "translation": "བློ་ལུ་བཟུང་ནི་གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination52",
+      "source": "Flashcards",
+      "translation": "དྲན་ཤོག་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination53",
+      "source": "Written recall",
+      "translation": "བློ་ལས་བྲི་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination54",
+      "source": "Compare translations",
+      "translation": "སྐད་བསྒྱུར་ཚུ་ག་བསྡུར་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.showPreview",
+      "source": "Show preview",
+      "translation": "སྔོན་ལྟ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.hidePreview",
+      "source": "Hide preview",
+      "translation": "སྔོན་ལྟ་སྦ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.style",
+      "source": "Style",
+      "translation": "བཟོ་རྣམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.readingPreview",
+      "source": "Reading preview",
+      "translation": "ལྷག་ནིའི་སྔོན་ལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.liveAppearance",
+      "source": "Changes saved automatically",
+      "translation": "བསྒྱུར་བཅོས་ཚུ་རང་བཞིན་གྱིས་བསྲུངས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.plainBackground",
+      "source": "No background image",
+      "translation": "རྒྱབ་གཟུགས་ཀྱི་པར་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.version",
+      "source": "Version {{version}}",
+      "translation": "ཐོན་རིམ་ {{version}}",
+      "placeholders": [
+        "version"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.resources",
+      "source": "Resources",
+      "translation": "ཐོན་ཁུངས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.newWindow",
+      "source": "Opens a new window",
+      "translation": "སྒོ་སྒྲིག་གསརཔ་ཅིག་ཁ་ཕྱེཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.dataTools",
+      "source": "Manage my data",
+      "translation": "ངེའི་གནས་སྡུད་འཛིན་སྐྱོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.level_word",
+      "source": "Word by word",
+      "translation": "མིང་ཚིག་རེ་རེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.level_phrase",
+      "source": "By phrase",
+      "translation": "ཚིག་ཚན་རེ་རེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.level_verse",
+      "source": "Whole verse",
+      "translation": "ཚིག་བཅད་ཧྲིལ་བུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.appearanceTitle",
+      "source": "Your reading space",
+      "translation": "ཁྱོད་ཀྱི་ལྷག་ས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.searchThemes",
+      "source": "Find a theme",
+      "translation": "བརྗོད་དོན་ཅིག་འཚོལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.lessThemes",
+      "source": "Show fewer themes",
+      "translation": "བརྗོད་དོན་ཉུང་སུ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.memoryNav",
+      "source": "Memory",
+      "translation": "དྲན་ཤེས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.familyCalendar",
+      "source": "Calendar",
+      "translation": "ཟླ་ཐོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activity",
+      "source": "Activity",
+      "translation": "བྱ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.challenge",
+      "source": "Current challenge",
+      "translation": "ད་ལྟོའི་གདོང་ལེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.launchChallenge",
+      "source": "Create a challenge",
+      "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.joinChallenge",
+      "source": "View challenge",
+      "translation": "གདོང་ལེན་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.cheer",
+      "source": "Well done",
+      "translation": "ལེགས་ཤོམ་འབད་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.cheered",
+      "source": "Encouragement sent",
+      "translation": "བློ་སྤོབས་གཏང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.familyTools",
+      "source": "Your family space",
+      "translation": "ཁྱོད་ཀྱི་བཟའ་ཚང་གི་ས་སྒོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.members",
+      "source": "Members",
+      "translation": "འཐུས་མི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.invite",
+      "source": "Invite",
+      "translation": "མགྲོན་འབོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activityAll",
+      "source": "All activity",
+      "translation": "བྱ་བ་ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.familySettings",
+      "source": "Settings",
+      "translation": "སྒྲིག་སྟངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.familyStart",
+      "source": "Begin together",
+      "translation": "མཉམ་ཅིག་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.create",
+      "source": "Create a family",
+      "translation": "བཟའ་ཚང་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.join",
+      "source": "Join a family",
+      "translation": "བཟའ་ཚང་ཅིག་ནང་འཛུལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activity_challenge-done",
+      "source": "completed",
+      "translation": "མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.verseNumber",
+      "source": "Verse {{number}}",
+      "translation": "ཚིག་བཅད་ {{number}}",
+      "placeholders": [
+        "number"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.notRevealed",
+      "source": "Not revealed yet",
+      "translation": "ད་ལྟོ་མ་སྟོན་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.hideLast",
+      "source": "Hide the last part",
+      "translation": "མཇུག་གི་ཆ་ཤས་སྦ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.restart",
+      "source": "Start again",
+      "translation": "ལོག་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.passageNavigation",
+      "source": "Verses to practice",
+      "translation": "སྦྱོང་བརྡར་འབད་ནིའི་ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.cardsTitle",
+      "source": "Recall the verse",
+      "translation": "ཚིག་བཅད་བློ་ལས་དྲན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.tryWriting",
+      "source": "Try writing",
+      "translation": "བྲི་ནི་འབད་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reader.chooseVerse",
+      "source": "Choose a verse",
+      "translation": "ཚིག་བཅད་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reader.openVerse",
+      "source": "Open verse {{verse}}",
+      "translation": "ཚིག་བཅད་ {{verse}} ཁ་ཕྱེ།",
+      "placeholders": [
+        "verse"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reader.openingApp",
+      "source": "Opening your space…",
+      "translation": "ཁྱོད་ཀྱི་ས་སྒོ་ཁ་ཕྱེ་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.detailedStats",
+      "source": "View detailed statistics",
+      "translation": "གནས་ཚད་ཀྱི་ཁ་གསལ་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.firstPassage",
+      "source": "Your first passage",
+      "translation": "ཁྱོད་ཀྱི་ཚིག་ཚན་དང་པ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.choosePassage",
+      "source": "Choose a passage",
+      "translation": "ཚིག་ཚན་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.resumeReview",
+      "source": "Resume my review",
+      "translation": "ངེའི་བསྐྱར་སྦྱོང་འཕྲོ་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.readPassage",
+      "source": "Read this passage",
+      "translation": "ཚིག་ཚན་འདི་ལྷག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.earlierReviews",
+      "source": "To revisit",
+      "translation": "ལོག་བལྟ་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.searchLabel",
+      "source": "Search for a book",
+      "translation": "དཔེ་དེབ་ཅིག་འཚོལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.chooseTranslation",
+      "source": "Choose a translation",
+      "translation": "སྐད་བསྒྱུར་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.sessionEnd",
+      "source": "End of session",
+      "translation": "ལས་རིམ་གྱི་མཇུག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.nextReviewLabel",
+      "source": "Next review",
+      "translation": "ཤུལ་མའི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.openReviewQueue",
+      "source": "View my reviews",
+      "translation": "ངེའི་བསྐྱར་སྦྱོང་ཚུ་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.journeyOverview",
+      "source": "Your journey",
+      "translation": "ཁྱོད་ཀྱི་འགྲུལ་ལམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.openChapter",
+      "source": "Open chapter {{chapter}}",
+      "translation": "ལེའུ་ {{chapter}} ཁ་ཕྱེ།",
+      "placeholders": [
+        "chapter"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.step",
+      "source": "Step {{current}} of {{total}}",
+      "translation": "གོ་རིམ་ {{current}} / {{total}}",
+      "placeholders": [
+        "current",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.progress",
+      "source": "Prepare your space",
+      "translation": "ཁྱོད་ཀྱི་ས་སྒོ་གྲ་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.searchLanguage",
+      "source": "Find a language",
+      "translation": "སྐད་ཡིག་ཅིག་འཚོལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.selectedLanguage",
+      "source": "Selected language:",
+      "translation": "གདམ་ཁ་རྐྱབ་པའི་སྐད་ཡིག་:",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.languageCatalogue",
+      "source": "All languages",
+      "translation": "སྐད་ཡིག་ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.suggestedLanguages",
+      "source": "Start here",
+      "translation": "ནཱ་ལས་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.showSuggestions",
+      "source": "Back to suggestions",
+      "translation": "བསམ་འཆར་ཚུ་ལུ་ལོག་འགྱོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.showAllLanguages",
+      "source": "View all {{count}} languages",
+      "translation": "སྐད་ཡིག་ {{count}} ཆ་མཉམ་བལྟ།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.languagePages",
+      "source": "Language pages",
+      "translation": "སྐད་ཡིག་གི་ཤོག་ལེབ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.previousPage",
+      "source": "Previous",
+      "translation": "ཧེ་མམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.nextPage",
+      "source": "Next",
+      "translation": "ཤུལ་མམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.page",
+      "source": "Page {{current}} of {{total}}",
+      "translation": "ཤོག་ལེབ་ {{current}} / {{total}}",
+      "placeholders": [
+        "current",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.welcomeTitle",
+      "source": "Read. Keep. Return.",
+      "translation": "ལྷག། བསྲུང་། ལོག་ཤོག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.begin",
+      "source": "Prepare my space",
+      "translation": "ངེའི་ས་སྒོ་གྲ་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.profileTitle",
+      "source": "What should we call you?",
+      "translation": "ཁྱོད་ལུ་ག་ཅི་ཟེར་སླབ་ནི?",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.readyTitle",
+      "source": "Your space is ready.",
+      "translation": "ཁྱོད་ཀྱི་ས་སྒོ་གྲ་སྒྲིག་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.enter",
+      "source": "Open my space",
+      "translation": "ངེའི་ས་སྒོ་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.availableBibles",
+      "source": "Ready to read",
+      "translation": "ལྷག་ནིའི་གྲ་སྒྲིག་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "common.actionFailed",
+      "source": "The action failed. Try again.",
+      "translation": "ལཱ་འདི་མ་འགྲུབ། ལོག་འབད་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "common.clear",
+      "source": "Clear",
+      "translation": "བསལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "common.copy",
+      "source": "Copy",
+      "translation": "འདྲ་བཤུས་རྐྱབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "common.expandCollapse",
+      "source": "Expand / collapse",
+      "translation": "རྒྱ་བསྐྱེད་ / བསྡུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "common.edit",
+      "source": "Edit",
+      "translation": "ཞུན་དག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.benefit1Title",
+      "source": "The right moment",
+      "translation": "དུས་ཚོད་འོས་འབབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.benefit2Title",
+      "source": "Fewer reviews",
+      "translation": "བསྐྱར་སྦྱོང་ཉུང་སུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.fsrsDay1",
+      "source": "Day 1",
+      "translation": "ཉིནམ་ 1",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.fsrsDay7",
+      "source": "Day 7",
+      "translation": "ཉིནམ་ 7",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.fsrsMonth1",
+      "source": "Month 1",
+      "translation": "ཟླཝ་ 1",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.day1",
+      "source": "Day 1",
+      "translation": "ཉིནམ་ 1",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.day7",
+      "source": "Day 7",
+      "translation": "ཉིནམ་ 7",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.month1",
+      "source": "Month 1",
+      "translation": "ཟླཝ་ 1",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.firstVerseTitle",
+      "source": "Your first verse",
+      "translation": "ཁྱོད་ཀྱི་ཚིག་བཅད་དང་པ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.today",
+      "source": "Today",
+      "translation": "ད་རིས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.streakRing",
+      "source": "{{done}} of the last 7 days",
+      "translation": "ཧེ་མའི་ཉིནམ་ 7 ནང་ལས་ {{done}}",
+      "placeholders": [
+        "done"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.streakDays",
+      "source": "{{count}} consecutive days",
+      "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.dataUnavailable",
+      "source": "Data unavailable",
+      "translation": "གནས་སྡུད་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.viewProgress",
+      "source": "View progress",
+      "translation": "ཡར་རྒྱས་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.newVerseDesc",
+      "source": "New verse",
+      "translation": "ཚིག་བཅད་གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.reviewsDue",
+      "source": "Reviews due",
+      "translation": "དུས་ལུ་བབས་པའི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.memorizeDesc",
+      "source": "New verse",
+      "translation": "ཚིག་བཅད་གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.quickSettings",
+      "source": "Reading settings",
+      "translation": "ལྷག་ནིའི་སྒྲིག་སྟངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.fontSize",
+      "source": "Text size",
+      "translation": "ཡི་གུའི་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.continuous",
+      "source": "Continuous reading",
+      "translation": "འཕྲོ་མཐུད་ལྷག་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.verseNumbers",
+      "source": "Verse numbers",
+      "translation": "ཚིག་བཅད་ཀྱི་ཨང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.clearSearch",
+      "source": "Clear the search",
+      "translation": "འཚོལ་ཞིབ་བསལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.verseLayout",
+      "source": "Verse layout",
+      "translation": "ཚིག་བཅད་ཀྱི་བཀོད་རིས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.verseFlow",
+      "source": "Continuous text",
+      "translation": "འཕྲོ་མཐུད་ཀྱི་ཡི་གུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.verseBlocks",
+      "source": "Verse blocks",
+      "translation": "ཚིག་བཅད་ཀྱི་ཚན་པ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.readingMode",
+      "source": "Chapter navigation",
+      "translation": "ལེའུའི་ལམ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.continuousMode",
+      "source": "Continuous reading",
+      "translation": "འཕྲོ་མཐུད་ལྷག་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.chapterMode",
+      "source": "One chapter at a time",
+      "translation": "ཐེངས་རེ་ལུ་ལེའུ་རེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.previousChapter",
+      "source": "Previous chapter",
+      "translation": "ཧེ་མའི་ལེའུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.nextChapter",
+      "source": "Next chapter",
+      "translation": "ཤུལ་མའི་ལེའུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.selectionCount",
+      "source": "{count} verses",
+      "translation": "ཚིག་བཅད་ {count}",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightColor",
+      "source": "Highlight colour",
+      "translation": "མཐོང་གསལ་ཚོས་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightClear",
+      "source": "Remove",
+      "translation": "རྩ་བསྐྲད་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightRemove",
+      "source": "remove",
+      "translation": "རྩ་བསྐྲད་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightColors.gold",
+      "source": "Honey",
+      "translation": "སྦྲང་རྩི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightColors.leaf",
+      "source": "Leaf",
+      "translation": "འདབ་མ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightColors.sky",
+      "source": "Sky",
+      "translation": "གནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightColors.violet",
+      "source": "Violet",
+      "translation": "མུ་མེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.continuousReading",
+      "source": "Continuous reading",
+      "translation": "འཕྲོ་མཐུད་ལྷག་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.previousPassages",
+      "source": "Previous passages",
+      "translation": "ཧེ་མའི་ཚིག་ཚན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.nextPassages",
+      "source": "Show more",
+      "translation": "ཧེང་བཀལ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.noResultsTitle",
+      "source": "No book found",
+      "translation": "དཔེ་དེབ་མ་ཐོབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.chapterLoading",
+      "source": "Loading chapter…",
+      "translation": "ལེའུ་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "session.memorizeVerse",
+      "source": "Memorise a verse",
+      "translation": "ཚིག་བཅད་ཅིག་བློ་ལུ་བཟུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "session.masteredCount",
+      "source": "mastered",
+      "translation": "བྱང་ཆུབ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "review.due",
+      "source": "Reviews to do",
+      "translation": "འབད་དགོ་པའི་བསྐྱར་སྦྱོང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.unavailable",
+      "source": "Statistics unavailable",
+      "translation": "གནས་ཚད་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.masteryTitle",
+      "source": "Mastery",
+      "translation": "བྱང་ཆུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.versesMastered",
+      "source": "Mastered verses",
+      "translation": "བྱང་ཆུབ་པའི་ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.inProgressSingle",
+      "source": "In progress",
+      "translation": "འབད་བའི་བསྒང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.aboutSection",
+      "source": "About VersyFlow",
+      "translation": "VersyFlow གི་སྐོར་ལས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.allSettings",
+      "source": "All settings",
+      "translation": "སྒྲིག་སྟངས་ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.openHub",
+      "source": "Open the full settings",
+      "translation": "སྒྲིག་སྟངས་ཆ་མཉམ་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.background",
+      "source": "Background",
+      "translation": "རྒྱབ་གཟུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.bgNone",
+      "source": "None",
+      "translation": "ཅི་ཡང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.bgGradient",
+      "source": "Gradient",
+      "translation": "ཚོས་གཞི་རིམ་འགྱུར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.bgImage",
+      "source": "Image",
+      "translation": "གཟུགས་བརྙན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.hybrid",
+      "source": "Hybrid",
+      "translation": "སླ་བསྲེས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.uiFont",
+      "source": "Interface font",
+      "translation": "ལས་རིམ་གྱི་ཡིག་གཟུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.deleteAccountUnavailable",
+      "source": "Offline",
+      "translation": "ཡོངས་འབྲེལ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.export",
+      "source": "Export my data",
+      "translation": "ངེའི་གནས་སྡུད་ཕྱིར་འདྲེན་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.import",
+      "source": "Import data",
+      "translation": "གནས་སྡུད་ནང་འདྲེན་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appIconTab",
+      "source": "Icon",
+      "translation": "ངོ་རྟགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appIconSection",
+      "source": "App Icon",
+      "translation": "ལས་རིམ་གྱི་ངོ་རྟགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appIconFree",
+      "source": "Default",
+      "translation": "སྔོན་སྒྲིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appIconPremium",
+      "source": "Collection",
+      "translation": "བསྡུ་གསོག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.seasonal",
+      "source": "Seasons & Celebrations",
+      "translation": "དུས་ཚིགས་དང་དུས་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.reducedTransparency",
+      "source": "Reduce transparency",
+      "translation": "དྭངས་གསལ་མར་ཕབ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.highContrast",
+      "source": "High contrast",
+      "translation": "ཁྱད་པར་མཐོ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.reading.size",
+      "source": "Size",
+      "translation": "ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.reading.lineHeight",
+      "source": "Line height",
+      "translation": "གྲལ་ཐིག་གི་མཐོ་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.reading.letterSpacing",
+      "source": "Letter spacing",
+      "translation": "ཡི་གུའི་བར་སྟོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.reading.lineLength",
+      "source": "Column width",
+      "translation": "ཀེར་ཐིག་གི་རྒྱ་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.langCount",
+      "source": "{{count}} language",
+      "translation": "སྐད་ཡིག་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.langVersionsCount",
+      "source": "{{count}} version",
+      "translation": "ཐོན་རིམ་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.translationDetail",
+      "source": "Details",
+      "translation": "ཁ་གསལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.translationChapters",
+      "source": "{{count}} chapter",
+      "translation": "ལེའུ་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.translationVerses",
+      "source": "{{count}} verse",
+      "translation": "ཚིག་བཅད་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.translationNotAvailable",
+      "source": "Stats unavailable",
+      "translation": "གནས་ཚད་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.bibleSection",
+      "source": "Bible",
+      "translation": "དམ་པའི་གསུང་རབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appSection",
+      "source": "App",
+      "translation": "ལས་རིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appearanceSection",
+      "source": "Appearance & Reading",
+      "translation": "འཆར་སྣང་དང་ལྷག་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataSection",
+      "source": "Data & Sync",
+      "translation": "གནས་སྡུད་དང་མཉམ་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.newFeaturesSection",
+      "source": "What's New",
+      "translation": "གསརཔ་ག་ཅི་ཡོད?",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.devSection",
+      "source": "Testing & Development",
+      "translation": "བརྟག་ཞིབ་དང་གོང་འཕེལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navigationSection",
+      "source": "Navigation & Pages",
+      "translation": "ལམ་སྟོན་དང་ཤོག་ལེབ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navigationBottomBar",
+      "source": "Bottom bar",
+      "translation": "འོག་གི་ཐིག་ཁྲམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navExpPage",
+      "source": "Bible (reading)",
+      "translation": "དམ་པའི་གསུང་རབ་ (ལྷག་ནི)",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navProgPage",
+      "source": "Stats & progress",
+      "translation": "གནས་ཚད་དང་ཡར་རྒྱས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.versions",
+      "source": "Bible versions",
+      "translation": "དམ་པའི་གསུང་རབ་ཀྱི་ཐོན་རིམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.whatsNew",
+      "source": "What's new",
+      "translation": "གསརཔ་ག་ཅི་ཡོད?",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.notificationScheduled",
+      "source": "Reminder scheduled",
+      "translation": "དྲན་བསྐུལ་གྱི་དུས་ཚོད་བཟོས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.notificationPush",
+      "source": "Local notifications",
+      "translation": "འཕྲུལ་ཆས་འདིའི་བརྡ་བསྐུལ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.notificationSchedule",
+      "source": "Schedule reminders",
+      "translation": "དྲན་བསྐུལ་གྱི་དུས་ཚོད་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.notificationCancel",
+      "source": "Cancel scheduled reminders",
+      "translation": "དུས་ཚོད་བཟོས་པའི་དྲན་བསྐུལ་ཚུ་ཆ་མེད་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.memorize",
+      "source": "Memorize",
+      "translation": "བློ་ལུ་བཟུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.copy",
+      "source": "Copy",
+      "translation": "འདྲ་བཤུས་རྐྱབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.copied",
+      "source": "Copied",
+      "translation": "འདྲ་བཤུས་རྐྱབ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.note",
+      "source": "Note",
+      "translation": "དྲན་ཐོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.tag",
+      "source": "Tag",
+      "translation": "ངོ་རྟགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.compare",
+      "source": "Compare",
+      "translation": "ག་བསྡུར་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.favorite",
+      "source": "Favorite",
+      "translation": "དགའ་ཤོས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.highlight",
+      "source": "Highlight",
+      "translation": "མཐོང་གསལ་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.highlightCleared",
+      "source": "Highlight removed",
+      "translation": "མཐོང་གསལ་བཏོན་བཏང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataActivities",
+      "source": "My activities",
+      "translation": "ངེའི་བྱ་བ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataHighlights",
+      "source": "My highlights",
+      "translation": "ངེའི་མཐོང་གསལ་བཟོས་པ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataStats",
+      "source": "My statistics",
+      "translation": "ངེའི་གནས་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataReviewHistory",
+      "source": "Review history",
+      "translation": "བསྐྱར་སྦྱོང་གི་ལོ་རྒྱུས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.versionTypeBadge",
+      "source": "Version type",
+      "translation": "ཐོན་རིམ་གྱི་དབྱེ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.unknownLanguageGroup",
+      "source": "Other versions",
+      "translation": "ཐོན་རིམ་གཞན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.notInBuild",
+      "source": "Not included",
+      "translation": "གྲངས་སུ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "comparison.language",
+      "source": "Comparison language",
+      "translation": "ག་བསྡུར་གྱི་སྐད་ཡིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "family.localAnswers",
+      "source": "Answers on this device",
+      "translation": "འཕྲུལ་ཆས་འདིའི་ལན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "family.loadFailed",
+      "source": "Members unavailable",
+      "translation": "འཐུས་མི་ཚུ་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "nav.explorePage",
+      "source": "Bible (reading)",
+      "translation": "དམ་པའི་གསུང་རབ་ (ལྷག་ནི)",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "nav.progressPage",
+      "source": "Statistics & progress",
+      "translation": "གནས་ཚད་དང་ཡར་རྒྱས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "nav.brandHome",
+      "source": "VersyFlow — Home",
+      "translation": "VersyFlow — ཁྱིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "nav.newSession",
+      "source": "New session",
+      "translation": "ལས་རིམ་གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "nav.expandRail",
+      "source": "Expand navigation",
+      "translation": "ལམ་སྟོན་རྒྱ་བསྐྱེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "nav.collapseRail",
+      "source": "Collapse navigation",
+      "translation": "ལམ་སྟོན་བསྡུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "search.indexing",
+      "source": "Preparing search…",
+      "translation": "འཚོལ་ཞིབ་གྲ་སྒྲིག་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.status.new",
+      "source": "New",
+      "translation": "གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.status.due",
+      "source": "Due",
+      "translation": "དུས་ལུ་བབས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.status.consolidated",
+      "source": "Consolidated",
+      "translation": "བརྟན་པོ་བཟོས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.levelValue",
+      "source": "Level {{level}} / 3",
+      "translation": "གནས་རིམ་ {{level}} / 3",
+      "placeholders": [
+        "level"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.expectedWord",
+      "source": "Expected: {{word}}",
+      "translation": "རེ་བ་བསྐྱེད་མི་: {{word}}",
+      "placeholders": [
+        "word"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.correctCount",
+      "source": "right",
+      "translation": "བདེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.wrongCount",
+      "source": "to review",
+      "translation": "བསྐྱར་སྦྱོང་འབད་དགོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.retry",
+      "source": "Try again",
+      "translation": "ལོག་འབད་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.referenceRight",
+      "source": "Reference correct",
+      "translation": "ལུང་ཚིག་གི་གནས་ས་འགྲིགས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.referenceWrong",
+      "source": "Reference wrong",
+      "translation": "ལུང་ཚིག་གི་གནས་ས་འཛོལ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notifications.loading",
+      "source": "Loading notifications…",
+      "translation": "བརྡ་བསྐུལ་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.changePhoto",
+      "source": "Change profile photo",
+      "translation": "གསལ་བཤད་ཀྱི་པར་སོར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.slogan",
+      "source": "Your slogan",
+      "translation": "ཁྱོད་ཀྱི་འབོད་ཚིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.statsUnavailable",
+      "source": "Statistics unavailable",
+      "translation": "གནས་ཚད་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "auth.identify",
+      "source": "Who are you?",
+      "translation": "ཁྱོད་ག་ཨིན་ན?",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "auth.ready",
+      "source": "You're identified",
+      "translation": "ཁྱོད་ཀྱི་ངོ་རྟགས་ཤེས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "collections.loadingFavorites",
+      "source": "Loading favorites…",
+      "translation": "དགའ་ཤོས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "achievements.loading",
+      "source": "Loading achievements…",
+      "translation": "གྲུབ་འབྲས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "achievements.noneYet",
+      "source": "No achievements yet",
+      "translation": "གྲུབ་འབྲས་ད་ལྟོ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "analytics.reload",
+      "source": "Refresh",
+      "translation": "ཡང་བསྐྱར་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodCards",
+      "source": "Cards",
+      "translation": "ཤོག་བྱང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodWriting",
+      "source": "Writing",
+      "translation": "བྲི་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.noVerseChosen",
+      "source": "No verse selected",
+      "translation": "ཚིག་བཅད་མ་གདམ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.chooseVerse",
+      "source": "Pick a verse",
+      "translation": "ཚིག་བཅད་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.restartReveal",
+      "source": "Start over",
+      "translation": "འགོ་ལས་ལོག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.lastKnown",
+      "source": "Last known",
+      "translation": "མཐའ་མར་ཤེས་ཡོད་མི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.emptyTitle",
+      "source": "No reviews recorded",
+      "translation": "བསྐྱར་སྦྱོང་ཐོ་བཀོད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.totalReviews",
+      "source": "Recorded reviews",
+      "translation": "ཐོ་བཀོད་ཡོད་པའི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.sessionsCount",
+      "source": "Sessions",
+      "translation": "ལས་རིམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.filterByVerse",
+      "source": "Filter by verse",
+      "translation": "ཚིག་བཅད་ལྟར་བཙག་འཐུ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.allVerses",
+      "source": "All verses",
+      "translation": "ཚིག་བཅད་ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "dock.family",
+      "source": "Family",
+      "translation": "བཟའ་ཚང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "dock.versions",
+      "source": "Versions",
+      "translation": "ཐོན་རིམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.collapse",
+      "source": "Collapse",
+      "translation": "བསྡུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.expand",
+      "source": "Expand",
+      "translation": "རྒྱ་བསྐྱེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.chooseExercise",
+      "source": "Choose an exercise",
+      "translation": "སྦྱོང་བརྡར་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.suggested",
+      "source": "Suggested exercise",
+      "translation": "བསམ་འཆར་བཀོད་པའི་སྦྱོང་བརྡར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.mode_reveal",
+      "source": "Reveal",
+      "translation": "སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.mode_mask",
+      "source": "Hide",
+      "translation": "སྦ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.mode_cards",
+      "source": "Cards",
+      "translation": "ཤོག་བྱང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.mode_write",
+      "source": "Write",
+      "translation": "བྲི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.hideText",
+      "source": "Hide text",
+      "translation": "ཡི་གུ་སྦ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.showText",
+      "source": "Show text",
+      "translation": "ཡི་གུ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.finishPractice",
+      "source": "Finish practice",
+      "translation": "སྦྱོང་བརྡར་མཇུག་བསྡུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.textLoading",
+      "source": "Reading the text…",
+      "translation": "ཡི་གུ་ལྷག་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "loading.reader",
+      "source": "Loading the text…",
+      "translation": "ཡི་གུ་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "loading.exercise",
+      "source": "Preparing the exercise…",
+      "translation": "སྦྱོང་བརྡར་གྲ་སྒྲིག་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "loading.workspace",
+      "source": "Loading the verse…",
+      "translation": "ཚིག་བཅད་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "loading.list",
+      "source": "Loading the list…",
+      "translation": "ཐོ་ཡིག་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "loading.dashboard",
+      "source": "Loading the numbers…",
+      "translation": "ཨང་གྲངས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "loading.form",
+      "source": "Loading the screen…",
+      "translation": "གསལ་གཞི་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.chooseTheme",
+      "source": "Choose this theme",
+      "translation": "བརྗོད་དོན་འདི་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.shareTitle",
+      "source": "Share your journey",
+      "translation": "ཁྱོད་ཀྱི་འགྲུལ་ལམ་བརྗེ་སོར་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.createAccount",
+      "source": "Create my account",
+      "translation": "ངེའི་རྩིས་ཁྲ་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.signIn",
+      "source": "Sign in",
+      "translation": "ནང་འཛུལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.signInTitle",
+      "source": "Welcome back",
+      "translation": "ལོག་བྱོན་པར་ལེགས་སོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.signUpTitle",
+      "source": "Let’s begin together",
+      "translation": "མཉམ་ཅིག་འགོ་བཙུགས་གེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.password",
+      "source": "Password",
+      "translation": "གསང་ཚིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.step",
+      "source": "YOUR JOURNEY",
+      "translation": "ཁྱོད་ཀྱི་འགྲུལ་ལམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.ready",
+      "source": "ALL SET",
+      "translation": "གྲ་སྒྲིག་ཆ་མཉམ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.familyTitle",
+      "source": "Grow together",
+      "translation": "མཉམ་ཅིག་ཡར་རྒྱས་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.profileTitle",
+      "source": "Your space, your story",
+      "translation": "ཁྱོད་ཀྱི་ས་སྒོ། ཁྱོད་ཀྱི་ལོ་རྒྱུས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.colorsTitle",
+      "source": "Choose your colors",
+      "translation": "ཁྱོད་ཀྱི་ཚོས་གཞི་ཚུ་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.enter",
+      "source": "Enter my space",
+      "translation": "ངེའི་ས་སྒོ་ནང་འཛུལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "errorBoundary.title",
+      "source": "Something went wrong",
+      "translation": "འཛོལ་བ་ཅིག་བྱུང་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "errorBoundary.retry",
+      "source": "Try again",
+      "translation": "ལོག་འབད་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "errorBoundary.home",
+      "source": "Home",
+      "translation": "ཁྱིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryTitle",
+      "source": "Understand your memory",
+      "translation": "ཁྱོད་ཀྱི་དྲན་ཤེས་ཧ་གོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryVerse",
+      "source": "Verse analysed",
+      "translation": "དབྱེ་ཞིབ་འབད་པའི་ཚིག་བཅད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryToday",
+      "source": "Today",
+      "translation": "ད་རིས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryReview",
+      "source": "Recorded review",
+      "translation": "ཐོ་བཀོད་ཡོད་པའི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.views",
+      "source": "Explore progress",
+      "translation": "ཡར་རྒྱས་ཞིབ་འཚོལ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.viewMemory",
+      "source": "Memory",
+      "translation": "དྲན་ཤེས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.viewActivity",
+      "source": "Activity",
+      "translation": "བྱ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.viewLibrary",
+      "source": "Collection",
+      "translation": "བསྡུ་གསོག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.activityViews",
+      "source": "Activity view",
+      "translation": "བྱ་བའི་མཐོང་སྣང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.activeDays",
+      "source": "active days",
+      "translation": "བྱ་བ་འབད་པའི་ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.again",
+      "source": "Again",
+      "translation": "ལོག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.areaSubtitle",
+      "source": "Over the last {{days}} days",
+      "translation": "ཧེ་མའི་ཉིནམ་ {{days}} ནང་།",
+      "placeholders": [
+        "days"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "translation": "ཉིནམ་རེའི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.axisBreadth",
+      "source": "Breadth",
+      "translation": "རྒྱ་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.axisConsistency",
+      "source": "Consistency",
+      "translation": "རྒྱུན་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.axisEase",
+      "source": "Ease",
+      "translation": "འཇམ་ཏོང་ཏོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.axisMastery",
+      "source": "Mastery",
+      "translation": "བྱང་ཆུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.axisStreak",
+      "source": "Streak",
+      "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.axisVolume",
+      "source": "Volume",
+      "translation": "མང་ཉུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardConsistency",
+      "source": "Consistency",
+      "translation": "རྒྱུན་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardEase",
+      "source": "Ease",
+      "translation": "འཇམ་ཏོང་ཏོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardMastery",
+      "source": "Mastery",
+      "translation": "བྱང་ཆུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardReviewsUnit",
+      "source": "rev.",
+      "translation": "བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardSameAsYesterday",
+      "source": "Same as yesterday",
+      "translation": "ཁ་རྩང་དང་འདྲ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardStreak",
+      "source": "Streak",
+      "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardStreakHint",
+      "source": "Consecutive days",
+      "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardStreakRing",
+      "source": "of 30 d",
+      "translation": "ཉིནམ་ 30 ནང་ལས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardToday",
+      "source": "Reviews today",
+      "translation": "ད་རིས་ཀྱི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardWeek",
+      "source": "This week",
+      "translation": "བདུན་ཕྲག་འདི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.daysShort",
+      "source": "d",
+      "translation": "ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.easy",
+      "source": "Easy",
+      "translation": "འཇམ་ཏོང་ཏོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.good",
+      "source": "Good",
+      "translation": "ལེགས་ཤོམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.hard",
+      "source": "Hard",
+      "translation": "ལཱ་ཁག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.inProgress",
+      "source": "In progress",
+      "translation": "འབད་བའི་བསྒང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.inactiveDays",
+      "source": "days without review",
+      "translation": "བསྐྱར་སྦྱོང་མ་འབད་བའི་ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.lastWeekShort",
+      "source": "Previous",
+      "translation": "ཧེ་མམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.loading",
+      "source": "Building charts…",
+      "translation": "གནས་ཚད་ཀྱི་པར་རིས་བཟོ་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.mastered",
+      "source": "Mastered",
+      "translation": "བྱང་ཆུབ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.masteredShort",
+      "source": "mastered",
+      "translation": "བྱང་ཆུབ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.new",
+      "source": "New",
+      "translation": "གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.noComparison",
+      "source": "No comparison",
+      "translation": "ག་བསྡུར་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.noReviews",
+      "source": "No reviews recorded",
+      "translation": "བསྐྱར་སྦྱོང་ཐོ་བཀོད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.statusTitle",
+      "source": "Verses by status",
+      "translation": "གནས་སྟངས་ལྟར་གྱི་ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.streakSubtitle",
+      "source": "Each dot is one day",
+      "translation": "ཚག་རེ་རེ་ཉིནམ་རེ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.thisWeekShort",
+      "source": "This wk",
+      "translation": "བདུན་ཕྲག་འདི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.totalReviews",
+      "source": "Reviews",
+      "translation": "བསྐྱར་སྦྱོང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.verses",
+      "source": "verses",
+      "translation": "ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.weekdayTitle",
+      "source": "Activity by day",
+      "translation": "ཉིནམ་ལྟར་གྱི་བྱ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyTitle",
+      "source": "Family · demo",
+      "translation": "བཟའ་ཚང་ · དཔེ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyKicker",
+      "source": "Demo space",
+      "translation": "དཔེ་སྟོན་གྱི་ས་སྒོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyParent",
+      "source": "parent",
+      "translation": "ཕམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyChild",
+      "source": "child",
+      "translation": "ཨ་ལོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyActivity",
+      "source": "Test activity",
+      "translation": "བྱ་བ་བརྟག་ཞིབ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyChallenge",
+      "source": "Test challenge",
+      "translation": "གདོང་ལེན་བརྟག་ཞིབ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyResetChallenge",
+      "source": "Reset challenge",
+      "translation": "གདོང་ལེན་ལོག་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.enter",
+      "source": "View demo",
+      "translation": "དཔེ་སྟོན་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.exit",
+      "source": "Exit demo",
+      "translation": "དཔེ་སྟོན་ལས་ཕྱིར་ཐོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.enterLongPreview",
+      "source": "Simulate 6 months",
+      "translation": "ཟླཝ་ 6 གི་དཔེ་སྟོན་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.badge",
+      "source": "Demo",
+      "translation": "དཔེ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.panelTitle",
+      "source": "Demo mode",
+      "translation": "དཔེ་སྟོན་གྱི་ཐབས་ལམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.statStorage",
+      "source": "Demo storage",
+      "translation": "དཔེ་སྟོན་གནས་སྡུད་བསག་ས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.startedAt",
+      "source": "Demo started on {{date}}.",
+      "translation": "དཔེ་སྟོན་ {{date}} ལུ་འགོ་བཙུགས་ཡོད།",
+      "placeholders": [
+        "date"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.startedUnknown",
+      "source": "Start date unknown.",
+      "translation": "འགོ་བཙུགས་པའི་ཚེས་གྲངས་མི་ཤེས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.reset",
+      "source": "Reset demo",
+      "translation": "དཔེ་སྟོན་ལོག་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.resetting",
+      "source": "Resetting…",
+      "translation": "ལོག་སྒྲིག་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.entering",
+      "source": "Opening…",
+      "translation": "ཁ་ཕྱེ་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.title",
+      "source": "Weekly schedule",
+      "translation": "བདུན་ཕྲག་གི་ལས་རིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.memorization",
+      "source": "Bible memorization",
+      "translation": "དམ་པའི་གསུང་རབ་བློ་ལུ་བཟུང་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.days",
+      "source": "Days",
+      "translation": "ཉིནམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.time",
+      "source": "Time",
+      "translation": "དུས་ཚོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.save",
+      "source": "Save schedule",
+      "translation": "ལས་རིམ་བསྲུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.working",
+      "source": "Saving…",
+      "translation": "བསྲུང་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.created",
+      "source": "Memorization added",
+      "translation": "བློ་ལུ་བཟུང་ནི་ཁ་སྐོང་འབད་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.createdCount",
+      "source": "{{count}} added",
+      "translation": "{{count}} ཁ་སྐོང་འབད་ཡོད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.dueCount",
+      "source": "{{count}} due",
+      "translation": "{{count}} དུས་ལུ་བབས་ཡོད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.timeline",
+      "source": "Activity for this day",
+      "translation": "ཉིནམ་འདིའི་བྱ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.reviewed",
+      "source": "Last review",
+      "translation": "མཇུག་གི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.added",
+      "source": "Added to memorization",
+      "translation": "བློ་ལུ་བཟུང་ནི་ནང་ཁ་སྐོང་འབད་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.reviewedCount",
+      "source": "{{count}} review(s)",
+      "translation": "བསྐྱར་སྦྱོང་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.reviewRated",
+      "source": "Review rated “{{rating}}”",
+      "translation": "བསྐྱར་སྦྱོང་གི་སྐུགས་ “{{rating}}”",
+      "placeholders": [
+        "rating"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.historyTitle",
+      "source": "Recent history",
+      "translation": "ཉེ་བའི་ལོ་རྒྱུས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "translation": "ད་ལྟོ་བསྐྱར་སྦྱོང་ཐོ་བཀོད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.openHistory",
+      "source": "Open full history",
+      "translation": "ལོ་རྒྱུས་ཆ་མཉམ་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.unknownVerse",
+      "source": "Verse",
+      "translation": "ཚིག་བཅད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.legacyShort",
+      "source": "Last known review",
+      "translation": "མཐའ་མར་ཤེས་པའི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_net",
+      "source": "Clear",
+      "translation": "བསལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_equilibre",
+      "source": "Balanced",
+      "translation": "དོ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_doux",
+      "source": "Soft",
+      "translation": "འཇམ་པོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPreset_opaque",
+      "source": "Opaque",
+      "translation": "མཐོང་མ་ཚུགསཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassCustom",
+      "source": "Custom",
+      "translation": "རང་སྒྲིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassField_bgBlur",
+      "source": "Image blur",
+      "translation": "པར་གྱི་རབ་རིབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassField_veilAlpha",
+      "source": "Veil",
+      "translation": "ཁེབས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.transparent",
+      "source": "Transparent",
+      "translation": "དྭངས་གསལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.opaque",
+      "source": "Opaque",
+      "translation": "མཐོང་མ་ཚུགསཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassLowReadability",
+      "source": "Reduced readability",
+      "translation": "ལྷག་ནིའི་གསལ་ཆ་ཉུང་སུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.resetText",
+      "source": "Reset text",
+      "translation": "ཡི་གུ་ལོག་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.themeFont",
+      "source": "Theme font",
+      "translation": "བརྗོད་དོན་གྱི་ཡིག་གཟུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.currentFont",
+      "source": "Current font: {{font}}",
+      "translation": "ད་ལྟོའི་ཡིག་གཟུགས་: {{font}}",
+      "placeholders": [
+        "font"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.liveReading",
+      "source": "Reading preview",
+      "translation": "ལྷག་ནིའི་སྔོན་ལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.button",
+      "source": "Button",
+      "translation": "ཨེབ་རྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.activeTab",
+      "source": "Active tab",
+      "translation": "ད་ལྟོའི་ཤོག་བྱང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.progressRing",
+      "source": "Progress ring",
+      "translation": "ཡར་རྒྱས་ཀྱི་སྒོར་ཐིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.imageUnavailable",
+      "source": "Image unavailable",
+      "translation": "པར་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.background",
+      "source": "Background",
+      "translation": "རྒྱབ་གཟུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.text",
+      "source": "Text",
+      "translation": "ཡི་གུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glass",
+      "source": "Glass",
+      "translation": "ཤེལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.preview",
+      "source": "Preview",
+      "translation": "སྔོན་ལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.reset",
+      "source": "Reset",
+      "translation": "ལོག་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.all",
+      "source": "All",
+      "translation": "ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.categories",
+      "source": "Categories",
+      "translation": "དབྱེ་ཁག་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_foi-victoire",
+      "source": "Faith & Victory",
+      "translation": "དད་པ་དང་རྒྱལ་ཁ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_architecture-sacree",
+      "source": "Sacred Architecture",
+      "translation": "དམ་པའི་བཟོ་བཀོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-nature",
+      "source": "Photos · Nature",
+      "translation": "པར་ · རང་བཞིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-vie",
+      "source": "Photos · Life & Leisure",
+      "translation": "པར་ · མི་ཚེ་དང་སྤྲོ་གསེང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_esprit",
+      "source": "Spirit",
+      "translation": "ཐུགས་ཉིད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_evenements",
+      "source": "Events",
+      "translation": "ལས་རིམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_villes",
+      "source": "Cities",
+      "translation": "གྲོང་ཁྱེར་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_natures",
+      "source": "Nature",
+      "translation": "རང་བཞིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_sagesse",
+      "source": "Wisdom",
+      "translation": "ཤེས་རབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_fraternite",
+      "source": "Fellowship",
+      "translation": "འགྲོགས་འབྲེལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_lumieres",
+      "source": "Light",
+      "translation": "འོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_objets",
+      "source": "Objects",
+      "translation": "དངོས་པོ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_chemins",
+      "source": "Paths",
+      "translation": "ལམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.cat_saisons",
+      "source": "Seasons",
+      "translation": "དུས་ཚིགས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.fontsLoading",
+      "source": "Loading fonts…",
+      "translation": "ཡིག་གཟུགས་ཚུ་ཕབ་ལེན་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.analytics",
+      "source": "Detailed statistics",
+      "translation": "གནས་ཚད་ཀྱི་ཁ་གསལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.progress",
+      "source": "Progress",
+      "translation": "ཡར་རྒྱས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.chooseLearner",
+      "source": "Choose who is learning",
+      "translation": "ལྷབ་མི་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.multipleLearners",
+      "source": "Multiple learners",
+      "translation": "སློབ་ཕྲུག་ལེ་ཤ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.reviewHint",
+      "source": "Review queue",
+      "translation": "བསྐྱར་སྦྱོང་གི་གྲལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.backupHint",
+      "source": "Export or import",
+      "translation": "ཕྱིར་འདྲེན་ཡང་ན་ནང་འདྲེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.historyHint",
+      "source": "Past reviews",
+      "translation": "ཧེ་མའི་བསྐྱར་སྦྱོང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.collectionsHint",
+      "source": "Organize your verses",
+      "translation": "ཁྱོད་ཀྱི་ཚིག་བཅད་ཚུ་གོ་རིམ་སྒྲིགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.themeHint",
+      "source": "Light, dark and accent",
+      "translation": "འོད། གནགཔོ། ཚོས་གཞི་གཙོ་བོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.sessionHint",
+      "source": "Goal and duration",
+      "translation": "དམིགས་གཏད་དང་དུས་ཡུན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.remindersHint",
+      "source": "Times and frequency",
+      "translation": "དུས་ཚོད་དང་ཐེངས་གྲངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.danger",
+      "source": "Danger zone",
+      "translation": "ཉེན་ཁའི་ས་སྒོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.localBackup",
+      "source": "Local backup",
+      "translation": "འཕྲུལ་ཆས་འདིའི་རྒྱབ་ཐག་འདྲ་བཤུས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.tabNotStarted",
+      "source": "Not started",
+      "translation": "འགོ་མ་བཙུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localRecordInProgress",
+      "source": "Verse being memorized",
+      "translation": "བློ་ལུ་བཟུང་བའི་བསྒང་གི་ཚིག་བཅད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localRecordMastered",
+      "source": "Mastered verse",
+      "translation": "བྱང་ཆུབ་པའི་ཚིག་བཅད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.formSelected",
+      "source": "Selected",
+      "translation": "གདམ་ཁ་རྐྱབ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.formSelect",
+      "source": "Select",
+      "translation": "གདམ་ཁ་རྐྱབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localSessionLabel",
+      "source": "On this device",
+      "translation": "འཕྲུལ་ཆས་འདི་ནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.unnamedMember",
+      "source": "Unnamed member",
+      "translation": "མིང་མེད་པའི་འཐུས་མི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconLabel",
+      "source": "Icon",
+      "translation": "ངོ་རྟགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconUsers",
+      "source": "Family",
+      "translation": "བཟའ་ཚང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconHome",
+      "source": "Home",
+      "translation": "ཁྱིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconStar",
+      "source": "Star",
+      "translation": "སྐར་མ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconHeart",
+      "source": "Heart",
+      "translation": "སྙིང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconLeaf",
+      "source": "Leaf",
+      "translation": "འདབ་མ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconSun",
+      "source": "Sun",
+      "translation": "ཉིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconMoon",
+      "source": "Moon",
+      "translation": "ཟླཝ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconFire",
+      "source": "Flame",
+      "translation": "མེ་ལྕེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.iconBook",
+      "source": "Book",
+      "translation": "དཔེ་དེབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noChallengeForMemberTitle",
+      "source": "No active challenge",
+      "translation": "ད་ལྟོ་གདོང་ལེན་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.entriesCount",
+      "source": "{{count}} entrie(s)",
+      "translation": "ཐོ་བཀོད་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.rankingLabel",
+      "source": "Rank and points",
+      "translation": "གོ་གནས་དང་སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.overview",
+      "source": "Overview",
+      "translation": "སྤྱིར་བཏང་མཐོང་སྣང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sections",
+      "source": "Family sections",
+      "translation": "བཟའ་ཚང་གི་ཚན་པ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.leader",
+      "source": "leading",
+      "translation": "མདུན་ལུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.change",
+      "source": "Change",
+      "translation": "སོར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.runningChallenge",
+      "source": "Challenge in progress",
+      "translation": "གདོང་ལེན་འབད་བའི་བསྒང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.seeAll",
+      "source": "See all",
+      "translation": "ཆ་མཉམ་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.recentFamilies",
+      "source": "Recent families",
+      "translation": "ཉེ་བའི་བཟའ་ཚང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.whoMemorizes",
+      "source": "Who is memorising?",
+      "translation": "ག་གིས་བློ་ལུ་བཟུང་དོ?",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.membersCount",
+      "source": "{{count}} members",
+      "translation": "འཐུས་མི་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noLocalProfile",
+      "source": "No profile on this device",
+      "translation": "འཕྲུལ་ཆས་འདི་ནང་གསལ་བཤད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.createProfile",
+      "source": "Create a profile",
+      "translation": "གསལ་བཤད་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.myProfiles",
+      "source": "Profiles on this device",
+      "translation": "འཕྲུལ་ཆས་འདི་ནང་གི་གསལ་བཤད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noAlias",
+      "source": "No alias yet",
+      "translation": "མིང་གཞན་ད་ལྟོ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activeProfile",
+      "source": "Active",
+      "translation": "ཤུགས་ལྡན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.otherMembers",
+      "source": "Other family members",
+      "translation": "བཟའ་ཚང་གི་འཐུས་མི་གཞན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "translation": "བསྐྱར་སྦྱོང་འབད་ཡོད་ · {{when}}",
+      "placeholders": [
+        "when"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.notYetReviewed",
+      "source": "Not reviewed yet",
+      "translation": "ད་ལྟོ་བསྐྱར་སྦྱོང་མ་འབད་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.readOnly",
+      "source": "Read only",
+      "translation": "ལྷག་ནི་ཙམ་ཅིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.addMember",
+      "source": "Add a member",
+      "translation": "འཐུས་མི་ཅིག་ཁ་སྐོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activityFilter",
+      "source": "Filter activity",
+      "translation": "བྱ་བ་བཙག་འཐུ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activityTitle",
+      "source": "Activity",
+      "translation": "བྱ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.advance",
+      "source": "Advance by one",
+      "translation": "གོམ་པ་གཅིག་གདོང་ཁར་སྤོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.aliasLabel",
+      "source": "My role (alias)",
+      "translation": "ངེའི་འགན་ཁུར་ (མིང་གཞན)",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.all",
+      "source": "All",
+      "translation": "ཆ་མཉམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.allUpToDate",
+      "source": "Everything is up to date",
+      "translation": "ཆ་མཉམ་དུས་མཐུན་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.backToFamily",
+      "source": "Back to the family",
+      "translation": "བཟའ་ཚང་ལུ་ལོག་འགྱོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.badges",
+      "source": "Badges",
+      "translation": "རྟགས་མ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.behind",
+      "source": "Behind",
+      "translation": "རྒྱབ་ཁར་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.bonusPoints",
+      "source": "+50 bonus pts",
+      "translation": "ཁ་སྐོང་སྐུགས་ +50",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.cardsKnown",
+      "source": "Cards known",
+      "translation": "ཤེས་པའི་ཤོག་བྱང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeDetailTitle",
+      "source": "Challenge",
+      "translation": "གདོང་ལེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeDone",
+      "source": "Completed",
+      "translation": "མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeKind",
+      "source": "Challenge type",
+      "translation": "གདོང་ལེན་གྱི་དབྱེ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeNotFound",
+      "source": "Challenge not found",
+      "translation": "གདོང་ལེན་མ་ཐོབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeSuccess",
+      "source": "Challenge complete!",
+      "translation": "གདོང་ལེན་མཇུག་བསྡུ་ཡོད!",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeTabs",
+      "source": "Challenge filters",
+      "translation": "གདོང་ལེན་གྱི་བཙག་འཐུ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeTitleLabel",
+      "source": "Challenge title",
+      "translation": "གདོང་ལེན་གྱི་མགོ་མིང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengesInCommon",
+      "source": "Shared challenges",
+      "translation": "མཉམ་རུབ་གདོང་ལེན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengesTitle",
+      "source": "Team challenges",
+      "translation": "སྡེ་ཚན་གྱི་གདོང་ལེན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.colorLabel",
+      "source": "Colour",
+      "translation": "ཚོས་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.continueAddProfile",
+      "source": "Continue · add my profile",
+      "translation": "འཕྲོ་མཐུད་ · ངེའི་གསལ་བཤད་ཁ་སྐོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.createChallenge",
+      "source": "Create a challenge",
+      "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.createFamilyCta",
+      "source": "Create my family",
+      "translation": "ངེའི་བཟའ་ཚང་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.createTitle",
+      "source": "Create my family",
+      "translation": "ངེའི་བཟའ་ཚང་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.currentColor",
+      "source": "Current colour",
+      "translation": "ད་ལྟོའི་ཚོས་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.dangerZone",
+      "source": "Sensitive area",
+      "translation": "དྲནམ་བཏོན་དགོ་པའི་ས་སྒོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.dataSettings",
+      "source": "Data",
+      "translation": "གནས་སྡུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.daysAgo",
+      "source": "{{count}} d ago",
+      "translation": "ཉིནམ་ {{count}} གི་ཧེ་མ།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.daysLeft",
+      "source": "D-{{days}}",
+      "translation": "ཉིནམ་ {{days}} ལྷག་ཡོད།",
+      "placeholders": [
+        "days"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.daysShort",
+      "source": "{{count}} d",
+      "translation": "ཉིནམ་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.duration",
+      "source": "Duration",
+      "translation": "དུས་ཡུན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.durationLabel",
+      "source": "Duration",
+      "translation": "དུས་ཡུན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.eachOwnDevice",
+      "source": "Everyone on their own device",
+      "translation": "རེ་རེ་རང་གི་འཕྲུལ་ཆས་ནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.earnChallenge",
+      "source": "Challenge completed",
+      "translation": "གདོང་ལེན་མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.earnPassage",
+      "source": "Passage completed",
+      "translation": "ཚིག་ཚན་མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.earnReview",
+      "source": "FSRS review completed",
+      "translation": "FSRS བསྐྱར་སྦྱོང་མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.earnStep",
+      "source": "Journey step completed",
+      "translation": "འགྲུལ་ལམ་གྱི་གོ་རིམ་མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.earnStreak",
+      "source": "Streak day",
+      "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.familyNameLabel",
+      "source": "Name",
+      "translation": "མིང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.familySection",
+      "source": "Family",
+      "translation": "བཟའ་ཚང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.familySession",
+      "source": "Family session",
+      "translation": "བཟའ་ཚང་གི་ལས་རིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.familySettingsTitle",
+      "source": "Family settings",
+      "translation": "བཟའ་ཚང་གི་སྒྲིག་སྟངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.finishSession",
+      "source": "End the session",
+      "translation": "ལས་རིམ་མཇུག་བསྡུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.firstName",
+      "source": "First name",
+      "translation": "མིང་དང་པ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.fromChallenges",
+      "source": "Challenges",
+      "translation": "གདོང་ལེན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.hoursAgo",
+      "source": "{{count}} h ago",
+      "translation": "ཆུ་ཚོད་ {{count}} ཀྱི་ཧེ་མ།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.howToEarn",
+      "source": "How to earn points",
+      "translation": "སྐུགས་ག་དེ་སྦེ་འཐོབ་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.invite",
+      "source": "Invite",
+      "translation": "མགྲོན་འབོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.invited",
+      "source": "Invited",
+      "translation": "མགྲོན་འབོད་འབད་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.justNow",
+      "source": "just now",
+      "translation": "ད་ལྟོ་རང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.kindCollectif",
+      "source": "Shared goal",
+      "translation": "མཉམ་རུབ་ཀྱི་དམིགས་གཏད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.kindCollectifDesc",
+      "source": "Reach a total together",
+      "translation": "བསྡོམས་གྲངས་ཅིག་ལུ་མཉམ་ཅིག་ལྷོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.kindPassage",
+      "source": "Shared passage",
+      "translation": "མཉམ་རུབ་ཀྱི་ཚིག་ཚན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.kindSerie",
+      "source": "Team streak",
+      "translation": "སྡེ་ཚན་གྱི་འཕྲོ་མཐུད་ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.kindSerieDesc",
+      "source": "No missed day",
+      "translation": "ཉིནམ་གཅིག་ཡང་མ་ཆདཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.known",
+      "source": "Knew it",
+      "translation": "ཤེས་ཅི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.lastSync",
+      "source": "Last sync",
+      "translation": "མཇུག་གི་མཉམ་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.later",
+      "source": "Later",
+      "translation": "ཤུལ་ལས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.launchChallenge",
+      "source": "Start the challenge",
+      "translation": "གདོང་ལེན་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.launchNewChallenge",
+      "source": "Start a new challenge",
+      "translation": "གདོང་ལེན་གསརཔ་ཅིག་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.leaderboardTitle",
+      "source": "Leaderboard",
+      "translation": "སྐུགས་ཀྱི་གོ་རིམ་ཐོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.leaveFamily",
+      "source": "Leave the family",
+      "translation": "བཟའ་ཚང་ནང་ལས་འཐོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.levelLabel",
+      "source": "LEVEL {{level}}",
+      "translation": "གནས་རིམ་ {{level}}",
+      "placeholders": [
+        "level"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.levels",
+      "source": "Levels",
+      "translation": "གནས་རིམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.linkedDevices",
+      "source": "Linked devices",
+      "translation": "མཐུད་ཡོད་པའི་འཕྲུལ་ཆས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.live",
+      "source": "Live",
+      "translation": "ཐད་ཀར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.liveTitle",
+      "source": "Live session",
+      "translation": "ཐད་ཀར་གྱི་ལས་རིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.manageMembers",
+      "source": "Manage members",
+      "translation": "འཐུས་མི་ཚུ་འཛིན་སྐྱོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.markDone",
+      "source": "Mark as completed",
+      "translation": "མཇུག་བསྡུ་ཡོད་ཟེར་རྟགས་བཀལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.mastered",
+      "source": "Mastered",
+      "translation": "བྱང་ཆུབ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.memberTitle",
+      "source": "Member",
+      "translation": "འཐུས་མི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.members",
+      "source": "Members",
+      "translation": "འཐུས་མི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.membersDoneShort",
+      "source": "Finished",
+      "translation": "རྫོགས་སོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.minutesAgo",
+      "source": "{{count}} min ago",
+      "translation": "སྐར་མ་ {{count}} གི་ཧེ་མ།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.modeFlashcard",
+      "source": "Flashcard",
+      "translation": "དྲན་ཤོག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.modeLabel",
+      "source": "Session type",
+      "translation": "ལས་རིམ་གྱི་དབྱེ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.modeMasking",
+      "source": "Masking",
+      "translation": "སྦ་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.modeWriting",
+      "source": "Writing",
+      "translation": "བྲི་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.myCard",
+      "source": "My card",
+      "translation": "ངེའི་ཤོག་བྱང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.myProfileTitle",
+      "source": "My profile",
+      "translation": "ངེའི་གསལ་བཤད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.nameLabel",
+      "source": "Family name",
+      "translation": "བཟའ་ཚང་གི་མིང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.namePlaceholder",
+      "source": "Star Family",
+      "translation": "སྐར་མའི་བཟའ་ཚང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.neverSynced",
+      "source": "Never synced",
+      "translation": "མཉམ་མཐུད་རྩ་ལས་མ་འབད་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.newChallengeTitle",
+      "source": "Create a challenge",
+      "translation": "གདོང་ལེན་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.newSession",
+      "source": "New session",
+      "translation": "ལས་རིམ་གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.nextTier",
+      "source": "Next tier: {{points}}",
+      "translation": "ཤུལ་མའི་གནས་རིམ་: {{points}}",
+      "placeholders": [
+        "points"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noActivity",
+      "source": "No activity yet",
+      "translation": "ད་ལྟོ་བྱ་བ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noChallenges",
+      "source": "No challenge in this tab",
+      "translation": "ཤོག་བྱང་འདི་ནང་གདོང་ལེན་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.chooseFamily",
+      "source": "Choose a family",
+      "translation": "བཟའ་ཚང་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noMembers",
+      "source": "No members yet",
+      "translation": "ད་ལྟོ་འཐུས་མི་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.notInvited",
+      "source": "Not invited",
+      "translation": "མགྲོན་འབོད་མ་འབད་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.notKnown",
+      "source": "Missed it",
+      "translation": "མ་དྲན་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.notMeasured",
+      "source": "not measured",
+      "translation": "ཚད་མ་འཇལ་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.notSyncedYet",
+      "source": "Not synced yet",
+      "translation": "ད་ལྟོ་མཉམ་མཐུད་མ་འབད་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.offline",
+      "source": "Offline",
+      "translation": "ཡོངས་འབྲེལ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.onlineReady",
+      "source": "Online · ready",
+      "translation": "ཡོངས་འབྲེལ་ཡོད་ · གྲ་སྒྲིག་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.openSession",
+      "source": "Open the session",
+      "translation": "ལས་རིམ་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.participantsCount",
+      "source": "{{count}} participants",
+      "translation": "བཅའ་མར་གཏོགས་མི་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.participantsLabel",
+      "source": "Participants",
+      "translation": "བཅའ་མར་གཏོགས་མི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.participantsShort",
+      "source": "participants",
+      "translation": "བཅའ་མར་གཏོགས་མི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.passageFallback",
+      "source": "Free passage",
+      "translation": "རང་གདམ་གྱི་ཚིག་ཚན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.passageLabel",
+      "source": "Passage",
+      "translation": "ཚིག་ཚན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.passages",
+      "source": "Passages",
+      "translation": "ཚིག་ཚན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pendingChanges",
+      "source": "changes",
+      "translation": "བསྒྱུར་བཅོས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pendingDevices",
+      "source": "devices",
+      "translation": "འཕྲུལ་ཆས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pendingUpload",
+      "source": "Waiting to upload",
+      "translation": "ཡར་བཙུགས་ཀྱི་སྒུག་དོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.periodAll",
+      "source": "Since the beginning",
+      "translation": "འགོ་ལས་རང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.periodLabel",
+      "source": "Period",
+      "translation": "དུས་ཡུན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.periodMonth",
+      "source": "Month",
+      "translation": "ཟླཝ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.periodWeek",
+      "source": "Week",
+      "translation": "བདུན་ཕྲག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.points",
+      "source": "points",
+      "translation": "སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsEarned",
+      "source": "Points earned",
+      "translation": "འཐོབ་པའི་སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsTitle",
+      "source": "Points and levels",
+      "translation": "སྐུགས་དང་གནས་རིམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.presentationHero",
+      "source": "Memorise together",
+      "translation": "མཉམ་ཅིག་བློ་ལུ་བཟུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.presentationTitle",
+      "source": "The family",
+      "translation": "བཟའ་ཚང་འདི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.preview",
+      "source": "Preview",
+      "translation": "སྔོན་ལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pts",
+      "source": "pts",
+      "translation": "སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.recentHistory",
+      "source": "Recent history",
+      "translation": "ཉེ་བའི་ལོ་རྒྱུས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.resetFirst",
+      "source": "On the 1st of the month",
+      "translation": "ཟླཝ་གི་ཚེས་ 1 ལུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.resetLabel",
+      "source": "Reset",
+      "translation": "ལོག་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.resetMonday",
+      "source": "Every Monday",
+      "translation": "གཟའ་ཟླ་བ་རེ་རེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.resetSunday",
+      "source": "Every Sunday",
+      "translation": "གཟའ་ཉི་མ་རེ་རེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.resultsTitle",
+      "source": "Results",
+      "translation": "གྲུབ་འབྲས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.reviews",
+      "source": "Reviews",
+      "translation": "བསྐྱར་སྦྱོང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.rewardTitle",
+      "source": "Rewards",
+      "translation": "བྱ་དགའ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.roleAdmin",
+      "source": "Admin",
+      "translation": "བདག་སྐྱོང་པ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.roleMember",
+      "source": "Member",
+      "translation": "འཐུས་མི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.roleOwner",
+      "source": "Owner",
+      "translation": "ཇོ་བདག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.saveProfile",
+      "source": "Save",
+      "translation": "བསྲུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionNotFound",
+      "source": "Session not found",
+      "translation": "ལས་རིམ་མ་ཐོབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionSummaryTitle",
+      "source": "Session finished",
+      "translation": "ལས་རིམ་མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.showAliases",
+      "source": "Show aliases",
+      "translation": "མིང་གཞན་ཚུ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.showScores",
+      "source": "Show detailed scores",
+      "translation": "སྐུགས་ཀྱི་ཁ་གསལ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.someone",
+      "source": "A member",
+      "translation": "འཐུས་མི་ཅིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.stateDeclined",
+      "source": "Did not join",
+      "translation": "མ་འཛུལ་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.stateInvited",
+      "source": "Invited · waiting",
+      "translation": "མགྲོན་འབོད་འབད་ཡོད་ · སྒུག་དོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.stateOffline",
+      "source": "Offline · memorising locally",
+      "translation": "ཡོངས་འབྲེལ་མེད་ · འཕྲུལ་ཆས་ནང་བློ་ལུ་བཟུང་དོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.stateOnline",
+      "source": "Online · ready",
+      "translation": "ཡོངས་འབྲེལ་ཡོད་ · གྲ་སྒྲིག་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.step1of2",
+      "source": "Step 1 of 2",
+      "translation": "གོ་རིམ་ 1 / 2",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.step2of2",
+      "source": "Step 2 of 2",
+      "translation": "གོ་རིམ་ 2 / 2",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.streak",
+      "source": "Streak",
+      "translation": "འཕྲོ་མཐུད་ཀྱི་ཉིནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.syncError",
+      "source": "Sync failed",
+      "translation": "མཉམ་མཐུད་མ་འགྲུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.syncNow",
+      "source": "Sync now",
+      "translation": "ད་ལྟོ་མཉམ་མཐུད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.syncTitle",
+      "source": "Sync",
+      "translation": "མཉམ་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.tabActive",
+      "source": "Running",
+      "translation": "འབད་བའི་བསྒང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.tabDone",
+      "source": "Finished",
+      "translation": "རྫོགས་སོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.tabSoon",
+      "source": "Upcoming",
+      "translation": "འོང་ནི་ཨིན་མི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.tapToFlip",
+      "source": "Tap to flip the card",
+      "translation": "ཤོག་བྱང་སློག་ནི་ལུ་ཨེབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.targetLabel",
+      "source": "Goal",
+      "translation": "དམིགས་གཏད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.teamBadge",
+      "source": "Team badge",
+      "translation": "སྡེ་ཚན་གྱི་རྟགས་མ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.teamBonus",
+      "source": "Team bonus",
+      "translation": "སྡེ་ཚན་གྱི་ཁ་སྐོང་སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.thisPhone",
+      "source": "This phone",
+      "translation": "འགྲུལ་འཕྲིན་འདི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.thisWeek",
+      "source": "This week",
+      "translation": "བདུན་ཕྲག་འདི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.unitDays",
+      "source": "days",
+      "translation": "ཉིནམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.unitReviews",
+      "source": "reviews",
+      "translation": "བསྐྱར་སྦྱོང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.unitVerses",
+      "source": "verses",
+      "translation": "ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.upToDate",
+      "source": "Up to date",
+      "translation": "དུས་མཐུན་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.verses",
+      "source": "Verses",
+      "translation": "ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.you",
+      "source": "you",
+      "translation": "ཁྱོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.colorRose",
+      "source": "Rose",
+      "translation": "དམར་སྐྱ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.colorIndigo",
+      "source": "Indigo",
+      "translation": "མཐིང་ནག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.colorEmerald",
+      "source": "Emerald",
+      "translation": "མར་གད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.colorAmber",
+      "source": "Amber",
+      "translation": "ཨམ་བར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.colorSky",
+      "source": "Sky",
+      "translation": "གནམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.colorViolet",
+      "source": "Violet",
+      "translation": "མུ་མེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pillarOfflineTitle",
+      "source": "One device is enough",
+      "translation": "འཕྲུལ་ཆས་གཅིག་གིས་ལངམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pillarOfflineBody",
+      "source": "Offline, no account needed.",
+      "translation": "ཡོངས་འབྲེལ་མེད། རྩིས་ཁྲ་མི་དགོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pillarPaceTitle",
+      "source": "Everyone at their own pace",
+      "translation": "རེ་རེ་རང་གི་འགྲོས་ལྟར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pillarPaceBody",
+      "source": "One memory curve per person.",
+      "translation": "མི་རེ་ལུ་དྲན་ཤེས་ཀྱི་གུག་ཐིག་རེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pillarRankTitle",
+      "source": "Leaderboard and challenges",
+      "translation": "སྐུགས་ཀྱི་གོ་རིམ་ཐོ་དང་གདོང་ལེན་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pillarRankBody",
+      "source": "Keep each other motivated.",
+      "translation": "ཕན་ཚུན་བློ་སྤོབས་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.reactCheer",
+      "source": "Well done",
+      "translation": "ལེགས་ཤོམ་འབད་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.reactCourage",
+      "source": "Keep going",
+      "translation": "འཕྲོ་མཐུད་འབད་རང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.reactKeepGoing",
+      "source": "Continue",
+      "translation": "འཕྲོ་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activityDone",
+      "source": "finished",
+      "translation": "རྫོགས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.addTags",
+      "source": "Add tags",
+      "translation": "ངོ་རྟགས་ཚུ་ཁ་སྐོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.addVerse",
+      "source": "Add a verse",
+      "translation": "ཚིག་བཅད་ཅིག་ཁ་སྐོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.attachSubtitle",
+      "source": "Personal tag",
+      "translation": "རང་གི་ངོ་རྟགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.attachTag",
+      "source": "Attach a tag",
+      "translation": "ངོ་རྟགས་སྦྱར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.branchOf",
+      "source": "Branch of your tree",
+      "translation": "ཁྱོད་ཀྱི་ཤིང་གི་ཡལ་ག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.branches",
+      "source": "Branches",
+      "translation": "ཡལ་ག་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.communities",
+      "source": "Communities",
+      "translation": "མི་སྡེ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.createPersonalTag",
+      "source": "Create “{{name}}”",
+      "translation": "“{{name}}” བཟོ།",
+      "placeholders": [
+        "name"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.dataSubtitle",
+      "source": "Base of the tree",
+      "translation": "ཤིང་གི་རྩ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.decisionTitle",
+      "source": "Decision",
+      "translation": "གྲོས་ཐག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.explore",
+      "source": "to explore",
+      "translation": "ཞིབ་འཚོལ་འབད་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.inBase",
+      "source": "Present in the base",
+      "translation": "གཞི་རྟེན་ནང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.installed",
+      "source": "installed",
+      "translation": "གཞི་བཙུགས་འབད་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.installedVersion",
+      "source": "Local base status",
+      "translation": "འཕྲུལ་ཆས་ནང་གི་གཞི་རྟེན་གནས་སྟངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.links",
+      "source": "Verse links",
+      "translation": "ཚིག་བཅད་ཀྱི་འབྲེལ་ལམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.mastery",
+      "source": "Mastery",
+      "translation": "བྱང་ཆུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.measured",
+      "source": "Measured",
+      "translation": "ཚད་འཇལ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.mine",
+      "source": "My tags",
+      "translation": "ངེའི་ངོ་རྟགས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.myTags",
+      "source": "My tags",
+      "translation": "ངེའི་ངོ་རྟགས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.newTag",
+      "source": "New tag",
+      "translation": "ངོ་རྟགས་གསརཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noSuggestions",
+      "source": "No suggestion available",
+      "translation": "བསམ་འཆར་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noTags",
+      "source": "No personal tag yet",
+      "translation": "རང་གི་ངོ་རྟགས་ད་ལྟོ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.nodeSubtitle",
+      "source": "Node detail",
+      "translation": "འབྲེལ་མཚམས་ཀྱི་ཁ་གསལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.nodeTitle",
+      "source": "Node",
+      "translation": "འབྲེལ་མཚམས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.notMemorized",
+      "source": "not memorised",
+      "translation": "བློ་ལུ་མ་བཟུང་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.pickTag",
+      "source": "Pick a tag",
+      "translation": "ངོ་རྟགས་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.relations",
+      "source": "Relations",
+      "translation": "འབྲེལ་བ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.reviseBranch",
+      "source": "Review a branch",
+      "translation": "ཡལ་ག་ཅིག་བསྐྱར་སྦྱོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.reviseNode",
+      "source": "Review this node",
+      "translation": "འབྲེལ་མཚམས་འདི་བསྐྱར་སྦྱོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.reviseTitle",
+      "source": "Review: {{name}}",
+      "translation": "བསྐྱར་སྦྱོང་: {{name}}",
+      "placeholders": [
+        "name"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.rootTag",
+      "source": "root tag",
+      "translation": "རྩ་བའི་ངོ་རྟགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.saveTags",
+      "source": "Save · {{count}} tags",
+      "translation": "བསྲུང་ · ངོ་རྟགས་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.solidBranches",
+      "source": "Solid",
+      "translation": "བརྟན་པོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.startSession",
+      "source": "Start the session",
+      "translation": "ལས་རིམ་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.subBranches",
+      "source": "Sub-branches",
+      "translation": "ཡལ་ག་ཆུང་ཀུ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.suggestions",
+      "source": "Suggestions",
+      "translation": "བསམ་འཆར་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.suggestionsFilter",
+      "source": "Filter suggestions",
+      "translation": "བསམ་འཆར་བཙག་འཐུ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.tagsSaved",
+      "source": "Tags saved: {{names}}",
+      "translation": "བསྲུངས་པའི་ངོ་རྟགས་ཚུ་: {{names}}",
+      "placeholders": [
+        "names"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.treeTitle",
+      "source": "Tree",
+      "translation": "ཤིང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.verseRef",
+      "source": "Verse reference",
+      "translation": "ཚིག་བཅད་ཀྱི་ལུང་ཚིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.verses",
+      "source": "Verses",
+      "translation": "ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.versesCount",
+      "source": "{{count}} verses",
+      "translation": "ཚིག་བཅད་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.versesOf",
+      "source": "Verses of this tag",
+      "translation": "ངོ་རྟགས་འདིའི་ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.whyThisLink",
+      "source": "Why this link",
+      "translation": "འབྲེལ་ལམ་འདི་ག་ཅི་འབད་ཡོད?",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.yourTag",
+      "source": "Your tag",
+      "translation": "ཁྱོད་ཀྱི་ངོ་རྟགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.title",
+      "source": "Notes",
+      "translation": "དྲན་ཐོ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.subtitle",
+      "source": "Saved",
+      "translation": "བསྲུངས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.tabLabel",
+      "source": "Grouping",
+      "translation": "སྡེ་ཚན་བཟོ་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.tabBook",
+      "source": "Book",
+      "translation": "དཔེ་དེབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.tabVerse",
+      "source": "Label",
+      "translation": "ཁ་ཡིག།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.empty",
+      "source": "No notes yet",
+      "translation": "ད་ལྟོ་དྲན་ཐོ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.private",
+      "source": "Private",
+      "translation": "སྒེར་དོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.openVerse",
+      "source": "Open the chapter",
+      "translation": "ལེའུ་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.delete",
+      "source": "Delete the note",
+      "translation": "དྲན་ཐོ་བཏོན་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.addFromBible",
+      "source": "Add a note from the Bible",
+      "translation": "དམ་པའི་གསུང་རབ་ནང་ལས་དྲན་ཐོ་ཁ་སྐོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.unavailable",
+      "source": "Notes unavailable right now",
+      "translation": "ད་ལྟོ་དྲན་ཐོ་ཚུ་མི་འཐོབ་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    }
+  ]
+}

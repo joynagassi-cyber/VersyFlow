@@ -1,0 +1,1144 @@
+{
+  "status": "machine-translated-native-review-pending",
+  "nativeReviewed": false,
+  "locales": [
+    {
+      "locale": "ar",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "36e130484301c54996798287ededac188909c26068aefa2f0eae0672bb670943",
+      "beforeSha256": "1bf2625b3b010addab0aa54df2a756181c13fb5611c9d6f92c4b7b14638e2dc2",
+      "afterSha256": "17adfb9a248c69df1cefd7ec1dfb4e0ef6a2992f8d70a030390bb10cd7806b20",
+      "accepted": [
+        {
+          "key": "familyPlus.pointsToNext",
+          "source": "{{points}} points to the next tier.",
+          "translation": "{{points}} نقطة للوصول إلى المستوى التالي.",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "de",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "0f2f4ff41e6a140e85282c19583b05b71c640e7f5f1ae515674fc7732d0a0973",
+      "beforeSha256": "d853c13a26106f0e3c2e5a15d37186c5051db8fd8d380fa6cf41dbb04530ba30",
+      "afterSha256": "b25caaaa3aaf168731ea30131d3fb221db6b6770430a45ff1a6e0f5cc30dda33",
+      "accepted": [
+        {
+          "key": "settingsPolish.version",
+          "source": "Version {{version}}",
+          "translation": "Version {{version}}",
+          "status": "assistant-authored-native-review-pending",
+          "identicalSourceJustification": "The target-language term or canonical Bible reference is genuinely identical here; this is an individually checked lexeme, not an English fallback."
+        },
+        {
+          "key": "settings.translationDetail",
+          "source": "Details",
+          "translation": "Einzelheiten",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.transparent",
+          "source": "Transparent",
+          "translation": "Durchsichtig",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.text",
+          "source": "Text",
+          "translation": "Schrift",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.theme_arc-chapelle-colline",
+          "source": "Hillside Chapel",
+          "translation": "Kapelle am Hang",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.theme_arc-chapelle-cotiere",
+          "source": "Chapel by the Sea",
+          "translation": "Kapelle am Meer",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.familyNameLabel",
+          "source": "Name",
+          "translation": "Familienname",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.levelLabel",
+          "source": "LEVEL {{level}}",
+          "translation": "STUFE {{level}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.levels",
+          "source": "Levels",
+          "translation": "Stufen",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.roleAdmin",
+          "source": "Admin",
+          "translation": "Verwaltung",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "pt",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "5b5d7d858c154e35711209f6d9bcededa12221c556c6ec2ee10f5a130b44400d",
+      "beforeSha256": "10fe30c23b40875c4dea2cabe1f6f11c56e9b7fec55df13e0441e5da77727399",
+      "afterSha256": "db982ab1cc728ff447fa022b20829870eed3c16f8e4611f4af64c99a8c57ce48",
+      "accepted": [
+        {
+          "key": "settingsPolish.destination35",
+          "source": "Backup",
+          "translation": "Cópia de segurança",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination52",
+          "source": "Flashcards",
+          "translation": "Cartões de memorização",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.sessionLiveLocalCount",
+          "source": "{{count}} answers on this device",
+          "translation": "Respostas neste dispositivo: {{count}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "id",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "68427ba54331ef2a94c03d17b1ee8d439f5ad432b8e6c784506692b3c599ffae",
+      "beforeSha256": "a37855f0c23a5e209d97d8ca205aac3a0bd6de0c77361ead15db24dad4c0c3d2",
+      "afterSha256": "96b170c0838adb0e291485119e3a5685253e348233a720e5e4494c669cb1016e",
+      "accepted": [
+        {
+          "key": "common.edit",
+          "source": "Edit",
+          "translation": "Sunting",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appIconFree",
+          "source": "Default",
+          "translation": "Bawaan",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.reset",
+          "source": "Reset demo",
+          "translation": "Atur ulang demo",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.levelLabel",
+          "source": "LEVEL {{level}}",
+          "translation": "TINGKAT {{level}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.modeMasking",
+          "source": "Masking",
+          "translation": "Penyembunyian teks",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.roleAdmin",
+          "source": "Admin",
+          "translation": "Pengelola",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ms",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "0557da50a236acb2550d33e61b33b5972fe87074396883c1d1e3460247430968",
+      "beforeSha256": "191455f49e35c495bafc716588f0a1593155e4d167deff1abd94d4d6bc051bda",
+      "afterSha256": "4578d51dc99b827d6e40f272f8c822e5e0c8b3c2699b0a0ef2a89ba8089a0bad",
+      "accepted": [
+        {
+          "key": "common.edit",
+          "source": "Edit",
+          "translation": "Sunting",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.backupScreen.import",
+          "source": "Import data",
+          "translation": "Bawa masuk data",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.theme_arc-cathedrale-lumiere",
+          "source": "Nave of Light",
+          "translation": "Ruang utama gereja bercahaya",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.levelLabel",
+          "source": "LEVEL {{level}}",
+          "translation": "TAHAP {{level}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "hi",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "f822d618e2f44baf4cec4f814a7c05364494da2cd9a5e17aff9318ef773eabcf",
+      "beforeSha256": "23f10ea92f7cf525dba8f042f65146fd26d162057b83b36c732ff44942827358",
+      "afterSha256": "03c65d9abced49e9ebdbfe25ef6db6361d768dddcab5f1eb6916093122d3681c",
+      "accepted": [
+        {
+          "key": "setup.showAllLanguages",
+          "source": "View all {{count}} languages",
+          "translation": "सभी {{count}} भाषाएँ देखें",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.slide1Verse",
+          "source": "Your word is a lamp for my feet, a light on my path.",
+          "translation": "तेरा वचन मेरे पाँव के लिए दीपक और मेरे मार्ग के लिए उजियाला है।",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.slide1VerseRef",
+          "source": "Psalm 119:105 · KJV",
+          "translation": "भजन संहिता 119:105 · KJV से अनूदित",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "ऑनलाइन सदस्य: {{connected}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "sw",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "57ffe82d07a2a0cdc1a739ae43b80cc8f3f41dc1e4ee335878c63f42051bf901",
+      "beforeSha256": "f89c27beccbe344443e2cd19805f496e74519849435261e84999b57d7cc23bb9",
+      "afterSha256": "985a81526b5049fd1d2efc4f662a6b91d81216527c62cbf7b83ac6da41ef8391",
+      "accepted": [
+        {
+          "key": "settings.iconFamilies.atelier",
+          "source": "Atelier, Stone & Couture",
+          "translation": "Warsha, mawe na ushonaji wa kifahari",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "tr",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "9d0ae6ae248b11c203f17b51a27a6bd0735396c223e651f68ca00777499f2c69",
+      "beforeSha256": "db146c22911f5407e8a65fc242708b2cb7ae0833ae5a8f0fdfcc3e5b6cfeee96",
+      "afterSha256": "f2245e0c21107323f879178dfc92247dcc197e0b96c23e35c070f2a65c7ce290",
+      "accepted": [
+        {
+          "key": "setup.searchLanguageExample",
+          "source": "Français, English, العربية…",
+          "translation": "Türkçe, Français, العربية…",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ja",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "0e0e38a87b7d5df7a1a6d391d5ecc355e6520fde5c891ab8b7a36dcea4aa3dc0",
+      "beforeSha256": "a3048d10492a5855552fea7a9e2d46d57de25faaaceee73dc28113223a71f629",
+      "afterSha256": "d6e359424b7024b5c0838142e1d941bd3e2358f3943b35065e3ad9deaa50a0ab",
+      "accepted": [
+        {
+          "key": "onboarding.fsrsDay7",
+          "source": "Day 7",
+          "translation": "7日目",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.fsrsMonth1",
+          "source": "Month 1",
+          "translation": "1か月目",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.day7",
+          "source": "Day 7",
+          "translation": "7日目",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboarding.month1",
+          "source": "Month 1",
+          "translation": "1か月目",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.todayRatio",
+          "source": "{{done}} of {{total}} members reviewed today",
+          "translation": "今日、想起練習をしたメンバー：{{done}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "オンラインのメンバー：{{connected}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "nl",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "92bf9578913cf6bc845e3c2ddee089e631c5c5da8a0e34c4328c69a3de09e891",
+      "beforeSha256": "b69f1ad1498497260e0d059783e085bbaa35b0993b276364e934837e8ec501c6",
+      "afterSha256": "f9934f5a7dce8bdb6c0484deb32aa0d9c4d786c3b48af46f72a22b706f4627e2",
+      "accepted": [
+        {
+          "key": "settingsPolish.destination37",
+          "source": "Privacy",
+          "translation": "Gegevensbescherming",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination52",
+          "source": "Flashcards",
+          "translation": "Geheugenkaartjes",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.previewReference",
+          "source": "Psalm 119:105",
+          "translation": "Psalm 119:105",
+          "status": "assistant-authored-native-review-pending",
+          "identicalSourceJustification": "The target-language term or canonical Bible reference is genuinely identical here; this is an individually checked lexeme, not an English fallback."
+        },
+        {
+          "key": "onboarding.slide1VerseRef",
+          "source": "Psalm 119:105 · KJV",
+          "translation": "Psalm 119:105 · KJV",
+          "status": "assistant-authored-native-review-pending",
+          "identicalSourceJustification": "The target-language term or canonical Bible reference is genuinely identical here; this is an individually checked lexeme, not an English fallback."
+        },
+        {
+          "key": "settings.translationDetail",
+          "source": "Details",
+          "translation": "Bijzonderheden",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.badges",
+          "source": "Badges",
+          "translation": "Onderscheidingen",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.later",
+          "source": "Later",
+          "translation": "Op een later moment",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.passageLabel",
+          "source": "Passage",
+          "translation": "Bijbelgedeelte",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.passages",
+          "source": "Passages",
+          "translation": "Bijbelgedeelten",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.periodWeek",
+          "source": "Week",
+          "translation": "Deze week",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "pl",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "cbaf4c7590d932f1e37f6610d447f445a73aa1efe108e5e2a3fbc8e471f7788a",
+      "beforeSha256": "87cc1849a2e9fd609970332e8e43df35b387ae6bda4945207d07a17963da3c1d",
+      "afterSha256": "12cc761910ea7666d9c064f999c95b131db54272cde9dc55b22416d146db5c67",
+      "accepted": [
+        {
+          "key": "settingsPolish.previewReference",
+          "source": "Psalm 119:105",
+          "translation": "Psalm 119:105",
+          "status": "assistant-authored-native-review-pending",
+          "identicalSourceJustification": "The target-language term or canonical Bible reference is genuinely identical here; this is an individually checked lexeme, not an English fallback."
+        },
+        {
+          "key": "onboarding.slide1VerseRef",
+          "source": "Psalm 119:105 · KJV",
+          "translation": "Psalm 119:105 · KJV",
+          "status": "assistant-authored-native-review-pending",
+          "identicalSourceJustification": "The target-language term or canonical Bible reference is genuinely identical here; this is an individually checked lexeme, not an English fallback."
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "it",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "f9bad730af96bd72a105ce00f8c6bb6ce5ffc468d0cd2b551f8b51403d34af53",
+      "beforeSha256": "cd7231cb44640c2f3a923ab1fb9ef251dfe760da337c22268dbf7dd75c4c2fcc",
+      "afterSha256": "c03748330be927a42790d1ad5aa61232dd6dfd8317c440bf7e59fcddbb9d1e9e",
+      "accepted": [
+        {
+          "key": "settingsPolish.destination35",
+          "source": "Backup",
+          "translation": "Copia di sicurezza",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination37",
+          "source": "Privacy",
+          "translation": "Riservatezza",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.brandHome",
+          "source": "VersyFlow — Home",
+          "translation": "VersyFlow — Pagina iniziale",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.password",
+          "source": "Password",
+          "translation": "Parola d’accesso",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.cardConsistencyHint",
+          "source": "{{active}} active days out of {{days}}",
+          "translation": "Giorni di attività: {{active}} su {{days}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "fa",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "97a8c29598a60e867379035bd72b4f1a6d16793208012411fa276fb9595478db",
+      "beforeSha256": "9160475dc8ea05eeb899a64deb36ab704ecee65e6c9ffe3d7bc8bfcc8698505e",
+      "afterSha256": "1b2a24c80a1851a961b7dfb22a70e89b87f39bc10ecc77d0e8c767a9e57b1869",
+      "accepted": [
+        {
+          "key": "bible.bookCount",
+          "source": "{count} book{plural}",
+          "translation": "تعداد کتاب‌ها: {count}{plural}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ur",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "99529403d90b3d701c8c660c6e509beacfaca8e938834d18c29724f8de82f895",
+      "beforeSha256": "3a7ddb6d803bc6427a8cf215eff721d8a0fd864cd9cf58a0c49a666757cc0e16",
+      "afterSha256": "b74ba2df70fe053969413e725915aef9beddb415768f420f1d81f2b376d80778",
+      "accepted": [
+        {
+          "key": "bible.bookCount",
+          "source": "{count} book{plural}",
+          "translation": "کتابوں کی تعداد: {count}{plural}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "am",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "1019f7df46f71d72c5de630e795d69a544279e909fc7df9d408fb8242f4242e4",
+      "beforeSha256": "073fe499ca17c57df3b065dce8213c87d67aabee3e82bf84e081a58cca7408fb",
+      "afterSha256": "54ed8d523ce6cea37aa0db99e76d85f8e8d690827bd1c6e9f705f4dc86e752a4",
+      "accepted": [
+        {
+          "key": "practicePolish.passagePosition",
+          "source": "Passage {{current}} of {{total}}",
+          "translation": "ምንባብ {{current}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.challengeProgress",
+          "source": "{{done}} of {{total}} participants have finished",
+          "translation": "ያጠናቀቁ ተሳታፊዎች፦ {{done}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.revealProgress",
+          "source": "{{current}} of {{total}} parts revealed",
+          "translation": "የተገለጡ ክፍሎች፦ {{current}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "ቁጥር {{current}} ከ {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.step",
+          "source": "Step {{current}} of {{total}}",
+          "translation": "ደረጃ {{current}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.page",
+          "source": "Page {{current}} of {{total}}",
+          "translation": "ገጽ {{current}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.todayRatio",
+          "source": "{{done}} of {{total}} members reviewed today",
+          "translation": "ዛሬ የተለማመዱ አባላት፦ {{done}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reviewedAgo",
+          "source": "Reviewed · {{when}}",
+          "translation": "ተለማምዷል · {{when}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "በመስመር ላይ፦ {{connected}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.membersDone",
+          "source": "{{done}} of {{total}} finished",
+          "translation": "ያጠናቀቁ፦ {{done}} ከ {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ne",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "4ca7a8204b29dcb5468142cf50b88970ed5b044b31a8113138e9580284b69032",
+      "beforeSha256": "860d4c599ba69bb040c56c6da7da64c3a22e6a078f21efef52575c057dd19da1",
+      "afterSha256": "fe7eda3c2442a9b91993971f54b36c298b22aecb088cf0140375792585c39c40",
+      "accepted": [
+        {
+          "key": "bible.noResults",
+          "source": "No results for",
+          "translation": "यसका लागि नतिजा भेटिएन",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ha",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "85b1ce56856fe5ba1a97dccec90181d52160ff6c7a0f218c1e0563c3debbd87d",
+      "beforeSha256": "b22d00bb3532f44dd06a541a022d694bc92d0c8767d5f5431cba83fbc69143f4",
+      "afterSha256": "309854ce978e3608e28643ad6c5a0f4ff221515b4d1cd7c4667f9e1d03940138",
+      "accepted": [
+        {
+          "key": "practicePolish.passagePosition",
+          "source": "Passage {{current}} of {{total}}",
+          "translation": "Sashe na {{current}} cikin {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.challengeProgress",
+          "source": "{{done}} of {{total}} participants have finished",
+          "translation": "Mahalarta da suka gama: {{done}} cikin {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "Aya ta {{current}} cikin {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.step",
+          "source": "Step {{current}} of {{total}}",
+          "translation": "Mataki na {{current}} cikin {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.expectedWord",
+          "source": "Expected: {{word}}",
+          "translation": "Kalmar da ake nema: {{word}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.referenceExpected",
+          "source": "Expected reference: {{reference}}",
+          "translation": "Nassin da ake nema: {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.todayRatio",
+          "source": "{{done}} of {{total}} members reviewed today",
+          "translation": "Membobin da suka yi atisayen tunawa yau: {{done}} cikin {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reviewedAgo",
+          "source": "Reviewed · {{when}}",
+          "translation": "An yi atisayen tunawa · {{when}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "Masu kan layi: {{connected}} cikin {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.membersDone",
+          "source": "{{done}} of {{total}} finished",
+          "translation": "Wadanda suka gama: {{done}} cikin {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.roleAdmin",
+          "source": "Admin",
+          "translation": "Mai gudanarwa",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "yo",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "078f7015765e9b54e9a584dd7031b87592f7436dfe0fb2aecfeec76f2ac22259",
+      "beforeSha256": "01153e2f4cad581081d45cc0e481ef11439b308844ef8fd3d0f5e12d6865d035",
+      "afterSha256": "339b7485ba6f717b4628082b42adb7d5691131f10144d667286200a31d1233df",
+      "accepted": [
+        {
+          "key": "practicePolish.passagePosition",
+          "source": "Passage {{current}} of {{total}}",
+          "translation": "Àyọkà {{current}} nínú {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.challengeProgress",
+          "source": "{{done}} of {{total}} participants have finished",
+          "translation": "Àwọn olùkópa tí wọ́n ti parí: {{done}} nínú {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "Ẹsẹ {{current}} nínú {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.todayRatio",
+          "source": "{{done}} of {{total}} members reviewed today",
+          "translation": "Àwọn ọmọ ẹgbẹ́ tí wọ́n ṣe àtúnyẹ̀wò lónìí: {{done}} nínú {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reviewedAgo",
+          "source": "Reviewed · {{when}}",
+          "translation": "A ti ṣe àtúnyẹ̀wò · {{when}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "Àwọn tó wà lórí ayélujára: {{connected}} nínú {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.membersDone",
+          "source": "{{done}} of {{total}} finished",
+          "translation": "Àwọn tí wọ́n ti parí: {{done}} nínú {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ku",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "aa691766a91208bc992ec4484b72a6ce0ba71d90d31d8813b0445c5a8a0fae32",
+      "beforeSha256": "496d392e882865c158803351046574a032c5bdf412c028c48fe5648df823211c",
+      "afterSha256": "91fc24672cf863a43a668f833124b611eb198d42d28c4b2d10183319c02e9d40",
+      "accepted": [
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "Ayeta {{current}} ji {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.status.due",
+          "source": "Due",
+          "translation": "Dema dubarekirinê hatiye",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "sd",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "af3aa0066957e4096baf10aa8cbd9438abc9125db98ee884d94533cddb7e24f5",
+      "beforeSha256": "7a7d368db3c52a6a1e3f332a57274c6f30c8cbfd0d6c7464ae39a83b3af76d8a",
+      "afterSha256": "214bc66a33f0973ccf0cf0113eed87dc01f1a213aa24d508bb9481663706308a",
+      "accepted": [
+        {
+          "key": "homeDesign.challengeProgress",
+          "source": "{{done}} of {{total}} participants have finished",
+          "translation": "مڪمل ڪندڙ شرڪت ڪندڙ: {{done}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.page",
+          "source": "Page {{current}} of {{total}}",
+          "translation": "صفحو {{current}}، ڪل {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ml",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "4022033e4bb313d742309330a35ec8bced32c2411ac9e1a3b150dc83cea0fe68",
+      "beforeSha256": "e6fe76b4cbd8baf959d5c0b89f672207799e132c3524f270ebfa869fdba3b297",
+      "afterSha256": "dd38f5283188ce3879fa998291433cbd64b63a173a2fcedb8ac522332e09d2cc",
+      "accepted": [
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "വാക്യം {{current}} / {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.referenceExpected",
+          "source": "Expected reference: {{reference}}",
+          "translation": "പ്രതീക്ഷിക്കുന്ന വേദഭാഗ സൂചന: {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "si",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "167f1e5f6f5d05b140659f01faaf2008d12b76ff7264245f8be317fbc9adcb28",
+      "beforeSha256": "fb1cfd9d82c19340a77d54dd3c2d15a2a5c7179cf1733da275f3f9bbe720a533",
+      "afterSha256": "d210459b66e31c5b07a63ea31814d450652e49647741a30eb721013e54a51721",
+      "accepted": [
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "පදය {{current}} / {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "my",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "2b6fad16f923c2887bc32ef0006d1f3ac1b863931e4de711ee8b2c3246791378",
+      "beforeSha256": "587512e39f50f977ea72a2c248cddaec55fec5de901ab76383a774aa6f5dec7b",
+      "afterSha256": "3c7da91d30bcc6ea96daa82d111238641cd6db01b58cacaae09fc77836a6c02b",
+      "accepted": [
+        {
+          "key": "settingsPolish.addPage",
+          "source": "Add {{page}} to shortcuts",
+          "translation": "{{page}} ကို အမြန်ဝင်ရန် စာရင်းထဲသို့ ထည့်ရန်",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassField_veilAlpha",
+          "source": "Veil",
+          "translation": "နောက်ခံဖုံးအလွှာ",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "အွန်လိုင်းရှိသူများ: {{connected}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.verses",
+          "source": "Verses",
+          "translation": "ကျမ်းပိုဒ်များ",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.rootTag",
+          "source": "root tag",
+          "translation": "အမြစ် အညွှန်း",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "tree.verses",
+          "source": "Verses",
+          "translation": "ကျမ်းပိုဒ်များ",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "zh-Hant",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "9b3272e36e0e9582de80e79275063eed7427b6979a25a135b768e2d58d7d16ac",
+      "beforeSha256": "0dd7a50663684fc5e8ab56edf0292eb984d53867fd3809cf843e1da747f926c9",
+      "afterSha256": "53bb4464a8f27b5747cebc7caecbba50ad99278660d63ccf8451c5227fcfabe0",
+      "accepted": [
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "線上成員：{{connected}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "fil",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "5ec0ab402a7f9c8ae6809d5b94980431cddc89ddede3fadb09e1245d39070834",
+      "beforeSha256": "1fc64cbdcc183bacc856ad3dad4c277313bed46d3f654350cb70637d26654c4e",
+      "afterSha256": "7c6520dd9476baf01610e567778eaea620df886a6e95c228822001c9c3b57467",
+      "accepted": [
+        {
+          "key": "settingsPolish.destination28",
+          "source": "Profile",
+          "translation": "Tala ng gumagamit",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settingsPolish.destination35",
+          "source": "Backup",
+          "translation": "Reserbang kopya",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.background",
+          "source": "Background",
+          "translation": "Larawang-likuran",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "settings.appIconFree",
+          "source": "Default",
+          "translation": "Paunang itinakda",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "nav.brandHome",
+          "source": "VersyFlow — Home",
+          "translation": "VersyFlow — Pangunahing pahina",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "memory.methodProgressive",
+          "source": "Progressive masking",
+          "translation": "Unti-unting pagtatago ng teksto",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "memory.methodSmart",
+          "source": "Adaptive masking",
+          "translation": "Pagtatago ng tekstong umaangkop sa iyo",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "onboardingJourney.password",
+          "source": "Password",
+          "translation": "Salitang panseguridad",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "demo.panelTitle",
+          "source": "Demo mode",
+          "translation": "Paraan ng pagpapakita ng halimbawa",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.transparent",
+          "source": "Transparent",
+          "translation": "Tumatagos ang liwanag",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.background",
+          "source": "Background",
+          "translation": "Larawang-likuran",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.preview",
+          "source": "Preview",
+          "translation": "Paunang tingin",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.leaderboardTitle",
+          "source": "Leaderboard",
+          "translation": "Talaan ng nangunguna",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.levelLabel",
+          "source": "LEVEL {{level}}",
+          "translation": "ANTAS {{level}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.preview",
+          "source": "Preview",
+          "translation": "Paunang tingin",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.roleAdmin",
+          "source": "Admin",
+          "translation": "Tagapangasiwa",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "ig",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "621e0b0b17d3a934d70633ee161ad429c470ea5293384912cf2c6adb04329b62",
+      "beforeSha256": "cb4db7702b01b667327fe885251552f9c4dff3bb3c9fa371023b0f542e449220",
+      "afterSha256": "c159225c5ed91ac8bdd10c2d844a4f7472681f27d36320666b8d1557d3705478",
+      "accepted": [
+        {
+          "key": "practicePolish.passagePosition",
+          "source": "Passage {{current}} of {{total}}",
+          "translation": "Akụkụ {{current}} n’ime {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.revealProgress",
+          "source": "{{current}} of {{total}} parts revealed",
+          "translation": "Akụkụ ndị egosiri: {{current}} n’ime {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "Amaokwu {{current}} n’ime {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.step",
+          "source": "Step {{current}} of {{total}}",
+          "translation": "Nzọụkwụ {{current}} n’ime {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "setup.page",
+          "source": "Page {{current}} of {{total}}",
+          "translation": "Ibe {{current}} n’ime {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "session.masteredCount",
+          "source": "mastered",
+          "translation": "amụtala nke ọma",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.expectedWord",
+          "source": "Expected: {{word}}",
+          "translation": "Okwu a tụrụ anya ya: {{word}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.referenceExpected",
+          "source": "Expected reference: {{reference}}",
+          "translation": "Ebe akụkụ Akwụkwọ Nsọ dị a tụrụ anya ya: {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "stats.masteredShort",
+          "source": "mastered",
+          "translation": "amụtala nke ọma",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glass",
+          "source": "Glass",
+          "translation": "Iko",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.todayRatio",
+          "source": "{{done}} of {{total}} members reviewed today",
+          "translation": "Ndị otu mere ntụgharị uche taa: {{done}} n’ime {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.bonusPoints",
+          "source": "+50 bonus pts",
+          "translation": "+50 akara mgbakwunye",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "Ndị nọ n’ịntanetị: {{connected}} n’ime {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.membersDone",
+          "source": "{{done}} of {{total}} finished",
+          "translation": "Ndị mechara: {{done}} n’ime {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "so",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "670df328ad8e44311f451836427f7505c4d198e26109548d833c2063b57ec8b8",
+      "beforeSha256": "c762d3993b4dd25d905fbaf66d992f9e11b63559a3367fcd49f92e1f678cebc2",
+      "afterSha256": "b20267dad7a4e0cbbd74e6e29e31ee308987d7e35aab83d5778cf5d733c3cb05",
+      "accepted": [
+        {
+          "key": "practicePolish.passagePosition",
+          "source": "Passage {{current}} of {{total}}",
+          "translation": "Tuduca {{current}} ee {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "homeDesign.challengeProgress",
+          "source": "{{done}} of {{total}} participants have finished",
+          "translation": "Ka qaybgalayaasha dhammeeyey: {{done}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "rehearsal.currentVerse",
+          "source": "Verse {{current}} of {{total}} — {{reference}}",
+          "translation": "Aayadda {{current}} ee {{total}} — {{reference}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "session.autoRevealIn",
+          "source": "Auto-reveal in {{seconds}}s",
+          "translation": "Si toos ah u muuji {{seconds}} ilbiriqsi kadib",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "review.autoRevealIn",
+          "source": "Auto-reveal in {{seconds}}s",
+          "translation": "Si toos ah u muuji {{seconds}} ilbiriqsi kadib",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "workspace.expectedWord",
+          "source": "Expected: {{word}}",
+          "translation": "Ereyga la filayo: {{word}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.glassCustom",
+          "source": "Custom",
+          "translation": "La habeeyey",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "appearanceEditor.theme_arc-cathedrale-lumiere",
+          "source": "Nave of Light",
+          "translation": "Hoolka dhexe ee kaniisadda oo ifaya",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.todayRatio",
+          "source": "{{done}} of {{total}} members reviewed today",
+          "translation": "Xubnaha maanta ku celceliyey: {{done}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.reviewedAgo",
+          "source": "Reviewed · {{when}}",
+          "translation": "Ku celcelin la sameeyey · {{when}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.connectedCount",
+          "source": "{{connected}} of {{total}} online",
+          "translation": "Xubnaha khadka ku jira: {{connected}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.membersDone",
+          "source": "{{done}} of {{total}} finished",
+          "translation": "Kuwa dhammeeyey: {{done}} / {{total}}",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "locale": "st",
+      "provider": "Assistant-authored contextual corrections; native review pending",
+      "bundleSha256": "28dfbd269b53e27d1dab75d3d949f061f9211d66a68db6a129bd37214c2365df",
+      "beforeSha256": "651b138764ee7a1567fb975864cecab4fbf2927d33d79c1ed8f3552a4b6bdbbc",
+      "afterSha256": "00f7ff2fc0a19d3bcbf4c2f817e2396ae4e79e08a26b91b566a027fd616620d2",
+      "accepted": [
+        {
+          "key": "familyPlus.levelLabel",
+          "source": "LEVEL {{level}}",
+          "translation": "BOEMO {{level}}",
+          "status": "assistant-authored-native-review-pending"
+        },
+        {
+          "key": "familyPlus.modeMasking",
+          "source": "Masking",
+          "translation": "Ho pata mongolo",
+          "status": "assistant-authored-native-review-pending"
+        }
+      ],
+      "rejected": []
+    }
+  ],
+  "total": 142
+}

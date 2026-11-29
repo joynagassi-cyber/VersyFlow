@@ -1,0 +1,9 @@
+{
+  "source": "src/assets/icons/versyflow_logo.png",
+  "sourceSha256": "8f031a0b3336b79cb0d9a5f71f3a581af96627cc79341c22d0d6abab7bd0ce56",
+  "tool": "vtracer 0.6.15",
+  "rasterPreprocessing": "Pillow 13.0.0, five luminance levels, alpha threshold 100",
+  "paths": 37,
+  "removedBackgroundPaths": 2,
+  "outputBytes": 141472
+}

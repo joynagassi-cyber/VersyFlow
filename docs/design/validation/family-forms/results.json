@@ -1,0 +1,32 @@
+[
+  {
+    "locale": "fr",
+    "width": 390,
+    "touchTargets48": true,
+    "challengeWriteRetry": true,
+    "keyboardSubmit": true,
+    "sessionWriteRetry": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "touchTargets48": true,
+    "challengeWriteRetry": true,
+    "keyboardSubmit": true,
+    "sessionWriteRetry": true,
+    "errors": [],
+    "passed": true
+  },
+  {
+    "locale": "ar",
+    "width": 320,
+    "touchTargets48": true,
+    "challengeWriteRetry": true,
+    "keyboardSubmit": true,
+    "sessionWriteRetry": true,
+    "errors": [],
+    "passed": true
+  }
+]

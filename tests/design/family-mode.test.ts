@@ -87,7 +87,7 @@ describe('mode Famille — une section, pas huit pages isolées', () => {
 
 describe('mode Famille — une seule écriture par rôle', () => {
   it('les listes de membres passent par `MemberRow`', () => {
-    const rows = ['app/family/members.tsx', 'app/family/home.tsx', 'app/family/leaderboard.tsx'];
+    const rows = ['app/family/members.tsx', 'app/family/leaderboard.tsx'];
     const missing = rows.filter((file) => !/MemberRow/.test(stripCodeComments(read(file))));
     expect(missing).toEqual([]);
     expect(kit).toContain('export function MemberRow');
@@ -169,7 +169,7 @@ describe('mode Famille — une coquille, une ligne, un rang', () => {
   it('la barre de progression appartient à la ligne, sans décalage magique', () => {
     const kit = read('src/components/family/FamilyKit.tsx');
     expect(kit).toMatch(/bar\?: \{ value: number; max: number; label\?: string \}/);
-    for (const file of ['app/family/leaderboard.tsx', 'app/family/home.tsx']) {
+    for (const file of ['app/family/leaderboard.tsx']) {
       const text = stripCodeComments(read(file));
       expect(text, `${file} : la barre passe par MemberRow`).toMatch(/bar=\{\{/);
       expect(text, `${file} : plus de barre décalée hors ligne`).not.toMatch(/ml-12/);

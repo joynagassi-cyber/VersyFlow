@@ -130,7 +130,7 @@
   body {
     margin: 0;
     height: 100%;
-    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Roboto', 'Segoe UI', sans-serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Roboto', 'Segoe UI', sans-serif);
     /* Le fond ne vit plus ici : il vit sur une seule couche fixe. */
     background-color: transparent;
     color: var(--color-text-primary);
@@ -229,7 +229,7 @@ ion-content::part(background) {
      (appearance-store bibleFont*) via the --reading-* vars set by
      ThemeManager; static fallbacks keep it readable before hydration. */
   .bible-text {
-    font-family: var(--reading-font-family, 'Source Serif 4', Georgia, serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', Georgia, serif);
     font-size: var(--reading-font-size, 20px);
     line-height: var(--reading-line-height, 1.7);
     letter-spacing: var(--reading-letter-spacing, 0.01em);
@@ -243,7 +243,7 @@ ion-content::part(background) {
    * The column width (max-width) is the user-tunable `--reading-line-length`.
    */
   .verse-flow {
-    font-family: var(--reading-font-family, 'Source Serif 4', Georgia, serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', Georgia, serif);
     font-size: var(--reading-font-size, 19px);
     line-height: var(--reading-line-height, 1.75);
     letter-spacing: var(--reading-letter-spacing, 0.01em);
@@ -284,25 +284,16 @@ ion-content::part(background) {
     text-underline-offset: 0.32em;
   }
 
-  /* SURLIGNAGE — un lavis léger qui court sous TOUT le texte du verset :
-     les espaces entre les mots en font partie, puisque le fond s'applique à
-     l'élément inline et non aux mots. `box-decoration-break: clone` répète le
-     lavis sur chaque ligne d'un verset qui en occupe plusieurs, au lieu de le
-     laisser ouvert aux extrémités.
-     La teinte vient de `--hl`, elle-même fixée par `data-hl` : aucune couleur
-     n'est écrite ici, donc les cinq pastilles suivent thème et presets. */
-  .manuscript-verse[data-hl] {
-    --hl-alpha: 34%;
-    background-image: linear-gradient(
-      to bottom,
-      transparent 0 58%,
-      color-mix(in srgb, var(--hl) var(--hl-alpha), transparent) 58% 92%,
-      transparent 92%
-    );
+  /* A translucent full-glyph wash, cloned on each wrapped line.
+     Paint only the text span: never the verse number or a block-width row. */
+  .manuscript-verse[data-hl] .verse-highlight-text {
+    background-color: color-mix(in srgb, var(--hl) var(--reader-highlight-alpha,24%), transparent);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    padding-block: 0.06em;
+    padding-block: 0.08em;
+    border-radius: 0.12em;
   }
+
 
   /* Le numéro de verset : plus grand qu'avant (0,62 → 0,76 em) et dans la
      couleur de l'accent actif. `--acc-text` est l'accent corrigé pour rester
@@ -341,7 +332,7 @@ ion-content::part(background) {
     float: inline-start;
     display: block;
     margin: 0.04em 0.34em 0 0;
-    font-family: var(--reading-font-family, 'Source Serif 4', Georgia, serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', Georgia, serif);
     font-size: 3.4em;
     font-weight: 300;
     line-height: 0.82;
@@ -406,7 +397,7 @@ ion-content::part(background) {
   /* Révélation par blocs */
   .mem-block {
     position: relative; padding: 14px 16px; border-radius: calc(16px * var(--radius-scale, 1));
-    font-family: var(--reading-font-family, Georgia, serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, Georgia, serif);
     font-size: calc(var(--reading-font-size, 19px) * 0.95);
     line-height: var(--reading-line-height, 1.75); text-align: justify;
     transition: all 320ms ease;
@@ -487,7 +478,7 @@ ion-content::part(background) {
   /* Recto : la référence est l'information, pas une étiquette. Serif du
      preset, plus grande que le texte de corps, jamais en capitales. */
   .mem-flashcard-reference {
-    font-family: var(--reading-font-family, Georgia), serif;
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, Georgia), serif;
     font-size: clamp(24px, 6vw, 34px); line-height: 1.15;
     font-weight: 500; text-align: center; color: var(--color-text-primary);
     max-width: 92%;
@@ -505,7 +496,7 @@ ion-content::part(background) {
   .mem-flashcard-face.front { transform: rotateY(0deg); }
   .mem-flashcard-face.back { transform: rotateY(180deg); }
   .mem-flashcard-face .verse {
-    font-family: var(--reading-font-family, Georgia, serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, Georgia, serif);
     font-size: calc(var(--reading-font-size, 19px) * 1.15);
     line-height: var(--reading-line-height, 1.75); text-align: center;
     color: var(--color-text-primary); max-width: 90%;
@@ -540,7 +531,7 @@ ion-content::part(background) {
     text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 6px;
   }
   .mem-diff-col.original .verse {
-    font-family: var(--reading-font-family, Georgia, serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, Georgia, serif);
     font-size: calc(var(--reading-font-size, 19px) * 0.7);
     line-height: 1.6; color: var(--color-text-primary);
   }
@@ -576,7 +567,7 @@ ion-content::part(background) {
 
   /* Masquage — mots cliquables */
   .mem-mask-flow {
-    font-family: var(--reading-font-family, Georgia, serif);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, Georgia, serif);
     font-size: calc(var(--reading-font-size, 19px) * 0.95);
     line-height: var(--reading-line-height, 1.75); text-align: justify;
     padding: 16px; border-radius: calc(16px * var(--radius-scale, 1));
@@ -831,59 +822,33 @@ body {
 }
 @property --app-bg-image { syntax: '*'; inherits: true; initial-value: none; }
 
-:root {
-  /* Un changement de thème est un fondu, pas un saut. */
-  transition:
-    --primary 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-    --ring 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-    --accent 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-    --tint 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
+/* Palette atomique : l’encre et le fond changent ensemble, sans traverser
+   pendant 800 ms des couleurs intermédiaires étrangères au thème choisi. */
 
-/* Recette de verre PAR DÉFAUT. `.glass` est utilisé par les réglages, la
-   recherche et le tableau de bord d'analyse ; or il n'avait aucune recette de
-   base : seules des règles `html[data-bg='image'] .glass` existaient, donc sur
-   un preset ordinaire la classe ne peignait RIEN et ces cartes dépendaient du
-   `bg-surface` voisin. `.glass` est désormais le matériau premium partagé —
-   même fond, même liseré, même ombre et même encre que `.g1/.g2/.g3` — et le
-   flou du thème s'y ajoute quand un fond image le justifie. */
+/* Legacy surface names retained for existing screens. The shared material
+   is now quiet paper: a small radius, a fine rule, no reflection or glow. */
 .glass {
-  color: var(--tx);
-  background: var(--gc);
-  border: 1px solid var(--bd);
-  box-shadow: inset 0 1px 0 var(--hi), 0 10px 34px var(--sh);
+  @apply rounded-sm border-0 border-b border-border shadow-none;
+  color: var(--tx); background: var(--gc);
 }
-
-/* Carte verre dépoli teinté : fond carte translucide (40 %) + voile de la
-   teinte extraite de l'image (color-mix 22 %), flou d'arrière-plan fort. */
 .card-glass {
-  background:
-    linear-gradient(color-mix(in srgb, var(--tint, transparent) 22%, transparent), color-mix(in srgb, var(--tint, transparent) 22%, transparent)),
-    color-mix(in srgb, var(--card, var(--color-surface)) 40%, transparent);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
+  @apply rounded-sm border-0 border-b border-border shadow-none;
+  color: var(--tx); background: var(--gc);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-
-/* Recette de verre — écrite UNE fois, consommée par les surfaces de carte.
-   40 % de la carte + 40 px de flou + un voile de teinte posé en
-   background-image (jamais en background-color, sinon il écrase la carte). */
 .surface-glass {
-  @apply bg-card/40 backdrop-blur-2xl;
-  background-image: linear-gradient(
-    color-mix(in srgb, var(--tint) 22%, transparent),
-    color-mix(in srgb, var(--tint) 22%, transparent)
-  );
+  @apply rounded-sm border-0 border-b border-border shadow-none;
+  background: var(--gc);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 
 /* Polices du preset tweakcn actif : --font-sans/--font-serif d'origine. */
 :root[data-preset] body {
-  font-family: var(--font-sans, 'Inter', -apple-system, sans-serif);
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, 'Inter', -apple-system, sans-serif);
 }
 :root[data-preset] h1,
 :root[data-preset] h2 {
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia, serif);
 }
 
 
@@ -907,11 +872,11 @@ body {
   --reading-wide: 1060px;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 768px) {
   /* Valeur par défaut sous 1024 px : replié. Le rail déplié n'apparaît que
      si l'attribut le dit ET que la largeur le permet. */
   :root[data-rail='expanded'] {
-    --rail: var(--rail-collapsed);
+    --rail: var(--rail-expanded);
   }
   :root[data-rail='collapsed'] {
     --rail: var(--rail-collapsed);
@@ -1216,10 +1181,9 @@ ion-tab-button.tab-selected ion-icon {
 }
 html[data-bg='image'] { min-height: 100dvh; }
 html[data-bg='image'] .glass {
-  background: rgba(var(--glass-rgb), var(--glass-alpha));
-  border: 1px solid var(--glass-border);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
+  background: var(--gc);
+  border-color: var(--color-border);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-bg='image'] .glass { background: rgba(var(--glass-rgb), max(var(--glass-alpha), .75)); }
@@ -1229,7 +1193,7 @@ html[data-bg='image'] .glass {
 }
 html[data-bg='image'][data-transparency='reduced'] .glass,
 html[data-bg='image'][data-contrast='high'] .glass { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
-@media (min-width: 700px) {
+@media (min-width: 768px) {
   .desktop-rail { top: 16px; bottom: 16px; inset-inline-start: 16px; border-radius: calc(24px * var(--radius-scale, 1)); }
   .app-main { margin-inline-start: calc(var(--rail) + 32px); }
 }
@@ -1238,10 +1202,9 @@ html[data-bg='image'][data-contrast='high'] .glass { background: var(--color-sur
 .mobile-tabs { position: fixed; z-index: 30; left: 14px; right: 14px; bottom: 14px; border-radius: calc(28px * var(--radius-scale, 1)); }
 
 html[data-bg='image'] :is(.card-glass, .surface-glass, .bible-card) {
-  background: rgba(var(--glass-rgb), max(var(--glass-alpha), var(--glass-alpha-min)));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
+  background: var(--gc);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-color: var(--color-border);
 }
 html[data-bg='image'] .bible-card { background: rgba(var(--glass-rgb), max(var(--glass-alpha), var(--glass-alpha-min))); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -1334,14 +1297,8 @@ html[data-bg='image'][data-contrast='high'] :is(.card-glass, .surface-glass, .bi
   --v1: color-mix(in srgb, var(--tint) 12%, color-mix(in srgb, var(--gc) 20%, transparent));
   --v2: color-mix(in srgb, var(--tint) 18%, color-mix(in srgb, var(--gc) 55%, transparent));
   --acc-text: color-mix(in srgb, var(--acc) 50%, var(--tx));
-  /* Encre posée sur un DÉGRADÉ acc → acc2. Mesuré : sur l'accent de marque
-     (#e6067a), seul un noir presque pur dépasse 4,5:1 — le blanc y plafonne à
-     4,50 et s'effondre à 1,50 sur l'extrémité claire du dégradé. On garde donc
-     une encre sombre, dérivée de l'encre du thème, et on ne prétend pas qu'elle
-     atteint AA sur l'accent : c'est une paire de marque préexistante (4,24:1
-     avant réécriture, 4,05:1 ici). Elle est constante sur le dégradé entier,
-     ce qui est le point qui compte pour un texte posé sur un fond mouvant. */
-  --premium-on: color-mix(in srgb, var(--acc) 4%, var(--tx));
+  /* Les actions pleines utilisent la paire primaire/encre du preset. */
+  --premium-on: var(--color-on-primary);
 }
 
 :root[data-theme='dark'], .appearance-preview[data-theme='dark'] {
@@ -1359,7 +1316,7 @@ html[data-bg='image'][data-contrast='high'] :is(.card-glass, .surface-glass, .bi
   --acc-text: color-mix(in srgb, var(--acc) 70%, var(--tx));
   /* Encre posée sur l'accent : on part du FOND sombre, pas d'un blanc qui
      rendrait le texte illisible sur un dégradé clair. */
-  --premium-on: color-mix(in srgb, var(--acc) 4%, var(--bg));
+  --premium-on: var(--color-on-primary);
 }
 html[data-bg='image']::before { filter: var(--bg-filter, none); }
 /* Le voile protège le BAS de l'écran (là où vivent les cartes) et laisse le
@@ -1393,22 +1350,24 @@ html[data-bg='image']::after {
 }
 
 html[data-bg='image'] { --color-text-primary: var(--tx); --color-text-secondary: var(--mut); --color-text-muted: var(--mut); }
-.g1,.g2,.g3 { color: var(--tx); background: var(--gc); border: 1px solid var(--bd); box-shadow: inset 0 1px 0 var(--hi), 0 10px 34px var(--sh); }
-.g1 { border-radius: calc(24px * var(--radius-scale, 1)); }
+/* Shared editorial surfaces: structure comes from spacing and fine rules,
+   not floating glass capsules. Overlay geometry remains separate (.g3). */
+.g1,.g2,.g3 { color: var(--tx); background: var(--gc); border: 0; border-bottom: 1px solid var(--color-border); box-shadow: none; }
+.g1 { @apply rounded-none; background: transparent; }
 /* En-tête d'onglet — un seul matériau, un seul padding pour les quatre. */
 .home-greeting { position: relative; }
-.tab-heading { padding: 24px; }
+.tab-heading { @apply px-0 pb-8 pt-2; border: 0; }
 
 
-.g2 { border-radius: calc(24px * var(--radius-scale, 1)); }
-.g3 { border-radius: calc(28px * var(--radius-scale, 1)); }
-html[data-bg='image'] :is(.g1,.g2,.g3) { -webkit-backdrop-filter: blur(var(--gb)) saturate(1.6); backdrop-filter: blur(var(--gb)) saturate(1.6); }
+.g2 { @apply rounded-sm; }
+.g3 { @apply rounded-md; }
+html[data-bg='image'] :is(.g1,.g2,.g3) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Sur une photo, toutes les surfaces de carte (g1/g2/g3) respectent le même
    plancher mesuré que le verre : sans lui, les libellés des cartes et de la
    barre d'onglets tombent sous AA sur les zones très sombres de l'image. */
-html[data-bg='image'] .g1 { background: rgba(var(--gc-rgb), max(calc(var(--ga) * .8), var(--glass-alpha-min))); }
-html[data-bg='image'] .g2 { background: rgba(var(--gc-rgb), max(var(--ga), var(--glass-alpha-min))); }
-html[data-bg='image'] .g3 { background: rgba(var(--gc-rgb), max(calc(var(--ga) * .5 + .45), var(--glass-alpha-min))); }
+html[data-bg='image'] .g1 { background: var(--gc); }
+html[data-bg='image'] .g2 { background: var(--gc); }
+html[data-bg='image'] .g3 { background: var(--gc); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-bg='image'] :is(.g1,.g2,.g3) { background: rgba(var(--gc-rgb), .85); }
 }
@@ -1447,15 +1406,13 @@ html[data-bg='image'] {
    EXCLUES : leur bordure porte l'état, la repeindre par le liseré neutre
    effacerait la sélection. */
 .app-canvas :is(div,article,section,li,button,a).bg-surface:is([class~='shadow-sm'],[class~='shadow-md'],[class~='shadow-lg'],[class~='shadow-xl'],[class~='shadow-2xl']):not(.g1):not(.g2):not(.g3):not(.glass):not(.card-glass):not(.surface-glass):not(.bible-card):not([class*='border-']) {
-  border: 1px solid var(--color-border);
-  box-shadow: inset 0 1px 0 var(--hi), 0 4px 14px color-mix(in srgb, var(--sh) 45%, transparent);
+  @apply rounded-sm border-0 border-b border-border shadow-none;
 }
 
 /* 3. Sur fond image, ces mêmes cartes reçoivent le verre de `.g2`. */
 html[data-bg='image'] .app-canvas :is(div,article,section,li,button,a).bg-surface:is([class~='shadow-sm'],[class~='shadow-md'],[class~='shadow-lg'],[class~='shadow-xl'],[class~='shadow-2xl']):not(.g1):not(.g2):not(.g3):not(.glass):not(.card-glass):not(.surface-glass):not(.bible-card):not([class*='border-']) {
-  background-color: rgba(var(--gc-rgb), var(--ga));
-  -webkit-backdrop-filter: blur(var(--gb)) saturate(1.6);
-  backdrop-filter: blur(var(--gb)) saturate(1.6);
+  background-color: var(--gc);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-bg='image'] .app-canvas :is(div,article,section,li,button,a).bg-surface:is([class~='shadow-sm'],[class~='shadow-md'],[class~='shadow-lg'],[class~='shadow-xl'],[class~='shadow-2xl']) {
@@ -1596,7 +1553,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
   --solar-secondary-opacity: 0.34;
 }
 
-.home-premium { font-family: var(--font-sans, Inter), sans-serif; color: var(--tx); padding: 24px 16px 144px; }
+.home-premium { font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif; color: var(--tx); padding: 24px 16px 144px; }
 .home-content { max-width: 1180px; margin: auto; display: grid; gap: 24px; }
 .home-muted { color: var(--mut); font-size: 14px; }
 .home-greeting .home-muted { margin-top: 8px; display: flex; align-items: center; gap: 6px; }
@@ -1614,7 +1571,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
   max-width: var(--reading-line-length, 42em);
   margin-inline: auto;
 }
-.home-verse { border-radius: calc(28px * var(--radius-scale, 1)); }
+.home-verse { @apply rounded-lg; }
 .home-verse h2 {
   color: inherit;
   font: 400 clamp(15px, 1.4vw, 16px)/1.4 var(--font-sans, Inter), sans-serif;
@@ -1631,7 +1588,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 }
 .home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .home-primary,.home-secondary { padding: 12px 18px; border-radius: calc(20px * var(--radius-scale, 1)); font-size: 14px; font-weight: 600; }
-.home-primary { background: linear-gradient(110deg,var(--acc),var(--acc2)); color: var(--premium-on); }
+.home-primary { background: var(--acc); color: var(--premium-on); }
 .home-secondary { background: color-mix(in srgb,var(--tx) 8%,transparent); color: var(--tx); }
 /* La série : une ligne, pas un cadran. Elle vit sous le verset, en retrait —
    présente pour qui la cherche, invisible pour qui vient lire. */
@@ -1660,8 +1617,8 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .home-recent-card span { margin-top: 8px; font-size: 14px; color: var(--mut); }
 .home-mastery { height: 4px; background: var(--bd); border-radius: calc(8px * var(--radius-scale, 1)); overflow: hidden; }
 .home-mastery i { display: block; height: 100%; background: linear-gradient(90deg,var(--acc),var(--acc2)); }
-@media (max-width: 699px) { .home-feature-grid { grid-template-columns: 1fr; } .home-quick-grid,.home-recent { grid-template-columns: repeat(2,minmax(0,1fr)); } .home-stats { gap: 8px; } .home-stat { padding: 16px; } .home-stat strong { font-size: 32px; } }
-@media (min-width: 700px) and (max-width: 1099px) { .home-quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 767px) { .home-feature-grid { grid-template-columns: 1fr; } .home-quick-grid,.home-recent { grid-template-columns: repeat(2,minmax(0,1fr)); } .home-stats { gap: 8px; } .home-stat { padding: 16px; } .home-stat strong { font-size: 32px; } }
+@media (min-width: 768px) and (max-width: 1099px) { .home-quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .home-action-card { transition: none; } .home-action-card:hover { transform: none; } }
 
 /* Le panneau rapide réutilise les mêmes contrôles et le même store que Réglages. */
@@ -1678,11 +1635,11 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .background-control-ends { color: var(--mut); font-size: 12px; }
 .background-preview { border-radius: calc(20px * var(--radius-scale, 1)); padding: 16px; background: rgba(var(--gc-rgb), calc(var(--ga) * .5 + .45)); border: 1px solid var(--bd); }
 .background-preview p { font-size: 12px; color: var(--mut); }
-@media (max-width: 699px) { .background-panel { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 45dvh; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: calc(28px * var(--radius-scale, 1)) calc(28px * var(--radius-scale, 1)); } }
+@media (max-width: 767px) { .background-panel { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 45dvh; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: calc(28px * var(--radius-scale, 1)) calc(28px * var(--radius-scale, 1)); } }
 
 .home-premium.screen-column { max-width: none; }
 
-.brand-tile { display: inline-grid; place-items: center; flex: none; border-radius: calc(12px * var(--radius-scale, 1)); padding: 4px; background: linear-gradient(135deg,var(--acc),var(--acc2)); }
+.brand-tile { display: inline-grid; place-items: center; flex: none; border-radius: calc(12px * var(--radius-scale, 1)); padding: 4px; background: var(--acc); }
 :is(.g1,.g2,.g3,.glass) .bg-surface-tint { background: color-mix(in srgb,var(--tx) 8%,transparent); }
 /* Encre d'une carte premium : elle suit la CARTE, pas le preset.
    Une carte `.g1/.g2/.g3` peint `--gc` et pose `color: var(--tx)` ; mais les
@@ -1700,7 +1657,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
    les cartes premium titrent en serif. Une seule famille de titres pour
    l'application, donc, et la graisse de la carte reste celle de la carte
    (la taille vient toujours de l'écran, jamais de cette règle). */
-:is(.g1,.g2,.g3,.glass) :is(h2,h3) { font-family: var(--font-serif, Georgia), serif; font-weight: 400; }
+:is(.g1,.g2,.g3,.glass) :is(h2,h3) { font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif; font-weight: 400; }
 .desktop-rail [aria-current='page'] { background: color-mix(in srgb,var(--acc) 22%,transparent); color: var(--acc-text); }
 .home-ring { position: relative; border: 0; }
 .home-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -1714,7 +1671,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 @media (prefers-reduced-motion: reduce) { .g1,.g2,.g3 { transition: none; } }
 
 /* Écran Bible / Explorer : deux surfaces de liste, pas un flou par ligne. */
-.explore-premium.screen-column { max-width: none; padding: 24px 16px 144px; color: var(--tx); font-family: var(--font-sans, Inter), sans-serif; }
+.explore-premium.screen-column { max-width: none; padding: 24px 16px 144px; color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif; }
 .explore-content { max-width: 1180px; margin: 0 auto; display: grid; gap: 24px; }
 .explore-search { position: relative; }
 .explore-search-icon { position: absolute; z-index: 1; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
@@ -1734,11 +1691,11 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .explore-book:last-child { border-bottom: 0; }
 .explore-book:hover .explore-book-title,.explore-book:focus-visible .explore-book-title { color: var(--acc-text); }
 .explore-empty { padding: 24px; }
-@media (max-width: 699px) { .explore-testaments { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 767px) { .explore-testaments { grid-template-columns: 1fr; gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .explore-semantic { transition: none; } .explore-semantic:hover { transform: none; } }
 .explore-search .explore-search-input::placeholder { color: var(--mut); opacity: 1; }
 /* Écran Progression : mêmes surfaces et mêmes données de ProgressService. */
-.progress-premium.screen-column { max-width: none; padding: 24px 16px 144px; color: var(--tx); font-family: var(--font-sans, Inter),sans-serif; }
+.progress-premium.screen-column { max-width: none; padding: 24px 16px 144px; color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter),sans-serif; }
 .progress-content { max-width: 1180px; margin: 0 auto; display: grid; gap: 24px; }
 .progress-stat-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
 .progress-stat { padding: 24px; display: grid; gap: 16px; align-content: start; }
@@ -1759,9 +1716,9 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .progress-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; }
 .progress-metric { display: grid; align-content: start; gap: 12px; }
 .progress-message { display: grid; gap: 16px; justify-items: start; }
-@media (max-width: 699px) { .progress-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .progress-detail-grid { grid-template-columns: 1fr; gap: 16px; } .progress-stat { padding: 20px; } }
+@media (max-width: 767px) { .progress-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .progress-detail-grid { grid-template-columns: 1fr; gap: 16px; } .progress-stat { padding: 20px; } }
 /* Réglages : verre doux sans surfaces floutées imbriquées. */
-.settings-premium.screen-column { max-width: none; padding: 24px 16px 144px; color: var(--tx); font-family: var(--font-sans, Inter),sans-serif; }
+.settings-premium.screen-column { max-width: none; padding: 24px 16px 144px; color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter),sans-serif; }
 .settings-content { max-width: 1180px; margin: auto; display: grid; gap: 24px; }
 .settings-tabs { display: flex; gap: 4px; max-width: 500px; padding: 4px; border-radius: calc(20px * var(--radius-scale, 1)); background: color-mix(in srgb,var(--tx) 8%,transparent); }
 .settings-tabs button { flex: 1; padding: 10px 8px; border-radius: calc(16px * var(--radius-scale, 1)); color: var(--mut); font-size: 14px; font-weight: 600; transition: background 200ms,color 200ms; }
@@ -1782,7 +1739,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .settings-profile-card { align-items: flex-start; }
 .settings-toggle:disabled { cursor: not-allowed; }
 .settings-panel button:focus-visible,.settings-tabs button:focus-visible { outline: 2px solid var(--acc-text); outline-offset: 3px; }
-@media (max-width: 699px) { .settings-data-grid,.settings-groups { grid-template-columns: 1fr; } .settings-groups > section:first-child { grid-row: auto; } }
+@media (max-width: 767px) { .settings-data-grid,.settings-groups { grid-template-columns: 1fr; } .settings-groups > section:first-child { grid-row: auto; } }
 @media (prefers-reduced-motion: reduce) { .settings-data-card,.settings-tabs button { transition: none; } .settings-data-card:hover,.settings-data-card:focus-visible { transform: none; } }
 /* Le FAB Ionic existant reste accessible et opaque sur cet écran. */
 .app-main:has(.settings-premium) ion-fab-button::part(native) { width: 48px; height: 48px; border: 1px solid var(--bd); border-radius: 50%; background: var(--gc); color: var(--mut); box-shadow: 0 10px 34px var(--sh); }
@@ -1793,7 +1750,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .appearance-header { display: flex; flex: none; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; color: var(--tx); background: var(--gc); border: 0; box-shadow: none; }
 .appearance-header button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--mut); }
 .appearance-header h1 { font: 600 16px/1.3 var(--font-sans, Inter),sans-serif; }
-.appearance-page { --on: var(--premium-on); min-height: 0; flex: 1; color: var(--tx); font-family: var(--font-sans, Inter),sans-serif; }
+.appearance-page { --on: var(--premium-on); min-height: 0; flex: 1; color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter),sans-serif; }
 .appearance-page .appearance-section { color: var(--tx); }
 .appearance-page :is(.text-text-primary,.text-text-secondary) { color: var(--tx); }
 .appearance-page .text-text-muted { color: var(--mut); }
@@ -1807,7 +1764,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .appearance-preset-choice small { color: var(--mut); font-size: 12px; }
 .appearance-segment { gap: 4px; padding: 4px; border-radius: calc(20px * var(--radius-scale, 1)); background: color-mix(in srgb,var(--tx) 6%,transparent); }
 .appearance-segment-button { flex: 1; border-radius: calc(16px * var(--radius-scale, 1)); padding: 10px 8px; font-size: 14px; font-weight: 600; }
-.appearance-segment-button[aria-pressed='true'] { background: linear-gradient(135deg,var(--acc),var(--acc2)); color: var(--on); }
+.appearance-segment-button[aria-pressed='true'] { background: var(--acc); color: var(--on); }
 .appearance-gradient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 560px) { .appearance-gradient-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .appearance-gradient-option { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0; background: transparent; border: 0; text-align: start; cursor: pointer; }
@@ -1841,7 +1798,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .appearance-preview-actions { display: flex; align-items: center; gap: 4px; }
 .appearance-preview-actions button,.appearance-tabs button,.appearance-categories button,.appearance-reset { border: 1px solid var(--bd); background: color-mix(in srgb,var(--tx) 6%,transparent); color: var(--tx); border-radius: calc(16px * var(--radius-scale, 1)); padding: 8px 12px; font-size: 14px; font-weight: 600; }
 .appearance-preview-actions button[aria-pressed='true'],.appearance-categories button[aria-pressed='true'] { outline: 2px solid var(--acc); outline-offset: -2px; }
-.appearance-preview-actions .appearance-apply,.appearance-tabs button[aria-pressed='true'] { background: linear-gradient(135deg,var(--acc),var(--acc2)); color: var(--premium-on); }
+.appearance-preview-actions .appearance-apply,.appearance-tabs button[aria-pressed='true'] { background: var(--acc); color: var(--premium-on); }
 .appearance-preview-window { position: relative; height: min(62vh,540px); overflow: hidden; border-radius: calc(24px * var(--radius-scale, 1)); border: 1px solid var(--bd); background-color: var(--gc); background-position: center; background-size: cover; }
 .appearance-preview-window::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom,var(--v1),var(--v2)); opacity: var(--veil); }
 .appearance-mini-stage { position: absolute; width: 390px; height: 850px; left: 50%; top: 0; transform: translateX(-50%) scale(.72); transform-origin: top center; pointer-events: none; }
@@ -1880,7 +1837,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .appearance-image-option .appearance-thumbnail-check { position: absolute; inset: 8px 8px auto auto; }
 .appearance-image-title { display: block; margin-top: 6px; font-size: 14px; line-height: 1.3; }
 .appearance-preview-actions button:focus-visible,.appearance-tabs button:focus-visible,.appearance-categories button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
-@media (max-width: 699px) {
+@media (max-width: 767px) {
   .appearance-editor { display: flex; flex-direction: column; gap: 16px; }
   .appearance-preview { position: sticky; z-index: 10; top: -16px; width: 100%; padding: 8px; border: 1px solid var(--bd); border-radius: calc(24px * var(--radius-scale, 1)); background: var(--gc); }
   .appearance-preview-heading { margin: 0 0 6px; }
@@ -1894,7 +1851,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .appearance-mini-stage .home-feature-grid { grid-template-columns: 1fr; }
 .appearance-mini-stage .home-quick-grid,.appearance-mini-stage .home-recent { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .appearance-preview-heading { background: var(--gc); padding: 8px; border-radius: calc(16px * var(--radius-scale, 1)); }
-@media (max-width: 699px) { .appearance-preview-heading { padding: 0; } }
+@media (max-width: 767px) { .appearance-preview-heading { padding: 0; } }
 .appearance-image-unavailable { display: grid; height: 100%; place-items: center; padding: 8px; text-align: center; color: var(--mut); font-size: 12px; }
 .appearance-image-option:disabled { cursor: not-allowed; }
 
@@ -1942,22 +1899,7 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 }
 html[data-theme='dark'] .app-main ion-fab-button::part(close-icon) { display: none; }
 
-/* Accent fixe optionnel : issu du catalogue existant, limité aux rôles d'accent.
-   Il suivait lui aussi deux règles différentes — 75 % vers le blanc en clair,
-   45 % vers le gris `--mut` en sombre — si bien qu'un même accent choisi par
-   l'utilisateur n'avait ni la même teinte ni la même vivacité selon le mode.
-   Une seule formule, ancrée sur la SURFACE : le mode se contente de fournir
-   l'ancre, il n'applique plus de transformation qui lui soit propre. */
-:root[data-fixed-accent],
-:root[data-fixed-accent] .appearance-preview {
-  --acc: color-mix(in srgb, var(--fixed-accent) 75%, var(--gc));
-  --acc2: color-mix(in srgb, var(--fixed-accent) 75%, var(--gc));
-  /* Un accent imposé n'est plus celui du preset : l'encre déclarée par le
-     preset ne décrit donc plus la surface, on reprend celle des dégradés
-     (sombre, constante). C'était déjà le comportement des boutons en mode
-     accent fixe — il est simplement nommé au lieu d'être répété quatre fois. */
-  --on-accent: var(--premium-on);
-}
+/* Les accents fixes passent par les mêmes jetons canoniques que les presets. */
 .appearance-accent-choices { display: grid; gap: 16px; }
 .appearance-accent-auto { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--bd); border-radius: calc(16px * var(--radius-scale, 1)); background: color-mix(in srgb,var(--tx) 6%,transparent); color: var(--tx); font-size: 14px; font-weight: 600; }
 .appearance-accent-auto[aria-pressed='true'] { outline: 2px solid var(--acc); outline-offset: -2px; }
@@ -1968,7 +1910,7 @@ html[data-theme='dark'] .app-main ion-fab-button::part(close-icon) { display: no
 .appearance-accent-swatches button svg { position: absolute; color: var(--tx); background: var(--gc); border-radius: 50%; padding: 2px; inset: auto -3px -3px auto; }
 .appearance-accent-note { margin: 16px 0 0; }
 .appearance-accent-examples { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-.appearance-example-button { padding: 10px 16px; border-radius: calc(20px * var(--radius-scale, 1)); background: linear-gradient(110deg,var(--acc),var(--acc2)); color: var(--premium-on); font-size: 14px; font-weight: 600; }
+.appearance-example-button { padding: 10px 16px; border-radius: calc(20px * var(--radius-scale, 1)); background: var(--acc); color: var(--premium-on); font-size: 14px; font-weight: 600; }
 .appearance-example-active { padding: 10px 14px; border-radius: calc(20px * var(--radius-scale, 1)); background: color-mix(in srgb,var(--acc) 18%,transparent); color: var(--tx); font-size: 14px; font-weight: 600; }
 .appearance-example-ring { width: 42px; height: 42px; border: 5px solid var(--bd); border-top-color: var(--acc); border-right-color: var(--acc); border-radius: 50%; }
 .appearance-existing summary { padding: 12px 4px; color: var(--mut); font-size: 14px; cursor: pointer; }
@@ -2025,52 +1967,35 @@ html[data-theme='dark'] .app-main ion-fab-button::part(close-icon) { display: no
 .profile-portrait-overlay { position: relative; z-index: 2; padding: 16px 16px 14px; background: var(--profile-portrait-scrim); color: var(--profile-portrait-text); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .profile-portrait-eyebrow { color: var(--profile-portrait-muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .profile-portrait-name-row { margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.profile-portrait-name-row h1 { margin: 0; color: var(--profile-portrait-text); font-family: var(--font-serif, Georgia), serif; font-weight: 600; font-size: clamp(22px,2.6vw,28px); line-height: 1.15; overflow-wrap: anywhere; }
+.profile-portrait-name-row h1 { margin: 0; color: var(--profile-portrait-text); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif; font-weight: 600; font-size: clamp(22px,2.6vw,28px); line-height: 1.15; overflow-wrap: anywhere; }
 .profile-hero-text { min-width: 0; padding-bottom: 6px; }
 .profile-eyebrow { color: var(--mut); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.profile-name-input { width: 100%; min-width: 0; padding: 4px 8px; color: var(--tx); font-family: var(--font-serif, Georgia), serif; font-weight: 600; font-size: 20px; line-height: 1.2; background: var(--gc); border: 1px solid var(--bd); border-radius: calc(12px * var(--radius-scale, 1)); }
+.profile-name-input { width: 100%; min-width: 0; padding: 4px 8px; color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif; font-weight: 600; font-size: 20px; line-height: 1.2; background: var(--gc); border: 1px solid var(--bd); border-radius: calc(12px * var(--radius-scale, 1)); }
 .profile-name-edit { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; color: var(--profile-portrait-text); background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); }
 .profile-name-edit:focus-visible { outline: 2px solid var(--profile-portrait-text); outline-offset: 2px; }
-.profile-slogan { margin-top: 10px; color: var(--tx); font-family: var(--font-serif, Georgia), serif; font-weight: 400; font-size: clamp(20px,2.4vw,26px); line-height: 1.35; max-width: 48ch; }
+.profile-slogan { margin-top: 10px; color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif; font-weight: 400; font-size: clamp(20px,2.4vw,26px); line-height: 1.35; max-width: 48ch; }
 .profile-local-note { margin-top: 10px; color: var(--mut); font-size: 13px; line-height: 1.45; }
 .profile-avatar { border: 3px solid var(--gc); }
 .profile-avatar-edit { position: absolute; z-index: 3; inset-inline-end: 12px; top: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--on, var(--color-on-primary)); background: var(--acc); border: 2px solid var(--gc); box-shadow: 0 6px 18px var(--sh); }
 .profile-avatar-edit:focus-visible { outline: 2px solid var(--acc-text); outline-offset: 3px; }
-@media (max-width: 699px) { .profile-hero { min-height: 0; } .profile-hero-content { grid-template-columns: 1fr; gap: 18px; } .profile-portrait-card { min-height: 248px; } }
+@media (max-width: 767px) { .profile-hero { min-height: 0; } .profile-hero-content { grid-template-columns: 1fr; gap: 18px; } .profile-portrait-card { min-height: 248px; } }
 /* Verset du jour : illustration locale et voile uni issu du thème. */
 .home-daily-card { position: relative; isolation: isolate; overflow: hidden; }
 .home-daily-card::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--daily-image) center / cover no-repeat; }
 .home-daily-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb,var(--gc) 90%,transparent); }
 /* En-tête partagé des pages profondes et retour visible sur mobile et bureau. */
-/* En-tête des écrans « profonds » : une pastille de verre FLOTTANTE, comme
-   l'en-tête des onglets, et non plus une barre pleine collée au bord. C'est
-   le même matériau que `.g1` (liseré `--bd`, reflet `--hi`, ombre `--sh`,
-   verre sur fond image), donc le même rendu sur les 39 presets, en clair,
-   en sombre, en dégradé et en image. Le titre passe en serif, comme les
-   titres premium (Accueil, Progrès, Profil) : une seule échelle de titres
-   pour toute l'application. */
+/* Deep-page masthead: an anchored, flat rule, never a floating capsule. */
 .full-screen-header {
-  display: flex; align-items: center; gap: 12px; flex: none; min-height: 64px;
-  margin: max(12px, env(safe-area-inset-top, 0px)) 14px 0; padding: 8px 14px;
-  color: var(--tx); background: var(--gc);
-  border: 1px solid var(--bd); border-radius: calc(24px * var(--radius-scale, 1));
-  box-shadow: inset 0 1px 0 var(--hi), 0 10px 34px var(--sh);
+  @apply m-0 flex shrink-0 items-center gap-3 rounded-none border-0 border-b border-border px-5 py-3 shadow-none;
+  min-height: 76px;
+  padding-top: max(12px, env(safe-area-inset-top, 0px));
+  color: var(--color-text-primary); background: var(--color-background);
 }
 html[data-bg='image'] .full-screen-header {
-  background: rgba(var(--gc-rgb), var(--ga));
-  -webkit-backdrop-filter: blur(var(--gb)) saturate(1.6);
-  backdrop-filter: blur(var(--gb)) saturate(1.6);
+  background: var(--gc); color: var(--tx);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-bg='image'] .full-screen-header { background: rgba(var(--gc-rgb), .88); }
-}
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  html[data-bg='image'] .full-screen-header { background: var(--gc); -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
-html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .full-screen-header {
-  background: var(--gc); -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-.full-screen-back { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; color: var(--tx); background: color-mix(in srgb,var(--tx) 8%,transparent); }
+.full-screen-back { @apply grid min-h-12 min-w-12 shrink-0 place-items-center rounded-lg bg-transparent; color: inherit; }
 .full-screen-back:focus-visible { outline: 2px solid var(--acc-text); outline-offset: 3px; }
 .full-screen-title { min-width: 0; flex: 1; }
 .full-screen-title h1 { margin: 0; font: 400 clamp(20px,2.2vw,24px)/1.25 var(--font-serif, Georgia),serif; }
@@ -2103,9 +2028,9 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .review-timeline li strong,.review-timeline li span { display: block; }
 .review-timeline li span,.review-timeline li p { margin-top: 4px; color: var(--mut); font-size: 14px; }
 /* Un socle commun pour les étapes d’accueil, sans modifier leur logique. */
-.onboarding-experience { color: var(--tx); font-family: var(--font-sans,Inter),sans-serif; }
+.onboarding-experience { color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans,Inter),sans-serif; }
 .onboarding-experience .screen-column-narrow { padding-top: 32px; padding-bottom: 40px; }
-.onboarding-experience h1 { color: var(--tx); font-family: var(--font-serif, Georgia), serif; line-height: 1.12; }
+.onboarding-experience h1 { color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif; line-height: 1.12; }
 .onboarding-experience :is(.text-text-primary,.text-text-secondary) { color: var(--tx); }
 .onboarding-experience .text-text-muted { color: var(--mut); }
 .onboarding-experience :is(.bg-surface,.card-glass) { background: var(--gc); border: 1px solid var(--bd); box-shadow: 0 10px 34px var(--sh); }
@@ -2165,9 +2090,9 @@ html[data-app-bg='gradient'] .appearance-preview[data-theme='dark'] { --gradient
 .mobile-content { padding-bottom: 0; }
 .mobile-content > * { padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
 .mobile-tabs { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: inset 0 1px 0 var(--hi), 0 12px 36px var(--sh); }
-.mobile-header { margin: max(12px, env(safe-area-inset-top, 0px)) 14px 0; }
+.mobile-header { margin: 0; border-bottom: 1px solid var(--color-border); }
 .desktop-rail { box-shadow: inset 0 1px 0 var(--hi), 0 12px 36px var(--sh); padding-bottom: env(safe-area-inset-bottom, 0px); }
-@media (min-width: 700px) { .desktop-header { margin: 16px 16px 0 0; } }
+@media (min-width: 768px) { .desktop-header { margin: 0; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   html[data-app-bg='gradient'] :is(.g1,.g2,.g3,.glass,.card-glass,.surface-glass,.bible-card) { background-image: none; background-color: var(--gc); }
   html[data-app-bg='gradient'] .home-daily-card::before { background-image: none; }
@@ -2345,7 +2270,8 @@ html { -webkit-tap-highlight-color: transparent; }
    texte. `--tap-min` valait 40 px sur toutes les plateformes ; il monte au
    plancher de la plateforme quand on la connaît, et garde 40 px ailleurs
    (souris : 22–28 pt suffisent, une cible de 48 px y serait un pavé). */
-.touch-target {
+:where(.touch-target) {
+  /* Sizing primitive: explicit flex/grid utilities must win over this fallback. */
   display: inline-grid;
   place-items: center;
   min-width: var(--tap-min);
@@ -2455,14 +2381,14 @@ html[data-platform='android'] { --tap-min: 48px; }
    (`.page-title`, `.page-title-lg`, `.display-title`) — seule la famille
    change. */
 :is(h1, h2, h3):not(.section-label):not(.stat-label):not(.micro-label) {
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
 }
 
 /* Chiffre clé : serif, tabulaire, accent lisible. `.stat-value` ne fixe PAS
    la taille — chaque écran garde son échelle (`text-2xl`, `text-3xl`…). */
 .stat-value {
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
@@ -2496,7 +2422,7 @@ ion-tab-button::part(native):focus-visible {
   :is(button, a, [role='button']):is(.g1, .g2, .g3, .glass):hover {
     border-color: color-mix(in srgb, var(--acc, var(--color-primary)) 40%, var(--bd));
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 var(--hi), 0 14px 38px var(--sh);
+    box-shadow: none;
   }
   :is(button, a, [role='button']):is(.g1, .g2, .g3, .glass):active {
     transform: translateY(0) scale(0.997);
@@ -2535,7 +2461,7 @@ ion-tab-button::part(native):focus-visible {
    *
    * `small-caps` garde la respiration d'une micro-capitale sans mentir sur la
    * casse réelle du texte — et le thème peut la désactiver. */
-  font-family: var(--font-sans, Inter), sans-serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -2550,7 +2476,7 @@ ion-tab-button::part(native):focus-visible {
    littérales (`text-2xl`, `text-3xl`, `text-5xl`) coexistaient pour le même
    rôle ; elles convergent ici. */
 .page-title {
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
   font-size: clamp(22px, 2.4vw, 26px);
   line-height: 1.22;
@@ -2559,7 +2485,7 @@ ion-tab-button::part(native):focus-visible {
   margin: 0;
 }
 .page-title-lg {
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
   font-size: clamp(28px, 3.4vw, 38px);
   line-height: 1.12;
@@ -2574,7 +2500,7 @@ ion-tab-button::part(native):focus-visible {
    phrasé, un titre n'y a pas sa place). Ainsi la graisse et la famille ne
    dépendent plus de l'auteur de l'écran. */
 .card-title {
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.35;
@@ -2589,7 +2515,7 @@ ion-tab-button::part(native):focus-visible {
    endroits seulement : l'accueil (le prénom de la personne) et la page de
    profil (son nom). Ailleurs c'est `.page-title` ou `.page-title-lg`. */
 .display-title {
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
   font-size: clamp(38px, 5vw, 52px);
   line-height: 1.08;
@@ -2610,7 +2536,7 @@ ion-tab-button::part(native):focus-visible {
 
 .empty-title {
   color: var(--text, var(--color-text-primary));
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-size: clamp(18px, 2.2vw, 20px);
   font-weight: 400;
   line-height: 1.3;
@@ -2633,7 +2559,7 @@ ion-tab-button::part(native):focus-visible {
   padding-inline: 8px;
   border-radius: 9999px;
   color: var(--acc-text, var(--color-primary));
-  font-family: var(--font-sans, Inter), sans-serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif;
   font-size: 12px;
   font-weight: 600;
   transition: background-color var(--motion-fast) var(--ease-standard);
@@ -2658,7 +2584,7 @@ ion-tab-button::part(native):focus-visible {
 @media (hover: hover) and (pointer: fine) {
   :where(button, a):is(.g1, .g2, .g3):not([aria-disabled='true']):hover {
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 var(--hi), 0 14px 40px var(--sh);
+    box-shadow: none;
   }
 }
 :where(button, a):is(.g1, .g2, .g3):not([aria-disabled='true']):active {
@@ -2677,7 +2603,7 @@ ion-tab-button::part(native):focus-visible {
    micro-capitales (`.section-label`, `.micro-label`, `.stat-label`) restent
    en sans-serif : ce sont des libellés, pas des titres. */
 :is(.g1, .g2, .g3) :is(h2, h3):not(.section-label):not(.micro-label):not(.stat-label) {
-  font-family: var(--font-serif, Georgia), serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
 }
 
@@ -2710,7 +2636,7 @@ ion-tab-button::part(native):focus-visible {
   padding-inline: 12px;
   border-radius: 9999px;
   color: var(--mut);
-  font-family: var(--font-sans, Inter), sans-serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -2806,7 +2732,7 @@ ion-tab-button::part(native):focus-visible {
   border-radius: 9999px;
   background: color-mix(in srgb, var(--acc) 14%, transparent);
   color: var(--acc-text);
-  font-family: var(--font-sans, Inter), sans-serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -2823,7 +2749,7 @@ ion-tab-button::part(native):focus-visible {
   border-radius: 9999px;
   background: color-mix(in srgb, var(--tx) 6%, transparent);
   color: var(--mut);
-  font-family: var(--font-sans, Inter), sans-serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -2831,7 +2757,7 @@ ion-tab-button::part(native):focus-visible {
 }
 /* Nature d'un défi : micro-capitale d'accent (lisible sur les 39 presets). */
 .family-kind {
-  font-family: var(--font-sans, Inter), sans-serif;
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter), sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
@@ -2865,7 +2791,7 @@ ion-tab-button::part(native):focus-visible {
 .family-demo-card button { justify-self: start; }
 .family-demo-card ul { display: grid; gap: 8px; }
 .family-demo-kicker { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-@media (min-width: 700px) { .family-demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .family-demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Lecture : un canevas opaque sous le texte long, adapté aux jetons actifs. */
 .reading-screen { padding: clamp(16px, 3vw, 32px); padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
@@ -2970,6 +2896,7 @@ ion-tab-button::part(native):focus-visible {
   --hl-sky: #5b9bf0;
   --hl-violet: #a78bfa;
   --hl-alpha: 42%;
+  --reader-highlight-alpha: 28%;
 }
 
 [data-hl='accent'] { --hl: var(--acc); }
@@ -3251,7 +3178,7 @@ html:is([data-bg='image'],[data-app-bg='gradient']) .reading-chapter-heading p {
 .journey-visual > p { max-width: 320px; text-align: center; font-size: 14px; font-weight: 600; }
 .journey-content { display: flex; justify-content: center; align-items: center; padding: 52px clamp(28px,7vw,100px); }
 .journey-copy { width: min(100%,460px); }
-.journey-copy h1, .onboard-auth h1 { color: var(--tx); font-family: var(--font-serif, Georgia), serif; font-weight: 500; font-size: clamp(38px,4.4vw,60px); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 22px; }
+.journey-copy h1, .onboard-auth h1 { color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif; font-weight: 500; font-size: clamp(38px,4.4vw,60px); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 22px; }
 .journey-copy p, .onboard-auth p { line-height: 1.65; }
 .journey-overline, .onboard-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; margin-bottom: 18px; color: var(--tx); }
 .journey-lead { font-size: clamp(17px,1.7vw,20px); font-weight: 600; }
@@ -3295,3 +3222,389 @@ html:is([data-bg='image'],[data-app-bg='gradient']) .reading-chapter-heading p {
 .journey-mode-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .journey-mode-options button { padding: 9px 13px; border: 1px solid var(--bd); border-radius: calc(12px * var(--radius-scale, 1)); color: var(--tx); }
 .journey-mode-options button[aria-pressed='true'] { outline: 2px solid var(--tx); outline-offset: 1px; }
+
+/* Compléter le pont historique : aucun dérivé rose ne doit survivre au preset.
+   Les feuilles générées restent la source des couleurs brutes. */
+:root[data-preset] {
+  --color-primary-light: color-mix(in srgb, var(--primary) 22%, var(--card));
+  --color-accent-light: color-mix(in srgb, var(--accent) 35%, var(--card));
+  --tint: var(--primary);
+  --ion-background-color: var(--color-background);
+  --ion-toolbar-background: var(--color-surface);
+  --ion-text-color: var(--color-text-primary);
+  --ion-item-background: var(--color-surface);
+  --ion-card-background: var(--color-surface);
+}
+
+.appearance-preset-choice .appearance-palette { display: flex; flex: 0 0 auto; gap: 3px; }
+.appearance-palette i { width: 12px; height: 24px; border: 1px solid var(--bd); border-radius: calc(2px * var(--radius-scale, 1)); }
+.appearance-preset-choice { border-radius: calc(4px * var(--radius-scale, 1)); }
+.appearance-tabs button[aria-pressed='true'] { background: transparent; color: var(--tx); box-shadow: inset 0 -2px var(--acc); }
+.appearance-tabs button { border-radius: 0; }
+/* L’éditeur est un atelier de lecture, pas une pile de panneaux arrondis. */
+.appearance-page .appearance-mode { border-radius: calc(4px * var(--radius-scale, 1)); background: transparent; border: 1px solid var(--bd); }
+.appearance-page .appearance-tabs { padding: 0; border-radius: 0; background: transparent; border-bottom: 1px solid var(--bd); gap: 0; }
+.appearance-page .appearance-tabs button { flex: 1; background: transparent; border: 0; }
+.appearance-page .appearance-preview-window { border-radius: 0; border-inline: 0; background: transparent; }
+.appearance-page .appearance-preview-heading { padding: 0 0 16px; background: transparent; border-radius: 0; }
+
+/* Physical recall card: both faces share a plane and rotate as one object. */
+.recall-card-scene { perspective: 1200px; }
+.recall-card-rotor { display: grid; transform-style: preserve-3d; transition: transform 380ms cubic-bezier(.2,.65,.3,1); }
+.recall-card-scene[data-flipped='true'] .recall-card-rotor { transform: rotateY(180deg); }
+.recall-card-face { grid-area: 1 / 1; display: flex; min-height: 300px; min-width: 0; flex-direction: column; justify-content: center; gap: 24px; padding: 32px; border: 1px solid var(--bd); border-radius: calc(12px * var(--radius-scale, 1)); background: var(--gc); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow-wrap: anywhere; }
+.recall-card-back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .recall-card-rotor { transition: none; } }
+
+/* Architectural sidebar: full-height, theme-tinted paper, no floating capsule. */
+.desktop-rail { top: 0; bottom: 0; inset-inline-start: 0; border-radius: 0; border-inline-end: 1px solid var(--bd); background: color-mix(in srgb, var(--color-primary) 5%, var(--color-background)); color: var(--tx); box-shadow: none; }
+.desktop-rail [aria-current='page'] { background: color-mix(in srgb,var(--color-primary) 12%,transparent); color: var(--tx); box-shadow: inset 3px 0 var(--color-primary); }
+.desktop-rail .rail-collapse { margin-inline-start: auto; }
+.desktop-rail[data-collapsed='true'] > div:first-child { padding-inline: 12px; justify-content: center; }
+.desktop-rail[data-collapsed='true'] .rail-collapse { margin-inline: 0; }
+@media (min-width: 768px) { .app-main { margin-inline-start: var(--rail); } }
+
+/* Appearance workshop: generous reading specimen, compact decisions. */
+.appearance-editor { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
+.appearance-page .appearance-controls { padding-top: 8px; }
+.appearance-page .appearance-preview { padding-top: 16px !important; }
+.appearance-page .appearance-preview-window { border-block: 1px solid var(--bd); }
+.appearance-page .appearance-preset-choice { background: transparent; min-height: 64px; }
+.appearance-page .appearance-preset-choice[aria-pressed='true'] { background: color-mix(in srgb,var(--acc) 7%,transparent); }
+.appearance-page .appearance-palette i { width: 14px; height: 30px; }
+@media (max-width: 767px) { .recall-card-face { min-height: 260px; padding: 24px; } }
+.desktop-rail .nav-item, .desktop-rail button.bg-primary, .desktop-rail .rail-collapse { border-radius: calc(6px * var(--radius-scale, 1)); }
+.home-editorial :is(section,ul,button).rounded-2xl { border-radius: calc(8px * var(--radius-scale, 1)); }
+.home-editorial [aria-current='date'] { background: color-mix(in srgb,var(--acc) 12%,var(--gc)); color: var(--tx); border-radius: calc(6px * var(--radius-scale, 1)); box-shadow: inset 0 -2px var(--acc); }
+#mem-write-text, #mem-write-reference { border-radius: calc(8px * var(--radius-scale, 1)); }
+
+/* Inset desktop shell, inspired by the supplied workspace reference.
+   One frame around the application, never a card around the Bible text. */
+.desktop-shell { background: var(--color-surface); }
+.desktop-shell .desktop-inset {
+  height: calc(100% - 16px);
+  min-width: 0;
+  margin-block: 8px;
+  margin-inline-start: calc(var(--rail) + 8px);
+  margin-inline-end: 8px;
+  border: 1px solid var(--bd);
+  border-radius: calc(12px * var(--radius-scale, 1));
+  isolation: isolate;
+  background: var(--color-background);
+}
+.desktop-shell .desktop-header { background: var(--color-background); border-bottom: 1px solid var(--bd); box-shadow: none; border-radius: 0; }
+.desktop-rail { background: var(--color-surface); border: 0; }
+.desktop-rail .rail-brand-row { padding-top: 8px; }
+.desktop-rail .rail-brand-row > button:first-child { background: transparent; border-radius: calc(6px * var(--radius-scale, 1)); }
+.rail-brand-mark, .rail-account-avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: calc(8px * var(--radius-scale, 1)); background: var(--color-primary); color: var(--color-on-primary); }
+.rail-account-avatar { border-radius: 50%; background: color-mix(in srgb,var(--tx) 9%,var(--color-surface)); color: var(--tx); font-size: 12px; font-weight: 600; }
+.desktop-rail .rail-group-title { padding: 12px 12px 6px; font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans); font-size: 12px; font-weight: 500; color: var(--mut); }
+.rail-nav-group { margin-top: 12px; }
+.desktop-rail .nav-item { color: var(--tx); }
+.desktop-rail .nav-item[aria-current='page'] { background: color-mix(in srgb,var(--tx) 8%,transparent); color: var(--tx); box-shadow: none; }
+.desktop-rail .nav-item[aria-current='page'] .solar { color: var(--tx); }
+.desktop-rail .rail-account { margin: 0 12px; padding-inline: 0; border-top: 1px solid var(--bd); }
+.desktop-rail[data-collapsed='true'] .rail-nav-group { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bd); }
+.desktop-rail[data-collapsed='true'] .rail-brand-row > button:first-child { display: none; }
+.desktop-rail[data-collapsed='true'] .rail-account { margin-inline: 8px; }
+@media (prefers-reduced-motion: reduce) { .desktop-shell .desktop-inset { transition: none; } }
+.desktop-rail .rail-session { border-radius: calc(6px * var(--radius-scale, 1)); }
+:root[data-preset] .desktop-rail .rail-group-title { font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans); font-size: 12px; font-weight: 500; }
+
+/* Progression : une question, une famille de graphiques, sans marathon. */
+.progress-view-switch { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; border-bottom: 1px solid var(--bd); margin: 20px 0; padding-bottom: 4px; }
+.progress-view-switch button { flex: 0 0 auto; min-height: 48px; padding: 10px 16px; color: var(--mut); border-bottom: 2px solid transparent; }
+.progress-view-switch button[aria-pressed='true'] { color: var(--tx); border-color: var(--acc); font-weight: 700; }
+.progress-view-switch button:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.memory-curve { border-block: 1px solid var(--bd); padding: 24px 0; }
+.memory-curve-heading { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.memory-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (max-width: 767px) {
+  .progress-premium .stats-chart { grid-column: 1 / -1; }
+}
+
+/* Inset shell — material tokens, not per-screen geometry.
+   Keep opaque card surfaces inside glass panels: no stacked translucent rims. */
+:root {
+  --shell-bg: color-mix(in srgb, var(--color-background) 88%, var(--color-text-secondary));
+  --panel-bg: var(--bg);
+  --panel-border: color-mix(in srgb, var(--tx) 14%, var(--bg));
+  --panel-radius: 16px;
+  --panel-gap: 10px;
+  --card-bg: color-mix(in srgb, var(--bg) 96%, var(--tx));
+  --card-radius: 14px;
+  --nav-active-bg: var(--bg);
+  --inset-secondary: color-mix(in srgb, var(--tx) 80%, var(--bg));
+  --inset-rule: color-mix(in srgb, var(--tx) 12%, var(--bg));
+  --inset-line: 1px;
+  --inset-pad: 20px;
+  --nav-gap: 16px;
+  --nav-bottom: 24px;
+  --nav-radius: 22px;
+  --nav-height: 88px;
+  --nav-clearance: calc(var(--nav-height) + var(--nav-bottom) + var(--nav-gap) + env(safe-area-inset-bottom, 0px));
+  --nav-shadow: 0 8px 28px color-mix(in srgb, var(--tx) 12%, transparent);
+  --nav-item-active-bg: color-mix(in srgb, var(--acc) 12%, var(--bg));
+}
+:root[data-theme='dark'] {
+  --shell-bg: color-mix(in srgb, var(--color-background) 93%, var(--color-text-secondary));
+  --panel-bg: var(--bg);
+  --panel-border: color-mix(in srgb, var(--tx) 12%, var(--bg));
+  --card-bg: color-mix(in srgb, var(--bg) 94%, var(--tx));
+  --nav-active-bg: color-mix(in srgb, var(--bg) 88%, var(--tx));
+  --nav-shadow: 0 8px 28px color-mix(in srgb, var(--bg) 50%, transparent);
+}
+html:is([data-bg='image'],[data-app-bg='gradient']) {
+  --panel-bg: rgba(var(--bg-rgb), calc(.88 + var(--ga, .42) * .12));
+}
+html:is([data-transparency='reduced'],[data-contrast='high']) { --panel-bg: var(--bg); }
+@media (prefers-reduced-transparency: reduce) { :root { --panel-bg: var(--bg); } }
+
+.inset-surface--panel { background: var(--panel-bg); border: var(--inset-line) solid var(--panel-border); border-radius: var(--panel-radius); }
+.inset-surface--group { background: var(--card-bg); border: 0; border-radius: var(--card-radius); box-shadow: none; overflow: hidden; }
+.inset-surface--group > * + * { border-block-start: var(--inset-line) solid var(--inset-rule); }
+.desktop-shell, .mobile-shell { overflow: hidden; background: var(--shell-bg); }
+.desktop-shell { background-image: var(--app-bg-image, none); background-size: cover; }
+.desktop-shell .desktop-inset {
+  height: calc(100% - var(--panel-gap) * 2 - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  margin-block-start: calc(var(--panel-gap) + env(safe-area-inset-top, 0px));
+  margin-block-end: calc(var(--panel-gap) + env(safe-area-inset-bottom, 0px));
+  margin-inline-start: var(--rail);
+  margin-inline-end: calc(var(--panel-gap) + env(safe-area-inset-right, 0px));
+  background: var(--panel-bg);
+  border: var(--inset-line) solid var(--panel-border);
+  border-radius: var(--panel-radius);
+  backdrop-filter: blur(var(--gb, 0px));
+}
+.desktop-rail { background: transparent; border: 0; box-shadow: none; padding-block-start: env(safe-area-inset-top, 0px); }
+.desktop-rail .nav-item { border-radius: var(--card-radius); }
+.desktop-rail .nav-item[aria-current='page'] { background: var(--nav-active-bg); box-shadow: none; }
+.desktop-rail .rail-session { border: 0; background: var(--nav-active-bg); border-radius: var(--card-radius); }
+.desktop-shell .desktop-header { background: transparent; border: 0; }
+.desktop-inset, .mobile-shell .app-main { --color-text-secondary: var(--inset-secondary); --color-text-muted: var(--inset-secondary); }
+.desktop-inset .app-canvas, .desktop-inset .home-editorial { background: transparent; }
+/* Existing card API mapped once; inputs, selected states and focus rings keep their own affordances. */
+.app-main :is(.g2,.card-glass,.surface-glass,.stat-card,.stats-chart) {
+  background: var(--card-bg); background-image: none; border: 0; border-radius: var(--card-radius); box-shadow: none;
+  backdrop-filter: none;
+}
+.app-main :is(.g2,.card-glass,.surface-glass) :is(.g2,.card-glass,.surface-glass) { background: transparent; border: 0; box-shadow: none; }
+.app-main .settings-group-card > * + * { border-block-start: var(--inset-line) solid var(--inset-rule); }
+.app-main .tab-heading { background: transparent; border: 0; box-shadow: none; }
+
+.mobile-shell .app-main { background: var(--shell-bg); background-image: var(--app-bg-image, none); background-size: cover; }
+.mobile-shell .mobile-header { padding-top: max(env(safe-area-inset-top, 0px), var(--panel-gap)); background: transparent; border: 0; box-shadow: none; }
+.mobile-content { padding-bottom: var(--nav-clearance); }
+.mobile-shell .mobile-session-fab { margin-bottom: var(--nav-clearance); }
+.mobile-shell .mobile-tabs {
+  inset-inline: max(var(--nav-gap), env(safe-area-inset-left, 0px)) max(var(--nav-gap), env(safe-area-inset-right, 0px));
+  bottom: calc(var(--nav-bottom) + env(safe-area-inset-bottom, 0px));
+  height: var(--nav-height); border: 0; border-radius: var(--nav-radius);
+  background: var(--panel-bg); box-shadow: var(--nav-shadow); backdrop-filter: blur(var(--gb, 0px));
+}
+.mobile-tabs .tab-item { min-height: 48px; }
+.mobile-tabs .tab-pill.is-active { background: var(--nav-item-active-bg); color: var(--tx); }
+.mobile-tabs .tab-label { color: var(--inset-secondary); }
+.mobile-tabs .tab-label.is-active { color: var(--tx); }
+@media (max-width: 767px) {
+  .mobile-content .home-editorial { background: transparent; }
+  .mobile-content :is(.g2,.card-glass,.surface-glass,.stat-card,.stats-chart),
+  .mobile-content .home-passage-editorial,
+  .mobile-content .home-editorial section[aria-labelledby='home-recent'] {
+    background: var(--bg); background-image: none; border: 0; border-radius: var(--card-radius); box-shadow: none;
+  }
+  .mobile-content .home-passage-editorial,
+  .mobile-content .home-editorial section[aria-labelledby='home-recent'] { padding: var(--inset-pad); }
+  .mobile-content .home-editorial section[aria-labelledby='home-recent'] :is(li,button) { border-color: var(--inset-rule); }
+  .mobile-content .settings-groups { grid-template-columns: minmax(0,1fr); }
+}
+/* Material migration boundary: legacy gradient selectors carry many :not()
+   clauses. Only background painting is forced here, not focus rings, borders
+   on controls or interaction states. Structure remains independent of glass. */
+:root .app-main :is(.g2,.card-glass,.surface-glass,.stat-card,.stats-chart) {
+  background: var(--card-bg) !important;
+  background-image: none !important;
+  border: 0; box-shadow: none;
+}
+:root .app-main :is(.tab-heading,.mobile-header) { background: transparent !important; background-image: none !important; }
+:root .app-main .home-editorial :is(section,aside > button,ul).bg-surface {
+  background: var(--card-bg) !important; background-image: none !important;
+  border: 0; border-radius: var(--card-radius); box-shadow: none;
+}
+:root .app-main .home-editorial .home-passage-editorial { border: 0; }
+:root .app-main .home-editorial section[aria-labelledby='home-recent'] > ul { background: transparent !important; border: 0; padding-inline: 0; }
+:root .app-main .home-editorial section[aria-labelledby='home-recent'] li + li { border-block-start: var(--inset-line) solid var(--inset-rule); }
+:root .app-main :is(.g2,.card-glass,.surface-glass) :is(.g2,.card-glass,.surface-glass) { background: transparent !important; }
+:root .app-main :is(.g2,.card-glass,.surface-glass):focus-visible { outline: 2px solid var(--acc-text); outline-offset: 2px; }
+:root { --shell-wash: color-mix(in srgb, var(--shell-bg) 80%, transparent); }
+:root[data-theme='dark'] { --shell-wash: color-mix(in srgb, var(--shell-bg) 92%, transparent); }
+.desktop-shell, .mobile-shell .app-main {
+  background-image: linear-gradient(var(--shell-wash),var(--shell-wash)), var(--app-bg-image, none);
+}
+@media (max-width: 767px) {
+  :root .mobile-shell .mobile-content :is(.g2,.card-glass,.surface-glass,.stat-card,.stats-chart),
+  :root .mobile-shell .home-editorial :is(section,aside > button,ul).bg-surface { background: var(--bg) !important; }
+}
+.mobile-tabs .tab-pill.is-active .solar { color: var(--tx); }
+.mobile-shell .app-main { padding-inline-start: env(safe-area-inset-left, 0px); padding-inline-end: env(safe-area-inset-right, 0px); }
+.desktop-rail { padding-inline-start: env(safe-area-inset-left, 0px); }
+
+/* All home surfaces share the inset material on every form factor. */
+:root .home-editorial { --home-card-pad: 24px; }
+:root .app-main .home-editorial .home-passage-editorial,
+:root .app-main .home-editorial section[aria-labelledby='home-recent'] {
+  padding: var(--home-card-pad); border: 0; border-radius: var(--card-radius);
+  background: var(--card-bg) !important; box-shadow: none;
+}
+:root .home-editorial :is(section,aside > button,ul).bg-surface { border-radius: var(--card-radius); }
+
+/* Mobile navigation: five destinations + one overflow trigger. */
+:root { --nav-touch: 48px; --nav-gap: 8px; --nav-height: 88px; --nav-overlay-shadow: 0 8px 32px color-mix(in srgb,var(--tx) 20%,transparent); --profile-card-padding: 24px; --profile-cover-height: 180px; }
+.mobile-tabs-row { display: flex; align-items: stretch; padding: 8px 4px; height: 100%; }
+.mobile-tabs-row .tab-item { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: var(--nav-touch); border-radius: var(--card-radius); }
+.mobile-tabs-row .tab-label { width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.nav-more-overlay { position: fixed; inset: 0; background: var(--scrim); z-index: 59; }
+.nav-more-panel { position: fixed; z-index: 60; inset-inline: var(--nav-gap); bottom: calc(var(--nav-bottom) + var(--nav-height) + var(--nav-gap) + env(safe-area-inset-bottom,0px)); max-height: 65dvh; overflow-y: auto; background: var(--bg); color: var(--tx); border: 1px solid var(--inset-rule); border-radius: var(--panel-radius); padding: 20px; box-shadow: var(--nav-overlay-shadow); }
+.nav-more-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; font-family:var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif); font-size:24px; }
+.nav-more-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-block:16px; }
+.nav-more-grid button { min-height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:8px; background:var(--card-bg); border-radius:var(--card-radius); font-size:12px; overflow-wrap:anywhere; }
+.nav-customize,.cover-upload { display:flex; align-items:center; justify-content:center; gap:12px; min-height:var(--nav-touch); padding:12px; border:1px solid var(--inset-rule); border-radius:var(--card-radius); width:100%; }
+.navigation-editor { color:var(--tx); min-width:0; }
+.navigation-editor h3,.nav-search-label { display:block; margin-block:24px 12px; font-weight:600; }
+.nav-editor-list { background:var(--card-bg); border-radius:var(--card-radius); overflow:hidden; }
+.nav-editor-list li { display:flex; align-items:center; gap:8px; padding:8px; min-height:64px; }
+.nav-editor-list li + li { border-top:1px solid var(--inset-rule); }
+.nav-editor-list li[data-picked='true'] { outline:2px solid var(--acc-text); outline-offset:-2px; }
+.nav-editor-label { flex:1; min-width:0; text-align:start; font-size:14px; overflow-wrap:anywhere; }
+.nav-editor-label:disabled { opacity:1; cursor:default; }
+.nav-editor-label small { display:block; color:var(--inset-secondary); font-size:12px; }
+.nav-position { min-width:16px; font-size:12px; color:var(--inset-secondary); }
+.nav-handle { min-width:var(--nav-touch); min-height:var(--nav-touch); display:inline-flex; align-items:center; justify-content:center; border-radius:var(--card-radius); flex-shrink:0; }
+.nav-handle[draggable] { cursor:grab; }
+.nav-move-notice { position:sticky; top:0; z-index:2; background:var(--bg); border:1px solid var(--acc-text); padding:12px; border-radius:var(--card-radius); font-size:14px; }
+.nav-move-notice button { min-height:48px; text-decoration:underline; }
+.nav-search-label input,.cover-search input { display:block; width:100%; min-width:0; min-height:48px; margin-top:8px; padding:12px; border:1px solid var(--inset-rule); border-radius:var(--card-radius); background:var(--bg); color:var(--tx); }
+.nav-contextual { margin-block:24px; font-size:12px; color:var(--inset-secondary); overflow-wrap:anywhere; }
+.nav-contextual summary { min-height:48px; }
+.nav-contextual code { font-size:12px; }
+.nav-contextual li { margin-block:8px; }
+/* Profile identity: imagery never carries essential text. */
+.settings-profile-card { padding:var(--profile-card-padding); position:relative; }
+.profile-cover { position:relative; height:var(--profile-cover-height); margin:calc(-1 * var(--profile-card-padding)) calc(-1 * var(--profile-card-padding)) 0; width:calc(100% + 2 * var(--profile-card-padding)); overflow:hidden; border-radius:var(--card-radius) var(--card-radius) 0 0; flex-shrink:0; background:var(--card-bg); }
+.profile-cover img { width:100%; height:100%; object-fit:cover; }
+.profile-cover > button { position:absolute; inset-inline-end:12px; bottom:12px; padding:10px 14px; min-height:48px; border-radius:var(--card-radius); background:var(--bg); color:var(--tx); font-size:12px; box-shadow:var(--nav-overlay-shadow); }
+.profile-cover + button { margin-top:-24px; border:4px solid var(--card-bg); z-index:1; }
+.profile-cover-credit { font-size:12px; line-height:1.6; color:var(--inset-secondary); padding-top:8px; overflow-wrap:anywhere; }
+.profile-cover-credit a { text-decoration:underline; }
+.cover-dialog { max-width:680px; max-height:85dvh; overflow-y:auto; background:var(--bg) !important; color:var(--tx); }
+.cover-dialog h2 { font-size:24px; padding-inline-end:32px; }
+.cover-dialog h3 { font-weight:600; margin-block:20px 12px; }
+.cover-dialog [id] { scroll-margin-top:24px; }
+.cover-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-block:12px; }
+.cover-gallery button { min-width:0; border-radius:var(--card-radius); overflow:hidden; text-align:start; background:var(--card-bg); }
+.cover-gallery img { aspect-ratio:2 / 1; object-fit:cover; width:100%; }
+.cover-gallery span,.cover-gallery small { display:block; padding:8px; font-size:12px; overflow-wrap:anywhere; }
+.cover-gallery small { color:var(--inset-secondary); }
+.cover-search { margin-top:24px; }
+.cover-search > div { display:flex; align-items:center; gap:8px; }
+.cover-search button { min-height:48px; padding:8px; border-radius:var(--card-radius); background:var(--card-bg); }
+/* Readability guard for composable themes. Retain the preset's ink hue but
+   avoid low-contrast muted ink/opacity on tinted paper and image-backed shells.
+   Active navigation labels use surface ink, not accent ink meant for an aplat. */
+:root { --inset-secondary: color-mix(in srgb, var(--tx) 97%, var(--bg)); }
+:root .app-canvas :is(.text-text-secondary,.text-text-muted,.text-text-tertiary),
+.nav-more-panel :is(.text-text-secondary,.text-text-muted),
+.cover-dialog :is(.text-text-secondary,.text-text-muted) { color: var(--inset-secondary); }
+:root .home-passage-editorial :is(h2,p) { opacity:1; color:var(--inset-secondary); }
+:root .mobile-tabs-row .tab-item[aria-current='page'] .tab-label { color:var(--tx); }
+:root .mobile-tabs-row .tab-label { transition:none; }
+/* Registered --app-bg-image defaults to `none`, so var()'s fallback cannot
+   select --theme-image. Bind image mode explicitly rather than hiding photos
+   behind the otherwise opaque inset shell. Text-bearing cards stay opaque. */
+html[data-bg='image'] :is(.desktop-shell,.mobile-shell .app-main) {
+  background-image: linear-gradient(var(--shell-wash),var(--shell-wash)), var(--theme-image,none);
+  background-size:cover; background-position:center;
+}
+html:is([data-transparency='reduced'],[data-contrast='high']) :is(.desktop-shell,.mobile-shell .app-main) { background-image:none; }
+/* Labels on the image-backed rail and settings selectors must not fall back
+   to the legacy low-contrast muted/accent ink from an arbitrary palette. */
+:root .desktop-rail :is(.rail-group-title,.text-text-secondary,.text-text-muted),
+:root .settings-tabs button { color:var(--inset-secondary); }
+:root .settings-tabs button[aria-pressed='true'] { color:var(--tx); }
+/* Genuine mark, mechanically traced from the supplied brand PNG. */
+.versyflow-vector-logo { display:inline-block; flex-shrink:0; background-color:var(--acc-text); mask-repeat:no-repeat; mask-position:center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain; }
+.desktop-rail .rail-brand-mark,.mobile-header .brand-tile { background:transparent; box-shadow:none; border:0; }
+.shell-host { height:100%; min-height:0; }
+.appearance-shell { height:100%; min-height:0; overflow:hidden; }
+.focus-exit { position:fixed; bottom:calc(env(safe-area-inset-bottom) + 12px); right:16px; z-index:80; min-height:48px; padding:8px 16px; border:1px solid var(--stroke); border-radius:999px; background:var(--bg-card); color:var(--text-primary); }
+html[data-bible-focus] .desktop-rail,html[data-bible-focus] .desktop-header,html[data-bible-focus] .mobile-header,html[data-bible-focus] .mobile-tabs,html[data-bible-focus] ion-fab { display:none!important; }
+html[data-bible-focus] .desktop-shell { left:0!important; width:100%!important; padding:0!important; }
+html[data-bible-focus] .desktop-shell aside { display:none!important; }
+html[data-bible-focus] .embedded-page > header { display:none; }
+html[data-bible-focus] .embedded-page .app-canvas { padding-bottom:84px; }
+html[data-bible-focus] .desktop-shell .desktop-inset { margin:0; height:100%; border:0; border-radius:0; }
+/* Reader tools: named actions and opaque, bounded editors, not tiny popovers. */
+.verse-bar-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+.verse-bar-row .verse-action-btn { height:auto; min-height:56px; gap:4px; padding:8px 2px; align-content:center; }
+.verse-action-label { font-size:12px; line-height:1.25; max-width:100%; overflow-wrap:anywhere; }
+.verse-bar-head .verse-action-btn { width:48px; height:48px; }
+.verse-bar-palette { flex-wrap:wrap; gap:12px; }
+.verse-bar-palette-label { width:100%; }
+.verse-bar-swatches { margin-inline-start:0; flex-wrap:wrap; gap:6px; }
+.verse-bar .hl-swatch { width:48px; height:48px; }
+.verse-bar-clear { min-height:48px; padding-inline:12px; font-size:13px; }
+.reader-tool-dialog { background:var(--gc); color:var(--tx); border:1px solid var(--bd); max-height:calc(100dvh - 32px); overflow-y:auto; max-width:520px; border-radius: calc(20px * var(--radius-scale, 1)); }
+.reader-tool-dialog > h2 { padding-inline-end:40px; }
+.reader-tool-dialog > button:last-child { min-width:48px; min-height:48px; }
+.reader-tool-dialog .verse-bar-field { margin-top:16px; padding-top:16px; }
+.reader-tool-dialog :is(.verse-bar-input,.verse-bar-textarea) { font-size:16px; min-height:48px; }
+.reader-tool-dialog :is(.verse-bar-primary,.verse-bar-ghost) { min-height:48px; font-size:14px; }
+/* Overlay contract: opaque reading surface, viewport-bounded scroll, safe areas.
+   Kept outside glass styling: an overlay must not inherit an image's ink. */
+html .dialog-box {
+  background:var(--gc)!important; background-image:none!important; color:var(--tx);
+  border:1px solid var(--bd); border-radius:var(--panel-radius,16px);
+  max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable;
+  padding:24px; overflow-wrap:anywhere;
+}
+.dialog-box > :is(h2,[class*='space-y']) > h2,.dialog-box > h2 { padding-inline-end:40px; }
+.dialog-box :is(button,select,input:not([type='checkbox']):not([type='radio'])) { min-height:48px; }
+.dialog-box textarea { font-size:16px; }
+.dialog-box :is(input[type='text'],input[type='search'],input[type='email']) { font-size:16px; }
+.app-select-popup { max-width:calc(100vw - 24px); max-height:min(70dvh,var(--radix-select-content-available-height,70dvh)); overflow-y:auto; background:var(--gc); color:var(--tx); }
+.app-select-popup [role='option'] { white-space:normal; overflow-wrap:anywhere; }
+.nav-more-panel { max-height:min(65dvh,calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))); overscroll-behavior:contain; }
+@media (max-width:480px) { .dialog-box { padding:20px; } }
+/* Full route viewport; the persistent rail/header/tabs never become placeholders. */
+.route-scene,.route-page { position:relative; height:100%; min-height:0; width:100%; }
+.route-loading-layer { position:absolute; inset:0; overflow:auto; z-index:5; background:var(--bg); pointer-events:none; }
+.route-page[aria-hidden='true'] { pointer-events:none; }
+.route-page > .data-skeleton { min-height:100%; }
+@media (prefers-reduced-motion:no-preference) {
+ .route-page[data-page-ready='true'] > :first-child :is(header,section,form) { --assemble-delay:0ms; animation:page-assemble calc(var(--page-motion-duration,400ms) - var(--assemble-delay)) cubic-bezier(.22,1,.36,1) var(--assemble-delay) both; }
+ .route-page[data-page-ready='true'] > :first-child :is(section,form):nth-of-type(2) { --assemble-delay:var(--page-assembly-step,40ms); }
+ .route-page[data-page-ready='true'] > :first-child :is(section,form):nth-of-type(n+3) { --assemble-delay:calc(var(--page-assembly-step,40ms) * 2); }
+}
+@keyframes page-assemble { from { opacity:0; translate:0 3px; } to {opacity:1;translate:0 0;} }
+@media (prefers-reduced-motion:reduce) { .route-page,.route-loading-layer,.data-skeleton { animation:none!important; transition:none!important; } }
+.route-transition-stack { position:relative; height:100%; min-height:0; }
+.route-view { position:absolute; inset:0; min-width:0; }
+.route-scene[aria-hidden='true'] { pointer-events:none; }
+
+.measured-route-skeleton { width:100%; height:100%; min-height:100%; overflow:auto; }
+.measured-skeleton-canvas { position:relative; width:100%; overflow:hidden; }
+.measured-skeleton-shape,.measured-skeleton-surface { position:absolute; margin:0; }
+.measured-skeleton-surface { background:var(--gc); border:1px solid var(--bd); }
+
+/* Search stays visible; only the language choices scroll, including with the keyboard. */
+html .dialog-box.comparison-language-dialog { display:flex; flex-direction:column; width:min(480px,calc(100vw - 24px)); max-height:min(680px,calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))); overflow:hidden; }
+
+/* Native-script labels do not use Latin small caps or expanded tracking.
+   Script faces contain no Latin glyphs: quoted Bible text retains its serif. */
+html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(he), :lang(hi), :lang(ne), :lang(bn), :lang(ta), :lang(te), :lang(ml), :lang(si), :lang(th), :lang(km), :lang(lo), :lang(my), :lang(am), :lang(dz), :lang(zh), :lang(ja), :lang(ko))
+  :is(.uppercase, .tracking-widest, .section-label, .micro-label, .stat-label) {
+  font-variant-caps: normal;
+  text-transform: none;
+  letter-spacing: normal;
+}

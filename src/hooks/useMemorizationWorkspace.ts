@@ -1,23 +1,4 @@
-/**
- * useMemorizationWorkspace — UI glue for the unified Memorization Workspace.
- *
- * Binds a verse (book/chapter/verse/translation) to every memorization
- * sub-feature on one screen:
- *   - record status / FSRS state (stability, due date) when the verse was
- *     already memorized,
- *   - recall (progressive word reveal + "I memorized it" → FSRS rating),
- *   - writing recall (LCS word-diff vs the expected text),
- *   - semantic concepts attached to the verse,
- *   - the active review strategy (FSRS-aware recommendation),
- *   - review log of past sessions.
- *
- * No business logic here: the domain services (MemorizationSessionEngine,
- * ComparisonEngine, LocalMemorizationService) do the work, routed
- * through `@/services/` (docs/29 §1 Exception 4 — hooks import domain
- * types only, no domain values).
- */
-
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LocalBibleRepository } from '@/domains/bible/repository-local';
 import { resolveBibleTextSource } from '@/services/bible-text-service';
@@ -34,230 +15,310 @@ import {
   compareWrittenRecall,
   resolveBookIdFromText,
 } from '@/services/memorization-session-service';
-import { BIBLE_BOOKS } from '@/domains/bible/entities';
+import { bibleBookName } from '@/lib/bible-book-name';
+import {
+  parsePracticeSelection,
+  type PracticeVerse,
+} from '@/domains/memorization/practice-passage';
+
+export const WORKSPACE_LOAD_TIMEOUT_MS = 12_000;
 
 export interface WorkspaceCoords {
   bookId: string;
   chapter: number;
   verse: number;
+  verseEnd?: number;
+  verseNumbers?: number[];
   translationId: string;
 }
-
 export interface WorkspaceRecordView {
   record: MemorizationRecord | null;
   loadError: string | null;
 }
-
+interface Entry extends PracticeVerse {
+  engine: MemorizationSessionEngine;
+  record: MemorizationRecord | null;
+  logs: number;
+}
 export interface MemorizationWorkspaceApi {
   coords: WorkspaceCoords | null;
+  verses: PracticeVerse[];
+  activeVerseIndex: number;
+  selectVerse: (index: number) => void;
   verseText: string;
   referenceLabel: string;
+  passageReference: string;
   status: 'idle' | 'loading' | 'ready' | 'error';
   statusMessage: string | null;
+  retry: () => void;
   record: MemorizationRecord | null;
-  /** Predicted next-review date once the verse has been rated (or the
-   *  record's existing `nextReviewAt` when not yet rated in this session). */
   nextReviewAt: Date | null;
-  /** Words of the verse for the recall chip row. */
   words: string[];
   revealed: number;
   revealAll: () => void;
   resetReveal: () => void;
-  /** Rate the verse via FSRS (engine path) — the record is updated
-   *  in-memory and persisted through the local repository. */
   rate: (rating: FsrsRating) => Promise<void>;
-  /** Writing recall: compare a written attempt against the verse text. */
   compareWriting: (written: string) => WrittenRecallResult | null;
-  /** Active strategy recommendation ("flashcard" when a record exists, etc.). */
   strategy: string;
-  /** Review log entries for this verse (newest first), when available. */
   reviewLogCount: number;
 }
 
+/** Load the entire requested selection atomically; exercise each actual verse
+ * independently. A missing verse never silently shrinks the selected passage. */
 export function useMemorizationWorkspace(
   coords: WorkspaceCoords,
 ): MemorizationWorkspaceApi {
   const { i18n } = useTranslation();
   const { activeProfile } = useActiveProfile();
   const profileId = activeProfile?.id ?? 'default';
-
-  const [engine, setEngine] = useState<MemorizationSessionEngine | null>(null);
-  const [verseText, setVerseText] = useState('');
-  const [record, setRecord] = useState<MemorizationRecord | null>(null);
-  const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const [attempt, setAttempt] = useState(0);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [activeVerseIndex, setActive] = useState(0);
+  const [status, setStatus] =
+    useState<MemorizationWorkspaceApi['status']>('loading');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(0);
-  const [reviewLogCount, setReviewLogCount] = useState(0);
+  const pending = useRef(new Map<number, MemorizationRecord>());
+  const saving = useRef(false);
+  const generation = useRef(0);
+  const selectionKey =
+    coords.verseNumbers?.join(',') ??
+    (coords.verseEnd && coords.verseEnd !== coords.verse
+      ? `${coords.verse}-${coords.verseEnd}`
+      : `${coords.verse}`);
 
-  const lang = i18n.language?.split('-')[0] ?? 'fr';
-  const bookName =
-    BIBLE_BOOKS.find((b) => b.id === coords.bookId)?.name[lang] ??
-    BIBLE_BOOKS.find((b) => b.id === coords.bookId)?.name.fr ??
-    coords.bookId;
-  const referenceLabel = `${bookName} ${coords.chapter}:${coords.verse}`;
-
-  // Load the verse text + existing record once per coordinate set.
   useEffect(() => {
     let cancelled = false;
+    generation.current++;
+    pending.current.clear();
     setStatus('loading');
-    setRecord(null);
+    setStatusMessage(null);
+    setEntries([]);
+    setActive(0);
     setRevealed(0);
-    setReviewLogCount(0);
-
+    const numbers = parsePracticeSelection(selectionKey);
+    if (
+      !coords.bookId ||
+      !Number.isInteger(coords.chapter) ||
+      coords.chapter < 1 ||
+      !numbers
+    ) {
+      setStatus('error');
+      setStatusMessage('Invalid passage');
+      return;
+    }
+    // A stalled asset/storage read must never leave an endless skeleton.
+    // Mark this attempt obsolete so its eventual result cannot replace a retry.
+    const timeout = setTimeout(() => {
+      cancelled = true;
+      generation.current++;
+      setStatus('error');
+      setStatusMessage('Passage loading timed out');
+    }, WORKSPACE_LOAD_TIMEOUT_MS);
     void (async () => {
       try {
         const source = await resolveBibleTextSource(coords.translationId);
+        if (cancelled) return;
         const repo = new LocalBibleRepository(source);
-        const verse = await repo.getVerse(
-          coords.translationId,
-          coords.bookId,
-          coords.chapter,
-          coords.verse,
-        );
-        if (cancelled) return;
-        setVerseText(verse?.text ?? '');
-
         const service = getMemorizationService(profileId);
-        const existing = await service.getMemorizedRecord(
-          coords.bookId,
-          coords.chapter,
-          coords.verse,
-          coords.translationId,
-          profileId,
-        );
-        if (cancelled) return;
-        setRecord(existing);
-        if (existing) {
-          const logs = await service.getReviewLogsForRecord(existing.id, profileId);
-          if (!cancelled) setReviewLogCount(logs.length);
-        }
-
-        const fsrsEngine = getFsrsEngine();
-        const engineInstance = createWorkspaceEngine(repo, fsrsEngine);
-        await engineInstance.startPassage({
-          bookId: coords.bookId,
-          chapter: coords.chapter,
-          verseStart: coords.verse,
-          verseEnd: coords.verse,
-          translationId: coords.translationId,
-          learnerProfileId: profileId,
-        }, {
-          initialRecords: existing ? [existing] : undefined,
-        });
-        if (cancelled) return;
-        setEngine(engineInstance);
-        setStatus('ready');
-      } catch (e) {
-        if (cancelled) return;
-        setStatus('error');
-        setStatusMessage(e instanceof Error ? e.message : String(e));
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [coords.bookId, coords.chapter, coords.verse, coords.translationId, profileId]);
-
-  const words = useMemo(() => verseText.split(/\s+/).filter(Boolean), [verseText]);
-
-  const revealAll = useCallback(() => setRevealed(words.length), [words.length]);
-  const resetReveal = useCallback(() => setRevealed(0), []);
-
-  const rate = useCallback(
-    async (rating: FsrsRating): Promise<void> => {
-      if (!engine) return;
-      const recordResult = await engine.rateCurrentVerse(rating);
-      if (recordResult) {
-        setRecord(recordResult);
-        // Persist via the repository-backed service (single write path).
-        try {
-          const service = getMemorizationService(profileId);
-          await service.saveMemorizedRecord(
-            {
-              bookId: recordResult.bookId,
-              chapterNumber: recordResult.chapterNumber,
-              verseNumber: recordResult.verseNumber,
-              endVerse: recordResult.endVerse,
-              translationId: recordResult.translationId,
-              bibleVerseReference: recordResult.bibleVerseReference,
-              bibleVerseText: recordResult.bibleVerseText,
-              verseTexts: recordResult.verseTexts,
-              status: recordResult.status,
-              fsrsState: recordResult.fsrsState,
-              nextReviewAt: recordResult.nextReviewAt,
-              createdAt: recordResult.createdAt,
-              lastReviewedAt: recordResult.lastReviewedAt,
-              reviewCount: recordResult.reviewCount,
-              totalReviewMinutes: recordResult.totalReviewMinutes,
-              wordPerformance: recordResult.wordPerformance,
-              favorite: recordResult.favorite,
-              tags: recordResult.tags,
-              targetId: recordResult.targetId,
-              targetType: recordResult.targetType,
-            },
+        const loaded: Entry[] = [];
+        for (const number of numbers) {
+          const verse = await repo.getVerse(
+            coords.translationId,
+            coords.bookId,
+            coords.chapter,
+            number,
+          );
+          if (cancelled) return;
+          if (!verse?.text?.trim()) throw new Error(`Missing verse ${number}`);
+          const record = await service.getMemorizedRecord(
+            coords.bookId,
+            coords.chapter,
+            number,
+            coords.translationId,
             profileId,
           );
-        } catch (e) {
-          console.warn('[MemorizationWorkspace] persistence skipped:', e);
+          if (cancelled) return;
+          const engine = createWorkspaceEngine(repo, getFsrsEngine());
+          await engine.startPassage(
+            {
+              bookId: coords.bookId,
+              chapter: coords.chapter,
+              verseStart: number,
+              verseEnd: number,
+              translationId: coords.translationId,
+              learnerProfileId: profileId,
+            },
+            {
+              initialRecords: record
+                ? [
+                    {
+                      ...record,
+                      id: `${coords.bookId}:${coords.chapter}:${number}:${coords.translationId}`,
+                    },
+                  ]
+                : undefined,
+            },
+          );
+          if (cancelled) return;
+          const logs = record
+            ? (await service.getReviewLogsForRecord(record.id, profileId))
+                .length
+            : 0;
+          if (cancelled) return;
+          loaded.push({ number, text: verse.text, engine, record, logs });
         }
+        if (!cancelled) {
+          setEntries(loaded);
+          setStatus('ready');
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setStatus('error');
+          setStatusMessage(
+            error instanceof Error ? error.message : String(error),
+          );
+        }
+      } finally {
+        clearTimeout(timeout);
       }
-    },
-    [engine, profileId],
-  );
+    })();
+    return () => {
+      cancelled = true;
+      generation.current++;
+      clearTimeout(timeout);
+    };
+  }, [
+    coords.bookId,
+    coords.chapter,
+    coords.translationId,
+    selectionKey,
+    profileId,
+    attempt,
+  ]);
 
-  const compareWriting = useCallback(
-    (written: string): WrittenRecallResult | null => {
-      if (!verseText.trim() || !written.trim()) return null;
-      return compareWrittenRecall(written, verseText);
-    },
+  const active = entries[activeVerseIndex];
+  const verseText = active?.text ?? '';
+  const record = active?.record ?? null;
+  const bookName = bibleBookName(
+    coords.bookId,
+    i18n.resolvedLanguage || i18n.language,
+  );
+  const numbers = entries.map((entry) => entry.number);
+  const contiguous = numbers.every(
+    (number, index) => index === 0 || number === numbers[index - 1] + 1,
+  );
+  const selectionLabel =
+    numbers.length > 1 && contiguous
+      ? `${numbers[0]}-${numbers[numbers.length - 1]}`
+      : numbers.join('.');
+  const passageReference = `${bookName} ${coords.chapter}:${selectionLabel || coords.verse}`;
+  const referenceLabel = `${bookName} ${coords.chapter}:${active?.number ?? coords.verse}`;
+  const verses = useMemo(
+    () => entries.map(({ number, text }) => ({ number, text })),
+    [entries],
+  );
+  const words = useMemo(
+    () => verseText.split(/\s+/).filter(Boolean),
     [verseText],
   );
-
-  // Strategy: a verse that already has FSRS stability past 5 days is a
-  // candidate for flashcard practice; beyond 10 days, writing recall.
-  const strategy = useMemo(() => {
-    if (!record) return 'progressive-masking';
-    if (record.fsrsState.stability > 10) return 'recall-writing';
-    if (record.fsrsState.stability > 5) return 'flashcard';
-    return 'progressive-masking';
-  }, [record]);
-
-  const nextReviewAt = record?.nextReviewAt ? new Date(record.nextReviewAt) : null;
-
+  const rate = useCallback(
+    async (rating: FsrsRating) => {
+      if (!active || saving.current) throw new Error('Practice is not ready');
+      saving.current = true;
+      const currentGeneration = generation.current;
+      try {
+        // Retry a failed save without applying FSRS twice to the same answer.
+        let result = pending.current.get(active.number);
+        if (!result) {
+          const computed = await active.engine.rateCurrentVerse(rating);
+          if (!computed) throw new Error('No rating produced');
+          result = {
+            ...computed,
+            favorite: active.record?.favorite ?? false,
+            tags: active.record?.tags ?? [],
+            createdAt: active.record?.createdAt ?? computed.createdAt,
+          };
+          pending.current.set(active.number, result);
+        }
+        await getMemorizationService(profileId).saveMemorizedRecord(
+          result,
+          profileId,
+        );
+        if (currentGeneration !== generation.current) return;
+        pending.current.delete(active.number);
+        const saved = result;
+        setEntries((current) =>
+          current.map((entry) =>
+            entry.number === active.number
+              ? { ...entry, record: saved, logs: entry.logs + 1 }
+              : entry,
+          ),
+        );
+      } finally {
+        saving.current = false;
+      }
+    },
+    [active, profileId],
+  );
   return {
     coords,
+    verses,
+    activeVerseIndex,
+    selectVerse: (index) => {
+      if (index >= 0 && index < entries.length) {
+        setActive(index);
+        setRevealed(0);
+      }
+    },
     verseText,
     referenceLabel,
+    passageReference,
     status,
     statusMessage,
+    retry: () => setAttempt((value) => value + 1),
     record,
-    nextReviewAt,
+    nextReviewAt: record?.nextReviewAt ? new Date(record.nextReviewAt) : null,
     words,
     revealed,
-    revealAll,
-    resetReveal,
+    revealAll: () => setRevealed(words.length),
+    resetReveal: () => setRevealed(0),
     rate,
-    compareWriting,
-    strategy,
-    reviewLogCount,
+    compareWriting: (written) =>
+      verseText.trim() && written.trim()
+        ? compareWrittenRecall(written, verseText)
+        : null,
+    strategy:
+      !record || record.fsrsState.stability <= 5
+        ? 'progressive-masking'
+        : record.fsrsState.stability <= 10
+          ? 'flashcard'
+          : 'recall-writing',
+    reviewLogCount: active?.logs ?? 0,
   };
 }
 
-/** Parse a "Jean 3:16" style reference into workspace coordinates. */
-export function parseWorkspaceReference(reference: string): WorkspaceCoords | null {
-  const match = reference.match(/^(.+?)\s*(\d+)(?::(\d+))?$/i);
+/** Legacy reference URLs, including ranges and disjoint verse selections. */
+export function parseWorkspaceReference(
+  reference: string,
+): WorkspaceCoords | null {
+  const match = /^(.+?)\s+(\d+)(?::([\d.,-]+))?$/.exec(reference.trim());
   if (!match) return null;
   const bookId = resolveBookIdFromText(match[1]);
-  if (!bookId) return null;
-  const chapter = parseInt(match[2], 10);
-  const verse = match[3] ? parseInt(match[3], 10) : 1;
+  const chapter = Number(match[2]);
+  const verseNumbers = parsePracticeSelection(match[3] ?? '1');
+  if (!bookId || !Number.isSafeInteger(chapter) || chapter < 1 || !verseNumbers)
+    return null;
   return {
     bookId,
     chapter,
-    verse,
+    verse: verseNumbers[0],
+    verseEnd:
+      verseNumbers.length > 1
+        ? verseNumbers[verseNumbers.length - 1]
+        : undefined,
+    verseNumbers,
     translationId: useSettingsStore.getState().bibleTranslation || 'lsg',
   };
 }
-
 export default useMemorizationWorkspace;

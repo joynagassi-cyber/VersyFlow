@@ -1,0 +1,932 @@
+{
+  "locale": "vi",
+  "sourceLocale": "en",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewed": false,
+  "entries": [
+    {
+      "key": "settingsPolish.moveBefore",
+      "source": "Choose the row to insert this page before.",
+      "translation": "Chọn hàng bạn muốn chèn trang này vào trước.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "Tìm kiếm công khai trên Wikimedia Commons, không cần tài khoản hay mật khẩu. Từ khóa tìm kiếm của bạn sẽ được gửi đến Wikimedia; việc chọn một hình ảnh sẽ tải hình ảnh đó từ máy chủ của họ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination25",
+      "source": "Family settings",
+      "translation": "Bối cảnh gia đình",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination26",
+      "source": "Family activity",
+      "translation": "Hoạt động gia đình",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination36",
+      "source": "About",
+      "translation": "Về",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.destination40",
+      "source": "Bible versions",
+      "translation": "Các phiên bản Kinh Thánh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsPolish.automaticAccent",
+      "source": "Automatic · theme or image",
+      "translation": "Tự động · chủ đề hoặc hình ảnh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.level_verse",
+      "source": "Whole verse",
+      "translation": "Toàn bộ câu thơ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.cardBack",
+      "source": "Back · Check your recall",
+      "translation": "Quay lại · Kiểm tra khả năng nhớ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "Không có chủ đề nào phù hợp với tìm kiếm này.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.reviewEvents_one",
+      "source": "{{count, worldInteger}} recorded review",
+      "translation": "Đánh giá đã được ghi lại {{count, worldInteger}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "homeDesign.challengeProgress",
+      "source": "{{done}} of {{total}} participants have finished",
+      "translation": "Những người tham gia {{done}} của {{total}} đã hoàn thành",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reader.chapterReadError",
+      "source": "The text could not be read. Passages already opened remain available.",
+      "translation": "Không thể đọc văn bản. Các đoạn văn đã mở vẫn có thể truy cập được.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "editorial.openCalendar",
+      "source": "View my review calendar",
+      "translation": "Xem lịch đánh giá của tôi",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.passageUnavailable",
+      "source": "This passage is unavailable",
+      "translation": "Đoạn văn này không khả dụng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.nextReviewLabel",
+      "source": "Next review",
+      "translation": "Đánh giá tiếp theo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "practice.reviewInDays_one",
+      "source": "In {{days}} day",
+      "translation": "Vào ngày {{days}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.suggestedLanguages",
+      "source": "Start here",
+      "translation": "Bắt đầu từ đây",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.noBible",
+      "source": "No translation is bundled on this device. An available translation is needed to continue.",
+      "translation": "Thiết bị này không có bản dịch nào được cài đặt sẵn. Bạn cần có bản dịch để tiếp tục.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "setup.fsrsTitle",
+      "source": "Return at the right time",
+      "translation": "Trở lại đúng thời điểm",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboarding.benefit2Desc",
+      "source": "No time wasted on what you already know. Focus on what still needs your attention.",
+      "translation": "Đừng lãng phí thời gian vào những điều bạn đã biết. Hãy tập trung vào những việc vẫn cần sự chú ý của bạn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.newVerseDesc",
+      "source": "New verse",
+      "translation": "Câu thơ mới",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "home.memorizeDesc",
+      "source": "New verse",
+      "translation": "Câu thơ mới",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.enterFocus",
+      "source": "Read without distractions",
+      "translation": "Đọc mà không bị phân tâm.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "bible.noResults",
+      "source": "No results for",
+      "translation": "Không có kết quả nào cho",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.versesMastered",
+      "source": "Mastered verses",
+      "translation": "Các câu thơ đã thuộc lòng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "progress.masteredSingle",
+      "source": "Mastered",
+      "translation": "Đã thành thạo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.themePreset",
+      "source": "Colour preset",
+      "translation": "Màu sắc được thiết lập sẵn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.uiFont",
+      "source": "Interface font",
+      "translation": "Phông chữ giao diện",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.deleteAccountUnavailable",
+      "source": "Offline",
+      "translation": "Ngoại tuyến",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.deleteAccountHint",
+      "source": "Deleting the account requires a connected session: it is not possible offline from this device, so that unsynced data is never deleted.",
+      "translation": "Việc xóa tài khoản yêu cầu phải có kết nối mạng: không thể thực hiện khi ngoại tuyến từ thiết bị này, do đó dữ liệu chưa được đồng bộ hóa sẽ không bao giờ bị xóa.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.preview",
+      "source": "{{count}} passage(s) validated in this file.",
+      "translation": "Đoạn văn bản {{count}} đã được xác thực trong tệp này.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.partial",
+      "source": "Import stopped: {{count}} passage(s) added, {{skipped}} skipped. Existing progress was not replaced. Select the file again to resume.",
+      "translation": "Quá trình nhập dừng lại: Đã thêm đoạn văn bản {{count}}, bỏ qua đoạn văn bản {{skipped}}. Tiến trình hiện tại không được thay thế. Vui lòng chọn lại tệp để tiếp tục.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.backupScreen.accountRequired",
+      "source": "Sign in to a local account to export or import passages.",
+      "translation": "Đăng nhập vào tài khoản cục bộ để xuất hoặc nhập đoạn văn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.appIconSeasonal",
+      "source": "Free seasonal edition",
+      "translation": "Phiên bản theo mùa miễn phí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.iconFamilies.cosmos",
+      "source": "Cosmos, Moon & Stained Glass",
+      "translation": "Vũ trụ, Mặt trăng và tranh kính màu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.fonts.bitter",
+      "source": "Bitter",
+      "translation": "Vị đắng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.navExpPage",
+      "source": "Bible (reading)",
+      "translation": "Kinh Thánh (đọc)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.versions",
+      "source": "Bible versions",
+      "translation": "Các phiên bản Kinh Thánh",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.notificationPushHint",
+      "source": "Enables push reminders on this device (no server) using the times above.",
+      "translation": "Cho phép nhận thông báo đẩy trên thiết bị này (không có máy chủ) bằng cách sử dụng các khung giờ đã nêu ở trên.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.verseBar.copied",
+      "source": "Copied",
+      "translation": "Đã sao chép",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.activitiesSection",
+      "source": "Activities & Personal Data",
+      "translation": "Hoạt động & Dữ liệu cá nhân",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settings.translationNotInBuildHint",
+      "source": "This version is not included in this build.",
+      "translation": "Phiên bản này không được bao gồm trong bản dựng này.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.explorePage",
+      "source": "Bible (reading)",
+      "translation": "Kinh Thánh (đọc)",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "nav.brandHome",
+      "source": "VersyFlow — Home",
+      "translation": "VersyFlow — Trang chủ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.wrongCount",
+      "source": "to review",
+      "translation": "để xem xét",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "workspace.referenceWrong",
+      "source": "Reference wrong",
+      "translation": "Tham chiếu sai",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notifications.loading",
+      "source": "Loading notifications…",
+      "translation": "Đang tải thông báo…",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "achievements.unavailable",
+      "source": "Achievements unavailable right now",
+      "translation": "Thành tích hiện không khả dụng.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.emptyDesc",
+      "source": "Your review sessions will appear here chronologically after your first review.",
+      "translation": "Các buổi đánh giá của bạn sẽ xuất hiện ở đây theo thứ tự thời gian sau buổi đánh giá đầu tiên.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "history.avgStability",
+      "source": "Avg. stability",
+      "translation": "Độ ổn định trung bình",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.conceptMissing",
+      "source": "This concept was not found",
+      "translation": "Khái niệm này không được tìm thấy",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.readError",
+      "source": "This content could not be read",
+      "translation": "Không thể đọc nội dung này.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.expand",
+      "source": "Expand",
+      "translation": "Mở rộng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "journey.recallBeforeReveal",
+      "source": "Take a moment to recall the passage, then show the text to compare with the original.",
+      "translation": "Hãy dành chút thời gian để nhớ lại đoạn văn, sau đó cho xem văn bản để so sánh với bản gốc.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.welcomeTitle",
+      "source": "Keep the Word close to your heart.",
+      "translation": "Hãy luôn giữ Lời Chúa trong lòng.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.signUpDesc",
+      "source": "Create an account to prepare your personal space.",
+      "translation": "Hãy tạo tài khoản để chuẩn bị không gian cá nhân của bạn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.confirmEmail",
+      "source": "Check your email to confirm your account, then sign in.",
+      "translation": "Kiểm tra email để xác nhận tài khoản của bạn, sau đó đăng nhập.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.introDesc",
+      "source": "Discover how VersyFlow supports you, then create a space that feels like yours.",
+      "translation": "Khám phá cách VersyFlow hỗ trợ bạn, sau đó tạo ra một không gian mang đậm dấu ấn cá nhân của bạn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.bibleDesc",
+      "source": "Explore the books and find the passages that accompany you.",
+      "translation": "Hãy khám phá những cuốn sách và tìm những đoạn văn phù hợp với bạn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.personalizeDesc",
+      "source": "Personalize your profile and the colors of your space.",
+      "translation": "Tùy chỉnh hồ sơ và màu sắc không gian của bạn.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "onboardingJourney.colorsTitle",
+      "source": "Choose your colors",
+      "translation": "Hãy chọn màu sắc của bạn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryFuture",
+      "source": "In 14 days, without another review",
+      "translation": "Trong vòng 14 ngày, không có thêm đánh giá nào khác.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.memoryHistory",
+      "source": "Estimate based on your reviews",
+      "translation": "Ước tính dựa trên đánh giá của bạn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.areaTitle",
+      "source": "Reviews per day",
+      "translation": "Số lượng đánh giá mỗi ngày",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.axisConsistency",
+      "source": "Consistency",
+      "translation": "Tính nhất quán",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.cardConsistency",
+      "source": "Consistency",
+      "translation": "Tính nhất quán",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.easy",
+      "source": "Easy",
+      "translation": "Dễ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.gaugeTitle",
+      "source": "Consistency over 30 days",
+      "translation": "Tính nhất quán trong hơn 30 ngày",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.mastered",
+      "source": "Mastered",
+      "translation": "Đã thành thạo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.stabilityTitle",
+      "source": "Average stability per period",
+      "translation": "Độ ổn định trung bình mỗi kỳ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.totalReviews",
+      "source": "Reviews",
+      "translation": "Đánh giá",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdaySubtitle",
+      "source": "Where your practice concentrates",
+      "translation": "Lĩnh vực hoạt động thực hành của bạn tập trung vào đâu?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "stats.weekdayTitle",
+      "source": "Activity by day",
+      "translation": "Hoạt động theo ngày",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyKicker",
+      "source": "Demo space",
+      "translation": "Không gian trưng bày",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.familyChallengeReady",
+      "source": "Ready to memorize together?",
+      "translation": "Sẵn sàng cùng nhau học thuộc lòng chưa?",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.inactiveTitle",
+      "source": "You are on your real data",
+      "translation": "Bạn đang sử dụng dữ liệu thực của mình.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.activeBody",
+      "source": "Demo in progress: some data is fictional and stored separately. Full isolation across all journeys remains unverified; avoid using personal data while testing.",
+      "translation": "Đang trong quá trình thử nghiệm: một số dữ liệu là giả định và được lưu trữ riêng biệt. Việc cách ly hoàn toàn trong tất cả các hành trình vẫn chưa được xác minh; tránh sử dụng dữ liệu cá nhân trong khi thử nghiệm.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "demo.exitHint",
+      "source": "Leaving the demo reloads the app on your real data. To come back: open /settings/data and choose “View demo”, or add ?data=mock to the address.",
+      "translation": "Thoát khỏi chế độ demo sẽ tải lại ứng dụng với dữ liệu thực của bạn. Để quay lại: mở /settings/data và chọn “Xem demo”, hoặc thêm ?data=mock vào địa chỉ.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "weeklyReminders.time",
+      "source": "Time",
+      "translation": "Thời gian",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.timeline",
+      "source": "Activity for this day",
+      "translation": "Hoạt động trong ngày hôm nay",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.emptyHistory",
+      "source": "No review recorded yet.",
+      "translation": "Chưa có đánh giá nào được ghi nhận.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "reviewCalendar.openHistory",
+      "source": "Open full history",
+      "translation": "Xem toàn bộ lịch sử",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassField_veilAlpha",
+      "source": "Veil",
+      "translation": "Màn che",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.glassPreview",
+      "source": "Reading surface preview",
+      "translation": "Xem trước bề mặt đọc",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.preview",
+      "source": "Preview",
+      "translation": "Xem trước",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.cat_photos-vie",
+      "source": "Photos · Life & Leisure",
+      "translation": "Ảnh · Đời sống & Giải trí",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-mer-galilee",
+      "source": "Peace on Galilee",
+      "translation": "Hòa bình trên xứ Galilê",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.themeHint",
+      "source": "Light, dark and accent",
+      "translation": "Sáng, tối và điểm nhấn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.sessionHint",
+      "source": "Goal and duration",
+      "translation": "Mục tiêu và thời gian",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "settingsHub.danger",
+      "source": "Danger zone",
+      "translation": "Khu vực nguy hiểm",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.localTieNote",
+      "source": "Same score: ties are sorted by completed challenges, started challenges, then name. {{name}} appears first.",
+      "translation": "Cùng điểm: các trường hợp bằng điểm được sắp xếp theo số thử thách đã hoàn thành, số thử thách đã bắt đầu, sau đó là tên. {{name}} xuất hiện đầu tiên.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.formRequirements",
+      "source": "Choose a title, a positive whole-number target and at least one loaded participant. Missing profiles or identical names cannot be selected. This challenge stays local; no remote badge is awarded.",
+      "translation": "Chọn một tiêu đề, một mục tiêu là số nguyên dương và ít nhất một người tham gia đã được chọn. Không thể chọn các hồ sơ bị thiếu hoặc có tên trùng nhau. Thử thách này chỉ diễn ra trong phạm vi địa phương; không có huy hiệu từ xa nào được trao.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.iconStar",
+      "source": "Star",
+      "translation": "Ngôi sao",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noChallengeForMemberTitle",
+      "source": "No active challenge",
+      "translation": "Không có thử thách nào đang diễn ra",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noParticipantsHint",
+      "source": "This session’s points appear as soon as a member finishes their part.",
+      "translation": "Điểm của phiên này sẽ hiển thị ngay khi một thành viên hoàn thành phần việc của mình.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sections",
+      "source": "Family sections",
+      "translation": "Khu vực dành cho gia đình",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familyStreak",
+      "source": "Family streak",
+      "translation": "Dòng dõi gia đình",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviewedAgo",
+      "source": "Reviewed · {{when}}",
+      "translation": "Đã được đánh giá · {{when}}",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.advance",
+      "source": "Advance by one",
+      "translation": "Tiến lên một",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.allUpToDate",
+      "source": "Everything is up to date",
+      "translation": "Mọi thứ đều được cập nhật.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.badges",
+      "source": "Badges",
+      "translation": "Huy hiệu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeDetailTitle",
+      "source": "Challenge",
+      "translation": "Thử thách",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.challengeSuccess",
+      "source": "Challenge complete!",
+      "translation": "Thử thách đã hoàn thành!",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySession",
+      "source": "Family session",
+      "translation": "Buổi chụp ảnh gia đình",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.familySettingsTitle",
+      "source": "Family settings",
+      "translation": "Bối cảnh gia đình",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.hoursAgo",
+      "source": "{{count}} h ago",
+      "translation": "{{count}} h trước",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.later",
+      "source": "Later",
+      "translation": "Sau đó",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.manageMembers",
+      "source": "Manage members",
+      "translation": "Quản lý thành viên",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.mastered",
+      "source": "Mastered",
+      "translation": "Đã thành thạo",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noActivityDesc",
+      "source": "Start a challenge or a session: what each member does will show up here.",
+      "translation": "Bắt đầu một thử thách hoặc một buổi thảo luận: những gì mỗi thành viên làm sẽ được hiển thị ở đây.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.noMembersDesc",
+      "source": "Invite a member to see family participants. This ranking uses only challenges saved on this device.",
+      "translation": "Mời một thành viên xem danh sách thành viên gia đình. Bảng xếp hạng này chỉ sử dụng các thử thách đã được lưu trên thiết bị này.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notMeasured",
+      "source": "not measured",
+      "translation": "không được đo lường",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.notSyncedYet",
+      "source": "Not synced yet",
+      "translation": "Chưa được đồng bộ hóa",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.offline",
+      "source": "Offline",
+      "translation": "Ngoại tuyến",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.passages",
+      "source": "Passages",
+      "translation": "Đoạn văn",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pendingUpload",
+      "source": "Waiting to upload",
+      "translation": "Đang chờ tải lên",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.pointsTitle",
+      "source": "Points and levels",
+      "translation": "Điểm và cấp độ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.preview",
+      "source": "Preview",
+      "translation": "Xem trước",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resetFirst",
+      "source": "On the 1st of the month",
+      "translation": "Vào ngày mùng 1 của tháng",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.resultsTitle",
+      "source": "Results",
+      "translation": "Kết quả",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.reviews",
+      "source": "Reviews",
+      "translation": "Đánh giá",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.sessionNotFound",
+      "source": "Session not found",
+      "translation": "Không tìm thấy phiên",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "familyPlus.activityDone",
+      "source": "finished",
+      "translation": "hoàn thành",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.addTags",
+      "source": "Add tags",
+      "translation": "Thêm thẻ",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.baseEmpty",
+      "source": "The semantic base is not installed on this device: there is nothing to match against for now.",
+      "translation": "Cơ sở ngữ nghĩa chưa được cài đặt trên thiết bị này: hiện tại không có gì để so sánh.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.keepAsPersonal",
+      "source": "Keep as a personal concept",
+      "translation": "Hãy giữ nó như một khái niệm cá nhân.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.multiTagHint",
+      "source": "A verse can have several tags. Base concepts (Love, Forgiveness…) ship with the app; your personal tags add to them.",
+      "translation": "Một đoạn thơ có thể có nhiều thẻ. Các khái niệm cơ bản (Tình yêu, Tha thứ…) được tích hợp sẵn trong ứng dụng; các thẻ cá nhân của bạn sẽ bổ sung thêm vào đó.",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.nodeSubtitle",
+      "source": "Node detail",
+      "translation": "Chi tiết nút",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.startSession",
+      "source": "Start the session",
+      "translation": "Bắt đầu phiên",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "tree.subBranches",
+      "source": "Sub-branches",
+      "translation": "Các nhánh con",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    },
+    {
+      "key": "notes.subtitle",
+      "source": "Saved",
+      "translation": "Đã lưu",
+      "review": "machine-draft",
+      "draftStatus": "machine-draft"
+    }
+  ]
+}
