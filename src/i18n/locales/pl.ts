@@ -1266,7 +1266,7 @@ export const pl = {
     dueNow: 'dziś',
     dueTomorrow: 'jutro',
     chooseTranslation: 'Tłumaczenie',
-    autoProgressive: 'Auto',
+    autoProgressive: 'Automatycznie',
     autoHint: 'Wyróżnione słowa = te, które najczęściej zapominasz',
     manualPick: 'Wybieram sam',
     signedHint: 'Podkreślone = do wpisania z klawiatury',

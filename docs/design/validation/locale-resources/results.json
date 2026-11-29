@@ -7,7 +7,7 @@
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
-      "identicalEnglish": 91
+      "identicalEnglish": 82
     },
     {
       "code": "en",
@@ -175,7 +175,7 @@
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
-      "identicalEnglish": 17
+      "identicalEnglish": 16
     },
     {
       "code": "it",
@@ -183,7 +183,7 @@
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
-      "identicalEnglish": 22
+      "identicalEnglish": 21
     },
     {
       "code": "fa",
@@ -319,7 +319,7 @@
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
-      "identicalEnglish": 31
+      "identicalEnglish": 27
     },
     {
       "code": "ig",
@@ -359,7 +359,7 @@
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
-      "identicalEnglish": 15
+      "identicalEnglish": 13
     }
   ],
   "sourceLiteralKeys": 1326,

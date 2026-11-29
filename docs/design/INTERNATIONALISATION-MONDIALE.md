@@ -1,14 +1,21 @@
 # VersyFlow — internationalisation mondiale
 
-Date de livraison technique : 25 novembre 2026.
+Date de livraison technique : 25 novembre 2026 (mise à jour du 29 novembre 2026).
 
 ## Décision de qualité
 
-**45 langues enregistrées ne signifient pas 45 interfaces intégralement traduites.** Cette livraison corrige le socle international, la navigation et les écritures. Elle ne constitue pas une certification linguistique mondiale. Les replis anglais restent visibles et recensés, jamais copiés dans les traductions pour gonfler la couverture.
+**45 langues enregistrées sont désormais structurellement complètes (`missing: 0, variables: 0`), mais cela ne constitue pas une certification linguistique native (`nativeReviewed: false`, `worldwideReleaseReady: false`).** La barrière de publication mondiale reste volontairement bloquée tant que des relectures humaines nominatives par locuteurs natifs n’ont pas été importées via `scripts/i18n/import-reviewed-translations.cjs`.
 
-## Complément dzongkha — état actuel
+## État au 29 novembre 2026 — 45/45 langues structurellement complètes & résidus assainis
 
-**44/45 langues structurellement complètes ; 562 absences restantes en dzongkha, zéro divergence de variables.** Ajout de **719 brouillons dzongkha** (645 sources distinctes), non approuvés nativement, sans écraser le travail existant. Total intégré : **54 894 entrées**. La suite i18n existante (228 tests), trois nouveaux tests de provenance, TypeScript application et les builds production/mock réussissent. Recette navigateur twi/dzongkha : **16/16 cas** clair/sombre, étroit/large, accueil/lecteur. Cette campagne ne certifie pas la qualité linguistique ni tous les écrans. La barrière de publication reste bloquée. [Provenance et limites du lot](../i18n/machine-drafts/assistant-dzongkha-2026-11-25/README.md).
+- **45/45 langues à `missing: 0, variables: 0`** (`npm run i18n:audit`), incluant l’achèvement des **562 entrées dzongkha** restantes (`assistant-dzongkha-completion-2026-11-29/dz.json`).
+- **Réécriture intégrale du socle hérité non-twi dans `src/i18n/locales/tw.ts`** : remplacement des **555 entrées héritées** en chichewa (`ny`), swahili (`sw`), zoulou (`zu`) ou mal traduites par du twi (`akan`) cohérent, avec provenance SHA-256 (`assistant-twi-legacy-reauthor-2026-11-29/tw.json`, `nativeReviewed: false`).
+- **Assainissement inter-langues et JSX (`npm run i18n:audit-residue`)** : **569 corrections de résidus/corruptions** sur les dictionnaires + élimination des textes visibles codés en dur dans les composants JSX (`hardErrorCount: 0`, `englishLeaks: []`, `frenchLeaks: []`, `nonLatinAsciiLeaks: []`, `corruptions: []`, `unclassifiedJsxLiterals: []`).
+- **Parité stricte des namespaces primaires et secondaires** (`tests/unit/i18n/parity.test.ts` : `0` manque sur les 45 langues) et validation navigateur **285/285 cas** sur la matrice des 95 routes (`fr` 390 px clair, `en` 1440 px sombre, `ar` 320 px sombre) ainsi que **45/45 langues** (`audit-world-languages.cjs`).
+
+## Complément dzongkha antérieur (25 novembre 2026)
+
+**Historique de l’étape du 25/11/2026 (44/45 langues structurellement complètes ; 562 absences restantes en dzongkha avant achèvement du 29/11/2026).** Ajout de **719 brouillons dzongkha** (645 sources distinctes), non approuvés nativement, sans écraser le travail existant. Total intégré alors : **54 894 entrées**. [Provenance et limites du lot](../i18n/machine-drafts/assistant-dzongkha-2026-11-25/README.md).
 
 ## Complément twi — historique précédent
 

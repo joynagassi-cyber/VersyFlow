@@ -4,7 +4,7 @@ Généré par `node scripts/design/audit-locale-resources.cjs`. Même filtre de 
 
 | Langue | Clés présentes | Absentes vs EN | Chaînes vides | Variables divergentes | Identiques EN (signal seulement) |
 |---|---:|---:|---:|---:|---:|
-| fr | 1938 | 0 | 0 | 0 | 91 |
+| fr | 1938 | 0 | 0 | 0 | 82 |
 | en | 1921 | 0 | 0 | 0 | 0 |
 | ar | 1974 | 0 | 0 | 0 | 13 |
 | de | 1950 | 0 | 0 | 0 | 21 |
@@ -25,8 +25,8 @@ Généré par `node scripts/design/audit-locale-resources.cjs`. Même filtre de 
 | ko | 1950 | 0 | 0 | 0 | 13 |
 | he | 1956 | 0 | 0 | 0 | 13 |
 | nl | 1950 | 0 | 0 | 0 | 29 |
-| pl | 1962 | 0 | 0 | 0 | 17 |
-| it | 1956 | 0 | 0 | 0 | 22 |
+| pl | 1962 | 0 | 0 | 0 | 16 |
+| it | 1956 | 0 | 0 | 0 | 21 |
 | fa | 1950 | 0 | 0 | 0 | 12 |
 | bn | 1950 | 0 | 0 | 0 | 12 |
 | ur | 1950 | 0 | 0 | 0 | 13 |
@@ -43,11 +43,11 @@ Généré par `node scripts/design/audit-locale-resources.cjs`. Même filtre de 
 | lo | 1950 | 0 | 0 | 0 | 13 |
 | my | 1950 | 0 | 0 | 0 | 13 |
 | zh-Hant | 1950 | 0 | 0 | 0 | 13 |
-| fil | 1950 | 0 | 0 | 0 | 31 |
+| fil | 1950 | 0 | 0 | 0 | 27 |
 | ig | 1950 | 0 | 0 | 0 | 16 |
 | tw | 1950 | 0 | 0 | 0 | 13 |
 | so | 1950 | 0 | 0 | 0 | 14 |
 | dz | 1950 | 0 | 0 | 0 | 13 |
-| st | 1950 | 0 | 0 | 0 | 15 |
+| st | 1950 | 0 | 0 | 0 | 13 |
 
 1326 clés littérales repérées dans les appels source ; 0 absentes du dictionnaire anglais de référence. La liste complète (fichiers concernés et variables) est dans `validation/locale-resources/results.json`. Les valeurs de repli données dans le code peuvent masquer ces absences ; elles ne constituent pas une traduction dans chaque langue.

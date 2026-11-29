@@ -13,6 +13,7 @@ const { auditRepository } = require('../../../scripts/i18n/audit-language-residu
     errors: {
       enFrenchLeaks: unknown[];
       frenchLeaks: unknown[];
+      englishLeaks: unknown[];
       nonLatinAsciiLeaks: unknown[];
       corruptions: unknown[];
       unclassifiedJsxLiterals: unknown[];
@@ -20,25 +21,28 @@ const { auditRepository } = require('../../../scripts/i18n/audit-language-residu
     contextualClassification: {
       invariantMatches: number;
       verifiedCognateMatches: number;
+      latinScriptEnglishIdenticalLocalesCount: number;
       knownLegacyWarnings: { locale: string; severity: string }[];
     };
   };
 };
 
 describe('contextual language residue and corruption audit', () => {
-  it('verifies zero French leaks, non-Latin ASCII leaks, corruptions, and hardcoded JSX text in the live repository', () => {
+  it('verifies zero French, English, or non-Latin ASCII leaks, corruptions, and hardcoded JSX text in the live repository', () => {
     const report = auditRepository(process.cwd());
     expect(report.localesAudited).toBe(45);
     expect(report.nativeReviewed).toBe(false);
     expect(report.errors.enFrenchLeaks).toEqual([]);
     expect(report.errors.frenchLeaks).toEqual([]);
+    expect(report.errors.englishLeaks).toEqual([]);
     expect(report.errors.nonLatinAsciiLeaks).toEqual([]);
     expect(report.errors.corruptions).toEqual([]);
     expect(report.errors.unclassifiedJsxLiterals).toEqual([]);
     expect(report.hardErrorCount).toBe(0);
     expect(report.status).toBe('clean-pending-native-review');
     expect(report.contextualClassification.invariantMatches).toBeGreaterThan(400);
-    expect(report.contextualClassification.verifiedCognateMatches).toBeGreaterThan(50);
+    expect(report.contextualClassification.verifiedCognateMatches).toBeGreaterThan(150);
+    expect(report.contextualClassification.latinScriptEnglishIdenticalLocalesCount).toBe(0);
     expect(report.contextualClassification.knownLegacyWarnings).toEqual([]);
   });
 
@@ -91,6 +95,7 @@ describe('contextual language residue and corruption audit', () => {
       const report = auditRepository(root);
       expect(report.status).toBe('residue-errors-detected');
       expect(report.errors.frenchLeaks).toHaveLength(1);
+      expect(report.errors.englishLeaks).toHaveLength(1);
       expect(report.errors.nonLatinAsciiLeaks).toHaveLength(1);
       expect(report.errors.corruptions).toHaveLength(2);
       expect(report.errors.unclassifiedJsxLiterals).toHaveLength(1);

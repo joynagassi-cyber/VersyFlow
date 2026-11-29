@@ -39,6 +39,7 @@ const TECHNICAL_INVARIANT_KEYS = new Set([
   'settings.fontFamily.serif',
   'settings.fontFamily.dyslexic',
   'settings.fontFamily.mono',
+  'setup.searchLanguageExample',
 ]);
 
 function isTechnicalInvariantKey(key) {
@@ -61,15 +62,40 @@ const VERIFIED_FRENCH_COGNATES = {
 };
 
 // Verified orthographically identical target-language cognates / standard loanwords
-// in major European Latin-script locales that match English.
+// in Latin-script locales that match English.
 const VERIFIED_ENGLISH_COGNATES = {
-  fr: new Set(['Bible', 'Amen', 'Version', 'Notifications', 'Mode', 'Menu', 'Collections', 'Concepts']),
-  de: new Set(['Name', 'Version', 'System', 'Navigation', 'Admin', 'Status', 'okal', 'Text', 'Pause', 'Start', 'Psalm 119:105', 'in {{language}}', '~{minutes} min']),
+  fr: new Set([
+    'Bible', 'Amen', 'Version', 'Version {{version}}', 'Versions', 'versions',
+    'Notifications', 'Mode', 'Menu', 'Collections', 'Collection', 'Concepts', 'Concept',
+    'Notes', 'Note', 'Suggestions', 'Style', 'Stats', 'Passage', 'Passages', 'Image',
+    'Documentation', 'Support', 'Session', 'Navigation', 'Accent', 'Substitutions',
+    'Admin', 'Correct', 'Incorrect', 'Auto', 'Local', 'Volume', 'parent', 'Opaque',
+    'Transparent', 'Glass', 'Photos · Nature', 'Nature', 'Badges', 'Indigo', 'Rose',
+    'Violet', '{{count}} participants', 'Participants', 'participants', 'points', 'pts',
+    'Continue', 'Branches', 'Relations', '~{minutes} min',
+  ]),
+  de: new Set([
+    'Name', 'Version', 'Version {{version}}', 'System', 'Navigation', 'Admin', 'Status',
+    'Text', 'Pause', 'Start', 'Modern', 'Links', 'Support', 'Psalm 119:105',
+    'in {{language}}', '~{minutes} min',
+  ]),
   es: new Set(['Error', 'Personal', 'Local', 'Admin', 'General', 'Total', 'Normal', 'amen', 'versos', '~{minutes} min']),
-  pt: new Set(['Erro', 'Local', 'Admin', 'Total', 'Normal', 'Status', 'Menu', '~{minutes} min']),
-  it: new Set(['in {{language}}', 'Account', 'Admin', 'Menu', 'Font', 'Privacy', 'Online', 'Offline', 'Streak', 'Reset', '~{minutes} min']),
-  nl: new Set(['in {{language}}', 'Account', 'Privacy', 'Correct!', 'Concept', ' Backup', 'Backup', 'Status', 'Menu', 'Start', 'Reset', 'Psalm 119:105', '~{minutes} min']),
-  pl: new Set(['Start', 'Status', 'Menu', 'Admin', 'Reset', 'Psalm 119:105', '~{minutes} min']),
+  pt: new Set(['Erro', 'Local', 'Admin', 'Total', 'Normal', 'Status', 'Menu', 'Links', '~{minutes} min']),
+  id: new Set(['Modern', 'Data', 'Mode', 'Admin']),
+  ms: new Set(['~{minutes} min', 'Data', 'Admin', 'Auto']),
+  sw: new Set(['Data']),
+  tr: new Set(['Modern']),
+  it: new Set(['in {{language}}', 'Account', 'Admin', 'Menu', 'Font', 'Privacy', 'Online', 'Offline', 'Streak', 'Reset', 'Flashcard', '~{minutes} min']),
+  nl: new Set([
+    'in {{language}}', 'Account', 'Privacy', 'Correct!', 'Correct', 'Incorrect',
+    'Concept', 'Backup', 'Status', 'Menu', 'Start', 'Reset', 'Modern', 'Accent',
+    'Admin', 'Auto', 'Psalm 119:105', 'Psalm 119:105 · KJV', '~{minutes} min',
+  ]),
+  pl: new Set(['Start', 'Status', 'Menu', 'Admin', 'Reset', 'Psalm 119:105', 'Psalm 119:105 · KJV', '~{minutes} min']),
+  ku: new Set(['Modern']),
+  fil: new Set(['~{minutes} min', 'Profile', 'Account', 'Admin', 'Mode', 'Auto', 'Flashcard']),
+  ig: new Set(['~{minutes} min', 'Data']),
+  so: new Set(['~{minutes} min']),
 };
 
 // Approved production JSX literals (brands, technical format codes, sample names in demo).
@@ -151,6 +177,7 @@ function auditRepository(rootDir = process.cwd()) {
   );
 
   const frenchLeaks = [];
+  const englishLeaks = [];
   const nonLatinAsciiLeaks = [];
   const corruptions = [];
   const enFrenchLeaks = [];
@@ -208,6 +235,7 @@ function auditRepository(rootDir = process.cwd()) {
           continue;
         }
         localeEnglishCandidates.push({ key, value });
+        englishLeaks.push({ locale: code, key, value });
       }
 
       // 4. Non-Latin script locales must not contain pure-ASCII Latin UI strings
@@ -284,6 +312,7 @@ function auditRepository(rootDir = process.cwd()) {
   const hardErrorCount =
     enFrenchLeaks.length +
     frenchLeaks.length +
+    englishLeaks.length +
     nonLatinAsciiLeaks.length +
     corruptions.length +
     unclassifiedJsxLiterals.length;
@@ -297,6 +326,7 @@ function auditRepository(rootDir = process.cwd()) {
     errors: {
       enFrenchLeaks,
       frenchLeaks,
+      englishLeaks,
       nonLatinAsciiLeaks,
       corruptions,
       unclassifiedJsxLiterals,

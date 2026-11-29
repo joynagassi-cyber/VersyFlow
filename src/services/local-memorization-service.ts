@@ -14,6 +14,7 @@
  */
 
 import { MemorizationService } from '@/domains/memorization/service';
+import { eventBus, DomainEventTypes } from '@/domains/events';
 import { fsrsRatingToString } from '@/domains/memorization/entities';
 import type {
   MemorizationRecord,
@@ -275,7 +276,7 @@ export class LocalMemorizationService extends MemorizationService {
     existing.favorite = favorite;
     await this.repo.upsert(userId, this.toRepoRecord(existing));
 
-    import('@/domains/events').then(({ eventBus, DomainEventTypes }) => {
+    queueMicrotask(() => {
       eventBus.emit({
         id: crypto.randomUUID(),
         type: DomainEventTypes.FAVORITE_TOGGLED,
@@ -364,8 +365,7 @@ function emitReviewEvents(
   newFsrsState: FsrsState,
   logEntry: Omit<ReviewLogEntry, 'id'>,
 ): void {
-  // Deferred import avoids a circular dependency at module load.
-  import('@/domains/events').then(({ eventBus, DomainEventTypes }) => {
+  queueMicrotask(() => {
     const payload = {
       recordId,
       rating,

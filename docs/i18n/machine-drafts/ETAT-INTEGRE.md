@@ -18,7 +18,7 @@
 | Dont noms techniques invariants | 473 |
 | Dont formes françaises `many` réutilisées | 6 |
 | Corrections contextuelles de valeurs machine déjà intégrées | 69 |
-| Corrections de résidus inter-langues / corruptions (29/11/2026) | 553 |
+| Corrections de résidus inter-langues / corruptions (29/11/2026) | 569 |
 | Réécriture twi du socle hérité chichewa/swahili/zoulou (`tw.ts`, 29/11/2026) | 555 |
 | Approbations linguistiques natives enregistrées | **Aucune** |
 

@@ -1279,7 +1279,7 @@ export const it = {
     dueNow: 'oggi',
     dueTomorrow: 'domani',
     chooseTranslation: 'Traduzione',
-    autoProgressive: 'Auto',
+    autoProgressive: 'Automatico',
     autoHint: 'Parole target = quelle che dimentichi di più',
     manualPick: 'Scegli io',
     signedHint: 'Evidenziate = da digitare',

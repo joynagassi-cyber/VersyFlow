@@ -3,14 +3,9 @@
   "status": "assistant-residue-corrected-native-review-pending",
   "nativeReviewed": false,
   "appliedAt": "2026-11-29",
-  "totalReplacements": 553,
-  "localesCount": 44,
-  "knownLegacyLimitations": [
-    {
-      "locale": "tw",
-      "issue": "Pre-existing legacy entries predating assistant-twi-2026-11-25 (~390 keys) use a Chichewa (ny) lexical base rather than Twi (ak/tw); the 26 corrupted/repetition-degenerated entries were repaired into Twi, while full native Twi re-authoring of the legacy base remains pending."
-    }
-  ],
+  "totalReplacements": 569,
+  "localesCount": 45,
+  "knownLegacyLimitations": [],
   "locales": [
     {
       "locale": "en",
@@ -2542,22 +2537,27 @@
     },
     {
       "locale": "pl",
-      "count": 1,
+      "count": 2,
       "beforeSha256": "12cc761910ea7666d9c064f999c95b131db54272cde9dc55b22416d146db5c67",
-      "afterSha256": "3e7e827424063bbba7b7893f1de169e6bc4633c97e6768f6def0dc9e20724eb2",
+      "afterSha256": "111796c2d993a93349d95d70adea854443324c9383f47a8803bf21292a4dc495",
       "entries": [
         {
           "key": "bible.selectVerseAria",
           "before": "Sélectionner le verset {n}",
           "after": "Wybierz werset {n}"
+        },
+        {
+          "key": "workspace.autoProgressive",
+          "before": "Auto",
+          "after": "Automatycznie"
         }
       ]
     },
     {
       "locale": "it",
-      "count": 5,
+      "count": 6,
       "beforeSha256": "17626693e90c02dd78d23d043e9af07aafd3578e5c09c089bf83cccc3962983b",
-      "afterSha256": "4a5b7d3d1b0a87fb9d71753e9142382a786accbba872ccbf069c9c1421db7bfb",
+      "afterSha256": "a29e7ae3cdab1b6d5d20ffbf96d56b717ea09c505286e8c942ea0a3377046226",
       "entries": [
         {
           "key": "bible.selectVerseAria",
@@ -2583,6 +2583,11 @@
           "key": "settings.backup",
           "before": "Backup",
           "after": "Copia di sicurezza"
+        },
+        {
+          "key": "workspace.autoProgressive",
+          "before": "Auto",
+          "after": "Automatico"
         }
       ]
     },
@@ -2898,9 +2903,9 @@
     },
     {
       "locale": "fil",
-      "count": 5,
+      "count": 8,
       "beforeSha256": "7c6520dd9476baf01610e567778eaea620df886a6e95c228822001c9c3b57467",
-      "afterSha256": "aaf678fe7cfd0009428bfef8e8ab33ea49793916ddab8c8b8cd7eddffdde0691",
+      "afterSha256": "7424af70ceaae5d3db80a1dc069667a1d79672aa319aa37fa559613cf651881f",
       "entries": [
         {
           "key": "bible.selectVerseAria",
@@ -2926,6 +2931,21 @@
           "key": "family.contextPersonal",
           "before": "Personal",
           "after": "Pansarili"
+        },
+        {
+          "key": "common.error",
+          "before": "Error",
+          "after": "May mali"
+        },
+        {
+          "key": "session.flashcards",
+          "before": "Flashcards",
+          "after": "Mga flashcard"
+        },
+        {
+          "key": "settings.backup",
+          "before": "Backup",
+          "after": "Pag-backup"
         }
       ]
     },
@@ -3118,14 +3138,77 @@
     },
     {
       "locale": "st",
-      "count": 1,
+      "count": 3,
       "beforeSha256": "00f7ff2fc0a19d3bcbf4c2f817e2396ae4e79e08a26b91b566a027fd616620d2",
-      "afterSha256": "b996168ee42ebb501cbd49a3485677187b0f6fe0c22ddb0a2a6cd4ed75864b49",
+      "afterSha256": "932d03adb4780c749922e9c90c3c216e7c985393a87a85ef88af74db34d9c201",
       "entries": [
         {
           "key": "bible.selectVerseAria",
           "before": "Sélectionner le verset {n}",
           "after": "Khetha temana {n}"
+        },
+        {
+          "key": "onboarding.versionTypeModern",
+          "before": "Modern",
+          "after": "Ea sejoale-joale"
+        },
+        {
+          "key": "family.contextPersonal",
+          "before": "Personal",
+          "after": "Ea ka"
+        }
+      ]
+    },
+    {
+      "locale": "fr",
+      "count": 9,
+      "beforeSha256": "451175f88233394a81839acfdf9a13def07ac958af1d09e61baa0052697753a9",
+      "afterSha256": "8d419fa47239f029eade29d6858c307701c323b0f4a1496c0fe0f8a1ad5ee07d",
+      "entries": [
+        {
+          "key": "common.active",
+          "before": "Active",
+          "after": "Actif"
+        },
+        {
+          "key": "comparison.active",
+          "before": "Active",
+          "after": "Actif"
+        },
+        {
+          "key": "home.notes",
+          "before": "Notes & tags",
+          "after": "Notes et étiquettes"
+        },
+        {
+          "key": "session.flashcards",
+          "before": "Flashcards",
+          "after": "Cartes mémoire"
+        },
+        {
+          "key": "memory.flashcard",
+          "before": "Flashcard",
+          "after": "Carte mémoire"
+        },
+        {
+          "key": "familyPlus.modeFlashcard",
+          "before": "Flashcard",
+          "after": "Carte mémoire"
+        },
+        {
+          "key": "review.correct",
+          "before": "Correct!",
+          "after": "Correct !"
+        },
+        {
+          "key": "settings.navigationSection",
+          "before": "Navigation & Pages",
+          "after": "Navigation et pages"
+        },
+        {
+          "key": "mastery.streak",
+          "before": "Streak",
+          "after": "Série"
         }
       ]
     }

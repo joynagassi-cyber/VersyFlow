@@ -37,9 +37,9 @@ export const BIBLE_FONTS: BibleFontEntry[] = [
 export const DEFAULT_BIBLE_FONT_ID = BIBLE_FONTS[0].id;
 
 /** Lazy-load the given @fontsource family (weight 400 + 600/700 where it
- *  exists). Vite resolves each import to its bundled woff2 assets. */
+ *  exists). Source Serif 4 is statically imported in `src/main.tsx`. */
 const FONT_MODULES: Record<string, () => Promise<unknown>> = {
-  'source-serif-4': () => import('@fontsource/source-serif-4/400.css'),
+  'source-serif-4': () => Promise.resolve(),
   lora: () => import('@fontsource/lora/400.css'),
   'eb-garamond': () => import('@fontsource/eb-garamond/400.css'),
   'crimson-pro': () => import('@fontsource/crimson-pro/400.css'),
