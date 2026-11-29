@@ -74,28 +74,54 @@ function ActionButton({
   icon: Icon,
   label,
   active,
+  pressed,
+  expanded,
+  disabled,
+  swatchColor,
   onClick,
   tone = 'default',
+  className,
 }: {
   icon: typeof BrainCircuit;
   label: string;
   active?: boolean;
+  pressed?: boolean;
+  expanded?: boolean;
+  disabled?: boolean;
+  swatchColor?: HighlightColorId | null;
   onClick: () => void;
   tone?: 'default' | 'primary';
+  className?: string;
 }) {
+  const isPrimary = tone === 'primary';
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-label={label}
+      aria-pressed={pressed}
+      aria-expanded={expanded}
       title={label}
       className={cn(
         'verse-action-btn',
         active && 'is-active',
-        tone === 'primary' && 'is-primary',
+        isPrimary && 'is-primary',
+        className,
       )}
     >
-      <DuoIcon icon={Icon} size={24} />
+      {isPrimary ? (
+        <DuoIcon icon={Icon} size={16} />
+      ) : (
+        <span
+          className="verse-action-icon"
+          data-hl={swatchColor ?? undefined}
+          aria-hidden="true"
+        >
+          <DuoIcon icon={Icon} size={20} />
+          {swatchColor && <span className="verse-action-swatch-dot" />}
+        </span>
+      )}
       <span className="verse-action-label">{label}</span>
     </button>
   );
@@ -166,6 +192,22 @@ export default function VerseActionBar({
       toolTrigger.current.focus();
     }
   };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || noteOpen || tagOpen) return;
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+      if (paletteOpen) {
+        event.stopPropagation();
+        setPaletteOpen(false);
+      } else if (onClearSelection) {
+        event.stopPropagation();
+        onClearSelection();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [noteOpen, tagOpen, paletteOpen, onClearSelection]);
 
   // Load the favorite flag when the verse changes (only for already-memorized
   // verses; otherwise the record doesn't exist yet and the flag is false).
@@ -351,48 +393,78 @@ export default function VerseActionBar({
       })
     : null;
 
+  const openMemorizeWorkspace = () => {
+    const params = new URLSearchParams();
+    params.set('bookId', bookId);
+    params.set('chapter', String(chapter));
+    params.set('verses', [...verses].sort((a, b) => a - b).join(','));
+    if (translationId) params.set('translationId', translationId);
+    navigate(`/memorization/workspace?${params.toString()}`);
+  };
+
   return (
     <>
       <div
         role="region"
         aria-label={`${t('bible.verse', 'Verset')} ${reference}`}
         className="verse-bar"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && !noteOpen && !tagOpen) {
+            if (paletteOpen) {
+              e.stopPropagation();
+              setPaletteOpen(false);
+            } else if (onClearSelection) {
+              e.stopPropagation();
+              onClearSelection();
+            }
+          }
+        }}
       >
-        {/* En-tête : la référence, le compte, la sortie. Sur sa propre ligne,
-            elle ne dispute plus la largeur aux actions — c'est ce partage
-            qui rendait la barre « trop longue ». */}
         <div className="verse-bar-head">
           <span className="verse-bar-reference" title={reference}>
+            <span
+              className="verse-bar-indicator"
+              data-hl={commonColor ?? undefined}
+              aria-hidden="true"
+            />
             <span className="verse-bar-reference-text">{reference}</span>
             {countLabel && (
               <span className="verse-bar-count">{countLabel}</span>
             )}
           </span>
-          {onClearSelection && (
-            <button
-              type="button"
-              onClick={onClearSelection}
-              aria-label={t('common.close', 'Fermer')}
-              title={t('common.close', 'Fermer')}
-              className="verse-action-btn is-muted"
-            >
-              <DuoIcon icon={Close} size={16} />
-            </button>
-          )}
+          <div className="verse-bar-head-actions">
+            <ActionButton
+              icon={BrainCircuit}
+              label={t('settings.verseBar.memorize', 'Mémoriser')}
+              tone="primary"
+              className="verse-bar-cta"
+              onClick={openMemorizeWorkspace}
+            />
+            {onClearSelection && (
+              <button
+                type="button"
+                onClick={onClearSelection}
+                aria-label={t('common.close', 'Fermer')}
+                title={t('common.close', 'Fermer')}
+                className="verse-action-btn is-muted verse-bar-close"
+              >
+                <DuoIcon icon={Close} size={16} />
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="verse-bar-row">
           <ActionButton
-            icon={BrainCircuit}
-            label={t('settings.verseBar.memorize', 'Mémoriser')}
-            tone="primary"
+            icon={Highlighter}
+            label={t('settings.verseBar.highlight', 'Surligner')}
+            active={paletteOpen || commonColor != null}
+            expanded={paletteOpen}
+            swatchColor={commonColor}
             onClick={() => {
-              const params = new URLSearchParams();
-              params.set('bookId', bookId);
-              params.set('chapter', String(chapter));
-              params.set('verses', [...verses].sort((a, b) => a - b).join(','));
-              if (translationId) params.set('translationId', translationId);
-              navigate(`/memorization/workspace?${params.toString()}`);
+              setTagOpen(false);
+              setNoteOpen(false);
+              setPaletteOpen((o) => !o);
             }}
           />
           <ActionButton
@@ -429,16 +501,6 @@ export default function VerseActionBar({
             }}
           />
           <ActionButton
-            icon={Highlighter}
-            label={t('settings.verseBar.highlight', 'Surligner')}
-            active={paletteOpen || commonColor != null}
-            onClick={() => {
-              setTagOpen(false);
-              setNoteOpen(false);
-              setPaletteOpen((o) => !o);
-            }}
-          />
-          <ActionButton
             icon={ArrowLeftRight}
             label={t('settings.verseBar.compare', 'Comparer')}
             onClick={() =>
@@ -451,6 +513,8 @@ export default function VerseActionBar({
             icon={Heart}
             label={t('settings.verseBar.favorite', 'Favori')}
             active={isFavorite}
+            pressed={isFavorite}
+            disabled={favLoading}
             onClick={() => void toggleFavoriteAction()}
           />
         </div>
@@ -465,46 +529,48 @@ export default function VerseActionBar({
             <span className="verse-bar-palette-label">
               {t('bible.highlightColor', 'Couleur du surlignage')}
             </span>
-            <div className="verse-bar-swatches">
-              {HIGHLIGHT_COLOR_IDS.map((color) => {
-                const applied = commonColor === color;
-                const name = t(`bible.highlightColors.${color}`, color);
-                return (
-                  <button
-                    key={color}
-                    type="button"
-                    onClick={() => applyColor(color)}
-                    aria-label={
-                      applied
-                        ? `${name} — ${t('bible.highlightRemove', 'retirer')}`
-                        : name
-                    }
-                    aria-pressed={applied}
-                    title={name}
-                    className={cn(
-                      'hl-swatch',
-                      `hl-${color}`,
-                      applied && 'is-applied',
-                    )}
-                    data-hl={color}
-                  >
-                    {applied && <DuoIcon icon={Check} size={16} />}
-                  </button>
-                );
-              })}
+            <div className="verse-bar-palette-controls">
+              <div className="verse-bar-swatches">
+                {HIGHLIGHT_COLOR_IDS.map((color) => {
+                  const applied = commonColor === color;
+                  const name = t(`bible.highlightColors.${color}`, color);
+                  return (
+                    <button
+                      key={color}
+                      type="button"
+                      onClick={() => applyColor(color)}
+                      aria-label={
+                        applied
+                          ? `${name} — ${t('bible.highlightRemove', 'retirer')}`
+                          : name
+                      }
+                      aria-pressed={applied}
+                      title={name}
+                      className={cn(
+                        'hl-swatch',
+                        `hl-${color}`,
+                        applied && 'is-applied',
+                      )}
+                      data-hl={color}
+                    >
+                      {applied && <DuoIcon icon={Check} size={16} />}
+                    </button>
+                  );
+                })}
+              </div>
+              {commonColor != null && (
+                <button
+                  type="button"
+                  className="verse-bar-clear"
+                  onClick={() => {
+                    clearMarks(verseKeys);
+                    setPaletteOpen(false);
+                  }}
+                >
+                  {t('bible.highlightClear', 'Retirer')}
+                </button>
+              )}
             </div>
-            {commonColor != null && (
-              <button
-                type="button"
-                className="verse-bar-clear"
-                onClick={() => {
-                  clearMarks(verseKeys);
-                  setPaletteOpen(false);
-                }}
-              >
-                {t('bible.highlightClear', 'Retirer')}
-              </button>
-            )}
           </div>
         )}
 

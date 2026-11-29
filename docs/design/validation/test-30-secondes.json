@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-11-29T20:23:02.432Z",
+  "verifiedAt": "2026-11-29T21:53:13.325Z",
   "cpuThrottleRate": 4,
   "pass": true,
   "failureCount": 0,
@@ -7,7 +7,7 @@
   "criteria": {
     "c1_calmImmediateOpen": {
       "pass": true,
-      "homeReadyMs": 3628,
+      "homeReadyMs": 3733,
       "blockingDialogs": 0,
       "pageErrors": 0
     },

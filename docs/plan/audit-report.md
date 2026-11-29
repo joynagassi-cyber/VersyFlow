@@ -1,7 +1,7 @@
 # Rapport d’audit — plan « Interface web + thèmes »
 
 Généré par `node scripts/audit-plan.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-11-29 20:25 (UTC).
+Exécuté le 2026-11-29 21:50 (UTC).
 
 **Bilan : 18 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiable(s).**
 
