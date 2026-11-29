@@ -39,12 +39,13 @@ import { GRADIENTS } from '@/theme/gradients';
 import { DEFAULT_PRESET, PRESET_CATALOG } from '@/theme/preset-catalog';
 import { FIXED_ACCENTS } from '@/theme/fixed-accents';
 import {
-  APPEARANCE_UI_FONTS,
   APPEARANCE_READING_FONTS,
+  READING_SIZE_STEPS,
   findBibleFont,
-  findUiFont,
+  findNearestSizeStep,
   loadBibleFont,
 } from '@/theme/theme-fonts';
+import { hapticSelection } from '@/lib/haptics';
 import {
   themeLandscapeUrl,
   themePortraitUrl,
@@ -67,14 +68,10 @@ const BACKGROUND_GRADIENTS = GRADIENTS.filter(
     !['sunny-morning', 'malibu-beach', 'true-sunset'].includes(gradient.id),
 );
 
-const FONT_SIZE_MIN = 14;
-const FONT_SIZE_MAX = 22;
-const LINE_HEIGHT_MIN = 1.2;
-const LINE_HEIGHT_MAX = 2.2;
 const LETTER_SPACING_MIN = -0.02;
 const LETTER_SPACING_MAX = 0.12;
-const LINE_LENGTH_MIN = 28;
-const LINE_LENGTH_MAX = 80;
+const LINE_LENGTH_MIN = 45;
+const LINE_LENGTH_MAX = 75;
 
 function Section({
   title,
@@ -192,8 +189,6 @@ export default function AppearanceScreen() {
   const gradientId = useAppearanceStore((s) => s.gradientId);
   const setGradient = useAppearanceStore((s) => s.setGradient);
   const setBackgroundType = useAppearanceStore((s) => s.setBackgroundType);
-  const uiFontId = useAppearanceStore((s) => s.uiFontId);
-  const setUiFontId = useAppearanceStore((s) => s.setUiFontId);
   const appIconId = useAppearanceStore((s) => s.appIconId);
   const setAppIconId = useAppearanceStore((s) => s.setAppIconId);
   const selectedIcon = findAppIcon(appIconId);
@@ -204,10 +199,17 @@ export default function AppearanceScreen() {
   const focusMode = useAppearanceStore((s) => s.focusMode);
   const reducedTransparency = useAppearanceStore((s) => s.reducedTransparency);
   const highContrast = useAppearanceStore((s) => s.highContrast);
+  const motionLevel = useAppearanceStore((s) => s.motionLevel);
+  const sessionMotionDegraded = useAppearanceStore(
+    (s) => s.sessionMotionDegraded,
+  );
+  const hapticsEnabled = useAppearanceStore((s) => s.hapticsEnabled);
   const setReducedTransparency = useAppearanceStore(
     (s) => s.setReducedTransparency,
   );
   const setHighContrast = useAppearanceStore((s) => s.setHighContrast);
+  const setMotionLevel = useAppearanceStore((s) => s.setMotionLevel);
+  const setHapticsEnabled = useAppearanceStore((s) => s.setHapticsEnabled);
   const bibleVerseLayout = useAppearanceStore((s) => s.bibleVerseLayout);
   const bibleContinuous = useAppearanceStore((s) => s.bibleContinuous);
   const setBibleVerseLayout = useAppearanceStore((s) => s.setBibleVerseLayout);
@@ -229,6 +231,7 @@ export default function AppearanceScreen() {
   );
   const setBibleLineLength = useAppearanceStore((s) => s.setBibleLineLength);
   const resetTextSettings = useAppearanceStore((s) => s.resetTextSettings);
+  const activeSizeStep = findNearestSizeStep(bibleFontSize);
   const [fontLoadFailed, setFontLoadFailed] = useState(false);
   // Les polices arrivent après le premier rendu : sans état « en cours », les
   // aperçus s'affichaient d'abord en police de secours puis sautaient à la
@@ -239,9 +242,7 @@ export default function AppearanceScreen() {
     let active = true;
     setFontLoading(true);
     void Promise.allSettled(
-      [...APPEARANCE_READING_FONTS, ...APPEARANCE_UI_FONTS].map((font) =>
-        loadBibleFont(font.id),
-      ),
+      APPEARANCE_READING_FONTS.map((font) => loadBibleFont(font.id)),
     ).then((results) => {
       if (!active) return;
       setFontLoadFailed(results.some((result) => result.status === 'rejected'));
@@ -888,7 +889,10 @@ export default function AppearanceScreen() {
                               <button
                                 key={icon.id}
                                 type="button"
-                                onClick={() => setAppIconId(icon.id)}
+                                onClick={() => {
+                                  hapticSelection();
+                                  setAppIconId(icon.id);
+                                }}
                                 aria-pressed={active}
                                 aria-label={icon.name}
                                 title={icon.name}
@@ -969,7 +973,7 @@ export default function AppearanceScreen() {
             {tab === 'text' && (
               <>
                 <Section
-                  title={t('settings.uiFont', "Police de l'interface")}
+                  title={t('settings.reading', 'Lecture')}
                   action={
                     <button
                       type="button"
@@ -983,74 +987,6 @@ export default function AppearanceScreen() {
                     </button>
                   }
                 >
-                  <p className="appearance-hint">
-                    {t(
-                      'appearanceEditor.uiFontHint',
-                      'Choisissez la police des éléments de l’interface.',
-                    )}
-                  </p>
-                  {!APPEARANCE_UI_FONTS.some(
-                    (font) => font.id === uiFontId,
-                  ) && (
-                    <p className="appearance-font-legacy">
-                      {t(
-                        'appearanceEditor.currentFont',
-                        'Police actuelle : {{font}}',
-                        { font: findUiFont(uiFontId).label },
-                      )}
-                    </p>
-                  )}
-                  <div
-                    className="appearance-font-grid"
-                    role="group"
-                    aria-label={t('settings.uiFont', "Police de l'interface")}
-                  >
-                    {APPEARANCE_UI_FONTS.map((font) => (
-                      <button
-                        type="button"
-                        key={font.id}
-                        onClick={() => setUiFontId(font.id)}
-                        aria-pressed={uiFontId === font.id}
-                        className="appearance-choice appearance-font-card"
-                        aria-label={
-                          font.id === 'system'
-                            ? t('appearanceEditor.themeFont', 'Police du thème')
-                            : font.label
-                        }
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="appearance-font-sample"
-                          style={{
-                            fontFamily:
-                              font.family ||
-                              'var(--theme-font-sans, var(--font-sans))',
-                          }}
-                        >
-                          <strong>Ag</strong>
-                          <span>
-                            {t(
-                              'appearanceEditor.psalmText',
-                              'L’Éternel est mon berger : je ne manquerai de rien.',
-                            )}
-                          </span>
-                        </span>
-                        <span className="appearance-font-name">
-                          {font.id === 'system'
-                            ? t('appearanceEditor.themeFont', 'Police du thème')
-                            : font.label}
-                        </span>
-                        <span className="appearance-font-caption">
-                          {t(
-                            'appearanceEditor.psalmRef',
-                            'Psaume 23:1 · Louis Segond',
-                          )}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </Section>
-                <Section title={t('settings.reading', 'Lecture')}>
                   <div className="reading-preferences">
                     <fieldset>
                       <legend>
@@ -1059,15 +995,31 @@ export default function AppearanceScreen() {
                       <div className="reading-preferences-options">
                         <button
                           type="button"
+                          aria-pressed={bibleVerseLayout === 'auto'}
+                          onClick={() => {
+                            hapticSelection();
+                            setBibleVerseLayout('auto');
+                          }}
+                        >
+                          {t('bible.verseAuto', 'Automatique')}
+                        </button>
+                        <button
+                          type="button"
                           aria-pressed={bibleVerseLayout === 'flow'}
-                          onClick={() => setBibleVerseLayout('flow')}
+                          onClick={() => {
+                            hapticSelection();
+                            setBibleVerseLayout('flow');
+                          }}
                         >
                           {t('bible.verseFlow', 'Texte ensemble')}
                         </button>
                         <button
                           type="button"
                           aria-pressed={bibleVerseLayout === 'blocks'}
-                          onClick={() => setBibleVerseLayout('blocks')}
+                          onClick={() => {
+                            hapticSelection();
+                            setBibleVerseLayout('blocks');
+                          }}
                         >
                           {t('bible.verseBlocks', 'Versets en blocs')}
                         </button>
@@ -1080,20 +1032,36 @@ export default function AppearanceScreen() {
                       <div className="reading-preferences-options">
                         <button
                           type="button"
-                          aria-pressed={bibleContinuous}
-                          onClick={() => setBibleContinuous(true)}
-                        >
-                          {t('bible.continuousMode', 'Lecture continue')}
-                        </button>
-                        <button
-                          type="button"
                           aria-pressed={!bibleContinuous}
-                          onClick={() => setBibleContinuous(false)}
+                          onClick={() => {
+                            hapticSelection();
+                            setBibleContinuous(false);
+                          }}
                         >
                           {t('bible.chapterMode', 'Chapitre par chapitre')}
                         </button>
+                        <button
+                          type="button"
+                          aria-pressed={bibleContinuous}
+                          onClick={() => {
+                            hapticSelection();
+                            setBibleContinuous(true);
+                          }}
+                        >
+                          {t('bible.continuousMode', 'Lecture continue')}
+                        </button>
                       </div>
                     </fieldset>
+                  </div>
+                  <div className="my-3 flex items-center justify-between gap-3">
+                    <span className="text-sm text-text-primary">
+                      {t('settings.verseNumbers', 'Numéros de versets')}
+                    </span>
+                    <Toggle
+                      label={t('settings.verseNumbers', 'Numéros de versets')}
+                      on={showVerseNumbers}
+                      onChange={toggleVerseNumbers}
+                    />
                   </div>
                   <p className="appearance-hint">
                     {t(
@@ -1133,66 +1101,89 @@ export default function AppearanceScreen() {
                     role="group"
                     aria-label={t('settings.reading', 'Lecture')}
                   >
-                    {APPEARANCE_READING_FONTS.map((font) => (
-                      <button
-                        type="button"
-                        key={font.id}
-                        onClick={() => setBibleFontFamily(font.id)}
-                        aria-pressed={bibleFontFamily === font.id}
-                        className="appearance-choice appearance-font-card"
-                        aria-label={font.label}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="appearance-font-sample"
-                          style={{ fontFamily: font.family }}
+                    {APPEARANCE_READING_FONTS.map((font) => {
+                      const personalityTitle = font.personalityKey
+                        ? t(font.personalityKey, font.personality ?? font.label)
+                        : (font.personality ?? font.label);
+                      const subtitleText = font.subtitleKey
+                        ? t(font.subtitleKey, font.subtitle ?? font.label)
+                        : (font.subtitle ?? font.label);
+                      return (
+                        <button
+                          type="button"
+                          key={font.id}
+                          onClick={() => {
+                            hapticSelection();
+                            setBibleFontFamily(font.id);
+                          }}
+                          aria-pressed={bibleFontFamily === font.id}
+                          className="appearance-choice appearance-font-card"
+                          aria-label={`${personalityTitle} — ${font.label}`}
                         >
-                          <strong>Ag</strong>
-                          <span>
-                            {t(
-                              'appearanceEditor.psalmText',
-                              'L’Éternel est mon berger : je ne manquerai de rien.',
-                            )}
+                          <span
+                            aria-hidden="true"
+                            className="appearance-font-sample"
+                            style={{ fontFamily: font.family }}
+                          >
+                            <strong>Ag</strong>
+                            <span>
+                              {t(
+                                'appearanceEditor.psalmText',
+                                'L’Éternel est mon berger\u00A0: je ne manquerai de rien.',
+                              )}
+                            </span>
                           </span>
-                        </span>
-                        <span className="appearance-font-name">
-                          {font.label}
-                        </span>
-                        <span className="appearance-font-caption">
-                          {t(
-                            'appearanceEditor.psalmRef',
-                            'Psaume 23:1 · Louis Segond',
-                          )}
-                        </span>
-                      </button>
-                    ))}
+                          <span className="appearance-font-name">
+                            {personalityTitle}
+                          </span>
+                          <span className="appearance-font-caption">
+                            {subtitleText}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                   <div className="appearance-reading-controls">
+                    <fieldset className="mb-3">
+                      <legend className="mb-2 text-xs font-medium text-text-muted">
+                        {t('settings.reading.size', 'Taille')} ·{' '}
+                        {t(activeSizeStep.labelKey, activeSizeStep.defaultLabel)}
+                      </legend>
+                      <div
+                        className="reading-preferences-options"
+                        role="group"
+                        aria-label={t('settings.reading.size', 'Taille')}
+                      >
+                        {READING_SIZE_STEPS.map((step) => (
+                          <button
+                            key={step.id}
+                            type="button"
+                            aria-pressed={activeSizeStep.id === step.id}
+                            onClick={() => {
+                              hapticSelection();
+                              setBibleFontSize(step.sizePx);
+                              setBibleLineHeight(step.lineHeight);
+                            }}
+                          >
+                            {t(step.labelKey, step.defaultLabel)}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
                     <SliderRow
-                      label={t('settings.reading.size', 'Taille')}
-                      value={bibleFontSize}
-                      display={`${bibleFontSize} px`}
-                      min={FONT_SIZE_MIN}
-                      max={FONT_SIZE_MAX}
+                      label={t(
+                        'settings.reading.lineLength',
+                        'Largeur de colonne',
+                      )}
+                      value={Math.min(
+                        LINE_LENGTH_MAX,
+                        Math.max(LINE_LENGTH_MIN, bibleLineLength),
+                      )}
+                      display={`${Math.min(LINE_LENGTH_MAX, Math.max(LINE_LENGTH_MIN, bibleLineLength))} ch`}
+                      min={LINE_LENGTH_MIN}
+                      max={LINE_LENGTH_MAX}
                       step={1}
-                      onChange={setBibleFontSize}
-                    />
-                    {bibleFontSize > FONT_SIZE_MAX && (
-                      <p className="appearance-font-legacy">
-                        {t(
-                          'appearanceEditor.legacySize',
-                          'Votre taille enregistrée est conservée ; le curseur propose 14 à 22 px.',
-                        )}
-                      </p>
-                    )}
-                    <SliderRow
-                      label={t('settings.reading.lineHeight', 'Interlignage')}
-                      value={bibleLineHeight}
-                      display={bibleLineHeight.toFixed(2)}
-                      min={LINE_HEIGHT_MIN}
-                      max={LINE_HEIGHT_MAX}
-                      step={0.05}
-                      onChange={setBibleLineHeight}
+                      onChange={setBibleLineLength}
                     />
                     <SliderRow
                       label={t(
@@ -1206,39 +1197,27 @@ export default function AppearanceScreen() {
                       step={0.005}
                       onChange={setBibleLetterSpacing}
                     />
-                    <SliderRow
-                      label={t(
-                        'settings.reading.lineLength',
-                        'Largeur de colonne',
-                      )}
-                      value={bibleLineLength}
-                      display={`${bibleLineLength} em`}
-                      min={LINE_LENGTH_MIN}
-                      max={LINE_LENGTH_MAX}
-                      step={1}
-                      onChange={setBibleLineLength}
-                    />
                   </div>
                   <div className="appearance-reading-preview">
                     <span className="appearance-font-caption">
                       {t('appearanceEditor.liveReading', 'Aperçu de lecture')} ·{' '}
                       {t(
                         'appearanceEditor.psalmRef',
-                        'Psaume 23:1 · Louis Segond',
+                        'Psaume\u00A023:1 · Louis Segond',
                       )}
                     </span>
                     <p
                       style={{
                         fontFamily: findBibleFont(bibleFontFamily).family,
-                        fontSize: `${bibleFontSize}px`,
+                        fontSize: `${Number((bibleFontSize / 16).toFixed(4))}rem`,
                         lineHeight: bibleLineHeight,
                         letterSpacing: `${bibleLetterSpacing}em`,
-                        maxWidth: `${bibleLineLength}em`,
+                        maxWidth: `${bibleLineLength}ch`,
                       }}
                     >
                       {t(
                         'appearanceEditor.psalmText',
-                        'L’Éternel est mon berger : je ne manquerai de rien.',
+                        'L’Éternel est mon berger\u00A0: je ne manquerai de rien.',
                       )}
                     </p>
                   </div>
@@ -1308,6 +1287,73 @@ export default function AppearanceScreen() {
                       label={t('settings.highContrast', 'Contraste élevé')}
                       on={highContrast}
                       onChange={() => setHighContrast(!highContrast)}
+                    />
+                  </div>
+
+                  <div className="py-2">
+                    <fieldset>
+                      <legend className="mb-2 text-sm font-medium text-text-primary">
+                        {t('settings.motionLevel', 'Animations et mouvement')}
+                      </legend>
+                      <div className="reading-preferences-options">
+                        {(
+                          [
+                            {
+                              id: 'system',
+                              label: t('settings.motionSystem', 'Système'),
+                            },
+                            {
+                              id: 'full',
+                              label: t('settings.motionFull', 'Complet'),
+                            },
+                            {
+                              id: 'reduced',
+                              label: t('settings.motionReduced', 'Réduit'),
+                            },
+                            {
+                              id: 'none',
+                              label: t('settings.motionNone', 'Aucun'),
+                            },
+                          ] as const
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            aria-pressed={motionLevel === opt.id}
+                            onClick={() => {
+                              hapticSelection();
+                              setMotionLevel(opt.id);
+                            }}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                      {sessionMotionDegraded && (
+                        <p className="mt-1.5 text-xs text-text-muted">
+                          {t(
+                            'settings.motionDegradedNotice',
+                            'Mouvement allégé pour cette session afin de préserver la fluidité.',
+                          )}
+                        </p>
+                      )}
+                    </fieldset>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <span className="flex-1 text-sm font-medium text-text-primary">
+                      {t('settings.haptics', 'Retour haptique')}
+                      <span className="mt-0.5 block text-xs font-normal text-text-muted">
+                        {t(
+                          'settings.hapticsHint',
+                          'Vibrations discrètes lors d’un choix ou d’un verset retenu.',
+                        )}
+                      </span>
+                    </span>
+                    <Toggle
+                      label={t('settings.haptics', 'Retour haptique')}
+                      on={hapticsEnabled}
+                      onChange={() => setHapticsEnabled(!hapticsEnabled)}
                     />
                   </div>
                 </div>

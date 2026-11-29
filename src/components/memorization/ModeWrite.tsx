@@ -35,6 +35,7 @@ import { getComparisonEngine } from '@/services/recall-comparison-service';
 import type { WrittenRecallResult } from '@/domains/memorization/comparison-engine';
 import { Rating as FsrsRating } from '@/services/review-rating-service';
 import { RatingBar } from '@/components/ui/RatingBar';
+import { hapticSuccess, hapticTap } from '@/lib/haptics';
 
 export interface ModeWriteProps {
   text: string;
@@ -88,16 +89,31 @@ export function ModeWrite({
 
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  const [validatedPeak, setValidatedPeak] = useState(false);
   const handleRate = async (value: number | string) => {
     if (saving) return;
     setSaving(true); setSaveError(false);
-    try { await onRate(value as FsrsRating); } catch { setSaveError(true); } finally { setSaving(false); }
+    try {
+      await onRate(value as FsrsRating);
+      if (Number(value) >= Number(FsrsRating.GOOD)) {
+        hapticSuccess();
+        setValidatedPeak(true);
+      } else {
+        hapticTap();
+      }
+    } catch { setSaveError(true); } finally { setSaving(false); }
   };
 
   const originalWords = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
 
   return (
-    <div className="space-y-3">
+    <div
+      data-validated-peak={validatedPeak ? 'true' : undefined}
+      className={cn(
+        'space-y-3 rounded-2xl py-4 transition-shadow duration-[var(--dur-standard,331ms)]',
+        validatedPeak && 'px-4 ring-1 ring-primary/50',
+      )}
+    >
       {/* Aucune référence affichée ici : elle se retrouve de mémoire dans la
           case du bas, sinon la question contient sa réponse. */}
 
@@ -135,7 +151,7 @@ export function ModeWrite({
             visible et le nom accessible : une seule source à maintenir. */}
         <label className="mem-reference-box" htmlFor="mem-write-reference">
           <span className="mem-label">
-            {t('workspace.referenceFromMemory', 'LA RÉFÉRENCE, DE MÉMOIRE')}
+            {t('workspace.referenceFromMemory', 'La référence, de mémoire')}
           </span>
           <input
             id="mem-write-reference"

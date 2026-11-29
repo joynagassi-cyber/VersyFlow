@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
+import { AppIcon } from '@/components/brand/AppIcon';
 import {
   Cancel01Icon,
   Home01Icon,
@@ -167,13 +168,16 @@ export function HamburgerMenu() {
           className="fixed inset-y-2 start-2 z-50 flex w-[calc(100vw-24px)] max-w-sm flex-col overflow-hidden rounded-3xl border border-border bg-surface text-text-primary shadow-xl outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
         >
           <header className="flex shrink-0 items-center justify-between gap-3 px-5 pb-3 pt-4">
-            <div>
-              <Dialog.Title className="!font-sans !text-lg font-semibold tracking-tight">
-                VersyFlow
-              </Dialog.Title>
-              <Dialog.Description className="mt-0.5 text-xs text-text-secondary">
-                {t('drawer.subtitle')}
-              </Dialog.Description>
+            <div className="flex items-center gap-3">
+              <AppIcon size={32} rounded alt="" className="shrink-0 shadow-sm" />
+              <div>
+                <Dialog.Title className="!font-sans !text-lg font-semibold tracking-tight">
+                  VersyFlow
+                </Dialog.Title>
+                <Dialog.Description className="mt-0.5 text-xs text-text-secondary">
+                  {t('drawer.subtitle')}
+                </Dialog.Description>
+              </div>
             </div>
             <button
               onClick={closeMenu}

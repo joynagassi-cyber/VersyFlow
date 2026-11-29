@@ -16,7 +16,8 @@ const storage = new MmkvStorage();
 const STORAGE_KEY = 'versyflow:appearance:settings';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
-export type BibleVerseLayout = 'flow' | 'blocks';
+export type BibleVerseLayout = 'auto' | 'flow' | 'blocks';
+export type MotionLevel = 'system' | 'full' | 'reduced' | 'none';
 
 export type GlassSettings = {
   bgBlur: number;
@@ -99,6 +100,12 @@ export interface AppearanceState {
   reducedTransparency: boolean;
   /** Accessibilité : contours renforcés et fond décoratif atténué. */
   highContrast: boolean;
+  /** Niveau de mouvement (Dossier Premium D10 : system / full / reduced / none). */
+  motionLevel: MotionLevel;
+  /** Bascule automatique à sens unique dans la session si chute de framerate (D10). */
+  sessionMotionDegraded: boolean;
+  /** Retours haptiques sémantiques (Dossier Premium D12). */
+  hapticsEnabled: boolean;
   reminderTime: string;
   /** Reading (Bible) typography settings — applied live via theme-fonts.ts. */
   bibleVerseLayout: BibleVerseLayout;
@@ -126,6 +133,9 @@ export interface AppearanceState {
   setFocusMode: (enabled: boolean) => void;
   setReducedTransparency: (enabled: boolean) => void;
   setHighContrast: (enabled: boolean) => void;
+  setMotionLevel: (level: MotionLevel) => void;
+  degradeMotionForSession: () => void;
+  setHapticsEnabled: (enabled: boolean) => void;
   setReminderTime: (time: string) => void;
   setBibleVerseLayout: (layout: BibleVerseLayout) => void;
   setBibleContinuous: (continuous: boolean) => void;
@@ -159,6 +169,9 @@ const DEFAULTS: Pick<
   | 'focusMode'
   | 'reducedTransparency'
   | 'highContrast'
+  | 'motionLevel'
+  | 'sessionMotionDegraded'
+  | 'hapticsEnabled'
   | 'reminderTime'
   | 'bibleVerseLayout'
   | 'bibleContinuous'
@@ -187,14 +200,17 @@ const DEFAULTS: Pick<
   focusMode: false,
   reducedTransparency: false,
   highContrast: false,
+  motionLevel: 'system',
+  sessionMotionDegraded: false,
+  hapticsEnabled: true,
   reminderTime: '09:00',
-  bibleVerseLayout: 'flow',
-  bibleContinuous: true,
+  bibleVerseLayout: 'auto',
+  bibleContinuous: false,
   bibleFontFamily: 'source-serif-4',
   bibleFontSize: 19,
   bibleLineHeight: 1.75,
   bibleLetterSpacing: 0.01,
-  bibleLineLength: 42,
+  bibleLineLength: 62,
 };
 
 export const useAppearanceStore = create<AppearanceState>(() => ({
@@ -332,6 +348,21 @@ export const useAppearanceStore = create<AppearanceState>(() => ({
     void appearanceStorePersist.save();
   },
 
+  setMotionLevel(level: MotionLevel) {
+    // Choisir explicitement un niveau réarme le garde-fou de session (D10 : réversible).
+    useAppearanceStore.setState({ motionLevel: level, sessionMotionDegraded: false });
+    void appearanceStorePersist.save();
+  },
+
+  degradeMotionForSession() {
+    useAppearanceStore.setState({ sessionMotionDegraded: true });
+  },
+
+  setHapticsEnabled(enabled: boolean) {
+    useAppearanceStore.setState({ hapticsEnabled: enabled });
+    void appearanceStorePersist.save();
+  },
+
   setReminderTime(time: string) {
     useAppearanceStore.setState({ reminderTime: time });
     void appearanceStorePersist.save();
@@ -417,6 +448,8 @@ const PERSISTED_KEYS: (keyof AppearanceState)[] = [
   'focusMode',
   'reducedTransparency',
   'highContrast',
+  'motionLevel',
+  'hapticsEnabled',
   'reminderTime',
   'bibleVerseLayout',
   'bibleContinuous',
@@ -439,11 +472,26 @@ export const appearanceStorePersist = {
         if (v !== undefined) (patch as Record<string, unknown>)[k] = v;
       }
       patch.bibleVerseLayout =
-        parsed.bibleVerseLayout === 'blocks' ? 'blocks' : 'flow';
+        parsed.bibleVerseLayout === 'blocks' ||
+        parsed.bibleVerseLayout === 'flow' ||
+        parsed.bibleVerseLayout === 'auto'
+          ? parsed.bibleVerseLayout
+          : 'auto';
       patch.bibleContinuous =
         typeof parsed.bibleContinuous === 'boolean'
           ? parsed.bibleContinuous
-          : true;
+          : false;
+      if (
+        parsed.motionLevel === 'system' ||
+        parsed.motionLevel === 'full' ||
+        parsed.motionLevel === 'reduced' ||
+        parsed.motionLevel === 'none'
+      ) {
+        patch.motionLevel = parsed.motionLevel;
+      }
+      if (typeof parsed.hapticsEnabled === 'boolean') {
+        patch.hapticsEnabled = parsed.hapticsEnabled;
+      }
       patch.glassSettings = normalizeGlassSettings(parsed.glassSettings);
       const validPresets = ['net', 'equilibre', 'doux', 'opaque', 'custom'];
       const storedPreset = parsed.glassPreset;
@@ -493,6 +541,8 @@ export const appearanceStorePersist = {
       focusMode: s.focusMode,
       reducedTransparency: s.reducedTransparency,
       highContrast: s.highContrast,
+      motionLevel: s.motionLevel,
+      hapticsEnabled: s.hapticsEnabled,
       reminderTime: s.reminderTime,
       bibleVerseLayout: s.bibleVerseLayout,
       bibleContinuous: s.bibleContinuous,

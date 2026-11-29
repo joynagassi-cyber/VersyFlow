@@ -50,7 +50,11 @@
     "i18n:audit": "node scripts/design/audit-locale-resources.cjs",
     "i18n:audit-residue": "node scripts/i18n/audit-language-residue.cjs",
     "i18n:check-generated": "node scripts/i18n/build-script-fonts.cjs --check && node scripts/i18n/build-calendar-data.cjs --check",
-    "i18n:release-check": "node scripts/i18n/check-world-release.cjs"
+    "i18n:release-check": "node scripts/i18n/check-world-release.cjs",
+    "icons:sync": "node scripts/icons/sync-native-app-icons.mjs",
+    "icons:check": "node scripts/icons/sync-native-app-icons.mjs --check",
+    "icons:verify": "node scripts/design/verify-app-icon-e2e.cjs",
+    "premium:test-30s": "node scripts/design/test-30-secondes.cjs"
   },
   "dependencies": {
     "@capacitor-community/sqlite": "^8.1.1",
@@ -64,6 +68,7 @@
     "@capacitor/network": "^8.0.1",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.3",
+    "@fontsource-variable/literata": "^5.3.0",
     "@fontsource/bitter": "^5.3.0",
     "@fontsource/crimson-pro": "^5.3.0",
     "@fontsource/eb-garamond": "^5.3.0",
@@ -123,6 +128,7 @@
     "tailwind-merge": "2.6.0",
     "tailwindcss": "3.4.17",
     "ts-fsrs": "^5.4.2",
+    "vaul": "1.1.2",
     "zod": "^3.22.0",
     "zustand": "^5.0.0"
   },

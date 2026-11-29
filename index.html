@@ -24,7 +24,28 @@
     </script>
 
     <link rel="icon" type="image/png" href="/icons/app-icons/01-rose-origine.png" />
+    <link rel="shortcut icon" type="image/png" href="/icons/app-icons/01-rose-origine.png" />
     <link rel="apple-touch-icon" href="/icons/app-icons/01-rose-origine.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Pré-hydratation synchrone de l'icône d'onglet / écran d'accueil dès le premier paint.
+      (function () {
+        try {
+          var raw =
+            localStorage.getItem('versyflow:mock-scope:v1:versyflow:appearance:settings') ||
+            localStorage.getItem('versyflow:appearance:settings') ||
+            '{}';
+          var parsed = JSON.parse(raw);
+          var iconId = typeof parsed.appIconId === 'string' && /^[0-9]{2}-[a-z0-9-]+$/.test(parsed.appIconId)
+            ? parsed.appIconId
+            : '01-rose-origine';
+          document.documentElement.dataset.appIcon = iconId;
+          var href = '/icons/app-icons/' + iconId + '.png';
+          var links = document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']");
+          for (var i = 0; i < links.length; i++) links[i].setAttribute('href', href);
+        } catch (_) {}
+      })();
+    </script>
     <!-- Le zoom n'est PAS désactivé : une personne qui lit un verset à 200 %
          doit pouvoir agrandir le texte (playbook C02/H05). `viewport-fit=cover`
          reste pour les encoches. -->

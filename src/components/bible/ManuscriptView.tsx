@@ -16,6 +16,7 @@ import {
 } from '@/store/highlight-store';
 import VerseSemanticTags from '@/components/semantic/VerseSemanticTags';
 import { useAppearanceStore } from '@/store/appearance-store';
+import { resolveVerseLayout } from '@/theme/theme-fonts';
 
 interface ManuscriptViewProps {
   bookId: string;
@@ -55,7 +56,8 @@ export function ManuscriptView({
   showBookTitle = true,
 }: ManuscriptViewProps) {
   const { t } = useTranslation();
-  const verseLayout = useAppearanceStore((s) => s.bibleVerseLayout);
+  const verseLayoutPref = useAppearanceStore((s) => s.bibleVerseLayout);
+  const verseLayout = resolveVerseLayout(verseLayoutPref, bookId);
   const showVerseNumbers = useAppearanceStore((s) => s.showVerseNumbers);
   const textFontStyle = useScriptTextFonts(
     verses.map(verse => verse.text).join(' '),
@@ -154,12 +156,15 @@ export function ManuscriptView({
                 {verse.text ? (
                   <>
                     {showVerseNumbers && (
-                      <sup
-                        className="verse-flow-number !font-sans !font-normal !text-text-secondary"
-                        aria-hidden="true"
-                      >
-                        {verse.number}
-                      </sup>
+                      <>
+                        <sup
+                          className="verse-flow-number !font-sans !font-normal !text-text-secondary"
+                          aria-hidden="true"
+                        >
+                          {verse.number}
+                        </sup>
+                        {'\u00A0'}
+                      </>
                     )}
                     <span className="verse-highlight-text">{verse.text}</span>
                   </>

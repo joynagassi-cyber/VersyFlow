@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { RatingBar } from '@/components/ui/RatingBar';
 import { Rating as FsrsRating } from '@/services/review-rating-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
+import { hapticSuccess, hapticTap } from '@/lib/haptics';
+import { cn } from '@/lib/utils';
 
 export interface ModeCardsProps {
   text: string;
@@ -33,6 +35,7 @@ function RecallCard({
   const [flipped, setFlipped] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [validatedPeak, setValidatedPeak] = useState(false);
   const [failed, setFailed] = useState(false);
   const lock = useRef(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -54,7 +57,15 @@ function RecallCard({
     try {
       await onRate(value as FsrsRating);
       setSaved(true);
-      onRecommendNext?.(Number(value) >= Number(FsrsRating.GOOD) ? 1 : 0);
+      const isValidated = Number(value) >= Number(FsrsRating.GOOD);
+      if (isValidated) {
+        hapticSuccess();
+        setValidatedPeak(true);
+      } else {
+        // §7.1 : Oubli (« À revoir ») -> impact léger unique, jamais punitif
+        hapticTap();
+      }
+      onRecommendNext?.(isValidated ? 1 : 0);
     } catch {
       setFailed(true);
     } finally {
@@ -63,7 +74,13 @@ function RecallCard({
     }
   };
   return (
-    <section className="space-y-6 py-8">
+    <section
+      data-validated-peak={validatedPeak ? 'true' : undefined}
+      className={cn(
+        'space-y-6 rounded-2xl py-4 transition-shadow duration-[var(--dur-standard,331ms)]',
+        validatedPeak && 'px-4 ring-1 ring-primary/50',
+      )}
+    >
       <h2 className="font-serif text-2xl text-text-primary">
         {t('rehearsal.cardsTitle')}
       </h2>

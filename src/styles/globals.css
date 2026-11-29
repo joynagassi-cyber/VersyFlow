@@ -243,13 +243,16 @@ ion-content::part(background) {
    * The column width (max-width) is the user-tunable `--reading-line-length`.
    */
   .verse-flow {
-    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', Georgia, serif);
-    font-size: var(--reading-font-size, 19px);
-    line-height: var(--reading-line-height, 1.75);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', 'Noto Serif', Georgia, serif);
+    font-size: var(--reading-font-size, 1.1875rem);
+    line-height: var(--reading-line-height, 1.68);
     letter-spacing: var(--reading-letter-spacing, 0.01em);
-    text-align: justify;
-    hyphens: auto;
-    max-width: var(--reading-line-length, 42em);
+    font-variation-settings: 'opsz' var(--reading-font-opsz, 19);
+    font-synthesis: none;
+    text-align: start;
+    hyphens: none;
+    text-wrap: pretty;
+    max-width: var(--reading-line-length, 62ch);
     margin-inline: auto;
     /* Le numéral de chapitre flotte : sans contexte de formatage il
        déborderait sur l'en-tête du chapitre suivant. */
@@ -366,8 +369,8 @@ ion-content::part(background) {
     color: var(--color-primary); margin-bottom: 14px;
   }
   .mem-label {
-    display: block; font-size: 12px; font-weight: 800;
-    letter-spacing: 0.14em; text-transform: uppercase;
+    display: block; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--color-text-muted); margin-bottom: 8px;
   }
   .mem-pill {
@@ -2208,10 +2211,74 @@ html[data-app-bg='gradient'] .text-primary { color: var(--acc-text); }
   --motion-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0.6, 0.3, 1);
   --ease-emphasized: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Dossier Premium v0.8 — Annexe A : 4 jetons de mouvement (repli WebView ancienne d'abord) */
+  --dur-tap: 221ms;
+  --dur-standard: 331ms;
+  --dur-panel: 346ms;
+  --dur-reveal: 480ms;
+  --dur-exit-factor: 0.65;
+  --ease-tap: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard-spring: cubic-bezier(0.2, 0, 0, 1);
+  --ease-panel: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Un seul anneau de focus, une seule cible tactile minimale. */
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --tap-min: 40px;
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-tap: linear(0, 0.026, 0.087, 0.167, 0.256, 0.345, 0.43, 0.509, 0.581, 0.644, 0.7, 0.748, 0.789, 0.825, 0.854, 0.879, 0.901, 0.918, 0.933, 0.945, 0.955, 0.963, 0.97, 0.975, 1);
+    --ease-standard-spring: linear(0, 0.025, 0.089, 0.178, 0.279, 0.383, 0.486, 0.582, 0.67, 0.746, 0.812, 0.867, 0.911, 0.947, 0.974, 0.994, 1.009, 1.018, 1.024, 1.027, 1.028, 1.027, 1.025, 1.023, 1);
+    --ease-panel: linear(0, 0.017, 0.06, 0.119, 0.19, 0.265, 0.341, 0.416, 0.488, 0.554, 0.615, 0.671, 0.72, 0.764, 0.802, 0.836, 0.865, 0.89, 0.91, 0.928, 0.943, 0.955, 0.965, 0.973, 1);
+  }
+}
+
+/* Règles typographiques fines D6 (§4.7) + pile explicite alias africains D2 (§4.3) */
+:where(h1, h2, h3) {
+  text-wrap: balance;
+  font-synthesis: none;
+}
+:where(p) {
+  text-wrap: pretty;
+}
+:where(.alias-input, [data-african-latin]) {
+  font-family: var(--reading-font-family, 'Source Serif 4'), 'Noto Serif', system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+/* D4 : virtualisation CSS des chapitres hors écran en lecture continue */
+.continuous-reader[data-continuous='true'] .reading-chapter {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* D8 : View Transitions plafonnées <= 400 ms, verset persistant entre modes */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-group(workspace-verse) {
+  animation-duration: var(--dur-panel, 346ms);
+  animation-timing-function: var(--ease-panel);
+}
+
+/* D10 : Niveaux de mouvement (Complet / Réduit / Aucun) */
+html[data-motion='reduced'] :where(*, *::before, *::after) {
+  animation-duration: 150ms !important;
+  transition-duration: 150ms !important;
+}
+html[data-motion='reduced'] .skeleton::after {
+  animation: none !important;
+}
+html[data-motion='none'] :where(*, *::before, *::after) {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 
 /* 1. Focus clavier — visible, contrasté, identique partout.
@@ -2352,10 +2419,10 @@ html[data-platform='android'] { --tap-min: 48px; }
     background: linear-gradient(
       90deg,
       transparent,
-      color-mix(in srgb, var(--tx, var(--color-text-primary)) 7%, transparent),
+      color-mix(in srgb, var(--tx, var(--color-text-primary)) 8%, transparent),
       transparent
     );
-    animation: skeleton-sweep 1.4s var(--ease-standard) infinite;
+    animation: skeleton-sweep 1.6s var(--ease-standard) 0.7s infinite;
   }
 }
 @keyframes skeleton-sweep {

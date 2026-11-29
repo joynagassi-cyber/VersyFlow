@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { hapticSuccess, hapticTap } from '@/lib/haptics';
 import {
   buildRevealSteps,
   type PracticeVerse,
@@ -46,11 +47,16 @@ function RevealPassage({
     if (revealed >= steps.length) return;
     const next = revealed + 1;
     setRevealed(next);
-    if (next === steps.length) onRecommendNext?.(1);
+    if (next === steps.length) {
+      hapticSuccess();
+      onRecommendNext?.(1);
+    } else {
+      hapticTap();
+    }
   };
   let offset = 0;
   return (
-    <section className="space-y-8 py-8" aria-label={referenceLabel}>
+    <section className="space-y-8 py-4" aria-label={referenceLabel}>
       <div className="space-y-3">
         <h2 className="font-serif text-2xl text-text-primary">
           {t('rehearsal.revealTitle')}

@@ -135,12 +135,12 @@
         },
         {
           "route": "/bible/explorer/joh/3",
-          "cls": 0.0002,
+          "cls": 0,
           "pass": true
         },
         {
           "route": "/tabs/memorization",
-          "cls": 0.0008,
+          "cls": 0.0002,
           "pass": true
         },
         {
@@ -150,7 +150,7 @@
         },
         {
           "route": "/tabs/settings",
-          "cls": 0,
+          "cls": 0.0003,
           "pass": true
         }
       ]

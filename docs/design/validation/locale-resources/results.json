@@ -3,7 +3,7 @@
   "locales": [
     {
       "code": "fr",
-      "keys": 1938,
+      "keys": 1962,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -11,7 +11,7 @@
     },
     {
       "code": "en",
-      "keys": 1921,
+      "keys": 1945,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -19,7 +19,7 @@
     },
     {
       "code": "ar",
-      "keys": 1974,
+      "keys": 1998,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -27,7 +27,7 @@
     },
     {
       "code": "de",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -35,7 +35,7 @@
     },
     {
       "code": "zh",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -43,7 +43,7 @@
     },
     {
       "code": "es",
-      "keys": 1956,
+      "keys": 1980,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -51,7 +51,7 @@
     },
     {
       "code": "pt",
-      "keys": 1956,
+      "keys": 1980,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -59,7 +59,7 @@
     },
     {
       "code": "id",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -67,7 +67,7 @@
     },
     {
       "code": "ms",
-      "keys": 1949,
+      "keys": 1973,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -75,7 +75,7 @@
     },
     {
       "code": "vi",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -83,7 +83,7 @@
     },
     {
       "code": "hi",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -91,7 +91,7 @@
     },
     {
       "code": "sw",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -99,7 +99,7 @@
     },
     {
       "code": "ta",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -107,7 +107,7 @@
     },
     {
       "code": "te",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -115,7 +115,7 @@
     },
     {
       "code": "th",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -123,7 +123,7 @@
     },
     {
       "code": "tr",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -131,7 +131,7 @@
     },
     {
       "code": "ru",
-      "keys": 1962,
+      "keys": 1986,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -139,7 +139,7 @@
     },
     {
       "code": "ja",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -147,7 +147,7 @@
     },
     {
       "code": "ko",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -155,7 +155,7 @@
     },
     {
       "code": "he",
-      "keys": 1956,
+      "keys": 1980,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -163,7 +163,7 @@
     },
     {
       "code": "nl",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -171,7 +171,7 @@
     },
     {
       "code": "pl",
-      "keys": 1962,
+      "keys": 1986,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -179,7 +179,7 @@
     },
     {
       "code": "it",
-      "keys": 1956,
+      "keys": 1980,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -187,7 +187,7 @@
     },
     {
       "code": "fa",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -195,7 +195,7 @@
     },
     {
       "code": "bn",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -203,7 +203,7 @@
     },
     {
       "code": "ur",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -211,7 +211,7 @@
     },
     {
       "code": "am",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -219,7 +219,7 @@
     },
     {
       "code": "ne",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -227,7 +227,7 @@
     },
     {
       "code": "ha",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -235,7 +235,7 @@
     },
     {
       "code": "yo",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -243,7 +243,7 @@
     },
     {
       "code": "ku",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -251,7 +251,7 @@
     },
     {
       "code": "ps",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -259,7 +259,7 @@
     },
     {
       "code": "sd",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -267,7 +267,7 @@
     },
     {
       "code": "ml",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -275,7 +275,7 @@
     },
     {
       "code": "si",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -283,7 +283,7 @@
     },
     {
       "code": "km",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -291,7 +291,7 @@
     },
     {
       "code": "lo",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -299,7 +299,7 @@
     },
     {
       "code": "my",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -307,7 +307,7 @@
     },
     {
       "code": "zh-Hant",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -315,7 +315,7 @@
     },
     {
       "code": "fil",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -323,7 +323,7 @@
     },
     {
       "code": "ig",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -331,7 +331,7 @@
     },
     {
       "code": "tw",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -339,7 +339,7 @@
     },
     {
       "code": "so",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -347,7 +347,7 @@
     },
     {
       "code": "dz",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
@@ -355,13 +355,13 @@
     },
     {
       "code": "st",
-      "keys": 1950,
+      "keys": 1974,
       "missing": [],
       "empty": [],
       "placeholderMismatches": [],
       "identicalEnglish": 13
     }
   ],
-  "sourceLiteralKeys": 1326,
+  "sourceLiteralKeys": 1330,
   "sourceKeysAbsentFromEnglish": []
 }

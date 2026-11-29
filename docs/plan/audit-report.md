@@ -1,7 +1,7 @@
 # Rapport d’audit — plan « Interface web + thèmes »
 
 Généré par `node scripts/audit-plan.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-11-29 19:01 (UTC).
+Exécuté le 2026-11-29 20:25 (UTC).
 
 **Bilan : 18 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiable(s).**
 
@@ -14,11 +14,11 @@ Exécuté le 2026-11-29 19:01 (UTC).
 | C05 | §2.4 | **PASS** | Palette atomique et transitions de page Motion à 400 ms, mouvement réduit respecté | 4 jetons typés · initiales invalides: 0 · horloge 400ms: true · Motion: true · palette atomique: true · reduced-motion: true |
 | C06 | §2.5 | **PASS** | Alpha dérivable sur les variables ; surfaces var(--gc) à plancher AA >= 0.80 | helper: true · 24 jetons dérivables · --glass-alpha-min: 0.8 · surfaces var(--gc): true |
 | C07 | §9.2 | **PASS** | Modes « transparence réduite » et « contraste élevé » pilotables et appliqués | css: true · store: true · interrupteurs: true · attributs posés: true |
-| C08 | §3.3 | **PASS** | Aucune couleur littérale dans le code d’interface (hors exception documentée) | 175 fichiers d’interface scannés · 0 ligne(s) fautive(s) |
+| C08 | §3.3 | **PASS** | Aucune couleur littérale dans le code d’interface (hors exception documentée) | 176 fichiers d’interface scannés · 0 ligne(s) fautive(s) |
 | C09 | §6.1 | **PASS** | Deux seuils, un rôle chacun (768 px rail, 1100 px bureau), une seule navigation montée | seuils: true · montage exclusif: true · zéro px en dur: true · shells: lus |
 | C10 | §6.2 | **PASS** | Rail : une variable de largeur, repli accessible, état actif non colorimétrique | variable unique: true · largeur: true · repli sr-only: true · aria: true · Solar : true |
 | C11 | §6.4 | **PASS** | Mesure de lecture définie et appliquée à tous les écrans de contenu | 85/85 écrans couverts (classe directe ou coquille) · coquilles: ok · jetons présents |
-| C12 | §5.1 | **PASS** | Une seule bibliothèque d’icônes (Solar) | 187/187 fichiers sans Lucide · 0 à migrer |
+| C12 | §5.1 | **PASS** | Une seule bibliothèque d’icônes (Solar) | 188/188 fichiers sans Lucide · 0 à migrer |
 | C13 | §4.4 | **PASS** | Accent d’image : trois rôles, texte choisi par contraste, pas de promesse pendante | 3 rôles: true · garde-fou de chargement: true · texte au ratio: true |
 | C14 | §11.2 | **PASS** | Chaque famille de contrat a un test dédié | 74 fichiers · 7/7 familles couvertes |
 | C15 | §0 | **PASS** | Les libellés ajoutés existent en français et en anglais | fr manquants: aucun · en manquants: aucun |

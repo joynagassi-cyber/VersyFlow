@@ -1,0 +1,55 @@
+{
+  "verifiedAt": "2026-11-29T20:22:23.608Z",
+  "statementVerified": "Sur mobile, modifie l'icône de l'écran d'accueil. Sur navigateur et bureau, met à jour l'icône d'onglet et la marque de l'application.",
+  "pass": true,
+  "failureCount": 0,
+  "failures": [],
+  "results": {
+    "nativeSyncCheck": "icons:check OK — 33 Android <activity-alias> + drawables and 33 iOS bundle icons verified.",
+    "desktop": {
+      "claimPresent": true,
+      "chosenLabel": null,
+      "faviconHref": "/icons/app-icons/04-prisme-neon.png",
+      "shortcutHref": "/icons/app-icons/04-prisme-neon.png",
+      "brandMarks": [
+        {
+          "iconId": "04-prisme-neon",
+          "src": "/icons/app-icons/04-prisme-neon.png",
+          "loaded": true
+        }
+      ],
+      "persistedAcrossReload": true,
+      "aboutPageBrandMatches": true
+    },
+    "mobile": {
+      "chosenLabel": null,
+      "appleTouchIconHref": "/icons/app-icons/26-grave-arbre.png",
+      "manifestDynamicGenerated": true,
+      "manifestIcons": [
+        {
+          "src": "http://127.0.0.1:3000/icons/app-icons/26-grave-arbre.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "http://127.0.0.1:3000/icons/app-icons/26-grave-arbre.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any maskable"
+        },
+        {
+          "src": "http://127.0.0.1:3000/icons/app-icons/26-grave-arbre.png",
+          "sizes": "1024x1024",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ],
+      "mobileShellBrandMark": {
+        "iconId": "26-grave-arbre",
+        "src": "/icons/app-icons/26-grave-arbre.png",
+        "loaded": true
+      }
+    }
+  }
+}

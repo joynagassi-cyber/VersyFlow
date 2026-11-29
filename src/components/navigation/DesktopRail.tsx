@@ -13,7 +13,7 @@
  *    et `aria-current` (un état ne se signale jamais par la seule couleur).
  */
 
-import { Logo } from '@/components/brand/Logo';
+import { AppIcon } from '@/components/brand/AppIcon';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -151,7 +151,7 @@ export function DesktopRail() {
           aria-label={t('nav.brandHome', 'VersyFlow — Accueil')}
         >
           <span className="rail-brand-mark" aria-hidden="true">
-            <Logo size={30} alt="" />
+            <AppIcon size={30} rounded alt="" />
           </span>
           <span className="rail-label grid min-w-0 gap-0.5">
             <span className="truncate text-sm font-semibold text-text-primary">

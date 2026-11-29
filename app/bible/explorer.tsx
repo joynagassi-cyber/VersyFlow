@@ -33,6 +33,7 @@ import {
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { formatChapterCount } from '@/lib/chapter-count';
 import { Input } from '@/components/ui/input';
+import { resolveVerseLayout } from '@/theme/theme-fonts';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useBibleBooks, type BookMeta } from '@/hooks/useBibleBooks';
 import { useBibleData } from '@/hooks/useBibleData';
@@ -349,7 +350,7 @@ export default function BibleExplorerScreen() {
               bookName={selectedBook.displayName}
               chapter={selectedChapter}
               translation={translationLabel}
-              layout={verseLayout}
+              layout={resolveVerseLayout(verseLayout, selectedBook.id)}
             />
           ) : index && !showUnavailable && choosingVerse ? (
             <BibleVersePicker

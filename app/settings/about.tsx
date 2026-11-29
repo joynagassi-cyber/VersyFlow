@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
-import { Logo } from '@/components/brand/Logo';
+import { AppIcon } from '@/components/brand/AppIcon';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
   ExternalLinkIcon,
@@ -20,7 +20,7 @@ export default function AboutScreen() {
     >
       <div className="screen-column-narrow space-y-8 py-4">
         <header className="flex items-center gap-5 border-b border-border pb-8">
-          <Logo size={56} />
+          <AppIcon size={64} rounded alt="VersyFlow" />
           <div>
             <h2 className="font-serif text-3xl">VersyFlow</h2>
             <p className="mt-2 text-sm text-text-secondary">

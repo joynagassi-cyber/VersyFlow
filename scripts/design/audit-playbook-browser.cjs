@@ -76,10 +76,17 @@ async function signInMockIfNeeded(page) {
 }
 
 async function main() {
+  const executablePath = await chromium.executablePath();
   const browser = await pw.launch({
     headless: true,
-    executablePath: await chromium.executablePath(),
+    executablePath,
     args: chromium.args,
+    env: {
+      ...process.env,
+      LD_LIBRARY_PATH: ['/tmp/al2023/lib', process.env.LD_LIBRARY_PATH]
+        .filter(Boolean)
+        .join(':'),
+    },
   });
 
   const failures = [];
