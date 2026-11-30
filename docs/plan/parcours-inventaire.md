@@ -14,7 +14,7 @@ Parcours inventoriés : **16** — actifs **16**, partiels **0**, absents **0**.
 | Lire un chapitre | 2 | `tests/api/navigation-api.test.ts`<br>`tests/design/app-shells.test.ts`<br>`tests/design/bible-book-names.test.ts`<br>+33 | présentes | **actif** |
 | Mémoriser un verset | 5 | `tests/api/navigation-api.test.ts`<br>`tests/design/app-shells.test.ts`<br>`tests/design/editorial-screens.test.tsx`<br>+13 | présentes | **actif** |
 | Réviser (FSRS) | 5 | `tests/api/navigation-api.test.ts`<br>`tests/design/editorial-screens.test.tsx`<br>`tests/design/mobile-drawer.test.tsx`<br>+12 | présentes | **actif** |
-| Comparer les traductions | 2 | `tests/api/navigation-api.test.ts`<br>`tests/api/theme-api.test.ts`<br>`tests/design/batch-navigation.test.ts`<br>+22 | présentes | **actif** |
+| Comparer les traductions | 2 | `tests/api/navigation-api.test.ts`<br>`tests/api/theme-api.test.ts`<br>`tests/design/batch-navigation.test.ts`<br>+23 | présentes | **actif** |
 | Mémoire sémantique | 12 | `tests/design/measured-skeletons.test.ts`<br>`tests/design/remaining-semantic-hooks.test.tsx`<br>`tests/design/route-skeletons.test.tsx`<br>+10 | présentes | **actif** |
 | Collections et succès | 2 | `tests/api/navigation-api.test.ts`<br>`tests/design/mobile-drawer.test.tsx`<br>`tests/design/remaining-collections.test.tsx`<br>+3 | — | **actif** |
 | Maîtrise et analytique | 2 | `tests/api/navigation-api.test.ts`<br>`tests/api/progress-service-api.test.ts`<br>`tests/design/analytics-honesty.test.ts`<br>+9 | — | **actif** |

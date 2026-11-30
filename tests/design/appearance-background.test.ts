@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { ALL_THEMES, themeThumbUrl } from '@/theme/theme-catalog';
+import { GRIDA_THEME_COUNT } from '@/theme/grida-themes';
 import { PHOTO_THEME_COUNT } from '@/theme/photo-themes';
 import { SACRED_THEME_COUNT } from '@/theme/sacred-themes';
 import {
@@ -28,9 +29,11 @@ describe('onglet Fond', () => {
     expect(screen).toContain("setBackgroundType('none')");
     expect(screen).toContain('gradientFilter');
   });
-  it('propose des miniatures WebP vérifiées pour les 26 photographies professionnelles (0 image manquante)', () => {
-    expect(ALL_THEMES).toHaveLength(PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
-    expect(ALL_THEMES).toHaveLength(26);
+  it('propose des miniatures WebP vérifiées pour les 46 thèmes professionnels (20 Grida + 26 photographies, 0 image manquante)', () => {
+    expect(ALL_THEMES).toHaveLength(
+      GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT,
+    );
+    expect(ALL_THEMES).toHaveLength(46);
     for (const theme of ALL_THEMES) {
       const webp = `public${themeThumbUrl(theme.id)}`;
       expect(existsSync(webp), webp).toBe(true);

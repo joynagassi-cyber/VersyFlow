@@ -57,6 +57,7 @@ import { hapticSelection } from '@/lib/haptics';
 import {
   ALL_THEMES,
   THEME_CATEGORIES,
+  categoryDisplayName,
   findThemeById,
   themeDisplayName,
   themeLandscapeUrl,
@@ -816,7 +817,10 @@ export default function AppearanceScreen() {
                           aria-pressed={category === cat.id}
                           onClick={() => setCategory(cat.id)}
                         >
-                          {t(`appearanceEditor.cat_${cat.id}`, cat.name)}
+                          {t(
+                            `appearanceEditor.cat_${cat.id}`,
+                            categoryDisplayName(cat, i18n.language),
+                          )}
                         </button>
                       ))}
                     </div>

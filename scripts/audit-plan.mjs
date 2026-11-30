@@ -470,6 +470,7 @@ const record = (id, section, label, verdict, detail, proof) =>
   const presets = new Set(presetBlocks.map((b) => b.name)).size;
   const gradients = countMatches(read('src/theme/gradients.ts'), /className: 'grad-/g);
   const themes =
+    countMatches(read('src/theme/grida-themes.generated.ts'), /motif:/g) +
     countMatches(read('src/theme/sacred-themes.generated.ts'), /motif:/g) +
     countMatches(read('src/theme/photo-themes.generated.ts'), /motif:/g);
   record(

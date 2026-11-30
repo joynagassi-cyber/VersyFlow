@@ -25,6 +25,7 @@ import { execFileSync } from 'node:child_process';
 import { inflateSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { GRIDA_SCENES } from './themes/grida-scenes.mjs';
 import { SACRED_SCENES } from './themes/sacred-scenes.mjs';
 import { PHOTO_SCENES } from './themes/photo-scenes.mjs';
 
@@ -36,7 +37,7 @@ const STRICT = process.argv.includes('--strict');
 /* ------------------------------------------------------------------ catalogue */
 
 function readCatalog() {
-  return [...SACRED_SCENES, ...PHOTO_SCENES].map((scene) => ({
+  return [...GRIDA_SCENES, ...SACRED_SCENES, ...PHOTO_SCENES].map((scene) => ({
     category: scene.category,
     categoryLabel: scene.category,
     id: scene.id,
@@ -132,11 +133,14 @@ export function pngMeanColor(buffer) {
 /* -------------------------------------------------------------------- sortie */
 
 const PROVENANCE = {
-  generator: 'scripts/themes/import-sacred-themes.mjs + scripts/themes/import-photo-themes.mjs',
-  model: 'none (authentic optical photography)',
-  endpoint: 'https://unsplash.com/license',
-  promptStyle: 'photographies haute résolution authentiques (architecture sacrée, lumière, nature, chemins) — zéro IA',
-  licence: 'Unsplash License — photographies professionnelles authentiques libres de droits, sans filigrane ni génération IA',
+  generator:
+    'scripts/themes/import-grida-themes.mjs + scripts/themes/import-sacred-themes.mjs + scripts/themes/import-photo-themes.mjs',
+  model: 'none (Grida Apache-2.0 studio assets + authentic optical photography)',
+  endpoint: 'https://github.com/gridaco/grida + https://unsplash.com/license',
+  promptStyle:
+    'collections studio officielles Grida (Apache-2.0) & photographies haute résolution authentiques — zéro IA cliché',
+  licence:
+    'Apache-2.0 (gridaco/grida) & Unsplash License — ressources studio et photographies authentiques libres de droits',
   formats: {
     portrait: '832×1248 (mobile, appliqué comme fond)',
     landscape: '1248×832 (bureau, sélection et bandeau)',

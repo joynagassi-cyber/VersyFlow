@@ -1,7 +1,7 @@
 # Audit UX/UI Playbook 2026 — application à VersyFlow
 
 Généré par `node scripts/audit-playbook.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-11-30 08:17 (UTC).
+Exécuté le 2026-11-30 09:28 (UTC).
 
 **Bilan : 43 vérifiés · 9 partiels · 0 en échec · 25 non vérifiables ici** (77 règles).
 

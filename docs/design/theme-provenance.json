@@ -1,21 +1,561 @@
 {
   "note": "Généré par scripts/theme-provenance.mjs — ne pas éditer à la main.",
-  "generator": "scripts/themes/import-sacred-themes.mjs + scripts/themes/import-photo-themes.mjs",
-  "model": "none (authentic optical photography)",
-  "endpoint": "https://unsplash.com/license",
-  "promptStyle": "photographies haute résolution authentiques (architecture sacrée, lumière, nature, chemins) — zéro IA",
-  "licence": "Unsplash License — photographies professionnelles authentiques libres de droits, sans filigrane ni génération IA",
+  "generator": "scripts/themes/import-grida-themes.mjs + scripts/themes/import-sacred-themes.mjs + scripts/themes/import-photo-themes.mjs",
+  "model": "none (Grida Apache-2.0 studio assets + authentic optical photography)",
+  "endpoint": "https://github.com/gridaco/grida + https://unsplash.com/license",
+  "promptStyle": "collections studio officielles Grida (Apache-2.0) & photographies haute résolution authentiques — zéro IA cliché",
+  "licence": "Apache-2.0 (gridaco/grida) & Unsplash License — ressources studio et photographies authentiques libres de droits",
   "formats": {
     "portrait": "832×1248 (mobile, appliqué comme fond)",
     "landscape": "1248×832 (bureau, sélection et bandeau)"
   },
-  "themes": 26,
-  "portraitsPresent": 26,
-  "landscapesPresent": 26,
+  "themes": 46,
+  "portraitsPresent": 46,
+  "landscapesPresent": 46,
   "measuredTones": 0,
   "missingThemes": [],
   "strays": [],
   "entries": [
+    {
+      "id": "gri-onde-soie",
+      "category": "grida-studio",
+      "label": "Onde de soie",
+      "declaredColor": "#5B7CFA",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-onde-soie-portrait.webp",
+        "bytes": 11652,
+        "sha256": "088a9b34847435b2",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-onde-soie-landscape.webp",
+        "bytes": 12720,
+        "sha256": "4354ba07023db064",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-bleu-crepuscule",
+      "category": "grida-studio",
+      "label": "Bleu crépusculaire",
+      "declaredColor": "#3B669A",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-bleu-crepuscule-portrait.webp",
+        "bytes": 528170,
+        "sha256": "80e9c5f76d14f1cb",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-bleu-crepuscule-landscape.webp",
+        "bytes": 560502,
+        "sha256": "53f2ca7e028d23df",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-halo-solaire",
+      "category": "grida-studio",
+      "label": "Halo ambré",
+      "declaredColor": "#E05A1E",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-halo-solaire-portrait.webp",
+        "bytes": 369344,
+        "sha256": "39c74e74f9e51892",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-halo-solaire-landscape.webp",
+        "bytes": 378562,
+        "sha256": "5b15bcb309a65415",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-brume-iris",
+      "category": "grida-studio",
+      "label": "Brume pensive",
+      "declaredColor": "#7C6CF2",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-brume-iris-portrait.webp",
+        "bytes": 386306,
+        "sha256": "a61c81c1d9ce11e6",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-brume-iris-landscape.webp",
+        "bytes": 392198,
+        "sha256": "f8a6c0d2d464ced8",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-interstella",
+      "category": "grida-studio",
+      "label": "Interstella",
+      "declaredColor": "#C96B1B",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-interstella-portrait.webp",
+        "bytes": 214542,
+        "sha256": "9fd215b3df837133",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-interstella-landscape.webp",
+        "bytes": 200196,
+        "sha256": "0ab9166341d219e3",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-nuit-indigo",
+      "category": "grida-studio",
+      "label": "Nuit d’indigo",
+      "declaredColor": "#3C3B9E",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-nuit-indigo-portrait.webp",
+        "bytes": 274916,
+        "sha256": "d22d2370d2074dce",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-nuit-indigo-landscape.webp",
+        "bytes": 270528,
+        "sha256": "79941054b947b5a7",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-spirale-poudree",
+      "category": "grida-studio",
+      "label": "Spirale poudrée",
+      "declaredColor": "#D89A8E",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-spirale-poudree-portrait.webp",
+        "bytes": 277052,
+        "sha256": "76e5ca929487db5c",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-spirale-poudree-landscape.webp",
+        "bytes": 304154,
+        "sha256": "50278dac50371555",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-lueur-emeraude",
+      "category": "grida-studio",
+      "label": "Lueur d’émeraude",
+      "declaredColor": "#1E6F5C",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-lueur-emeraude-portrait.webp",
+        "bytes": 287130,
+        "sha256": "60ac755563c77cd4",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-lueur-emeraude-landscape.webp",
+        "bytes": 261700,
+        "sha256": "b388b08eca3a822b",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-brume-lavande",
+      "category": "grida-studio",
+      "label": "Brume lavande",
+      "declaredColor": "#7D7CE8",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-brume-lavande-portrait.webp",
+        "bytes": 323242,
+        "sha256": "3c8ad3812f8ef737",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-brume-lavande-landscape.webp",
+        "bytes": 316552,
+        "sha256": "ee2c051ce9e06c77",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-aqua-noir",
+      "category": "grida-studio",
+      "label": "Aqua noir",
+      "declaredColor": "#0D7A8C",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-aqua-noir-portrait.webp",
+        "bytes": 408038,
+        "sha256": "02ca48df85821364",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-studio/gri-aqua-noir-landscape.webp",
+        "bytes": 391656,
+        "sha256": "6be0036d422850c7",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-tahoe-azur",
+      "category": "grida-matieres",
+      "label": "Anse de Tahoe",
+      "declaredColor": "#1D749B",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-tahoe-azur-portrait.webp",
+        "bytes": 80740,
+        "sha256": "8cc694ee61ee8afd",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-tahoe-azur-landscape.webp",
+        "bytes": 102378,
+        "sha256": "34f971e3fcff0bc2",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-rubans-albatre",
+      "category": "grida-matieres",
+      "label": "Rubans d’albâtre",
+      "declaredColor": "#6C8494",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-rubans-albatre-portrait.webp",
+        "bytes": 41944,
+        "sha256": "15db5566eb742ecb",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-rubans-albatre-landscape.webp",
+        "bytes": 41946,
+        "sha256": "f967f76fae3a489d",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-cristal-rosee",
+      "category": "grida-matieres",
+      "label": "Cristal de rosée",
+      "declaredColor": "#5C7F93",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-cristal-rosee-portrait.webp",
+        "bytes": 45608,
+        "sha256": "0ad674cf230c96cf",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-cristal-rosee-landscape.webp",
+        "bytes": 51254,
+        "sha256": "5a2a33c04a633574",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-anneau-emeraude",
+      "category": "grida-matieres",
+      "label": "Anneau d’émeraude",
+      "declaredColor": "#2F7D4E",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-anneau-emeraude-portrait.webp",
+        "bytes": 75296,
+        "sha256": "f375fb686f7e7863",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-anneau-emeraude-landscape.webp",
+        "bytes": 73462,
+        "sha256": "bffdf5f0dc3e1709",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-quartz-rose",
+      "category": "grida-matieres",
+      "label": "Quartz rose",
+      "declaredColor": "#A65E66",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-quartz-rose-portrait.webp",
+        "bytes": 48408,
+        "sha256": "e9beb4f99c0f148b",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-quartz-rose-landscape.webp",
+        "bytes": 49776,
+        "sha256": "8daac4982d7829cf",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-arc-nocturne",
+      "category": "grida-matieres",
+      "label": "Arc nocturne",
+      "declaredColor": "#1E4C8A",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-arc-nocturne-portrait.webp",
+        "bytes": 176612,
+        "sha256": "ae720a5f89b7c4c1",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-arc-nocturne-landscape.webp",
+        "bytes": 163666,
+        "sha256": "9e118a0af73ae77e",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-soie-poudree",
+      "category": "grida-matieres",
+      "label": "Soie poudrée",
+      "declaredColor": "#B86B77",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-soie-poudree-portrait.webp",
+        "bytes": 79234,
+        "sha256": "e3a310d451573cc9",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-soie-poudree-landscape.webp",
+        "bytes": 76618,
+        "sha256": "1102535c2206701e",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-nacre-fluide",
+      "category": "grida-matieres",
+      "label": "Nacre fluide",
+      "declaredColor": "#9A6B9E",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-nacre-fluide-portrait.webp",
+        "bytes": 200198,
+        "sha256": "2a8a69e31a2e4468",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-nacre-fluide-landscape.webp",
+        "bytes": 194316,
+        "sha256": "c5b1310f85193578",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-prisme-opalin",
+      "category": "grida-matieres",
+      "label": "Prisme opalin",
+      "declaredColor": "#5E7CE2",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-prisme-opalin-portrait.webp",
+        "bytes": 16060,
+        "sha256": "722cff3e362c319b",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-prisme-opalin-landscape.webp",
+        "bytes": 16406,
+        "sha256": "ecd73727a5a7bd64",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "gri-velin-or",
+      "category": "grida-matieres",
+      "label": "Vélin doré",
+      "declaredColor": "#A67C2E",
+      "portrait": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-velin-or-portrait.webp",
+        "bytes": 69510,
+        "sha256": "c73988c421ef3418",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/grida-matieres/gri-velin-or-landscape.webp",
+        "bytes": 63712,
+        "sha256": "38329a649220fad5",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
     {
       "id": "arc-cathedrale-lumiere",
       "category": "architecture-sacree",

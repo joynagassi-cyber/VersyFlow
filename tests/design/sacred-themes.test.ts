@@ -15,6 +15,7 @@ import {
   themePortraitUrl,
   themeThumbUrl,
 } from '@/theme/theme-catalog';
+import { GRIDA_THEME_COUNT } from '@/theme/grida-themes';
 import { PHOTO_THEME_COUNT } from '@/theme/photo-themes';
 import { SACRED_THEMES } from '@/theme/sacred-themes.generated';
 import { SACRED_THEME_COUNT, buildSacredCategories } from '@/theme/sacred-themes';
@@ -57,12 +58,14 @@ describe('collections photographiques Architecture & Lumières', () => {
     expect(SACRED_SCENES[0].id).toBe('arc-cathedrale-lumiere');
   });
 
-  it('place Architecture & Sanctuaires et Lumières en tête du sélecteur', () => {
+  it('expose Architecture & Sanctuaires et Lumières juste après les collections Grida', () => {
     const sacred = buildSacredCategories();
     expect(sacred).toHaveLength(2);
-    expect(THEME_CATEGORIES[0].id).toBe('architecture-sacree');
-    expect(THEME_CATEGORIES[1].id).toBe('lumieres');
-    expect(ALL_THEMES).toHaveLength(PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
+    expect(THEME_CATEGORIES.map((c) => c.id)).toContain('architecture-sacree');
+    expect(THEME_CATEGORIES.map((c) => c.id)).toContain('lumieres');
+    expect(ALL_THEMES).toHaveLength(
+      GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT,
+    );
   });
 
   it('traduit chaque catégorie et chaque photographie en français et en anglais', () => {

@@ -9,6 +9,7 @@ import { join, resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
 // @ts-expect-error — script ESM sans types : seule la fonction testée est importée.
 import { pngMeanColor } from '../../scripts/theme-provenance.mjs';
+import { GRIDA_THEME_COUNT } from '@/theme/grida-themes';
 import { PHOTO_THEME_COUNT } from '@/theme/photo-themes';
 import { SACRED_THEME_COUNT } from '@/theme/sacred-themes';
 
@@ -81,15 +82,17 @@ describe('L6 — décodeur de tonalité', () => {
   });
 });
 
-describe('L6 — manifeste de provenance photographique', () => {
-  it('déclare des photographies authentiques sans modèle génératif IA', () => {
+describe('L6 — manifeste de provenance photographique et studio Grida', () => {
+  it('déclare les collections studio Grida (Apache-2.0) et photographiques authentiques', () => {
+    expect(manifest.generator).toContain('import-grida-themes.mjs');
     expect(manifest.generator).toContain('import-sacred-themes.mjs');
-    expect(manifest.model).toBe('none (authentic optical photography)');
+    expect(manifest.model).toContain('Grida Apache-2.0');
+    expect(manifest.licence).toMatch(/Apache-2\.0/i);
     expect(manifest.licence).toMatch(/Unsplash License/i);
   });
 
-  it('couvre les 26 photographies professionnelles avec portrait et paysage présents', () => {
-    const expectedTotal = SACRED_THEME_COUNT + PHOTO_THEME_COUNT;
+  it('couvre les 46 thèmes professionnels (20 Grida + 26 photographies) avec portrait et paysage présents', () => {
+    const expectedTotal = GRIDA_THEME_COUNT + SACRED_THEME_COUNT + PHOTO_THEME_COUNT;
     expect(manifest.themes).toBe(expectedTotal);
     expect(manifest.portraitsPresent).toBe(expectedTotal);
     expect(manifest.landscapesPresent).toBe(expectedTotal);
@@ -114,11 +117,10 @@ describe('L6 — manifeste de provenance photographique', () => {
     })
       .split('\n')
       .filter((f) => f.endsWith('.webp') && !f.includes('-thumb.'));
-    const expectedTotal = (SACRED_THEME_COUNT + PHOTO_THEME_COUNT) * 2;
+    const totalThemes = GRIDA_THEME_COUNT + SACRED_THEME_COUNT + PHOTO_THEME_COUNT;
+    const expectedTotal = totalThemes * 2;
     expect(tracked.length).toBe(expectedTotal);
-    expect(tracked.filter((f) => f.includes('-portrait.webp')).length).toBe(
-      SACRED_THEME_COUNT + PHOTO_THEME_COUNT,
-    );
+    expect(tracked.filter((f) => f.includes('-portrait.webp')).length).toBe(totalThemes);
     let ignored = '';
     try {
       ignored = execFileSync(

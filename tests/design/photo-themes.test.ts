@@ -14,6 +14,7 @@ import {
   themePortraitUrl,
   themeThumbUrl,
 } from '@/theme/theme-catalog';
+import { GRIDA_THEME_COUNT } from '@/theme/grida-themes';
 import { PHOTO_THEMES } from '@/theme/photo-themes.generated';
 import { PHOTO_THEME_COUNT, buildPhotoCategories } from '@/theme/photo-themes';
 import { SACRED_THEME_COUNT } from '@/theme/sacred-themes';
@@ -79,8 +80,12 @@ describe('intégration au catalogue de thèmes', () => {
     const categories = buildPhotoCategories();
     expect(categories.flatMap((c) => c.themes)).toHaveLength(PHOTO_THEME_COUNT);
     for (const c of categories) expect(c.themes.length).toBeGreaterThan(0);
-    expect(ALL_THEMES).toHaveLength(PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
+    expect(ALL_THEMES).toHaveLength(
+      GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT,
+    );
     expect(THEME_CATEGORIES.map((c) => c.id)).toEqual([
+      'grida-studio',
+      'grida-matieres',
       'architecture-sacree',
       'lumieres',
       'photos-nature',

@@ -21,6 +21,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GRIDA_SCENES } from './themes/grida-scenes.mjs';
 import { SACRED_SCENES } from './themes/sacred-scenes.mjs';
 import { PHOTO_SCENES } from './themes/photo-scenes.mjs';
 
@@ -28,7 +29,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const themesDir = join(root, 'public', 'themes');
 
 function readCatalog() {
-  return [...SACRED_SCENES, ...PHOTO_SCENES].map((s) => ({
+  return [...GRIDA_SCENES, ...SACRED_SCENES, ...PHOTO_SCENES].map((s) => ({
     category: s.category,
     id: s.id,
   }));
