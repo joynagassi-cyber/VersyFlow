@@ -35,7 +35,15 @@ import { ArrowLeft01Icon } from '@/components/ui/solar-icons';
 import { useEffect, useState, type CSSProperties } from 'react';
 
 import { useAppearanceStore } from '@/store/appearance-store';
-import { GRADIENTS } from '@/theme/gradients';
+import {
+  DARK_GRADIENTS,
+  GRADIENTS,
+  LIGHT_GRADIENTS,
+  MESH_GRADIENTS,
+  gradientDisplayName,
+  type GradientMode,
+} from '@/theme/gradients';
+import { useTheme } from '@/theme/useTheme';
 import { DEFAULT_PRESET, PRESET_CATALOG } from '@/theme/preset-catalog';
 import { FIXED_ACCENTS } from '@/theme/fixed-accents';
 import {
@@ -47,11 +55,14 @@ import {
 } from '@/theme/theme-fonts';
 import { hapticSelection } from '@/lib/haptics';
 import {
+  ALL_THEMES,
+  THEME_CATEGORIES,
+  findThemeById,
+  themeDisplayName,
   themeLandscapeUrl,
   themePortraitUrl,
   themeThumbUrl,
 } from '@/theme/theme-catalog';
-import { THEME_CATEGORIES } from '@/theme/theme-catalog';
 import {
   APP_ICONS,
   APP_ICON_FAMILIES,
@@ -63,10 +74,7 @@ import { cn } from '@/lib/utils';
 
 type ThemeMode = 'light' | 'dark' | 'system';
 type AppearanceTab = 'background' | 'colors' | 'icon' | 'text' | 'glass';
-const BACKGROUND_GRADIENTS = GRADIENTS.filter(
-  (gradient) =>
-    !['sunny-morning', 'malibu-beach', 'true-sunset'].includes(gradient.id),
-);
+const BACKGROUND_GRADIENTS = MESH_GRADIENTS;
 
 const LETTER_SPACING_MIN = -0.02;
 const LETTER_SPACING_MAX = 0.12;
@@ -155,9 +163,18 @@ function SliderRow({
 export default function AppearanceScreen() {
   const { withinShell } = useShellContext();
   const Frame = withinShell ? 'div' : IonPage;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { isDark } = useTheme();
   const navigate = useNavigate();
   const [tab, setTab] = useState<AppearanceTab>('colors');
+  const [gradientFilter, setGradientFilter] = useState<GradientMode | 'all'>(
+    () => (isDark ? 'dark' : 'light'),
+  );
+  useEffect(() => {
+    setGradientFilter((prev) =>
+      prev === 'all' ? 'all' : isDark ? 'dark' : 'light',
+    );
+  }, [isDark]);
   const [themeQuery, setThemeQuery] = useState('');
   const [allThemes, setAllThemes] = useState(false);
   const filteredThemes = PRESET_CATALOG.filter((preset) =>
@@ -621,15 +638,27 @@ export default function AppearanceScreen() {
                   ).map((opt) => (
                     <button
                       key={opt.value}
-                      onClick={() =>
-                        opt.value === 'gradient'
-                          ? setGradient(
-                              GRADIENTS.some((g) => g.id === gradientId)
-                                ? gradientId
-                                : GRADIENTS[0].id,
-                            )
-                          : setBackgroundType(opt.value)
-                      }
+                      onClick={() => {
+                        if (opt.value === 'gradient') {
+                          const defaultGradient =
+                            (isDark
+                              ? DARK_GRADIENTS[0]?.id
+                              : LIGHT_GRADIENTS[0]?.id) ?? GRADIENTS[0].id;
+                          setGradient(
+                            GRADIENTS.some((g) => g.id === gradientId)
+                              ? gradientId
+                              : defaultGradient,
+                          );
+                        } else if (opt.value === 'image') {
+                          if (!findThemeById(colorThemeId)) {
+                            setColorTheme(ALL_THEMES[0]?.id ?? null);
+                          } else {
+                            setBackgroundType('image');
+                          }
+                        } else {
+                          setBackgroundType(opt.value);
+                        }
+                      }}
                       aria-pressed={backgroundType === opt.value}
                       className="appearance-segment-button"
                     >
@@ -649,23 +678,67 @@ export default function AppearanceScreen() {
                             'appearanceEditor.currentGradient',
                             'Dégradé actuel',
                           )}{' '}
-                          : {gradientId.replace(/-/g, ' ')}
+                          :{' '}
+                          {gradientDisplayName(
+                            GRADIENTS.find((g) => g.id === gradientId) ?? {
+                              id: gradientId,
+                              className: '',
+                              css: '',
+                            },
+                            i18n.language,
+                          )}
                         </p>
                       )}
+                    <div
+                      className="appearance-categories mb-3"
+                      role="group"
+                      aria-label={t('settings.themeMode', 'Mode')}
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={gradientFilter === 'light'}
+                        onClick={() => setGradientFilter('light')}
+                      >
+                        {t('settings.themeLight', 'Clair')} (
+                        {LIGHT_GRADIENTS.length})
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={gradientFilter === 'dark'}
+                        onClick={() => setGradientFilter('dark')}
+                      >
+                        {t('settings.themeDark', 'Sombre')} (
+                        {DARK_GRADIENTS.length})
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={gradientFilter === 'all'}
+                        onClick={() => setGradientFilter('all')}
+                      >
+                        {t('appearanceEditor.all', 'Tous')} (
+                        {BACKGROUND_GRADIENTS.length})
+                      </button>
+                    </div>
                     <div
                       className="appearance-gradient-grid"
                       role="group"
                       aria-label={t('settings.bgGradient', 'Dégradé')}
                     >
-                      {BACKGROUND_GRADIENTS.map((g) => {
+                      {BACKGROUND_GRADIENTS.filter(
+                        (g) =>
+                          gradientFilter === 'all' || g.mode === gradientFilter,
+                      ).map((g) => {
                         const active = gradientId === g.id;
-                        const gradientName = g.id
-                          .replace(/^colorbase-/, '')
-                          .replace(/-/g, ' ');
+                        const gradientName = gradientDisplayName(
+                          g,
+                          i18n.language,
+                        );
                         return (
                           <button
                             type="button"
                             key={g.id}
+                            data-gradient-id={g.id}
+                            data-gradient-mode={g.mode}
                             onClick={() => setGradient(g.id)}
                             aria-pressed={active}
                             className="appearance-gradient-option"
@@ -678,6 +751,17 @@ export default function AppearanceScreen() {
                                 active && 'is-active',
                               )}
                             >
+                              <span
+                                className="appearance-gradient-dots"
+                                aria-hidden="true"
+                              >
+                                {g.stops.map((stop, idx) => (
+                                  <i
+                                    key={idx}
+                                    style={{ backgroundColor: stop }}
+                                  />
+                                ))}
+                              </span>
                               {active && (
                                 <Check
                                   size={20}
@@ -688,6 +772,13 @@ export default function AppearanceScreen() {
                             <span className="appearance-gradient-name">
                               {gradientName}
                             </span>
+                            {gradientFilter === 'all' && (
+                              <span className="appearance-gradient-mode-pill">
+                                {g.mode === 'dark'
+                                  ? t('settings.themeDark', 'Sombre')
+                                  : t('settings.themeLight', 'Clair')}
+                              </span>
+                            )}
                           </button>
                         );
                       })}
@@ -738,7 +829,7 @@ export default function AppearanceScreen() {
                           const available = entry.id !== 'obj-miroir'; // Both original images are absent from the catalog assets.
                           const title = t(
                             `appearanceEditor.theme_${entry.id}`,
-                            entry.name,
+                            themeDisplayName(entry, i18n.language),
                           );
                           return (
                             <button

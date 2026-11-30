@@ -152,7 +152,7 @@ describe('contraste universel des thèmes et compositions', () => {
         ).toBeGreaterThanOrEqual(4.5);
       }
     }
-    expect(ALL_THEMES.length).toBeGreaterThanOrEqual(130);
+    expect(ALL_THEMES.length).toBeGreaterThanOrEqual(24);
   });
 
   it('les icônes .solar.icon-ink héritent de currentColor dans les boutons pleins, les états et la barre de lecture', () => {

@@ -1844,11 +1844,14 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 @media (min-width: 560px) { .appearance-gradient-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .appearance-gradient-option { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0; background: transparent; border: 0; text-align: start; cursor: pointer; }
 .appearance-gradient-option:focus-visible .appearance-gradient { outline: 2px solid var(--acc); outline-offset: 2px; }
-.appearance-gradient { position: relative; display: grid; place-items: center; height: 68px; width: 100%; border-radius: calc(16px * var(--radius-scale, 1)); transition: transform 150ms ease; }
+.appearance-gradient { position: relative; display: grid; place-items: center; height: 86px; width: 100%; border-radius: calc(16px * var(--radius-scale, 1)); background-size: cover; background-position: center; overflow: hidden; transition: transform 150ms ease; }
+.appearance-gradient-dots { position: absolute; inset-block-end: 8px; inset-inline-start: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--gc) 72%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid color-mix(in srgb, var(--tx) 12%, transparent); }
+.appearance-gradient-dots i { display: block; width: 8px; height: 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.28); }
+.appearance-gradient-mode-pill { font-size: 12px; font-weight: 500; color: var(--mut); }
 .appearance-gradient-option:active .appearance-gradient { transform: scale(.98); }
 .appearance-gradient,.appearance-thumbnail { border: 1px solid var(--bd); }
 .appearance-gradient.is-active,.appearance-thumbnail.is-active { outline: 2px solid var(--acc); outline-offset: 2px; }
-.appearance-gradient-name { color: var(--tx); font-size: 13px; font-weight: 600; line-height: 1.3; text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appearance-gradient-name { color: var(--tx); font-size: 13px; font-weight: 600; line-height: 1.3; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .appearance-gradient-label { color: var(--tx); background: var(--gc); }
 .appearance-thumbnail { background: color-mix(in srgb,var(--tx) 6%,transparent); }
 .appearance-thumbnail-check { color: var(--tx); background: var(--gc); border-radius: 50%; padding: 2px; }
@@ -1886,8 +1889,8 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .appearance-image-picker { display: grid; gap: 12px; }
 .appearance-categories { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; }
 .appearance-categories button { white-space: nowrap; flex: none; }
-.appearance-image-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 10px; }
-.appearance-image-option { min-width: 0; text-align: start; color: var(--tx); }
+.appearance-image-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 10px; align-items: start; }
+.appearance-image-option { min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: start; color: var(--tx); }
 /* 3/2 = le ratio exact des visuels produits (1248x832, 832x1248 recadrés en
    paysage). En 4/3, `object-fit: cover` rognait 15 % de la hauteur : le sujet
    des portraits composés « haut » disparaissait de la vignette.
@@ -2143,8 +2146,14 @@ html[data-app-bg='gradient'] .icon-chip {
 .reminders-page .border-primary { border-color: var(--acc); }
 .reminders-page .bg-surface { background-color: var(--gc); }
 .reminders-page .bg-surface-tint { background-color: color-mix(in srgb,var(--tx) 9%,var(--gc)); }
-/* Le voile est propre aux fonds image, pas aux dégradés ou au fond uni. */
-.appearance-preview-window:not([data-preview-background='image'])::before { display: none; }
+/* Le voile photographique ne s'applique pas au fond uni ; pour un dégradé,
+   l'aperçu utilise le voile adaptatif `--gradient-wash` garantissant >= 5:1. */
+.appearance-preview-window[data-preview-background='none']::before { display: none; }
+.appearance-preview-window[data-preview-background='gradient']::before {
+  display: block;
+  background: color-mix(in srgb, var(--gc) var(--gradient-wash, 30%), transparent);
+  opacity: 1;
+}
 
 /* Un dégradé réellement peint sur chaque surface, avec un voile adapté au
    contraste de ses couleurs ; les textes restent au premier plan. */
@@ -2923,12 +2932,12 @@ ion-tab-button::part(native):focus-visible {
 }
 
 /* Catalogue de dégradés : échantillon lisible, nom séparé et sélection explicite. */
-.appearance-gradient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
-.appearance-gradient-option { min-width: 0; display: grid; gap: 8px; text-align: center; color: var(--mut); }
+.appearance-gradient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; align-items: start; }
+.appearance-gradient-option { min-width: 0; display: grid; align-content: start; gap: 8px; text-align: center; color: var(--mut); }
 .appearance-gradient-swatch { position: relative; display: block; width: 100%; aspect-ratio: 1.65; border-radius: calc(16px * var(--radius-scale, 1)); box-shadow: inset 0 0 0 1px var(--bd); }
 .appearance-gradient-option:focus-visible { outline: 2px solid var(--tx); outline-offset: 4px; border-radius: calc(16px * var(--radius-scale, 1)); }
 .appearance-gradient-check { position: absolute; bottom: -6px; right: -6px; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: var(--tx); background: var(--gc); box-shadow: 0 2px 8px var(--sh); }
-.appearance-gradient-name { text-transform: capitalize; font-size: 12px; line-height: 1.3; color: var(--mut); }
+.appearance-gradient-name { text-transform: none; font-size: 12px; line-height: 1.3; color: var(--mut); }
 .appearance-gradient-option[aria-pressed='true'] .appearance-gradient-name { color: var(--tx); font-weight: 700; }
 @media (min-width: 600px) { .appearance-gradient-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .appearance-gradient-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -3769,8 +3778,12 @@ html:is([data-transparency='reduced'],[data-contrast='high']) { --panel-bg: var(
 :root .app-main :is(.g2,.card-glass,.surface-glass):focus-visible { outline: 2px solid var(--acc-text); outline-offset: 2px; }
 :root { --shell-wash: color-mix(in srgb, var(--shell-bg) 80%, transparent); }
 :root[data-theme='dark'] { --shell-wash: color-mix(in srgb, var(--shell-bg) 92%, transparent); }
+html[data-app-bg='gradient'] { --shell-wash: color-mix(in srgb, var(--shell-bg) var(--gradient-wash, 30%), transparent); }
+html[data-app-bg='gradient'][data-theme='dark'] { --shell-wash: color-mix(in srgb, var(--shell-bg) var(--gradient-wash, 32%), transparent); }
 .desktop-shell, .mobile-shell .app-main {
   background-image: linear-gradient(var(--shell-wash),var(--shell-wash)), var(--app-bg-image, none);
+  background-size: cover;
+  background-position: center;
 }
 @media (max-width: 767px) {
   :root .mobile-shell .mobile-content :is(.g2,.card-glass,.surface-glass,.stat-card,.stats-chart),

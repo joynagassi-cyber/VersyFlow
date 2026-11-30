@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { ALL_THEMES, themeLandscapeUrl, themeThumbUrl } from '@/theme/theme-catalog';
+import { ALL_THEMES, themeThumbUrl } from '@/theme/theme-catalog';
 import { PHOTO_THEME_COUNT } from '@/theme/photo-themes';
 import { SACRED_THEME_COUNT } from '@/theme/sacred-themes';
-import { GRADIENTS } from '@/theme/tweakcn-presets';
+import {
+  DARK_GRADIENTS,
+  LIGHT_GRADIENTS,
+  MESH_GRADIENTS,
+} from '@/theme/gradients';
 
 describe('onglet Fond', () => {
   const screen = readFileSync('app/settings/appearance.tsx', 'utf8');
@@ -14,18 +18,23 @@ describe('onglet Fond', () => {
     expect(screen).toContain('settingsPolish.liveAppearance');
     expect(screen).not.toContain('setThemeMode(previewMode)');
   });
-  it('sélectionne douze dégradés déjà existants et conserve les autres choix', () => {
-    expect(GRADIENTS.filter((g) => !['sunny-morning', 'malibu-beach', 'true-sunset'].includes(g.id))).toHaveLength(12);
+  it('propose 12 dégradés mesh Mode Clair et 12 dégradés mesh Mode Sombre (24 au total)', () => {
+    expect(LIGHT_GRADIENTS).toHaveLength(12);
+    expect(DARK_GRADIENTS).toHaveLength(12);
+    expect(MESH_GRADIENTS).toHaveLength(24);
+    expect(LIGHT_GRADIENTS.every((g) => g.mode === 'light')).toBe(true);
+    expect(DARK_GRADIENTS.every((g) => g.mode === 'dark')).toBe(true);
     expect(screen).toContain('!BACKGROUND_GRADIENTS.some');
     expect(screen).toContain("setBackgroundType('none')");
+    expect(screen).toContain('gradientFilter');
   });
-  it('propose des miniatures WebP des images présentes avec repli PNG', () => {
-    expect(ALL_THEMES).toHaveLength(100 + PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
-    for (const theme of ALL_THEMES.filter((item) => item.id !== 'obj-miroir')) {
+  it('propose des miniatures WebP vérifiées pour les 26 photographies professionnelles (0 image manquante)', () => {
+    expect(ALL_THEMES).toHaveLength(PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
+    expect(ALL_THEMES).toHaveLength(26);
+    for (const theme of ALL_THEMES) {
       const webp = `public${themeThumbUrl(theme.id)}`;
       expect(existsSync(webp), webp).toBe(true);
     }
-    expect(screen).toContain("entry.id !== 'obj-miroir'");
     expect(screen).toContain('disabled={!available}');
     expect(screen).toContain('loading="lazy"');
     expect(screen).toContain('<picture>');

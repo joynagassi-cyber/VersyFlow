@@ -468,15 +468,17 @@ const record = (id, section, label, verdict, detail, proof) =>
 /* §4.6 — signatures / presets ------------------------------------------------ */
 {
   const presets = new Set(presetBlocks.map((b) => b.name)).size;
-  const gradients = countMatches(read('src/theme/tweakcn-presets.ts'), /className: 'grad-/g);
-  const themes = countMatches(read('src/theme/theme-catalog.ts'), /motif:/g);
+  const gradients = countMatches(read('src/theme/gradients.ts'), /className: 'grad-/g);
+  const themes =
+    countMatches(read('src/theme/sacred-themes.generated.ts'), /motif:/g) +
+    countMatches(read('src/theme/photo-themes.generated.ts'), /motif:/g);
   record(
     'C16',
     '§4.6',
-    'Registres de thèmes : presets, dégradés et thèmes image déclarés une seule fois',
-    presets >= 20 && gradients >= 10 && themes >= 100 ? 'PASS' : 'FAIL',
-    `${presets} presets · ${gradients} dégradés · ${themes} thèmes image`,
-    'grep -c "motif:" src/theme/theme-catalog.ts',
+    'Registres de thèmes : presets, dégradés (clair/sombre) et thèmes photo authentiques déclarés une seule fois',
+    presets >= 20 && gradients >= 24 && themes >= 24 ? 'PASS' : 'FAIL',
+    `${presets} presets · ${gradients} dégradés · ${themes} thèmes photo`,
+    'grep -c "motif:" src/theme/{sacred,photo}-themes.generated.ts',
   );
 }
 

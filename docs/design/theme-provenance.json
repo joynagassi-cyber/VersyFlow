@@ -1,33 +1,31 @@
 {
   "note": "Généré par scripts/theme-provenance.mjs — ne pas éditer à la main.",
-  "generator": "scripts/generate-themes.mjs",
-  "model": "agnes-image-2.5-flash",
-  "endpoint": "https://apihub.agnes-ai.com/v1/images/generations",
-  "promptStyle": "nature photoréaliste, scène complète, lavis teinté dans la famille du thème",
-  "licence": "contenu généré pour VersyFlow — aucune image tierce, aucun visuel sous licence externe",
+  "generator": "scripts/themes/import-sacred-themes.mjs + scripts/themes/import-photo-themes.mjs",
+  "model": "none (authentic optical photography)",
+  "endpoint": "https://unsplash.com/license",
+  "promptStyle": "photographies haute résolution authentiques (architecture sacrée, lumière, nature, chemins) — zéro IA",
+  "licence": "Unsplash License — photographies professionnelles authentiques libres de droits, sans filigrane ni génération IA",
   "formats": {
     "portrait": "832×1248 (mobile, appliqué comme fond)",
     "landscape": "1248×832 (bureau, sélection et bandeau)"
   },
-  "themes": 100,
-  "portraitsPresent": 99,
-  "landscapesPresent": 99,
+  "themes": 26,
+  "portraitsPresent": 26,
+  "landscapesPresent": 26,
   "measuredTones": 0,
-  "missingThemes": [
-    "objets/obj-miroir"
-  ],
+  "missingThemes": [],
   "strays": [],
   "entries": [
     {
-      "id": "esprit-pentecote",
-      "category": "esprit",
-      "label": "Pentecôte",
-      "declaredColor": "#C0392B",
+      "id": "arc-cathedrale-lumiere",
+      "category": "architecture-sacree",
+      "label": "Nef de lumière",
+      "declaredColor": "#B7950B",
       "portrait": {
         "present": true,
-        "path": "/themes/esprit/esprit-pentecote-portrait.webp",
-        "bytes": 52494,
-        "sha256": "7c79105d722abe08",
+        "path": "/themes/architecture-sacree/arc-cathedrale-lumiere-portrait.webp",
+        "bytes": 185300,
+        "sha256": "7b6892934afa1250",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -35,9 +33,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/esprit/esprit-pentecote-landscape.webp",
-        "bytes": 57956,
-        "sha256": "06fcbc13b60f5386",
+        "path": "/themes/architecture-sacree/arc-cathedrale-lumiere-landscape.webp",
+        "bytes": 150236,
+        "sha256": "34d96ced5cefc539",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -46,15 +44,15 @@
       "measured": null
     },
     {
-      "id": "esprit-feu",
-      "category": "esprit",
-      "label": "Feu du Saint-Esprit",
-      "declaredColor": "#E74C3C",
+      "id": "arc-sanctuaire-bois",
+      "category": "architecture-sacree",
+      "label": "Sanctuaire & Recueillement",
+      "declaredColor": "#8D6E63",
       "portrait": {
         "present": true,
-        "path": "/themes/esprit/esprit-feu-portrait.webp",
-        "bytes": 38862,
-        "sha256": "738091f5a326ff69",
+        "path": "/themes/architecture-sacree/arc-sanctuaire-bois-portrait.webp",
+        "bytes": 136456,
+        "sha256": "b42225dc1609cc30",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -62,9 +60,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/esprit/esprit-feu-landscape.webp",
-        "bytes": 38908,
-        "sha256": "a68e7feb9a652cd1",
+        "path": "/themes/architecture-sacree/arc-sanctuaire-bois-landscape.webp",
+        "bytes": 150534,
+        "sha256": "18bff450d494cd1d",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -73,231 +71,15 @@
       "measured": null
     },
     {
-      "id": "esprit-zel",
-      "category": "esprit",
-      "label": "Zèle",
-      "declaredColor": "#F39C12",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-zel-portrait.webp",
-        "bytes": 104326,
-        "sha256": "3a301d9ec5b93f05",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-zel-landscape.webp",
-        "bytes": 91758,
-        "sha256": "cc635875894722cd",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "esprit-olivier",
-      "category": "esprit",
-      "label": "Rameau d’olivier",
-      "declaredColor": "#27AE60",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-olivier-portrait.webp",
-        "bytes": 47696,
-        "sha256": "c9024ed7f1f7b82d",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-olivier-landscape.webp",
-        "bytes": 53698,
-        "sha256": "c59eb4e6d5cc336b",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "esprit-dove",
-      "category": "esprit",
-      "label": "Colombe",
-      "declaredColor": "#3498DB",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-dove-portrait.webp",
-        "bytes": 45172,
-        "sha256": "0b693b84cf6f704d",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-dove-landscape.webp",
-        "bytes": 38672,
-        "sha256": "eb1b90478044c2a6",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "esprit-eau",
-      "category": "esprit",
-      "label": "Eau vive",
-      "declaredColor": "#1ABC9C",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-eau-portrait.webp",
-        "bytes": 66874,
-        "sha256": "be8ebc8f210a2533",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-eau-landscape.webp",
-        "bytes": 62596,
-        "sha256": "131d3f3db808b59e",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "esprit-semin",
-      "category": "esprit",
-      "label": "Sémin (vent)",
-      "declaredColor": "#8E44AD",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-semin-portrait.webp",
-        "bytes": 121394,
-        "sha256": "dcac885d58b16da8",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-semin-landscape.webp",
-        "bytes": 71372,
-        "sha256": "3c74b274c249a3e4",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "esprit-nouvel",
-      "category": "esprit",
-      "label": "Vie nouvelle",
-      "declaredColor": "#2ECC71",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-nouvel-portrait.webp",
-        "bytes": 44662,
-        "sha256": "296da611294f026e",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-nouvel-landscape.webp",
-        "bytes": 45294,
-        "sha256": "3c80837c2a2d8367",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "esprit-tete",
-      "category": "esprit",
-      "label": "Lumière de l’esprit",
-      "declaredColor": "#F1C40F",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-tete-portrait.webp",
-        "bytes": 47098,
-        "sha256": "5b778f2a4c99130f",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-tete-landscape.webp",
-        "bytes": 35976,
-        "sha256": "0d5c6fcfb58e5ab9",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "esprit-rain",
-      "category": "esprit",
-      "label": "Pluie d’esprit",
-      "declaredColor": "#5DADE2",
-      "portrait": {
-        "present": true,
-        "path": "/themes/esprit/esprit-rain-portrait.webp",
-        "bytes": 61446,
-        "sha256": "437e6729ce3a1cd6",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/esprit/esprit-rain-landscape.webp",
-        "bytes": 62288,
-        "sha256": "522129783d2e1f07",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-pasque",
-      "category": "evenements",
-      "label": "Pâque",
+      "id": "arc-vitrail-grace",
+      "category": "architecture-sacree",
+      "label": "Rosace & Vitrail",
       "declaredColor": "#7D3C98",
       "portrait": {
         "present": true,
-        "path": "/themes/evenements/ev-pasque-portrait.webp",
-        "bytes": 62398,
-        "sha256": "e072624233b6caaf",
+        "path": "/themes/architecture-sacree/arc-vitrail-grace-portrait.webp",
+        "bytes": 313828,
+        "sha256": "813e53fb7731122b",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -305,9 +87,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/evenements/ev-pasque-landscape.webp",
-        "bytes": 72166,
-        "sha256": "314e6a95cdfa7282",
+        "path": "/themes/architecture-sacree/arc-vitrail-grace-landscape.webp",
+        "bytes": 385776,
+        "sha256": "df4c571608e677d6",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -316,15 +98,15 @@
       "measured": null
     },
     {
-      "id": "ev-noel",
-      "category": "evenements",
-      "label": "Noël",
-      "declaredColor": "#1E8449",
+      "id": "arc-cloitre-olivier",
+      "category": "architecture-sacree",
+      "label": "Cloître & Arches",
+      "declaredColor": "#B9770E",
       "portrait": {
         "present": true,
-        "path": "/themes/evenements/ev-noel-portrait.webp",
-        "bytes": 60054,
-        "sha256": "570bebbd98ff12b1",
+        "path": "/themes/architecture-sacree/arc-cloitre-olivier-portrait.webp",
+        "bytes": 221530,
+        "sha256": "38c56eabac8f8f08",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -332,9 +114,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/evenements/ev-noel-landscape.webp",
-        "bytes": 59956,
-        "sha256": "15e70d80213447c8",
+        "path": "/themes/architecture-sacree/arc-cloitre-olivier-landscape.webp",
+        "bytes": 210774,
+        "sha256": "82466984efec2ce6",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -343,258 +125,15 @@
       "measured": null
     },
     {
-      "id": "ev-epee",
-      "category": "evenements",
-      "label": "Épiphanie",
-      "declaredColor": "#F4D03F",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-epee-portrait.webp",
-        "bytes": 26062,
-        "sha256": "56eac1f289686c5d",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-epee-landscape.webp",
-        "bytes": 28802,
-        "sha256": "c4967b99f117cd9e",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-temple",
-      "category": "evenements",
-      "label": "Temple",
-      "declaredColor": "#B03A2E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-temple-portrait.webp",
-        "bytes": 56150,
-        "sha256": "2bfcfd4dc0e8cf94",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-temple-landscape.webp",
-        "bytes": 47580,
-        "sha256": "dd4fd39b593b4b55",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-lent",
-      "category": "evenements",
-      "label": "Carême",
-      "declaredColor": "#566573",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-lent-portrait.webp",
-        "bytes": 32108,
-        "sha256": "6280d01ddd476aa0",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-lent-landscape.webp",
-        "bytes": 50024,
-        "sha256": "14bb48c16da558a7",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-ascension",
-      "category": "evenements",
-      "label": "Ascension",
-      "declaredColor": "#2C3E50",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-ascension-portrait.webp",
-        "bytes": 23674,
-        "sha256": "7abb0614037101d6",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-ascension-landscape.webp",
-        "bytes": 35054,
-        "sha256": "34a7776093ff3f81",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-toussaint",
-      "category": "evenements",
-      "label": "Toussaint",
-      "declaredColor": "#154360",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-toussaint-portrait.webp",
-        "bytes": 63562,
-        "sha256": "13c35e0783448953",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-toussaint-landscape.webp",
-        "bytes": 53336,
-        "sha256": "c3c4be3cb52228ae",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-resurrection",
-      "category": "evenements",
-      "label": "Résurrection",
-      "declaredColor": "#A93226",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-resurrection-portrait.webp",
-        "bytes": 49324,
-        "sha256": "39b55e0a2588e96f",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-resurrection-landscape.webp",
-        "bytes": 59484,
-        "sha256": "9323130eb01631e2",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-bapteme",
-      "category": "evenements",
-      "label": "Baptême",
-      "declaredColor": "#148F77",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-bapteme-portrait.webp",
-        "bytes": 46112,
-        "sha256": "2b0f7a09bd4b10de",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-bapteme-landscape.webp",
-        "bytes": 65044,
-        "sha256": "dc57c0eead47c2fa",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ev-harvest",
-      "category": "evenements",
-      "label": "Moisson",
-      "declaredColor": "#B7950B",
-      "portrait": {
-        "present": true,
-        "path": "/themes/evenements/ev-harvest-portrait.webp",
-        "bytes": 64350,
-        "sha256": "65589be93a6ad2af",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/evenements/ev-harvest-landscape.webp",
-        "bytes": 103340,
-        "sha256": "54bcbf766a09049e",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-paris",
-      "category": "villes",
-      "label": "Paris",
-      "declaredColor": "#34495E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-paris-portrait.webp",
-        "bytes": 63838,
-        "sha256": "cbc109da14953534",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-paris-landscape.webp",
-        "bytes": 56318,
-        "sha256": "1a5433d51af55d85",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-berlin",
-      "category": "villes",
-      "label": "Berlin",
+      "id": "arc-chapelle-colline",
+      "category": "architecture-sacree",
+      "label": "Voûte de lumière",
       "declaredColor": "#7F8C8D",
       "portrait": {
         "present": true,
-        "path": "/themes/villes/villes-berlin-portrait.webp",
-        "bytes": 48968,
-        "sha256": "745a07ef6818bc4a",
+        "path": "/themes/architecture-sacree/arc-chapelle-colline-portrait.webp",
+        "bytes": 223804,
+        "sha256": "af3b13e557ccc18f",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -602,9 +141,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/villes/villes-berlin-landscape.webp",
-        "bytes": 49502,
-        "sha256": "468351b66247abf6",
+        "path": "/themes/architecture-sacree/arc-chapelle-colline-landscape.webp",
+        "bytes": 213080,
+        "sha256": "145536732cb09688",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -613,96 +152,15 @@
       "measured": null
     },
     {
-      "id": "villes-caire",
-      "category": "villes",
-      "label": "Le Caire",
-      "declaredColor": "#B7950B",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-caire-portrait.webp",
-        "bytes": 31118,
-        "sha256": "76a802c7588f8ae4",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-caire-landscape.webp",
-        "bytes": 33842,
-        "sha256": "bd99b1ea24766382",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-pekin",
-      "category": "villes",
-      "label": "Pékin",
-      "declaredColor": "#922B21",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-pekin-portrait.webp",
-        "bytes": 54128,
-        "sha256": "90c4018fa4f62b4e",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-pekin-landscape.webp",
-        "bytes": 40620,
-        "sha256": "350f4534fed93e4e",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-madrid",
-      "category": "villes",
-      "label": "Madrid",
-      "declaredColor": "#CA6F1E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-madrid-portrait.webp",
-        "bytes": 35976,
-        "sha256": "99b4845f0e8fed4f",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-madrid-landscape.webp",
-        "bytes": 34986,
-        "sha256": "b4f45199e7cb0a21",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-lisbonne",
-      "category": "villes",
-      "label": "Lisbonne",
+      "id": "arc-chapelle-cotiere",
+      "category": "architecture-sacree",
+      "label": "Chapelle sur la mer",
       "declaredColor": "#1F618D",
       "portrait": {
         "present": true,
-        "path": "/themes/villes/villes-lisbonne-portrait.webp",
-        "bytes": 58404,
-        "sha256": "191f01d08db9f629",
+        "path": "/themes/architecture-sacree/arc-chapelle-cotiere-portrait.webp",
+        "bytes": 124684,
+        "sha256": "2aea44d692fd227c",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -710,9 +168,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/villes/villes-lisbonne-landscape.webp",
-        "bytes": 58864,
-        "sha256": "17b47412facee320",
+        "path": "/themes/architecture-sacree/arc-chapelle-cotiere-landscape.webp",
+        "bytes": 147012,
+        "sha256": "a9392e2f0f99f501",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -721,177 +179,15 @@
       "measured": null
     },
     {
-      "id": "villes-jakarta",
-      "category": "villes",
-      "label": "Jakarta",
-      "declaredColor": "#148F77",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-jakarta-portrait.webp",
-        "bytes": 87774,
-        "sha256": "23df164aaa44fb77",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-jakarta-landscape.webp",
-        "bytes": 74852,
-        "sha256": "e3c42dd846a09a2d",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-delhi",
-      "category": "villes",
-      "label": "Delhi",
-      "declaredColor": "#B03A2E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-delhi-portrait.webp",
-        "bytes": 56318,
-        "sha256": "8f01dfbf4c91cff3",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-delhi-landscape.webp",
-        "bytes": 67262,
-        "sha256": "e3855ec99992404d",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-istanbul",
-      "category": "villes",
-      "label": "Istanbul",
-      "declaredColor": "#5B2C6F",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-istanbul-portrait.webp",
-        "bytes": 43896,
-        "sha256": "7654ef0b0221b006",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-istanbul-landscape.webp",
-        "bytes": 46554,
-        "sha256": "414ea798f95db6c6",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "villes-stpetersbourg",
-      "category": "villes",
-      "label": "St Pétersbourg",
-      "declaredColor": "#1A5276",
-      "portrait": {
-        "present": true,
-        "path": "/themes/villes/villes-stpetersbourg-portrait.webp",
-        "bytes": 56026,
-        "sha256": "2d2ee497d4008323",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/villes/villes-stpetersbourg-landscape.webp",
-        "bytes": 55086,
-        "sha256": "2513a09c04d729c6",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-trees",
-      "category": "natures",
-      "label": "Forêt",
-      "declaredColor": "#1E8449",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-trees-portrait.webp",
-        "bytes": 100836,
-        "sha256": "81e7090aa745de52",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-trees-landscape.webp",
-        "bytes": 67788,
-        "sha256": "23d2b4156b1a7063",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-mont",
-      "category": "natures",
-      "label": "Montagnes",
-      "declaredColor": "#4A235A",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-mont-portrait.webp",
-        "bytes": 42734,
-        "sha256": "25eba9aa12b3e6af",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-mont-landscape.webp",
-        "bytes": 36594,
-        "sha256": "84b0b49be1ad8c08",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-cactus",
-      "category": "natures",
-      "label": "Désert",
+      "id": "arc-maison-paisible",
+      "category": "architecture-sacree",
+      "label": "Cloître sculpté",
       "declaredColor": "#CA6F1E",
       "portrait": {
         "present": true,
-        "path": "/themes/natures/nat-cactus-portrait.webp",
-        "bytes": 33986,
-        "sha256": "70001cf873d4af9f",
+        "path": "/themes/architecture-sacree/arc-maison-paisible-portrait.webp",
+        "bytes": 236944,
+        "sha256": "6d0d98ef109d8d1b",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -899,9 +195,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/natures/nat-cactus-landscape.webp",
-        "bytes": 32590,
-        "sha256": "97f7068faed0fdcf",
+        "path": "/themes/architecture-sacree/arc-maison-paisible-landscape.webp",
+        "bytes": 298612,
+        "sha256": "ce69e2a88fd4bb32",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -910,528 +206,15 @@
       "measured": null
     },
     {
-      "id": "nat-fleurs",
-      "category": "natures",
-      "label": "Fleurs",
-      "declaredColor": "#C2185B",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-fleurs-portrait.webp",
-        "bytes": 51458,
-        "sha256": "341502f36d91f291",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-fleurs-landscape.webp",
-        "bytes": 61812,
-        "sha256": "42736f05341af06a",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-feuille",
-      "category": "natures",
-      "label": "Feuillage",
-      "declaredColor": "#27AE60",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-feuille-portrait.webp",
-        "bytes": 72420,
-        "sha256": "d421b3f16d7450a0",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-feuille-landscape.webp",
-        "bytes": 84204,
-        "sha256": "8b9790adf6334011",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-paon",
-      "category": "natures",
-      "label": "Oiseau",
-      "declaredColor": "#1565C0",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-paon-portrait.webp",
-        "bytes": 98832,
-        "sha256": "539e53ae99cc63c6",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-paon-landscape.webp",
-        "bytes": 95978,
-        "sha256": "f3bd2ae20827d222",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-lune",
-      "category": "natures",
-      "label": "Lune",
-      "declaredColor": "#1B4F72",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-lune-portrait.webp",
-        "bytes": 47976,
-        "sha256": "7b18c4baf36bfa31",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-lune-landscape.webp",
-        "bytes": 41400,
-        "sha256": "1782c21d7e335ba9",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-sun",
-      "category": "natures",
-      "label": "Soleil",
-      "declaredColor": "#F39C12",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-sun-portrait.webp",
-        "bytes": 36456,
-        "sha256": "cd067615e15828e3",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-sun-landscape.webp",
-        "bytes": 40672,
-        "sha256": "c2d26c0d7f159b53",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-ocean",
-      "category": "natures",
-      "label": "Océan",
-      "declaredColor": "#0E6655",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-ocean-portrait.webp",
-        "bytes": 37154,
-        "sha256": "8dacb9b3fafa6e85",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-ocean-landscape.webp",
-        "bytes": 33998,
-        "sha256": "29eb01e8f7b4e48d",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "nat-pluie",
-      "category": "natures",
-      "label": "Pluie",
-      "declaredColor": "#21618C",
-      "portrait": {
-        "present": true,
-        "path": "/themes/natures/nat-pluie-portrait.webp",
-        "bytes": 56314,
-        "sha256": "2b2a041657541618",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/natures/nat-pluie-landscape.webp",
-        "bytes": 58984,
-        "sha256": "e56bdd34c5e0e155",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-livre",
-      "category": "sagesse",
-      "label": "Livre",
-      "declaredColor": "#6E2C00",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-livre-portrait.webp",
-        "bytes": 51138,
-        "sha256": "3f12b29d23379bf9",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-livre-landscape.webp",
-        "bytes": 44138,
-        "sha256": "0bd34482c8c11739",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-plume",
-      "category": "sagesse",
-      "label": "Plume",
-      "declaredColor": "#283747",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-plume-portrait.webp",
-        "bytes": 35914,
-        "sha256": "2553c4fd4c24ce49",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-plume-landscape.webp",
-        "bytes": 37350,
-        "sha256": "fc9f467c6b90e41a",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-lam",
-      "category": "sagesse",
-      "label": "Lamplume",
-      "declaredColor": "#B9770E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-lam-portrait.webp",
-        "bytes": 47900,
-        "sha256": "8ab00e4694411329",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-lam-landscape.webp",
-        "bytes": 65120,
-        "sha256": "cf136ed1b2d8f706",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-perle",
-      "category": "sagesse",
-      "label": "Perle",
-      "declaredColor": "#A569BD",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-perle-portrait.webp",
-        "bytes": 78410,
-        "sha256": "cef3aa232928b421",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-perle-landscape.webp",
-        "bytes": 104190,
-        "sha256": "8aab2d85982d80f6",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-miroir",
-      "category": "sagesse",
-      "label": "Miroir",
-      "declaredColor": "#566573",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-miroir-portrait.webp",
-        "bytes": 26400,
-        "sha256": "7afa217e15f443a5",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-miroir-landscape.webp",
-        "bytes": 26572,
-        "sha256": "c713db67c1c67c27",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-tri",
-      "category": "sagesse",
-      "label": "Triangle",
-      "declaredColor": "#1F618D",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-tri-portrait.webp",
-        "bytes": 57956,
-        "sha256": "44822c6f695d6182",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-tri-landscape.webp",
-        "bytes": 51234,
-        "sha256": "7b32da232e2b4fec",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-horloger",
-      "category": "sagesse",
-      "label": "Boussole",
-      "declaredColor": "#117864",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-horloger-portrait.webp",
-        "bytes": 62172,
-        "sha256": "6dc33723a1282045",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-horloger-landscape.webp",
-        "bytes": 50860,
-        "sha256": "01bc4e4a31746e34",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-geometrie",
-      "category": "sagesse",
-      "label": "Geométrie",
-      "declaredColor": "#4A235A",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-geometrie-portrait.webp",
-        "bytes": 73226,
-        "sha256": "06847ed928e1a71b",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-geometrie-landscape.webp",
-        "bytes": 76076,
-        "sha256": "782f145ec6ff7ab7",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-colonne",
-      "category": "sagesse",
-      "label": "Colonne",
-      "declaredColor": "#7B241C",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-colonne-portrait.webp",
-        "bytes": 31498,
-        "sha256": "b12d7e6e7397e015",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-colonne-landscape.webp",
-        "bytes": 39862,
-        "sha256": "582786d5fed00bb5",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sag-sceau",
-      "category": "sagesse",
-      "label": "Sceau",
-      "declaredColor": "#B03A2E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/sagesse/sag-sceau-portrait.webp",
-        "bytes": 40954,
-        "sha256": "7a6217424e5e3a03",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/sagesse/sag-sceau-landscape.webp",
-        "bytes": 43170,
-        "sha256": "08d5d920fa791c6a",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "frat-pains",
-      "category": "fraternite",
-      "label": "Pain partagé",
-      "declaredColor": "#B9770E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/fraternite/frat-pains-portrait.webp",
-        "bytes": 60060,
-        "sha256": "994bf31f62eb65bf",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/fraternite/frat-pains-landscape.webp",
-        "bytes": 54024,
-        "sha256": "1cd986b126935378",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "frat-table",
-      "category": "fraternite",
-      "label": "Table commune",
-      "declaredColor": "#6E2C00",
-      "portrait": {
-        "present": true,
-        "path": "/themes/fraternite/frat-table-portrait.webp",
-        "bytes": 63932,
-        "sha256": "0b6e11da0b261570",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/fraternite/frat-table-landscape.webp",
-        "bytes": 55810,
-        "sha256": "1e7d4783b9858977",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "frat-mains",
-      "category": "fraternite",
-      "label": "Mains jointes",
+      "id": "arc-arche-jerusalem",
+      "category": "architecture-sacree",
+      "label": "Pierres de Jérusalem",
       "declaredColor": "#A04000",
       "portrait": {
         "present": true,
-        "path": "/themes/fraternite/frat-mains-portrait.webp",
-        "bytes": 49450,
-        "sha256": "e1f871f55cb5672b",
+        "path": "/themes/architecture-sacree/arc-arche-jerusalem-portrait.webp",
+        "bytes": 172636,
+        "sha256": "b02b01fa7b290d81",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -1439,9 +222,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/fraternite/frat-mains-landscape.webp",
-        "bytes": 43376,
-        "sha256": "e202bc294fe05288",
+        "path": "/themes/architecture-sacree/arc-arche-jerusalem-landscape.webp",
+        "bytes": 184770,
+        "sha256": "4dcb6d0c37ff5dd4",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -1450,15 +233,15 @@
       "measured": null
     },
     {
-      "id": "frat-cord",
-      "category": "fraternite",
-      "label": "Cordes liées",
-      "declaredColor": "#1F618D",
+      "id": "lum-pages-aube",
+      "category": "lumieres",
+      "label": "Pages dans la lumière",
+      "declaredColor": "#B9770E",
       "portrait": {
         "present": true,
-        "path": "/themes/fraternite/frat-cord-portrait.webp",
-        "bytes": 56928,
-        "sha256": "81836f7a136b3e4f",
+        "path": "/themes/lumieres/lum-pages-aube-portrait.webp",
+        "bytes": 16104,
+        "sha256": "ebe309abf83f6bed",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -1466,9 +249,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/fraternite/frat-cord-landscape.webp",
-        "bytes": 54574,
-        "sha256": "6eb8863886ceb186",
+        "path": "/themes/lumieres/lum-pages-aube-landscape.webp",
+        "bytes": 20330,
+        "sha256": "11ce8d7aadd7e524",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -1477,15 +260,69 @@
       "measured": null
     },
     {
-      "id": "frat-grenade",
-      "category": "fraternite",
-      "label": "Cèdre",
+      "id": "lum-veillee-parole",
+      "category": "lumieres",
+      "label": "Veillée d’étude",
+      "declaredColor": "#A04000",
+      "portrait": {
+        "present": true,
+        "path": "/themes/lumieres/lum-veillee-parole-portrait.webp",
+        "bytes": 99624,
+        "sha256": "54121f94efa0963b",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/lumieres/lum-veillee-parole-landscape.webp",
+        "bytes": 81712,
+        "sha256": "35e1f62d1de86d33",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "lum-olivier-or",
+      "category": "lumieres",
+      "label": "Olivier au couchant",
+      "declaredColor": "#9A7D0A",
+      "portrait": {
+        "present": true,
+        "path": "/themes/lumieres/lum-olivier-or-portrait.webp",
+        "bytes": 332042,
+        "sha256": "f37dbf98b93caf0e",
+        "ext": "webp",
+        "width": 832,
+        "height": 1248,
+        "meanColor": null
+      },
+      "landscape": {
+        "present": true,
+        "path": "/themes/lumieres/lum-olivier-or-landscape.webp",
+        "bytes": 341518,
+        "sha256": "e1459f1575de2776",
+        "ext": "webp",
+        "width": 1248,
+        "height": 832,
+        "meanColor": null
+      },
+      "measured": null
+    },
+    {
+      "id": "lum-feuillage-soleil",
+      "category": "lumieres",
+      "label": "Clarté dans les rameaux",
       "declaredColor": "#1E8449",
       "portrait": {
         "present": true,
-        "path": "/themes/fraternite/frat-grenade-portrait.webp",
-        "bytes": 70642,
-        "sha256": "78db2459c29f8ea1",
+        "path": "/themes/lumieres/lum-feuillage-soleil-portrait.webp",
+        "bytes": 94782,
+        "sha256": "58121db74fa00fd6",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -1493,9 +330,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/fraternite/frat-grenade-landscape.webp",
-        "bytes": 58950,
-        "sha256": "a3353410e03ed633",
+        "path": "/themes/lumieres/lum-feuillage-soleil-landscape.webp",
+        "bytes": 77936,
+        "sha256": "2727f93663107b9e",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -1504,150 +341,15 @@
       "measured": null
     },
     {
-      "id": "frat-lantern",
-      "category": "fraternite",
-      "label": "Lanterne",
-      "declaredColor": "#B9770E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/fraternite/frat-lantern-portrait.webp",
-        "bytes": 43036,
-        "sha256": "9cfdb9425c2d77f4",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/fraternite/frat-lantern-landscape.webp",
-        "bytes": 45250,
-        "sha256": "693e7ef1cdfaa6f7",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "frat-rainbow",
-      "category": "fraternite",
-      "label": "Arc-en-ciel",
-      "declaredColor": "#C2185B",
-      "portrait": {
-        "present": true,
-        "path": "/themes/fraternite/frat-rainbow-portrait.webp",
-        "bytes": 83960,
-        "sha256": "2a029640249b87ef",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/fraternite/frat-rainbow-landscape.webp",
-        "bytes": 59222,
-        "sha256": "115bc6be24434e62",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "frat-tour",
-      "category": "fraternite",
-      "label": "Tour",
-      "declaredColor": "#283747",
-      "portrait": {
-        "present": true,
-        "path": "/themes/fraternite/frat-tour-portrait.webp",
-        "bytes": 28780,
-        "sha256": "a6718a68298ffa90",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/fraternite/frat-tour-landscape.webp",
-        "bytes": 30682,
-        "sha256": "065e4a526f2786b3",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "frat-oiseaux",
-      "category": "fraternite",
-      "label": "Oiseaux",
-      "declaredColor": "#1565C0",
-      "portrait": {
-        "present": true,
-        "path": "/themes/fraternite/frat-oiseaux-portrait.webp",
-        "bytes": 61092,
-        "sha256": "f9ec3320d51e3d35",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/fraternite/frat-oiseaux-landscape.webp",
-        "bytes": 104322,
-        "sha256": "1b7d502b2f6eb0dc",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "frat-couron",
-      "category": "fraternite",
-      "label": "Couronne",
-      "declaredColor": "#B03A2E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/fraternite/frat-couron-portrait.webp",
-        "bytes": 44338,
-        "sha256": "6b7e12b065de9cec",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/fraternite/frat-couron-landscape.webp",
-        "bytes": 40782,
-        "sha256": "433e389896e86465",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "lum-etoile",
+      "id": "lum-voute-pierre",
       "category": "lumieres",
-      "label": "Étoile",
-      "declaredColor": "#F1C40F",
+      "label": "Voûte dorée",
+      "declaredColor": "#B7950B",
       "portrait": {
         "present": true,
-        "path": "/themes/lumieres/lum-etoile-portrait.webp",
-        "bytes": 27580,
-        "sha256": "909a341e1e55b4b3",
+        "path": "/themes/lumieres/lum-voute-pierre-portrait.webp",
+        "bytes": 85504,
+        "sha256": "1efc29adbc8ed512",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -1655,9 +357,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/lumieres/lum-etoile-landscape.webp",
-        "bytes": 28834,
-        "sha256": "367004e86f2ef215",
+        "path": "/themes/lumieres/lum-voute-pierre-landscape.webp",
+        "bytes": 149494,
+        "sha256": "729704fb408dbe15",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -1666,96 +368,15 @@
       "measured": null
     },
     {
-      "id": "lum-lanter",
+      "id": "lum-ciel-etoile",
       "category": "lumieres",
-      "label": "Lanterne",
-      "declaredColor": "#E67E22",
-      "portrait": {
-        "present": true,
-        "path": "/themes/lumieres/lum-lanter-portrait.webp",
-        "bytes": 50772,
-        "sha256": "cd198fe2def72133",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/lumieres/lum-lanter-landscape.webp",
-        "bytes": 68280,
-        "sha256": "445bf391608726e1",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "lum-chand",
-      "category": "lumieres",
-      "label": "Chandelle",
-      "declaredColor": "#F9E79F",
-      "portrait": {
-        "present": true,
-        "path": "/themes/lumieres/lum-chand-portrait.webp",
-        "bytes": 26870,
-        "sha256": "c9337f45b4c4bf49",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/lumieres/lum-chand-landscape.webp",
-        "bytes": 41860,
-        "sha256": "312901f5ff30b380",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "lum-bougie",
-      "category": "lumieres",
-      "label": "Bougie",
-      "declaredColor": "#F4D03F",
-      "portrait": {
-        "present": true,
-        "path": "/themes/lumieres/lum-bougie-portrait.webp",
-        "bytes": 51790,
-        "sha256": "38e13b9a5f8954ae",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/lumieres/lum-bougie-landscape.webp",
-        "bytes": 58524,
-        "sha256": "e8e96aaa040c128e",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "lum-lune",
-      "category": "lumieres",
-      "label": "Lune",
+      "label": "Voûte étoilée",
       "declaredColor": "#1B4F72",
       "portrait": {
         "present": true,
-        "path": "/themes/lumieres/lum-lune-portrait.webp",
-        "bytes": 53212,
-        "sha256": "ce95b540f79efe8a",
+        "path": "/themes/lumieres/lum-ciel-etoile-portrait.webp",
+        "bytes": 225582,
+        "sha256": "a80c5131478b36a8",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -1763,9 +384,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/lumieres/lum-lune-landscape.webp",
-        "bytes": 55560,
-        "sha256": "b0f10bd72299f5d5",
+        "path": "/themes/lumieres/lum-ciel-etoile-landscape.webp",
+        "bytes": 215336,
+        "sha256": "09d66dbdf3f4d185",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -1774,15 +395,15 @@
       "measured": null
     },
     {
-      "id": "lum-sunrise",
-      "category": "lumieres",
-      "label": "Lever de soleil",
-      "declaredColor": "#CA6F1E",
+      "id": "pho-lac",
+      "category": "photos-nature",
+      "label": "Lac des Dolomites",
+      "declaredColor": "#1B4F72",
       "portrait": {
         "present": true,
-        "path": "/themes/lumieres/lum-sunrise-portrait.webp",
-        "bytes": 38356,
-        "sha256": "d9d65811cb2d52b6",
+        "path": "/themes/photos-nature/pho-lac-portrait.webp",
+        "bytes": 218114,
+        "sha256": "a1608c2f41e7087a",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -1790,9 +411,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/lumieres/lum-sunrise-landscape.webp",
-        "bytes": 45820,
-        "sha256": "44c4e2f325f65ea1",
+        "path": "/themes/photos-nature/pho-lac-landscape.webp",
+        "bytes": 194500,
+        "sha256": "f8880e18945a52a2",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -1801,204 +422,15 @@
       "measured": null
     },
     {
-      "id": "lum-lamp",
-      "category": "lumieres",
-      "label": "Lampe",
-      "declaredColor": "#B9770E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/lumieres/lum-lamp-portrait.webp",
-        "bytes": 44018,
-        "sha256": "e5e4b7ec20181223",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/lumieres/lum-lamp-landscape.webp",
-        "bytes": 33460,
-        "sha256": "e46d2b7badc8c65b",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "lum-feu",
-      "category": "lumieres",
-      "label": "Feu de camp",
-      "declaredColor": "#E74C3C",
-      "portrait": {
-        "present": true,
-        "path": "/themes/lumieres/lum-feu-portrait.webp",
-        "bytes": 59182,
-        "sha256": "04ce7c247b005417",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/lumieres/lum-feu-landscape.webp",
-        "bytes": 47372,
-        "sha256": "8749dad2862bdfa0",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "lum-phares",
-      "category": "lumieres",
-      "label": "Phare",
-      "declaredColor": "#1565C0",
-      "portrait": {
-        "present": true,
-        "path": "/themes/lumieres/lum-phares-portrait.webp",
-        "bytes": 55642,
-        "sha256": "2a5ac0f678054519",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/lumieres/lum-phares-landscape.webp",
-        "bytes": 37216,
-        "sha256": "17616d3a5cd73ed5",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "lum-diamant",
-      "category": "lumieres",
-      "label": "Diamant",
-      "declaredColor": "#A569BD",
-      "portrait": {
-        "present": true,
-        "path": "/themes/lumieres/lum-diamant-portrait.webp",
-        "bytes": 39886,
-        "sha256": "ddf0a09ffb9d306c",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/lumieres/lum-diamant-landscape.webp",
-        "bytes": 34344,
-        "sha256": "32548f3342c86191",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sai-printemps",
-      "category": "saisons",
-      "label": "Printemps",
-      "declaredColor": "#27AE60",
-      "portrait": {
-        "present": true,
-        "path": "/themes/saisons/sai-printemps-portrait.webp",
-        "bytes": 91828,
-        "sha256": "128c142f945abfeb",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/saisons/sai-printemps-landscape.webp",
-        "bytes": 74450,
-        "sha256": "8facb1384e4c1fea",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sai-ete",
-      "category": "saisons",
-      "label": "Été",
-      "declaredColor": "#F39C12",
-      "portrait": {
-        "present": true,
-        "path": "/themes/saisons/sai-ete-portrait.webp",
-        "bytes": 35140,
-        "sha256": "521c2dd50a0f22de",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/saisons/sai-ete-landscape.webp",
-        "bytes": 41148,
-        "sha256": "4481dbf3cc32ba72",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sai-autome",
-      "category": "saisons",
-      "label": "Automne",
-      "declaredColor": "#CA6F1E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/saisons/sai-autome-portrait.webp",
-        "bytes": 58338,
-        "sha256": "4e0f1dc6239123cd",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/saisons/sai-autome-landscape.webp",
-        "bytes": 48234,
-        "sha256": "67e49b035bf73a48",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sai-hiver",
-      "category": "saisons",
-      "label": "Hiver",
+      "id": "pho-aube-alpine",
+      "category": "photos-nature",
+      "label": "Aube sur les cimes",
       "declaredColor": "#21618C",
       "portrait": {
         "present": true,
-        "path": "/themes/saisons/sai-hiver-portrait.webp",
-        "bytes": 64102,
-        "sha256": "4d62eaa0c26d5f24",
+        "path": "/themes/photos-nature/pho-aube-alpine-portrait.webp",
+        "bytes": 62322,
+        "sha256": "96fa73f3b6ee8400",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2006,9 +438,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/saisons/sai-hiver-landscape.webp",
-        "bytes": 59892,
-        "sha256": "b17ad5a7bf8049e2",
+        "path": "/themes/photos-nature/pho-aube-alpine-landscape.webp",
+        "bytes": 77822,
+        "sha256": "6cafc79da50c0113",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2017,15 +449,15 @@
       "measured": null
     },
     {
-      "id": "sai-neige",
-      "category": "saisons",
-      "label": "Neige",
-      "declaredColor": "#1B4F72",
+      "id": "pho-cervin",
+      "category": "photos-nature",
+      "label": "Reflet du Cervin",
+      "declaredColor": "#283747",
       "portrait": {
         "present": true,
-        "path": "/themes/saisons/sai-neige-portrait.webp",
-        "bytes": 76812,
-        "sha256": "5613af6a1e1ffea4",
+        "path": "/themes/photos-nature/pho-cervin-portrait.webp",
+        "bytes": 74242,
+        "sha256": "5b2b0e6874191600",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2033,9 +465,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/saisons/sai-neige-landscape.webp",
-        "bytes": 101782,
-        "sha256": "c0fca15a7d9b3c22",
+        "path": "/themes/photos-nature/pho-cervin-landscape.webp",
+        "bytes": 81964,
+        "sha256": "0e915fb340c791ac",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2044,69 +476,15 @@
       "measured": null
     },
     {
-      "id": "sai-rain",
-      "category": "saisons",
-      "label": "Pluie",
-      "declaredColor": "#566573",
-      "portrait": {
-        "present": true,
-        "path": "/themes/saisons/sai-rain-portrait.webp",
-        "bytes": 55188,
-        "sha256": "e0da0f2cbfab895d",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/saisons/sai-rain-landscape.webp",
-        "bytes": 42348,
-        "sha256": "1d35503acdb3e3aa",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sai-fleur",
-      "category": "saisons",
-      "label": "Fleur",
-      "declaredColor": "#C2185B",
-      "portrait": {
-        "present": true,
-        "path": "/themes/saisons/sai-fleur-portrait.webp",
-        "bytes": 60796,
-        "sha256": "b584a61a4e733201",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/saisons/sai-fleur-landscape.webp",
-        "bytes": 73604,
-        "sha256": "dd2c617d6f7b53b6",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "sai-feuille",
-      "category": "saisons",
-      "label": "Feuille",
+      "id": "pho-foret-brume",
+      "category": "photos-nature",
+      "label": "Sapins dans la brume",
       "declaredColor": "#1E8449",
       "portrait": {
         "present": true,
-        "path": "/themes/saisons/sai-feuille-portrait.webp",
-        "bytes": 82826,
-        "sha256": "1609b44a920e1787",
+        "path": "/themes/photos-nature/pho-foret-brume-portrait.webp",
+        "bytes": 173990,
+        "sha256": "fe62935ae4471db0",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2114,9 +492,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/saisons/sai-feuille-landscape.webp",
-        "bytes": 84550,
-        "sha256": "609c73de6d39ce75",
+        "path": "/themes/photos-nature/pho-foret-brume-landscape.webp",
+        "bytes": 154516,
+        "sha256": "1144d8a14866d382",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2125,15 +503,15 @@
       "measured": null
     },
     {
-      "id": "sai-nuit",
-      "category": "saisons",
-      "label": "Nuit",
-      "declaredColor": "#154360",
+      "id": "pho-canopee-brume",
+      "category": "photos-nature",
+      "label": "Canopée boréale",
+      "declaredColor": "#0E6655",
       "portrait": {
         "present": true,
-        "path": "/themes/saisons/sai-nuit-portrait.webp",
-        "bytes": 60938,
-        "sha256": "77b648ff61846d45",
+        "path": "/themes/photos-nature/pho-canopee-brume-portrait.webp",
+        "bytes": 259812,
+        "sha256": "9b3a333ead3fa891",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2141,9 +519,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/saisons/sai-nuit-landscape.webp",
-        "bytes": 59064,
-        "sha256": "60b1e4d2bab2222d",
+        "path": "/themes/photos-nature/pho-canopee-brume-landscape.webp",
+        "bytes": 278766,
+        "sha256": "4196c544fd65ef59",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2152,42 +530,15 @@
       "measured": null
     },
     {
-      "id": "sai-dawn",
-      "category": "saisons",
-      "label": "Aube",
-      "declaredColor": "#F4D03F",
-      "portrait": {
-        "present": true,
-        "path": "/themes/saisons/sai-dawn-portrait.webp",
-        "bytes": 17316,
-        "sha256": "825e14893844a364",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/saisons/sai-dawn-landscape.webp",
-        "bytes": 14690,
-        "sha256": "8ada8528c5171c90",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ani-belle",
-      "category": "animaux",
-      "label": "Gazelle",
+      "id": "pho-dunes",
+      "category": "photos-nature",
+      "label": "Dunes au soleil couchant",
       "declaredColor": "#B9770E",
       "portrait": {
         "present": true,
-        "path": "/themes/animaux/ani-belle-portrait.webp",
-        "bytes": 38094,
-        "sha256": "38d16eafd3b38bda",
+        "path": "/themes/photos-nature/pho-dunes-portrait.webp",
+        "bytes": 215698,
+        "sha256": "73f46a4ccee9edf6",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2195,9 +546,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/animaux/ani-belle-landscape.webp",
-        "bytes": 41126,
-        "sha256": "366ae2bf9ac81509",
+        "path": "/themes/photos-nature/pho-dunes-landscape.webp",
+        "bytes": 217590,
+        "sha256": "b4549927624d6986",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2206,15 +557,15 @@
       "measured": null
     },
     {
-      "id": "ani-agneau",
-      "category": "animaux",
-      "label": "Agneau",
-      "declaredColor": "#6E2C00",
+      "id": "pho-sentier-oliviers",
+      "category": "chemins",
+      "label": "Sentier des oliviers",
+      "declaredColor": "#27AE60",
       "portrait": {
         "present": true,
-        "path": "/themes/animaux/ani-agneau-portrait.webp",
-        "bytes": 35836,
-        "sha256": "5fa0914213f53a69",
+        "path": "/themes/chemins/pho-sentier-oliviers-portrait.webp",
+        "bytes": 235070,
+        "sha256": "d31a9489ce48bf22",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2222,9 +573,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/animaux/ani-agneau-landscape.webp",
-        "bytes": 42952,
-        "sha256": "45923d5f04c9e73c",
+        "path": "/themes/chemins/pho-sentier-oliviers-landscape.webp",
+        "bytes": 281650,
+        "sha256": "9556f0e47f9bf6f2",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2233,123 +584,15 @@
       "measured": null
     },
     {
-      "id": "ani-pigeon",
-      "category": "animaux",
-      "label": "Pigeon",
-      "declaredColor": "#283747",
-      "portrait": {
-        "present": true,
-        "path": "/themes/animaux/ani-pigeon-portrait.webp",
-        "bytes": 57608,
-        "sha256": "abf75ab90381dbe9",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/animaux/ani-pigeon-landscape.webp",
-        "bytes": 60086,
-        "sha256": "f8d67ca7c32863e7",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ani-abeille",
-      "category": "animaux",
-      "label": "Abeille",
-      "declaredColor": "#F39C12",
-      "portrait": {
-        "present": true,
-        "path": "/themes/animaux/ani-abeille-portrait.webp",
-        "bytes": 184874,
-        "sha256": "3674ba169d2509af",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/animaux/ani-abeille-landscape.webp",
-        "bytes": 167090,
-        "sha256": "6ddb4f81c550effd",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ani-colombe",
-      "category": "animaux",
-      "label": "Colombe",
-      "declaredColor": "#1565C0",
-      "portrait": {
-        "present": true,
-        "path": "/themes/animaux/ani-colombe-portrait.webp",
-        "bytes": 63246,
-        "sha256": "36346a1faae6542e",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/animaux/ani-colombe-landscape.webp",
-        "bytes": 51950,
-        "sha256": "a98ccec545fcf19f",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ani-taupe",
-      "category": "animaux",
-      "label": "Taupe",
-      "declaredColor": "#6E2C00",
-      "portrait": {
-        "present": true,
-        "path": "/themes/animaux/ani-taupe-portrait.webp",
-        "bytes": 76076,
-        "sha256": "a01d5ecfb94a27e1",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/animaux/ani-taupe-landscape.webp",
-        "bytes": 76902,
-        "sha256": "3392b2cd884e11b1",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "ani-cam",
-      "category": "animaux",
-      "label": "Chameau",
+      "id": "pho-moisson-or",
+      "category": "chemins",
+      "label": "Chemin des blés",
       "declaredColor": "#CA6F1E",
       "portrait": {
         "present": true,
-        "path": "/themes/animaux/ani-cam-portrait.webp",
-        "bytes": 39692,
-        "sha256": "911bbbecdf67c9e5",
+        "path": "/themes/chemins/pho-moisson-or-portrait.webp",
+        "bytes": 67064,
+        "sha256": "e8c1a2bc822dcb84",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2357,9 +600,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/animaux/ani-cam-landscape.webp",
-        "bytes": 55658,
-        "sha256": "c4870735f41a5d02",
+        "path": "/themes/chemins/pho-moisson-or-landscape.webp",
+        "bytes": 67216,
+        "sha256": "211409025808d3e9",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2368,15 +611,15 @@
       "measured": null
     },
     {
-      "id": "ani-pharaon",
-      "category": "animaux",
-      "label": "Pharaon",
-      "declaredColor": "#B03A2E",
+      "id": "pho-passage-ancien",
+      "category": "chemins",
+      "label": "Arche millénaire",
+      "declaredColor": "#8D6E63",
       "portrait": {
         "present": true,
-        "path": "/themes/animaux/ani-pharaon-portrait.webp",
-        "bytes": 63442,
-        "sha256": "1034b30f6985670c",
+        "path": "/themes/chemins/pho-passage-ancien-portrait.webp",
+        "bytes": 353810,
+        "sha256": "64854dfa2255847a",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2384,9 +627,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/animaux/ani-pharaon-landscape.webp",
-        "bytes": 67464,
-        "sha256": "f5de10e96f292d02",
+        "path": "/themes/chemins/pho-passage-ancien-landscape.webp",
+        "bytes": 361846,
+        "sha256": "6b68ec7b3d6b2091",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2395,15 +638,15 @@
       "measured": null
     },
     {
-      "id": "ani-scorp",
-      "category": "animaux",
-      "label": "Scorpion",
-      "declaredColor": "#4A235A",
+      "id": "pho-vague",
+      "category": "chemins",
+      "label": "Rivage d’émeraude",
+      "declaredColor": "#0E6655",
       "portrait": {
         "present": true,
-        "path": "/themes/animaux/ani-scorp-portrait.webp",
-        "bytes": 42868,
-        "sha256": "d7945809d0dceb69",
+        "path": "/themes/chemins/pho-vague-portrait.webp",
+        "bytes": 201976,
+        "sha256": "8c6b1920d0c50462",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2411,9 +654,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/animaux/ani-scorp-landscape.webp",
-        "bytes": 36990,
-        "sha256": "7930a482198fef53",
+        "path": "/themes/chemins/pho-vague-landscape.webp",
+        "bytes": 177340,
+        "sha256": "ac7d6da7b9c8a15e",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2422,15 +665,15 @@
       "measured": null
     },
     {
-      "id": "ani-aigle",
-      "category": "animaux",
-      "label": "Aigle",
+      "id": "pho-falaise",
+      "category": "chemins",
+      "label": "Falaises & Embruns",
       "declaredColor": "#283747",
       "portrait": {
         "present": true,
-        "path": "/themes/animaux/ani-aigle-portrait.webp",
-        "bytes": 39780,
-        "sha256": "ba4049575687ef7d",
+        "path": "/themes/chemins/pho-falaise-portrait.webp",
+        "bytes": 226162,
+        "sha256": "153cb158e0e12aac",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2438,9 +681,9 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/animaux/ani-aigle-landscape.webp",
-        "bytes": 37776,
-        "sha256": "42060887bc8c4b61",
+        "path": "/themes/chemins/pho-falaise-landscape.webp",
+        "bytes": 241930,
+        "sha256": "dfbf0ed299304181",
         "ext": "webp",
         "width": 1248,
         "height": 832,
@@ -2449,15 +692,15 @@
       "measured": null
     },
     {
-      "id": "obj-cle",
-      "category": "objets",
-      "label": "Clé",
-      "declaredColor": "#B9770E",
+      "id": "pho-horizon-desert",
+      "category": "chemins",
+      "label": "Horizon du désert",
+      "declaredColor": "#7D3C98",
       "portrait": {
         "present": true,
-        "path": "/themes/objets/obj-cle-portrait.webp",
-        "bytes": 44682,
-        "sha256": "111fd8cb58d5dde0",
+        "path": "/themes/chemins/pho-horizon-desert-portrait.webp",
+        "bytes": 35810,
+        "sha256": "8abe0a02a06476bf",
         "ext": "webp",
         "width": 832,
         "height": 1248,
@@ -2465,244 +708,13 @@
       },
       "landscape": {
         "present": true,
-        "path": "/themes/objets/obj-cle-landscape.webp",
-        "bytes": 68296,
-        "sha256": "3915509176f1b563",
+        "path": "/themes/chemins/pho-horizon-desert-landscape.webp",
+        "bytes": 31504,
+        "sha256": "6731c4c2b0ee90c6",
         "ext": "webp",
         "width": 1248,
         "height": 832,
         "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-sceau",
-      "category": "objets",
-      "label": "Sceau",
-      "declaredColor": "#B03A2E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-sceau-portrait.webp",
-        "bytes": 44774,
-        "sha256": "0a26b05d80076d3a",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-sceau-landscape.webp",
-        "bytes": 56158,
-        "sha256": "626aa35a1ce62669",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-vase",
-      "category": "objets",
-      "label": "Vase",
-      "declaredColor": "#1F618D",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-vase-portrait.webp",
-        "bytes": 49322,
-        "sha256": "136a468e381badce",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-vase-landscape.webp",
-        "bytes": 51216,
-        "sha256": "e00595abcca29faa",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-jar",
-      "category": "objets",
-      "label": "Jarre",
-      "declaredColor": "#CA6F1E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-jar-portrait.webp",
-        "bytes": 37196,
-        "sha256": "51e184778f748b0f",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-jar-landscape.webp",
-        "bytes": 58010,
-        "sha256": "2bc5ea88d678dad2",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-ankh",
-      "category": "objets",
-      "label": "Ankh",
-      "declaredColor": "#B03A2E",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-ankh-portrait.webp",
-        "bytes": 45914,
-        "sha256": "766a0221d1e6e000",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-ankh-landscape.webp",
-        "bytes": 49292,
-        "sha256": "528c5854ad69abad",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-swan",
-      "category": "objets",
-      "label": "Cygne",
-      "declaredColor": "#283747",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-swan-portrait.webp",
-        "bytes": 67678,
-        "sha256": "ba24fb7a3698141a",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-swan-landscape.webp",
-        "bytes": 62450,
-        "sha256": "0d980b23d42439b8",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-anchor",
-      "category": "objets",
-      "label": "Ancre",
-      "declaredColor": "#1565C0",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-anchor-portrait.webp",
-        "bytes": 50692,
-        "sha256": "a0d59063589d8793",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-anchor-landscape.webp",
-        "bytes": 40946,
-        "sha256": "9eb3a302722ed19c",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-veil",
-      "category": "objets",
-      "label": "Voile",
-      "declaredColor": "#A569BD",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-veil-portrait.webp",
-        "bytes": 42562,
-        "sha256": "e385e4262cff22cf",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-veil-landscape.webp",
-        "bytes": 35978,
-        "sha256": "4e0922e8dcbd5fd3",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-donnee",
-      "category": "objets",
-      "label": "Don",
-      "declaredColor": "#C2185B",
-      "portrait": {
-        "present": true,
-        "path": "/themes/objets/obj-donnee-portrait.webp",
-        "bytes": 43084,
-        "sha256": "0b98bbc4ee95b0b5",
-        "ext": "webp",
-        "width": 832,
-        "height": 1248,
-        "meanColor": null
-      },
-      "landscape": {
-        "present": true,
-        "path": "/themes/objets/obj-donnee-landscape.webp",
-        "bytes": 69488,
-        "sha256": "054f0c2a6c408486",
-        "ext": "webp",
-        "width": 1248,
-        "height": 832,
-        "meanColor": null
-      },
-      "measured": null
-    },
-    {
-      "id": "obj-miroir",
-      "category": "objets",
-      "label": "Miroir",
-      "declaredColor": "#566573",
-      "portrait": {
-        "path": "/themes/objets/obj-miroir-portrait.webp",
-        "present": false
-      },
-      "landscape": {
-        "path": "/themes/objets/obj-miroir-landscape.webp",
-        "present": false
       },
       "measured": null
     }

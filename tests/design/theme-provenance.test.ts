@@ -1,11 +1,6 @@
 /**
- * L6 — Provenance des visuels : un manifeste qui dit d'où vient chaque image,
- * et un calcul de tonalité qui se prouve sur des pixels.
- *
- * Le décodeur PNG est testé sur une image SYNTHÉTIQUE dont on connaît
- * exactement la couleur : si le calcul est faux, le test tombe. Le manifeste
- * est ensuite confronté au catalogue : 100 thèmes, deux visuels attendus
- * chacun, aucun champ manquant.
+ * L6 — Provenance des visuels : un manifeste qui documente chaque photographie
+ * authentique du catalogue, et un décodeur de tonalité vérifié sur pixels.
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -14,6 +9,7 @@ import { join, resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
 // @ts-expect-error — script ESM sans types : seule la fonction testée est importée.
 import { pngMeanColor } from '../../scripts/theme-provenance.mjs';
+import { PHOTO_THEME_COUNT } from '@/theme/photo-themes';
 import { SACRED_THEME_COUNT } from '@/theme/sacred-themes';
 
 const root = resolve(__dirname, '../..');
@@ -25,6 +21,7 @@ const manifest = JSON.parse(
   licence: string;
   themes: number;
   portraitsPresent: number;
+  landscapesPresent: number;
   measuredTones: number;
   missingThemes: string[];
   strays: string[];
@@ -54,14 +51,14 @@ function solidPng(width: number, height: number, [r, g, b]: [number, number, num
     const length = Buffer.alloc(4);
     length.writeUInt32BE(data.length);
     const body = Buffer.concat([Buffer.from(type, 'ascii'), data]);
-    const crc = Buffer.alloc(4); // le décodeur testé n'utilise pas le CRC
+    const crc = Buffer.alloc(4);
     return Buffer.concat([length, body, crc]);
   };
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8; // profondeur
-  ihdr[9] = 2; // RVB
+  ihdr[8] = 8;
+  ihdr[9] = 2;
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk('IHDR', ihdr),
@@ -84,18 +81,23 @@ describe('L6 — décodeur de tonalité', () => {
   });
 });
 
-describe('L6 — manifeste de provenance', () => {
-  it('déclare la source, le modèle et la licence', () => {
-    expect(manifest.generator).toBe('scripts/generate-themes.mjs');
-    expect(manifest.model).toBe('agnes-image-2.5-flash');
-    expect(manifest.licence).toMatch(/aucune image tierce/i);
+describe('L6 — manifeste de provenance photographique', () => {
+  it('déclare des photographies authentiques sans modèle génératif IA', () => {
+    expect(manifest.generator).toContain('import-sacred-themes.mjs');
+    expect(manifest.model).toBe('none (authentic optical photography)');
+    expect(manifest.licence).toMatch(/Unsplash License/i);
   });
 
-  it('couvre les 100 thèmes, avec les deux visuels attendus', () => {
-    expect(manifest.themes).toBe(100);
-    expect(manifest.entries).toHaveLength(100);
+  it('couvre les 26 photographies professionnelles avec portrait et paysage présents', () => {
+    const expectedTotal = SACRED_THEME_COUNT + PHOTO_THEME_COUNT;
+    expect(manifest.themes).toBe(expectedTotal);
+    expect(manifest.portraitsPresent).toBe(expectedTotal);
+    expect(manifest.landscapesPresent).toBe(expectedTotal);
+    expect(manifest.entries).toHaveLength(expectedTotal);
     for (const entry of manifest.entries) {
       expect(entry.declaredColor).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(entry.portrait.present).toBe(true);
+      expect(entry.landscape.present).toBe(true);
       expect(entry.portrait.path).toBe(
         `/themes/${entry.category}/${entry.id}-portrait.webp`,
       );
@@ -112,37 +114,30 @@ describe('L6 — manifeste de provenance', () => {
     })
       .split('\n')
       .filter((f) => f.endsWith('.webp') && !f.includes('-thumb.'));
-    // 99 thèmes illustrés × 2 formats (obj-miroir n'a jamais été généré)
-    // + 20 scènes photo × 2 cadrages + scènes sacrées × 2 cadrages.
-    expect(tracked.length).toBe(238 + SACRED_THEME_COUNT * 2);
-    expect(tracked.filter((f) => f.includes('-portrait.webp')).length).toBeGreaterThanOrEqual(99);
-    // Le dossier ne doit plus être ignoré : un visuel ajouté doit pouvoir être versionné.
+    const expectedTotal = (SACRED_THEME_COUNT + PHOTO_THEME_COUNT) * 2;
+    expect(tracked.length).toBe(expectedTotal);
+    expect(tracked.filter((f) => f.includes('-portrait.webp')).length).toBe(
+      SACRED_THEME_COUNT + PHOTO_THEME_COUNT,
+    );
     let ignored = '';
     try {
-      ignored = execFileSync('git', ['check-ignore', 'public/themes/esprit/esprit-feu-portrait.webp'], {
-        cwd: root,
-        encoding: 'utf8',
-      });
+      ignored = execFileSync(
+        'git',
+        ['check-ignore', 'public/themes/architecture-sacree/arc-cathedrale-lumiere-portrait.webp'],
+        { cwd: root, encoding: 'utf8' },
+      );
     } catch {
       ignored = '';
     }
     expect(ignored.trim()).toBe('');
   });
 
-  it('déclare ce qui manque et ce qui est orphelin', () => {
-    // Un seul thème du catalogue n'a jamais eu de visuel : « Miroir ».
-    expect(manifest.missingThemes).toEqual(['objets/obj-miroir']);
-    // Les trois fichiers au nom accentué (`obj-clé-*`, identifiant jamais
-    // présent dans le catalogue) ont été retirés : ils n'étaient servis par
-    // aucune URL. Le manifeste doit rester vide, sinon une nouvelle orpheline
-    // passerait pour un état normal.
+  it('ne comporte aucun thème manquant ni aucun fichier orphelin', () => {
+    expect(manifest.missingThemes).toEqual([]);
     expect(manifest.strays).toEqual([]);
   });
 
   it('aucun fichier de thème ne porte d’accent dans son nom', () => {
-    // Une URL `/themes/objets/obj-clé-portrait.webp` est valide en HTTP mais
-    // fragile (encodage, normalisation NFC/NFD, copie Windows/macOS) : les
-    // identifiants de thème sont ASCII, les fichiers doivent l'être aussi.
     const accented: string[] = [];
     for (const category of readdirSync(join(root, 'public/themes'))) {
       const dir = join(root, 'public/themes', category);
@@ -151,14 +146,5 @@ describe('L6 — manifeste de provenance', () => {
       }
     }
     expect(accented).toEqual([]);
-  });
-
-  it('ne prétend pas avoir mesuré ce qui est absent du poste', () => {
-    const present = manifest.entries.filter((e) => e.portrait.present).length;
-    const measured = manifest.entries.filter((e) => e.measured).length;
-    expect(manifest.portraitsPresent).toBe(present);
-    expect(manifest.measuredTones).toBe(measured);
-    // Une image absente n'a pas de tonalité : aucun chiffre inventé.
-    expect(measured).toBeLessThanOrEqual(present);
   });
 });

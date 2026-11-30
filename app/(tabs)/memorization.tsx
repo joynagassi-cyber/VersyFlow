@@ -24,13 +24,15 @@ export function resolveDailyCardVisual(
     const preferred =
       themeMode === 'dark'
         ? (PHOTO_THEMES.find(
-            (p) => p.id.includes('aurore') || p.id.includes('nuit'),
+            (p) => p.id.includes('cervin') || p.id.includes('falaise'),
           ) ?? PHOTO_THEMES[0])
         : PHOTO_THEMES[0];
     return themeLandscapeUrl(preferred.id);
   }
   // 3. Repli local garanti existant (sans URL 404 quand colorThemeId vaut 'lumina' / 'rose'…).
-  return themeLandscapeUrl(themeMode === 'dark' ? 'lum-lune' : 'nat-trees');
+  return themeLandscapeUrl(
+    themeMode === 'dark' ? 'lum-ciel-etoile' : 'arc-cathedrale-lumiere',
+  );
 }
 
 export function formatStreakDaysLabel(count: number, lang: string): string {

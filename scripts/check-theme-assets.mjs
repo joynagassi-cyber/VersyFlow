@@ -21,19 +21,17 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SACRED_SCENES } from './themes/sacred-scenes.mjs';
+import { PHOTO_SCENES } from './themes/photo-scenes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const themesDir = join(root, 'public', 'themes');
 
 function readCatalog() {
-  const src = readFileSync(join(root, 'src', 'theme', 'theme-catalog.ts'), 'utf8');
-  const out = [];
-  const categoryRe = /id:\s*'([a-z]+)',\s*\n\s*name:\s*'[^']*',\s*\n\s*themes:\s*\[([\s\S]*?)\n\s{4}\],/g;
-  for (const cat of src.matchAll(categoryRe)) {
-    const category = cat[1];
-    for (const t of cat[2].matchAll(/id:\s*'([a-z0-9-]+)'/g)) out.push({ category, id: t[1] });
-  }
-  return out;
+  return [...SACRED_SCENES, ...PHOTO_SCENES].map((s) => ({
+    category: s.category,
+    id: s.id,
+  }));
 }
 
 /** Signature PNG (8 octets) et WebP (`RIFF`…`WEBP`). */
@@ -84,7 +82,7 @@ if (themes.length === 0) {
  * `manifest.missingThemes` ; l'exiger ici donnerait un échec permanent qu'on
  * finirait par ignorer. Il est compté à part, jamais silencieusement ignoré.
  */
-const KNOWN_MISSING = new Set(['objets/obj-miroir']);
+const KNOWN_MISSING = new Set();
 
 const problems = [];
 let okPortrait = 0;

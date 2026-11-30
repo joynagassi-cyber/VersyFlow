@@ -9,10 +9,10 @@ export interface CoverImage {
   licenseUrl?: string;
 }
 export const LOCAL_COVERS: CoverImage[] = [
-  ['pho-aurore', 'Aurore'],
-  ['pho-cascade', 'Cascade'],
-  ['pho-dunes', 'Dunes'],
-  ['pho-coquelicots', 'Coquelicots'],
+  ['pho-lac', 'Lac alpin'],
+  ['pho-aube-alpine', 'Aube sur les cimes'],
+  ['pho-foret-brume', 'Sapins dans la brume'],
+  ['pho-dunes', 'Dunes dorées'],
 ].map(([id, title]) => ({
   url: `/themes/photos-nature/${id}-landscape.webp`,
   title,

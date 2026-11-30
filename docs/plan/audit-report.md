@@ -1,7 +1,7 @@
 # Rapport d’audit — plan « Interface web + thèmes »
 
 Généré par `node scripts/audit-plan.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-11-29 21:50 (UTC).
+Exécuté le 2026-11-30 08:16 (UTC).
 
 **Bilan : 18 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiable(s).**
 
@@ -22,7 +22,7 @@ Exécuté le 2026-11-29 21:50 (UTC).
 | C13 | §4.4 | **PASS** | Accent d’image : trois rôles, texte choisi par contraste, pas de promesse pendante | 3 rôles: true · garde-fou de chargement: true · texte au ratio: true |
 | C14 | §11.2 | **PASS** | Chaque famille de contrat a un test dédié | 74 fichiers · 7/7 familles couvertes |
 | C15 | §0 | **PASS** | Les libellés ajoutés existent en français et en anglais | fr manquants: aucun · en manquants: aucun |
-| C16 | §4.6 | **PASS** | Registres de thèmes : presets, dégradés et thèmes image déclarés une seule fois | 39 presets · 15 dégradés · 101 thèmes image |
+| C16 | §4.6 | **PASS** | Registres de thèmes : presets, dégradés (clair/sombre) et thèmes photo authentiques déclarés une seule fois | 39 presets · 24 dégradés · 26 thèmes photo |
 | C17 | §11.1 | **PASS** | Dette de lint du shim React Native : exception documentée ET mesurée, jamais masquée | exception: documentée · dette gelée mesurée: 123 avertissements |
 | C18 | §4.7 | **PASS** | Thème par défaut : preset officiel appliqué, polices et forme réellement chargées | défaut: lara-red · 6/6 contrôles |
 
@@ -52,6 +52,6 @@ Exécuté le 2026-11-29 21:50 (UTC).
 - C13 : `npx vitest run tests/design/image-accent.test.ts`
 - C14 : `npx vitest run tests/design`
 - C15 : `npx vitest run tests/unit/i18n/parity.test.ts`
-- C16 : `grep -c "motif:" src/theme/theme-catalog.ts`
+- C16 : `grep -c "motif:" src/theme/{sacred,photo}-themes.generated.ts`
 - C17 : `npx eslint src/components/ui/Primitives.tsx --rule '{"@typescript-eslint/no-explicit-any":"warn"}'`
 - C18 : `node scripts/import-vendored-themes.mjs --check && npx vitest run tests/design/vendored-themes.test.ts`

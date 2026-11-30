@@ -1,5 +1,5 @@
 /**
- * Thèmes chrétiens & d'architecture sacrée — contrat de fichiers, d'intégration et d'i18n.
+ * Thèmes photographiques d'architecture sacrée & de lumière — contrat de fichiers et d'i18n.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ALL_THEMES,
   THEME_CATEGORIES,
+  themeDisplayName,
   themeLandscapeUrl,
   themePortraitUrl,
   themeThumbUrl,
@@ -48,54 +49,39 @@ function webpSize(file: string): { w: number; h: number } {
 
 const sha = (file: string) => createHash('sha1').update(readFileSync(file)).digest('hex');
 
-describe('collections chrétiennes & architecture sacrée', () => {
-  it('définit 13 scènes (5 Foi & Victoire + 8 Architecture & Sanctuaires), dont la Victoire à la Croix', () => {
-    expect(SACRED_SCENES).toHaveLength(13);
-    expect(SACRED_SCENES.filter((s) => s.category === 'foi-victoire')).toHaveLength(5);
+describe('collections photographiques Architecture & Lumières', () => {
+  it('définit 14 photographies authentiques (8 Architecture & Sanctuaires + 6 Lumières)', () => {
+    expect(SACRED_SCENES).toHaveLength(14);
     expect(SACRED_SCENES.filter((s) => s.category === 'architecture-sacree')).toHaveLength(8);
-    expect(SACRED_SCENES[0].id).toBe('chr-victoire-croix');
-    expect(SACRED_SCENES[0].name).toBe('Victoire à la Croix');
+    expect(SACRED_SCENES.filter((s) => s.category === 'lumieres')).toHaveLength(6);
+    expect(SACRED_SCENES[0].id).toBe('arc-cathedrale-lumiere');
   });
 
-  it('place Foi & Victoire et Architecture & Sanctuaires en tête du sélecteur', () => {
+  it('place Architecture & Sanctuaires et Lumières en tête du sélecteur', () => {
     const sacred = buildSacredCategories();
     expect(sacred).toHaveLength(2);
-    expect(THEME_CATEGORIES[0].id).toBe('foi-victoire');
-    expect(THEME_CATEGORIES[1].id).toBe('architecture-sacree');
-    expect(ALL_THEMES).toHaveLength(100 + PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
+    expect(THEME_CATEGORIES[0].id).toBe('architecture-sacree');
+    expect(THEME_CATEGORIES[1].id).toBe('lumieres');
+    expect(ALL_THEMES).toHaveLength(PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
   });
 
-  it('réutilise exclusivement les couleurs de jetons existantes du catalogue de base', () => {
-    const baseColors = new Set(
-      THEME_CATEGORIES.filter(
-        (c) =>
-          !c.id.startsWith('photos-') &&
-          c.id !== 'foi-victoire' &&
-          c.id !== 'architecture-sacree',
-      ).flatMap((c) => c.themes.map((t) => t.color)),
-    );
-    for (const scene of SACRED_SCENES) {
-      expect(baseColors.has(scene.color), `${scene.id} -> ${scene.color}`).toBe(true);
-    }
-  });
-
-  it('traduit chaque catégorie et chaque scène sacrée en français et en anglais', () => {
+  it('traduit chaque catégorie et chaque photographie en français et en anglais', () => {
     const frEditor = fr.appearanceEditor as Record<string, string>;
     const enEditor = en.appearanceEditor as Record<string, string>;
-    expect(frEditor['cat_foi-victoire']).toBe('Foi & Victoire');
-    expect(enEditor['cat_foi-victoire']).toBe('Faith & Victory');
     expect(frEditor['cat_architecture-sacree']).toBe('Architecture & Sanctuaires');
     expect(enEditor['cat_architecture-sacree']).toBe('Sacred Architecture');
+    expect(frEditor.cat_lumieres).toBe('Lumières');
+    expect(enEditor.cat_lumieres).toBe('Light');
     for (const scene of SACRED_SCENES) {
-      expect(frEditor[`theme_${scene.id}`]).toBeTruthy();
-      expect(enEditor[`theme_${scene.id}`]).toBeTruthy();
+      expect(themeDisplayName(scene, 'fr')).toBeTruthy();
+      expect(themeDisplayName(scene, 'en')).toBeTruthy();
       expect(buildSacredPrompt(scene, 'landscape')).toContain('3:2');
       expect(buildSacredPrompt(scene, 'portrait')).toContain('2:3');
     }
   });
 
   it('livre chaque visuel en 1248×832 (paysage), 832×1248 (portrait) et 320w (vignette), distincts', () => {
-    expect(SACRED_THEME_COUNT).toBe(13);
+    expect(SACRED_THEME_COUNT).toBe(14);
     for (const theme of SACRED_THEMES) {
       const base = join(publicDir, theme.category);
       const portrait = join(base, `${theme.id}-portrait.${theme.ext}`);
@@ -130,6 +116,6 @@ describe('collections chrétiennes & architecture sacrée', () => {
       cwd: root,
       encoding: 'utf8',
     });
-    expect(out).toContain('OK — 13 scène(s) sacrée(s)');
+    expect(out).toContain('OK — 14 scène(s) sacrée(s)');
   });
 });
