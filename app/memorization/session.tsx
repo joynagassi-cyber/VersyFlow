@@ -229,11 +229,11 @@ export default function MemorizationSession() {
         bookId: record.bookId,
         chapterNumber: record.chapterNumber,
         verseNumber: record.verseNumber,
-        endVerse: record.endVerse,
+        endVerse: undefined,
         translationId: record.translationId,
         bibleVerseReference: displayRef,
         bibleVerseText: record.bibleVerseText,
-        verseTexts: record.verseTexts,
+        verseTexts: [record.bibleVerseText],
         status: record.status,
         fsrsState: record.fsrsState,
         nextReviewAt: record.nextReviewAt,
@@ -245,7 +245,7 @@ export default function MemorizationSession() {
         favorite: record.favorite,
         tags: record.tags,
         targetId: record.targetId,
-        targetType: record.targetType,
+        targetType: 'single-verse',
       });
 
       if (rating !== undefined) {
@@ -255,7 +255,7 @@ export default function MemorizationSession() {
             bookId: record.bookId,
             chapterNumber: record.chapterNumber,
             verseNumber: record.verseNumber,
-            endVerse: record.endVerse,
+            endVerse: undefined,
             translationId: record.translationId,
           });
           const logEntry: Omit<ReviewLogEntry, 'id'> = {
@@ -270,7 +270,11 @@ export default function MemorizationSession() {
             difficultyAfter: record.fsrsState.difficulty,
             wordPerformance: [],
           };
-          void service.saveReviewLog(logEntry).catch(() => {});
+          try {
+            await service.saveReviewLog(logEntry, learnerProfileId);
+          } catch {
+            /* keep partial service stubs non-fatal */
+          }
         }
         if (streakService && typeof streakService.incrementStreak === 'function') {
           void streakService.incrementStreak().catch(() => {});

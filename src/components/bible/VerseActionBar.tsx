@@ -352,7 +352,7 @@ export default function VerseActionBar({
           bookId,
           chapterNumber: chapter,
           verseNumber: verse,
-          endVerse: verse,
+          endVerse: undefined,
           translationId: translation,
           bibleVerseReference: reference,
           bibleVerseText: verseText ?? '',

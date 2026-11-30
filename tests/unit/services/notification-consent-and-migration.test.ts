@@ -118,9 +118,9 @@ describe('NotificationService — single consent source, legacy migration & Web 
     const snap = await service.syncIntelligentSchedule({ now: nowAnchor, locale: 'fr' });
 
     expect(snap.plannedNotifications).toEqual([]);
-    // Cancels legacy daily IDs (1, 2) + prior adaptive IDs (201, 202), preserving weekly (102) & external (999)
+    // Global opt-out cancels legacy daily IDs (1, 2), weekly planner IDs (102), and adaptive IDs (201, 202), preserving non-VersyFlow IDs (999)
     expect(mocks.cancel).toHaveBeenCalledWith({
-      notifications: [{ id: 1 }, { id: 2 }, { id: 201 }, { id: 202 }],
+      notifications: [{ id: 1 }, { id: 2 }, { id: 102 }, { id: 201 }, { id: 202 }],
     });
     expect(mocks.schedule).not.toHaveBeenCalled();
 

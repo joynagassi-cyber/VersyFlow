@@ -175,14 +175,17 @@ describe('ReviewQueueService.getPrioritizedQueue (Phase 3 — 3.1)', () => {
     expect(ids).toEqual(['c', 'b', 'a']);
   });
 
-  it('exclure les records maîtrisés et non dus de la file', async () => {
-    const mastered = makeRecord('mastered', 1, 0.9, 5);
-    mastered.status = 'mastered';
+  it('exclure les records maîtrisés non dus mais réintégrer un record maîtrisé arrivé à échéance', async () => {
+    const masteredNotDue = makeRecord('mastered-future', 0, 0.96, 40);
+    masteredNotDue.status = 'mastered';
+    masteredNotDue.nextReviewAt = Date.now() + 20 * 86400000;
+    const masteredDue = makeRecord('mastered-due', 1, 0.88, 35);
+    masteredDue.status = 'mastered';
     const due = makeRecord('due', 2, 0.5, 1);
-    const service = buildService([mastered, due], new StubFsrsEngine());
+    const service = buildService([masteredNotDue, masteredDue, due], new StubFsrsEngine());
 
     const queue = await service.getPrioritizedQueue();
-    expect(queue.map((i) => i.id)).toEqual(['due']);
+    expect(queue.map((i) => i.id)).toEqual(['due', 'mastered-due']);
   });
 
   it('retourner une file vide quand aucun record n\'est du', async () => {

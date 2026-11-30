@@ -114,7 +114,7 @@ export class MemorizationStorageAdapter {
     try {
       const all = await this.getAllRecords();
       const now = Date.now();
-      return all.filter(r => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered');
+      return all.filter(r => r.nextReviewAt !== null && r.nextReviewAt <= now);
     } catch (error) {
       console.error('[MemorizationStorageAdapter] getDueRecords failed:', error);
       return [];

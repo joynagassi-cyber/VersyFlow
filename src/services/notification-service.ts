@@ -17,9 +17,10 @@ import {
   evaluateAdaptiveAccompaniment,
   type AccompanimentSnapshot,
   type PlannedLocalNotification,
+  type ReminderCadence,
 } from '@/domains/notifications/adaptive-reminder-engine';
 import { useAppearanceStore, appearanceStorePersist } from '@/store/appearance-store';
-import { loadWeeklyPlan } from './weekly-reminder-plan';
+import { isWeeklyReminderId, loadWeeklyPlan } from './weekly-reminder-plan';
 import { getMemorizationService } from './memorization-service-factory';
 
 export interface ReminderScheduleConfig {
@@ -36,6 +37,7 @@ export interface ScheduledReminderInfo {
 export interface AdaptiveReminderSettings extends ReminderScheduleConfig {
   adaptiveSpacing: boolean;
   quietHoursGuard: boolean;
+  cadence?: ReminderCadence;
 }
 
 export type ReminderDeliveryCapability =
@@ -55,6 +57,7 @@ export const DEFAULT_ADAPTIVE_SETTINGS: AdaptiveReminderSettings = {
   time: '09:00',
   adaptiveSpacing: true,
   quietHoursGuard: true,
+  cadence: 'adaptive',
 };
 
 /** Safe 32-bit signed timer ceiling (~24.8 days) so multi-day in-session timers never overflow. */
@@ -127,6 +130,7 @@ export function loadAdaptiveReminderSettings(): AdaptiveReminderSettings {
 
   let adaptiveSpacing = DEFAULT_ADAPTIVE_SETTINGS.adaptiveSpacing;
   let quietHoursGuard = DEFAULT_ADAPTIVE_SETTINGS.quietHoursGuard;
+  let cadence: ReminderCadence = DEFAULT_ADAPTIVE_SETTINGS.cadence ?? 'adaptive';
   try {
     const rawAdaptive = JSON.parse(
       localStorage.getItem(ADAPTIVE_REMINDER_SETTINGS_KEY) ?? 'null',
@@ -134,6 +138,13 @@ export function loadAdaptiveReminderSettings(): AdaptiveReminderSettings {
     if (rawAdaptive && typeof rawAdaptive === 'object') {
       adaptiveSpacing = rawAdaptive.adaptiveSpacing !== false;
       quietHoursGuard = rawAdaptive.quietHoursGuard !== false;
+      if (
+        rawAdaptive.cadence === 'adaptive' ||
+        rawAdaptive.cadence === 'weekly' ||
+        rawAdaptive.cadence === 'daily'
+      ) {
+        cadence = rawAdaptive.cadence;
+      }
     }
   } catch {
     /* ignore malformed auxiliary options */
@@ -145,6 +156,7 @@ export function loadAdaptiveReminderSettings(): AdaptiveReminderSettings {
     time,
     adaptiveSpacing,
     quietHoursGuard,
+    cadence,
   };
 }
 
@@ -157,6 +169,10 @@ export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings)
   const normalizedFreq = normalizeFrequency(settings.frequency);
   const normalizedTime = normalizeTimeString(settings.time);
   const normalizedEnabled = Boolean(settings.enabled);
+  const normalizedCadence: ReminderCadence =
+    settings.cadence === 'weekly' || settings.cadence === 'daily'
+      ? settings.cadence
+      : 'adaptive';
 
   useAppearanceStore.setState({
     reminderEnabled: normalizedEnabled,
@@ -171,6 +187,7 @@ export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings)
       JSON.stringify({
         adaptiveSpacing: settings.adaptiveSpacing !== false,
         quietHoursGuard: settings.quietHoursGuard !== false,
+        cadence: normalizedCadence,
       }),
     );
   } catch {
@@ -390,11 +407,11 @@ export class NotificationService {
 
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
-      await this.cancelManagedReminderIds(LocalNotifications);
-
       if (!config.enabled) {
+        await this.cancelAllVersyFlowReminderIds(LocalNotifications);
         return [];
       }
+      await this.cancelDailyAndAdaptiveReminderIds(LocalNotifications);
 
       const granted = await this.ensurePermissions();
       if (!granted) {
@@ -464,6 +481,7 @@ export class NotificationService {
       enabled: mergedSettings.enabled,
       preferredTime: mergedSettings.time,
       frequency: normalizedFreq,
+      cadence: mergedSettings.cadence,
       adaptiveSpacing: mergedSettings.adaptiveSpacing,
       quietHoursGuard: mergedSettings.quietHoursGuard,
       weeklyPlan,
@@ -513,13 +531,21 @@ export class NotificationService {
       return snapshot;
     }
 
-    // Native Capacitor scheduling (`IDs 201..225`), cancelling both legacy repeating
-    // daily IDs (`1..3`) and prior adaptive IDs (`201..299`) while preserving weekly (`101..117`).
+    // Native Capacitor scheduling (`IDs 201..225`):
+    // - When globally disabled (`!mergedSettings.enabled`), cancel ALL VersyFlow reminder IDs
+    //   (`1..3`, `101..107`, `111..117`, and `201..299`) so weekly alarms never survive opt-out.
+    // - When enabled, cancel only daily (`1..3`) and adaptive (`201..299`) so active weekly
+    //   schedules (`101..117`) can coexist cleanly.
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
-      await this.cancelManagedReminderIds(LocalNotifications);
+      if (!mergedSettings.enabled) {
+        await this.cancelAllVersyFlowReminderIds(LocalNotifications);
+        return snapshot;
+      }
 
-      if (!mergedSettings.enabled || snapshot.plannedNotifications.length === 0) {
+      await this.cancelDailyAndAdaptiveReminderIds(LocalNotifications);
+
+      if (snapshot.plannedNotifications.length === 0) {
         return snapshot;
       }
 
@@ -604,8 +630,8 @@ export class NotificationService {
   }
 
   /**
-   * Cancel legacy daily (`IDs 1..3`) and adaptive (`IDs 201..299`) scheduled
-   * notifications plus any active Web timers, leaving weekly reminders (`101..117`) untouched.
+   * Cancel ALL VersyFlow local notifications — daily (`1..3`), weekly (`101..107`, `111..117`),
+   * and adaptive (`201..299`) — plus any active Web timers, while leaving non-VersyFlow IDs untouched.
    */
   async cancelAll(): Promise<void> {
     clearWebTimer();
@@ -619,7 +645,7 @@ export class NotificationService {
 
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
-      await this.cancelManagedReminderIds(LocalNotifications);
+      await this.cancelAllVersyFlowReminderIds(LocalNotifications);
     } catch {
       // Ignore errors on cancel
     }
@@ -627,7 +653,7 @@ export class NotificationService {
     this.permissionsGranted = false;
   }
 
-  private async cancelManagedReminderIds(
+  private async cancelDailyAndAdaptiveReminderIds(
     LocalNotifications: LocalNotificationsPlugin,
   ): Promise<void> {
     const pending = await LocalNotifications.getPending();
@@ -635,6 +661,23 @@ export class NotificationService {
       .filter(
         (notification) =>
           (notification.id >= 1 && notification.id <= 3) ||
+          (notification.id >= 201 && notification.id <= 299),
+      )
+      .map(({ id }) => ({ id }));
+    if (managed.length > 0) {
+      await LocalNotifications.cancel({ notifications: managed });
+    }
+  }
+
+  private async cancelAllVersyFlowReminderIds(
+    LocalNotifications: LocalNotificationsPlugin,
+  ): Promise<void> {
+    const pending = await LocalNotifications.getPending();
+    const managed = pending.notifications
+      .filter(
+        (notification) =>
+          (notification.id >= 1 && notification.id <= 3) ||
+          isWeeklyReminderId(notification.id) ||
           (notification.id >= 201 && notification.id <= 299),
       )
       .map(({ id }) => ({ id }));

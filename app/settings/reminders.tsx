@@ -24,10 +24,17 @@ import {
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useAppearanceStore } from '@/store/appearance-store';
-import { notificationService } from '@/services/notification-service';
-import type { AccompanimentSnapshot } from '@/domains/notifications/adaptive-reminder-engine';
+import {
+  loadAdaptiveReminderSettings,
+  notificationService,
+} from '@/services/notification-service';
+import type {
+  AccompanimentSnapshot,
+  ReminderCadence,
+} from '@/domains/notifications/adaptive-reminder-engine';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { WeeklyReminderPlanner } from '@/components/reminders/WeeklyReminderPlanner';
+import { applyWeeklyPlan, loadWeeklyPlan } from '@/services/weekly-reminder-plan';
 import { isNativePlatform } from '@/lib/platform';
 import { isMockMode } from '@/dev/mode';
 
@@ -46,6 +53,9 @@ export default function SettingsRemindersScreen() {
   const toggleReminders = useAppearanceStore((s) => s.toggleReminders);
   const setReminderTime = useAppearanceStore((s) => s.setReminderTime);
 
+  const [cadence, setCadence] = useState<ReminderCadence>(
+    () => loadAdaptiveReminderSettings().cadence ?? 'adaptive',
+  );
   const [pushStatus, setPushStatus] = useState<'idle' | 'scheduled' | 'web' | 'demo' | 'error'>('idle');
   const [snapshot, setSnapshot] = useState<AccompanimentSnapshot | null>(null);
   const [previewToast, setPreviewToast] = useState<{
@@ -64,6 +74,7 @@ export default function SettingsRemindersScreen() {
           enabled: reminderEnabled,
           frequency: safeFreq,
           time: reminderTime,
+          cadence,
         },
         locale: lang,
       })
@@ -74,7 +85,7 @@ export default function SettingsRemindersScreen() {
     return () => {
       cancelled = true;
     };
-  }, [reminderEnabled, safeFreq, reminderTime, lang]);
+  }, [reminderEnabled, safeFreq, reminderTime, cadence, lang]);
 
   const schedulePush = async () => {
     try {
@@ -90,9 +101,21 @@ export default function SettingsRemindersScreen() {
           enabled: reminderEnabled,
           frequency: safeFreq,
           time: reminderTime,
+          cadence,
         },
         locale: lang,
       });
+      const weeklyPlan = loadWeeklyPlan();
+      if (weeklyPlan.review.enabled || weeklyPlan.memorization.enabled) {
+        await applyWeeklyPlan(
+          weeklyPlan,
+          {
+            review: t('weeklyReminders.reviewBody', 'Prenez un moment pour réviser les versets que vous apprenez.'),
+            memorization: t('weeklyReminders.memorizationBody', 'Prenez un moment pour mémoriser un passage biblique.'),
+          },
+          { globalEnabled: reminderEnabled },
+        );
+      }
       setSnapshot(nextSnap);
       setPushStatus(isMockMode() ? 'demo' : isNativePlatform() ? 'scheduled' : 'web');
     } catch {
@@ -270,6 +293,39 @@ export default function SettingsRemindersScreen() {
           className={cn(!reminderEnabled && 'opacity-40')}
           aria-describedby={!reminderEnabled ? 'reminder-off-hint' : undefined}
         >
+          <div className="mb-3 flex items-center gap-2">
+            <DuoIcon icon={Bell} size={20} className="text-primary" />
+            <span className="text-base font-semibold text-text-primary">
+              {copy.cadenceLabel}
+            </span>
+          </div>
+          <div className="mb-5 flex flex-wrap gap-2">
+            {(['adaptive', 'weekly'] as const).map((mode) => {
+              const selected = cadence === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  disabled={!reminderEnabled}
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setCadence(mode);
+                    setPushStatus('idle');
+                  }}
+                  className={cn(
+                    'flex h-11 items-center justify-center rounded-2xl border-2 px-4 text-sm font-semibold transition-colors disabled:opacity-40',
+                    selected
+                      ? 'border-primary bg-surface-tint text-primary'
+                      : 'border-transparent bg-surface text-text-secondary shadow-sm',
+                  )}
+                >
+                  {mode === 'adaptive' ? copy.cadenceAdaptiveLabel : copy.cadenceWeeklyLabel}
+                  {selected && <DuoIcon icon={Check} className="ms-1.5" size={16} />}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="mb-3 flex items-center gap-2">
             <DuoIcon icon={Bell} size={20} className="text-primary" />
             <span className="text-base font-semibold text-text-primary">

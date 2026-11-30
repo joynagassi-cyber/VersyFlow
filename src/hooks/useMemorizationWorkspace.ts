@@ -294,6 +294,8 @@ export function useMemorizationWorkspace(
 
           result = {
             ...computed,
+            endVerse: undefined,
+            targetType: 'single-verse',
             bibleVerseReference:
               active.record?.bibleVerseReference && active.record.bibleVerseReference.includes(':')
                 ? active.record.bibleVerseReference
@@ -315,11 +317,25 @@ export function useMemorizationWorkspace(
         const service = getMemorizationService(profileId);
         await service.saveMemorizedRecord(result, profileId);
 
-        // Best-effort review log + streak + intelligent notification refresh
+        const persistedRecord =
+          typeof service.getMemorizedRecord === 'function'
+            ? await service
+                .getMemorizedRecord(
+                  coords.bookId,
+                  coords.chapter,
+                  active.number,
+                  coords.translationId,
+                  profileId,
+                )
+                .catch(() => null)
+            : null;
+        const saved = persistedRecord ?? result;
+
+        // Persist immutable review log + streak + intelligent notification refresh
         // (keeps mock test doubles that only stub `saveMemorizedRecord` unaffected).
         if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
           const logEntry: Omit<ReviewLogEntry, 'id'> = {
-            memorizationRecordId: active.record?.id ?? result.id,
+            memorizationRecordId: saved.id,
             answeredAt: nowMs,
             rating: fsrsRatingToString(rating),
             actualInterval:
@@ -334,16 +350,31 @@ export function useMemorizationWorkspace(
             stabilityAfter: result.fsrsState?.stability ?? 0,
             difficultyBefore: priorState?.difficulty ?? 0,
             difficultyAfter: result.fsrsState?.difficulty ?? 0,
-            wordPerformance: [],
+            wordPerformance: (result.wordPerformance ?? []).map((w) => {
+              const total = (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
+              const recalled = w.failedRecalls === 0 && total > 0;
+              return {
+                wordIndex: w.wordIndex,
+                word: w.word,
+                recalled,
+                incorrect: !recalled,
+                timeToRevealMs: w.avgRecallTimeMs || null,
+                suggestedWord: w.word,
+                expectedWord: w.word,
+              };
+            }),
           };
-          void service.saveReviewLog(logEntry).catch(() => {});
+          try {
+            await service.saveReviewLog(logEntry, profileId);
+          } catch {
+            /* keep partial service stubs non-fatal */
+          }
           void streakService.incrementStreak().catch(() => {});
           notifyPracticeCompleted(resolvedLang);
         }
 
         if (currentGeneration !== generation.current) return;
         pending.current.delete(active.number);
-        const saved = result;
         setEntries((current) =>
           current.map((entry) =>
             entry.number === active.number

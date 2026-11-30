@@ -26,7 +26,7 @@ import type { LearnerProfile } from '@/domains/learner-profile';
 import type { Family, FamilyMembership } from '@/domains/family';
 import type { FamilyInvitation } from '@/domains/family-invitation';
 import type { TelemetryEvent } from '@/domains/telemetry/entities';
-import { recordUuid } from '@/infrastructure/repository/ports';
+import { normalizeEndVerse, recordUuid } from '@/infrastructure/repository/ports';
 import { DEFAULT_BIBLE_TRANSLATIONS } from '@/domains/bible/registry';
 import { mockDb } from './db';
 import { getMockUserId, stableId } from './identity';
@@ -65,9 +65,174 @@ interface StoredRecord extends MemorizationRecord {
   userId: string;
 }
 
+function canonicalRecordEndVerse(
+  record: Pick<
+    MemorizationRecord,
+    'verseNumber' | 'endVerse' | 'bibleVerseReference'
+  >,
+): number | undefined {
+  const normalized = normalizeEndVerse(record.verseNumber, record.endVerse);
+  if (normalized === undefined) return undefined;
+  // Legacy per-verse rows produced by older `MemorizationSessionEngine` runs
+  // carried `endVerse = passageEnd` even when `bibleVerseReference` named a
+  // single verse (e.g. "Jean 3:16" or "16") rather than a passage range ("3:16-18").
+  const ref = (record.bibleVerseReference ?? '').trim();
+  if (ref.length > 0 && !/[-–]/.test(ref)) {
+    return undefined;
+  }
+  return normalized;
+}
+
+function mergeDuplicateBucket(
+  uid: string,
+  bucket: StoredRecord[],
+  canonicalId: string,
+  canonicalEnd: number | undefined,
+): StoredRecord {
+  const sorted = [...bucket].sort((a, b) => {
+    const revDiff = (b.lastReviewedAt ?? 0) - (a.lastReviewedAt ?? 0);
+    if (revDiff !== 0) return revDiff;
+    const countDiff = (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
+    if (countDiff !== 0) return countDiff;
+    return (b.fsrsState?.stability ?? 0) - (a.fsrsState?.stability ?? 0);
+  });
+
+  const winner = sorted[0];
+  const sameLineage = bucket.every((r) => r.createdAt === bucket[0].createdAt);
+  const mergedReviewCount =
+    bucket.length > 1 && !sameLineage
+      ? bucket.reduce((sum, r) => sum + (r.reviewCount || 0), 0)
+      : Math.max(...bucket.map((r) => r.reviewCount || 0));
+
+  const wordsByIndex = new Map<number, MemorizationRecord['wordPerformance'][number]>();
+  for (const row of sorted) {
+    for (const wp of row.wordPerformance ?? []) {
+      const prev = wordsByIndex.get(wp.wordIndex);
+      if (!prev) {
+        wordsByIndex.set(wp.wordIndex, { ...wp });
+      } else {
+        const correctRecalls = Math.max(prev.correctRecalls, wp.correctRecalls);
+        const failedRecalls = Math.max(prev.failedRecalls, wp.failedRecalls);
+        wordsByIndex.set(wp.wordIndex, {
+          ...prev,
+          word: prev.word || wp.word,
+          correctRecalls,
+          failedRecalls,
+          totalAttempts: correctRecalls + failedRecalls,
+          errorCount: failedRecalls,
+        });
+      }
+    }
+  }
+
+  const bestRef =
+    sorted.find((r) => r.bibleVerseReference?.includes(':'))?.bibleVerseReference ??
+    winner.bibleVerseReference;
+
+  return {
+    ...winner,
+    id: canonicalId,
+    userId: uid,
+    endVerse: canonicalEnd,
+    bibleVerseReference: bestRef,
+    verseTexts:
+      canonicalEnd === undefined
+        ? [winner.bibleVerseText]
+        : winner.verseTexts,
+    targetId: canonicalId,
+    targetType: canonicalEnd ? 'passage' : 'single-verse',
+    favorite: bucket.some((r) => Boolean(r.favorite)),
+    tags: Array.from(new Set(bucket.flatMap((r) => r.tags ?? []))),
+    createdAt: Math.min(...bucket.map((r) => r.createdAt || Date.now())),
+    reviewCount: mergedReviewCount,
+    totalReviewMinutes: Number(
+      Math.max(...bucket.map((r) => r.totalReviewMinutes ?? 0)).toFixed(2),
+    ),
+    wordPerformance: Array.from(wordsByIndex.values()).sort(
+      (a, b) => a.wordIndex - b.wordIndex,
+    ),
+    learnerProfileId:
+      bucket.find((r) => r.learnerProfileId)?.learnerProfileId ?? '',
+  };
+}
+
 export class MockMemorizationRepository implements IMemorizationRepository {
   private rows(): StoredRecord[] {
     return mockDb.list<StoredRecord>('memorization_records');
+  }
+
+  /**
+   * Reconcile and merge any pre-existing duplicate records for `uid` (such as
+   * legacy `endVerse === verseNumber` rows alongside `endVerse === undefined`),
+   * re-linking orphaned `review_logs` to the surviving canonical UUID.
+   */
+  private deduplicateUserRecords(uid: string): StoredRecord[] {
+    const userRows = this.rows().filter((row) => row.userId === uid);
+    if (userRows.length === 0) return [];
+
+    const buckets = new Map<string, StoredRecord[]>();
+    for (const row of userRows) {
+      const canonicalEnd = canonicalRecordEndVerse(row);
+      const key = `${row.bookId}|${row.chapterNumber}|${row.verseNumber}|${canonicalEnd ?? 0}|${row.translationId}`;
+      const list = buckets.get(key);
+      if (list) list.push(row);
+      else buckets.set(key, [row]);
+    }
+
+    const result: StoredRecord[] = [];
+    const staleIds = new Map<string, string>(); // oldId -> canonicalId
+
+    for (const bucket of buckets.values()) {
+      const sample = bucket[0];
+      const canonicalEnd = canonicalRecordEndVerse(sample);
+      const canonicalId = recordUuid(uid, {
+        bookId: sample.bookId,
+        chapterNumber: sample.chapterNumber,
+        verseNumber: sample.verseNumber,
+        endVerse: canonicalEnd,
+        translationId: sample.translationId,
+      });
+
+      const needsHeal =
+        bucket.length > 1 ||
+        sample.id !== canonicalId ||
+        sample.endVerse !== canonicalEnd;
+
+      if (!needsHeal) {
+        result.push(sample);
+        continue;
+      }
+
+      const merged = mergeDuplicateBucket(uid, bucket, canonicalId, canonicalEnd);
+      for (const old of bucket) {
+        if (old.id !== canonicalId) {
+          staleIds.set(old.id, canonicalId);
+        }
+      }
+      if (staleIds.size > 0) {
+        mockDb.removeWhere<StoredRecord>(
+          'memorization_records',
+          (r) => r.userId === uid && staleIds.has(r.id),
+        );
+      }
+      mockDb.put('memorization_records', merged);
+      result.push(merged);
+    }
+
+    if (staleIds.size > 0) {
+      const logs = mockDb.list<StoredReviewLog>('review_logs');
+      for (const log of logs) {
+        const targetId = staleIds.get(log.memorizationRecordId);
+        if (targetId) {
+          mockDb.put<StoredReviewLog>('review_logs', {
+            ...log,
+            memorizationRecordId: targetId,
+          });
+        }
+      }
+    }
+
+    return result;
   }
 
   computeId(
@@ -77,7 +242,10 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
     >,
   ): string {
-    return recordUuid(owner(userId), record);
+    return recordUuid(owner(userId), {
+      ...record,
+      endVerse: normalizeEndVerse(record.verseNumber, record.endVerse),
+    });
   }
 
   async upsert(
@@ -85,11 +253,19 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
   ): Promise<void> {
     const uid = owner(userId);
-    const id = recordUuid(uid, record);
-    const existing = this.rows().find((row) => row.id === id);
-    const next: StoredRecord = {
+    const healedRows = this.deduplicateUserRecords(uid);
+    const canonicalEnd = canonicalRecordEndVerse(record);
+    const normalizedRecord = {
       ...record,
+      endVerse: canonicalEnd,
+      targetType: canonicalEnd ? ('passage' as const) : ('single-verse' as const),
+    };
+    const id = recordUuid(uid, normalizedRecord);
+    const existing = healedRows.find((row) => row.id === id);
+    const next: StoredRecord = {
+      ...normalizedRecord,
       id,
+      targetId: normalizedRecord.targetId || id,
       userId: uid,
       learnerProfileId: existing?.learnerProfileId ?? '',
       createdAt: existing?.createdAt ?? record.createdAt ?? Date.now(),
@@ -104,24 +280,22 @@ export class MockMemorizationRepository implements IMemorizationRepository {
 
   async getById(userId: string, recordId: string): Promise<MemorizationRecord | null> {
     const uid = owner(userId);
-    return this.rows().find((row) => row.id === recordId && row.userId === uid) ?? null;
+    const rows = this.deduplicateUserRecords(uid);
+    return rows.find((row) => row.id === recordId && row.userId === uid) ?? null;
   }
 
   async listByUser(userId: string): Promise<MemorizationRecord[]> {
     const uid = owner(userId);
-    return this.rows()
-      .filter((row) => row.userId === uid)
-      .sort((a, b) => b.createdAt - a.createdAt);
+    return this.deduplicateUserRecords(uid).sort((a, b) => b.createdAt - a.createdAt);
   }
 
   async listDueByUser(userId: string, beforeMs?: number): Promise<MemorizationRecord[]> {
     const uid = owner(userId);
     const cutoff = beforeMs ?? Date.now();
-    return this.rows()
+    return this.deduplicateUserRecords(uid)
       .filter(
         (row) =>
           row.userId === uid &&
-          row.status !== 'mastered' &&
           row.nextReviewAt !== null &&
           row.nextReviewAt <= cutoff,
       )
@@ -133,7 +307,9 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     status: MemorizationRecord['status'],
   ): Promise<MemorizationRecord[]> {
     const uid = owner(userId);
-    return this.rows().filter((row) => row.userId === uid && row.status === status);
+    return this.deduplicateUserRecords(uid).filter(
+      (row) => row.userId === uid && row.status === status,
+    );
   }
 
   async remove(userId: string, recordId: string): Promise<void> {

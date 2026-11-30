@@ -80,11 +80,15 @@ export function parseBackup(text: string): BackupRecord[] {
   return z.array(recordSchema).max(10000).parse(list);
 }
 function key(r: BackupRecord) {
+  const normalizedEnd =
+    typeof r.endVerse === 'number' && r.endVerse > r.verseNumber
+      ? r.endVerse
+      : 0;
   return JSON.stringify([
     r.bookId,
     r.chapterNumber,
     r.verseNumber,
-    r.endVerse ?? 0,
+    normalizedEnd,
     r.translationId,
   ]);
 }

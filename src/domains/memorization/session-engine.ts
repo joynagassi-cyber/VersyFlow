@@ -192,11 +192,11 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
       bookId: verse.bookId,
       chapterNumber: verse.chapter,
       verseNumber: verse.verse,
-      endVerse: this.passageParams.verseEnd,
+      endVerse: undefined,
       translationId: verse.translationId,
       bibleVerseReference: existingRecord?.bibleVerseReference || this.buildReference(verse),
       bibleVerseText: verse.text,
-      verseTexts: this.verses.map(v => v.text),
+      verseTexts: [verse.text],
       status: existingRecord?.status ?? 'new',
       fsrsState: review.state,
       favorite: existingRecord?.favorite ?? false,
@@ -208,7 +208,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
       totalReviewMinutes: existingRecord?.totalReviewMinutes ?? 0,
       wordPerformance: existingRecord?.wordPerformance ?? [],
       targetId: existingRecord?.targetId ?? recordKey,
-      targetType: this.verses.length > 1 ? 'passage' : (existingRecord?.targetType ?? 'single-verse'),
+      targetType: 'single-verse',
     };
 
     let status: MemorizationStatus;

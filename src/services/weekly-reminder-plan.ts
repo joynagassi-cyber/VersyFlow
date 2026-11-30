@@ -45,10 +45,48 @@ function isolationState(): { installed: boolean; scopeActive: boolean } | null {
   }
 }
 
+export function isWeeklyReminderId(id: number): boolean {
+  return (id >= 101 && id <= 107) || (id >= 111 && id <= 117);
+}
+
+/**
+ * Cancel all scheduled weekly reminder notifications (`101..107`, `111..117`)
+ * on native devices without touching Demo / isolated environments.
+ */
+export async function cancelWeeklyPlanNotifications(): Promise<void> {
+  const isolation = isolationState();
+  if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive) || isMockMode()) {
+    return;
+  }
+  try {
+    const { LocalNotifications } = await import('@capacitor/local-notifications');
+    const pending = await LocalNotifications.getPending();
+    const ours = pending.notifications.filter((n) => isWeeklyReminderId(n.id));
+    if (ours.length > 0) {
+      await LocalNotifications.cancel({
+        notifications: ours.map(({ id }) => ({ id })),
+      });
+    }
+  } catch {
+    /* ignore native plugin errors */
+  }
+}
+
+export interface ApplyWeeklyPlanOptions {
+  /**
+   * Global notification consent (`appearanceStore.reminderEnabled`).
+   * When explicitly `false`, the weekly plan is persisted locally and any
+   * pending native `101..107` / `111..117` notifications are cancelled
+   * without scheduling repeating alarms behind the user's back.
+   */
+  globalEnabled?: boolean;
+}
+
 /** Persist fictional plans in demo mode; never invoke the native plugin. */
 export async function applyWeeklyPlan(
   plan: WeeklyReminderPlan,
   bodies: Record<WeeklyReminderKind, string>,
+  options?: ApplyWeeklyPlanOptions,
 ): Promise<'native' | 'web' | 'demo'> {
   const normalized = normalizeWeeklyPlan(plan);
   const isolation = isolationState();
@@ -65,19 +103,25 @@ export async function applyWeeklyPlan(
   }
 
   const { LocalNotifications } = await import('@capacitor/local-notifications');
-  const hasEnabledDays = (['review', 'memorization'] as const).some(
-    (kind) => normalized[kind].enabled && normalized[kind].days.length > 0,
-  );
+  const globallyEnabled = options?.globalEnabled !== false;
+  const hasEnabledDays =
+    globallyEnabled &&
+    (['review', 'memorization'] as const).some(
+      (kind) => normalized[kind].enabled && normalized[kind].days.length > 0,
+    );
   if (hasEnabledDays) {
     const permission = await LocalNotifications.requestPermissions();
     if (permission.display !== 'granted') throw new Error('permission-denied');
   }
   const pending = await LocalNotifications.getPending();
   const ours = pending.notifications.filter((notification) =>
-    (notification.id >= 101 && notification.id <= 107)
-    || (notification.id >= 111 && notification.id <= 117),
+    isWeeklyReminderId(notification.id),
   );
   if (ours.length) await LocalNotifications.cancel({ notifications: ours.map(({ id }) => ({ id })) });
+  if (!globallyEnabled) {
+    localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
+    return 'native';
+  }
   const notifications = (['review', 'memorization'] as const).flatMap((kind, kindIndex) => {
     const item = normalized[kind];
     if (!item.enabled) return [];

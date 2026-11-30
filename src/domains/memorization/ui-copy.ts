@@ -54,6 +54,11 @@ export function getMemorizationModeCopy(lang?: string | null) {
       notificationsSpacedRuleBody:
         "L'oubli fait partie du chemin : vos relances ralentissent d'elles-mêmes quand la semaine est chargée et reprennent dès votre retour.",
       notificationsTodayDoneBadge: 'Pratique du jour accomplie — soirée paisible',
+      cadenceLabel: 'Cadence de relance',
+      cadenceAdaptiveLabel: 'Espacée (FSRS)',
+      cadenceWeeklyLabel: 'Hebdomadaire (J+7)',
+      weeklyPausedByGlobalNote:
+        'Rappels généraux désactivés : votre planning hebdomadaire est conservé, mais aucune notification ne sera émise tant que l’interrupteur général reste désactivé.',
     };
   }
 
@@ -96,5 +101,10 @@ export function getMemorizationModeCopy(lang?: string | null) {
     notificationsSpacedRuleBody:
       'Forgetting is part of learning: follow-ups naturally slow down during busy weeks and reset the moment you return.',
     notificationsTodayDoneBadge: 'Today’s practice complete — peaceful evening',
+    cadenceLabel: 'Follow-up cadence',
+    cadenceAdaptiveLabel: 'Spaced (FSRS)',
+    cadenceWeeklyLabel: 'Weekly (D+7)',
+    weeklyPausedByGlobalNote:
+      'Global reminders are off: your weekly schedule is saved locally, and no notifications will fire while the master switch is disabled.',
   };
 }

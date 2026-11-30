@@ -39,7 +39,7 @@ import {
   type FsrsState,
 } from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
-import { recordUuid } from '@/infrastructure/repository/ports';
+import { normalizeEndVerse, recordUuid } from '@/infrastructure/repository/ports';
 import {
   getMemorizationRepository,
   getReviewLogRepository,
@@ -244,10 +244,14 @@ export class LocalMemorizationService extends MemorizationService {
       'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
     >,
   ): string {
+    const normalizedTuple = {
+      ...tuple,
+      endVerse: normalizeEndVerse(tuple.verseNumber, tuple.endVerse),
+    };
     if (typeof this.repo.computeId === 'function') {
-      return this.repo.computeId(userId, tuple);
+      return this.repo.computeId(userId, normalizedTuple);
     }
-    return recordUuid(userId, tuple);
+    return recordUuid(userId, normalizedTuple);
   }
 
   /**
@@ -294,11 +298,12 @@ export class LocalMemorizationService extends MemorizationService {
   }
 
   private toRepoRecord(record: MemorizationRecord) {
+    const normalizedEnd = normalizeEndVerse(record.verseNumber, record.endVerse);
     return {
       bookId: record.bookId,
       chapterNumber: record.chapterNumber,
       verseNumber: record.verseNumber,
-      endVerse: record.endVerse,
+      endVerse: normalizedEnd,
       translationId: record.translationId,
       bibleVerseReference: record.bibleVerseReference,
       bibleVerseText: record.bibleVerseText,
@@ -314,7 +319,7 @@ export class LocalMemorizationService extends MemorizationService {
       favorite: record.favorite,
       tags: record.tags,
       targetId: record.targetId,
-      targetType: record.targetType,
+      targetType: normalizedEnd ? 'passage' : 'single-verse',
     } as Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>;
   }
 
@@ -353,6 +358,23 @@ export class LocalMemorizationService extends MemorizationService {
     return this.normalizeRecords(await this.repo.listByUser(userId));
   }
 
+  override async saveReviewLog(
+    logEntry: Omit<ReviewLogEntry, 'id'>,
+    profileId?: string,
+  ): Promise<void> {
+    void profileId;
+    const userId = await this.ownerOrThrow();
+    const existing = await this.resolveExistingByIdOrKey(
+      userId,
+      logEntry.memorizationRecordId,
+    );
+    const canonicalRecordId = existing?.id ?? logEntry.memorizationRecordId;
+    await this.reviewLogWriter(userId, {
+      ...logEntry,
+      memorizationRecordId: canonicalRecordId,
+    });
+  }
+
   override async getAllReviewLogs(
     profileId?: string,
   ): Promise<ReviewLogEntry[]> {
@@ -362,14 +384,23 @@ export class LocalMemorizationService extends MemorizationService {
     return getReviewLogRepository().listByUser(userId);
   }
 
-  async getReviewLogsForRecord(
+  override async getReviewLogsForRecord(
     recordId: string,
     profileId?: string,
   ): Promise<ReviewLogEntry[]> {
     void profileId;
     const userId = await this.userIdProvider();
     if (!userId) return [];
-    return getReviewLogRepository().listByRecord(recordId);
+    const existing = await this.resolveExistingByIdOrKey(userId, recordId);
+    const canonicalId = existing?.id ?? recordId;
+    const byCanonical = await getReviewLogRepository().listByRecord(canonicalId);
+    if (canonicalId === recordId) return byCanonical;
+    const byRaw = await getReviewLogRepository().listByRecord(recordId);
+    const merged = new Map<string, ReviewLogEntry>();
+    for (const item of [...byCanonical, ...byRaw]) {
+      merged.set(item.id, item);
+    }
+    return Array.from(merged.values()).sort((a, b) => b.answeredAt - a.answeredAt);
   }
 
   async getMemorizedRecord(
@@ -402,14 +433,14 @@ export class LocalMemorizationService extends MemorizationService {
     const byLegacy = await this.repo.getById(userId, legacyId);
     if (byLegacy) return this.normalizeRecord(byLegacy);
 
-    // 3. Fallback tuple scan (handles single-verse vs passage endVerse variations)
+    // 3. Fallback tuple scan (normalizes single-verse endVerse while keeping genuine passages distinct)
     const all = await this.repo.listByUser(userId);
     const match = all.find(
       (r) =>
         r.bookId === bookId &&
         r.chapterNumber === chapter &&
         r.verseNumber === verse &&
-        (normalizedEnd === undefined || r.endVerse === normalizedEnd) &&
+        normalizeEndVerse(r.verseNumber, r.endVerse) === normalizedEnd &&
         r.translationId === translationId,
     );
     return match ? this.normalizeRecord(match) : null;

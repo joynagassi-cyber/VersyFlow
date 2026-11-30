@@ -31,10 +31,13 @@ export type AccompanimentStage =
 
 export type ReminderLocale = 'fr' | 'en';
 
+export type ReminderCadence = 'adaptive' | 'weekly' | 'daily';
+
 export interface AdaptiveScheduleInput {
   enabled: boolean;
   preferredTime: string; // "HH:MM"
   frequency?: 1 | 2 | 3;
+  cadence?: ReminderCadence;
   adaptiveSpacing?: boolean;
   quietHoursGuard?: boolean;
   weeklyPlan?: WeeklyReminderPlan | null;
@@ -79,6 +82,9 @@ const ADAPTIVE_ID_BASE = 201;
 
 /** Progressive non-guilt day offsets when the learner does not open the app */
 export const SPACED_FOLLOWUP_OFFSETS_DAYS = [1, 2, 4, 7, 12, 19] as const;
+
+/** Strict weekly check-in horizon (`J+7, J+14, J+21, J+28`) */
+export const WEEKLY_CADENCE_OFFSETS_DAYS = [7, 14, 21, 28] as const;
 
 export function resolveReminderLocale(lang?: string | null): ReminderLocale {
   if (!lang) return 'fr';
@@ -418,16 +424,15 @@ export function evaluateAdaptiveAccompaniment(
     latestPracticeMs != null ? calendarDaysBetween(latestPracticeMs, nowMs) : 0;
 
   // Compute due and fragile records deterministically at `nowMs`
+  // Mastered records are included once their FSRS maintenance date (`nextReviewAt <= nowMs`) arrives.
   const dueRecords = records.filter(
     (r) =>
-      r.status !== 'mastered' &&
       r.nextReviewAt != null &&
       r.nextReviewAt <= nowMs,
   );
 
   let fragileCount = 0;
   for (const r of records) {
-    if (r.status === 'mastered') continue;
     const s = sanitizeFsrsState(r.fsrsState, nowMs);
     const elapsed =
       r.lastReviewedAt != null
@@ -496,8 +501,18 @@ export function evaluateAdaptiveAccompaniment(
       : slots[0];
 
     // 1. Optional today slot ONLY when user has NOT practiced today, time is still in the future,
-    //    and either dueCount > 0 or user is still establishing their very first verse.
-    if (!completedToday && (dueRecords.length > 0 || records.length === 0)) {
+    //    not inside a recent weekly-cadence cooldown, and either dueCount > 0 or user has 0 verses yet.
+    const isStrictWeeklyCadence = input.cadence === 'weekly';
+    const inWeeklyCooldown =
+      isStrictWeeklyCadence &&
+      latestPracticeMs !== null &&
+      daysSinceLastPractice < 7;
+
+    if (
+      !completedToday &&
+      !inWeeklyCooldown &&
+      (dueRecords.length > 0 || records.length === 0)
+    ) {
       for (const slot of slots) {
         const candidate = new Date(nowDate);
         candidate.setHours(slot.hour, slot.minute, 0, 0);
@@ -515,18 +530,26 @@ export function evaluateAdaptiveAccompaniment(
             suggestedVerseCount: Math.max(1, recommendedSessionSize),
             focusReference,
           });
-          // Only 1 gentle reminder today if learner has been away >= 2 days (never multi-ping!)
-          if (daysSinceLastPractice >= 2) break;
+          // Only 1 gentle reminder today if learner has been away >= 2 days or in weekly cadence
+          if (daysSinceLastPractice >= 2 || isStrictWeeklyCadence) break;
         }
       }
     }
 
-    // 2. Progressive spaced follow-up horizon (`+1d, +2d, +4d, +7d, +12d, +19d`)
-    //    If the user is ALREADY in a long pause (`daysSinceLastPractice >= 3`),
-    //    we start spacing immediately (skipping `+1d` so we don't ping two days in a row!).
+    // 2. Progressive spaced follow-up horizon:
+    //    - Explicit `cadence: 'weekly'` OR `weekly-companion` (`baseAbsence >= 14`) -> strictly `[7, 14, 21, 28]` (`J+7` minimum gap).
+    //    - `cadence: 'daily'` OR `adaptiveSpacing === false` -> `[1, 2, 3, 4, 5, 6]`.
+    //    - `cadence: 'adaptive'` (default):
+    //      * `7 <= baseAbsence < 14`: `[3, 7, 14, 21]`
+    //      * `3 <= baseAbsence < 7`: `[2, 5, 9, 16]`
+    //      * `baseAbsence < 3`: `[1, 2, 4, 7, 12, 19]`, skipping `< 7` days whenever
+    //        `records.length > 0` and zero verses are due before `J+7` (so completing
+    //        practice with all verses consolidated guarantees silence until `J+7`).
     const baseAbsence = completedToday ? 0 : daysSinceLastPractice;
-    const offsets =
-      input.adaptiveSpacing === false
+    const enforceWeeklyGap = isStrictWeeklyCadence || baseAbsence >= 14;
+    const offsets = enforceWeeklyGap
+      ? [...WEEKLY_CADENCE_OFFSETS_DAYS]
+      : input.cadence === 'daily' || input.adaptiveSpacing === false
         ? [1, 2, 3, 4, 5, 6]
         : baseAbsence >= 7
           ? [3, 7, 14, 21]
@@ -535,6 +558,10 @@ export function evaluateAdaptiveAccompaniment(
             : [...SPACED_FOLLOWUP_OFFSETS_DAYS];
 
     const seenFutureDates = new Set<string>();
+    let lastScheduledMs: number | null =
+      plannedNotifications.length > 0
+        ? plannedNotifications[plannedNotifications.length - 1].at.getTime()
+        : null;
 
     for (const dayOffset of offsets) {
       const targetDate = new Date(nowDate);
@@ -552,6 +579,19 @@ export function evaluateAdaptiveAccompaniment(
         continue;
       }
 
+      // Guarantee >= 7 calendar days between check-ins when weekly cadence / weekly-companion is active
+      if (enforceWeeklyGap) {
+        while (calendarDaysBetween(nowMs, targetDate.getTime()) < 7) {
+          targetDate.setDate(targetDate.getDate() + 7);
+        }
+        if (
+          lastScheduledMs !== null &&
+          calendarDaysBetween(lastScheduledMs, targetDate.getTime()) < 7
+        ) {
+          continue;
+        }
+      }
+
       const dateKey = localCalendarKey(targetDate);
       if (seenFutureDates.has(dateKey)) {
         continue;
@@ -562,20 +602,28 @@ export function evaluateAdaptiveAccompaniment(
         calendarDaysBetween(nowMs, targetDate.getTime()),
       );
 
-      // Predict verses that will be due by `targetDate`
+      // Predict verses that will be due by `targetDate` (including mastered maintenance reviews)
       const futureDue = records.filter(
         (r) =>
-          r.status !== 'mastered' &&
           r.nextReviewAt != null &&
           r.nextReviewAt <= targetDate.getTime(),
       );
-      // If the user already has memorized verses, has 0 due on J+1, and isn't lapsed,
-      // skip J+1 noise and wait until a verse is actually due!
-      if (actualDayOffset === 1 && records.length > 0 && futureDue.length === 0) {
+      // Product rule: when the learner already has memorized verses and NO verse is due yet,
+      // never schedule premature J+1 / J+2 / J+4 noise in adaptive mode — wait until J+7
+      // (or the day a verse actually becomes due).
+      if (
+        !enforceWeeklyGap &&
+        input.cadence !== 'daily' &&
+        input.adaptiveSpacing !== false &&
+        actualDayOffset < 7 &&
+        records.length > 0 &&
+        futureDue.length === 0
+      ) {
         continue;
       }
 
       seenFutureDates.add(dateKey);
+      lastScheduledMs = targetDate.getTime();
 
       const projectedAbsence = baseAbsence + actualDayOffset;
       const projectedStage = stageForAbsence(

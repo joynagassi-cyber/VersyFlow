@@ -23,7 +23,10 @@ export interface IMemorizationRepository {
   getById(userId: string, recordId: string): Promise<MemorizationRecord | null>;
   /** All records for a user. */
   listByUser(userId: string): Promise<MemorizationRecord[]>;
-  /** Records with a due review. `mastered` is excluded. */
+  /**
+   * Records with a due review (`nextReviewAt <= beforeMs`), including `mastered`
+   * records once their FSRS maintenance date has arrived.
+   */
   listDueByUser(userId: string, beforeMs?: number): Promise<MemorizationRecord[]>;
   /** Records matching a status. */
   listByStatus(userId: string, status: MemorizationStatus): Promise<MemorizationRecord[]>;
@@ -62,6 +65,23 @@ export interface ITranslationPreferenceRepository {
 }
 
 /**
+ * Normalize `endVerse` so single-verse records (`endVerse === undefined` or
+ * `endVerse <= verseNumber`) always share a single canonical representation
+ * (`undefined`), while genuine multi-verse passage records (`endVerse > verseNumber`)
+ * retain their upper bound.
+ */
+export function normalizeEndVerse(
+  verseNumber: number,
+  endVerse?: number | null,
+): number | undefined {
+  return typeof endVerse === 'number' &&
+    Number.isFinite(endVerse) &&
+    endVerse > verseNumber
+    ? endVerse
+    : undefined;
+}
+
+/**
  * Deterministic, RFC-4122-shaped id derived from a verse tuple
  * (`user | book | chapter | verse | end | translation`).
  *
@@ -76,7 +96,7 @@ export function recordUuid(
     'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
   >,
 ): string {
-  const end = record.endVerse ?? 0;
+  const end = normalizeEndVerse(record.verseNumber, record.endVerse) ?? 0;
   const seed = [
     userId,
     record.bookId,
