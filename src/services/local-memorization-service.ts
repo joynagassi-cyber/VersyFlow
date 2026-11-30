@@ -242,11 +242,19 @@ export class LocalMemorizationService extends MemorizationService {
     tuple: Pick<
       MemorizationRecord,
       'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
-    >,
+    > &
+      Partial<Pick<MemorizationRecord, 'targetType' | 'verseTexts'>>,
   ): string {
+    const normalizedEnd =
+      normalizeEndVerse(tuple.verseNumber, tuple.endVerse) ??
+      (tuple.targetType === 'passage' &&
+      Array.isArray(tuple.verseTexts) &&
+      tuple.verseTexts.length > 1
+        ? tuple.verseNumber + tuple.verseTexts.length - 1
+        : undefined);
     const normalizedTuple = {
       ...tuple,
-      endVerse: normalizeEndVerse(tuple.verseNumber, tuple.endVerse),
+      endVerse: normalizedEnd,
     };
     if (typeof this.repo.computeId === 'function') {
       return this.repo.computeId(userId, normalizedTuple);
@@ -298,7 +306,13 @@ export class LocalMemorizationService extends MemorizationService {
   }
 
   private toRepoRecord(record: MemorizationRecord) {
-    const normalizedEnd = normalizeEndVerse(record.verseNumber, record.endVerse);
+    const normalizedEnd =
+      normalizeEndVerse(record.verseNumber, record.endVerse) ??
+      (record.targetType === 'passage' &&
+      Array.isArray(record.verseTexts) &&
+      record.verseTexts.length > 1
+        ? record.verseNumber + record.verseTexts.length - 1
+        : undefined);
     return {
       bookId: record.bookId,
       chapterNumber: record.chapterNumber,

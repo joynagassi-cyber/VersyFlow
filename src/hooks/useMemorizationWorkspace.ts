@@ -86,6 +86,14 @@ export interface MemorizationWorkspaceApi {
   reviewLogCount: number;
 }
 
+interface PendingWorkspaceRating {
+  record: MemorizationRecord;
+  persistedRecord: MemorizationRecord | null;
+  logEntry: Omit<ReviewLogEntry, 'id'>;
+  recordSaved: boolean;
+  logSaved: boolean;
+}
+
 /** Load the entire requested selection atomically; exercise each actual verse
  * independently. A missing verse never silently shrinks the selected passage. */
 export function useMemorizationWorkspace(
@@ -101,7 +109,7 @@ export function useMemorizationWorkspace(
     useState<MemorizationWorkspaceApi['status']>('loading');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(0);
-  const pending = useRef(new Map<number, MemorizationRecord>());
+  const pending = useRef(new Map<number, PendingWorkspaceRating>());
   const saving = useRef(false);
   const generation = useRef(0);
   const selectionKey =
@@ -250,9 +258,9 @@ export function useMemorizationWorkspace(
       try {
         const nowMs = Date.now();
         const priorState = active.record?.fsrsState ?? null;
-        // Retry a failed save without applying FSRS twice to the same answer.
-        let result = pending.current.get(active.number);
-        if (!result) {
+        // Retry a failed record or review_log write idempotently without applying FSRS twice.
+        let pendingState = pending.current.get(active.number);
+        if (!pendingState) {
           const computed = await active.engine.rateCurrentVerse(rating);
           if (!computed) throw new Error('No rating produced');
 
@@ -292,7 +300,7 @@ export function useMemorizationWorkspace(
               ? Number((context.durationMs / 60_000).toFixed(2))
               : 0.25;
 
-          result = {
+          const result: MemorizationRecord = {
             ...computed,
             endVerse: undefined,
             targetType: 'single-verse',
@@ -311,31 +319,9 @@ export function useMemorizationWorkspace(
             tags: active.record?.tags ?? [],
             createdAt: active.record?.createdAt ?? computed.createdAt,
           };
-          pending.current.set(active.number, result);
-        }
 
-        const service = getMemorizationService(profileId);
-        await service.saveMemorizedRecord(result, profileId);
-
-        const persistedRecord =
-          typeof service.getMemorizedRecord === 'function'
-            ? await service
-                .getMemorizedRecord(
-                  coords.bookId,
-                  coords.chapter,
-                  active.number,
-                  coords.translationId,
-                  profileId,
-                )
-                .catch(() => null)
-            : null;
-        const saved = persistedRecord ?? result;
-
-        // Persist immutable review log + streak + intelligent notification refresh
-        // (keeps mock test doubles that only stub `saveMemorizedRecord` unaffected).
-        if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
           const logEntry: Omit<ReviewLogEntry, 'id'> = {
-            memorizationRecordId: saved.id,
+            memorizationRecordId: result.id,
             answeredAt: nowMs,
             rating: fsrsRatingToString(rating),
             actualInterval:
@@ -364,13 +350,53 @@ export function useMemorizationWorkspace(
               };
             }),
           };
-          try {
-            await service.saveReviewLog(logEntry, profileId);
-          } catch {
-            /* keep partial service stubs non-fatal */
+
+          pendingState = {
+            record: result,
+            persistedRecord: null,
+            logEntry,
+            recordSaved: false,
+            logSaved: false,
+          };
+          pending.current.set(active.number, pendingState);
+        }
+
+        const service = getMemorizationService(profileId);
+        if (!pendingState.recordSaved) {
+          await service.saveMemorizedRecord(pendingState.record, profileId);
+          const persistedRecord =
+            typeof service.getMemorizedRecord === 'function'
+              ? await service
+                  .getMemorizedRecord(
+                    coords.bookId,
+                    coords.chapter,
+                    active.number,
+                    coords.translationId,
+                    profileId,
+                  )
+                  .catch(() => null)
+              : null;
+          const saved = persistedRecord ?? pendingState.record;
+          pendingState.persistedRecord = saved;
+          pendingState.logEntry = {
+            ...pendingState.logEntry,
+            memorizationRecordId: saved.id,
+          };
+          pendingState.recordSaved = true;
+        }
+
+        const saved = pendingState.persistedRecord ?? pendingState.record;
+
+        // Persist immutable review log (surface failures so caller can alert & retry idempotently).
+        if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
+          if (!pendingState.logSaved) {
+            await service.saveReviewLog(pendingState.logEntry, profileId);
+            pendingState.logSaved = true;
           }
           void streakService.incrementStreak().catch(() => {});
           notifyPracticeCompleted(resolvedLang);
+        } else {
+          pendingState.logSaved = true;
         }
 
         if (currentGeneration !== generation.current) return;

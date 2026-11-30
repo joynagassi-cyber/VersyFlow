@@ -26,7 +26,11 @@ import type { LearnerProfile } from '@/domains/learner-profile';
 import type { Family, FamilyMembership } from '@/domains/family';
 import type { FamilyInvitation } from '@/domains/family-invitation';
 import type { TelemetryEvent } from '@/domains/telemetry/entities';
-import { normalizeEndVerse, recordUuid } from '@/infrastructure/repository/ports';
+import {
+  legacySingleVerseRecordUuid,
+  normalizeEndVerse,
+  recordUuid,
+} from '@/infrastructure/repository/ports';
 import { DEFAULT_BIBLE_TRANSLATIONS } from '@/domains/bible/registry';
 import { mockDb } from './db';
 import { getMockUserId, stableId } from './identity';
@@ -65,22 +69,91 @@ interface StoredRecord extends MemorizationRecord {
   userId: string;
 }
 
+interface StoredRecordAlias {
+  id: string; // `${uid}:${legacyId}`
+  userId: string;
+  legacyId: string;
+  canonicalId: string;
+  updatedAt: number;
+}
+
+/**
+ * Determine the canonical `endVerse` without ever destructively converting
+ * a genuine or ambiguous multi-verse passage (`endVerse > verseNumber` or
+ * explicit `targetType === 'passage'` with multiple `verseTexts`) into a
+ * single-verse record based on `bibleVerseReference` formatting.
+ */
 function canonicalRecordEndVerse(
   record: Pick<
     MemorizationRecord,
-    'verseNumber' | 'endVerse' | 'bibleVerseReference'
+    'verseNumber' | 'endVerse' | 'targetType' | 'verseTexts'
   >,
 ): number | undefined {
   const normalized = normalizeEndVerse(record.verseNumber, record.endVerse);
-  if (normalized === undefined) return undefined;
-  // Legacy per-verse rows produced by older `MemorizationSessionEngine` runs
-  // carried `endVerse = passageEnd` even when `bibleVerseReference` named a
-  // single verse (e.g. "Jean 3:16" or "16") rather than a passage range ("3:16-18").
-  const ref = (record.bibleVerseReference ?? '').trim();
-  if (ref.length > 0 && !/[-–]/.test(ref)) {
-    return undefined;
+  if (normalized !== undefined) return normalized;
+  if (
+    record.targetType === 'passage' &&
+    Array.isArray(record.verseTexts) &&
+    record.verseTexts.length > 1
+  ) {
+    return record.verseNumber + record.verseTexts.length - 1;
   }
-  return normalized;
+  return undefined;
+}
+
+function persistRecordAlias(uid: string, legacyId: string, canonicalId: string): void {
+  if (!legacyId || !canonicalId || legacyId === canonicalId) return;
+  const now = Date.now();
+  mockDb.put<StoredRecordAlias>('memorization_record_aliases', {
+    id: `${uid}:${legacyId}`,
+    userId: uid,
+    legacyId,
+    canonicalId,
+    updatedAt: now,
+  });
+  // Keep multi-hop migrations transitive (`A -> B` + `B -> C` => `A -> C`)
+  const existingAliases = mockDb.list<StoredRecordAlias>('memorization_record_aliases');
+  for (const alias of existingAliases) {
+    if (alias.userId === uid && alias.canonicalId === legacyId && alias.legacyId !== canonicalId) {
+      mockDb.put<StoredRecordAlias>('memorization_record_aliases', {
+        ...alias,
+        canonicalId,
+        updatedAt: now,
+      });
+    }
+  }
+}
+
+function resolveUserRecordAlias(
+  uid: string,
+  rows: StoredRecord[],
+  candidateId: string,
+): string {
+  if (!candidateId) return candidateId;
+  if (rows.some((row) => row.userId === uid && row.id === candidateId)) {
+    return candidateId;
+  }
+
+  const storedAlias = mockDb
+    .list<StoredRecordAlias>('memorization_record_aliases')
+    .find((alias) => alias.id === `${uid}:${candidateId}`);
+  if (
+    storedAlias &&
+    rows.some((row) => row.userId === uid && row.id === storedAlias.canonicalId)
+  ) {
+    return storedAlias.canonicalId;
+  }
+
+  // Deterministic pre-normalization single-verse UUID (`end = verseNumber`)
+  for (const row of rows) {
+    if (row.userId !== uid || row.endVerse !== undefined) continue;
+    if (legacySingleVerseRecordUuid(uid, row) === candidateId) {
+      persistRecordAlias(uid, candidateId, row.id);
+      return row.id;
+    }
+  }
+
+  return candidateId;
 }
 
 function mergeDuplicateBucket(
@@ -129,16 +202,26 @@ function mergeDuplicateBucket(
     sorted.find((r) => r.bibleVerseReference?.includes(':'))?.bibleVerseReference ??
     winner.bibleVerseReference;
 
+  // Never truncate multi-verse `verseTexts`: keep the richest array across the bucket.
+  const richestVerseTexts = sorted.reduce<string[] | undefined>(
+    (best, row) =>
+      (row.verseTexts?.length ?? 0) > (best?.length ?? 0) ? row.verseTexts : best,
+    winner.verseTexts,
+  );
+  const resolvedVerseTexts =
+    canonicalEnd !== undefined
+      ? richestVerseTexts
+      : richestVerseTexts && richestVerseTexts.length > 0
+        ? richestVerseTexts
+        : [winner.bibleVerseText];
+
   return {
     ...winner,
     id: canonicalId,
     userId: uid,
     endVerse: canonicalEnd,
     bibleVerseReference: bestRef,
-    verseTexts:
-      canonicalEnd === undefined
-        ? [winner.bibleVerseText]
-        : winner.verseTexts,
+    verseTexts: resolvedVerseTexts,
     targetId: canonicalId,
     targetType: canonicalEnd ? 'passage' : 'single-verse',
     favorite: bucket.some((r) => Boolean(r.favorite)),
@@ -164,9 +247,10 @@ export class MockMemorizationRepository implements IMemorizationRepository {
   /**
    * Reconcile and merge any pre-existing duplicate records for `uid` (such as
    * legacy `endVerse === verseNumber` rows alongside `endVerse === undefined`),
-   * re-linking orphaned `review_logs` to the surviving canonical UUID.
+   * persisting old->canonical aliases in `memorization_record_aliases` and
+   * re-linking `review_logs` to the surviving canonical UUID.
    */
-  private deduplicateUserRecords(uid: string): StoredRecord[] {
+  deduplicateUserRecords(uid: string): StoredRecord[] {
     const userRows = this.rows().filter((row) => row.userId === uid);
     if (userRows.length === 0) return [];
 
@@ -183,8 +267,14 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     const staleIds = new Map<string, string>(); // oldId -> canonicalId
 
     for (const bucket of buckets.values()) {
+      // If any row in the bucket is a multi-verse passage, preserve its upper bound
+      const canonicalEnd = bucket.reduce<number | undefined>((maxEnd, row) => {
+        const candidate = canonicalRecordEndVerse(row);
+        if (candidate === undefined) return maxEnd;
+        return maxEnd === undefined ? candidate : Math.max(maxEnd, candidate);
+      }, undefined);
+
       const sample = bucket[0];
-      const canonicalEnd = canonicalRecordEndVerse(sample);
       const canonicalId = recordUuid(uid, {
         bookId: sample.bookId,
         chapterNumber: sample.chapterNumber,
@@ -207,6 +297,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       for (const old of bucket) {
         if (old.id !== canonicalId) {
           staleIds.set(old.id, canonicalId);
+          persistRecordAlias(uid, old.id, canonicalId);
         }
       }
       if (staleIds.size > 0) {
@@ -258,6 +349,11 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     const normalizedRecord = {
       ...record,
       endVerse: canonicalEnd,
+      verseTexts:
+        record.verseTexts ??
+        (canonicalEnd === undefined && record.bibleVerseText
+          ? [record.bibleVerseText]
+          : undefined),
       targetType: canonicalEnd ? ('passage' as const) : ('single-verse' as const),
     };
     const id = recordUuid(uid, normalizedRecord);
@@ -281,7 +377,8 @@ export class MockMemorizationRepository implements IMemorizationRepository {
   async getById(userId: string, recordId: string): Promise<MemorizationRecord | null> {
     const uid = owner(userId);
     const rows = this.deduplicateUserRecords(uid);
-    return rows.find((row) => row.id === recordId && row.userId === uid) ?? null;
+    const resolvedId = resolveUserRecordAlias(uid, rows, recordId);
+    return rows.find((row) => row.id === resolvedId && row.userId === uid) ?? null;
   }
 
   async listByUser(userId: string): Promise<MemorizationRecord[]> {
@@ -314,11 +411,19 @@ export class MockMemorizationRepository implements IMemorizationRepository {
 
   async remove(userId: string, recordId: string): Promise<void> {
     const uid = owner(userId);
+    const rows = this.deduplicateUserRecords(uid);
+    const resolvedId = resolveUserRecordAlias(uid, rows, recordId);
     mockDb.removeWhere<StoredRecord>(
       'memorization_records',
-      (row) => row.id === recordId && row.userId === uid,
+      (row) => row.id === resolvedId && row.userId === uid,
     );
-    recordMockMutation('memorization_records', 'delete', { id: recordId });
+    mockDb.removeWhere<StoredRecordAlias>(
+      'memorization_record_aliases',
+      (alias) =>
+        alias.userId === uid &&
+        (alias.canonicalId === resolvedId || alias.legacyId === recordId),
+    );
+    recordMockMutation('memorization_records', 'delete', { id: resolvedId });
   }
 }
 
@@ -333,23 +438,54 @@ interface StoredReviewLog extends ReviewLogEntry {
 export class MockReviewLogRepository implements IReviewLogRepository {
   async append(userId: string, entry: ReviewLogEntry): Promise<void> {
     const uid = owner(userId);
+    const rows = new MockMemorizationRepository().deduplicateUserRecords(uid);
+    const canonicalRecordId = resolveUserRecordAlias(
+      uid,
+      rows,
+      entry.memorizationRecordId,
+    );
     const id = entry.id || randomId('log_');
     mockDb.put<StoredReviewLog>('review_logs', {
       ...entry,
       id,
+      memorizationRecordId: canonicalRecordId,
       userId: uid,
     });
     recordMockMutation('review_logs', 'create', {
       id,
-      recordId: entry.memorizationRecordId,
+      recordId: canonicalRecordId,
       rating: entry.rating,
     });
   }
 
   async listByRecord(recordId: string): Promise<ReviewLogEntry[]> {
+    const equivalentIds = new Set<string>([recordId]);
+    const aliases = mockDb.list<StoredRecordAlias>('memorization_record_aliases');
+    for (const alias of aliases) {
+      if (alias.legacyId === recordId) {
+        equivalentIds.add(alias.canonicalId);
+      }
+    }
+    for (const alias of aliases) {
+      if (equivalentIds.has(alias.canonicalId)) {
+        equivalentIds.add(alias.legacyId);
+      }
+    }
+    // Also match deterministic pre-normalization single-verse UUIDs in both directions
+    const allRecords = mockDb.list<StoredRecord>('memorization_records');
+    for (const row of allRecords) {
+      const normalizedEnd = canonicalRecordEndVerse(row);
+      if (normalizedEnd !== undefined) continue;
+      const legacyId = legacySingleVerseRecordUuid(row.userId, row);
+      if (equivalentIds.has(row.id) || equivalentIds.has(legacyId)) {
+        equivalentIds.add(row.id);
+        equivalentIds.add(legacyId);
+      }
+    }
+
     return mockDb
       .list<StoredReviewLog>('review_logs')
-      .filter((row) => row.memorizationRecordId === recordId)
+      .filter((row) => equivalentIds.has(row.memorizationRecordId))
       .sort((a, b) => b.answeredAt - a.answeredAt);
   }
 

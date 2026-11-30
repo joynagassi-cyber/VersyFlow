@@ -60,6 +60,7 @@ function RevealPassage({
   const [revealed, setRevealed] = useState(0);
   const [anchored, setAnchored] = useState(false);
   const [anchoring, setAnchoring] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
   const complete = steps.length > 0 && revealed === steps.length;
   const phaseSummary = useMemo(
@@ -86,6 +87,7 @@ function RevealPassage({
   const handleAnchorInitial = async () => {
     if (!onRate || anchoring || anchored) return;
     setAnchoring(true);
+    setSaveError(false);
     try {
       await onRate(FsrsRating.GOOD, {
         modality: 'discover',
@@ -94,7 +96,7 @@ function RevealPassage({
       hapticSuccess();
       setAnchored(true);
     } catch {
-      /* keep non-blocking in discovery mode */
+      setSaveError(true);
     } finally {
       setAnchoring(false);
     }
@@ -238,6 +240,11 @@ function RevealPassage({
             {t('rehearsal.restart')}
           </Button>
         </div>
+      )}
+      {saveError && (
+        <p role="alert" className="text-base text-error">
+          {t('practice.ratingSaveError')}
+        </p>
       )}
       {complete && (
         <div className="space-y-1.5">

@@ -20,7 +20,13 @@ import {
   type ReminderCadence,
 } from '@/domains/notifications/adaptive-reminder-engine';
 import { useAppearanceStore, appearanceStorePersist } from '@/store/appearance-store';
-import { isWeeklyReminderId, loadWeeklyPlan } from './weekly-reminder-plan';
+import {
+  buildWeeklyPlanNotifications,
+  isWeeklyReminderId,
+  loadWeeklyPlan,
+  loadWeeklyPlanBodies,
+  type ReminderDay,
+} from './weekly-reminder-plan';
 import { getMemorizationService } from './memorization-service-factory';
 
 export interface ReminderScheduleConfig {
@@ -475,6 +481,25 @@ export class NotificationService {
       memService.getAllReviewLogs().catch(() => []),
     ]);
 
+    let previousAnchorMs: number | null = null;
+    try {
+      const rawCache = localStorage.getItem(ADAPTIVE_SNAPSHOT_CACHE_KEY);
+      if (rawCache) {
+        const parsedCache = JSON.parse(rawCache) as { scheduleAnchorMs?: unknown };
+        if (typeof parsedCache.scheduleAnchorMs === 'number' && Number.isFinite(parsedCache.scheduleAnchorMs)) {
+          previousAnchorMs = parsedCache.scheduleAnchorMs;
+        }
+      }
+    } catch {
+      /* ignore cache parse errors */
+    }
+
+    const nowDate =
+      options?.now instanceof Date
+        ? new Date(options.now.getTime())
+        : typeof options?.now === 'number'
+          ? new Date(options.now)
+          : new Date();
     const normalizedFreq = normalizeFrequency(mergedSettings.frequency);
 
     const snapshot = evaluateAdaptiveAccompaniment({
@@ -487,7 +512,8 @@ export class NotificationService {
       weeklyPlan,
       records,
       reviewLogs,
-      now: options?.now,
+      scheduleAnchorMs: previousAnchorMs,
+      now: nowDate,
       locale: options?.locale,
     });
 
@@ -509,8 +535,9 @@ export class NotificationService {
           focusReference: snapshot.focusReference,
           nextReminderAt: snapshot.nextReminderAt ? snapshot.nextReminderAt.toISOString() : null,
           spacedHorizonDays: snapshot.spacedHorizonDays,
+          scheduleAnchorMs: snapshot.scheduleAnchorMs,
           deliveryCapability: this.getDeliveryCapability(),
-          updatedAt: Date.now(),
+          updatedAt: nowDate.getTime(),
         }),
       );
     } catch {
@@ -531,11 +558,12 @@ export class NotificationService {
       return snapshot;
     }
 
-    // Native Capacitor scheduling (`IDs 201..225`):
+    // Native Capacitor scheduling (`IDs 201..225` + coordinated weekly `101..117`):
     // - When globally disabled (`!mergedSettings.enabled`), cancel ALL VersyFlow reminder IDs
     //   (`1..3`, `101..107`, `111..117`, and `201..299`) so weekly alarms never survive opt-out.
-    // - When enabled, cancel only daily (`1..3`) and adaptive (`201..299`) so active weekly
-    //   schedules (`101..117`) can coexist cleanly.
+    // - When enabled, coordinate weekly reminders (`101..117`) with `completedToday` and
+    //   `quietHoursGuard` so practicing before a scheduled weekly slot silences today's
+    //   repeating alarm (deferring it to `+7 days`) and enforces humane waking hours.
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
       if (!mergedSettings.enabled) {
@@ -543,9 +571,61 @@ export class NotificationService {
         return snapshot;
       }
 
-      await this.cancelDailyAndAdaptiveReminderIds(LocalNotifications);
+      const hasSavedWeeklyPlan =
+        weeklyPlan.review.enabled || weeklyPlan.memorization.enabled;
+      const todayWeekday = (nowDate.getDay() + 1) as ReminderDay;
+      const todayWeeklyReviewId = 100 + todayWeekday;
+      const todayWeeklyMemId = 110 + todayWeekday;
 
-      if (snapshot.plannedNotifications.length === 0) {
+      const pending = await LocalNotifications.getPending();
+      const toCancel = pending.notifications
+        .filter((notification) => {
+          const { id } = notification;
+          if ((id >= 1 && id <= 3) || (id >= 201 && id <= 299)) {
+            return true;
+          }
+          if (hasSavedWeeklyPlan && isWeeklyReminderId(id)) {
+            return true;
+          }
+          if (
+            snapshot.completedToday &&
+            (id === todayWeeklyReviewId || id === todayWeeklyMemId)
+          ) {
+            return true;
+          }
+          return false;
+        })
+        .map(({ id }) => ({ id }));
+
+      if (toCancel.length > 0) {
+        await LocalNotifications.cancel({ notifications: toCancel });
+      }
+
+      const coordinatedWeeklyNotifications = hasSavedWeeklyPlan
+        ? buildWeeklyPlanNotifications(
+            weeklyPlan,
+            loadWeeklyPlanBodies(options?.locale),
+            {
+              quietHoursGuard: mergedSettings.quietHoursGuard !== false,
+              completedToday: snapshot.completedToday,
+              now: nowDate,
+            },
+          )
+        : [];
+
+      const adaptiveNotifications = snapshot.plannedNotifications.map((item) => ({
+        id: item.id,
+        title: item.title,
+        body: item.body,
+        schedule: { at: item.at },
+      }));
+
+      const allToSchedule = [
+        ...coordinatedWeeklyNotifications,
+        ...adaptiveNotifications,
+      ];
+
+      if (allToSchedule.length === 0) {
         return snapshot;
       }
 
@@ -555,12 +635,7 @@ export class NotificationService {
       }
 
       await LocalNotifications.schedule({
-        notifications: snapshot.plannedNotifications.map((item) => ({
-          id: item.id,
-          title: item.title,
-          body: item.body,
-          schedule: { at: item.at },
-        })),
+        notifications: allToSchedule,
       });
     } catch {
       /* ignore native plugin errors */

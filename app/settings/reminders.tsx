@@ -113,7 +113,10 @@ export default function SettingsRemindersScreen() {
             review: t('weeklyReminders.reviewBody', 'Prenez un moment pour réviser les versets que vous apprenez.'),
             memorization: t('weeklyReminders.memorizationBody', 'Prenez un moment pour mémoriser un passage biblique.'),
           },
-          { globalEnabled: reminderEnabled },
+          {
+            globalEnabled: reminderEnabled,
+            completedToday: nextSnap.completedToday,
+          },
         );
       }
       setSnapshot(nextSnap);

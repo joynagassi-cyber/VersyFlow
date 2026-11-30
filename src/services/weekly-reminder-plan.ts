@@ -8,6 +8,10 @@ export type WeeklyReminderKind = 'review' | 'memorization';
 export interface WeeklyReminder { enabled: boolean; time: string; days: ReminderDay[] }
 export type WeeklyReminderPlan = Record<WeeklyReminderKind, WeeklyReminder>;
 export const WEEKLY_PLAN_KEY = 'versyflow:weekly-reminder-plan';
+export const WEEKLY_BODIES_CACHE_KEY = 'versyflow:weekly-reminder-bodies';
+const ADAPTIVE_SETTINGS_STORAGE_KEY = 'versyflow:adaptive-reminder-settings:v1';
+const ADAPTIVE_SNAPSHOT_STORAGE_KEY = 'versyflow:adaptive-accompaniment:v1';
+
 export const DEFAULT_WEEKLY_PLAN: WeeklyReminderPlan = {
   review: { enabled: false, time: '09:00', days: [2, 3, 4, 5, 6] },
   memorization: { enabled: false, time: '19:00', days: [2, 3, 4, 5, 6] },
@@ -15,6 +19,79 @@ export const DEFAULT_WEEKLY_PLAN: WeeklyReminderPlan = {
 
 function validTime(value: unknown): value is string {
   return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+/**
+ * Clamp weekly reminder times to humane waking hours (`07:30 – 21:00`) when
+ * the quiet-hours guard is active, matching `clampToHumaneWakingTime`.
+ */
+export function clampWeeklyReminderTime(
+  hour: number,
+  minute: number,
+  quietHoursGuard = true,
+): { hour: number; minute: number } {
+  if (!quietHoursGuard) return { hour, minute };
+  const totalMins = (((hour * 60 + minute) % 1440) + 1440) % 1440;
+  const clamped = Math.min(21 * 60, Math.max(7 * 60 + 30, totalMins));
+  return {
+    hour: Math.floor(clamped / 60),
+    minute: clamped % 60,
+  };
+}
+
+function readStoredQuietHoursGuard(): boolean {
+  try {
+    const raw = localStorage.getItem(ADAPTIVE_SETTINGS_STORAGE_KEY);
+    if (!raw) return true;
+    const parsed = JSON.parse(raw) as { quietHoursGuard?: boolean };
+    return parsed.quietHoursGuard !== false;
+  } catch {
+    return true;
+  }
+}
+
+function isSameCalendarDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+function readStoredCompletedToday(nowDate: Date): boolean {
+  try {
+    const raw = localStorage.getItem(ADAPTIVE_SNAPSHOT_STORAGE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw) as { completedToday?: boolean; updatedAt?: number };
+    if (!parsed.completedToday || typeof parsed.updatedAt !== 'number') return false;
+    return isSameCalendarDay(new Date(parsed.updatedAt), nowDate);
+  } catch {
+    return false;
+  }
+}
+
+export function loadWeeklyPlanBodies(locale?: string | null): Record<WeeklyReminderKind, string> {
+  try {
+    const raw = localStorage.getItem(WEEKLY_BODIES_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<Record<WeeklyReminderKind, string>>;
+      if (typeof parsed.review === 'string' && typeof parsed.memorization === 'string') {
+        return { review: parsed.review, memorization: parsed.memorization };
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  const isEn = typeof locale === 'string' && locale.toLowerCase().startsWith('en');
+  return isEn
+    ? {
+        review: 'Take a calm moment to review the verses you are learning.',
+        memorization: 'Take a calm moment to memorize a Bible passage.',
+      }
+    : {
+        review: 'Prenez un moment pour réviser les versets que vous apprenez.',
+        memorization: 'Prenez un moment pour mémoriser un passage biblique.',
+      };
 }
 
 export function normalizeWeeklyPlan(input: unknown): WeeklyReminderPlan {
@@ -80,6 +157,68 @@ export interface ApplyWeeklyPlanOptions {
    * without scheduling repeating alarms behind the user's back.
    */
   globalEnabled?: boolean;
+  /** Enforce humane waking hours (`07:30 – 21:00`) on weekly slots (default: stored preference or `true`). */
+  quietHoursGuard?: boolean;
+  /** When `true`, today's weekday slot is deferred to `+7 days` instead of firing later today. */
+  completedToday?: boolean;
+  /** Optional clock override for deterministic tests. */
+  now?: Date | number;
+}
+
+export function buildWeeklyPlanNotifications(
+  normalized: WeeklyReminderPlan,
+  bodies: Record<WeeklyReminderKind, string>,
+  options?: {
+    quietHoursGuard?: boolean;
+    completedToday?: boolean;
+    now?: Date | number;
+  },
+): Array<{
+  id: number;
+  title: string;
+  body: string;
+  schedule:
+    | { on: { weekday: Weekday; hour: number; minute: number }; repeats: true }
+    | { at: Date };
+}> {
+  const nowDate =
+    options?.now instanceof Date
+      ? new Date(options.now.getTime())
+      : typeof options?.now === 'number'
+        ? new Date(options.now)
+        : new Date();
+  const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
+  const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
+  // JS getDay(): 0=Sun..6=Sat -> Capacitor Weekday: 1=Sun..7=Sat
+  const todayWeekday = (nowDate.getDay() + 1) as ReminderDay;
+
+  return (['review', 'memorization'] as const).flatMap((kind, kindIndex) => {
+    const item = normalized[kind];
+    if (!item.enabled) return [];
+    const [rawHour, rawMinute] = item.time.split(':').map(Number);
+    const { hour, minute } = clampWeeklyReminderTime(rawHour, rawMinute, quietGuard);
+
+    return item.days.map((day) => {
+      const id = 100 + kindIndex * 10 + day;
+      if (completedToday && day === todayWeekday) {
+        const nextWeekAt = new Date(nowDate);
+        nextWeekAt.setDate(nextWeekAt.getDate() + 7);
+        nextWeekAt.setHours(hour, minute, 0, 0);
+        return {
+          id,
+          title: 'VersyFlow',
+          body: bodies[kind],
+          schedule: { at: nextWeekAt },
+        };
+      }
+      return {
+        id,
+        title: 'VersyFlow',
+        body: bodies[kind],
+        schedule: { on: { weekday: day as Weekday, hour, minute }, repeats: true as const },
+      };
+    });
+  });
 }
 
 /** Persist fictional plans in demo mode; never invoke the native plugin. */
@@ -89,16 +228,24 @@ export async function applyWeeklyPlan(
   options?: ApplyWeeklyPlanOptions,
 ): Promise<'native' | 'web' | 'demo'> {
   const normalized = normalizeWeeklyPlan(plan);
+  const savePlanAndBodies = () => {
+    localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
+    try {
+      localStorage.setItem(WEEKLY_BODIES_CACHE_KEY, JSON.stringify(bodies));
+    } catch {
+      /* ignore */
+    }
+  };
   const isolation = isolationState();
   // Démo isolée sur appareil (ou Web) : on enregistre localement comme sur le
   // Web, sans jamais atteindre le plugin de notifications.
   if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive)) {
-    localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
+    savePlanAndBodies();
     return 'web';
   }
   if (isMockMode()) {
     // Démo sans isolation installée : planning purement fictif.
-    localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
+    savePlanAndBodies();
     return 'demo';
   }
 
@@ -119,21 +266,15 @@ export async function applyWeeklyPlan(
   );
   if (ours.length) await LocalNotifications.cancel({ notifications: ours.map(({ id }) => ({ id })) });
   if (!globallyEnabled) {
-    localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
+    savePlanAndBodies();
     return 'native';
   }
-  const notifications = (['review', 'memorization'] as const).flatMap((kind, kindIndex) => {
-    const item = normalized[kind];
-    if (!item.enabled) return [];
-    const [hour, minute] = item.time.split(':').map(Number);
-    return item.days.map((day) => ({
-      id: 100 + kindIndex * 10 + day,
-      title: 'VersyFlow',
-      body: bodies[kind],
-      schedule: { on: { weekday: day as Weekday, hour, minute }, repeats: true },
-    }));
+  const notifications = buildWeeklyPlanNotifications(normalized, bodies, {
+    quietHoursGuard: options?.quietHoursGuard,
+    completedToday: options?.completedToday,
+    now: options?.now,
   });
   if (notifications.length) await LocalNotifications.schedule({ notifications });
-  localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
+  savePlanAndBodies();
   return 'native';
 }

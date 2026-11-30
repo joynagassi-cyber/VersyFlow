@@ -1,8 +1,9 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-const { getVerse, save, compute } = vi.hoisted(() => ({
+const { getVerse, save, saveLog, compute } = vi.hoisted(() => ({
   getVerse: vi.fn(),
   save: vi.fn(),
+  saveLog: vi.fn(),
   compute: vi.fn(),
 }));
 vi.mock('react-i18next', () => ({
@@ -25,6 +26,7 @@ vi.mock('@/services/memorization-service-factory', () => ({
     getMemorizedRecord: () => Promise.resolve(null),
     getReviewLogsForRecord: () => Promise.resolve([]),
     saveMemorizedRecord: save,
+    saveReviewLog: saveLog,
   }),
 }));
 vi.mock('@/services/memorization-session-service', () => ({
@@ -67,6 +69,7 @@ beforeEach(() => {
       Promise.resolve({ text: `Text ${number}` }),
   );
   save.mockResolvedValue(undefined);
+  saveLog.mockResolvedValue(undefined);
 });
 const coords = {
   bookId: 'gen',
@@ -119,6 +122,31 @@ describe('atelier multi-versets — source et notation du bon verset', () => {
     expect(compute).toHaveBeenCalledTimes(1);
     expect(save).toHaveBeenCalledTimes(2);
     expect(result.current.record?.verseNumber).toBe(15);
+  });
+  it('rend visible un échec de saveReviewLog et reprend de façon idempotente sans recalculer FSRS ni réécrire la fiche', async () => {
+    saveLog
+      .mockRejectedValueOnce(new Error('journal-indisponible'))
+      .mockResolvedValueOnce(undefined);
+    const { result } = renderHook(() => useMemorizationWorkspace(coords));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+
+    await act(async () => {
+      await expect(result.current.rate(3)).rejects.toThrow('journal-indisponible');
+    });
+    expect(result.current.record).toBeNull();
+    expect(compute).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(saveLog).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      await result.current.rate(3);
+    });
+    // Aucune double application de la révision FSRS ni double écriture de la fiche
+    expect(compute).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(saveLog).toHaveBeenCalledTimes(2);
+    expect(result.current.record?.verseNumber).toBe(15);
+    expect(result.current.reviewLogCount).toBe(1);
   });
   it('sort d’une lecture bloquée, permet de réessayer et ignore le résultat tardif', async () => {
     vi.useFakeTimers();

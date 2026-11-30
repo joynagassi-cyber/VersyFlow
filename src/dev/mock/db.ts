@@ -22,6 +22,7 @@ export const MOCK_COLLECTIONS = [
   'users',
   'learner_profiles',
   'memorization_records',
+  'memorization_record_aliases',
   'review_logs',
   'streaks',
   'families',

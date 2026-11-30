@@ -83,7 +83,11 @@ function key(r: BackupRecord) {
   const normalizedEnd =
     typeof r.endVerse === 'number' && r.endVerse > r.verseNumber
       ? r.endVerse
-      : 0;
+      : r.targetType === 'passage' &&
+          Array.isArray(r.verseTexts) &&
+          r.verseTexts.length > 1
+        ? r.verseNumber + r.verseTexts.length - 1
+        : 0;
   return JSON.stringify([
     r.bookId,
     r.chapterNumber,

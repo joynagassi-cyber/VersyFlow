@@ -83,6 +83,20 @@ export default function MemorizationSession() {
   const [lastScheduledDays, setLastScheduledDays] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  const pendingRatingRef = useRef(
+    new Map<
+      number,
+      {
+        record: MemorizationRecord;
+        rating: Rating;
+        priorStability: number;
+        priorDifficulty: number;
+        answeredAt: number;
+        recordSaved: boolean;
+        logSaved: boolean;
+      }
+    >(),
+  );
 
   const bookIdParam = params.get('bookId') ?? '';
   const chapterParam = parseInt(params.get('chapter') ?? '0', 10);
@@ -129,6 +143,7 @@ export default function MemorizationSession() {
     }
 
     async function init() {
+      pendingRatingRef.current.clear();
       try {
         const source = await resolveBibleTextSource(translationId);
         const bibleRepo = createLocalBibleRepository(source);
@@ -214,7 +229,7 @@ export default function MemorizationSession() {
   }, [engine]);
 
   const persistRecord = useCallback(
-    async (record: MemorizationRecord, rating?: Rating, priorStability?: number, priorDifficulty?: number) => {
+    async (record: MemorizationRecord) => {
       const userId = await resolveUserId();
       if (!userId) {
         console.warn('[MemorizationSession] no user session; record not persisted');
@@ -247,42 +262,66 @@ export default function MemorizationSession() {
         targetId: record.targetId,
         targetType: 'single-verse',
       });
+    },
+    [lang],
+  );
 
-      if (rating !== undefined) {
-        const service = getMemorizationService(learnerProfileId);
-        if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
+  const persistPendingRating = useCallback(
+    async (state: {
+      record: MemorizationRecord;
+      rating: Rating;
+      priorStability: number;
+      priorDifficulty: number;
+      answeredAt: number;
+      recordSaved: boolean;
+      logSaved: boolean;
+    }) => {
+      const userId = await resolveUserId();
+      if (!userId) {
+        throw new Error('[MemorizationSession] no user session; rating not persisted');
+      }
+
+      if (!state.recordSaved) {
+        await persistRecord(state.record);
+        state.recordSaved = true;
+      }
+
+      const service = getMemorizationService(learnerProfileId);
+      if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
+        if (!state.logSaved) {
           const canonicalId = getMemorizationRepository().computeId(userId, {
-            bookId: record.bookId,
-            chapterNumber: record.chapterNumber,
-            verseNumber: record.verseNumber,
+            bookId: state.record.bookId,
+            chapterNumber: state.record.chapterNumber,
+            verseNumber: state.record.verseNumber,
             endVerse: undefined,
-            translationId: record.translationId,
+            translationId: state.record.translationId,
           });
           const logEntry: Omit<ReviewLogEntry, 'id'> = {
             memorizationRecordId: canonicalId,
-            answeredAt: Date.now(),
-            rating: fsrsRatingToString(rating),
-            actualInterval: record.fsrsState.elapsedDays ?? null,
-            predictedInterval: record.fsrsState.nextInterval ?? 0,
-            stabilityBefore: priorStability ?? 0,
-            stabilityAfter: record.fsrsState.stability,
-            difficultyBefore: priorDifficulty ?? 0,
-            difficultyAfter: record.fsrsState.difficulty,
+            answeredAt: state.answeredAt,
+            rating: fsrsRatingToString(state.rating),
+            actualInterval: state.record.fsrsState.elapsedDays ?? null,
+            predictedInterval: state.record.fsrsState.nextInterval ?? 0,
+            stabilityBefore: state.priorStability,
+            stabilityAfter: state.record.fsrsState.stability,
+            difficultyBefore: state.priorDifficulty,
+            difficultyAfter: state.record.fsrsState.difficulty,
             wordPerformance: [],
           };
-          try {
-            await service.saveReviewLog(logEntry, learnerProfileId);
-          } catch {
-            /* keep partial service stubs non-fatal */
-          }
+          // Never swallow review_log write failures: surface `saveError` and allow idempotent retry
+          await service.saveReviewLog(logEntry, learnerProfileId);
+          state.logSaved = true;
         }
-        if (streakService && typeof streakService.incrementStreak === 'function') {
-          void streakService.incrementStreak().catch(() => {});
-        }
-        notifyPracticeCompleted(lang);
+      } else {
+        state.logSaved = true;
       }
+
+      if (streakService && typeof streakService.incrementStreak === 'function') {
+        void streakService.incrementStreak().catch(() => {});
+      }
+      notifyPracticeCompleted(lang);
     },
-    [lang, learnerProfileId],
+    [lang, learnerProfileId, persistRecord],
   );
 
   const persistAllRecords = useCallback(
@@ -371,13 +410,27 @@ export default function MemorizationSession() {
   };
 
   const rateVerse = async (rating: Rating) => {
-    const priorStability = activeExistingRecord?.fsrsState?.stability ?? 0;
-    const priorDifficulty = activeExistingRecord?.fsrsState?.difficulty ?? 0;
-    const record = await engine.rateCurrentVerse(rating);
-    if (record) {
-      await persistRecord(record, rating, priorStability, priorDifficulty);
-      setLastScheduledDays(record.fsrsState.nextInterval ?? 0);
+    let pendingState = pendingRatingRef.current.get(currentIndex);
+    if (!pendingState) {
+      const priorStability = activeExistingRecord?.fsrsState?.stability ?? 0;
+      const priorDifficulty = activeExistingRecord?.fsrsState?.difficulty ?? 0;
+      const record = await engine.rateCurrentVerse(rating);
+      if (!record) return;
+      pendingState = {
+        record,
+        rating,
+        priorStability,
+        priorDifficulty,
+        answeredAt: Date.now(),
+        recordSaved: false,
+        logSaved: false,
+      };
+      pendingRatingRef.current.set(currentIndex, pendingState);
     }
+
+    await persistPendingRating(pendingState);
+    pendingRatingRef.current.delete(currentIndex);
+    setLastScheduledDays(pendingState.record.fsrsState.nextInterval ?? 0);
     setRated(true);
     refresh();
   };

@@ -89,6 +89,14 @@ export function normalizeEndVerse(
  * duplicate row. It survives a backend migration unchanged: the id is a pure
  * function of the tuple, so the future server can recompute it too.
  */
+function uuidFromSeed(seed: string): string {
+  // FNV-1a 64-bit, twice, to fill 128 bits.
+  const bytes = [...fnv1a64(seed), ...fnv1a64(`${seed}|versyflow`)];
+  bytes[6] = (bytes[6] & 0x0f) | 0x50; // version 5
+  bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant 10
+  return formatUuid(bytes);
+}
+
 export function recordUuid(
   userId: string,
   record: Pick<
@@ -106,11 +114,30 @@ export function recordUuid(
     record.translationId,
   ].join('|');
 
-  // FNV-1a 64-bit, twice, to fill 128 bits.
-  const bytes = [...fnv1a64(seed), ...fnv1a64(`${seed}|versyflow`)];
-  bytes[6] = (bytes[6] & 0x0f) | 0x50; // version 5
-  bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant 10
-  return formatUuid(bytes);
+  return uuidFromSeed(seed);
+}
+
+/**
+ * Compute the pre-normalization single-verse UUID (`end = verseNumber`) so
+ * legacy references held by queues, screens, or logs before normalization can
+ * still resolve to the canonical `end = 0` single-verse UUID.
+ */
+export function legacySingleVerseRecordUuid(
+  userId: string,
+  record: Pick<
+    MemorizationRecord,
+    'bookId' | 'chapterNumber' | 'verseNumber' | 'translationId'
+  >,
+): string {
+  const seed = [
+    userId,
+    record.bookId,
+    record.chapterNumber,
+    record.verseNumber,
+    record.verseNumber,
+    record.translationId,
+  ].join('|');
+  return uuidFromSeed(seed);
 }
 
 /**

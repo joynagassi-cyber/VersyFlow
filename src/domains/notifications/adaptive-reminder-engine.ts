@@ -43,6 +43,12 @@ export interface AdaptiveScheduleInput {
   weeklyPlan?: WeeklyReminderPlan | null;
   records: MemorizationRecord[];
   reviewLogs?: ReviewLogEntry[];
+  /**
+   * Optional persisted anchor timestamp (ms) used when the learner has no
+   * practice history yet so repeated resynchronizations never push a `J+7`
+   * check-in forward day after day.
+   */
+  scheduleAnchorMs?: number | null;
   now?: Date | number;
   locale?: string | null;
 }
@@ -75,6 +81,8 @@ export interface AccompanimentSnapshot {
   nextReminderAt: Date | null;
   spacedHorizonDays: number[];
   plannedNotifications: PlannedLocalNotification[];
+  /** Deterministic anchor timestamp (ms) used to prevent J+7 drift across resyncs */
+  scheduleAnchorMs: number;
 }
 
 const MS_PER_DAY = 86_400_000;
@@ -487,6 +495,29 @@ export function evaluateAdaptiveAccompaniment(
     totalMemorized: records.length,
   });
 
+  // Anchor timestamp that prevents J+7 check-ins from drifting forward on
+  // subsequent app opens / resynchronizations when no new practice occurred.
+  let latestRecordCreatedMs: number | null = null;
+  for (const r of records) {
+    if (
+      typeof r.createdAt === 'number' &&
+      Number.isFinite(r.createdAt) &&
+      r.createdAt <= nowMs
+    ) {
+      if (latestRecordCreatedMs == null || r.createdAt > latestRecordCreatedMs) {
+        latestRecordCreatedMs = r.createdAt;
+      }
+    }
+  }
+  const validInputAnchorMs =
+    typeof input.scheduleAnchorMs === 'number' &&
+    Number.isFinite(input.scheduleAnchorMs) &&
+    input.scheduleAnchorMs <= nowMs
+      ? input.scheduleAnchorMs
+      : null;
+  const effectiveAnchorMs =
+    latestPracticeMs ?? validInputAnchorMs ?? latestRecordCreatedMs ?? nowMs;
+
   // Build progressive spaced local notifications when enabled
   const plannedNotifications: PlannedLocalNotification[] = [];
   if (input.enabled) {
@@ -500,17 +531,41 @@ export function evaluateAdaptiveAccompaniment(
       ? clampToHumaneWakingTime(slots[0].hour, slots[0].minute)
       : slots[0];
 
-    // 1. Optional today slot ONLY when user has NOT practiced today, time is still in the future,
-    //    not inside a recent weekly-cadence cooldown, and either dueCount > 0 or user has 0 verses yet.
     const isStrictWeeklyCadence = input.cadence === 'weekly';
-    const inWeeklyCooldown =
-      isStrictWeeklyCadence &&
-      latestPracticeMs !== null &&
-      daysSinceLastPractice < 7;
+    const baseAbsence = completedToday ? 0 : daysSinceLastPractice;
 
+    // Check whether any verse becomes due before `anchor + 7 days`
+    const anchorPlusSevenCutoff = new Date(effectiveAnchorMs);
+    anchorPlusSevenCutoff.setHours(0, 0, 0, 0);
+    anchorPlusSevenCutoff.setDate(anchorPlusSevenCutoff.getDate() + 7);
+    anchorPlusSevenCutoff.setHours(23, 59, 59, 999);
+    const hasDueBeforeAnchorPlusSeven = records.some(
+      (r) =>
+        r.nextReviewAt != null &&
+        r.nextReviewAt <= anchorPlusSevenCutoff.getTime(),
+    );
+
+    // Anchored 7-day cadence applies when:
+    //  - learner explicitly chose `cadence === 'weekly'`, OR
+    //  - learner has been away >= 14 days (`weekly-companion`), OR
+    //  - in default `adaptive` mode, all memorized verses are consolidated beyond `anchor + 7d`.
+    const isConsolidatedUntilWeekly =
+      !isStrictWeeklyCadence &&
+      input.cadence !== 'daily' &&
+      input.adaptiveSpacing !== false &&
+      records.length > 0 &&
+      dueRecords.length === 0 &&
+      !hasDueBeforeAnchorPlusSeven;
+
+    const useAnchoredWeeklyMilestones =
+      isStrictWeeklyCadence || baseAbsence >= 14 || isConsolidatedUntilWeekly;
+
+    // 1. Optional today slot ONLY when user has NOT practiced today, is not in
+    //    strict weekly cadence (which uses anchored 7-day milestones exclusively),
+    //    time is still in the future, and either dueCount > 0 or user has 0 verses yet.
     if (
       !completedToday &&
-      !inWeeklyCooldown &&
+      !isStrictWeeklyCadence &&
       (dueRecords.length > 0 || records.length === 0)
     ) {
       for (const slot of slots) {
@@ -530,96 +585,70 @@ export function evaluateAdaptiveAccompaniment(
             suggestedVerseCount: Math.max(1, recommendedSessionSize),
             focusReference,
           });
-          // Only 1 gentle reminder today if learner has been away >= 2 days or in weekly cadence
-          if (daysSinceLastPractice >= 2 || isStrictWeeklyCadence) break;
+          // Only 1 gentle reminder today if learner has been away >= 2 days
+          if (daysSinceLastPractice >= 2) break;
         }
       }
     }
 
-    // 2. Progressive spaced follow-up horizon:
-    //    - Explicit `cadence: 'weekly'` OR `weekly-companion` (`baseAbsence >= 14`) -> strictly `[7, 14, 21, 28]` (`J+7` minimum gap).
-    //    - `cadence: 'daily'` OR `adaptiveSpacing === false` -> `[1, 2, 3, 4, 5, 6]`.
-    //    - `cadence: 'adaptive'` (default):
-    //      * `7 <= baseAbsence < 14`: `[3, 7, 14, 21]`
-    //      * `3 <= baseAbsence < 7`: `[2, 5, 9, 16]`
-    //      * `baseAbsence < 3`: `[1, 2, 4, 7, 12, 19]`, skipping `< 7` days whenever
-    //        `records.length > 0` and zero verses are due before `J+7` (so completing
-    //        practice with all verses consolidated guarantees silence until `J+7`).
-    const baseAbsence = completedToday ? 0 : daysSinceLastPractice;
-    const enforceWeeklyGap = isStrictWeeklyCadence || baseAbsence >= 14;
-    const offsets = enforceWeeklyGap
-      ? [...WEEKLY_CADENCE_OFFSETS_DAYS]
-      : input.cadence === 'daily' || input.adaptiveSpacing === false
-        ? [1, 2, 3, 4, 5, 6]
-        : baseAbsence >= 7
-          ? [3, 7, 14, 21]
-          : baseAbsence >= 3
-            ? [2, 5, 9, 16]
-            : [...SPACED_FOLLOWUP_OFFSETS_DAYS];
-
-    const seenFutureDates = new Set<string>();
+    const seenFutureDates = new Set<string>(
+      plannedNotifications.map((n) => localCalendarKey(n.at)),
+    );
     let lastScheduledMs: number | null =
       plannedNotifications.length > 0
         ? plannedNotifications[plannedNotifications.length - 1].at.getTime()
         : null;
 
-    for (const dayOffset of offsets) {
-      const targetDate = new Date(nowDate);
-      targetDate.setDate(targetDate.getDate() + dayOffset);
-      targetDate.setHours(primarySlot.hour, primarySlot.minute, 0, 0);
-
+    const appendPlannedTarget = (targetDate: Date) => {
       // Search up to 7 days for the next allowed weekday in the learner's weekly plan
       let weekdayShift = 0;
       while (!isAllowedByWeeklyPlan(targetDate, input.weeklyPlan) && weekdayShift < 7) {
         targetDate.setDate(targetDate.getDate() + 1);
         weekdayShift++;
       }
-      // If an enabled weekly plan permits zero weekdays, never schedule out-of-plan reminders
       if (!isAllowedByWeeklyPlan(targetDate, input.weeklyPlan)) {
-        continue;
+        return false;
+      }
+      if (targetDate.getTime() <= nowMs + 60_000) {
+        return false;
       }
 
-      // Guarantee >= 7 calendar days between check-ins when weekly cadence / weekly-companion is active
-      if (enforceWeeklyGap) {
-        while (calendarDaysBetween(nowMs, targetDate.getTime()) < 7) {
-          targetDate.setDate(targetDate.getDate() + 7);
-        }
-        if (
-          lastScheduledMs !== null &&
-          calendarDaysBetween(lastScheduledMs, targetDate.getTime()) < 7
-        ) {
-          continue;
-        }
+      if (
+        useAnchoredWeeklyMilestones &&
+        lastScheduledMs !== null &&
+        calendarDaysBetween(lastScheduledMs, targetDate.getTime()) < 7
+      ) {
+        return false;
       }
 
       const dateKey = localCalendarKey(targetDate);
       if (seenFutureDates.has(dateKey)) {
-        continue;
+        return false;
       }
 
       const actualDayOffset = Math.max(
-        1,
+        0,
         calendarDaysBetween(nowMs, targetDate.getTime()),
       );
 
-      // Predict verses that will be due by `targetDate` (including mastered maintenance reviews)
       const futureDue = records.filter(
         (r) =>
           r.nextReviewAt != null &&
           r.nextReviewAt <= targetDate.getTime(),
       );
-      // Product rule: when the learner already has memorized verses and NO verse is due yet,
-      // never schedule premature J+1 / J+2 / J+4 noise in adaptive mode — wait until J+7
-      // (or the day a verse actually becomes due).
+
+      // When non-anchored adaptive mode has memorized verses and none are due by `targetDate`
+      // within 7 days of the practice anchor, skip premature J+1 / J+2 / J+4 nudges.
+      const daysFromAnchor = calendarDaysBetween(effectiveAnchorMs, targetDate.getTime());
       if (
-        !enforceWeeklyGap &&
+        !useAnchoredWeeklyMilestones &&
         input.cadence !== 'daily' &&
         input.adaptiveSpacing !== false &&
-        actualDayOffset < 7 &&
+        daysFromAnchor < 7 &&
         records.length > 0 &&
         futureDue.length === 0
       ) {
-        continue;
+        return false;
       }
 
       seenFutureDates.add(dateKey);
@@ -656,6 +685,44 @@ export function evaluateAdaptiveAccompaniment(
         suggestedVerseCount: futureBatch,
         focusReference: futureFocus,
       });
+      return true;
+    };
+
+    // 2. Follow-up horizon:
+    //    - Anchored weekly (`cadence === 'weekly'`, `weekly-companion`, or consolidated `adaptive`):
+    //      milestones are anchored to `effectiveAnchorMs + 7*k` days so repeated resyncs on
+    //      intermediate days NEVER push `J+7` out to `J+8`, `J+9`, etc.
+    //    - Otherwise: progressive offsets from `nowDate`.
+    if (useAnchoredWeeklyMilestones) {
+      const anchorDay = new Date(effectiveAnchorMs);
+      anchorDay.setHours(0, 0, 0, 0);
+      const daysSinceAnchor = Math.max(0, calendarDaysBetween(effectiveAnchorMs, nowMs));
+      const firstStep = Math.max(1, Math.floor(daysSinceAnchor / 7));
+      let emittedWeekly = 0;
+      for (let step = firstStep; step <= firstStep + 16 && emittedWeekly < WEEKLY_CADENCE_OFFSETS_DAYS.length; step++) {
+        const targetDate = new Date(anchorDay);
+        targetDate.setDate(targetDate.getDate() + step * 7);
+        targetDate.setHours(primarySlot.hour, primarySlot.minute, 0, 0);
+        if (appendPlannedTarget(targetDate)) {
+          emittedWeekly++;
+        }
+      }
+    } else {
+      const offsets =
+        input.cadence === 'daily' || input.adaptiveSpacing === false
+          ? [1, 2, 3, 4, 5, 6]
+          : baseAbsence >= 7
+            ? [3, 7, 14, 21]
+            : baseAbsence >= 3
+              ? [2, 5, 9, 16]
+              : [...SPACED_FOLLOWUP_OFFSETS_DAYS];
+
+      for (const dayOffset of offsets) {
+        const targetDate = new Date(nowDate);
+        targetDate.setDate(targetDate.getDate() + dayOffset);
+        targetDate.setHours(primarySlot.hour, primarySlot.minute, 0, 0);
+        appendPlannedTarget(targetDate);
+      }
     }
   }
 
@@ -675,5 +742,6 @@ export function evaluateAdaptiveAccompaniment(
     nextReminderAt: plannedNotifications[0]?.at ?? null,
     spacedHorizonDays: plannedNotifications.map((p) => p.dayOffset),
     plannedNotifications,
+    scheduleAnchorMs: effectiveAnchorMs,
   };
 }

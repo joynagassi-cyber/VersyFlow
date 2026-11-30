@@ -12,7 +12,11 @@ import {
   MockMemorizationRepository,
   MockReviewLogRepository,
 } from '@/dev/mock/repositories';
-import { recordUuid } from '@/infrastructure/repository/ports';
+import {
+  legacySingleVerseRecordUuid,
+  recordUuid,
+} from '@/infrastructure/repository/ports';
+import { importBackup, parseBackup } from '@/services/backup-service';
 
 const DAY_MS = 86_400_000;
 const USER_ID = 'usr_functional_test';
@@ -413,6 +417,286 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       const prev = strictWeekly.plannedNotifications[i - 1].at.getTime();
       const curr = strictWeekly.plannedNotifications[i].at.getTime();
       expect(Math.round((curr - prev) / DAY_MS)).toBeGreaterThanOrEqual(7);
+    }
+  });
+
+  it('6. Preserves genuine & ambiguous multi-verse passages (16–18 with display label "Jean 3:16") across migration, merge, and backup restore', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+    const threeVerses = [
+      "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+      'Celui qui croit en lui n’est point jugé.',
+    ];
+
+    // Save passage 16–18 whose display reference lacks a dash ("Jean 3:16")
+    await service.saveMemorizedRecord(
+      {
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 16,
+        endVerse: 18,
+        translationId: 'lsg',
+        bibleVerseReference: 'Jean 3:16',
+        bibleVerseText: threeVerses.join(' '),
+        verseTexts: threeVerses,
+        targetType: 'passage',
+        status: 'in-progress',
+        fsrsState: {
+          stability: 6,
+          difficulty: 4.5,
+          recallProbability: 0.9,
+          lastInterval: 2,
+          nextInterval: 6,
+          elapsedDays: 2,
+          repetitions: 2,
+          requestedRetention: 0.9,
+        },
+        favorite: true,
+        tags: ['passage'],
+        createdAt: T0 - 3 * DAY_MS,
+        lastReviewedAt: T0 - DAY_MS,
+        nextReviewAt: T0 + 5 * DAY_MS,
+        reviewCount: 2,
+        totalReviewMinutes: 4,
+        wordPerformance: [],
+      },
+      PROFILE_ID,
+    );
+
+    // Also save single-verse Jean 3:16 — must coexist as a distinct record without clobbering the passage!
+    await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: threeVerses[0],
+      rating: Rating.GOOD,
+      modality: 'flashcard',
+      now: T0,
+    });
+
+    const records = await memRepo.listByUser(USER_ID);
+    expect(records).toHaveLength(2);
+
+    const passage = records.find((r) => r.endVerse === 18);
+    expect(passage).toBeDefined();
+    expect(passage?.targetType).toBe('passage');
+    expect(passage?.verseTexts).toEqual(threeVerses);
+
+    const single = records.find((r) => r.endVerse === undefined);
+    expect(single).toBeDefined();
+    expect(single?.targetType).toBe('single-verse');
+    expect(single?.verseTexts).toEqual([threeVerses[0]]);
+
+    // Export + restore from backup JSON into a clean database: passage 16–18 with label "Jean 3:16" stays intact
+    const backupJson = JSON.stringify({
+      app: 'versyflow',
+      version: 1,
+      records,
+    });
+    mockDb.reset();
+    const parsed = parseBackup(backupJson);
+    const importRes = await importBackup(
+      parsed,
+      {
+        getAllMemorized: () => service.getAllMemorized(PROFILE_ID),
+        saveMemorizedRecord: (r) => service.saveMemorizedRecord(r, PROFILE_ID),
+      },
+      () => true,
+    );
+    expect(importRes).toEqual({ added: 2, skipped: 0, failed: false });
+
+    const restored = await service.getAllMemorized(PROFILE_ID);
+    const restoredPassage = restored.find((r) => r.endVerse === 18);
+    expect(restoredPassage).toBeDefined();
+    expect(restoredPassage?.targetType).toBe('passage');
+    expect(restoredPassage?.verseTexts).toEqual(threeVerses);
+  });
+
+  it('7. Resolves migrated legacy UUIDs transparently across getById, updateRecordAfterReview, saveReviewLog, and getReviewLogsForRecord', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+    const oldCustomId = 'old-uuid-before-migration-1234';
+    const preNormSameEndUuid = legacySingleVerseRecordUuid(USER_ID, {
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+    });
+    const canonicalId = recordUuid(USER_ID, {
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: undefined,
+      translationId: 'lsg',
+    });
+
+    mockDb.put('memorization_records', {
+      id: oldCustomId,
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: 'Car Dieu a tant aimé le monde...',
+      verseTexts: ['Car Dieu a tant aimé le monde...'],
+      status: 'in-progress',
+      fsrsState: {
+        stability: 4,
+        difficulty: 5,
+        recallProbability: 0.9,
+        lastInterval: 1,
+        nextInterval: 4,
+        elapsedDays: 1,
+        repetitions: 1,
+        requestedRetention: 0.9,
+      },
+      favorite: false,
+      tags: [],
+      createdAt: T0 - 4 * DAY_MS,
+      lastReviewedAt: T0 - 2 * DAY_MS,
+      nextReviewAt: T0 - DAY_MS,
+      reviewCount: 1,
+      totalReviewMinutes: 1,
+      wordPerformance: [],
+    });
+
+    // Trigger migration
+    const listed = await memRepo.listByUser(USER_ID);
+    expect(listed).toHaveLength(1);
+    expect(listed[0].id).toBe(canonicalId);
+
+    // 1. Reading by BOTH `oldCustomId` AND `preNormSameEndUuid` returns the canonical record!
+    const byOldCustom = await memRepo.getById(USER_ID, oldCustomId);
+    expect(byOldCustom?.id).toBe(canonicalId);
+    const byPreNormUuid = await memRepo.getById(USER_ID, preNormSameEndUuid);
+    expect(byPreNormUuid?.id).toBe(canonicalId);
+
+    // 2. Rating via `updateRecordAfterReview` using `oldCustomId` updates the migrated record & writes review_log!
+    const reviewed = await fsrs.review(byOldCustom!.fsrsState, Rating.GOOD, T0);
+    const updatedOk = await service.updateRecordAfterReview(
+      oldCustomId,
+      Rating.GOOD,
+      reviewed.state,
+      reviewed.due.getTime(),
+      [],
+      byOldCustom!.fsrsState.stability,
+      byOldCustom!.fsrsState.difficulty,
+      reviewed.scheduledDays,
+      2,
+      PROFILE_ID,
+      T0,
+    );
+    expect(updatedOk).toBe(true);
+
+    // 3. Writing another review log using `preNormSameEndUuid` after migration links to canonicalId
+    await service.saveReviewLog(
+      {
+        memorizationRecordId: preNormSameEndUuid,
+        answeredAt: T0 + 60_000,
+        rating: 'easy',
+        actualInterval: 0,
+        predictedInterval: 8,
+        stabilityBefore: reviewed.state.stability,
+        stabilityAfter: reviewed.state.stability + 3,
+        difficultyBefore: reviewed.state.difficulty,
+        difficultyAfter: reviewed.state.difficulty,
+        wordPerformance: [],
+      },
+      PROFILE_ID,
+    );
+
+    // Querying logs by oldCustomId, preNormSameEndUuid, or canonicalId returns all 2 entries
+    expect(await service.getReviewLogsForRecord(oldCustomId, PROFILE_ID)).toHaveLength(2);
+    expect(await service.getReviewLogsForRecord(preNormSameEndUuid, PROFILE_ID)).toHaveLength(2);
+    expect(await logRepo.listByRecord(oldCustomId)).toHaveLength(2);
+    expect(await logRepo.listByRecord(canonicalId)).toHaveLength(2);
+  });
+
+  it('8. Anchors J+7 to the last practice so repeated resynchronizations never push the reminder date forward', () => {
+    // Practice occurred on Monday 2026-11-30 at 10:00 local
+    const practiceTime = new Date(2026, 10, 30, 10, 0, 0);
+    const practiceMs = practiceTime.getTime();
+    const expectedFirstReminderMs = new Date(2026, 11, 7, 9, 0, 0).getTime(); // Monday Dec 7 at 09:00 (exact J+7!)
+    const expectedSecondReminderMs = new Date(2026, 11, 14, 9, 0, 0).getTime(); // Monday Dec 14 at 09:00 (exact J+14!)
+
+    const consolidatedRecord: MemorizationRecord = {
+      id: 'rec_anchor_test',
+      learnerProfileId: PROFILE_ID,
+      bookId: 'rom',
+      chapterNumber: 8,
+      verseNumber: 28,
+      translationId: 'lsg',
+      bibleVerseReference: 'Romains 8:28',
+      bibleVerseText: 'Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu.',
+      status: 'in-progress',
+      fsrsState: {
+        stability: 16,
+        difficulty: 4.2,
+        recallProbability: 0.98,
+        lastInterval: 7,
+        nextInterval: 16,
+        elapsedDays: 0,
+        repetitions: 4,
+        requestedRetention: 0.9,
+      },
+      favorite: false,
+      tags: [],
+      createdAt: practiceMs - 25 * DAY_MS,
+      lastReviewedAt: practiceMs,
+      nextReviewAt: practiceMs + 16 * DAY_MS,
+      reviewCount: 4,
+      totalReviewMinutes: 6,
+      wordPerformance: [],
+    };
+
+    // Resynchronize across multiple subsequent opens WITHOUT any new practice:
+    // Day 0 (Nov 30 10:05), Day 1 (Dec 1 08:00), Day 3 (Dec 3 19:30), Day 6 (Dec 6 21:00), Day 7 morning (Dec 7 07:30)
+    const resyncCheckpoints = [
+      new Date(2026, 10, 30, 10, 5, 0),
+      new Date(2026, 11, 1, 8, 0, 0),
+      new Date(2026, 11, 3, 19, 30, 0),
+      new Date(2026, 11, 6, 21, 0, 0),
+      new Date(2026, 11, 7, 7, 30, 0),
+    ];
+
+    for (const syncNow of resyncCheckpoints) {
+      const weeklySnap = evaluateAdaptiveAccompaniment({
+        enabled: true,
+        preferredTime: '09:00',
+        cadence: 'weekly',
+        records: [{ ...consolidatedRecord, nextReviewAt: practiceMs - DAY_MS }],
+        now: syncNow,
+        locale: 'fr',
+      });
+      expect(weeklySnap.nextReminderAt?.getTime()).toBe(expectedFirstReminderMs);
+
+      const adaptiveSnap = evaluateAdaptiveAccompaniment({
+        enabled: true,
+        preferredTime: '09:00',
+        cadence: 'adaptive',
+        records: [consolidatedRecord],
+        now: syncNow,
+        locale: 'fr',
+      });
+      expect(adaptiveSnap.nextReminderAt?.getTime()).toBe(expectedFirstReminderMs);
+    }
+
+    // Once the Dec 7 09:00 reminder has passed without practice (Dec 7 12:00 & Dec 8 08:30),
+    // the next reminder anchors deterministically to Dec 14 09:00 (practice + 14d), never drifting to Dec 15!
+    for (const afterFirst of [new Date(2026, 11, 7, 12, 0, 0), new Date(2026, 11, 8, 8, 30, 0)]) {
+      const afterSnap = evaluateAdaptiveAccompaniment({
+        enabled: true,
+        preferredTime: '09:00',
+        cadence: 'weekly',
+        records: [consolidatedRecord],
+        now: afterFirst,
+        locale: 'fr',
+      });
+      expect(afterSnap.nextReminderAt?.getTime()).toBe(expectedSecondReminderMs);
     }
   });
 });
