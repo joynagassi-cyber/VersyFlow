@@ -234,7 +234,14 @@ jobs:
 
       - name: Gradle build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          set -o pipefail
+          if ! ./gradlew assembleDebug --stacktrace 2>&1 | tee gradle-build.log; then
+            grep -E "(^FAILURE:|^\\* What went wrong:|^> |^e: |Exception|Error)" gradle-build.log | tail -n 25 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
