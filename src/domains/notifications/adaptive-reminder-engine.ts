@@ -35,6 +35,8 @@ export interface AdaptiveScheduleInput {
   enabled: boolean;
   preferredTime: string; // "HH:MM"
   frequency?: 1 | 2 | 3;
+  adaptiveSpacing?: boolean;
+  quietHoursGuard?: boolean;
   weeklyPlan?: WeeklyReminderPlan | null;
   records: MemorizationRecord[];
   reviewLogs?: ReviewLogEntry[];
@@ -113,28 +115,41 @@ export function clampToHumaneWakingTime(hour: number, minute: number): { hour: n
 export function buildHumaneDaytimeSlots(
   preferredTime: string,
   frequency: 1 | 2 | 3 = 1,
+  quietHoursGuard = true,
 ): Array<{ hour: number; minute: number }> {
   const primary = parseSafeTime(preferredTime);
+  const clampIfGuarded = (hour: number, minute: number) =>
+    quietHoursGuard ? clampToHumaneWakingTime(hour, minute) : { hour, minute };
+
   if (frequency === 1) {
-    return [primary];
+    return [clampIfGuarded(primary.hour, primary.minute)];
   }
-  if (frequency === 2) {
-    const first = clampToHumaneWakingTime(
-      primary.hour < 14 ? primary.hour : 9,
-      primary.minute,
-    );
-    const second = clampToHumaneWakingTime(
-      primary.hour >= 14 ? primary.hour : Math.max(18, first.hour + 6),
-      primary.minute,
-    );
-    return [first, second];
+
+  const rawSlots =
+    frequency === 2
+      ? [
+          clampIfGuarded(primary.hour < 14 ? primary.hour : 9, primary.minute),
+          clampIfGuarded(
+            primary.hour >= 14 ? primary.hour : Math.max(18, primary.hour + 6),
+            primary.minute,
+          ),
+        ]
+      : [
+          clampIfGuarded(Math.min(primary.hour, 9), primary.minute),
+          clampIfGuarded(13, 30),
+          clampIfGuarded(Math.max(primary.hour, 19), primary.minute),
+        ];
+
+  const seen = new Set<number>();
+  const uniqueSlots: Array<{ hour: number; minute: number }> = [];
+  for (const slot of rawSlots) {
+    const key = slot.hour * 60 + slot.minute;
+    if (!seen.has(key)) {
+      seen.add(key);
+      uniqueSlots.push(slot);
+    }
   }
-  // frequency === 3 → calm morning, midday, evening anchors
-  return [
-    clampToHumaneWakingTime(Math.min(primary.hour, 9), primary.minute),
-    clampToHumaneWakingTime(13, 30),
-    clampToHumaneWakingTime(Math.max(primary.hour, 19), primary.minute),
-  ];
+  return uniqueSlots;
 }
 
 function isSameLocalDay(aMs: number, bMs: number): boolean {
@@ -145,6 +160,10 @@ function isSameLocalDay(aMs: number, bMs: number): boolean {
     a.getMonth() === b.getMonth() &&
     a.getDate() === b.getDate()
   );
+}
+
+function localCalendarKey(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
 function calendarDaysBetween(earlierMs: number, laterMs: number): number {
@@ -163,6 +182,9 @@ function toCapacitorWeekday(date: Date): ReminderDay {
 
 function isAllowedByWeeklyPlan(date: Date, plan?: WeeklyReminderPlan | null): boolean {
   if (!plan) return true;
+  const hasEnabledKind = Boolean(plan.review?.enabled || plan.memorization?.enabled);
+  if (!hasEnabledKind) return true;
+
   const activeDays = new Set<ReminderDay>();
   if (plan.review?.enabled) {
     for (const d of plan.review.days) activeDays.add(d);
@@ -170,7 +192,7 @@ function isAllowedByWeeklyPlan(date: Date, plan?: WeeklyReminderPlan | null): bo
   if (plan.memorization?.enabled) {
     for (const d of plan.memorization.days) activeDays.add(d);
   }
-  if (activeDays.size === 0) return true;
+  if (activeDays.size === 0) return false;
   return activeDays.has(toCapacitorWeekday(date));
 }
 
@@ -463,8 +485,15 @@ export function evaluateAdaptiveAccompaniment(
   // Build progressive spaced local notifications when enabled
   const plannedNotifications: PlannedLocalNotification[] = [];
   if (input.enabled) {
-    const slots = buildHumaneDaytimeSlots(input.preferredTime, input.frequency ?? 1);
-    const primarySlot = clampToHumaneWakingTime(slots[0].hour, slots[0].minute);
+    const quietGuard = input.quietHoursGuard !== false;
+    const slots = buildHumaneDaytimeSlots(
+      input.preferredTime,
+      input.frequency ?? 1,
+      quietGuard,
+    );
+    const primarySlot = quietGuard
+      ? clampToHumaneWakingTime(slots[0].hour, slots[0].minute)
+      : slots[0];
 
     // 1. Optional today slot ONLY when user has NOT practiced today, time is still in the future,
     //    and either dueCount > 0 or user is still establishing their very first verse.
@@ -497,23 +526,41 @@ export function evaluateAdaptiveAccompaniment(
     //    we start spacing immediately (skipping `+1d` so we don't ping two days in a row!).
     const baseAbsence = completedToday ? 0 : daysSinceLastPractice;
     const offsets =
-      baseAbsence >= 7
-        ? [3, 7, 14, 21]
-        : baseAbsence >= 3
-          ? [2, 5, 9, 16]
-          : [...SPACED_FOLLOWUP_OFFSETS_DAYS];
+      input.adaptiveSpacing === false
+        ? [1, 2, 3, 4, 5, 6]
+        : baseAbsence >= 7
+          ? [3, 7, 14, 21]
+          : baseAbsence >= 3
+            ? [2, 5, 9, 16]
+            : [...SPACED_FOLLOWUP_OFFSETS_DAYS];
+
+    const seenFutureDates = new Set<string>();
 
     for (const dayOffset of offsets) {
       const targetDate = new Date(nowDate);
       targetDate.setDate(targetDate.getDate() + dayOffset);
       targetDate.setHours(primarySlot.hour, primarySlot.minute, 0, 0);
 
-      // Advance up to 2 days if weekly plan excludes this weekday
-      let safetyShift = 0;
-      while (!isAllowedByWeeklyPlan(targetDate, input.weeklyPlan) && safetyShift < 2) {
+      // Search up to 7 days for the next allowed weekday in the learner's weekly plan
+      let weekdayShift = 0;
+      while (!isAllowedByWeeklyPlan(targetDate, input.weeklyPlan) && weekdayShift < 7) {
         targetDate.setDate(targetDate.getDate() + 1);
-        safetyShift++;
+        weekdayShift++;
       }
+      // If an enabled weekly plan permits zero weekdays, never schedule out-of-plan reminders
+      if (!isAllowedByWeeklyPlan(targetDate, input.weeklyPlan)) {
+        continue;
+      }
+
+      const dateKey = localCalendarKey(targetDate);
+      if (seenFutureDates.has(dateKey)) {
+        continue;
+      }
+
+      const actualDayOffset = Math.max(
+        1,
+        calendarDaysBetween(nowMs, targetDate.getTime()),
+      );
 
       // Predict verses that will be due by `targetDate`
       const futureDue = records.filter(
@@ -524,13 +571,15 @@ export function evaluateAdaptiveAccompaniment(
       );
       // If the user already has memorized verses, has 0 due on J+1, and isn't lapsed,
       // skip J+1 noise and wait until a verse is actually due!
-      if (dayOffset === 1 && records.length > 0 && futureDue.length === 0) {
+      if (actualDayOffset === 1 && records.length > 0 && futureDue.length === 0) {
         continue;
       }
 
-      const projectedAbsence = baseAbsence + dayOffset;
+      seenFutureDates.add(dateKey);
+
+      const projectedAbsence = baseAbsence + actualDayOffset;
       const projectedStage = stageForAbsence(
-        dayOffset === 1 && baseAbsence === 0 ? 1 : projectedAbsence,
+        actualDayOffset === 1 && baseAbsence === 0 ? 1 : projectedAbsence,
         false,
       );
       const futureFocus =
@@ -555,7 +604,7 @@ export function evaluateAdaptiveAccompaniment(
         body: futureCopy.body,
         at: targetDate,
         stage: projectedStage,
-        dayOffset,
+        dayOffset: actualDayOffset,
         suggestedVerseCount: futureBatch,
         focusReference: futureFocus,
       });

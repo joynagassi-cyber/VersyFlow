@@ -128,6 +128,7 @@ export interface AppearanceState {
   setFontSize: (size: number) => void;
   toggleVerseNumbers: () => void;
   setReminderFrequency: (count: number) => void;
+  setReminderEnabled: (enabled: boolean) => void;
   toggleReminders: () => void;
   setSessionGoal: (count: number) => void;
   setFocusMode: (enabled: boolean) => void;
@@ -195,7 +196,7 @@ const DEFAULTS: Pick<
   fontSize: 16,
   showVerseNumbers: true,
   reminderFrequency: 1,
-  reminderEnabled: true,
+  reminderEnabled: false,
   sessionGoal: 3,
   focusMode: false,
   reducedTransparency: false,
@@ -318,6 +319,11 @@ export const useAppearanceStore = create<AppearanceState>(() => ({
   setReminderFrequency(count: number) {
     const clamped = Math.max(1, Math.min(24, count));
     useAppearanceStore.setState({ reminderFrequency: clamped });
+    void appearanceStorePersist.save();
+  },
+
+  setReminderEnabled(enabled: boolean) {
+    useAppearanceStore.setState({ reminderEnabled: Boolean(enabled) });
     void appearanceStorePersist.save();
   },
 

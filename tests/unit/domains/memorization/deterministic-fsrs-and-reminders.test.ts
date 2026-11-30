@@ -470,4 +470,70 @@ describe('Intelligent Local Push & Humane Spaced Follow-Ups', () => {
     expect(snapTwoWeeks.stage).toBe('weekly-companion');
     expect(snapTwoWeeks.recommendedSessionSize).toBeLessThanOrEqual(2);
   });
+
+  it('clamps frequency === 1 nighttime preferredTime (03:00 and 23:30) to 07:30–21:00 unless quietHoursGuard is disabled', () => {
+    expect(buildHumaneDaytimeSlots('03:00', 1)).toEqual([{ hour: 7, minute: 30 }]);
+    expect(buildHumaneDaytimeSlots('23:30', 1)).toEqual([{ hour: 21, minute: 0 }]);
+    expect(buildHumaneDaytimeSlots('03:00', 1, false)).toEqual([{ hour: 3, minute: 0 }]);
+
+    const earlyNight = new Date(2026, 10, 29, 1, 0, 0); // 01:00 local
+    const snap = evaluateAdaptiveAccompaniment({
+      enabled: true,
+      preferredTime: '03:00',
+      frequency: 1,
+      records: [makeRecord('r1', earlyNight.getTime() - DAY_MS, earlyNight.getTime() - 2 * DAY_MS)],
+      now: earlyNight,
+      locale: 'en',
+    });
+
+    const todaySlot = snap.plannedNotifications.find((n) => n.dayOffset === 0);
+    expect(todaySlot).toBeDefined();
+    expect(todaySlot?.at.getHours()).toBe(7);
+    expect(todaySlot?.at.getMinutes()).toBe(30);
+  });
+
+  it('strictly enforces Monday-only weekly plans across the full horizon and deduplicates same-day collisions', () => {
+    // Wednesday 2026-12-02 at 08:00 local
+    const wednesday = new Date(2026, 11, 2, 8, 0, 0);
+    const mondayOnlyPlan = {
+      review: { enabled: true, time: '09:00', days: [2 as const] }, // Capacitor 2 = Monday
+      memorization: { enabled: false, time: '20:00', days: [] },
+    };
+
+    const snap = evaluateAdaptiveAccompaniment({
+      enabled: true,
+      preferredTime: '09:00',
+      frequency: 1,
+      weeklyPlan: mondayOnlyPlan,
+      records: [makeRecord('r1', wednesday.getTime() - DAY_MS, wednesday.getTime() - 2 * DAY_MS)],
+      now: wednesday,
+      locale: 'fr',
+    });
+
+    expect(snap.plannedNotifications.length).toBeGreaterThan(0);
+    // Every single scheduled notification MUST fall on Monday (JS getDay() === 1)
+    for (const item of snap.plannedNotifications) {
+      expect(item.at.getDay()).toBe(1);
+    }
+    // Zero duplicate Mondays when +1d/+2d/+4d all advance to the same upcoming Monday
+    const dayKeys = snap.plannedNotifications.map(
+      (n) => `${n.at.getFullYear()}-${n.at.getMonth()}-${n.at.getDate()}`,
+    );
+    expect(new Set(dayKeys).size).toBe(dayKeys.length);
+
+    // Enabled weekly plan with empty days permits zero weekdays -> zero notifications
+    const emptyPlanSnap = evaluateAdaptiveAccompaniment({
+      enabled: true,
+      preferredTime: '09:00',
+      frequency: 1,
+      weeklyPlan: {
+        review: { enabled: true, time: '09:00', days: [] },
+        memorization: { enabled: false, time: '20:00', days: [] },
+      },
+      records: [makeRecord('r1', wednesday.getTime() - DAY_MS, wednesday.getTime() - 2 * DAY_MS)],
+      now: wednesday,
+      locale: 'fr',
+    });
+    expect(emptyPlanSnap.plannedNotifications).toEqual([]);
+  });
 });

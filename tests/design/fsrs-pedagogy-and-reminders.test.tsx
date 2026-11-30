@@ -172,6 +172,10 @@ describe('FSRS non-mechanical pedagogy & intelligent spaced reminders UI', () =>
       ).toBeTruthy();
     });
     expect(screen.getByText(/Protection sommeil active/i)).toBeTruthy();
+    // Honest Web browser limitation note is surfaced when not running on a native device
+    expect(
+      screen.getByText(/les notifications en arrière-plan \(navigateur fermé\) nécessitent l’application mobile/i),
+    ).toBeTruthy();
 
     fireEvent.click(
       screen.getByRole('button', { name: /Tester un rappel bienveillant/i }),

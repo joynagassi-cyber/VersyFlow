@@ -221,13 +221,18 @@ export default function SettingsRemindersScreen() {
               <p className="mt-2 text-xs text-text-muted">{snapshot.reassurance}</p>
               <p className="mt-2 border-t border-border pt-2 text-xs font-medium text-text-secondary">
                 {reminderEnabled && formattedNextReminder
-                  ? `${copy.adaptiveNextLabel} : ${formattedNextReminder}`
+                  ? `${isNativePlatform() ? copy.adaptiveNextLabel : copy.adaptiveNextWebLabel} : ${formattedNextReminder}`
                   : copy.adaptivePausedLabel}
               </p>
             </div>
           )}
 
           <p className="text-xs text-text-muted">{copy.adaptiveQuietHoursNote}</p>
+          {!isNativePlatform() && (
+            <p role="note" className="rounded-xl border border-border bg-surface-tint px-3 py-2 text-xs leading-relaxed text-text-secondary">
+              {copy.adaptiveWebLimitationNote}
+            </p>
+          )}
 
           <Button
             variant="secondary"

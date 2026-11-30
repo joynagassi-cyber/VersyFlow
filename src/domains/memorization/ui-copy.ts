@@ -42,7 +42,10 @@ export function getMemorizationModeCopy(lang?: string | null) {
       adaptiveTestSentPreview: 'Aperçu du rappel affiché ci-dessous.',
       adaptiveQuietHoursNote:
         'Protection sommeil active : aucune relance automatique entre 21h00 et 07h30.',
+      adaptiveWebLimitationNote:
+        'Navigateur Web : les rappels locaux se déclenchent tant que cet onglet reste ouvert ; les notifications en arrière-plan (navigateur fermé) nécessitent l’application mobile.',
       adaptiveNextLabel: 'Prochain accompagnement prévu',
+      adaptiveNextWebLabel: 'Prochain rappel (onglet ouvert)',
       adaptivePausedLabel: 'Rappels en pause — vous gardez la main à tout moment.',
       notificationsCompanionTitle: 'Votre compagnon de mémoire',
       notificationsStartGentle: 'Démarrer en douceur',
@@ -81,7 +84,10 @@ export function getMemorizationModeCopy(lang?: string | null) {
     adaptiveTestSentPreview: 'Gentle reminder preview shown below.',
     adaptiveQuietHoursNote:
       'Quiet-hours guard active: no automatic follow-ups between 21:00 and 07:30.',
+    adaptiveWebLimitationNote:
+      'Web browser: local reminders trigger while this tab remains open; background notifications when closed require the mobile app.',
     adaptiveNextLabel: 'Next scheduled check-in',
+    adaptiveNextWebLabel: 'Next check-in (while tab stays open)',
     adaptivePausedLabel: 'Reminders paused — resume whenever you wish.',
     notificationsCompanionTitle: 'Your memory companion',
     notificationsStartGentle: 'Ease in gently',

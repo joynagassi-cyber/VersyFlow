@@ -1,12 +1,15 @@
 /**
  * NotificationService — Local Push Notifications & Humane Adaptive Accompaniment
  *
- * Preserves legacy daily (`IDs 1..3`) and weekly (`IDs 101..117`) contracts while
- * powering intelligent, FSRS-aware, non-guilt spaced local push notifications
- * (`IDs 201..225`) across Capacitor native devices AND Web browsers (`Notification` API),
- * with strict Demo Mode isolation.
+ * Uses `versyflow:appearance:settings` (`useAppearanceStore`) as the single
+ * canonical source of reminder consent (`reminderEnabled`, defaulting to `false`
+ * until explicit opt-in), migrates/cancels legacy repeating daily IDs (`1..3`)
+ * alongside adaptive IDs (`201..299`) on native devices while preserving weekly
+ * planner IDs (`101..117`), and chains in-session Web `Notification` timers
+ * with honest browser-capability reporting.
  */
 
+import type { LocalNotificationsPlugin } from '@capacitor/local-notifications';
 import { isNativePlatform } from '@/lib/platform';
 import { isMockMode } from '@/dev/mode';
 import { getStorageIsolationState } from '@/dev/mock/storage-scope';
@@ -15,6 +18,7 @@ import {
   type AccompanimentSnapshot,
   type PlannedLocalNotification,
 } from '@/domains/notifications/adaptive-reminder-engine';
+import { useAppearanceStore, appearanceStorePersist } from '@/store/appearance-store';
 import { loadWeeklyPlan } from './weekly-reminder-plan';
 import { getMemorizationService } from './memorization-service-factory';
 
@@ -34,19 +38,35 @@ export interface AdaptiveReminderSettings extends ReminderScheduleConfig {
   quietHoursGuard: boolean;
 }
 
+export type ReminderDeliveryCapability =
+  | 'native-local-push'
+  | 'web-in-session'
+  | 'web-permission-needed'
+  | 'web-unsupported'
+  | 'demo';
+
+export const APPEARANCE_SETTINGS_KEY = 'versyflow:appearance:settings';
 export const ADAPTIVE_REMINDER_SETTINGS_KEY = 'versyflow:adaptive-reminder-settings';
 export const ADAPTIVE_SNAPSHOT_CACHE_KEY = 'versyflow:adaptive-reminder-snapshot';
 
 export const DEFAULT_ADAPTIVE_SETTINGS: AdaptiveReminderSettings = {
-  enabled: true,
+  enabled: false,
   frequency: 1,
   time: '09:00',
   adaptiveSpacing: true,
   quietHoursGuard: true,
 };
 
+/** Safe 32-bit signed timer ceiling (~24.8 days) so multi-day in-session timers never overflow. */
+const MAX_WEB_TIMEOUT_MS = 2_147_483_647;
+/** Grace window when a tab resumes from short device sleep right after a scheduled slot. */
+const WEB_WAKE_GRACE_MS = 15 * 60_000;
+
 let demoPermissionsGranted = false;
 let activeWebTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingWebNotifications: PlannedLocalNotification[] = [];
+const firedWebNotificationKeys = new Set<string>();
+let webVisibilityListenerAttached = false;
 
 function isIsolatedDemo(): boolean {
   try {
@@ -58,32 +78,120 @@ function isIsolatedDemo(): boolean {
   return isMockMode();
 }
 
+function normalizeFrequency(value: unknown): 1 | 2 | 3 {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    if (value >= 3) return 3;
+    if (value === 2) return 2;
+  }
+  return 1;
+}
+
+function normalizeTimeString(value: unknown, fallback = DEFAULT_ADAPTIVE_SETTINGS.time): string {
+  return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+    ? value
+    : fallback;
+}
+
+/**
+ * Resolve reminder settings from the single canonical consent source
+ * (`versyflow:appearance:settings` / `useAppearanceStore`), never opting a
+ * learner in unless `reminderEnabled` was explicitly set to `true`.
+ */
 export function loadAdaptiveReminderSettings(): AdaptiveReminderSettings {
+  let enabled = false;
+  const storeState = useAppearanceStore.getState();
+  let frequency: number = normalizeFrequency(storeState.reminderFrequency);
+  let time = normalizeTimeString(storeState.reminderTime);
+
   try {
-    const raw = JSON.parse(localStorage.getItem(ADAPTIVE_REMINDER_SETTINGS_KEY) ?? 'null');
-    if (!raw || typeof raw !== 'object') return { ...DEFAULT_ADAPTIVE_SETTINGS };
-    const freq = raw.frequency === 2 || raw.frequency === 3 ? raw.frequency : 1;
-    const time =
-      typeof raw.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(raw.time)
-        ? raw.time
-        : DEFAULT_ADAPTIVE_SETTINGS.time;
-    return {
-      enabled: typeof raw.enabled === 'boolean' ? raw.enabled : DEFAULT_ADAPTIVE_SETTINGS.enabled,
-      frequency: freq,
-      time,
-      adaptiveSpacing: raw.adaptiveSpacing !== false,
-      quietHoursGuard: raw.quietHoursGuard !== false,
-    };
+    const rawAppearance = localStorage.getItem(APPEARANCE_SETTINGS_KEY);
+    if (rawAppearance !== null) {
+      const parsedAppearance = JSON.parse(rawAppearance) as Record<string, unknown> | null;
+      if (parsedAppearance && typeof parsedAppearance === 'object') {
+        if (typeof parsedAppearance.reminderEnabled === 'boolean') {
+          enabled = parsedAppearance.reminderEnabled;
+        } else {
+          enabled = Boolean(storeState.reminderEnabled);
+        }
+        if (typeof parsedAppearance.reminderFrequency === 'number') {
+          frequency = normalizeFrequency(parsedAppearance.reminderFrequency);
+        }
+        if (typeof parsedAppearance.reminderTime === 'string') {
+          time = normalizeTimeString(parsedAppearance.reminderTime, time);
+        }
+      }
+    }
   } catch {
-    return { ...DEFAULT_ADAPTIVE_SETTINGS };
+    enabled = false;
+  }
+
+  let adaptiveSpacing = DEFAULT_ADAPTIVE_SETTINGS.adaptiveSpacing;
+  let quietHoursGuard = DEFAULT_ADAPTIVE_SETTINGS.quietHoursGuard;
+  try {
+    const rawAdaptive = JSON.parse(
+      localStorage.getItem(ADAPTIVE_REMINDER_SETTINGS_KEY) ?? 'null',
+    ) as Record<string, unknown> | null;
+    if (rawAdaptive && typeof rawAdaptive === 'object') {
+      adaptiveSpacing = rawAdaptive.adaptiveSpacing !== false;
+      quietHoursGuard = rawAdaptive.quietHoursGuard !== false;
+    }
+  } catch {
+    /* ignore malformed auxiliary options */
+  }
+
+  return {
+    enabled,
+    frequency,
+    time,
+    adaptiveSpacing,
+    quietHoursGuard,
+  };
+}
+
+/**
+ * Persist reminder settings back to the canonical `useAppearanceStore`
+ * (`versyflow:appearance:settings`) plus adaptive engine options so consent
+ * never diverges across screens or background hooks.
+ */
+export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings): void {
+  const normalizedFreq = normalizeFrequency(settings.frequency);
+  const normalizedTime = normalizeTimeString(settings.time);
+  const normalizedEnabled = Boolean(settings.enabled);
+
+  useAppearanceStore.setState({
+    reminderEnabled: normalizedEnabled,
+    reminderFrequency: normalizedFreq,
+    reminderTime: normalizedTime,
+  });
+  void appearanceStorePersist.save();
+
+  try {
+    localStorage.setItem(
+      ADAPTIVE_REMINDER_SETTINGS_KEY,
+      JSON.stringify({
+        adaptiveSpacing: settings.adaptiveSpacing !== false,
+        quietHoursGuard: settings.quietHoursGuard !== false,
+      }),
+    );
+  } catch {
+    /* ignore quota errors */
   }
 }
 
-export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings): void {
-  try {
-    localStorage.setItem(ADAPTIVE_REMINDER_SETTINGS_KEY, JSON.stringify(settings));
-  } catch {
-    /* ignore quota errors */
+function webNotificationKey(item: PlannedLocalNotification): string {
+  return `${item.id}:${item.at.getTime()}`;
+}
+
+function onWebVisibilityChange(): void {
+  if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+    scheduleNextWebNotification();
+  }
+}
+
+function detachWebVisibilityListener(): void {
+  if (webVisibilityListenerAttached && typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', onWebVisibilityChange);
+    webVisibilityListenerAttached = false;
   }
 }
 
@@ -92,35 +200,111 @@ function clearWebTimer(): void {
     clearTimeout(activeWebTimer);
     activeWebTimer = null;
   }
+  pendingWebNotifications = [];
+  detachWebVisibilityListener();
 }
 
-function armWebBrowserNotification(next: PlannedLocalNotification | undefined): void {
-  clearWebTimer();
-  if (!next || typeof window === 'undefined' || !('Notification' in window)) return;
-  if (window.Notification.permission !== 'granted') return;
+function deliverWebNotification(item: PlannedLocalNotification): void {
+  try {
+    if (typeof window !== 'undefined' && 'Notification' in window && window.Notification.permission === 'granted') {
+      new window.Notification(item.title, {
+        body: item.body,
+        tag: `versyflow-adaptive-${item.id}`,
+      });
+    }
+  } catch {
+    /* ignore browser constructor restrictions */
+  }
+}
 
-  const delayMs = next.at.getTime() - Date.now();
-  // Arm in-session timer if within the next 12 hours
-  if (delayMs > 0 && delayMs <= 12 * 3_600_000) {
+function scheduleNextWebNotification(): void {
+  if (activeWebTimer !== null) {
+    clearTimeout(activeWebTimer);
+    activeWebTimer = null;
+  }
+
+  if (
+    pendingWebNotifications.length === 0 ||
+    typeof window === 'undefined' ||
+    !('Notification' in window) ||
+    window.Notification.permission !== 'granted'
+  ) {
+    return;
+  }
+
+  const now = Date.now();
+  while (pendingWebNotifications.length > 0) {
+    const candidate = pendingWebNotifications[0];
+    const key = webNotificationKey(candidate);
+    if (firedWebNotificationKeys.has(key)) {
+      pendingWebNotifications.shift();
+      continue;
+    }
+
+    const deltaMs = candidate.at.getTime() - now;
+    if (deltaMs <= 0) {
+      pendingWebNotifications.shift();
+      firedWebNotificationKeys.add(key);
+      if (Math.abs(deltaMs) <= WEB_WAKE_GRACE_MS) {
+        deliverWebNotification(candidate);
+      }
+      continue;
+    }
+
+    const timeoutHopMs = Math.min(deltaMs, MAX_WEB_TIMEOUT_MS);
     activeWebTimer = setTimeout(() => {
       activeWebTimer = null;
-      try {
-        if (window.Notification.permission === 'granted') {
-          new window.Notification(next.title, {
-            body: next.body,
-            tag: `versyflow-adaptive-${next.id}`,
-          });
-        }
-      } catch {
-        /* ignore browser constructor restrictions */
+      const remaining = candidate.at.getTime() - Date.now();
+      if (remaining > 250) {
+        scheduleNextWebNotification();
+        return;
       }
-    }, delayMs);
+      firedWebNotificationKeys.add(key);
+      if (pendingWebNotifications[0] === candidate) {
+        pendingWebNotifications.shift();
+      }
+      deliverWebNotification(candidate);
+      scheduleNextWebNotification();
+    }, timeoutHopMs);
+    return;
   }
+}
+
+function armWebSessionNotifications(planned: PlannedLocalNotification[]): void {
+  clearWebTimer();
+  if (planned.length === 0 || typeof window === 'undefined' || !('Notification' in window)) {
+    return;
+  }
+  if (window.Notification.permission !== 'granted') {
+    return;
+  }
+
+  pendingWebNotifications = [...planned].sort((a, b) => a.at.getTime() - b.at.getTime());
+  if (typeof document !== 'undefined' && !webVisibilityListenerAttached) {
+    document.addEventListener('visibilitychange', onWebVisibilityChange);
+    webVisibilityListenerAttached = true;
+  }
+  scheduleNextWebNotification();
 }
 
 export class NotificationService {
   private permissionsChecked = false;
   private permissionsGranted = false;
+
+  /**
+   * Report the true reminder delivery capability of the current runtime so UI
+   * surfaces never promise background push on plain Web browsers.
+   */
+  getDeliveryCapability(): ReminderDeliveryCapability {
+    if (isIsolatedDemo()) return 'demo';
+    if (isNativePlatform()) return 'native-local-push';
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      return 'web-unsupported';
+    }
+    return window.Notification.permission === 'granted'
+      ? 'web-in-session'
+      : 'web-permission-needed';
+  }
 
   /**
    * Check whether notification permissions are currently granted (read-only).
@@ -184,7 +368,8 @@ export class NotificationService {
   }
 
   /**
-   * Legacy daily reminders (`IDs 1..3`) — preserved for backward compatibility.
+   * Legacy daily reminders (`IDs 1..3`) — preserved for backward compatibility
+   * while cancelling adaptive IDs (`201..299`) so the two schedules never coexist.
    */
   async scheduleDailyReminders(
     config: ReminderScheduleConfig,
@@ -205,7 +390,7 @@ export class NotificationService {
 
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
-      await this.cancelDailyIds(LocalNotifications);
+      await this.cancelManagedReminderIds(LocalNotifications);
 
       if (!config.enabled) {
         return [];
@@ -249,7 +434,8 @@ export class NotificationService {
 
   /**
    * Compute and schedule intelligent, FSRS-aware, spaced non-guilt reminders
-   * (`IDs 201..225`) across Native Capacitor AND Web Browser notifications.
+   * (`IDs 201..225`), migrating/cancelling any legacy daily (`IDs 1..3`) on
+   * native devices and chaining in-session Web timers when consented.
    */
   async syncIntelligentSchedule(options?: {
     settings?: Partial<AdaptiveReminderSettings>;
@@ -272,13 +458,14 @@ export class NotificationService {
       memService.getAllReviewLogs().catch(() => []),
     ]);
 
-    const normalizedFreq: 1 | 2 | 3 =
-      mergedSettings.frequency >= 3 ? 3 : mergedSettings.frequency === 2 ? 2 : 1;
+    const normalizedFreq = normalizeFrequency(mergedSettings.frequency);
 
     const snapshot = evaluateAdaptiveAccompaniment({
       enabled: mergedSettings.enabled,
       preferredTime: mergedSettings.time,
       frequency: normalizedFreq,
+      adaptiveSpacing: mergedSettings.adaptiveSpacing,
+      quietHoursGuard: mergedSettings.quietHoursGuard,
       weeklyPlan,
       records,
       reviewLogs,
@@ -304,6 +491,7 @@ export class NotificationService {
           focusReference: snapshot.focusReference,
           nextReminderAt: snapshot.nextReminderAt ? snapshot.nextReminderAt.toISOString() : null,
           spacedHorizonDays: snapshot.spacedHorizonDays,
+          deliveryCapability: this.getDeliveryCapability(),
           updatedAt: Date.now(),
         }),
       );
@@ -317,18 +505,19 @@ export class NotificationService {
     }
 
     if (!isNativePlatform()) {
-      if (mergedSettings.enabled) {
-        armWebBrowserNotification(snapshot.plannedNotifications[0]);
+      if (mergedSettings.enabled && snapshot.plannedNotifications.length > 0) {
+        armWebSessionNotifications(snapshot.plannedNotifications);
       } else {
         clearWebTimer();
       }
       return snapshot;
     }
 
-    // Native Capacitor scheduling (`IDs 201..225`)
+    // Native Capacitor scheduling (`IDs 201..225`), cancelling both legacy repeating
+    // daily IDs (`1..3`) and prior adaptive IDs (`201..299`) while preserving weekly (`101..117`).
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
-      await this.cancelAdaptiveIds(LocalNotifications);
+      await this.cancelManagedReminderIds(LocalNotifications);
 
       if (!mergedSettings.enabled || snapshot.plannedNotifications.length === 0) {
         return snapshot;
@@ -415,7 +604,8 @@ export class NotificationService {
   }
 
   /**
-   * Cancel legacy daily scheduled notifications (IDs 1..3), leaving weekly reminders untouched.
+   * Cancel legacy daily (`IDs 1..3`) and adaptive (`IDs 201..299`) scheduled
+   * notifications plus any active Web timers, leaving weekly reminders (`101..117`) untouched.
    */
   async cancelAll(): Promise<void> {
     clearWebTimer();
@@ -429,7 +619,7 @@ export class NotificationService {
 
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
-      await this.cancelDailyIds(LocalNotifications);
+      await this.cancelManagedReminderIds(LocalNotifications);
     } catch {
       // Ignore errors on cancel
     }
@@ -437,27 +627,19 @@ export class NotificationService {
     this.permissionsGranted = false;
   }
 
-  private async cancelDailyIds(
-    LocalNotifications: (typeof import('@capacitor/local-notifications'))['LocalNotifications'],
+  private async cancelManagedReminderIds(
+    LocalNotifications: LocalNotificationsPlugin,
   ): Promise<void> {
     const pending = await LocalNotifications.getPending();
-    const daily = pending.notifications
-      .filter((notification) => notification.id >= 1 && notification.id <= 3)
+    const managed = pending.notifications
+      .filter(
+        (notification) =>
+          (notification.id >= 1 && notification.id <= 3) ||
+          (notification.id >= 201 && notification.id <= 299),
+      )
       .map(({ id }) => ({ id }));
-    if (daily.length > 0) {
-      await LocalNotifications.cancel({ notifications: daily });
-    }
-  }
-
-  private async cancelAdaptiveIds(
-    LocalNotifications: (typeof import('@capacitor/local-notifications'))['LocalNotifications'],
-  ): Promise<void> {
-    const pending = await LocalNotifications.getPending();
-    const adaptive = pending.notifications
-      .filter((notification) => notification.id >= 201 && notification.id <= 299)
-      .map(({ id }) => ({ id }));
-    if (adaptive.length > 0) {
-      await LocalNotifications.cancel({ notifications: adaptive });
+    if (managed.length > 0) {
+      await LocalNotifications.cancel({ notifications: managed });
     }
   }
 
@@ -479,7 +661,8 @@ export const notificationService = new NotificationService();
 
 /**
  * Convenience hook called automatically after any completed learning/review attempt
- * so remaining same-day reminders are silenced and the spaced horizon resets cleanly.
+ * so remaining same-day reminders are silenced and the spaced horizon resets cleanly
+ * (without ever scheduling if the learner has not opted in).
  */
 export function notifyPracticeCompleted(locale?: string | null): void {
   void notificationService.syncIntelligentSchedule({ locale }).catch(() => {});
