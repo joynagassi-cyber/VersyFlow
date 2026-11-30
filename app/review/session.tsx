@@ -1,8 +1,6 @@
 /**
- * Review Session Screen — immersive review with real FSRS rating.
- * Loads the prioritized due queue (ReviewQueueService), reveals word chips,
- * and persists ratings via MemorizationService + FSRS engine.
- * Tailwind + i18n + Lucide.
+ * Review Session Screen — immersive review with deterministic FSRS-5 rating,
+ * realistic recall guidance, interval previews, and "Reprise douce" support.
  */
 
 import { useState, useEffect, useMemo, useRef } from 'react';
@@ -28,7 +26,18 @@ import { getMemorizationService } from '@/services/memorization-service-factory'
 import { getFsrsEngine } from '@/services/fsrs-factory';
 import { ReviewQueueService } from '@/services/review-queue-service';
 import { Rating } from '@/services/review-rating-service';
-import type { MemorizationRecord } from '@/domains/memorization/entities';
+import {
+  buildGentleBacklogPlan,
+  buildRatingPreviews,
+  describeMemoryPhase,
+} from '@/domains/fsrs';
+import {
+  fsrsRatingToString,
+  type MemorizationRecord,
+} from '@/domains/memorization/entities';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
+import { notifyPracticeCompleted } from '@/services/notification-service';
+import { streakService } from '@/services/streak-service';
 import { eventBus, DomainEventTypes } from '@/services/events-service';
 import { fireAndForget } from '@/lib/fire-and-forget';
 import { ReviewSessionSkeleton } from '@/components/ui/ScreenSkeletons';
@@ -42,15 +51,20 @@ interface ReviewItem {
 
 /** F-005-C: auto-reveal after this many seconds without a response. */
 const AUTO_REVEAL_MS = 30_000;
+const MS_PER_DAY = 86_400_000;
 
 export default function ReviewSessionScreen() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n?.resolvedLanguage || i18n?.language;
+  const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
   const { activeProfile } = useActiveProfile();
   const profileId = activeProfile?.id ?? 'default';
 
   const [items, setItems] = useState<ReviewItem[]>([]);
+  const [totalAvailable, setTotalAvailable] = useState(0);
+  const [isGentleMode, setIsGentleMode] = useState(false);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [showRating, setShowRating] = useState(false);
@@ -60,16 +74,20 @@ export default function ReviewSessionScreen() {
   const [attempt, setAttempt] = useState(0);
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
+  const sessionStartRef = useRef<number>(Date.now());
   const [saveFailed, setSaveFailed] = useState(false);
   const [feedback, setFeedback] = useState<{ scheduledDays: number; label: string } | null>(null);
-  const [ratingsAccum, setRatingsAccum] = useState<{ again: number; hard: number; good: number; easy: number }>({ again: 0, hard: 0, good: 0, easy: 0 });
-  /** F-005-C — countdown seconds to the auto-reveal (null once revealed/rated). */
+  const [ratingsAccum, setRatingsAccum] = useState<{
+    again: number;
+    hard: number;
+    good: number;
+    easy: number;
+  }>({ again: 0, hard: 0, good: 0, easy: 0 });
   const [autoRevealLeft, setAutoRevealLeft] = useState<number | null>(null);
   const autoRevealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const current = items[index];
   const progress = items.length > 0 ? ((index + 1) / items.length) * 100 : 0;
 
-  /** Cancel the pending auto-reveal timer. */
   const cancelAutoReveal = () => {
     if (autoRevealTimer.current) {
       clearTimeout(autoRevealTimer.current);
@@ -78,14 +96,6 @@ export default function ReviewSessionScreen() {
     setAutoRevealLeft(null);
   };
 
-  /**
-   * F-005-C: start a 30 s auto-reveal for the current verse.
-   *
-   * Runs once per verse card (keyed by `index` + `revealed`), so the timer
-   * restarts on every new verse and stops as soon as the card is revealed
-   * (manual tap, rating, or auto). Presentation-only — no Date.now() in
-   * the domain layer.
-   */
   useEffect(() => {
     cancelAutoReveal();
     if (loading || !current || revealed) return;
@@ -96,7 +106,7 @@ export default function ReviewSessionScreen() {
       setAutoRevealLeft(remaining);
       if (remaining <= 0) {
         autoRevealTimer.current = null;
-        setRevealed(true); // Auto-revealed — NOT counted as an error (no rating applied)
+        setRevealed(true);
         return;
       }
       autoRevealTimer.current = setTimeout(tick, 1000);
@@ -119,28 +129,61 @@ export default function ReviewSessionScreen() {
       setRevealed(false);
       setShowRating(false);
       setFeedback(null);
+      sessionStartRef.current = Date.now();
       try {
         const service = getMemorizationService(profileId);
         const queue = new ReviewQueueService(service, getFsrsEngine(), profileId);
         const prioritized = await queue.getPrioritizedQueue();
         if (cancelled) return;
+        setTotalAvailable(prioritized.length);
+
         const startId = params.get('recordId');
-        let list = prioritized.map((record) => ({
+        const gentleParam = params.get('gentle') === '1';
+        const limitRaw = parseInt(params.get('limit') ?? '0', 10);
+
+        let workingRecords = prioritized;
+        if (gentleParam && prioritized.length > 0) {
+          const cap = Number.isFinite(limitRaw) && limitRaw > 0 ? limitRaw : 4;
+          const gentle = buildGentleBacklogPlan(
+            prioritized.map((r) => ({
+              id: r.id,
+              reference:
+                r.bibleVerseReference ||
+                `${r.bookId} ${r.chapterNumber}:${r.verseNumber}`,
+              fsrsState: r.fsrsState,
+              nextReviewAt: r.nextReviewAt,
+              lastReviewedAt: r.lastReviewedAt,
+            })),
+            undefined,
+            lang,
+            cap,
+          );
+          const selectedIds = new Set(gentle.prioritizedSlice.map((x) => x.id));
+          workingRecords = prioritized.filter((r) => selectedIds.has(r.id));
+          setIsGentleMode(true);
+        } else if (Number.isFinite(limitRaw) && limitRaw > 0) {
+          workingRecords = prioritized.slice(0, limitRaw);
+          setIsGentleMode(false);
+        } else {
+          setIsGentleMode(false);
+        }
+
+        let list = workingRecords.map((record) => ({
           record,
           reference:
             record.bibleVerseReference ||
             `${record.bookId} ${record.chapterNumber}:${record.verseNumber}`,
           text: record.bibleVerseText,
-          words: record.bibleVerseText.split(/\s+/).filter(Boolean),
+          words: (record.bibleVerseText ?? '').split(/\s+/).filter(Boolean),
         }));
         if (startId) {
           const pos = list.findIndex((i) => i.record.id === startId);
           if (pos > 0) list = [...list.slice(pos), ...list.slice(0, pos)];
         }
         setItems(list);
-        // Telemetry: a review session is now active. Count is derived from
-        // the prioritized queue that the ReviewQueueService produced.
-        const overdue = list.filter((i) => i.record.nextReviewAt && i.record.nextReviewAt <= Date.now()).length;
+        const overdue = list.filter(
+          (i) => i.record.nextReviewAt && i.record.nextReviewAt <= Date.now(),
+        ).length;
         eventBus.emit({
           id: crypto.randomUUID(),
           type: DomainEventTypes.REVIEW_SESSION_STARTED,
@@ -153,7 +196,10 @@ export default function ReviewSessionScreen() {
         });
       } catch (error) {
         console.error('[ReviewSession] load failed:', error);
-        if (!cancelled) { setItems([]); setLoadFailed(true); }
+        if (!cancelled) {
+          setItems([]);
+          setLoadFailed(true);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -162,7 +208,7 @@ export default function ReviewSessionScreen() {
     return () => {
       cancelled = true;
     };
-  }, [profileId, params, attempt]);
+  }, [profileId, params, attempt, lang]);
 
   const resetCard = () => {
     setRevealed(false);
@@ -178,7 +224,6 @@ export default function ReviewSessionScreen() {
       setIndex((i) => i + 1);
       resetCard();
     } else {
-      // Emit REVIEW_SESSION_FINISHED on the last verse before navigating to summary.
       eventBus.emit({
         id: crypto.randomUUID(),
         type: DomainEventTypes.REVIEW_SESSION_FINISHED,
@@ -186,7 +231,7 @@ export default function ReviewSessionScreen() {
         payload: {
           versesReviewed: items.length,
           ratingsDistribution: ratingsAccum,
-          totalTimeMs: 0,
+          totalTimeMs: Math.max(0, Date.now() - sessionStartRef.current),
           avgStabilityDelta: 0,
         },
       });
@@ -203,15 +248,39 @@ export default function ReviewSessionScreen() {
     setSelected(rating);
     setShowRating(true);
     try {
+      const nowMs = Date.now();
+      const priorState = current.record.fsrsState;
+      const stabilityBefore = priorState?.stability ?? 0;
+      const difficultyBefore = priorState?.difficulty ?? 0;
+      const actualInterval =
+        current.record.lastReviewedAt != null
+          ? Math.max(0, Math.round((nowMs - current.record.lastReviewedAt) / MS_PER_DAY))
+          : priorState?.lastInterval ?? null;
+
       const engine = getFsrsEngine();
-      const review = await engine.review(current.record.fsrsState, rating);
+      const review = await engine.review(priorState, rating);
       await getMemorizationService(profileId).updateRecordAfterReview(
         current.record.id,
         rating,
         review.state,
         review.due.getTime(),
+        current.record.wordPerformance,
+        stabilityBefore,
+        difficultyBefore,
+        review.scheduledDays,
+        actualInterval,
+        profileId,
       );
-      setRatingsAccum(prev => ({ ...prev, [rating]: (prev[rating as unknown as keyof typeof prev] ?? 0) + 1 }));
+      if (streakService && typeof streakService.incrementStreak === 'function') {
+        void streakService.incrementStreak().catch(() => {});
+      }
+      notifyPracticeCompleted(lang);
+
+      const ratingKey = fsrsRatingToString(rating);
+      setRatingsAccum((prev) => ({
+        ...prev,
+        [ratingKey]: (prev[ratingKey] ?? 0) + 1,
+      }));
       setFeedback({ scheduledDays: review.scheduledDays, label: ratingLabel(rating) });
     } catch (error) {
       console.error('[ReviewSession] rating failed:', error);
@@ -240,14 +309,48 @@ export default function ReviewSessionScreen() {
     }
   };
 
+  const previews = useMemo(
+    () =>
+      buildRatingPreviews(current?.record?.fsrsState, {
+        locale: lang,
+        modality: 'review',
+      }),
+    [current?.record?.fsrsState, lang],
+  );
+
+  const phaseSummary = useMemo(
+    () => describeMemoryPhase(current?.record?.fsrsState, undefined, lang),
+    [current?.record?.fsrsState, lang],
+  );
+
   const ratingOptions = useMemo(
     () => [
-      { rating: Rating.AGAIN, icon: <DuoIcon icon={RotateCcw} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
-      { rating: Rating.HARD, icon: <DuoIcon icon={X} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
-      { rating: Rating.GOOD, icon: <DuoIcon icon={Check} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
-      { rating: Rating.EASY, icon: <DuoIcon icon={Star} size={20} />, cls: 'border border-border bg-surface text-text-primary' },
+      {
+        rating: Rating.AGAIN,
+        hint: previews[Rating.AGAIN].intervalText,
+        icon: <DuoIcon icon={RotateCcw} size={20} />,
+        cls: 'border border-border bg-surface text-text-primary',
+      },
+      {
+        rating: Rating.HARD,
+        hint: previews[Rating.HARD].intervalText,
+        icon: <DuoIcon icon={X} size={20} />,
+        cls: 'border border-border bg-surface text-text-primary',
+      },
+      {
+        rating: Rating.GOOD,
+        hint: previews[Rating.GOOD].intervalText,
+        icon: <DuoIcon icon={Check} size={20} />,
+        cls: 'border border-primary/50 bg-surface text-text-primary',
+      },
+      {
+        rating: Rating.EASY,
+        hint: previews[Rating.EASY].intervalText,
+        icon: <DuoIcon icon={Star} size={20} />,
+        cls: 'border border-border bg-surface text-text-primary',
+      },
     ],
-    [],
+    [previews],
   );
 
   if (loading) {
@@ -294,6 +397,12 @@ export default function ReviewSessionScreen() {
         </button>
       }
     >
+      {isGentleMode && totalAvailable > items.length && (
+        <p className="mb-3 rounded-2xl bg-surface-tint px-4 py-2.5 text-xs text-text-secondary">
+          {copy.gentleSessionBanner(items.length, totalAvailable)}
+        </p>
+      )}
+
       {/* Progress */}
       <div className="mb-4">
         <div role="progressbar" aria-label={t('practice.sessionPosition')} aria-valuemin={1} aria-valuemax={items.length} aria-valuenow={index + 1} className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tint">
@@ -306,10 +415,15 @@ export default function ReviewSessionScreen() {
 
       {/* Card */}
       <div className="g2 p-6">
-        <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-surface-tint px-3 py-1.5 text-xs font-semibold text-primary">
-          <DuoIcon icon={Bookmark} size={16} />
-          {current.reference}
-        </span>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-tint px-3 py-1.5 text-xs font-semibold text-primary">
+            <DuoIcon icon={Bookmark} size={16} />
+            {current.reference}
+          </span>
+          <span className="rounded-full bg-surface-tint px-3 py-1 text-xs text-text-secondary">
+            {phaseSummary.badge}
+          </span>
+        </div>
 
         {!revealed ? (
           <button
@@ -355,17 +469,27 @@ export default function ReviewSessionScreen() {
       {/* Rating */}
       {revealed && !showRating && (
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {ratingOptions.map(({ rating, icon, cls }) => (
-            <button
-              key={rating}
-              onClick={() => fireAndForget(rate(rating), 'review:rate')}
-              disabled={saving}
-              className={cn('touch-target flex min-h-12 flex-col items-center gap-2 rounded-xl px-2 py-4 text-sm', cls)}
-            >
-              {icon}
-              {ratingLabel(rating)}
-            </button>
-          ))}
+          {ratingOptions.map(({ rating, hint, icon, cls }) => {
+            const label = ratingLabel(rating);
+            return (
+              <button
+                key={rating}
+                aria-label={label}
+                onClick={() => fireAndForget(rate(rating), 'review:rate')}
+                disabled={saving}
+                className={cn(
+                  'touch-target flex min-h-12 flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3.5 text-sm',
+                  cls,
+                )}
+              >
+                {icon}
+                <span className="font-semibold">{label}</span>
+                <span aria-hidden="true" className="text-xs text-text-muted tabular-nums">
+                  {hint}
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
 

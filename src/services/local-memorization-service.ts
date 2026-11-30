@@ -3,14 +3,20 @@
  *
  * Extends the pure {@link MemorizationService} and re-targets every record
  * read/write onto the {@link IMemorizationRepository} — the single write path
- * of the app. Because it extends the domain service it is a drop-in
- * `ReviewQueueSource` (satisfies `getDueRecords(profileId)`), while the
- * underlying storage is the browser store instead of the raw key/value one.
+ * of the app.
  *
- * The constructor never touches storage: parent calls
- * `MemorizationService` with `NoopStorage`, and the override methods are the
- * ones actually used. This makes the service safe to construct in any
- * environment (it only issues I/O when a method is awaited).
+ * Key deterministic guarantees:
+ * 1. Resolves records seamlessly across BOTH RFC-4122 `recordUuid(userId, tuple)`
+ *    ids (used by `MockMemorizationRepository.upsert`) AND legacy composite keys
+ *    (`${bookId}:${chapter}:${verse}:${translationId}`).
+ * 2. Merges per-occurrence `wordPerformance` by exact `wordIndex` so repeated
+ *    words in a verse preserve independent accuracy & hesitation histories
+ *    (powering `ModeMask`'s `forgottenFirst` strategy).
+ * 3. Provides `recordLearningAttempt()` — a single unified, modality-aware FSRS-5
+ *    write path shared by every learning mode (`discover`, `cloze`, `flashcard`,
+ *    `write`, `review`, and `memorization/session`) that always updates the record,
+ *    writes an immutable `ReviewLogEntry`, emits telemetry/streak events, and
+ *    refreshes intelligent local reminders.
  */
 
 import { MemorizationService } from '@/domains/memorization/service';
@@ -18,35 +24,84 @@ import { eventBus, DomainEventTypes } from '@/domains/events';
 import { fsrsRatingToString } from '@/domains/memorization/entities';
 import type {
   MemorizationRecord,
+  MemorizationStatus,
   ReviewLogEntry,
   WordPerformance,
+  WordPerformanceSnapshot,
 } from '@/domains/memorization/entities';
-import type {
-  IFsrsEngine,
-  Rating as FsrsRating,
-  FsrsState,
+import {
+  Rating as FsrsRatingValue,
+  reconcileModalityReview,
+  resolveFsrsClock,
+  type IFsrsEngine,
+  type LearningModality,
+  type Rating as FsrsRating,
+  type FsrsState,
 } from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
+import { recordUuid } from '@/infrastructure/repository/ports';
 import {
   getMemorizationRepository,
   getReviewLogRepository,
 } from '@/infrastructure/repository/mode-repositories';
-import type { WordPerformanceSnapshot } from '@/domains/memorization/entities';
+
+const MS_PER_DAY = 86_400_000;
+
+export interface WordAttemptObservation {
+  wordIndex: number;
+  word: string;
+  recalled: boolean;
+  recallTimeMs?: number;
+}
 
 /**
- * Project a `WordPerformance` (record-level, aggregated) into the
- * per-review `WordPerformanceSnapshot` that `ReviewLogEntry` stores.
- *
- * The two shapes intentionally diverge:
- *   - `WordPerformance` is the running average kept on the record itself
- *     (correctRecalls / failedRecalls / avgRecallTimeMs)
- *   - `WordPerformanceSnapshot` is the per-review event (recalled /
- *     incorrect / timeToRevealMs / suggestedWord / expectedWord)
- *
- * Without an explicit per-review capture (no recall-capture engine yet),
- * we conservatively map "no data" to a neutral snapshot so the log row
- * is well-formed and the JSON column is valid.
+ * Deterministically merge incremental per-token recall observations into an
+ * existing `WordPerformance[]` array, keyed by exact `wordIndex` so repeated
+ * occurrences of the same word in a verse stay distinct.
  */
+export function mergeWordPerformance(
+  existing: WordPerformance[] | undefined,
+  observations: WordAttemptObservation[] | undefined,
+): WordPerformance[] {
+  const byIndex = new Map<number, WordPerformance>();
+  for (const item of existing ?? []) {
+    if (!item || typeof item.wordIndex !== 'number' || item.wordIndex < 0) continue;
+    byIndex.set(item.wordIndex, { ...item });
+  }
+
+  for (const obs of observations ?? []) {
+    if (!obs || typeof obs.wordIndex !== 'number' || obs.wordIndex < 0) continue;
+    const prev = byIndex.get(obs.wordIndex);
+    const prevCorrect = prev?.correctRecalls ?? 0;
+    const prevFailed = prev?.failedRecalls ?? 0;
+    const prevTotal = prevCorrect + prevFailed;
+    const nextCorrect = prevCorrect + (obs.recalled ? 1 : 0);
+    const nextFailed = prevFailed + (obs.recalled ? 0 : 1);
+    const nextTotal = nextCorrect + nextFailed;
+
+    const sampleMs =
+      typeof obs.recallTimeMs === 'number' && Number.isFinite(obs.recallTimeMs) && obs.recallTimeMs >= 0
+        ? obs.recallTimeMs
+        : prev?.avgRecallTimeMs ?? 0;
+    const avgRecallTimeMs =
+      prevTotal === 0
+        ? Math.round(sampleMs)
+        : Math.round(((prev?.avgRecallTimeMs ?? 0) * prevTotal + sampleMs) / nextTotal);
+
+    byIndex.set(obs.wordIndex, {
+      wordIndex: obs.wordIndex,
+      word: obs.word || prev?.word || '',
+      correctRecalls: nextCorrect,
+      failedRecalls: nextFailed,
+      avgRecallTimeMs,
+      totalAttempts: nextTotal,
+      errorCount: nextFailed,
+    });
+  }
+
+  return Array.from(byIndex.values()).sort((a, b) => a.wordIndex - b.wordIndex);
+}
+
 function toWordPerformanceSnapshot(
   w: WordPerformance,
 ): WordPerformanceSnapshot {
@@ -61,6 +116,26 @@ function toWordPerformanceSnapshot(
     suggestedWord: w.word,
     expectedWord: w.word,
   };
+}
+
+function deriveNextStatus(
+  previousStatus: MemorizationStatus | undefined,
+  rating: FsrsRating,
+  nextState: FsrsState,
+): MemorizationStatus {
+  // Honest lapse recovery: if a previously mastered verse fails recall (AGAIN),
+  // move it back to 'in-progress' so `listDueByUser` schedules gentle reactivation
+  // instead of hiding a forgotten verse forever.
+  if (rating === FsrsRatingValue.AGAIN) {
+    return 'in-progress';
+  }
+  if (
+    previousStatus === 'mastered' ||
+    (nextState.stability > 30 && nextState.repetitions >= 5)
+  ) {
+    return 'mastered';
+  }
+  return 'in-progress';
 }
 
 /**
@@ -78,6 +153,13 @@ export interface MemorizationRepoLike {
     userId: string,
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
   ): Promise<void>;
+  computeId?(
+    userId: string,
+    record: Pick<
+      MemorizationRecord,
+      'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
+    >,
+  ): string;
 }
 
 /** A no-op `IStorage` used only to satisfy the parent constructor. */
@@ -93,7 +175,32 @@ export const NoopStorage: IStorage = {
   async clear() {},
 };
 
+export interface RecordLearningAttemptParams {
+  bookId: string;
+  chapterNumber: number;
+  verseNumber: number;
+  endVerse?: number;
+  translationId: string;
+  bibleVerseReference: string;
+  bibleVerseText: string;
+  verseTexts?: string[];
+  rating: FsrsRating;
+  modality: LearningModality;
+  maskRatio?: number;
+  wordObservations?: WordAttemptObservation[];
+  durationMs?: number;
+  profileId?: string;
+  now?: Date | number;
+}
+
+export interface RecordLearningAttemptResult {
+  record: MemorizationRecord;
+  scheduledDays: number;
+  due: Date;
+}
+
 export class LocalMemorizationService extends MemorizationService {
+  private readonly localFsrsEngine: IFsrsEngine;
   private readonly repo: MemorizationRepoLike;
   private readonly userIdProvider: () => Promise<string | null>;
   private readonly myProfileId: string;
@@ -112,10 +219,8 @@ export class LocalMemorizationService extends MemorizationService {
       entry: Omit<ReviewLogEntry, 'id'>,
     ) => Promise<void> = getReviewLogBridge,
   ) {
-    // Parent wires a NoopStorage; it is never awaited in the overridden
-    // methods below, so the service is safe to construct anywhere. The
-    // fsrs engine is still passed through for `memorizeTarget` (new records).
     super(NoopStorage, fsrsEngine, profileId);
+    this.localFsrsEngine = fsrsEngine;
     this.repo = repoFactory();
     this.userIdProvider = userIdProvider;
     this.myProfileId = profileId;
@@ -130,6 +235,62 @@ export class LocalMemorizationService extends MemorizationService {
       );
     }
     return id;
+  }
+
+  private computeCanonicalId(
+    userId: string,
+    tuple: Pick<
+      MemorizationRecord,
+      'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
+    >,
+  ): string {
+    if (typeof this.repo.computeId === 'function') {
+      return this.repo.computeId(userId, tuple);
+    }
+    return recordUuid(userId, tuple);
+  }
+
+  /**
+   * Resolve an existing record by RFC-4122 UUID, legacy composite key
+   * (`book:chapter:verse:translation`), or exact tuple match.
+   */
+  private async resolveExistingByIdOrKey(
+    userId: string,
+    recordIdOrKey: string,
+  ): Promise<MemorizationRecord | null> {
+    const direct = await this.repo.getById(userId, recordIdOrKey);
+    if (direct) return direct;
+
+    // Parse legacy composite key `bookId:chapter:verse:translationId`
+    const parts = recordIdOrKey.split(':');
+    if (parts.length === 4) {
+      const [bookId, chapRaw, verseRaw, translationId] = parts;
+      const chapterNumber = Number(chapRaw);
+      const verseNumber = Number(verseRaw);
+      if (bookId && Number.isFinite(chapterNumber) && Number.isFinite(verseNumber) && translationId) {
+        const uuid = this.computeCanonicalId(userId, {
+          bookId,
+          chapterNumber,
+          verseNumber,
+          endVerse: undefined,
+          translationId,
+        });
+        const byUuid = await this.repo.getById(userId, uuid);
+        if (byUuid) return byUuid;
+
+        const all = await this.repo.listByUser(userId);
+        const byTuple = all.find(
+          (r) =>
+            r.bookId === bookId &&
+            r.chapterNumber === chapterNumber &&
+            r.verseNumber === verseNumber &&
+            r.translationId === translationId,
+        );
+        if (byTuple) return byTuple;
+      }
+    }
+
+    return null;
   }
 
   private toRepoRecord(record: MemorizationRecord) {
@@ -157,18 +318,6 @@ export class LocalMemorizationService extends MemorizationService {
     } as Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>;
   }
 
-  // ---- ReviewQueueSource surface ----
-
-  /**
-   * Normalize a record returned by the repository stub/implementation to
-   * the canonical `MemorizationRecord` shape. The repository contract
-   * (docs/10-data-model.md) requires `learnerProfileId` to be present on
-   * every record, but the read-only view + deterministic id can produce
-   * rows with the field missing (e.g. when the mapper's reconstruction
-   * hasn't round-tripped through a write yet). Filling it with the
-   * service's own profile id keeps the record shape stable for callers
-   * and matches what the write path (`saveMemorizedRecord`) stores.
-   */
   private normalizeRecord(record: MemorizationRecord): MemorizationRecord {
     if (
       record.learnerProfileId !== undefined &&
@@ -188,11 +337,10 @@ export class LocalMemorizationService extends MemorizationService {
   async getDueRecords(profileId?: string): Promise<MemorizationRecord[]> {
     void profileId;
     const userId = await this.userIdProvider();
-    if (!userId) return []; // offline + not signed in → nothing to review
+    if (!userId) return [];
     return this.normalizeRecords(await this.repo.listDueByUser(userId));
   }
 
-  /** All records for the current user (newest first), or [] when signed out. */
   async getAllMemorized(
     profileId?: string,
     expectedOwner?: string,
@@ -205,7 +353,6 @@ export class LocalMemorizationService extends MemorizationService {
     return this.normalizeRecords(await this.repo.listByUser(userId));
   }
 
-  /** All persisted review events for the current account, not NoopStorage. */
   override async getAllReviewLogs(
     profileId?: string,
   ): Promise<ReviewLogEntry[]> {
@@ -215,7 +362,6 @@ export class LocalMemorizationService extends MemorizationService {
     return getReviewLogRepository().listByUser(userId);
   }
 
-  /** Review logs for a record, read from the review_logs collection. */
   async getReviewLogsForRecord(
     recordId: string,
     profileId?: string,
@@ -232,13 +378,41 @@ export class LocalMemorizationService extends MemorizationService {
     verse: number,
     translationId: string,
     profileId?: string,
+    endVerse?: number,
   ): Promise<MemorizationRecord | null> {
     void profileId;
     const userId = await this.userIdProvider();
     if (!userId) return null;
-    const recordId = `${bookId}:${chapter}:${verse}:${translationId}`;
-    const found = await this.repo.getById(userId, recordId);
-    return found ? this.normalizeRecord(found) : null;
+
+    const normalizedEnd = endVerse && endVerse > verse ? endVerse : undefined;
+
+    // 1. Canonical RFC-4122 UUID lookup (matches MockMemorizationRepository.upsert)
+    const canonicalId = this.computeCanonicalId(userId, {
+      bookId,
+      chapterNumber: chapter,
+      verseNumber: verse,
+      endVerse: normalizedEnd,
+      translationId,
+    });
+    const byCanonical = await this.repo.getById(userId, canonicalId);
+    if (byCanonical) return this.normalizeRecord(byCanonical);
+
+    // 2. Legacy composite string lookup (for in-memory test stubs)
+    const legacyId = `${bookId}:${chapter}:${verse}:${translationId}`;
+    const byLegacy = await this.repo.getById(userId, legacyId);
+    if (byLegacy) return this.normalizeRecord(byLegacy);
+
+    // 3. Fallback tuple scan (handles single-verse vs passage endVerse variations)
+    const all = await this.repo.listByUser(userId);
+    const match = all.find(
+      (r) =>
+        r.bookId === bookId &&
+        r.chapterNumber === chapter &&
+        r.verseNumber === verse &&
+        (normalizedEnd === undefined || r.endVerse === normalizedEnd) &&
+        r.translationId === translationId,
+    );
+    return match ? this.normalizeRecord(match) : null;
   }
 
   // ---- Persistence (single write path) ----
@@ -248,29 +422,21 @@ export class LocalMemorizationService extends MemorizationService {
     profileId?: string,
     expectedOwner?: string,
   ): Promise<void> {
-    void profileId;
     const userId = await this.ownerOrThrow();
     if (expectedOwner && userId !== expectedOwner)
       throw new Error('Backup account changed');
+    const canonicalId = this.computeCanonicalId(userId, record);
     const full: MemorizationRecord = {
-      id: recordUuidOf(record),
+      id: canonicalId,
       ...record,
       learnerProfileId: profileId ?? this.myProfileId,
     };
     await this.repo.upsert(userId, this.toRepoRecord(full));
   }
 
-  /**
-   * Toggle a record's favorite flag without touching its FSRS state.
-   * Used by the VerseActionBar "Favori" button (F-002-F) and any other
-   * UI that needs to flip the flag. Offline-safe: no user session → no-op.
-   *
-   * Emits `FAVORITE_TOGGLED` on the shared eventBus so other screens can
-   * react (e.g. the collections filter, dashboard counters).
-   */
   async toggleFavorite(recordId: string, favorite: boolean): Promise<boolean> {
     const userId = await this.ownerOrThrow();
-    const existing = await this.repo.getById(userId, recordId);
+    const existing = await this.resolveExistingByIdOrKey(userId, recordId);
     if (!existing) return false;
 
     existing.favorite = favorite;
@@ -281,7 +447,7 @@ export class LocalMemorizationService extends MemorizationService {
         id: crypto.randomUUID(),
         type: DomainEventTypes.FAVORITE_TOGGLED,
         timestamp: Date.now(),
-        payload: { recordId, favorite },
+        payload: { recordId: existing.id, favorite },
       });
     });
 
@@ -299,57 +465,202 @@ export class LocalMemorizationService extends MemorizationService {
     predictedInterval?: number,
     actualInterval?: number | null,
     profileId?: string,
+    now?: Date | number,
   ): Promise<boolean> {
+    void profileId;
+    const nowMs = resolveFsrsClock(now).getTime();
     const userId = await this.ownerOrThrow();
-    const existing = await this.repo.getById(userId, recordId);
+    const existing = await this.resolveExistingByIdOrKey(userId, recordId);
     if (!existing) return false;
 
-    // Mirror the domain service's record mutation, then write the single row.
-    existing.fsrsState = newFsrsState;
+    const priorStability = stabilityBefore ?? existing.fsrsState?.stability ?? 0;
+    const priorDifficulty = difficultyBefore ?? existing.fsrsState?.difficulty ?? 0;
+    const computedActualInterval =
+      actualInterval ??
+      (existing.lastReviewedAt != null
+        ? Math.max(0, Math.round((nowMs - existing.lastReviewedAt) / MS_PER_DAY))
+        : existing.fsrsState?.lastInterval ?? null);
+    const computedPredictedInterval =
+      predictedInterval ??
+      Math.max(0, Math.round((newNextReviewAt - nowMs) / MS_PER_DAY));
+
+    existing.fsrsState = {
+      ...newFsrsState,
+      lastReviewedAt: nowMs,
+      dueAt: newNextReviewAt,
+    };
     existing.nextReviewAt = newNextReviewAt;
-    existing.lastReviewedAt = Date.now();
+    existing.lastReviewedAt = nowMs;
     existing.reviewCount = (existing.reviewCount || 0) + 1;
-    if (wordPerformance) existing.wordPerformance = wordPerformance;
+    existing.status = deriveNextStatus(existing.status, rating, existing.fsrsState);
+    if (wordPerformance && wordPerformance.length > 0) {
+      existing.wordPerformance = wordPerformance;
+    }
 
     await this.repo.upsert(userId, this.toRepoRecord(existing));
 
-    const logEntry: Omit<ReviewLogEntry, 'id'> = {
-      memorizationRecordId: recordId,
-      answeredAt: Date.now(),
-      rating: fsrsRatingToString(rating),
-      actualInterval:
-        actualInterval ?? existing.fsrsState?.lastInterval ?? null,
-      predictedInterval: predictedInterval ?? 0,
-      stabilityBefore: stabilityBefore ?? 0,
-      stabilityAfter: newFsrsState.stability,
-      difficultyBefore: difficultyBefore ?? 0,
-      difficultyAfter: newFsrsState.difficulty,
-      wordPerformance: (wordPerformance ?? []).map(toWordPerformanceSnapshot),
-    };
-    // Persist the review log through the review-log repository.
-    await this.reviewLogWriter(userId, logEntry);
+    const persistedId = existing.id || recordId;
+    const snapshots = (wordPerformance ?? existing.wordPerformance ?? []).map(
+      toWordPerformanceSnapshot,
+    );
 
-    // Preserve the domain events the MMKV service used to emit so downstream
-    // telemetry is unchanged.
-    emitReviewEvents(recordId, rating, newFsrsState, logEntry);
+    const logEntry: Omit<ReviewLogEntry, 'id'> = {
+      memorizationRecordId: persistedId,
+      answeredAt: nowMs,
+      rating: fsrsRatingToString(rating),
+      actualInterval: computedActualInterval,
+      predictedInterval: computedPredictedInterval,
+      stabilityBefore: priorStability,
+      stabilityAfter: newFsrsState.stability,
+      difficultyBefore: priorDifficulty,
+      difficultyAfter: newFsrsState.difficulty,
+      wordPerformance: snapshots,
+    };
+
+    await this.reviewLogWriter(userId, logEntry);
+    emitReviewEvents(persistedId, rating, existing.fsrsState, logEntry, 0);
 
     return true;
+  }
+
+  /**
+   * Unified deterministic FSRS-5 + word-occurrence write path across EVERY learning mode
+   * (`discover`, `cloze`, `flashcard`, `write`, `review`).
+   *
+   * Creates or updates the record idempotently, reconciles modality-specific pacing
+   * (so same-day passive reading cannot mechanically inflate long-term intervals while
+   * lapses always reactivate immediately), merges per-occurrence `wordPerformance`,
+   * writes an immutable `ReviewLogEntry`, and emits `REVIEW_COMPLETED`.
+   */
+  async recordLearningAttempt(
+    params: RecordLearningAttemptParams,
+  ): Promise<RecordLearningAttemptResult> {
+    const nowDate = resolveFsrsClock(params.now);
+    const nowMs = nowDate.getTime();
+    const userId = await this.ownerOrThrow();
+    const normalizedEnd =
+      params.endVerse && params.endVerse > params.verseNumber
+        ? params.endVerse
+        : undefined;
+
+    const existing = await this.getMemorizedRecord(
+      params.bookId,
+      params.chapterNumber,
+      params.verseNumber,
+      params.translationId,
+      params.profileId,
+      normalizedEnd,
+    );
+
+    const priorState: FsrsState = existing?.fsrsState
+      ? existing.fsrsState
+      : await this.localFsrsEngine.newState(0, nowDate);
+
+    const stabilityBefore = priorState.stability ?? 0;
+    const difficultyBefore = priorState.difficulty ?? 0;
+    const actualInterval =
+      existing?.lastReviewedAt != null
+        ? Math.max(0, Math.round((nowMs - existing.lastReviewedAt) / MS_PER_DAY))
+        : null;
+
+    const rawReview = await this.localFsrsEngine.review(priorState, params.rating, nowDate);
+    const reconciled = reconcileModalityReview({
+      previousState: priorState,
+      rawReview,
+      modality: params.modality,
+      rating: params.rating,
+      maskRatio: params.maskRatio,
+      now: nowDate,
+    });
+
+    const dueMs = reconciled.due.getTime();
+    const mergedWords = mergeWordPerformance(
+      existing?.wordPerformance,
+      params.wordObservations,
+    );
+    const addedMinutes =
+      typeof params.durationMs === 'number' && params.durationMs > 0
+        ? Number((params.durationMs / 60_000).toFixed(2))
+        : 0.25;
+
+    const nextState: FsrsState = {
+      ...reconciled.state,
+      lastReviewedAt: nowMs,
+      dueAt: dueMs,
+    };
+    const nextStatus = deriveNextStatus(existing?.status, params.rating, nextState);
+    const canonicalId = this.computeCanonicalId(userId, {
+      bookId: params.bookId,
+      chapterNumber: params.chapterNumber,
+      verseNumber: params.verseNumber,
+      endVerse: normalizedEnd,
+      translationId: params.translationId,
+    });
+
+    const updatedRecord: MemorizationRecord = {
+      id: existing?.id ?? canonicalId,
+      learnerProfileId: params.profileId ?? existing?.learnerProfileId ?? this.myProfileId,
+      bookId: params.bookId,
+      chapterNumber: params.chapterNumber,
+      verseNumber: params.verseNumber,
+      endVerse: normalizedEnd,
+      translationId: params.translationId,
+      bibleVerseReference: params.bibleVerseReference || existing?.bibleVerseReference || '',
+      bibleVerseText: params.bibleVerseText || existing?.bibleVerseText || '',
+      verseTexts: params.verseTexts ?? existing?.verseTexts,
+      status: nextStatus,
+      fsrsState: nextState,
+      favorite: existing?.favorite ?? false,
+      tags: existing?.tags ?? [],
+      createdAt: existing?.createdAt ?? nowMs,
+      lastReviewedAt: nowMs,
+      nextReviewAt: dueMs,
+      reviewCount: (existing?.reviewCount ?? 0) + 1,
+      totalReviewMinutes: Number(((existing?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2)),
+      wordPerformance: mergedWords,
+      targetId: existing?.targetId ?? canonicalId,
+      targetType: normalizedEnd ? 'passage' : 'single-verse',
+    };
+
+    await this.repo.upsert(userId, this.toRepoRecord(updatedRecord));
+
+    // Re-read canonical stored id if the repository mutated it
+    const stored =
+      (await this.repo.getById(userId, canonicalId)) ?? updatedRecord;
+    const finalRecord = this.normalizeRecord(stored);
+
+    const logEntry: Omit<ReviewLogEntry, 'id'> = {
+      memorizationRecordId: finalRecord.id,
+      answeredAt: nowMs,
+      rating: fsrsRatingToString(params.rating),
+      actualInterval,
+      predictedInterval: reconciled.scheduledDays,
+      stabilityBefore,
+      stabilityAfter: nextState.stability,
+      difficultyBefore,
+      difficultyAfter: nextState.difficulty,
+      wordPerformance: mergedWords.map(toWordPerformanceSnapshot),
+    };
+
+    await this.reviewLogWriter(userId, logEntry);
+    emitReviewEvents(
+      finalRecord.id,
+      params.rating,
+      nextState,
+      logEntry,
+      params.durationMs ?? 0,
+    );
+
+    return {
+      record: finalRecord,
+      scheduledDays: reconciled.scheduledDays,
+      due: reconciled.due,
+    };
   }
 }
 
 // ---- Helpers ----
 
-/** Deterministic record id used to look up the row by composite key. */
-function recordUuidOf(
-  record: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>,
-): string {
-  return `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
-}
-
-/**
- * Write a review log entry through the review-log repository.
- * Kept as a small bridge so the class stays focused on records.
- */
 async function getReviewLogBridge(
   userId: string,
   entry: Omit<ReviewLogEntry, 'id'>,
@@ -358,12 +669,12 @@ async function getReviewLogBridge(
   await getReviewLogRepository().append(userId, full);
 }
 
-/** Emit the same domain events the MMKV service emitted. */
 function emitReviewEvents(
   recordId: string,
   rating: FsrsRating,
   newFsrsState: FsrsState,
   logEntry: Omit<ReviewLogEntry, 'id'>,
+  timeSpentMs: number,
 ): void {
   queueMicrotask(() => {
     const payload = {
@@ -385,7 +696,7 @@ function emitReviewEvents(
       id: crypto.randomUUID(),
       type: DomainEventTypes.REVIEW_COMPLETED,
       timestamp: Date.now(),
-      payload: { ...payload, timeSpentMs: 0 },
+      payload: { ...payload, timeSpentMs },
     });
   });
 }

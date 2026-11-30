@@ -6,10 +6,24 @@ import { getFsrsEngine } from '@/services/fsrs-factory';
 import type { MemorizationSessionEngine } from '@/domains/memorization/session-engine';
 import type { WrittenRecallResult } from '@/domains/memorization/comparison-engine';
 import { getMemorizationService } from '@/services/memorization-service-factory';
+import {
+  mergeWordPerformance,
+  type WordAttemptObservation,
+} from '@/services/local-memorization-service';
+import { notifyPracticeCompleted } from '@/services/notification-service';
+import { streakService } from '@/services/streak-service';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useSettingsStore } from '@/store/settings-store';
-import type { MemorizationRecord } from '@/domains/memorization/entities';
-import type { Rating as FsrsRating } from '@/domains/fsrs';
+import {
+  fsrsRatingToString,
+  type MemorizationRecord,
+  type ReviewLogEntry,
+} from '@/domains/memorization/entities';
+import {
+  reconcileModalityReview,
+  type LearningModality,
+  type Rating as FsrsRating,
+} from '@/domains/fsrs';
 import {
   createWorkspaceEngine,
   compareWrittenRecall,
@@ -35,11 +49,20 @@ export interface WorkspaceRecordView {
   record: MemorizationRecord | null;
   loadError: string | null;
 }
+
+export interface WorkspaceRateContext {
+  modality?: LearningModality;
+  maskRatio?: number;
+  wordObservations?: WordAttemptObservation[];
+  durationMs?: number;
+}
+
 interface Entry extends PracticeVerse {
   engine: MemorizationSessionEngine;
   record: MemorizationRecord | null;
   logs: number;
 }
+
 export interface MemorizationWorkspaceApi {
   coords: WorkspaceCoords | null;
   verses: PracticeVerse[];
@@ -57,7 +80,7 @@ export interface MemorizationWorkspaceApi {
   revealed: number;
   revealAll: () => void;
   resetReveal: () => void;
-  rate: (rating: FsrsRating) => Promise<void>;
+  rate: (rating: FsrsRating, context?: WorkspaceRateContext) => Promise<void>;
   compareWriting: (written: string) => WrittenRecallResult | null;
   strategy: string;
   reviewLogCount: number;
@@ -107,8 +130,6 @@ export function useMemorizationWorkspace(
       setStatusMessage('Invalid passage');
       return;
     }
-    // A stalled asset/storage read must never leave an endless skeleton.
-    // Mark this attempt obsolete so its eventual result cannot replace a retry.
     const timeout = setTimeout(() => {
       cancelled = true;
       generation.current++;
@@ -200,10 +221,8 @@ export function useMemorizationWorkspace(
   const active = entries[activeVerseIndex];
   const verseText = active?.text ?? '';
   const record = active?.record ?? null;
-  const bookName = bibleBookName(
-    coords.bookId,
-    i18n.resolvedLanguage || i18n.language,
-  );
+  const resolvedLang = i18n?.resolvedLanguage || i18n?.language || 'fr';
+  const bookName = bibleBookName(coords.bookId, resolvedLang);
   const numbers = entries.map((entry) => entry.number);
   const contiguous = numbers.every(
     (number, index) => index === 0 || number === numbers[index - 1] + 1,
@@ -222,29 +241,106 @@ export function useMemorizationWorkspace(
     () => verseText.split(/\s+/).filter(Boolean),
     [verseText],
   );
+
   const rate = useCallback(
-    async (rating: FsrsRating) => {
+    async (rating: FsrsRating, context?: WorkspaceRateContext) => {
       if (!active || saving.current) throw new Error('Practice is not ready');
       saving.current = true;
       const currentGeneration = generation.current;
       try {
+        const nowMs = Date.now();
+        const priorState = active.record?.fsrsState ?? null;
         // Retry a failed save without applying FSRS twice to the same answer.
         let result = pending.current.get(active.number);
         if (!result) {
           const computed = await active.engine.rateCurrentVerse(rating);
           if (!computed) throw new Error('No rating produced');
+
+          // Reconcile modality-specific FSRS pacing when full FSRS state is present
+          let nextFsrsState = computed.fsrsState;
+          let nextReviewAt = computed.nextReviewAt ?? nowMs + 86_400_000;
+          if (
+            context?.modality &&
+            computed.fsrsState &&
+            typeof computed.fsrsState.stability === 'number' &&
+            computed.nextReviewAt != null
+          ) {
+            const reconciled = reconcileModalityReview({
+              previousState: priorState,
+              rawReview: {
+                state: computed.fsrsState,
+                due: new Date(computed.nextReviewAt),
+                stability: computed.fsrsState.stability,
+                scheduledDays: computed.fsrsState.nextInterval ?? 0,
+                recurring: true,
+              },
+              modality: context.modality,
+              rating,
+              maskRatio: context.maskRatio,
+              now: nowMs,
+            });
+            nextFsrsState = reconciled.state;
+            nextReviewAt = reconciled.due.getTime();
+          }
+
+          const mergedWords = mergeWordPerformance(
+            active.record?.wordPerformance ?? computed.wordPerformance,
+            context?.wordObservations,
+          );
+          const addedMinutes =
+            context?.durationMs && context.durationMs > 0
+              ? Number((context.durationMs / 60_000).toFixed(2))
+              : 0.25;
+
           result = {
             ...computed,
+            bibleVerseReference:
+              active.record?.bibleVerseReference && active.record.bibleVerseReference.includes(':')
+                ? active.record.bibleVerseReference
+                : referenceLabel,
+            fsrsState: nextFsrsState,
+            nextReviewAt,
+            lastReviewedAt: nowMs,
+            wordPerformance: mergedWords,
+            totalReviewMinutes: Number(
+              ((active.record?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
+            ),
             favorite: active.record?.favorite ?? false,
             tags: active.record?.tags ?? [],
             createdAt: active.record?.createdAt ?? computed.createdAt,
           };
           pending.current.set(active.number, result);
         }
-        await getMemorizationService(profileId).saveMemorizedRecord(
-          result,
-          profileId,
-        );
+
+        const service = getMemorizationService(profileId);
+        await service.saveMemorizedRecord(result, profileId);
+
+        // Best-effort review log + streak + intelligent notification refresh
+        // (keeps mock test doubles that only stub `saveMemorizedRecord` unaffected).
+        if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
+          const logEntry: Omit<ReviewLogEntry, 'id'> = {
+            memorizationRecordId: active.record?.id ?? result.id,
+            answeredAt: nowMs,
+            rating: fsrsRatingToString(rating),
+            actualInterval:
+              active.record?.lastReviewedAt != null
+                ? Math.max(0, Math.round((nowMs - active.record.lastReviewedAt) / 86_400_000))
+                : null,
+            predictedInterval: Math.max(
+              0,
+              Math.round(((result.nextReviewAt ?? nowMs) - nowMs) / 86_400_000),
+            ),
+            stabilityBefore: priorState?.stability ?? 0,
+            stabilityAfter: result.fsrsState?.stability ?? 0,
+            difficultyBefore: priorState?.difficulty ?? 0,
+            difficultyAfter: result.fsrsState?.difficulty ?? 0,
+            wordPerformance: [],
+          };
+          void service.saveReviewLog(logEntry).catch(() => {});
+          void streakService.incrementStreak().catch(() => {});
+          notifyPracticeCompleted(resolvedLang);
+        }
+
         if (currentGeneration !== generation.current) return;
         pending.current.delete(active.number);
         const saved = result;
@@ -259,8 +355,9 @@ export function useMemorizationWorkspace(
         saving.current = false;
       }
     },
-    [active, profileId],
+    [active, profileId, referenceLabel, resolvedLang],
   );
+
   return {
     coords,
     verses,

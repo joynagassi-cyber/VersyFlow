@@ -79,6 +79,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
   private completedCount: number = 0;
   private passageParams: PassageTargetParams | null = null;
   private records: MemorizationRecord[] = [];
+  private ratedVerseIndices: Set<number> = new Set();
   private abandoned: boolean = false;
   private startedAt: number = 0;
 
@@ -115,8 +116,9 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
     this.currentIndex = 0;
     this.phase = 'preview';
     this.completedCount = 0;
+    this.ratedVerseIndices.clear();
     this.startedAt = Date.now();
-    this.records = options?.initialRecords ?? [];
+    this.records = options?.initialRecords ? [...options.initialRecords] : [];
     this.abandoned = false;
     this.passageParams = { bookId, chapter, verseStart, verseEnd, translationId, learnerProfileId };
 
@@ -153,71 +155,92 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
 
   // ---- rating / scoring ----
 
-  async rateCurrentVerse(rating: Rating): Promise<MemorizationRecord | null> {
+  async rateCurrentVerse(rating: Rating, now?: Date | number): Promise<MemorizationRecord | null> {
     if (this.verses.length === 0 || this.phase === 'idle' || this.abandoned) return null;
     if (!this.passageParams) return null;
+
+    const nowMs =
+      now instanceof Date
+        ? now.getTime()
+        : typeof now === 'number' && Number.isFinite(now)
+          ? now
+          : Date.now();
 
     const verse = this.verses[this.currentIndex];
     const recordKey = `${verse.bookId}:${verse.chapter}:${verse.verse}:${verse.translationId}`;
 
-    // Load existing state if present, else new
-    const existingRecord = this.records.find(r => r.id === recordKey);
-    let priorState: FsrsState;
-    if (existingRecord) {
-      priorState = existingRecord.fsrsState;
-    } else {
-      priorState = await this.fsrsEngine.newState(0);
-    }
+    // Match existing record either by session key or by canonical verse tuple
+    const existingIndex = this.records.findIndex(
+      (r) =>
+        r.id === recordKey ||
+        (r.bookId === verse.bookId &&
+          r.chapterNumber === verse.chapter &&
+          r.verseNumber === verse.verse &&
+          r.translationId === verse.translationId),
+    );
+    const existingRecord = existingIndex >= 0 ? this.records[existingIndex] : undefined;
 
-    const review = await this.fsrsEngine.review(priorState, rating);
+    const priorState: FsrsState = existingRecord
+      ? existingRecord.fsrsState
+      : await this.fsrsEngine.newState(0, nowMs);
 
-    // Derive the memorization status from the resulting FSRS state:
-    // a card the scheduler already considers mastered stays 'mastered';
-    // any newly rated card is 'in-progress' until it reaches the mastery
-    // threshold (stability > 30 + 5 reps + recall > 0.9).
+    const review = await this.fsrsEngine.review(priorState, rating, nowMs);
+
     const provisionalRecord: MemorizationRecord = {
-      id: recordKey,
+      id: existingRecord?.id ?? recordKey,
       learnerProfileId: this.passageParams.learnerProfileId,
       bookId: verse.bookId,
       chapterNumber: verse.chapter,
       verseNumber: verse.verse,
       endVerse: this.passageParams.verseEnd,
       translationId: verse.translationId,
-      bibleVerseReference: this.buildReference(verse),
+      bibleVerseReference: existingRecord?.bibleVerseReference || this.buildReference(verse),
       bibleVerseText: verse.text,
       verseTexts: this.verses.map(v => v.text),
       status: existingRecord?.status ?? 'new',
       fsrsState: review.state,
-      favorite: false,
-      tags: [],
-      createdAt: Date.now(),
-      lastReviewedAt: Date.now(),
+      favorite: existingRecord?.favorite ?? false,
+      tags: existingRecord?.tags ?? [],
+      createdAt: existingRecord?.createdAt ?? nowMs,
+      lastReviewedAt: nowMs,
       nextReviewAt: review.due.getTime(),
-      reviewCount: existingRecord ? (existingRecord.reviewCount + 1) : 1,
-      totalReviewMinutes: 0,
-      wordPerformance: [],
-      targetId: recordKey,
-      targetType: 'passage',
+      reviewCount: existingRecord ? existingRecord.reviewCount + 1 : 1,
+      totalReviewMinutes: existingRecord?.totalReviewMinutes ?? 0,
+      wordPerformance: existingRecord?.wordPerformance ?? [],
+      targetId: existingRecord?.targetId ?? recordKey,
+      targetType: this.verses.length > 1 ? 'passage' : (existingRecord?.targetType ?? 'single-verse'),
     };
 
-    const status: MemorizationStatus = provisionalRecord.status === 'mastered'
-      ? 'mastered'
-      : (this.shouldPromote(provisionalRecord) ? 'mastered' : 'in-progress');
+    let status: MemorizationStatus;
+    if (rating === Rating.AGAIN) {
+      status = 'in-progress';
+    } else if (provisionalRecord.status === 'mastered' || this.shouldPromote(provisionalRecord)) {
+      status = 'mastered';
+    } else {
+      status = 'in-progress';
+    }
     const newRecord: MemorizationRecord = { ...provisionalRecord, status };
 
-    this.records.push(newRecord);
-    this.completedCount++;
+    // Upsert deterministically so re-rating a verse never duplicates records
+    if (existingIndex >= 0) {
+      this.records[existingIndex] = newRecord;
+    } else {
+      this.records.push(newRecord);
+    }
+
+    this.ratedVerseIndices.add(this.currentIndex);
+    this.completedCount = this.ratedVerseIndices.size;
     this.phase = 'rated';
 
     // Telemetry: this segment (single verse) of the passage is complete.
     eventBus.emit({
       id: crypto.randomUUID(),
       type: DomainEventTypes.SEGMENT_COMPLETED,
-      timestamp: Date.now(),
+      timestamp: nowMs,
       payload: {
         targetId: recordKey,
         verseNumber: verse.verse,
-        segmentIndex: this.completedCount - 1,
+        segmentIndex: this.currentIndex,
         totalSegments: this.verses.length,
         wordsRevealed: verse.text.split(/\s+/).filter(Boolean).length,
         totalWords: verse.text.split(/\s+/).filter(Boolean).length,
@@ -291,6 +314,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
     this.phase = 'idle';
     this.records = [];
     this.completedCount = 0;
+    this.ratedVerseIndices.clear();
   }
 
   // ---- helpers ----
@@ -506,7 +530,7 @@ export class SessionEngine {
     let nextEnd = -1;
     for (const end of sentenceEnds) {
       const wordsUpToEnd = this.getWordsUpToPosition(end);
-      if (wordsUpToEnd.every(wIndex => !this.state.revealedWordIndices.has(wIndex))) {
+      if (wordsUpToEnd.some(wIndex => !this.state.revealedWordIndices.has(wIndex))) {
         nextEnd = end;
         break;
       }
@@ -521,39 +545,49 @@ export class SessionEngine {
         }
       }
     } else {
-      this.revealNextWord();
+      // Reveal remaining words of the trailing clause if no sentence punctuation remains
+      let revealedAny = false;
+      for (let idx = 0; idx < this.state.totalWords; idx++) {
+        if (!this.state.revealedWordIndices.has(idx)) {
+          this.state.revealedWordIndices.add(idx);
+          this.state.wordsRevealed++;
+          revealedAny = true;
+        }
+      }
+      if (!revealedAny) {
+        this.revealNextWord();
+      }
     }
   }
 
+  /**
+   * Collect sequential token indices (0..N-1) whose start character precedes or
+   * touches `pos`. Preserves exact occurrence indices for repeated words instead of
+   * collapsing onto `findIndex` (first occurrence).
+   */
   private getWordsUpToPosition(pos: number): number[] {
-    const words: number[] = [];
-    let wordStart = 0;
-    let charPos = 0;
+    const indices: number[] = [];
+    const text = this.state.verseText;
+    let i = 0;
+    let tokenIndex = 0;
 
-    for (let i = 0; i < this.state.verseText.length && charPos <= pos; i++) {
-      const char = this.state.verseText[i];
-      if (char === ' ') {
-        if (i > wordStart && i <= pos + 1) {
-          const wordText = this.state.verseText.slice(wordStart, i);
-          const wordIndex = this.state.words.findIndex(w => w === wordText && w.length > 0);
-          if (wordIndex !== -1 && !words.includes(wordIndex)) {
-            words.push(wordIndex);
-          }
-        }
-        wordStart = i + 1;
+    while (i < text.length) {
+      while (i < text.length && /\s/.test(text[i])) {
+        i++;
       }
-      charPos++;
+      if (i >= text.length) break;
+      const start = i;
+      while (i < text.length && !/\s/.test(text[i])) {
+        i++;
+      }
+      if (start <= pos && tokenIndex < this.state.words.length) {
+        indices.push(tokenIndex);
+      }
+      tokenIndex++;
+      if (start > pos) break;
     }
 
-    if (wordStart < this.state.verseText.length && charPos <= pos) {
-      const wordText = this.state.verseText.slice(wordStart);
-      const wordIndex = this.state.words.findIndex(w => w === wordText && w.length > 0);
-      if (wordIndex !== -1 && !words.includes(wordIndex)) {
-        words.push(wordIndex);
-      }
-    }
-
-    return words;
+    return indices;
   }
 
   /**
@@ -656,18 +690,69 @@ export class SessionEngine {
   }
 
   /**
-   * Record word failures based on verification result
+   * Record word failures based on verification result, matching normalized tokens
+   * occurrence-by-occurrence so punctuated words ("Parole,") and 2nd/3rd repeated
+   * occurrences record their exact `wordIndex` instead of collapsing onto index 0.
    */
   recordWordFailures(verification: VerificationResult, now: number): void {
+    const comparison = new ComparisonEngine();
+
+    // When compare() captured the user's answer, use LCS occurrence alignment so
+    // omitted/substituted words never shift subsequent occurrences out of phase.
+    if (typeof verification.userInput === 'string') {
+      const diag = comparison.evaluateWordOccurrences(
+        this.state.verseText,
+        verification.userInput,
+      );
+      for (const outcome of diag.outcomes) {
+        if (!outcome.matched) {
+          this.wordFailureTracker?.recordFailure(
+            outcome.normalizedWord || outcome.surfaceWord,
+            outcome.wordIndex,
+            now,
+          );
+        }
+      }
+      return;
+    }
+
+    const normalizedVerseTokens = this.state.words.map((surface) =>
+      comparison.tokenize(comparison.normalize(surface)),
+    );
+    const claimedSurfaceIndices = new Set<number>();
+
+    const claimNextOccurrenceIndex = (rawWord: string): number => {
+      const targetNorm = comparison.normalize(rawWord);
+      if (!targetNorm) return -1;
+      for (let idx = 0; idx < normalizedVerseTokens.length; idx++) {
+        if (claimedSurfaceIndices.has(idx)) continue;
+        const subTokens = normalizedVerseTokens[idx];
+        if (
+          subTokens.includes(targetNorm) ||
+          subTokens.join(' ') === targetNorm ||
+          this.state.words[idx]?.toLowerCase() === rawWord.toLowerCase()
+        ) {
+          claimedSurfaceIndices.add(idx);
+          return idx;
+        }
+      }
+      return -1;
+    };
+
+    // Reserve correctly recalled words first so a missed later occurrence never blames index 0
+    for (const correct of verification.correctWords ?? []) {
+      claimNextOccurrenceIndex(correct);
+    }
+
     for (const word of verification.missingWords) {
-      const wordIndex = this.state.words.findIndex(w => w.toLowerCase() === word.toLowerCase());
+      const wordIndex = claimNextOccurrenceIndex(word);
       if (wordIndex !== -1) {
         this.wordFailureTracker?.recordFailure(word, wordIndex, now);
       }
     }
 
     for (const sub of verification.substitutedWords) {
-      const wordIndex = this.state.words.findIndex(w => w.toLowerCase() === sub.expected.toLowerCase());
+      const wordIndex = claimNextOccurrenceIndex(sub.expected);
       if (wordIndex !== -1) {
         this.wordFailureTracker?.recordFailure(sub.expected, wordIndex, now);
       }

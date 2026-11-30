@@ -1,12 +1,14 @@
 import { goBackSafely } from '@/lib/navigation';
 /**
  * Memorization Session Screen
- * Drives a MemorizationSessionEngine from URL params (passage or single
- * verse via `reference`). Tailwind + i18n + Lucide + Shadcn Button.
+ * Drives a MemorizationSessionEngine from URL params with full deterministic
+ * FSRS-5 state hydration (`initialRecords`), `ReviewLogEntry` persistence,
+ * live interval hints, and adaptive notification sync.
  */
 
-import { useState, useEffect, useCallback } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';import { useTranslation } from 'react-i18next';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
   Cancel01Icon as X,
@@ -20,21 +22,34 @@ import { bibleBookName } from '@/lib/bible-book-name';
 import { cn } from '@/lib/utils';
 import { resolveBibleTextSource } from '@/services/bible-text-service';
 import { getFsrsEngine } from '@/services/fsrs-factory';
-import { createLocalBibleRepository, createWorkspaceEngine, Rating, type MemorizationSessionEngine } from '@/services/memorization-session-service';
+import {
+  createLocalBibleRepository,
+  createWorkspaceEngine,
+  Rating,
+  type MemorizationSessionEngine,
+} from '@/services/memorization-session-service';
 import { resolveBookIdFromText as resolveBookId } from '@/services/memorization-session-service';
+import { getMemorizationService } from '@/services/memorization-service-factory';
+import { notifyPracticeCompleted } from '@/services/notification-service';
+import { streakService } from '@/services/streak-service';
+import { buildRatingPreviews } from '@/domains/fsrs';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useSettingsStore } from '@/store/settings-store';
-import { getMemorizationRepository, getSyncUserIdProvider } from '@/infrastructure/repository/mode-repositories';
-import type { MemorizationRecord } from '@/domains/memorization/entities';
+import {
+  getMemorizationRepository,
+  getSyncUserIdProvider,
+} from '@/infrastructure/repository/mode-repositories';
+import {
+  fsrsRatingToString,
+  type MemorizationRecord,
+  type ReviewLogEntry,
+} from '@/domains/memorization/entities';
 import { eventBus, DomainEventTypes } from '@/services/events-service';
-
 import { MemorizationSessionSkeleton } from '@/components/ui/ScreenSkeletons';
 
-/** Resolve the authenticated user id (or null when not signed in). */
 const resolveUserId = async (): Promise<string | null> =>
   getSyncUserIdProvider().resolveUserId();
 
-/** Parse a "Jean 3:16" / "Psalm 23" style reference into coordinates */
 function parseReference(reference: string) {
   const match = reference.match(/^(.+?)\s*(\d+)(?::(\d+)(?:-(\d+))?)?$/i);
   if (!match) return null;
@@ -50,8 +65,9 @@ export default function MemorizationSession() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { t, i18n } = useTranslation();
-  // `?strategy=` vient de l'atelier de mémoire (`/memory/start`) : on l'accepte
-  // ici pour que le choix d'exercice arrive jusqu'à la session, sans URL morte.
+  const tRef = useRef(t);
+  tRef.current = t;
+  const lang = i18n.resolvedLanguage || i18n.language;
   const strategyParam = params.get('strategy');
   const { activeProfile } = useActiveProfile();
 
@@ -64,6 +80,7 @@ export default function MemorizationSession() {
   const [complete, setComplete] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [rated, setRated] = useState(false);
+  const [lastScheduledDays, setLastScheduledDays] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState(false);
 
@@ -72,16 +89,11 @@ export default function MemorizationSession() {
   const verseStartParam = parseInt(params.get('verseStart') ?? params.get('verse') ?? '0', 10);
   const verseEndParam = parseInt(params.get('verseEnd') ?? '0', 10);
   const refParam = params.get('reference') ?? '';
-  // Translation: URL param wins; otherwise the user's persisted preference;
-  // otherwise the registry default ('lsg'). No hardcoded default here.
   const translationId =
     params.get('translationId') ??
     (useSettingsStore.getState().bibleTranslation || 'lsg');
-  // Prefer the active learner profile; fall back to URL param or 'default'.
   const learnerProfileId = params.get('learnerProfileId') || activeProfile?.id || 'default';
 
-  // Coordinates resolved up-front for the abandon-callback payload (outside
-  // the effect scope). Mirrors the resolution logic below.
   const initParsed = refParam && !bookIdParam ? parseReference(refParam) : null;
   const bookId = bookIdParam || initParsed?.bookId || '';
   const chapter = chapterParam || initParsed?.chapter || 0;
@@ -89,69 +101,85 @@ export default function MemorizationSession() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true); setError(null); setEngine(null); setRevealed(false); setRated(false);
+    setLoading(true);
+    setError(null);
+    setEngine(null);
+    setRevealed(false);
+    setRated(false);
+    setLastScheduledDays(null);
 
-    // Resolve coordinates: explicit params, or fall back to `reference`
-    let bookId = bookIdParam;
-    let chapter = chapterParam;
-    let verseStart = verseStartParam;
-    let verseEnd = verseEndParam || verseStart;
-    if (!bookId && refParam) {
+    let resolvedBook = bookIdParam;
+    let resolvedChapter = chapterParam;
+    let resolvedStart = verseStartParam;
+    let resolvedEnd = verseEndParam || resolvedStart;
+    if (!resolvedBook && refParam) {
       const parsed = parseReference(refParam);
       if (parsed) {
-        bookId = parsed.bookId;
-        chapter = parsed.chapter;
-        verseStart = parsed.verseStart;
-        verseEnd = parsed.verseEnd;
+        resolvedBook = parsed.bookId;
+        resolvedChapter = parsed.chapter;
+        resolvedStart = parsed.verseStart;
+        resolvedEnd = parsed.verseEnd;
       }
     }
 
-    if (!bookId || !chapter || !verseStart) {
-      setError(t('errors.verseNotFound'));
+    if (!resolvedBook || !resolvedChapter || !resolvedStart) {
+      setError(tRef.current('errors.verseNotFound'));
       setLoading(false);
       return;
     }
 
     async function init() {
       try {
-        // Résolution locale : le corpus est déjà dans le build ou il n'y est
-        // pas. Il n'y a pas de « téléchargement » à mesurer — l'ancienne barre
-        // restait à 0 % puis la session échouait.
         const source = await resolveBibleTextSource(translationId);
         const bibleRepo = createLocalBibleRepository(source);
         const fsrsEngine = getFsrsEngine();
         const memorizationEngine = createWorkspaceEngine(bibleRepo, fsrsEngine);
+        const service = getMemorizationService(learnerProfileId);
 
-        await memorizationEngine.startPassage({
-          bookId,
-          chapter,
-          verseStart,
-          verseEnd: verseEnd || verseStart,
-          translationId,
-          learnerProfileId,
-        });
+        // Hydrate existing records so prior FSRS stability, favorites, and createdAt are preserved
+        const initialRecords: MemorizationRecord[] = [];
+        const finalEnd = resolvedEnd || resolvedStart;
+        for (let v = resolvedStart; v <= finalEnd; v++) {
+          const existing = await service
+            .getMemorizedRecord(resolvedBook, resolvedChapter, v, translationId, learnerProfileId)
+            .catch(() => null);
+          if (existing) {
+            initialRecords.push(existing);
+          }
+        }
+
+        await memorizationEngine.startPassage(
+          {
+            bookId: resolvedBook,
+            chapter: resolvedChapter,
+            verseStart: resolvedStart,
+            verseEnd: finalEnd,
+            translationId,
+            learnerProfileId,
+          },
+          { initialRecords },
+        );
         if (cancelled) return;
 
         setEngine(memorizationEngine);
         setReference(
           refParam ||
-            `${bibleBookName(bookId, i18n.resolvedLanguage || i18n.language)} ${chapter}:${verseStart}${
-              verseEnd !== verseStart ? `-${verseEnd}` : ''
+            `${bibleBookName(resolvedBook, lang)} ${resolvedChapter}:${resolvedStart}${
+              finalEnd !== resolvedStart ? `-${finalEnd}` : ''
             }`,
         );
         setProgress(memorizationEngine.getProgress());
         setComplete(memorizationEngine.isComplete());
 
-        // Emit MEMORIZATION_STARTED once the passage is fully loaded.
         eventBus.emit({
           id: crypto.randomUUID(),
           type: DomainEventTypes.MEMORIZATION_STARTED,
           timestamp: Date.now(),
           payload: {
-            recordId: `${bookId}:${chapter}:${verseStart}:${translationId}`,
-            bookId,
-            chapterNumber: chapter,
-            verseNumber: verseStart,
+            recordId: `${resolvedBook}:${resolvedChapter}:${resolvedStart}:${translationId}`,
+            bookId: resolvedBook,
+            chapterNumber: resolvedChapter,
+            verseNumber: resolvedStart,
             translationId,
           },
         });
@@ -167,7 +195,17 @@ export default function MemorizationSession() {
     return () => {
       cancelled = true;
     };
-}, [bookIdParam, chapterParam, verseStartParam, verseEndParam, refParam, translationId, learnerProfileId, attempt]);
+  }, [
+    bookIdParam,
+    chapterParam,
+    verseStartParam,
+    verseEndParam,
+    refParam,
+    translationId,
+    learnerProfileId,
+    attempt,
+    lang,
+  ]);
 
   const refresh = useCallback(() => {
     if (!engine) return;
@@ -175,30 +213,25 @@ export default function MemorizationSession() {
     setComplete(engine.isComplete());
   }, [engine]);
 
-  /**
-   * Persist a single record to the memorization repository.
-   *
-   * The local repository is the single source of truth for persisted
-   * memorization records. When there is no authenticated user session
-   * (offline or signed-out), the record is intentionally NOT written:
-   * the engine's in-memory array is the user's working state for that
-   * session, and silently dropping it is a documented P0-B trade-off
-   * (MMKV no longer holds SYNCED data; see the single-sync invariant).
-   */
   const persistRecord = useCallback(
-    async (record: MemorizationRecord) => {
+    async (record: MemorizationRecord, rating?: Rating, priorStability?: number, priorDifficulty?: number) => {
       const userId = await resolveUserId();
       if (!userId) {
         console.warn('[MemorizationSession] no user session; record not persisted');
         return;
       }
+      const displayRef =
+        record.bibleVerseReference && record.bibleVerseReference.includes(':')
+          ? record.bibleVerseReference
+          : `${bibleBookName(record.bookId, lang)} ${record.chapterNumber}:${record.verseNumber}`;
+
       await getMemorizationRepository().upsert(userId, {
         bookId: record.bookId,
         chapterNumber: record.chapterNumber,
         verseNumber: record.verseNumber,
         endVerse: record.endVerse,
         translationId: record.translationId,
-        bibleVerseReference: record.bibleVerseReference,
+        bibleVerseReference: displayRef,
         bibleVerseText: record.bibleVerseText,
         verseTexts: record.verseTexts,
         status: record.status,
@@ -214,11 +247,40 @@ export default function MemorizationSession() {
         targetId: record.targetId,
         targetType: record.targetType,
       });
+
+      if (rating !== undefined) {
+        const service = getMemorizationService(learnerProfileId);
+        if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
+          const canonicalId = getMemorizationRepository().computeId(userId, {
+            bookId: record.bookId,
+            chapterNumber: record.chapterNumber,
+            verseNumber: record.verseNumber,
+            endVerse: record.endVerse,
+            translationId: record.translationId,
+          });
+          const logEntry: Omit<ReviewLogEntry, 'id'> = {
+            memorizationRecordId: canonicalId,
+            answeredAt: Date.now(),
+            rating: fsrsRatingToString(rating),
+            actualInterval: record.fsrsState.elapsedDays ?? null,
+            predictedInterval: record.fsrsState.nextInterval ?? 0,
+            stabilityBefore: priorStability ?? 0,
+            stabilityAfter: record.fsrsState.stability,
+            difficultyBefore: priorDifficulty ?? 0,
+            difficultyAfter: record.fsrsState.difficulty,
+            wordPerformance: [],
+          };
+          void service.saveReviewLog(logEntry).catch(() => {});
+        }
+        if (streakService && typeof streakService.incrementStreak === 'function') {
+          void streakService.incrementStreak().catch(() => {});
+        }
+        notifyPracticeCompleted(lang);
+      }
     },
-    [],
+    [lang, learnerProfileId],
   );
 
-  /** Persist every record the engine has produced in this session. */
   const persistAllRecords = useCallback(
     async (records: MemorizationRecord[]) => {
       for (const record of records) {
@@ -228,14 +290,36 @@ export default function MemorizationSession() {
     [persistRecord],
   );
 
+  const verseData = engine ? engine.getCurrentVerseData() : null;
+  const activeExistingRecord = useMemo(() => {
+    if (!engine || !verseData) return null;
+    return (
+      engine
+        .getRecords()
+        .find(
+          (r) =>
+            r.bookId === verseData.bookId &&
+            r.chapterNumber === verseData.chapter &&
+            r.verseNumber === verseData.verse &&
+            r.translationId === verseData.translationId,
+        ) ?? null
+    );
+  }, [engine, verseData, rated]);
+
+  const previews = useMemo(
+    () =>
+      buildRatingPreviews(activeExistingRecord?.fsrsState, {
+        locale: lang,
+        modality: 'flashcard',
+      }),
+    [activeExistingRecord?.fsrsState, lang],
+  );
+
   if (loading) {
     return (
-      <FullScreenPage title={t('session.memorizing', 'Mémorisation')} backPath="/tabs/home" showBack={false}>
+      <FullScreenPage title={t('session.memorizing', 'Mémorisation')} backPath="/tabs/home" showBack={false} column="narrow">
         <div className="flex w-full flex-col items-center justify-center py-10">
           <MemorizationSessionSkeleton label={t('session.startingPassage', 'Démarrage du passage...')} />
-          {/* La barre de « téléchargement » n'avait pas de source de progrès :
-              elle restait à 0 %, puis la session échouait. La résolution est
-              locale et rapide ; le squelette dit déjà l'attente. */}
           <p className="mt-3 text-sm text-text-tertiary">
             {t('session.startingPassage', 'Démarrage du passage...')}
           </p>
@@ -258,23 +342,21 @@ export default function MemorizationSession() {
   }
 
   if (!engine) return null;
-  const verseData = engine.getCurrentVerseData();
   const totalVerses = engine.getTotalVerses();
   const currentIndex = engine.getCurrentVerseIndex();
 
   const closeSession = async () => {
     await persistAllRecords(engine.getRecords());
-    // Emit SESSION_ABANDONED before navigating away.
     eventBus.emit({
       id: crypto.randomUUID(),
       type: DomainEventTypes.SESSION_ABANDONED,
       timestamp: Date.now(),
       payload: {
         recordId: `${bookId}:${chapter}:${verseStart}:${translationId}`,
-        // `getState` is a class-only member (not on the interface);
-        // fall back to `Date.now()` when the engine is still idle so
-        // the payload shape is stable.
-        elapsedMs: Date.now() - ((engine as unknown as { getState?: () => { startedAt?: number } }).getState?.()?.startedAt ?? Date.now()),
+        elapsedMs:
+          Date.now() -
+          ((engine as unknown as { getState?: () => { startedAt?: number } }).getState?.()
+            ?.startedAt ?? Date.now()),
         wordsRevealed: engine.getCurrentVerseIndex() + 1,
         totalWords: engine.getTotalVerses(),
         abandonedByClose: true,
@@ -285,10 +367,13 @@ export default function MemorizationSession() {
   };
 
   const rateVerse = async (rating: Rating) => {
-    // Persist the rated record BEFORE navigating — otherwise the
-    // FSRS state (stability, nextReviewAt) is lost on unmount.
+    const priorStability = activeExistingRecord?.fsrsState?.stability ?? 0;
+    const priorDifficulty = activeExistingRecord?.fsrsState?.difficulty ?? 0;
     const record = await engine.rateCurrentVerse(rating);
-    if (record) await persistRecord(record);
+    if (record) {
+      await persistRecord(record, rating, priorStability, priorDifficulty);
+      setLastScheduledDays(record.fsrsState.nextInterval ?? 0);
+    }
     setRated(true);
     refresh();
   };
@@ -300,24 +385,40 @@ export default function MemorizationSession() {
     engine.nextVerse();
     refresh();
     if (engine.isComplete()) {
-      navigate('/memorization/confirm', { state: { reference, strategy: strategyParam } });
+      navigate('/memorization/confirm', {
+        state: {
+          reference,
+          strategy: strategyParam,
+          scheduledDays: lastScheduledDays ?? undefined,
+        },
+      });
     }
   };
 
   const run = async (operation: () => Promise<void>) => {
     if (busy) return;
-    setBusy(true); setSaveError(false);
-    try { await operation(); } catch { setSaveError(true); } finally { setBusy(false); }
+    setBusy(true);
+    setSaveError(false);
+    try {
+      await operation();
+    } catch {
+      setSaveError(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
     <FullScreenPage
       title={t('session.memorizing', 'Mémorisation')}
       showBack={false}
+      column="narrow"
       right={
         <button
           disabled={busy}
-          onClick={() => { void run(closeSession); }}
+          onClick={() => {
+            void run(closeSession);
+          }}
           className="touch-target flex min-h-12 items-center gap-2 text-sm text-text-secondary"
         >
           <DuoIcon icon={X} size={16} />
@@ -337,29 +438,84 @@ export default function MemorizationSession() {
       </div>
 
       <section className="mx-auto max-w-prose border-y border-border py-8">
-        <p className="mb-6 text-base leading-relaxed text-text-secondary">{t('journey.recallBeforeReveal')}</p>
-        {revealed && <blockquote id="session-answer" className="mb-6 font-serif text-2xl leading-relaxed text-text-primary">{verseData?.text}</blockquote>}
-        <Button variant={revealed ? 'outline' : 'default'} className="min-h-12" aria-expanded={revealed} aria-controls="session-answer" onClick={() => setRevealed(value => !value)}>{t(revealed ? 'journey.hideText' : 'journey.showText')}</Button>
+        <p className="mb-6 text-base leading-relaxed text-text-secondary">
+          {t('journey.recallBeforeReveal')}
+        </p>
+        {revealed && (
+          <blockquote
+            id="session-answer"
+            className="mb-6 font-serif text-2xl leading-relaxed text-text-primary"
+          >
+            {verseData?.text}
+          </blockquote>
+        )}
+        <Button
+          variant={revealed ? 'outline' : 'default'}
+          className="min-h-12"
+          aria-expanded={revealed}
+          aria-controls="session-answer"
+          onClick={() => setRevealed((value) => !value)}
+        >
+          {t(revealed ? 'journey.hideText' : 'journey.showText')}
+        </Button>
       </section>
-      {saveError && <p role="alert" className="mx-auto mt-6 max-w-prose text-base text-error">{t('practice.ratingSaveError')}</p>}
+      {saveError && (
+        <p role="alert" className="mx-auto mt-6 max-w-prose text-base text-error">
+          {t('practice.ratingSaveError')}
+        </p>
+      )}
 
       {/* Rating buttons */}
-      <fieldset disabled={busy || !revealed || rated} className="mx-auto mt-8 grid max-w-prose grid-cols-2 gap-3 sm:grid-cols-4 disabled:opacity-60">
-        <legend className="mb-4 text-base text-text-secondary">{t('journey.rateAfterReveal')}</legend>
+      <fieldset
+        disabled={busy || !revealed || rated}
+        className="mx-auto mt-8 grid max-w-prose grid-cols-2 gap-3 sm:grid-cols-4 disabled:opacity-60"
+      >
+        <legend className="mb-4 text-base text-text-secondary">
+          {t('journey.rateAfterReveal')}
+        </legend>
         {(
           [
-            { rating: Rating.AGAIN, label: t('session.ratingAgain', 'À revoir'), cls: 'bg-transparent' },
-            { rating: Rating.HARD, label: t('session.ratingHard', 'Difficile'), cls: 'bg-transparent' },
-            { rating: Rating.GOOD, label: t('session.ratingGood', 'Bon'), cls: 'bg-transparent' },
-            { rating: Rating.EASY, label: t('session.ratingEasy', 'Facile'), cls: 'bg-transparent' },
+            {
+              rating: Rating.AGAIN,
+              label: t('session.ratingAgain', 'À revoir'),
+              hint: previews[Rating.AGAIN].intervalText,
+              cls: 'bg-transparent',
+            },
+            {
+              rating: Rating.HARD,
+              label: t('session.ratingHard', 'Difficile'),
+              hint: previews[Rating.HARD].intervalText,
+              cls: 'bg-transparent',
+            },
+            {
+              rating: Rating.GOOD,
+              label: t('session.ratingGood', 'Bon'),
+              hint: previews[Rating.GOOD].intervalText,
+              cls: 'bg-transparent',
+            },
+            {
+              rating: Rating.EASY,
+              label: t('session.ratingEasy', 'Facile'),
+              hint: previews[Rating.EASY].intervalText,
+              cls: 'bg-transparent',
+            },
           ] as const
-        ).map(({ rating, label, cls }) => (
+        ).map(({ rating, label, hint, cls }) => (
           <button
             key={rating}
-            onClick={() => { void run(() => rateVerse(rating)); }}
-            className={cn('touch-target min-h-12 rounded-sm border border-border px-2 py-3 text-sm font-medium text-text-primary', cls)}
+            aria-label={label}
+            onClick={() => {
+              void run(() => rateVerse(rating));
+            }}
+            className={cn(
+              'touch-target flex min-h-12 flex-col items-center justify-center rounded-sm border border-border px-2 py-2.5 text-sm font-medium text-text-primary',
+              cls,
+            )}
           >
-            {label}
+            <span>{label}</span>
+            <span aria-hidden="true" className="mt-0.5 text-xs text-text-muted tabular-nums">
+              {hint}
+            </span>
           </button>
         ))}
       </fieldset>
@@ -371,26 +527,31 @@ export default function MemorizationSession() {
           className="flex-1"
           disabled={currentIndex === 0 || busy}
           onClick={() => {
-            setRevealed(false); setRated(false);
+            setRevealed(false);
+            setRated(false);
             engine.prevVerse();
             refresh();
           }}
         >
-          <DuoIcon icon={ArrowLeft} size={16}  className="directional" />
+          <DuoIcon icon={ArrowLeft} size={16} className="directional" />
           {t('session.goBack', 'Retour')}
         </Button>
         <Button
           className="flex-1"
           disabled={!rated || busy}
           aria-describedby="session-continue-hint"
-          onClick={() => { void run(proceedSession); }}
+          onClick={() => {
+            void run(proceedSession);
+          }}
         >
           {t('session.proceed', 'Continuer')}
-          <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+          <DuoIcon icon={ArrowRight} size={16} className="directional" />
         </Button>
       </div>
 
-      <p id="session-continue-hint" className="mt-3 text-sm text-text-secondary">{t('journey.continueHint')}</p>
+      <p id="session-continue-hint" className="mt-3 text-sm text-text-secondary">
+        {t('journey.continueHint')}
+      </p>
 
       {complete && (
         <div className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-success-light p-4 text-success">

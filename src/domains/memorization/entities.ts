@@ -397,4 +397,7 @@ export interface VerificationResult {
 
   /** Portions of the verse that are fragile (frequently missed) */
   fragilePortions: Array<{ start: number; end: number; accuracy: number }>;
+
+  /** Optional raw user answer captured during compare() for occurrence-exact LCS tracking */
+  userInput?: string;
 }

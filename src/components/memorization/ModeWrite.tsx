@@ -1,28 +1,16 @@
 /**
  * ModeWrite — write-the-verse-from-memory drill (D).
  *
- * The user types the verse into a wide textarea. No pre-fill, no
- * ghost text — they really have to produce the verse. After tapping
- * "Vérifier", a diff card shows up: the original verse (with the
- * "Livre : Chap : Verset" title case on the left) and the user's
- * written text on the right, errors underlined in red.
- *
- * This mode is the LAST of the four modes (recommended after F).
- *
- * Premium design: 3D card surface (.mem-card), the diff result is laid
- * out in two columns (.mem-diff-grid) with word-level colored chips
- * (.word-missing / .word-wrong / .word-extra), and the 4 FSRS buttons
- * sit at the very bottom of the card.
- *
- * Ajout du 2026-11-19 — **la référence se retrouve aussi de mémoire**. Le
- * verset écrit ne prouve pas que l'on saurait le citer le dimanche : une
- * petite case en bas de la carte demande « Jean 3:16 » sans le montrer. Elle
- * est comparée après « Vérifier » (livre, chapitre, verset), ne bloque jamais
- * la vérification du texte, et son verdict est rendu séparément — un texte
- * juste avec une référence fausse n'est pas un sans-faute.
+ * Connecté de bout en bout au moteur FSRS-5 et à l'analyse d'occurrences LCS :
+ *  - Diff mot à mot déterministe (`compareWrittenRecall`) + évaluation par
+ *    occurrence exacte (`evaluateWordOccurrences`) quand un même mot revient
+ *    plusieurs fois dans le verset.
+ *  - Vérification séparée de la référence de mémoire (`referenceCheck`).
+ *  - Recommandation FSRS réaliste + aperçu des intervalles réels sur les 4 boutons
+ *    + sauvegarde de `wordPerformance` pour guider les prochains masquages.
  */
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
@@ -32,22 +20,33 @@ import {
 } from '@/components/ui/solar-icons';
 import { cn } from '@/lib/utils';
 import { getComparisonEngine } from '@/services/recall-comparison-service';
-import type { WrittenRecallResult } from '@/domains/memorization/comparison-engine';
+import type {
+  WordOccurrenceDiagnostic,
+  WrittenRecallResult,
+} from '@/domains/memorization/comparison-engine';
+import type { MemorizationRecord } from '@/domains/memorization/entities';
 import { Rating as FsrsRating } from '@/services/review-rating-service';
+import {
+  buildRatingPreviews,
+  evaluateLearningAttempt,
+} from '@/domains/fsrs';
+import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
+import type { WordAttemptObservation } from '@/services/local-memorization-service';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { RatingBar } from '@/components/ui/RatingBar';
 import { hapticSuccess, hapticTap } from '@/lib/haptics';
 
 export interface ModeWriteProps {
   text: string;
   referenceLabel: string;
-  onRate: (rating: FsrsRating) => Promise<void>;
+  record?: MemorizationRecord | null;
+  onRate: (rating: FsrsRating, context?: WorkspaceRateContext) => Promise<void>;
   onRecommendNext?: (score: number) => void;
 }
 
-/** Les libellés sont traduits au rendu : le module ne fige aucune langue. */
-type RatingOption = { value: FsrsRating; labelKey: string; label: string; className: string };
+type RatingKeyDef = { value: FsrsRating; labelKey: string; label: string; className: string };
 
-const RATING_KEYS: RatingOption[] = [
+const RATING_KEYS: RatingKeyDef[] = [
   { value: FsrsRating.AGAIN, labelKey: 'session.ratingAgain', label: 'À revoir', className: 'bg-error-light text-error' },
   { value: FsrsRating.HARD, labelKey: 'session.ratingHard', label: 'Difficile', className: 'bg-warning-light text-warning' },
   { value: FsrsRating.GOOD, labelKey: 'session.ratingGood', label: 'Bon', className: 'bg-primary text-on-primary' },
@@ -57,23 +56,35 @@ const RATING_KEYS: RatingOption[] = [
 export function ModeWrite({
   text,
   referenceLabel,
+  record,
   onRate,
   onRecommendNext,
 }: ModeWriteProps) {
-  const { t } = useTranslation();
-  const options = RATING_KEYS.map((option) => ({ ...option, label: t(option.labelKey, option.label) }));
+  const { t, i18n } = useTranslation();
+  const lang = i18n?.resolvedLanguage || i18n?.language;
+  const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
+  const startedAtRef = useRef<number>(Date.now());
+
   const [written, setWritten] = useState('');
   const [verified, setVerified] = useState<WrittenRecallResult | null>(null);
+  const [occurrenceDiag, setOccurrenceDiag] =
+    useState<WordOccurrenceDiagnostic | null>(null);
   const [givenReference, setGivenReference] = useState('');
   const [referenceCheck, setReferenceCheck] = useState<boolean | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [validatedPeak, setValidatedPeak] = useState(false);
 
   const handleVerify = () => {
     if (!written.trim()) return;
     const engine = getComparisonEngine();
     const result = engine.compareWrittenRecall(written, text);
+    const occ = engine.evaluateWordOccurrences(text, written);
     setVerified(result);
-    // La référence tolère la casse, l'espace autour des deux-points et le
-    // point final ; elle compare les trois nombres et le nom du livre.
+    setOccurrenceDiag(occ);
+    setSaved(false);
+    setSaveError(false);
     setReferenceCheck(
       givenReference.trim().length > 0 &&
         engine.normalize(givenReference) === engine.normalize(referenceLabel),
@@ -83,25 +94,76 @@ export function ModeWrite({
 
   const handleRetry = () => {
     setVerified(null);
+    setOccurrenceDiag(null);
     setReferenceCheck(null);
     setGivenReference('');
+    setSaved(false);
+    setSaveError(false);
+    startedAtRef.current = Date.now();
   };
 
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState(false);
-  const [validatedPeak, setValidatedPeak] = useState(false);
+  const pedagogy = useMemo(
+    () =>
+      evaluateLearningAttempt(
+        {
+          modality: 'write',
+          accuracy: verified?.matchScore ?? 0,
+          referenceExact: Boolean(referenceCheck),
+          repeatedOccurrenceMisses: occurrenceDiag?.repeatedOccurrenceMisses ?? 0,
+        },
+        lang,
+      ),
+    [verified?.matchScore, referenceCheck, occurrenceDiag?.repeatedOccurrenceMisses, lang],
+  );
+
+  const previews = useMemo(
+    () =>
+      buildRatingPreviews(record?.fsrsState, {
+        locale: lang,
+        modality: 'write',
+      }),
+    [record?.fsrsState, lang],
+  );
+
+  const options = useMemo(
+    () =>
+      RATING_KEYS.map((option) => ({
+        ...option,
+        label: t(option.labelKey, option.label),
+        hint: previews[option.value].intervalText,
+        recommended: verified != null && pedagogy.recommendedRating === option.value,
+      })),
+    [t, previews, verified, pedagogy.recommendedRating],
+  );
+
   const handleRate = async (value: number | string) => {
-    if (saving) return;
-    setSaving(true); setSaveError(false);
+    if (saving || saved) return;
+    setSaving(true);
+    setSaveError(false);
+    const wordObservations: WordAttemptObservation[] | undefined =
+      occurrenceDiag?.outcomes.map((o) => ({
+        wordIndex: o.wordIndex,
+        word: o.surfaceWord,
+        recalled: o.matched,
+      }));
     try {
-      await onRate(value as FsrsRating);
+      await onRate(value as FsrsRating, {
+        modality: 'write',
+        wordObservations,
+        durationMs: Math.max(1500, Date.now() - startedAtRef.current),
+      });
+      setSaved(true);
       if (Number(value) >= Number(FsrsRating.GOOD)) {
         hapticSuccess();
         setValidatedPeak(true);
       } else {
         hapticTap();
       }
-    } catch { setSaveError(true); } finally { setSaving(false); }
+    } catch {
+      setSaveError(true);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const originalWords = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
@@ -146,9 +208,6 @@ export function ModeWrite({
             !verified && 'bg-surface-tint focus:ring-2 focus:ring-primary',
           )}
         />
-        {/* La référence se retrouve de mémoire : case discrète, en bas.
-            Le `<label>` qui englobe la case porte à la fois le libellé
-            visible et le nom accessible : une seule source à maintenir. */}
         <label className="mem-reference-box" htmlFor="mem-write-reference">
           <span className="mem-label">
             {t('workspace.referenceFromMemory', 'La référence, de mémoire')}
@@ -202,10 +261,8 @@ export function ModeWrite({
       {/* Diff result — original on the left, written on the right */}
       {verified && (
         <div className={cn('mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none relative', verified.matchScore >= 0.9 && 'overflow-hidden')} style={verified.matchScore >= 0.9 ? { background: 'color-mix(in srgb, var(--color-success) 8%, var(--color-surface))' } : undefined}>
-          {/* Soft confetti burst on a successful verify (≥ 90 %) */}
           <div className="mb-3 flex items-center justify-between">
             <span className="mem-label">{t('workspace.result', 'RÉSULTAT')} · {t('workspace.diffWord', 'diff mot à mot')}</span>
-            {/* Verdict séparé : le texte et la référence ne se compensent pas. */}
             <span
               className={cn(
                 'rounded-full px-2.5 py-1 text-2xs font-bold',
@@ -233,13 +290,11 @@ export function ModeWrite({
           </div>
 
           <div className="mem-diff-grid">
-            {/* Original (left) with the title case */}
             <div className="mem-diff-col original">
               <span className="col-label">{referenceLabel}</span>
               <p className="verse">{originalWords.join(' ')}</p>
             </div>
 
-            {/* Written (right) with errors in red */}
             <div className="mem-diff-col written">
               <span className="col-label">{t('workspace.youWrote', 'Vous avez écrit')}</span>
               <p className="verse">
@@ -271,10 +326,26 @@ export function ModeWrite({
             </div>
           </div>
 
+          {(occurrenceDiag?.repeatedOccurrenceMisses ?? 0) > 0 && (
+            <p className="mt-3 rounded-xl bg-surface-tint px-3 py-2 text-xs text-text-secondary">
+              {copy.repeatedWordNotice(occurrenceDiag!.repeatedOccurrenceMisses)}
+            </p>
+          )}
+
+          <div className="mt-3 rounded-2xl bg-surface-tint px-3 py-2.5">
+            <p className="text-xs font-semibold text-text-primary">
+              {pedagogy.headline}
+            </p>
+            <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">
+              {pedagogy.guidance}
+            </p>
+          </div>
+
           {/* 4 FSRS buttons at the bottom of the mode */}
           <p className="mem-label mt-4">{t('workspace.commentWasIt', 'COMMENT C\'ÉTAIT ?')}</p>
-          <RatingBar disabled={saving} options={options} onSelect={(v) => void handleRate(v)} />
+          <RatingBar disabled={saving || saved} options={options} onSelect={(v) => void handleRate(v)} />
           {saveError && <p role="alert" className="mt-3 text-sm text-error">{t('practice.ratingSaveError')}</p>}
+          {saved && <p role="status" className="mt-3 text-xs font-semibold text-success">{copy.writeSaved}</p>}
         </div>
       )}
     </div>

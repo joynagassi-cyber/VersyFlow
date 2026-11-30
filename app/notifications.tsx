@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -9,15 +10,19 @@ import {
   UsersIcon as Users,
   BellOffIcon as BellOff,
   CheckIcon as Check,
+  PlayIcon as Play,
+  SparklesIcon as Sparkles,
 } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
+import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import { getFsrsEngine } from '@/services/fsrs-factory';
+import { notificationService } from '@/services/notification-service';
+import type { AccompanimentSnapshot } from '@/domains/notifications/adaptive-reminder-engine';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { StreakService } from '@/services/streak-service';
-import { ReviewQueueService } from '@/services/review-queue-service';
 import { MilestoneService } from '@/services/milestone-service';
 import { eventBus, DomainEventTypes, type DomainEvent } from '@/services/events-service';
 
@@ -37,11 +42,11 @@ function relativeTime(ts: number, t: TFunction): string {
   const diff = Date.now() - ts;
   const min = Math.floor(diff / 60000);
   if (min < 1) return t('notifications.justNow', "A l'instant");
-  if (min < 60) return t('notifications.minAgo', { min, defaultValue: "Il y a " + min + " min" });
+  if (min < 60) return t('notifications.minAgo', { min, defaultValue: 'Il y a ' + min + ' min' });
   const h = Math.floor(min / 60);
-  if (h < 24) return t('notifications.hoursAgo', { h, defaultValue: "Il y a " + h + " h" });
+  if (h < 24) return t('notifications.hoursAgo', { h, defaultValue: 'Il y a ' + h + ' h' });
   const d = Math.floor(h / 24);
-  return t('notifications.daysAgo', { d, defaultValue: "Il y a " + d + " jours" });
+  return t('notifications.daysAgo', { d, defaultValue: 'Il y a ' + d + ' jours' });
 }
 
 function notifIcon(type: Notification['type']) {
@@ -74,10 +79,15 @@ function notifColor(type: Notification['type']) {
 }
 
 export default function NotificationsScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const tRef = useRef(t);
+  tRef.current = t;
+  const lang = i18n?.resolvedLanguage || i18n?.language || 'fr';
+  const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
+  const navigate = useNavigate();
+
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  // « Aucune notification » s'affichait AVANT la première lecture, et restait
-  // si elle échouait. Deux situations, un seul message : on les sépare.
+  const [accompaniment, setAccompaniment] = useState<AccompanimentSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [filter, setFilter] = useState<'all' | 'unread'>('all');
@@ -118,41 +128,53 @@ export default function NotificationsScreen() {
       try {
         const service = getMemorizationService(profileId);
         const items: Notification[] = [];
-        const [streak, summary] = await Promise.all([
+        const [streak, snap] = await Promise.all([
           new StreakService(service, profileId).calculateStreak(),
-          new ReviewQueueService(service, getFsrsEngine(), profileId).getQueueSummary(),
+          notificationService.syncIntelligentSchedule({ locale: lang }),
         ]);
-        const due = summary.dueToday + summary.delayed;
-        if (due > 0) {
+
+        if (!cancelled) {
+          setAccompaniment(snap);
+        }
+
+        if (snap.dueCount > 0 && !snap.completedToday) {
           items.push({
-            id: 'due-' + new Date().toISOString().slice(0, 10),
+            id: 'adaptive-due-' + new Date().toISOString().slice(0, 10),
             type: 'reminder',
-            title: t('notifications.dueTitle', { count: due, defaultValue: due + " verset" + (due > 1 ? 's' : '') + " a reviser" }),
-            message: t('notifications.dueMessage', 'Des versets arrivent a echeance - demarrez une session.'),
-            time: t('notifications.today', "Aujourd'hui"),
+            title: snap.headline,
+            message: snap.body,
+            time: tRef.current('notifications.today', "Aujourd'hui"),
             read: false,
             icon: 'time',
           });
         }
+
         if (streak > 1) {
           items.push({
             id: 'streak-' + streak,
             type: 'system',
-            title: t('notifications.streakTitle', { count: streak, defaultValue: streak + ' jours de suite' }),
-            message: t('notifications.streakMessage', 'Votre serie continue. Ne la laissez pas s\'interrompre !'),
-            time: t('notifications.today', "Aujourd'hui"),
+            title: tRef.current('notifications.streakTitle', {
+              count: streak,
+              defaultValue: streak + ' jours de suite',
+            }),
+            message: snap.reassurance,
+            time: tRef.current('notifications.today', "Aujourd'hui"),
             read: true,
             icon: 'flame',
           });
         }
+
         const milestones = await new MilestoneService(service, profileId).checkAndEmitMilestones();
         for (const m of milestones) {
           items.push({
             id: 'milestone-' + m.type,
             type: 'achievement',
-            title: t('notifications.milestoneTitle', 'Jalon atteint'),
-            message: t('notifications.milestoneMessage', { count: m.totalVerses, defaultValue: m.totalVerses + ' verset(s) memorise(s)' }),
-            time: relativeTime(m.reachedAt, t),
+            title: tRef.current('notifications.milestoneTitle', 'Jalon atteint'),
+            message: tRef.current('notifications.milestoneMessage', {
+              count: m.totalVerses,
+              defaultValue: m.totalVerses + ' verset(s) memorise(s)',
+            }),
+            time: relativeTime(m.reachedAt, tRef.current),
             read: true,
             icon: 'trophy',
           });
@@ -181,7 +203,7 @@ export default function NotificationsScreen() {
         type,
         title,
         message,
-        time: t('notifications.justNow', "A l'instant"),
+        time: tRef.current('notifications.justNow', "A l'instant"),
         read: false,
         icon: 'notifications',
       };
@@ -189,13 +211,29 @@ export default function NotificationsScreen() {
     };
     const payloadOf = (ev: DomainEvent): Record<string, unknown> => ev.payload;
     const onMemorized = (ev: DomainEvent) =>
-      toLive('reminder', t('notifications.memorizedTitle', 'Verset memorise'), String(payloadOf(ev).reference ?? ''));
+      toLive(
+        'reminder',
+        tRef.current('notifications.memorizedTitle', 'Verset memorise'),
+        String(payloadOf(ev).reference ?? ''),
+      );
     const onReview = (ev: DomainEvent) =>
-      toLive('system', t('notifications.reviewDoneTitle', 'Revision terminee'), String(payloadOf(ev).reference ?? ''));
+      toLive(
+        'system',
+        tRef.current('notifications.reviewDoneTitle', 'Revision terminee'),
+        String(payloadOf(ev).reference ?? ''),
+      );
     const onMilestone = () =>
-      toLive('achievement', t('notifications.milestoneTitle', 'Jalon atteint'), t('notifications.milestoneLive', 'Nouveau jalon debloque'));
+      toLive(
+        'achievement',
+        tRef.current('notifications.milestoneTitle', 'Jalon atteint'),
+        tRef.current('notifications.milestoneLive', 'Nouveau jalon debloque'),
+      );
     const onStreak = (ev: DomainEvent) =>
-      toLive('system', t('notifications.streakLive', 'Serie prolongee'), String(payloadOf(ev).streak ?? ''));
+      toLive(
+        'system',
+        tRef.current('notifications.streakLive', 'Serie prolongee'),
+        String(payloadOf(ev).streak ?? ''),
+      );
     eventBus.on(DomainEventTypes.VERSE_MEMORIZED, onMemorized);
     eventBus.on(DomainEventTypes.REVIEW_COMPLETED, onReview);
     eventBus.on(DomainEventTypes.PROGRESS_MILESTONE_REACHED, onMilestone);
@@ -208,7 +246,7 @@ export default function NotificationsScreen() {
       eventBus.off(DomainEventTypes.PROGRESS_MILESTONE_REACHED, onMilestone);
       eventBus.off(DomainEventTypes.STREAK_INCREMENTED, onStreak);
     };
-  }, [profileId, t]);
+  }, [profileId, lang]);
 
   return (
     <FullScreenPage
@@ -225,6 +263,51 @@ export default function NotificationsScreen() {
       }
     >
       <div className="screen-column space-y-4">
+        {!loading && accompaniment && (
+          <section className="g2 space-y-3 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <DuoIcon icon={Sparkles} size={20} className="text-primary" />
+                <h2 className="text-sm font-bold text-text-primary">
+                  {copy.notificationsCompanionTitle}
+                </h2>
+              </div>
+              <span className="rounded-full bg-surface-tint px-3 py-1 text-xs font-semibold text-primary">
+                {accompaniment.completedToday
+                  ? copy.notificationsTodayDoneBadge
+                  : accompaniment.stageBadge}
+              </span>
+            </div>
+            <p className="text-base font-semibold text-text-primary">{accompaniment.headline}</p>
+            <p className="text-sm leading-relaxed text-text-secondary">{accompaniment.body}</p>
+            <p className="text-xs text-text-muted">{copy.notificationsSpacedRuleBody}</p>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {accompaniment.dueCount > 0 && !accompaniment.completedToday && (
+                <Button
+                  className="min-h-11 flex-1"
+                  onClick={() =>
+                    navigate(
+                      `/review/session?gentle=1&limit=${Math.max(1, accompaniment.recommendedSessionSize)}`,
+                    )
+                  }
+                >
+                  <DuoIcon icon={Play} size={16} />
+                  {copy.notificationsStartGentle}
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                className="min-h-11 flex-1"
+                onClick={() => navigate('/settings/reminders')}
+              >
+                <DuoIcon icon={Settings2} size={16} />
+                {copy.notificationsAdjustRhythm}
+              </Button>
+            </div>
+          </section>
+        )}
+
         {unreadCount > 0 && (
           <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold text-on-primary">
             {unreadCount} {t('notifications.unread', 'non lues')}
@@ -254,7 +337,9 @@ export default function NotificationsScreen() {
 
         {loading ? (
           <ul className="space-y-2" aria-busy="true">
-            <span className="sr-only">{t('notifications.loading', 'Chargement des notifications…')}</span>
+            <span className="sr-only">
+              {t('notifications.loading', 'Chargement des notifications…')}
+            </span>
             {[0, 1, 2].map((i) => (
               <li key={i} className="g2 flex items-start gap-3 p-4">
                 <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
@@ -297,9 +382,7 @@ export default function NotificationsScreen() {
                       <span
                         className={
                           'text-sm ' +
-                          (n.read
-                            ? 'font-medium text-text-primary'
-                            : 'font-bold text-text-primary')
+                          (n.read ? 'font-medium text-text-primary' : 'font-bold text-text-primary')
                         }
                       >
                         {n.title}
@@ -310,9 +393,7 @@ export default function NotificationsScreen() {
                       {n.message}
                     </span>
                   </span>
-                  {!n.read && (
-                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                  )}
+                  {!n.read && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary" />}
                 </button>
               );
             })}
