@@ -211,13 +211,13 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Set up JDK 17 (Temurin)
+      - name: Set up JDK 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
-      - name: Install Android SDK (Build-Tools 35, Platform 35)
+      - name: Install Android SDK (Build-Tools 36, Platform 36)
         uses: android-actions/setup-android@v4
 
       - name: Install dependencies
@@ -272,13 +272,13 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Set up JDK 17 (Temurin)
+      - name: Set up JDK 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
-      - name: Install Android SDK (Build-Tools 35, Platform 35)
+      - name: Install Android SDK (Build-Tools 36, Platform 36)
         uses: android-actions/setup-android@v4
 
       - name: Install dependencies

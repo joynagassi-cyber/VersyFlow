@@ -1,23 +1,7 @@
-pluginManagement {
-    plugins {
-        id "com.android.application" version "8.5.2"
-        id "com.android.library" version "8.5.2"
-        id "org.jetbrains.kotlin.android" version "1.9.25"
-        id "com.capacitorjs.capacitor" version "8.0.0"
-    }
-}
-
-plugins {
-    id "com.capacitor.app" version "8.0.0"
-}
-
 rootProject.name = 'VersyFlow'
 
-include ':capacitor-android'
-// `android/settings.gradle` est relatif au dossier `android/` : le dépôt est
-// un cran au-dessus. Un `../../../` sortait du dépôt vers `/node_modules`,
-// donc Gradle échouait à la configuration avant toute compilation. Défaut
-// préexistant, invisible tant que le job Android n'était jamais atteint.
-project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')
+include ':app'
+include ':capacitor-cordova-android-plugins'
+project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
 
 apply from: 'capacitor.settings.gradle'
