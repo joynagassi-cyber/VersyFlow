@@ -1,6 +1,14 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { applyWeeklyPlan, DEFAULT_WEEKLY_PLAN, normalizeWeeklyPlan, WEEKLY_PLAN_KEY } from '@/services/weekly-reminder-plan';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import {
+  applyWeeklyPlan,
+  clearDeferredWeeklyReconvergenceTimers,
+  DEFAULT_WEEKLY_PLAN,
+  IOS_PENDING_NOTIFICATION_CAP,
+  normalizeWeeklyPlan,
+  WEEKLY_PLAN_KEY,
+} from '@/services/weekly-reminder-plan';
 import { NotificationService } from '@/services/notification-service';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 
 const mocks = vi.hoisted(() => ({
   native: false,
@@ -18,7 +26,17 @@ vi.mock('@/dev/mode', async (importOriginal) => {
 vi.mock('@/lib/platform', () => ({ isNativePlatform: () => mocks.native }));
 vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: mocks }));
 
-beforeEach(() => { mocks.native = false; mocks.mock = false; vi.clearAllMocks(); localStorage.clear(); });
+beforeEach(() => {
+  clearDeferredWeeklyReconvergenceTimers();
+  mocks.native = false;
+  mocks.mock = false;
+  vi.clearAllMocks();
+  localStorage.clear();
+});
+afterEach(() => {
+  clearDeferredWeeklyReconvergenceTimers();
+  vi.useRealTimers();
+});
 const bodies = { review: 'review', memorization: 'memorization' };
 
 describe('planning hebdomadaire', () => {
@@ -230,10 +248,14 @@ describe('planning hebdomadaire', () => {
       }
     }
 
-    // 5. Simulation multi-semaines SANS réouverture de l’application (du 30 nov. 2026 au 11 janv. 2027) :
+    // 5. Respect strict de la limite système iOS (<= 64 notifications en attente)
+    expect(pendingQueue.length).toBeLessThanOrEqual(IOS_PENDING_NOTIFICATION_CAP);
+
+    // 6. Simulation multi-semaines AU-DELÀ de 20 semaines SANS réouverture de l’application
+    //    (processus fermé dès 08:16 le 30 nov. 2026 jusqu’en juin 2027) :
     //    - Silence complet le lundi 30 nov. (ni 09:30 ni 21:00 ne sonnent)
-    //    - Récurrence préservée chaque lundi suivant (7 déc., 14 déc., 21 déc., 28 déc., 4 janv.)
-    //      exactement à 09:30 et 21:00 sans aucune dérive d’intervalle, plus chaque jeudi à 09:30 !
+    //    - Récurrence préservée chaque lundi suivant, y compris AU-DELÀ de la 20e semaine
+    //      (semaines 21 = 26 avr. 2027, 22 = 3 mai 2027, 24 = 17 mai 2027, 29 = 21 juin 2027) !
     const deliverBetween = (startInclusive: Date, endInclusive: Date) => {
       const fired: Array<{ id: number; body?: string; firedAt: Date }> = [];
       const consumedOneShotIds = new Set<number>();
@@ -283,13 +305,16 @@ describe('planning hebdomadaire', () => {
     );
     expect(sameDayFires).toHaveLength(0);
 
-    // 5 semaines consécutives SANS rouvrir l’application : chaque lundi sonne bien à 09:30 (review) et 21:00 (memorization)
+    // Vérifie les semaines 1..5 ET les semaines > 20 (semaines 20, 21, 22, 24, 29) sans rouvrir l’application
     const expectedMondays = [
-      new Date(2026, 11, 7),
-      new Date(2026, 11, 14),
-      new Date(2026, 11, 21),
-      new Date(2026, 11, 28),
-      new Date(2027, 0, 4),
+      new Date(2026, 11, 7),  // Semaine 1
+      new Date(2026, 11, 14), // Semaine 2
+      new Date(2026, 11, 21), // Semaine 3
+      new Date(2027, 3, 19),  // Semaine 20 (19 avril 2027)
+      new Date(2027, 3, 26),  // Semaine 21 (26 avril 2027 — au-delà de 20 semaines !)
+      new Date(2027, 4, 3),   // Semaine 22 (3 mai 2027)
+      new Date(2027, 4, 17),  // Semaine 24 (17 mai 2027)
+      new Date(2027, 5, 21),  // Semaine 29 (21 juin 2027)
     ];
 
     for (const monday of expectedMondays) {
@@ -322,6 +347,29 @@ describe('planning hebdomadaire', () => {
       expect(weeklyMondayFires[1].firedAt.getMinutes()).toBe(0);
     }
 
+    // Avec un seul créneau reporté le jour même, l’horizon hors ligne couvre 52 semaines (1 an complet : 29 nov. 2027) sous le plafond de 64
+    await applyWeeklyPlan(
+      {
+        review: { enabled: true, time: '09:30', days: [2] as 2[] },
+        memorization: { enabled: false, time: '19:00', days: [] },
+      },
+      bodies,
+      {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: true,
+        now: practiceAt,
+      },
+    );
+    expect(pendingQueue.length).toBeLessThanOrEqual(IOS_PENDING_NOTIFICATION_CAP);
+    const week52Fires = deliverBetween(
+      new Date(2027, 10, 29, 0, 0, 0),
+      new Date(2027, 10, 29, 23, 59, 59),
+    ).filter((f) => f.body === 'review');
+    expect(week52Fires).toHaveLength(1);
+    expect(week52Fires[0].firedAt.getHours()).toBe(9);
+    expect(week52Fires[0].firedAt.getMinutes()).toBe(30);
+
     // Et une pratique APRÈS l’heure prévue (ex. lundi 10:15 après 09:30) conserve directement `{ on, repeats: true }`
     const afterSlotMonday = new Date(2026, 10, 30, 10, 15, 0);
     await applyWeeklyPlan(
@@ -341,5 +389,75 @@ describe('planning hebdomadaire', () => {
       on: { weekday: 2, hour: 9, minute: 30 },
       repeats: true,
     });
+  });
+
+  it('reconverge automatiquement vers une récurrence permanente (`repeats: true`) dès le créneau du jour passé (testé jusqu’à 104 semaines sans ouverture) et expose la note produit', async () => {
+    vi.useFakeTimers();
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0); // Lundi 30 nov. 2026 08:15
+    vi.setSystemTime(practiceAt);
+    mocks.native = true;
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+    let pendingQueue: SimNotif[] = [];
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      pendingQueue = [
+        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    await applyWeeklyPlan(
+      {
+        review: { enabled: true, time: '09:30', days: [2] as 2[] },
+        memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
+      },
+      bodies,
+      {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: true,
+        now: practiceAt,
+      },
+    );
+
+    // À 08:15, aucune alarme récurrente du lundi n'est active pour éviter toute sonnerie à 09:30 / 20:00 aujourd’hui
+    expect(pendingQueue.some((n) => n.schedule?.on?.weekday === 2)).toBe(false);
+
+    // Dès que les créneaux du jour sont passés (après 20:01 le même lundi, sans aucune navigation utilisateur),
+    // le minuteur de reconvergence rétablit automatiquement `{ on: { weekday: 2, ... }, repeats: true }` perpétuel !
+    await vi.advanceTimersByTimeAsync(12 * 3_600_000); // -> 20:15 le lundi 30 nov. 2026
+
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule).toEqual({
+      on: { weekday: 2, hour: 20, minute: 0 },
+      repeats: true,
+    });
+
+    // Et la note produit documente explicitement l’horizon hors ligne (24–52 semaines / plafond 64) en FR et EN
+    expect(getMemorizationModeCopy('fr').weeklyDeferredHorizonNote).toMatch(/24.*52.*64/);
+    expect(getMemorizationModeCopy('en').weeklyDeferredHorizonNote).toMatch(/24.*52.*64/);
   });
 });

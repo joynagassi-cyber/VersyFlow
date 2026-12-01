@@ -13,6 +13,7 @@ import {
   MockReviewLogRepository,
 } from '@/dev/mock/repositories';
 import {
+  canonicalizeRecordEndVerse,
   legacySingleVerseRecordUuid,
   recordUuid,
 } from '@/infrastructure/repository/ports';
@@ -901,5 +902,130 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(restoredRes).toEqual({ added: 3, skipped: 0, failed: false });
     expect((await service.getMemorizedRecord('joh', 3, 18, 'lsg', PROFILE_ID))?.endVerse).toBeUndefined();
     expect((await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID))?.favorite).toBe(true);
+  });
+
+  it('10. Preserves genuine multi-verse passages with a bare numeric bibleVerseReference ("16") across canonicalization, migration, and backup import', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+    const johnTexts = [
+      "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+      'Celui qui croit en lui n’est point jugé.',
+    ];
+
+    const numericRefPassageCandidate = {
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 18,
+      translationId: 'lsg',
+      bibleVerseReference: '16',
+      bibleVerseText: johnTexts.join(' '),
+      verseTexts: johnTexts,
+      targetId: 'joh:3:16-18:lsg',
+      targetType: 'passage' as const,
+    };
+
+    // 1. Canonicalization never collapses an ambiguous numeric-reference passage with its own passage targetId into undefined
+    expect(canonicalizeRecordEndVerse(numericRefPassageCandidate)).toBe(18);
+    expect(
+      canonicalizeRecordEndVerse({
+        ...numericRefPassageCandidate,
+        targetId: undefined,
+      }),
+    ).toBe(18);
+
+    // 2. Repository migration preserves the passage 16–18 intact (never turning it into single-verse Jean 3:16)
+    const preExistingId = 'uuid-genuine-numeric-passage-16-18';
+    mockDb.put('memorization_records', {
+      ...numericRefPassageCandidate,
+      id: preExistingId,
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      status: 'in-progress' as const,
+      fsrsState: {
+        stability: 9.2,
+        difficulty: 4.1,
+        recallProbability: 0.92,
+        lastInterval: 4,
+        nextInterval: 9,
+        elapsedDays: 2,
+        repetitions: 3,
+        requestedRetention: 0.9,
+      },
+      favorite: true,
+      tags: ['passage-numérique'],
+      createdAt: T0 - 7 * DAY_MS,
+      lastReviewedAt: T0 - 2 * DAY_MS,
+      nextReviewAt: T0 + 7 * DAY_MS,
+      reviewCount: 3,
+      totalReviewMinutes: 4,
+      wordPerformance: [],
+    });
+
+    const rowsAfterMigration = await memRepo.listByUser(USER_ID);
+    expect(rowsAfterMigration).toHaveLength(1);
+    expect(rowsAfterMigration[0].endVerse).toBe(18);
+    expect(rowsAfterMigration[0].targetType).toBe('passage');
+    expect(rowsAfterMigration[0].targetId).toBe('joh:3:16-18:lsg');
+    expect(rowsAfterMigration[0].bibleVerseReference).toBe('16');
+    expect(rowsAfterMigration[0].verseTexts).toEqual(johnTexts);
+
+    // Single-verse lookup for Jean 3:16 stays null, while passage lookup for 16–18 finds it
+    expect(await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID)).toBeNull();
+    const loadedPassage = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    expect(loadedPassage).not.toBeNull();
+    expect(loadedPassage?.endVerse).toBe(18);
+    expect(loadedPassage?.favorite).toBe(true);
+
+    // 3. Backup parse + import also preserves a genuine numeric-reference passage 16–18 without converting it to single-verse
+    mockDb.reset();
+    const parsed = parseBackup(
+      JSON.stringify({
+        app: 'versyflow',
+        version: 1,
+        records: [
+          {
+            ...numericRefPassageCandidate,
+            status: 'in-progress',
+            fsrsState: {
+              stability: 9.2,
+              difficulty: 4.1,
+              recallProbability: 0.92,
+              lastInterval: 4,
+              nextInterval: 9,
+              elapsedDays: 2,
+              repetitions: 3,
+              requestedRetention: 0.9,
+            },
+            favorite: true,
+            tags: ['passage-numérique'],
+            createdAt: T0 - 7 * DAY_MS,
+            lastReviewedAt: T0 - 2 * DAY_MS,
+            nextReviewAt: T0 + 7 * DAY_MS,
+            reviewCount: 3,
+            totalReviewMinutes: 4,
+            wordPerformance: [],
+          },
+        ],
+      }),
+    );
+
+    const importRes = await importBackup(
+      parsed,
+      {
+        getAllMemorized: () => service.getAllMemorized(PROFILE_ID),
+        saveMemorizedRecord: (r) => service.saveMemorizedRecord(r, PROFILE_ID),
+      },
+      () => true,
+    );
+    expect(importRes).toEqual({ added: 1, skipped: 0, failed: false });
+
+    const importedPassage = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    expect(importedPassage).not.toBeNull();
+    expect(importedPassage?.endVerse).toBe(18);
+    expect(importedPassage?.targetType).toBe('passage');
+    expect(importedPassage?.bibleVerseReference).toBe('16');
+    expect(importedPassage?.verseTexts).toEqual(johnTexts);
+    expect(await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID)).toBeNull();
   });
 });

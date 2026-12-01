@@ -123,17 +123,57 @@ function isolationState(): { installed: boolean; scopeActive: boolean } | null {
 }
 
 /**
- * Number of weekly occurrences pre-scheduled ahead (`J+7, J+14, ..., J+140`)
- * when today's weekly slot is deferred because practice already occurred before
- * the scheduled hour. Capacitor's `{ on: { weekday, hour, minute }, repeats: true }`
- * has no "notBefore" field and would otherwise fire later today, while
- * `{ at, repeats: true }` repeats on `at - now` (`7d + delta`) and drifts each
- * week. Pre-scheduling exact weekly occurrences preserves multi-month weekly
- * recurrence without reopening the app while remaining well below iOS's 64-item
- * pending notification cap; any later sync after today's slot collapses it back
- * to `{ on: { weekday, hour, minute }, repeats: true }`.
+ * Native pending-notification budget and deferred weekly horizon policy.
+ *
+ * Why a multi-layer strategy is required on Capacitor 8 (`@capacitor/local-notifications`):
+ * 1. `{ on: { weekday, hour, minute }, repeats: true }` has no `notBefore` field:
+ *    if scheduled *before* `HH:MM` on a practice day, both Android `DateMatch` and
+ *    iOS `UNCalendarNotificationTrigger` would fire later today, violating same-day
+ *    post-practice silence.
+ * 2. `{ at, repeats: true }` repeats on `at - now` (`7d + delta`), drifting later
+ *    each week.
+ * 3. iOS `UNUserNotificationCenter` caps total pending notifications per app at 64.
+ *
+ * Resolution:
+ * - Once `now > HH:MM:59.999` on the practice day, `{ on: { weekday, hour, minute }, repeats: true }`
+ *   is registered directly and repeats perpetually forever.
+ * - While `now <= HH:MM:59.999` on the practice day:
+ *   a) We pre-schedule `computeDeferredWeeklyHorizonWeeks(...)` exact weekly `{ at }`
+ *      occurrences (`24..52` weeks — up to 1 full year — dynamically sized to fit
+ *      strictly within iOS's 64-notification ceiling alongside perpetual weekly and
+ *      adaptive reminders) so cold-terminated devices continue firing well beyond
+ *      20 weeks without reopening the app;
+ *   b) `armDeferredWeeklyReconvergence(...)` schedules an automatic post-slot timer
+ *      for `HH:MM:59.999 + 1s` today AND subscribes to Capacitor notification
+ *      delivery/action + foreground events so as soon as today's slot has passed,
+ *      the deferred horizon is automatically upgraded back to permanent
+ *      `{ on: { weekday, hour, minute }, repeats: true }` without manual UI action;
+ *   c) The offline horizon (`24–52` weeks under the 64-notification OS limit) is
+ *      explicitly disclosed in the weekly planner UI.
  */
-export const DEFERRED_WEEKLY_HORIZON_WEEKS = 20;
+export const IOS_PENDING_NOTIFICATION_CAP = 64;
+export const ADAPTIVE_NOTIFICATION_RESERVE = 4;
+export const WEEKLY_PENDING_NOTIFICATION_BUDGET =
+  IOS_PENDING_NOTIFICATION_CAP - ADAPTIVE_NOTIFICATION_RESERVE; // 60
+export const MIN_DEFERRED_WEEKLY_HORIZON_WEEKS = 24;
+export const MAX_DEFERRED_WEEKLY_HORIZON_WEEKS = 52;
+export const DEFERRED_WEEKLY_HORIZON_WEEKS = MAX_DEFERRED_WEEKLY_HORIZON_WEEKS;
+
+export function computeDeferredWeeklyHorizonWeeks(params: {
+  perpetualWeeklySlots: number;
+  deferredTodaySlots: number;
+}): number {
+  const deferred = Math.max(1, params.deferredTodaySlots);
+  const perpetual = Math.max(0, params.perpetualWeeklySlots);
+  const available = Math.max(
+    deferred,
+    WEEKLY_PENDING_NOTIFICATION_BUDGET - perpetual,
+  );
+  return Math.min(
+    MAX_DEFERRED_WEEKLY_HORIZON_WEEKS,
+    Math.max(1, Math.floor(available / deferred)),
+  );
+}
 
 export function deferredWeeklyHorizonId(
   kindIndex: 0 | 1,
@@ -155,11 +195,22 @@ export function isWeeklyReminderId(id: number): boolean {
   );
 }
 
+let deferredReconvergenceTimers: Array<ReturnType<typeof setTimeout>> = [];
+let reconvergenceListenersInstalled = false;
+
+export function clearDeferredWeeklyReconvergenceTimers(): void {
+  for (const timer of deferredReconvergenceTimers) {
+    clearTimeout(timer);
+  }
+  deferredReconvergenceTimers = [];
+}
+
 /**
  * Cancel all scheduled weekly reminder notifications (`101..107`, `111..117`)
  * on native devices without touching Demo / isolated environments.
  */
 export async function cancelWeeklyPlanNotifications(): Promise<void> {
+  clearDeferredWeeklyReconvergenceTimers();
   const isolation = isolationState();
   if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive) || isMockMode()) {
     return;
@@ -264,6 +315,29 @@ export function buildWeeklyPlanNotifications(
   // JS getDay(): 0=Sun..6=Sat -> Capacitor Weekday: 1=Sun..7=Sat
   const todayWeekday = (nowDate.getDay() + 1) as ReminderDay;
 
+  let perpetualWeeklySlots = 0;
+  let deferredTodaySlots = 0;
+  for (const kind of ['review', 'memorization'] as const) {
+    const item = normalized[kind];
+    if (!item.enabled) continue;
+    const [rawHour, rawMinute] = item.time.split(':').map(Number);
+    const { hour, minute } = clampWeeklyReminderTime(rawHour, rawMinute, quietGuard);
+    for (const day of item.days) {
+      const todaySlotEnd = new Date(nowDate);
+      todaySlotEnd.setHours(hour, minute, 59, 999);
+      if (completedToday && day === todayWeekday && nowDate.getTime() <= todaySlotEnd.getTime()) {
+        deferredTodaySlots += 1;
+      } else {
+        perpetualWeeklySlots += 1;
+      }
+    }
+  }
+
+  const horizonWeeks = computeDeferredWeeklyHorizonWeeks({
+    perpetualWeeklySlots,
+    deferredTodaySlots,
+  });
+
   return (['review', 'memorization'] as const).flatMap<WeeklyPlanNotification>((kind, kindIndex) => {
     const item = normalized[kind];
     if (!item.enabled) return [];
@@ -287,6 +361,7 @@ export function buildWeeklyPlanNotifications(
             minute,
             body: bodies[kind],
             nowDate,
+            horizonWeeks,
           });
         }
       }
@@ -300,6 +375,118 @@ export function buildWeeklyPlanNotifications(
       ];
     });
   });
+}
+
+/**
+ * Reconverge any deferred one-shot weekly occurrences back to permanent
+ * `{ on: { weekday, hour, minute }, repeats: true }` once today's scheduled
+ * minute has elapsed (`now > HH:MM:59.999`).
+ */
+export async function reconvergeDeferredWeeklyReminders(
+  nowOverride?: Date,
+): Promise<void> {
+  const isolation = isolationState();
+  if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive) || isMockMode()) {
+    return;
+  }
+  try {
+    const { LocalNotifications } = await import('@capacitor/local-notifications');
+    const pending = await LocalNotifications.getPending();
+    if (!pending.notifications.some((n) => isDeferredWeeklyHorizonId(n.id))) {
+      return;
+    }
+    const nowDate = nowOverride ?? new Date();
+    const plan = loadWeeklyPlan();
+    if (!plan.review.enabled && !plan.memorization.enabled) {
+      return;
+    }
+    const bodies = loadWeeklyPlanBodies();
+    const quietGuard = readStoredQuietHoursGuard();
+    const completedToday = readStoredCompletedToday(nowDate);
+    const ours = pending.notifications.filter((n) => isWeeklyReminderId(n.id));
+    if (ours.length > 0) {
+      await LocalNotifications.cancel({
+        notifications: ours.map(({ id }) => ({ id })),
+      });
+    }
+    const notifications = buildWeeklyPlanNotifications(plan, bodies, {
+      quietHoursGuard: quietGuard,
+      completedToday,
+      now: nowDate,
+    });
+    if (notifications.length > 0) {
+      await LocalNotifications.schedule({ notifications });
+    }
+  } catch {
+    /* ignore native plugin errors */
+  }
+}
+
+export function armDeferredWeeklyReconvergence(params: {
+  plan: WeeklyReminderPlan;
+  quietHoursGuard: boolean;
+  completedToday: boolean;
+  nowDate: Date;
+}): void {
+  clearDeferredWeeklyReconvergenceTimers();
+  const isolation = isolationState();
+  if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive) || isMockMode()) {
+    return;
+  }
+
+  if (!reconvergenceListenersInstalled) {
+    reconvergenceListenersInstalled = true;
+    void import('@capacitor/local-notifications')
+      .then(({ LocalNotifications }) => {
+        if (typeof LocalNotifications.addListener === 'function') {
+          void LocalNotifications.addListener('localNotificationReceived', () => {
+            void reconvergeDeferredWeeklyReminders();
+          });
+          void LocalNotifications.addListener('localNotificationActionPerformed', () => {
+            void reconvergeDeferredWeeklyReminders();
+          });
+        }
+      })
+      .catch(() => {});
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          void reconvergeDeferredWeeklyReminders();
+        }
+      });
+    }
+  }
+
+  if (!params.completedToday) return;
+
+  const todayWeekday = (params.nowDate.getDay() + 1) as ReminderDay;
+  const delays = new Set<number>();
+
+  for (const kind of ['review', 'memorization'] as const) {
+    const item = params.plan[kind];
+    if (!item.enabled || !item.days.includes(todayWeekday)) continue;
+    const [rawHour, rawMinute] = item.time.split(':').map(Number);
+    const { hour, minute } = clampWeeklyReminderTime(
+      rawHour,
+      rawMinute,
+      params.quietHoursGuard,
+    );
+    const slotEnd = new Date(params.nowDate);
+    slotEnd.setHours(hour, minute, 59, 999);
+    const diffMs = slotEnd.getTime() - params.nowDate.getTime();
+    if (diffMs >= 0) {
+      delays.add(diffMs + 1_000);
+    }
+  }
+
+  for (const delayMs of delays) {
+    const targetTime = new Date(params.nowDate.getTime() + delayMs);
+    const timer = setTimeout(() => {
+      void reconvergeDeferredWeeklyReminders(targetTime);
+    }, delayMs);
+    (timer as { unref?: () => void }).unref?.();
+    deferredReconvergenceTimers.push(timer);
+  }
 }
 
 /** Persist fictional plans in demo mode; never invoke the native plugin. */
@@ -347,15 +534,30 @@ export async function applyWeeklyPlan(
   );
   if (ours.length) await LocalNotifications.cancel({ notifications: ours.map(({ id }) => ({ id })) });
   if (!globallyEnabled) {
+    clearDeferredWeeklyReconvergenceTimers();
     savePlanAndBodies();
     return 'native';
   }
+  const nowDate =
+    options?.now instanceof Date
+      ? new Date(options.now.getTime())
+      : typeof options?.now === 'number'
+        ? new Date(options.now)
+        : new Date();
+  const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
+  const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
   const notifications = buildWeeklyPlanNotifications(normalized, bodies, {
-    quietHoursGuard: options?.quietHoursGuard,
-    completedToday: options?.completedToday,
-    now: options?.now,
+    quietHoursGuard: quietGuard,
+    completedToday,
+    now: nowDate,
   });
   if (notifications.length) await LocalNotifications.schedule({ notifications });
   savePlanAndBodies();
+  armDeferredWeeklyReconvergence({
+    plan: normalized,
+    quietHoursGuard: quietGuard,
+    completedToday,
+    nowDate,
+  });
   return 'native';
 }

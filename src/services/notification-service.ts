@@ -21,9 +21,12 @@ import {
 } from '@/domains/notifications/adaptive-reminder-engine';
 import { useAppearanceStore, appearanceStorePersist } from '@/store/appearance-store';
 import {
+  armDeferredWeeklyReconvergence,
   buildDeferredWeeklyOccurrences,
   buildWeeklyPlanNotifications,
   clampWeeklyReminderTime,
+  clearDeferredWeeklyReconvergenceTimers,
+  computeDeferredWeeklyHorizonWeeks,
   isWeeklyReminderId,
   loadWeeklyPlan,
   loadWeeklyPlanBodies,
@@ -569,6 +572,7 @@ export class NotificationService {
     try {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
       if (!mergedSettings.enabled) {
+        clearDeferredWeeklyReconvergenceTimers();
         await this.cancelAllVersyFlowReminderIds(LocalNotifications);
         return snapshot;
       }
@@ -580,14 +584,18 @@ export class NotificationService {
       const todayWeeklyMemId = 110 + todayWeekday;
 
       const pending = await LocalNotifications.getPending();
-      const unmanagedDeferredToSchedule: Array<{
-        id: number;
-        title: string;
+      const unmanagedDeferredSpecs: Array<{
+        primaryId: number;
+        kindIndex: 0 | 1;
+        hour: number;
+        minute: number;
         body: string;
-        schedule: { at: Date };
       }> = [];
       const fallbackBodies = loadWeeklyPlanBodies(options?.locale);
       const quietGuard = mergedSettings.quietHoursGuard !== false;
+      const unmanagedWeeklyTotal = !hasSavedWeeklyPlan
+        ? pending.notifications.filter((n) => (n.id >= 101 && n.id <= 107) || (n.id >= 111 && n.id <= 117)).length
+        : 0;
 
       const toCancel = pending.notifications
         .filter((notification) => {
@@ -617,21 +625,17 @@ export class NotificationService {
             const todaySlotEnd = new Date(nowDate);
             todaySlotEnd.setHours(hour, minute, 59, 999);
             if (nowDate.getTime() <= todaySlotEnd.getTime()) {
-              unmanagedDeferredToSchedule.push(
-                ...buildDeferredWeeklyOccurrences({
-                  primaryId: id,
-                  kindIndex,
-                  day: todayWeekday,
-                  hour,
-                  minute,
-                  body:
-                    notification.body ||
-                    (kindIndex === 0
-                      ? fallbackBodies.review
-                      : fallbackBodies.memorization),
-                  nowDate,
-                }),
-              );
+              unmanagedDeferredSpecs.push({
+                primaryId: id,
+                kindIndex,
+                hour,
+                minute,
+                body:
+                  notification.body ||
+                  (kindIndex === 0
+                    ? fallbackBodies.review
+                    : fallbackBodies.memorization),
+              });
               return true;
             }
             return false;
@@ -643,6 +647,19 @@ export class NotificationService {
       if (toCancel.length > 0) {
         await LocalNotifications.cancel({ notifications: toCancel });
       }
+
+      const unmanagedHorizonWeeks = computeDeferredWeeklyHorizonWeeks({
+        perpetualWeeklySlots: Math.max(0, unmanagedWeeklyTotal - unmanagedDeferredSpecs.length),
+        deferredTodaySlots: unmanagedDeferredSpecs.length,
+      });
+      const unmanagedDeferredToSchedule = unmanagedDeferredSpecs.flatMap((spec) =>
+        buildDeferredWeeklyOccurrences({
+          ...spec,
+          day: todayWeekday,
+          nowDate,
+          horizonWeeks: unmanagedHorizonWeeks,
+        }),
+      );
 
       const coordinatedWeeklyNotifications = hasSavedWeeklyPlan
         ? buildWeeklyPlanNotifications(
@@ -680,6 +697,15 @@ export class NotificationService {
       await LocalNotifications.schedule({
         notifications: allToSchedule,
       });
+
+      if (hasSavedWeeklyPlan) {
+        armDeferredWeeklyReconvergence({
+          plan: weeklyPlan,
+          quietHoursGuard: quietGuard,
+          completedToday: snapshot.completedToday,
+          nowDate,
+        });
+      }
     } catch {
       /* ignore native plugin errors */
     }

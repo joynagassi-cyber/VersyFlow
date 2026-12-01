@@ -38,6 +38,7 @@ export function WeeklyReminderPlanner() {
   return <section className="g2 weekly-planner">
     <h2>{t('weeklyReminders.title', 'Planning hebdomadaire')}</h2>
     <p className="weekly-planner-hint">{t('weeklyReminders.intro', 'Choisissez séparément les jours et l’heure de vos révisions et de votre mémorisation.')}</p>
+    <p className="weekly-planner-hint" role="note">{copy.weeklyDeferredHorizonNote}</p>
     {!reminderEnabled && <p className="weekly-planner-hint" role="note">{copy.weeklyPausedByGlobalNote}</p>}
     {(['review', 'memorization'] as const).map((kind) => <div key={kind} className="weekly-planner-group">
       <div className="weekly-planner-heading">

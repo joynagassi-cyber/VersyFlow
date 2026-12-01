@@ -187,9 +187,10 @@ function mergeDuplicateBucket(
   const rawBestRef =
     sorted.find((r) => r.bibleVerseReference?.includes(':'))?.bibleVerseReference ??
     winner.bibleVerseReference;
-  const bestRef = /^\d+$/.test((rawBestRef ?? '').trim())
-    ? `${bibleBookName(winner.bookId, 'fr')} ${winner.chapterNumber}:${winner.verseNumber}`
-    : rawBestRef;
+  const bestRef =
+    canonicalEnd === undefined && /^\d+$/.test((rawBestRef ?? '').trim())
+      ? `${bibleBookName(winner.bookId, 'fr')} ${winner.chapterNumber}:${winner.verseNumber}`
+      : rawBestRef;
 
   // Multi-verse passages keep the richest `verseTexts`; single-verse records
   // (including migrated legacy per-verse passage segments) keep `[bibleVerseText]`.
@@ -205,6 +206,14 @@ function mergeDuplicateBucket(
         ? [winner.bibleVerseText]
         : richestVerseTexts;
 
+  const singleVerseKey = `${winner.bookId}:${winner.chapterNumber}:${winner.verseNumber}:${winner.translationId}`;
+  const resolvedTargetId =
+    canonicalEnd !== undefined &&
+    winner.targetId &&
+    winner.targetId !== singleVerseKey
+      ? winner.targetId
+      : canonicalId;
+
   return {
     ...winner,
     id: canonicalId,
@@ -212,7 +221,7 @@ function mergeDuplicateBucket(
     endVerse: canonicalEnd,
     bibleVerseReference: bestRef,
     verseTexts: resolvedVerseTexts,
-    targetId: canonicalId,
+    targetId: resolvedTargetId,
     targetType: canonicalEnd ? 'passage' : 'single-verse',
     favorite: bucket.some((r) => Boolean(r.favorite)),
     tags: Array.from(new Set(bucket.flatMap((r) => r.tags ?? []))),
@@ -298,7 +307,11 @@ export class MockMemorizationRepository implements IMemorizationRepository {
           staleIds.set(old.id, canonicalId);
           persistRecordAlias(uid, old.id, canonicalId);
         }
-        if (old.targetId && old.targetId !== canonicalId) {
+        if (
+          old.targetId &&
+          old.targetId !== canonicalId &&
+          old.targetId !== merged.targetId
+        ) {
           staleIds.set(old.targetId, canonicalId);
           persistRecordAlias(uid, old.targetId, canonicalId);
         }
@@ -349,9 +362,11 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     const uid = owner(userId);
     const healedRows = this.deduplicateUserRecords(uid);
     const canonicalEnd = canonicalRecordEndVerse(record, healedRows);
-    const normalizedRef = /^\d+$/.test((record.bibleVerseReference ?? '').trim())
-      ? `${bibleBookName(record.bookId, 'fr')} ${record.chapterNumber}:${record.verseNumber}`
-      : record.bibleVerseReference;
+    const normalizedRef =
+      canonicalEnd === undefined &&
+      /^\d+$/.test((record.bibleVerseReference ?? '').trim())
+        ? `${bibleBookName(record.bookId, 'fr')} ${record.chapterNumber}:${record.verseNumber}`
+        : record.bibleVerseReference;
     const normalizedRecord = {
       ...record,
       bibleVerseReference: normalizedRef,

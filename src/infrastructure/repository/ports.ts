@@ -124,11 +124,6 @@ export function isLegacyPerVersePassageSegment(
     return true;
   }
 
-  const trimmedRef = (record.bibleVerseReference ?? '').trim();
-  if (/^\d+$/.test(trimmedRef)) {
-    return true;
-  }
-
   if (Array.isArray(record.verseTexts) && record.verseTexts.length > 1) {
     const nonEmptyTexts = record.verseTexts.map((t) => t.trim()).filter(Boolean);
     const trimmedBody = (record.bibleVerseText ?? '').trim();

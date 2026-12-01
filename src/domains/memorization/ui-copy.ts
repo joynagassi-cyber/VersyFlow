@@ -59,6 +59,8 @@ export function getMemorizationModeCopy(lang?: string | null) {
       cadenceWeeklyLabel: 'Hebdomadaire (J+7)',
       weeklyPausedByGlobalNote:
         'Rappels généraux désactivés : votre planning hebdomadaire est conservé, mais aucune notification ne sera émise tant que l’interrupteur général reste désactivé.',
+      weeklyDeferredHorizonNote:
+        'Silence le jour même après une séance : un créneau prévu plus tard dans la journée est reporté à la semaine suivante (24 à 52 semaines préprogrammées hors ligne dans la limite mobile de 64 notifications, puis reconverti automatiquement en récurrence permanente dès l’heure passée ou la réouverture suivante).',
     };
   }
 
@@ -106,5 +108,7 @@ export function getMemorizationModeCopy(lang?: string | null) {
     cadenceWeeklyLabel: 'Weekly (D+7)',
     weeklyPausedByGlobalNote:
       'Global reminders are off: your weekly schedule is saved locally, and no notifications will fire while the master switch is disabled.',
+    weeklyDeferredHorizonNote:
+      'Same-day silence after practice: a reminder scheduled later today is deferred to next week (24–52 weeks pre-scheduled offline within the 64-notification mobile limit, and automatically restored to permanent weekly recurrence once today’s slot passes or on the next app wake).',
   };
 }
