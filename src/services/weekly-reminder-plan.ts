@@ -402,6 +402,11 @@ export function isWeeklyReminderId(id: number): boolean {
 
 let deferredReconvergenceTimers: Array<ReturnType<typeof setTimeout>> = [];
 let reconvergenceListenersInstalled = false;
+let reconvergenceChain: Promise<unknown> = Promise.resolve();
+
+export function getDeferredWeeklyReconvergenceTimerCount(): number {
+  return deferredReconvergenceTimers.length;
+}
 
 export function clearDeferredWeeklyReconvergenceTimers(): void {
   for (const timer of deferredReconvergenceTimers) {
@@ -755,7 +760,17 @@ export function buildWeeklyPlanNotifications(
  * minute has elapsed (`now > HH:MM:59.999`), AND recover any omitted/unscheduled
  * weekly slots whenever pending-notification capacity opens up.
  */
-export async function reconvergeDeferredWeeklyReminders(
+export function reconvergeDeferredWeeklyReminders(
+  nowOverride?: Date,
+): Promise<WeeklyPlanCapacityReport | null> {
+  const next = reconvergenceChain
+    .catch(() => null)
+    .then(() => runReconvergeDeferredWeeklyReminders(nowOverride));
+  reconvergenceChain = next;
+  return next;
+}
+
+async function runReconvergeDeferredWeeklyReminders(
   nowOverride?: Date,
 ): Promise<WeeklyPlanCapacityReport | null> {
   const isolation = isolationState();
@@ -791,6 +806,7 @@ export async function reconvergeDeferredWeeklyReminders(
       !allPrimaryPerpetualPresent;
 
     if (!hasDeferredInPending && !needsCapacityRecovery) {
+      clearDeferredWeeklyReconvergenceTimers();
       return null;
     }
 
@@ -900,9 +916,13 @@ export function armDeferredWeeklyReconvergence(params: {
   }
 
   for (const delayMs of delays) {
-    const targetTime = new Date(params.nowDate.getTime() + delayMs);
     const timer = setTimeout(() => {
-      void reconvergeDeferredWeeklyReminders(targetTime);
+      deferredReconvergenceTimers = deferredReconvergenceTimers.filter((t) => t !== timer);
+      // Read the real wall clock at callback execution time (`new Date()`) rather
+      // than the nominal target time computed before scheduling, so a timer delayed
+      // by OS suspension past later slots or across a day change converges immediately
+      // without keeping passed slots deferred or arming redundant timers.
+      void reconvergeDeferredWeeklyReminders();
     }, delayMs);
     (timer as { unref?: () => void }).unref?.();
     deferredReconvergenceTimers.push(timer);

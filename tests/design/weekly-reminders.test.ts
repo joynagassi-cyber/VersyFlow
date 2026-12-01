@@ -7,6 +7,7 @@ import {
   clearDeferredWeeklyReconvergenceTimers,
   computeDeferredWeeklyHorizonWeeks,
   DEFAULT_WEEKLY_PLAN,
+  getDeferredWeeklyReconvergenceTimerCount,
   IOS_PENDING_NOTIFICATION_CAP,
   loadWeeklyPlanCapacityState,
   normalizeWeeklyPlan,
@@ -938,5 +939,135 @@ describe('planning hebdomadaire', () => {
     );
     expect(scheduledDaily).toHaveLength(1);
     expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+  });
+
+  it('un minuteur exécuté en retard (après suspension au-delà du second créneau à 21 h, ou après un changement de jour) lit l’horloge réelle, reconverge immédiatement tous les créneaux passés et n’arme aucun délai inutile', async () => {
+    vi.useFakeTimers();
+    mocks.native = true;
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+    let pendingQueue: SimNotif[] = [];
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      pendingQueue = [
+        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    // Cas A : Pratique le lundi 30 nov. 2026 à 08:15, créneaux à 09:30 (`102`) et 20:00 (`112`).
+    // Le 1er minuteur (délai nominal = 76m00.999s, prévu pour 09:31:00.999) ne s’exécute qu’à 21:00 suite à une suspension.
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0, 0);
+    vi.setSystemTime(practiceAt);
+
+    const firstDelayMs =
+      new Date(2026, 10, 30, 9, 30, 59, 999).getTime() - practiceAt.getTime() + 1_000;
+
+    await applyWeeklyPlan(
+      {
+        review: { enabled: true, time: '09:30', days: [2] as 2[] },
+        memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
+      },
+      bodies,
+      {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: true,
+        now: practiceAt,
+      },
+    );
+
+    expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(2);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.at).toBeInstanceOf(Date);
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at).toBeInstanceOf(Date);
+
+    // Décale l’horloge système de sorte qu’à l’expiration du SEUL premier délai (`firstDelayMs`),
+    // l’horloge réelle vaille exactement lundi 30 nov. 2026 à 21:00:00.000 (après le créneau de 20:00 !)
+    const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout');
+    const monday9pm = new Date(2026, 10, 30, 21, 0, 0, 0);
+    vi.setSystemTime(new Date(monday9pm.getTime() - firstDelayMs));
+    await vi.advanceTimersByTimeAsync(firstDelayMs);
+
+    expect(new Date().getTime()).toBe(monday9pm.getTime());
+    // Dès ce premier callback tardif, `102` ET `112` sont tous deux redevenus récurrents permanents (`repeats: true`),
+    // aucune occurrence différée ne subsiste, et aucun minuteur résiduel ou réarmé n’existe !
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule).toEqual({
+      on: { weekday: 2, hour: 20, minute: 0 },
+      repeats: true,
+    });
+    expect(pendingQueue.some((n) => Boolean(n.schedule?.at))).toBe(false);
+    expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
+    expect(
+      setTimeoutSpy.mock.calls.filter(([, delay]) => typeof delay === 'number' && delay > 0),
+    ).toHaveLength(0);
+
+    // Cas B : Même pratique le lundi à 08:15 (avec aussi un créneau du mardi à 09:30 `103`),
+    // mais la suspension dure jusqu’au lendemain MARDI 1er déc. 2026 à 08:00 (après changement de jour, AVANT 09:30 et 20:00 !).
+    pendingQueue = [];
+    vi.setSystemTime(practiceAt);
+
+    await applyWeeklyPlan(
+      {
+        review: { enabled: true, time: '09:30', days: [2, 3] as (2 | 3)[] },
+        memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
+      },
+      bodies,
+      {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: true,
+        now: practiceAt,
+      },
+    );
+    expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(2);
+
+    setTimeoutSpy.mockClear();
+    const tuesday8am = new Date(2026, 11, 1, 8, 0, 0, 0);
+    vi.setSystemTime(new Date(tuesday8am.getTime() - firstDelayMs));
+    await vi.advanceTimersByTimeAsync(firstDelayMs);
+
+    expect(new Date().getTime()).toBe(tuesday8am.getTime());
+    expect(readStoredCompletedToday(tuesday8am)).toBe(false);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 103)?.schedule).toEqual({
+      on: { weekday: 3, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule).toEqual({
+      on: { weekday: 2, hour: 20, minute: 0 },
+      repeats: true,
+    });
+    expect(pendingQueue.some((n) => Boolean(n.schedule?.at))).toBe(false);
+    expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
+    expect(
+      setTimeoutSpy.mock.calls.filter(([, delay]) => typeof delay === 'number' && delay > 0),
+    ).toHaveLength(0);
+    setTimeoutSpy.mockRestore();
   });
 });
