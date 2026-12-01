@@ -21,7 +21,9 @@ import {
 } from '@/domains/notifications/adaptive-reminder-engine';
 import { useAppearanceStore, appearanceStorePersist } from '@/store/appearance-store';
 import {
+  buildDeferredWeeklyOccurrences,
   buildWeeklyPlanNotifications,
+  clampWeeklyReminderTime,
   isWeeklyReminderId,
   loadWeeklyPlan,
   loadWeeklyPlanBodies,
@@ -578,6 +580,15 @@ export class NotificationService {
       const todayWeeklyMemId = 110 + todayWeekday;
 
       const pending = await LocalNotifications.getPending();
+      const unmanagedDeferredToSchedule: Array<{
+        id: number;
+        title: string;
+        body: string;
+        schedule: { at: Date };
+      }> = [];
+      const fallbackBodies = loadWeeklyPlanBodies(options?.locale);
+      const quietGuard = mergedSettings.quietHoursGuard !== false;
+
       const toCancel = pending.notifications
         .filter((notification) => {
           const { id } = notification;
@@ -588,10 +599,42 @@ export class NotificationService {
             return true;
           }
           if (
+            !hasSavedWeeklyPlan &&
             snapshot.completedToday &&
             (id === todayWeeklyReviewId || id === todayWeeklyMemId)
           ) {
-            return true;
+            const onHour = notification.schedule?.on?.hour;
+            const onMinute = notification.schedule?.on?.minute;
+            const kindIndex: 0 | 1 = id === todayWeeklyMemId ? 1 : 0;
+            const rawHour =
+              typeof onHour === 'number' ? onHour : kindIndex === 0 ? 9 : 19;
+            const rawMinute = typeof onMinute === 'number' ? onMinute : 0;
+            const { hour, minute } = clampWeeklyReminderTime(
+              rawHour,
+              rawMinute,
+              quietGuard,
+            );
+            const todaySlotEnd = new Date(nowDate);
+            todaySlotEnd.setHours(hour, minute, 59, 999);
+            if (nowDate.getTime() <= todaySlotEnd.getTime()) {
+              unmanagedDeferredToSchedule.push(
+                ...buildDeferredWeeklyOccurrences({
+                  primaryId: id,
+                  kindIndex,
+                  day: todayWeekday,
+                  hour,
+                  minute,
+                  body:
+                    notification.body ||
+                    (kindIndex === 0
+                      ? fallbackBodies.review
+                      : fallbackBodies.memorization),
+                  nowDate,
+                }),
+              );
+              return true;
+            }
+            return false;
           }
           return false;
         })
@@ -604,14 +647,14 @@ export class NotificationService {
       const coordinatedWeeklyNotifications = hasSavedWeeklyPlan
         ? buildWeeklyPlanNotifications(
             weeklyPlan,
-            loadWeeklyPlanBodies(options?.locale),
+            fallbackBodies,
             {
-              quietHoursGuard: mergedSettings.quietHoursGuard !== false,
+              quietHoursGuard: quietGuard,
               completedToday: snapshot.completedToday,
               now: nowDate,
             },
           )
-        : [];
+        : unmanagedDeferredToSchedule;
 
       const adaptiveNotifications = snapshot.plannedNotifications.map((item) => ({
         id: item.id,

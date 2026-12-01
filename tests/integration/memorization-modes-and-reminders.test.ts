@@ -699,4 +699,207 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       expect(afterSnap.nextReminderAt?.getTime()).toBe(expectedSecondReminderMs);
     }
   });
+
+  it('9. Migrates legacy 73309cb per-verse passage session records (Jean 3:16–18 -> 16, 17, 18) with FSRS/favorite/log continuity while preserving ambiguous passages', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+    const johnTexts = [
+      "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+      'Celui qui croit en lui n’est point jugé.',
+    ];
+
+    // Exact format produced by 73309cb `MemorizationSessionEngine.rateCurrentVerse` + `MockMemorizationRepository.upsert`
+    // for a passage session on Jean 3:16–18: one row per verse, each stamped with `endVerse: 18`,
+    // `targetType: 'passage'`, all 3 `verseTexts`, bare numeric `bibleVerseReference` ('16'/'17'/'18'),
+    // and `targetId: "joh:3:${verse}:lsg"`.
+    const oldSessionRows = [16, 17, 18].map((verse, idx) => {
+      const oldRepoId = recordUuid(USER_ID, {
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: verse,
+        endVerse: 18,
+        translationId: 'lsg',
+      });
+      return {
+        id: oldRepoId,
+        userId: USER_ID,
+        learnerProfileId: PROFILE_ID,
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: verse,
+        endVerse: 18,
+        translationId: 'lsg',
+        bibleVerseReference: `${verse}`,
+        bibleVerseText: johnTexts[idx],
+        verseTexts: [...johnTexts],
+        status: 'in-progress' as const,
+        fsrsState: {
+          stability: verse === 16 ? 7.5 : 3.2,
+          difficulty: verse === 16 ? 4.3 : 5.1,
+          recallProbability: 0.9,
+          lastInterval: verse === 16 ? 3 : 1,
+          nextInterval: verse === 16 ? 7 : 3,
+          elapsedDays: verse === 16 ? 3 : 1,
+          repetitions: verse === 16 ? 2 : 1,
+          requestedRetention: 0.9,
+        },
+        favorite: verse === 16,
+        tags: verse === 16 ? ['évangile'] : [],
+        createdAt: T0 - 10 * DAY_MS,
+        lastReviewedAt: T0 - 3 * DAY_MS,
+        nextReviewAt: T0 - DAY_MS,
+        reviewCount: verse === 16 ? 2 : 1,
+        totalReviewMinutes: 2,
+        wordPerformance: [],
+        targetId: `joh:3:${verse}:lsg`,
+        targetType: 'passage' as const,
+      };
+    });
+
+    for (const row of oldSessionRows) {
+      mockDb.put('memorization_records', row);
+    }
+
+    // Seed two pre-migration review logs for verse 16 (one keyed by old repository UUID, one by legacy recordKey)
+    const oldId16 = oldSessionRows[0].id;
+    await logRepo.append(USER_ID, {
+      id: 'log_old_1',
+      memorizationRecordId: oldId16,
+      answeredAt: T0 - 6 * DAY_MS,
+      rating: 'good',
+      actualInterval: 1,
+      predictedInterval: 3,
+      stabilityBefore: 2.4,
+      stabilityAfter: 4.8,
+      difficultyBefore: 5.0,
+      difficultyAfter: 4.6,
+      wordPerformance: [],
+    });
+    await logRepo.append(USER_ID, {
+      id: 'log_old_2',
+      memorizationRecordId: 'joh:3:16:lsg',
+      answeredAt: T0 - 3 * DAY_MS,
+      rating: 'good',
+      actualInterval: 3,
+      predictedInterval: 7,
+      stabilityBefore: 4.8,
+      stabilityAfter: 7.5,
+      difficultyBefore: 4.6,
+      difficultyAfter: 4.3,
+      wordPerformance: [],
+    });
+
+    // Coexisting genuine ambiguous passage (Psaume 23:1–3 labeled "Psaume 23:1" without a dash)
+    const psalmTexts = [
+      "L'Éternel est mon berger : je ne manquerai de rien.",
+      'Il me fait reposer dans de verts pâturages.',
+      'Il restaure mon âme.',
+    ];
+    await service.saveMemorizedRecord(
+      {
+        bookId: 'psa',
+        chapterNumber: 23,
+        verseNumber: 1,
+        endVerse: 3,
+        translationId: 'lsg',
+        bibleVerseReference: 'Psaume 23:1',
+        bibleVerseText: psalmTexts.join(' '),
+        verseTexts: psalmTexts,
+        targetType: 'passage',
+        status: 'in-progress',
+        fsrsState: {
+          stability: 5,
+          difficulty: 4.8,
+          recallProbability: 0.9,
+          lastInterval: 2,
+          nextInterval: 5,
+          elapsedDays: 2,
+          repetitions: 2,
+          requestedRetention: 0.9,
+        },
+        favorite: false,
+        tags: [],
+        createdAt: T0 - 5 * DAY_MS,
+        lastReviewedAt: T0 - 2 * DAY_MS,
+        nextReviewAt: T0 + 3 * DAY_MS,
+        reviewCount: 2,
+        totalReviewMinutes: 3,
+        wordPerformance: [],
+      },
+      PROFILE_ID,
+    );
+
+    // 1. Canonical single-verse lookup for Jean 3:16 succeeds (NOT null!) and none of 16, 17, 18 becomes 16–18, 17–18, or 18–20!
+    const migrated16 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const migrated17 = await service.getMemorizedRecord('joh', 3, 17, 'lsg', PROFILE_ID);
+    const migrated18 = await service.getMemorizedRecord('joh', 3, 18, 'lsg', PROFILE_ID);
+    expect(migrated16).not.toBeNull();
+    expect(migrated17).not.toBeNull();
+    expect(migrated18).not.toBeNull();
+
+    for (const [rec, v, text] of [
+      [migrated16!, 16, johnTexts[0]],
+      [migrated17!, 17, johnTexts[1]],
+      [migrated18!, 18, johnTexts[2]],
+    ] as const) {
+      expect(rec.verseNumber).toBe(v);
+      expect(rec.endVerse).toBeUndefined();
+      expect(rec.targetType).toBe('single-verse');
+      expect(rec.verseTexts).toEqual([text]);
+      expect(rec.bibleVerseReference).toBe(`Jean 3:${v}`);
+    }
+    expect(migrated16?.favorite).toBe(true);
+    expect(migrated16?.reviewCount).toBe(2);
+    expect(migrated16?.fsrsState.stability).toBe(7.5);
+
+    // 2. Ambiguous genuine passage Psaume 23:1–3 stays intact alongside the migrated per-verse rows
+    const allBeforeReview = await memRepo.listByUser(USER_ID);
+    expect(allBeforeReview).toHaveLength(4);
+    const psalmPassage = allBeforeReview.find((r) => r.bookId === 'psa');
+    expect(psalmPassage?.endVerse).toBe(3);
+    expect(psalmPassage?.targetType).toBe('passage');
+    expect(psalmPassage?.verseTexts).toEqual(psalmTexts);
+
+    // 3. New review on Jean 3:16 continues FSRS state, preserves favorite/tags, and appends to unified review_logs
+    const reviewOutcome = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: johnTexts[0],
+      rating: Rating.GOOD,
+      modality: 'review',
+      now: T0,
+    });
+    expect(reviewOutcome.record.id).toBe(migrated16!.id);
+    expect(reviewOutcome.record.endVerse).toBeUndefined();
+    expect(reviewOutcome.record.favorite).toBe(true);
+    expect(reviewOutcome.record.tags).toEqual(['évangile']);
+    expect(reviewOutcome.record.reviewCount).toBe(3);
+    expect(reviewOutcome.record.fsrsState.repetitions).toBe(3);
+    expect(reviewOutcome.record.fsrsState.stability).toBeGreaterThan(7.5);
+
+    expect(await memRepo.listByUser(USER_ID)).toHaveLength(4);
+    expect(await service.getReviewLogsForRecord(migrated16!.id, PROFILE_ID)).toHaveLength(3);
+    expect(await service.getReviewLogsForRecord(oldId16, PROFILE_ID)).toHaveLength(3);
+    expect(await service.getReviewLogsForRecord('joh:3:16:lsg', PROFILE_ID)).toHaveLength(3);
+
+    // 4. Backup restore of raw 73309cb old-engine JSON also restores 16, 17, 18 as canonical single verses (never 18–20)
+    mockDb.reset();
+    const rawOldBackup = parseBackup(
+      JSON.stringify({ app: 'versyflow', version: 1, records: oldSessionRows }),
+    );
+    const restoredRes = await importBackup(
+      rawOldBackup,
+      {
+        getAllMemorized: () => service.getAllMemorized(PROFILE_ID),
+        saveMemorizedRecord: (r) => service.saveMemorizedRecord(r, PROFILE_ID),
+      },
+      () => true,
+    );
+    expect(restoredRes).toEqual({ added: 3, skipped: 0, failed: false });
+    expect((await service.getMemorizedRecord('joh', 3, 18, 'lsg', PROFILE_ID))?.endVerse).toBeUndefined();
+    expect((await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID))?.favorite).toBe(true);
+  });
 });

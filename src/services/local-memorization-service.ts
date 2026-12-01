@@ -39,7 +39,11 @@ import {
   type FsrsState,
 } from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
-import { normalizeEndVerse, recordUuid } from '@/infrastructure/repository/ports';
+import {
+  canonicalizeRecordEndVerse,
+  recordUuid,
+  type CanonicalEndVerseCandidate,
+} from '@/infrastructure/repository/ports';
 import {
   getMemorizationRepository,
   getReviewLogRepository,
@@ -239,22 +243,15 @@ export class LocalMemorizationService extends MemorizationService {
 
   private computeCanonicalId(
     userId: string,
-    tuple: Pick<
-      MemorizationRecord,
-      'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
-    > &
-      Partial<Pick<MemorizationRecord, 'targetType' | 'verseTexts'>>,
+    tuple: CanonicalEndVerseCandidate,
   ): string {
-    const normalizedEnd =
-      normalizeEndVerse(tuple.verseNumber, tuple.endVerse) ??
-      (tuple.targetType === 'passage' &&
-      Array.isArray(tuple.verseTexts) &&
-      tuple.verseTexts.length > 1
-        ? tuple.verseNumber + tuple.verseTexts.length - 1
-        : undefined);
+    const normalizedEnd = canonicalizeRecordEndVerse(tuple);
     const normalizedTuple = {
-      ...tuple,
+      bookId: tuple.bookId,
+      chapterNumber: tuple.chapterNumber,
+      verseNumber: tuple.verseNumber,
       endVerse: normalizedEnd,
+      translationId: tuple.translationId,
     };
     if (typeof this.repo.computeId === 'function') {
       return this.repo.computeId(userId, normalizedTuple);
@@ -306,13 +303,18 @@ export class LocalMemorizationService extends MemorizationService {
   }
 
   private toRepoRecord(record: MemorizationRecord) {
-    const normalizedEnd =
-      normalizeEndVerse(record.verseNumber, record.endVerse) ??
-      (record.targetType === 'passage' &&
-      Array.isArray(record.verseTexts) &&
-      record.verseTexts.length > 1
-        ? record.verseNumber + record.verseTexts.length - 1
-        : undefined);
+    const normalizedEnd = canonicalizeRecordEndVerse(record);
+    const resolvedVerseTexts =
+      normalizedEnd !== undefined
+        ? record.verseTexts
+        : record.bibleVerseText
+          ? [record.bibleVerseText]
+          : record.verseTexts;
+    const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
+    const resolvedTargetId =
+      normalizedEnd === undefined && record.targetId === singleVerseKey
+        ? undefined
+        : record.targetId;
     return {
       bookId: record.bookId,
       chapterNumber: record.chapterNumber,
@@ -321,7 +323,7 @@ export class LocalMemorizationService extends MemorizationService {
       translationId: record.translationId,
       bibleVerseReference: record.bibleVerseReference,
       bibleVerseText: record.bibleVerseText,
-      verseTexts: record.verseTexts,
+      verseTexts: resolvedVerseTexts,
       status: record.status,
       fsrsState: record.fsrsState,
       nextReviewAt: record.nextReviewAt,
@@ -332,7 +334,7 @@ export class LocalMemorizationService extends MemorizationService {
       wordPerformance: record.wordPerformance,
       favorite: record.favorite,
       tags: record.tags,
-      targetId: record.targetId,
+      targetId: resolvedTargetId,
       targetType: normalizedEnd ? 'passage' : 'single-verse',
     } as Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>;
   }
@@ -454,7 +456,7 @@ export class LocalMemorizationService extends MemorizationService {
         r.bookId === bookId &&
         r.chapterNumber === chapter &&
         r.verseNumber === verse &&
-        normalizeEndVerse(r.verseNumber, r.endVerse) === normalizedEnd &&
+        canonicalizeRecordEndVerse(r, all) === normalizedEnd &&
         r.translationId === translationId,
     );
     return match ? this.normalizeRecord(match) : null;

@@ -81,6 +81,134 @@ export function normalizeEndVerse(
     : undefined;
 }
 
+export interface CanonicalEndVerseCandidate {
+  id?: string;
+  bookId: string;
+  chapterNumber: number;
+  verseNumber: number;
+  endVerse?: number | null;
+  translationId: string;
+  bibleVerseReference?: string;
+  bibleVerseText?: string;
+  verseTexts?: string[];
+  targetId?: string;
+  targetType?: 'single-verse' | 'passage';
+}
+
+/**
+ * Detect per-verse records emitted by the legacy `MemorizationSessionEngine`
+ * (`73309cb`), which wrote **one record per verse** inside a passage session
+ * (`16`, `17`, `18`) while stamping each row with the session's `endVerse`
+ * (`18`), `targetType: 'passage'`, and all `verseTexts` (`[v16, v17, v18]`),
+ * alongside per-verse `targetId: "${bookId}:${chapter}:${verse}:${translation}"`,
+ * bare numeric `bibleVerseReference: "${verse}"`, and single-verse `bibleVerseText`.
+ *
+ * Ambiguous genuine passages (e.g. a real 3-verse passage `16–18` whose display
+ * label is `"Jean 3:16"` without a dash) do NOT carry per-verse legacy engine
+ * markers and are preserved as passages.
+ */
+export function isLegacyPerVersePassageSegment(
+  record: CanonicalEndVerseCandidate,
+  siblings?: readonly CanonicalEndVerseCandidate[],
+): boolean {
+  if (
+    typeof record.endVerse === 'number' &&
+    Number.isFinite(record.endVerse) &&
+    record.endVerse <= record.verseNumber
+  ) {
+    return true;
+  }
+
+  const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
+  if (record.targetId === singleVerseKey || record.id === singleVerseKey) {
+    return true;
+  }
+
+  const trimmedRef = (record.bibleVerseReference ?? '').trim();
+  if (/^\d+$/.test(trimmedRef)) {
+    return true;
+  }
+
+  if (Array.isArray(record.verseTexts) && record.verseTexts.length > 1) {
+    const nonEmptyTexts = record.verseTexts.map((t) => t.trim()).filter(Boolean);
+    const trimmedBody = (record.bibleVerseText ?? '').trim();
+
+    if (trimmedBody.length > 0 && nonEmptyTexts.length > 1) {
+      // Middle/later verse of a legacy passage session: body matches verseTexts[1..]
+      if (
+        trimmedBody !== nonEmptyTexts[0] &&
+        nonEmptyTexts.slice(1).includes(trimmedBody)
+      ) {
+        return true;
+      }
+
+      // Span mismatch: e.g. verse 17..18 (span 2) carrying all 3 session verseTexts
+      if (
+        typeof record.endVerse === 'number' &&
+        record.endVerse > record.verseNumber &&
+        record.verseTexts.length > record.endVerse - record.verseNumber + 1 &&
+        nonEmptyTexts.includes(trimmedBody)
+      ) {
+        return true;
+      }
+
+      // Multi-row legacy passage session: sibling verse rows in the same chapter
+      // share the same session `endVerse` while each carries its single verse text
+      const recordEnd = record.endVerse;
+      if (
+        siblings &&
+        typeof recordEnd === 'number' &&
+        recordEnd >= record.verseNumber &&
+        nonEmptyTexts.includes(trimmedBody) &&
+        nonEmptyTexts.some((t) => t !== trimmedBody) &&
+        siblings.some(
+          (other) =>
+            other !== record &&
+            other.bookId === record.bookId &&
+            other.chapterNumber === record.chapterNumber &&
+            other.translationId === record.translationId &&
+            other.verseNumber !== record.verseNumber &&
+            other.endVerse === recordEnd &&
+            other.verseNumber <= recordEnd,
+        )
+      ) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Resolve the canonical `endVerse` (`undefined` for single-verse records and
+ * legacy per-verse passage segments; `> verseNumber` for genuine and ambiguous
+ * multi-verse passages).
+ */
+export function canonicalizeRecordEndVerse(
+  record: CanonicalEndVerseCandidate,
+  siblings?: readonly CanonicalEndVerseCandidate[],
+): number | undefined {
+  if (isLegacyPerVersePassageSegment(record, siblings)) {
+    return undefined;
+  }
+
+  // If `endVerse` was explicitly set to `<= verseNumber`, never extrapolate from `verseTexts`
+  if (typeof record.endVerse === 'number' && Number.isFinite(record.endVerse)) {
+    return record.endVerse > record.verseNumber ? record.endVerse : undefined;
+  }
+
+  if (
+    record.targetType === 'passage' &&
+    Array.isArray(record.verseTexts) &&
+    record.verseTexts.length > 1
+  ) {
+    return record.verseNumber + record.verseTexts.length - 1;
+  }
+
+  return undefined;
+}
+
 /**
  * Deterministic, RFC-4122-shaped id derived from a verse tuple
  * (`user | book | chapter | verse | end | translation`).

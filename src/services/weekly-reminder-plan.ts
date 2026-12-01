@@ -122,8 +122,37 @@ function isolationState(): { installed: boolean; scopeActive: boolean } | null {
   }
 }
 
+/**
+ * Number of weekly occurrences pre-scheduled ahead (`J+7, J+14, ..., J+140`)
+ * when today's weekly slot is deferred because practice already occurred before
+ * the scheduled hour. Capacitor's `{ on: { weekday, hour, minute }, repeats: true }`
+ * has no "notBefore" field and would otherwise fire later today, while
+ * `{ at, repeats: true }` repeats on `at - now` (`7d + delta`) and drifts each
+ * week. Pre-scheduling exact weekly occurrences preserves multi-month weekly
+ * recurrence without reopening the app while remaining well below iOS's 64-item
+ * pending notification cap; any later sync after today's slot collapses it back
+ * to `{ on: { weekday, hour, minute }, repeats: true }`.
+ */
+export const DEFERRED_WEEKLY_HORIZON_WEEKS = 20;
+
+export function deferredWeeklyHorizonId(
+  kindIndex: 0 | 1,
+  day: ReminderDay,
+  weekOffset: number,
+): number {
+  return 10000 + (kindIndex * 7 + (day - 1)) * 100 + weekOffset;
+}
+
+export function isDeferredWeeklyHorizonId(id: number): boolean {
+  return Number.isInteger(id) && id >= 10000 && id <= 11399;
+}
+
 export function isWeeklyReminderId(id: number): boolean {
-  return (id >= 101 && id <= 107) || (id >= 111 && id <= 117);
+  return (
+    (id >= 101 && id <= 107) ||
+    (id >= 111 && id <= 117) ||
+    isDeferredWeeklyHorizonId(id)
+  );
 }
 
 /**
@@ -165,6 +194,56 @@ export interface ApplyWeeklyPlanOptions {
   now?: Date | number;
 }
 
+export function buildDeferredWeeklyOccurrences(params: {
+  primaryId: number;
+  kindIndex: 0 | 1;
+  day: ReminderDay;
+  hour: number;
+  minute: number;
+  body: string;
+  nowDate: Date;
+  horizonWeeks?: number;
+}): Array<{
+  id: number;
+  title: string;
+  body: string;
+  schedule: { at: Date };
+}> {
+  const weeks = Math.max(1, params.horizonWeeks ?? DEFERRED_WEEKLY_HORIZON_WEEKS);
+  const occurrences: Array<{
+    id: number;
+    title: string;
+    body: string;
+    schedule: { at: Date };
+  }> = [];
+
+  for (let weekOffset = 1; weekOffset <= weeks; weekOffset++) {
+    const occurrenceAt = new Date(params.nowDate);
+    occurrenceAt.setDate(occurrenceAt.getDate() + 7 * weekOffset);
+    occurrenceAt.setHours(params.hour, params.minute, 0, 0);
+    occurrences.push({
+      id:
+        weekOffset === 1
+          ? params.primaryId
+          : deferredWeeklyHorizonId(params.kindIndex, params.day, weekOffset),
+      title: 'VersyFlow',
+      body: params.body,
+      schedule: { at: occurrenceAt },
+    });
+  }
+
+  return occurrences;
+}
+
+export interface WeeklyPlanNotification {
+  id: number;
+  title: string;
+  body: string;
+  schedule:
+    | { on: { weekday: Weekday; hour: number; minute: number }; repeats: true }
+    | { at: Date };
+}
+
 export function buildWeeklyPlanNotifications(
   normalized: WeeklyReminderPlan,
   bodies: Record<WeeklyReminderKind, string>,
@@ -173,14 +252,7 @@ export function buildWeeklyPlanNotifications(
     completedToday?: boolean;
     now?: Date | number;
   },
-): Array<{
-  id: number;
-  title: string;
-  body: string;
-  schedule:
-    | { on: { weekday: Weekday; hour: number; minute: number }; repeats: true }
-    | { at: Date };
-}> {
+): WeeklyPlanNotification[] {
   const nowDate =
     options?.now instanceof Date
       ? new Date(options.now.getTime())
@@ -192,31 +264,40 @@ export function buildWeeklyPlanNotifications(
   // JS getDay(): 0=Sun..6=Sat -> Capacitor Weekday: 1=Sun..7=Sat
   const todayWeekday = (nowDate.getDay() + 1) as ReminderDay;
 
-  return (['review', 'memorization'] as const).flatMap((kind, kindIndex) => {
+  return (['review', 'memorization'] as const).flatMap<WeeklyPlanNotification>((kind, kindIndex) => {
     const item = normalized[kind];
     if (!item.enabled) return [];
     const [rawHour, rawMinute] = item.time.split(':').map(Number);
     const { hour, minute } = clampWeeklyReminderTime(rawHour, rawMinute, quietGuard);
 
-    return item.days.map((day) => {
+    return item.days.flatMap<WeeklyPlanNotification>((day) => {
       const id = 100 + kindIndex * 10 + day;
       if (completedToday && day === todayWeekday) {
-        const nextWeekAt = new Date(nowDate);
-        nextWeekAt.setDate(nextWeekAt.getDate() + 7);
-        nextWeekAt.setHours(hour, minute, 0, 0);
-        return {
+        const todaySlotEnd = new Date(nowDate);
+        todaySlotEnd.setHours(hour, minute, 59, 999);
+        // Only defer when today's scheduled minute has not yet fully elapsed;
+        // once `now > HH:MM:59.999`, `{ on: { weekday, hour, minute }, repeats: true }`
+        // naturally targets next week (`J+7`) and repeats perpetually without firing today.
+        if (nowDate.getTime() <= todaySlotEnd.getTime()) {
+          return buildDeferredWeeklyOccurrences({
+            primaryId: id,
+            kindIndex: kindIndex as 0 | 1,
+            day,
+            hour,
+            minute,
+            body: bodies[kind],
+            nowDate,
+          });
+        }
+      }
+      return [
+        {
           id,
           title: 'VersyFlow',
           body: bodies[kind],
-          schedule: { at: nextWeekAt },
-        };
-      }
-      return {
-        id,
-        title: 'VersyFlow',
-        body: bodies[kind],
-        schedule: { on: { weekday: day as Weekday, hour, minute }, repeats: true as const },
-      };
+          schedule: { on: { weekday: day as Weekday, hour, minute }, repeats: true as const },
+        },
+      ];
     });
   });
 }

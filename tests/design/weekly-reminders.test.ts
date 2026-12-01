@@ -229,5 +229,117 @@ describe('planning hebdomadaire', () => {
         );
       }
     }
+
+    // 5. Simulation multi-semaines SANS réouverture de l’application (du 30 nov. 2026 au 11 janv. 2027) :
+    //    - Silence complet le lundi 30 nov. (ni 09:30 ni 21:00 ne sonnent)
+    //    - Récurrence préservée chaque lundi suivant (7 déc., 14 déc., 21 déc., 28 déc., 4 janv.)
+    //      exactement à 09:30 et 21:00 sans aucune dérive d’intervalle, plus chaque jeudi à 09:30 !
+    const deliverBetween = (startInclusive: Date, endInclusive: Date) => {
+      const fired: Array<{ id: number; body?: string; firedAt: Date }> = [];
+      const consumedOneShotIds = new Set<number>();
+
+      for (const item of pendingQueue) {
+        const sched = item.schedule;
+        if (!sched) continue;
+        if (sched.at) {
+          const ts = sched.at.getTime();
+          if (ts >= startInclusive.getTime() && ts <= endInclusive.getTime()) {
+            fired.push({ id: item.id, body: item.body, firedAt: new Date(ts) });
+            if (!sched.repeats) {
+              consumedOneShotIds.add(item.id);
+            }
+          }
+        } else if (sched.on?.weekday !== undefined && sched.repeats) {
+          const cursor = new Date(startInclusive);
+          cursor.setHours(sched.on.hour ?? 0, sched.on.minute ?? 0, 0, 0);
+          while (cursor.getTime() <= endInclusive.getTime()) {
+            const capWeekday = cursor.getDay() + 1;
+            if (
+              capWeekday === sched.on.weekday &&
+              cursor.getTime() >= startInclusive.getTime()
+            ) {
+              fired.push({
+                id: item.id,
+                body: item.body,
+                firedAt: new Date(cursor.getTime()),
+              });
+            }
+            cursor.setDate(cursor.getDate() + 1);
+            cursor.setHours(sched.on.hour ?? 0, sched.on.minute ?? 0, 0, 0);
+          }
+        }
+      }
+
+      if (consumedOneShotIds.size > 0) {
+        pendingQueue = pendingQueue.filter((item) => !consumedOneShotIds.has(item.id));
+      }
+      return fired.sort((a, b) => a.firedAt.getTime() - b.firedAt.getTime());
+    };
+
+    // Jour même (lundi 30 nov. 2026 de 08:16 à 23:59:59) : silence complet
+    const sameDayFires = deliverBetween(
+      new Date(2026, 10, 30, 8, 16, 0),
+      new Date(2026, 10, 30, 23, 59, 59),
+    );
+    expect(sameDayFires).toHaveLength(0);
+
+    // 5 semaines consécutives SANS rouvrir l’application : chaque lundi sonne bien à 09:30 (review) et 21:00 (memorization)
+    const expectedMondays = [
+      new Date(2026, 11, 7),
+      new Date(2026, 11, 14),
+      new Date(2026, 11, 21),
+      new Date(2026, 11, 28),
+      new Date(2027, 0, 4),
+    ];
+
+    for (const monday of expectedMondays) {
+      const dayStart = new Date(
+        monday.getFullYear(),
+        monday.getMonth(),
+        monday.getDate(),
+        0,
+        0,
+        0,
+      );
+      const dayEnd = new Date(
+        monday.getFullYear(),
+        monday.getMonth(),
+        monday.getDate(),
+        23,
+        59,
+        59,
+      );
+      const mondayFires = deliverBetween(dayStart, dayEnd);
+      const weeklyMondayFires = mondayFires.filter(
+        (f) => f.body === 'review' || f.body === 'memorization',
+      );
+      expect(weeklyMondayFires).toHaveLength(2);
+      expect(weeklyMondayFires[0].body).toBe('review');
+      expect(weeklyMondayFires[0].firedAt.getHours()).toBe(9);
+      expect(weeklyMondayFires[0].firedAt.getMinutes()).toBe(30);
+      expect(weeklyMondayFires[1].body).toBe('memorization');
+      expect(weeklyMondayFires[1].firedAt.getHours()).toBe(21);
+      expect(weeklyMondayFires[1].firedAt.getMinutes()).toBe(0);
+    }
+
+    // Et une pratique APRÈS l’heure prévue (ex. lundi 10:15 après 09:30) conserve directement `{ on, repeats: true }`
+    const afterSlotMonday = new Date(2026, 10, 30, 10, 15, 0);
+    await applyWeeklyPlan(
+      {
+        review: { enabled: true, time: '09:30', days: [2] as 2[] },
+        memorization: { enabled: false, time: '19:00', days: [] },
+      },
+      bodies,
+      {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: true,
+        now: afterSlotMonday,
+      },
+    );
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
   });
 });
