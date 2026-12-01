@@ -324,6 +324,11 @@ export function loadWeeklyPlanCapacityState(): StoredWeeklyCapacityState | null 
 }
 
 let persistedWeeklyCapacityKey = false;
+let persistedManagedStorageKey = false;
+
+export function markManagedNotificationStorageWritten(): void {
+  persistedManagedStorageKey = true;
+}
 
 export function persistWeeklyCapacityState(params: {
   globallyEnabled: boolean;
@@ -338,6 +343,7 @@ export function persistWeeklyCapacityState(params: {
     };
     localStorage.setItem(WEEKLY_CAPACITY_STATE_KEY, JSON.stringify(payload));
     persistedWeeklyCapacityKey = true;
+    persistedManagedStorageKey = true;
   } catch {
     persistedWeeklyCapacityKey = false;
   }
@@ -429,18 +435,144 @@ let weeklyNotificationMutationEpoch = 0;
 let weeklyPlanSaveMutationEpoch = 0;
 let lastDisabledGlobalEpoch: number | null = null;
 let lastDisabledWeeklyEpoch: number | null = null;
+let completedNativeWriteSeq = 0;
+let activeReconcilePromise: Promise<void> | null = null;
+let reconcileRerunRequested = false;
+
+export interface RawSchedulableNotification {
+  id: number;
+  title: string;
+  body: string;
+  schedule: Record<string, unknown>;
+}
+
+type PrimaryNotificationTarget =
+  | { kind: 'unmanaged'; epoch: number }
+  | { kind: 'disabled'; epoch: number }
+  | {
+      kind: 'daily';
+      epoch: number;
+      notifications: RawSchedulableNotification[];
+    }
+  | {
+      kind: 'adaptive';
+      epoch: number;
+      notifications: RawSchedulableNotification[];
+    };
+
+type WeeklyNotificationTarget =
+  | { kind: 'unmanaged'; epoch: number }
+  | { kind: 'disabled'; epoch: number; nowDate: Date }
+  | {
+      kind: 'enabled';
+      epoch: number;
+      plan: WeeklyReminderPlan;
+      bodies: Record<WeeklyReminderKind, string>;
+      quietHoursGuard: boolean;
+      completedToday: boolean;
+      nowDate: Date;
+    };
+
+let latestPrimaryTarget: PrimaryNotificationTarget = {
+  kind: 'unmanaged',
+  epoch: 0,
+};
+let latestWeeklyTarget: WeeklyNotificationTarget = {
+  kind: 'unmanaged',
+  epoch: 0,
+};
 
 function syncInMemoryDisableEpochsWithStorage(): void {
-  if (!persistedWeeklyCapacityKey) return;
   try {
-    if (localStorage.getItem(WEEKLY_CAPACITY_STATE_KEY) === null) {
+    if (
+      persistedWeeklyCapacityKey &&
+      localStorage.getItem(WEEKLY_CAPACITY_STATE_KEY) === null
+    ) {
       persistedWeeklyCapacityKey = false;
       lastDisabledGlobalEpoch = null;
       lastDisabledWeeklyEpoch = null;
     }
+    if (
+      persistedManagedStorageKey &&
+      localStorage.getItem(WEEKLY_CAPACITY_STATE_KEY) === null &&
+      localStorage.getItem(WEEKLY_PLAN_KEY) === null &&
+      localStorage.getItem(ADAPTIVE_SNAPSHOT_CACHE_KEY) === null &&
+      localStorage.getItem('versyflow:appearance:settings') === null
+    ) {
+      persistedManagedStorageKey = false;
+      latestPrimaryTarget = { kind: 'unmanaged', epoch: 0 };
+      latestWeeklyTarget = { kind: 'unmanaged', epoch: 0 };
+    }
   } catch {
     /* ignore storage errors */
   }
+}
+
+export function getCompletedNativeWriteSeq(): number {
+  return completedNativeWriteSeq;
+}
+
+export async function performNativeCancel(
+  LocalNotifications: LocalNotificationsPlugin,
+  notifications: Array<{ id: number }>,
+): Promise<void> {
+  if (notifications.length === 0) return;
+  await LocalNotifications.cancel({ notifications });
+  completedNativeWriteSeq += 1;
+}
+
+export async function performNativeSchedule(
+  LocalNotifications: LocalNotificationsPlugin,
+  notifications: RawSchedulableNotification[],
+): Promise<void> {
+  if (notifications.length === 0) return;
+  await LocalNotifications.schedule({
+    notifications: notifications as unknown as Parameters<
+      LocalNotificationsPlugin['schedule']
+    >[0]['notifications'],
+  });
+  completedNativeWriteSeq += 1;
+}
+
+export function commitPrimaryNotificationsTarget(
+  target:
+    | {
+        kind: 'daily';
+        epoch: number;
+        notifications: RawSchedulableNotification[];
+      }
+    | {
+        kind: 'adaptive';
+        epoch: number;
+        notifications: RawSchedulableNotification[];
+      },
+): void {
+  if (!isGlobalNotificationMutationCurrent(target.epoch)) return;
+  latestPrimaryTarget = {
+    kind: target.kind,
+    epoch: target.epoch,
+    notifications: target.notifications.map((n) => ({ ...n })),
+  };
+}
+
+export function commitWeeklyEnabledTarget(params: {
+  epoch: number;
+  plan: WeeklyReminderPlan;
+  bodies: Record<WeeklyReminderKind, string>;
+  quietHoursGuard: boolean;
+  completedToday: boolean;
+  nowDate: Date;
+}): void {
+  if (!isWeeklyNotificationMutationCurrent(params.epoch)) return;
+  latestWeeklyTarget = {
+    kind: 'enabled',
+    epoch: params.epoch,
+    plan: normalizeWeeklyPlan(params.plan),
+    bodies: { ...params.bodies },
+    quietHoursGuard: params.quietHoursGuard,
+    completedToday: params.completedToday,
+    nowDate: new Date(params.nowDate.getTime()),
+  };
 }
 
 export function getGlobalNotificationMutationEpoch(): number {
@@ -483,10 +615,16 @@ export function isWeeklyNotificationDisabled(): boolean {
  * clear pending reconvergence timers, and persist `globallyEnabled: false`.
  */
 export function beginWeeklyDisableMutation(nowDate?: Date): number {
+  const effectiveNow = nowDate ? new Date(nowDate.getTime()) : new Date();
   weeklyNotificationMutationEpoch += 1;
   lastDisabledWeeklyEpoch = weeklyNotificationMutationEpoch;
+  latestWeeklyTarget = {
+    kind: 'disabled',
+    epoch: weeklyNotificationMutationEpoch,
+    nowDate: effectiveNow,
+  };
   clearDeferredWeeklyReconvergenceTimers();
-  markWeeklySchedulingDisabled(nowDate);
+  markWeeklySchedulingDisabled(effectiveNow);
   return weeklyNotificationMutationEpoch;
 }
 
@@ -498,12 +636,22 @@ export function beginGlobalDisableMutation(nowDate?: Date): {
   globalEpoch: number;
   weeklyEpoch: number;
 } {
+  const effectiveNow = nowDate ? new Date(nowDate.getTime()) : new Date();
   globalNotificationMutationEpoch += 1;
   weeklyNotificationMutationEpoch += 1;
   lastDisabledGlobalEpoch = globalNotificationMutationEpoch;
   lastDisabledWeeklyEpoch = weeklyNotificationMutationEpoch;
+  latestPrimaryTarget = {
+    kind: 'disabled',
+    epoch: globalNotificationMutationEpoch,
+  };
+  latestWeeklyTarget = {
+    kind: 'disabled',
+    epoch: weeklyNotificationMutationEpoch,
+    nowDate: effectiveNow,
+  };
   clearDeferredWeeklyReconvergenceTimers();
-  markWeeklySchedulingDisabled(nowDate);
+  markWeeklySchedulingDisabled(effectiveNow);
   return {
     globalEpoch: globalNotificationMutationEpoch,
     weeklyEpoch: weeklyNotificationMutationEpoch,
@@ -515,6 +663,7 @@ export function beginGlobalDisableMutation(nowDate?: Date): {
  * in-flight weekly scheduling or reconvergence operations.
  */
 export function beginWeeklyEnableMutation(): number {
+  syncInMemoryDisableEpochsWithStorage();
   weeklyNotificationMutationEpoch += 1;
   lastDisabledWeeklyEpoch = null;
   return weeklyNotificationMutationEpoch;
@@ -530,6 +679,7 @@ export function beginGlobalEnableMutation(options?: {
   globalEpoch: number;
   weeklyEpoch: number;
 } {
+  syncInMemoryDisableEpochsWithStorage();
   globalNotificationMutationEpoch += 1;
   lastDisabledGlobalEpoch = null;
   if (!options?.preserveWeekly) {
@@ -568,13 +718,27 @@ export async function cancelWeeklyPlanNotifications(): Promise<void> {
   try {
     const { LocalNotifications } = await importLocalNotifications();
     if (!isWeeklyNotificationMutationCurrent(myDisableEpoch)) return;
+    const seqBeforePending = getCompletedNativeWriteSeq();
     const pending = await LocalNotifications.getPending();
     if (!isWeeklyNotificationMutationCurrent(myDisableEpoch)) return;
     const ours = pending.notifications.filter((n) => isWeeklyReminderId(n.id));
+    let ownWrites = 0;
     if (ours.length > 0) {
-      await LocalNotifications.cancel({
-        notifications: ours.map(({ id }) => ({ id })),
-      });
+      await performNativeCancel(
+        LocalNotifications,
+        ours.map(({ id }) => ({ id })),
+      );
+      ownWrites += 1;
+      if (!isWeeklyNotificationMutationCurrent(myDisableEpoch)) {
+        await reconcileNativeNotifications();
+        return;
+      }
+    }
+    if (
+      isWeeklyNotificationMutationCurrent(myDisableEpoch) &&
+      getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites
+    ) {
+      await reconcileNativeNotifications();
     }
   } catch {
     /* ignore native plugin errors */
@@ -896,6 +1060,200 @@ export function buildWeeklyPlanNotifications(
 }
 
 /**
+ * Reconcile the OS pending-notification queue with the latest authoritative
+ * primary (`daily` / `adaptive` / `disabled`) and weekly (`enabled` / `disabled`)
+ * targets whenever a stale in-flight native `cancel` or `schedule` resolves out
+ * of order after a newer mutation.
+ */
+export async function reconcileNativeNotifications(): Promise<void> {
+  const isolation = isolationState();
+  if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive) || isMockMode()) {
+    return;
+  }
+  if (activeReconcilePromise) {
+    reconcileRerunRequested = true;
+    await activeReconcilePromise;
+    return;
+  }
+  activeReconcilePromise = (async () => {
+    try {
+      for (let pass = 0; pass < 8; pass++) {
+        reconcileRerunRequested = false;
+        syncInMemoryDisableEpochsWithStorage();
+
+        const primarySnap = latestPrimaryTarget;
+        const weeklySnap = latestWeeklyTarget;
+        const primaryAuthoritative =
+          primarySnap.kind !== 'unmanaged' &&
+          primarySnap.epoch === globalNotificationMutationEpoch;
+        const weeklyAuthoritative =
+          weeklySnap.kind !== 'unmanaged' &&
+          weeklySnap.epoch === weeklyNotificationMutationEpoch;
+
+        if (!primaryAuthoritative && !weeklyAuthoritative) {
+          if (!reconcileRerunRequested) break;
+          continue;
+        }
+
+        const { LocalNotifications } = await importLocalNotifications();
+        const seqBeforePending = completedNativeWriteSeq;
+        const pending = await LocalNotifications.getPending();
+        let ownWrites = 0;
+
+        if (
+          (primaryAuthoritative &&
+            primarySnap.epoch !== globalNotificationMutationEpoch) ||
+          (weeklyAuthoritative &&
+            weeklySnap.epoch !== weeklyNotificationMutationEpoch)
+        ) {
+          reconcileRerunRequested = true;
+          continue;
+        }
+
+        const toCancel = pending.notifications
+          .filter((n) => {
+            const { id } = n;
+            if (
+              primaryAuthoritative &&
+              ((id >= 1 && id <= 3) || (id >= 201 && id <= 299))
+            ) {
+              return true;
+            }
+            if (weeklyAuthoritative && isWeeklyReminderId(id)) {
+              return true;
+            }
+            return false;
+          })
+          .map(({ id }) => ({ id }));
+
+        if (toCancel.length > 0) {
+          await performNativeCancel(LocalNotifications, toCancel);
+          ownWrites += 1;
+        }
+
+        const cancelledSet = new Set(toCancel.map((c) => c.id));
+        const survivingPending = pending.notifications.filter(
+          (n) => !cancelledSet.has(n.id),
+        );
+        const survivingNonWeeklyCount = survivingPending.filter(
+          (n) => !isWeeklyReminderId(n.id),
+        ).length;
+        const maxAllowedToSchedule = Math.max(
+          0,
+          IOS_PENDING_NOTIFICATION_CAP - survivingPending.length,
+        );
+
+        let primaryToSchedule: RawSchedulableNotification[] = [];
+        if (primaryAuthoritative) {
+          const reserveWeekly =
+            weeklyAuthoritative && weeklySnap.kind === 'enabled'
+              ? countActiveWeeklySlots(weeklySnap.plan)
+              : 0;
+          if (primarySnap.kind === 'daily') {
+            primaryToSchedule = primarySnap.notifications.slice(
+              0,
+              Math.max(0, maxAllowedToSchedule - reserveWeekly),
+            );
+          } else if (primarySnap.kind === 'adaptive') {
+            primaryToSchedule =
+              maxAllowedToSchedule >=
+              primarySnap.notifications.length + reserveWeekly
+                ? primarySnap.notifications
+                : primarySnap.notifications.slice(
+                    0,
+                    Math.max(0, maxAllowedToSchedule - reserveWeekly),
+                  );
+          }
+        }
+
+        let weeklyPlanned: PlannedWeeklyNotificationsResult | null = null;
+        let weeklyToSchedule: RawSchedulableNotification[] = [];
+        if (weeklyAuthoritative) {
+          if (weeklySnap.kind === 'disabled') {
+            clearDeferredWeeklyReconvergenceTimers();
+            markWeeklySchedulingDisabled(weeklySnap.nowDate);
+          } else if (weeklySnap.kind === 'enabled') {
+            const reservedForWeekly =
+              survivingNonWeeklyCount + primaryToSchedule.length;
+            weeklyPlanned = planWeeklyNotifications(
+              weeklySnap.plan,
+              weeklySnap.bodies,
+              {
+                quietHoursGuard: weeklySnap.quietHoursGuard,
+                completedToday: weeklySnap.completedToday,
+                now: weeklySnap.nowDate,
+                reservedNotifications: reservedForWeekly,
+              },
+            );
+            const remainingBudget = Math.max(
+              0,
+              maxAllowedToSchedule - primaryToSchedule.length,
+            );
+            weeklyToSchedule = weeklyPlanned.notifications
+              .slice(0, remainingBudget)
+              .map((n) => ({
+                ...n,
+                schedule: n.schedule as unknown as Record<string, unknown>,
+              }));
+          }
+        }
+
+        const combinedToSchedule = [
+          ...primaryToSchedule,
+          ...weeklyToSchedule,
+        ].slice(0, maxAllowedToSchedule);
+
+        if (combinedToSchedule.length > 0) {
+          await performNativeSchedule(LocalNotifications, combinedToSchedule);
+          ownWrites += 1;
+        }
+
+        const epochsStillMatch =
+          (!primaryAuthoritative ||
+            primarySnap.epoch === globalNotificationMutationEpoch) &&
+          (!weeklyAuthoritative ||
+            weeklySnap.epoch === weeklyNotificationMutationEpoch);
+
+        if (
+          epochsStillMatch &&
+          weeklyAuthoritative &&
+          weeklySnap.kind === 'enabled' &&
+          weeklyPlanned
+        ) {
+          persistWeeklyCapacityState({
+            globallyEnabled: true,
+            capacity: weeklyPlanned.capacity,
+            nowDate: weeklySnap.nowDate,
+          });
+          armDeferredWeeklyReconvergence({
+            plan: weeklySnap.plan,
+            quietHoursGuard: weeklySnap.quietHoursGuard,
+            completedToday: weeklySnap.completedToday,
+            nowDate: weeklySnap.nowDate,
+          });
+        }
+
+        if (
+          !epochsStillMatch ||
+          completedNativeWriteSeq !== seqBeforePending + ownWrites
+        ) {
+          reconcileRerunRequested = true;
+        }
+
+        if (!reconcileRerunRequested) {
+          break;
+        }
+      }
+    } catch {
+      /* ignore native plugin errors during reconciliation */
+    } finally {
+      activeReconcilePromise = null;
+    }
+  })();
+  await activeReconcilePromise;
+}
+
+/**
  * Reconverge any deferred one-shot weekly occurrences back to permanent
  * `{ on: { weekday, hour, minute }, repeats: true }` once today's scheduled
  * minute has elapsed (`now > HH:MM:59.999`), AND recover any omitted/unscheduled
@@ -939,6 +1297,7 @@ async function runReconvergeDeferredWeeklyReminders(
     if (!canContinue()) {
       return null;
     }
+    const seqBeforePending = getCompletedNativeWriteSeq();
     const pending = await LocalNotifications.getPending();
     if (!canContinue()) {
       return null;
@@ -968,6 +1327,14 @@ async function runReconvergeDeferredWeeklyReminders(
     const bodies = loadWeeklyPlanBodies();
     const quietGuard = readStoredQuietHoursGuard();
     const completedToday = readStoredCompletedToday(nowDate);
+    commitWeeklyEnabledTarget({
+      epoch: capturedWeeklyEpoch,
+      plan,
+      bodies,
+      quietHoursGuard: quietGuard,
+      completedToday,
+      nowDate,
+    });
     const survivingNonWeeklyCount = pending.notifications.length - ours.length;
     const hardBudget = Math.max(
       0,
@@ -981,32 +1348,38 @@ async function runReconvergeDeferredWeeklyReminders(
       reservedNotifications: survivingNonWeeklyCount,
     });
     const notificationsToSchedule = planned.notifications.slice(0, hardBudget);
+    let ownWrites = 0;
 
     if (ours.length > 0 || notificationsToSchedule.length > 0) {
       if (ours.length > 0) {
-        await LocalNotifications.cancel({
-          notifications: ours.map(({ id }) => ({ id })),
-        });
+        await performNativeCancel(
+          LocalNotifications,
+          ours.map(({ id }) => ({ id })),
+        );
+        ownWrites += 1;
         if (!canContinue()) {
+          await reconcileNativeNotifications();
           return null;
         }
       }
       if (notificationsToSchedule.length > 0) {
-        await LocalNotifications.schedule({
-          notifications: notificationsToSchedule,
-        });
+        await performNativeSchedule(
+          LocalNotifications,
+          notificationsToSchedule.map((n) => ({
+            ...n,
+            schedule: n.schedule as unknown as Record<string, unknown>,
+          })),
+        );
+        ownWrites += 1;
         if (!canContinue()) {
-          if (isWeeklyNotificationDisabled()) {
-            await LocalNotifications.cancel({
-              notifications: notificationsToSchedule.map(({ id }) => ({ id })),
-            }).catch(() => {});
-          }
+          await reconcileNativeNotifications();
           return null;
         }
       }
     }
 
     if (!canContinue()) {
+      await reconcileNativeNotifications();
       return null;
     }
 
@@ -1021,6 +1394,9 @@ async function runReconvergeDeferredWeeklyReminders(
       completedToday,
       nowDate,
     });
+    if (getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites) {
+      await reconcileNativeNotifications();
+    }
     return planned.capacity;
   } catch {
     return null;
@@ -1112,6 +1488,7 @@ export async function applyWeeklyPlan(
   const savePlanAndBodies = () => {
     if (myPlanSaveEpoch !== weeklyPlanSaveMutationEpoch) return;
     localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
+    persistedManagedStorageKey = true;
     try {
       localStorage.setItem(WEEKLY_BODIES_CACHE_KEY, JSON.stringify(bodies));
     } catch {
@@ -1151,6 +1528,7 @@ export async function applyWeeklyPlan(
     if (!isWeeklyNotificationMutationCurrent(myDisableEpoch)) {
       return 'native';
     }
+    const seqBeforePending = getCompletedNativeWriteSeq();
     const pending = await LocalNotifications.getPending();
     if (!isWeeklyNotificationMutationCurrent(myDisableEpoch)) {
       return 'native';
@@ -1158,10 +1536,23 @@ export async function applyWeeklyPlan(
     const ours = pending.notifications.filter((notification) =>
       isWeeklyReminderId(notification.id),
     );
+    let ownWrites = 0;
     if (ours.length) {
-      await LocalNotifications.cancel({
-        notifications: ours.map(({ id }) => ({ id })),
-      });
+      await performNativeCancel(
+        LocalNotifications,
+        ours.map(({ id }) => ({ id })),
+      );
+      ownWrites += 1;
+      if (!isWeeklyNotificationMutationCurrent(myDisableEpoch)) {
+        await reconcileNativeNotifications();
+        return 'native';
+      }
+    }
+    if (
+      isWeeklyNotificationMutationCurrent(myDisableEpoch) &&
+      getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites
+    ) {
+      await reconcileNativeNotifications();
     }
     return 'native';
   }
@@ -1187,6 +1578,26 @@ export async function applyWeeklyPlan(
     }
   }
 
+  if (canContinue()) {
+    persistSharedPracticeDayState({
+      completedToday: options?.completedToday,
+      quietHoursGuard: options?.quietHoursGuard,
+      nowDate,
+    });
+  }
+  const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
+  const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
+  commitWeeklyEnabledTarget({
+    epoch: myWeeklyEpoch,
+    plan: normalized,
+    bodies,
+    quietHoursGuard: quietGuard,
+    completedToday,
+    nowDate,
+  });
+  savePlanAndBodies();
+
+  const seqBeforePending = getCompletedNativeWriteSeq();
   const pending = await LocalNotifications.getPending();
   if (!canContinue()) {
     savePlanAndBodies();
@@ -1197,24 +1608,20 @@ export async function applyWeeklyPlan(
     isWeeklyReminderId(notification.id),
   );
   const survivingNonWeeklyCount = pending.notifications.length - ours.length;
+  let ownWrites = 0;
   if (ours.length) {
-    await LocalNotifications.cancel({
-      notifications: ours.map(({ id }) => ({ id })),
-    });
+    await performNativeCancel(
+      LocalNotifications,
+      ours.map(({ id }) => ({ id })),
+    );
+    ownWrites += 1;
     if (!canContinue()) {
       savePlanAndBodies();
+      await reconcileNativeNotifications();
       return 'native';
     }
   }
 
-  persistSharedPracticeDayState({
-    completedToday: options?.completedToday,
-    quietHoursGuard: options?.quietHoursGuard,
-    nowDate,
-  });
-
-  const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
-  const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
   const planned = planWeeklyNotifications(normalized, bodies, {
     quietHoursGuard: quietGuard,
     completedToday,
@@ -1227,20 +1634,24 @@ export async function applyWeeklyPlan(
   );
   const notificationsToSchedule = planned.notifications.slice(0, hardBudget);
   if (notificationsToSchedule.length > 0) {
-    await LocalNotifications.schedule({ notifications: notificationsToSchedule });
+    await performNativeSchedule(
+      LocalNotifications,
+      notificationsToSchedule.map((n) => ({
+        ...n,
+        schedule: n.schedule as unknown as Record<string, unknown>,
+      })),
+    );
+    ownWrites += 1;
     if (!canContinue()) {
-      if (isWeeklyNotificationDisabled()) {
-        await LocalNotifications.cancel({
-          notifications: notificationsToSchedule.map(({ id }) => ({ id })),
-        }).catch(() => {});
-      }
       savePlanAndBodies();
+      await reconcileNativeNotifications();
       return 'native';
     }
   }
 
   if (!canContinue()) {
     savePlanAndBodies();
+    await reconcileNativeNotifications();
     return 'native';
   }
 
@@ -1256,6 +1667,9 @@ export async function applyWeeklyPlan(
     completedToday,
     nowDate,
   });
+  if (getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites) {
+    await reconcileNativeNotifications();
+  }
   if (planned.capacity.status === 'partial') return 'native-partial';
   if (planned.capacity.status === 'unscheduled') return 'native-unscheduled';
   if (planned.capacity.status === 'horizon-reduced') return 'native-horizon-reduced';

@@ -11,6 +11,7 @@ import {
   getDeferredWeeklyReconvergenceTimerCount,
   IOS_PENDING_NOTIFICATION_CAP,
   isWeeklyReminderId,
+  loadWeeklyPlan,
   loadWeeklyPlanCapacityState,
   normalizeWeeklyPlan,
   readStoredCompletedToday,
@@ -1795,6 +1796,302 @@ describe('planning hebdomadaire', () => {
         loadWeeklyPlanCapacityState()?.globallyEnabled,
         `scheduleDailyReminders paused at ${stage}`,
       ).toBe(false);
+    }
+  });
+
+  it('réconcilie les mutations natives concurrentes hors ordre : schedule/schedule (09 h puis 10 h), cancel/schedule, désactivation puis réactivation, et appels inter-services', async () => {
+    mocks.native = true;
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+    let pendingQueue: SimNotif[] = [];
+
+    const makePlanAt = (time: string) => ({
+      review: { enabled: true, time, days: [2] as 2[] },
+      memorization: { enabled: false, time: '19:00', days: [] },
+    });
+
+    // 1. `schedule` / `schedule` : une ancienne planification à 09:00 finit son `schedule` APRÈS la nouvelle à 10:00
+    {
+      let releaseSlowSchedule09h!: () => void;
+      const slowSchedule09hGate = new Promise<void>((resolve) => {
+        releaseSlowSchedule09h = resolve;
+      });
+      let enteredSlowSchedule09h!: () => void;
+      const onEnteredSlowSchedule09h = new Promise<void>((resolve) => {
+        enteredSlowSchedule09h = resolve;
+      });
+      let interceptFirstSchedule = true;
+
+      mocks.getPending.mockImplementation(async () => ({
+        notifications: [...pendingQueue],
+      }));
+      mocks.requestPermissions.mockResolvedValue({ display: 'granted' });
+      mocks.checkPermissions.mockResolvedValue({ display: 'granted' });
+      mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+        const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+        pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+      });
+      mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+        const incoming = (opts?.notifications ?? []) as SimNotif[];
+        const applyIncoming = () => {
+          const incomingIds = new Set(incoming.map((n) => n.id));
+          pendingQueue = [
+            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+            ...incoming,
+          ];
+        };
+        if (interceptFirstSchedule) {
+          interceptFirstSchedule = false;
+          enteredSlowSchedule09h();
+          await slowSchedule09hGate;
+          applyIncoming();
+          return { notifications: [] };
+        }
+        applyIncoming();
+        return { notifications: [] };
+      });
+
+      const slow09hPromise = applyWeeklyPlan(makePlanAt('09:00'), bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: false,
+      });
+      await onEnteredSlowSchedule09h;
+
+      // La nouvelle planification à 10:00 s’exécute et termine avant la fin du `schedule` à 09:00
+      await applyWeeklyPlan(makePlanAt('10:00'), bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: false,
+      });
+      expect(pendingQueue.find((n) => n.id === 102)?.schedule?.on?.hour).toBe(10);
+
+      // L’ancien `schedule` à 09:00 se termine en retard : la réconciliation restaure 10:00 !
+      releaseSlowSchedule09h();
+      await slow09hPromise;
+
+      expect(loadWeeklyPlan().review.time).toBe('10:00');
+      expect(pendingQueue.filter((n) => n.id === 102)).toHaveLength(1);
+      expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+        on: { weekday: 2, hour: 10, minute: 0 },
+        repeats: true,
+      });
+    }
+
+    // 2. `cancel` / `schedule` : un `cancel` lent d’une opération antérieure se termine APRÈS le `schedule` d’une nouvelle planification à 11:00
+    {
+      let releaseSlowCancel!: () => void;
+      const slowCancelGate = new Promise<void>((resolve) => {
+        releaseSlowCancel = resolve;
+      });
+      let enteredSlowCancel!: () => void;
+      const onEnteredSlowCancel = new Promise<void>((resolve) => {
+        enteredSlowCancel = resolve;
+      });
+      let interceptFirstCancel = true;
+
+      mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+        const applyCancel = () => {
+          const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+          pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+        };
+        if (interceptFirstCancel) {
+          interceptFirstCancel = false;
+          enteredSlowCancel();
+          await slowCancelGate;
+          applyCancel();
+          return;
+        }
+        applyCancel();
+      });
+
+      const opWithSlowCancel = applyWeeklyPlan(makePlanAt('09:30'), bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: false,
+      });
+      await onEnteredSlowCancel;
+
+      await applyWeeklyPlan(makePlanAt('11:00'), bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: false,
+      });
+
+      releaseSlowCancel();
+      await opWithSlowCancel;
+
+      expect(loadWeeklyPlan().review.time).toBe('11:00');
+      expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+        on: { weekday: 2, hour: 11, minute: 0 },
+        repeats: true,
+      });
+    }
+
+    // 3. Désactivation puis réactivation : un `cancel` lent de `cancelWeeklyPlanNotifications()` (et `cancelAll()`)
+    // se termine APRÈS la réactivation à 10:30 -> le rappel réactivé est préservé sur l’appareil !
+    {
+      let releaseDisableCancel!: () => void;
+      const disableCancelGate = new Promise<void>((resolve) => {
+        releaseDisableCancel = resolve;
+      });
+      let enteredDisableCancel!: () => void;
+      const onEnteredDisableCancel = new Promise<void>((resolve) => {
+        enteredDisableCancel = resolve;
+      });
+      let interceptDisableCancel = true;
+
+      mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+        const applyCancel = () => {
+          const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+          pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+        };
+        if (interceptDisableCancel) {
+          interceptDisableCancel = false;
+          enteredDisableCancel();
+          await disableCancelGate;
+          applyCancel();
+          return;
+        }
+        applyCancel();
+      });
+
+      const slowDisable = cancelWeeklyPlanNotifications();
+      await onEnteredDisableCancel;
+
+      await applyWeeklyPlan(makePlanAt('10:30'), bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: false,
+      });
+
+      releaseDisableCancel();
+      await slowDisable;
+
+      expect(loadWeeklyPlanCapacityState()?.globallyEnabled).toBe(true);
+      expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+        on: { weekday: 2, hour: 10, minute: 30 },
+        repeats: true,
+      });
+    }
+
+    // 4. Appels concurrents inter-services : `NotificationService.syncIntelligentSchedule` (avec ancien planning 10:30)
+    // dont le `schedule` lent se termine APRÈS un `applyWeeklyPlan` à 14:00 + `scheduleDailyReminders` (08:00 vs 12:15)
+    {
+      const service = new NotificationService();
+      let releaseSlowSyncSchedule!: () => void;
+      const slowSyncScheduleGate = new Promise<void>((resolve) => {
+        releaseSlowSyncSchedule = resolve;
+      });
+      let enteredSlowSyncSchedule!: () => void;
+      const onEnteredSlowSyncSchedule = new Promise<void>((resolve) => {
+        enteredSlowSyncSchedule = resolve;
+      });
+      let interceptSyncSchedule = true;
+
+      mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+        const incoming = (opts?.notifications ?? []) as SimNotif[];
+        const applyIncoming = () => {
+          const incomingIds = new Set(incoming.map((n) => n.id));
+          pendingQueue = [
+            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+            ...incoming,
+          ];
+        };
+        if (interceptSyncSchedule && incoming.some((n) => n.id >= 201 && n.id <= 298)) {
+          interceptSyncSchedule = false;
+          enteredSlowSyncSchedule();
+          await slowSyncScheduleGate;
+          applyIncoming();
+          return { notifications: [] };
+        }
+        applyIncoming();
+        return { notifications: [] };
+      });
+
+      const slowSync = service.syncIntelligentSchedule({
+        settings: { enabled: true, cadence: 'adaptive', time: '09:00', quietHoursGuard: true },
+        locale: 'fr',
+        now: new Date(2026, 10, 30, 8, 0, 0),
+      });
+      await onEnteredSlowSyncSchedule;
+
+      // Pendant que `syncIntelligentSchedule` est suspendu dans `schedule`, l’utilisateur change son planning hebdo à 14:00
+      await applyWeeklyPlan(makePlanAt('14:00'), bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: false,
+        now: new Date(2026, 10, 30, 8, 0, 0),
+      });
+
+      releaseSlowSyncSchedule();
+      await slowSync;
+
+      expect(loadWeeklyPlan().review.time).toBe('14:00');
+      expect(pendingQueue.some((n) => n.id >= 201 && n.id <= 298)).toBe(true);
+      expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+        on: { weekday: 2, hour: 14, minute: 0 },
+        repeats: true,
+      });
+      expect(pendingQueue.length).toBeLessThanOrEqual(64);
+
+      // Et concurrence `scheduleDailyReminders(08:00)` lent vs `scheduleDailyReminders(12:15)` rapide
+      let releaseSlowDaily08h!: () => void;
+      const slowDaily08hGate = new Promise<void>((resolve) => {
+        releaseSlowDaily08h = resolve;
+      });
+      let enteredSlowDaily08h!: () => void;
+      const onEnteredSlowDaily08h = new Promise<void>((resolve) => {
+        enteredSlowDaily08h = resolve;
+      });
+      let interceptDaily08h = true;
+
+      mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+        const incoming = (opts?.notifications ?? []) as SimNotif[];
+        const applyIncoming = () => {
+          const incomingIds = new Set(incoming.map((n) => n.id));
+          pendingQueue = [
+            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+            ...incoming,
+          ];
+        };
+        if (interceptDaily08h && incoming.some((n) => n.id === 1)) {
+          interceptDaily08h = false;
+          enteredSlowDaily08h();
+          await slowDaily08hGate;
+          applyIncoming();
+          return { notifications: [] };
+        }
+        applyIncoming();
+        return { notifications: [] };
+      });
+
+      const slowDaily = service.scheduleDailyReminders(
+        { enabled: true, frequency: 1, time: '08:00' },
+        'daily-08',
+      );
+      await onEnteredSlowDaily08h;
+
+      await service.scheduleDailyReminders(
+        { enabled: true, frequency: 1, time: '12:15' },
+        'daily-1215',
+      );
+
+      releaseSlowDaily08h();
+      await slowDaily;
+
+      expect(pendingQueue.find((n) => n.id === 1)?.schedule).toEqual({
+        on: { hour: 12, minute: 15 },
+        repeats: true,
+      });
     }
   });
 });

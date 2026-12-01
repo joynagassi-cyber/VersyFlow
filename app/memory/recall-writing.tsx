@@ -56,7 +56,9 @@ export default function RecallWritingScreen() {
   const [occDiag, setOccDiag] = useState<WordOccurrenceDiagnostic | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const startedAtRef = useRef<number>(Date.now());
+  const attemptSeedRef = useRef<string>(crypto.randomUUID());
 
   const expectedVerse = (params.verse as string) ?? sessionState?.verseText ?? '';
   const bookId = (params.bookId as string) ?? '';
@@ -86,16 +88,20 @@ export default function RecallWritingScreen() {
 
   const handleCompare = () => {
     if (!text.trim() || !expectedVerse) return;
+    attemptSeedRef.current = crypto.randomUUID();
     setResult(compareWrittenRecall(text, expectedVerse));
     setOccDiag(getComparisonEngine().evaluateWordOccurrences(expectedVerse, text));
     setSaved(false);
+    setSaveFailed(false);
   };
 
   const handleReset = () => {
+    attemptSeedRef.current = crypto.randomUUID();
     setText('');
     setResult(null);
     setOccDiag(null);
     setSaved(false);
+    setSaveFailed(false);
     startedAtRef.current = Date.now();
   };
 
@@ -158,6 +164,7 @@ export default function RecallWritingScreen() {
     const svc = getMemorizationService() as Partial<LocalMemorizationService>;
     if (typeof svc.recordLearningAttempt !== 'function') return;
     setSaving(true);
+    setSaveFailed(false);
     try {
       await svc.recordLearningAttempt({
         bookId,
@@ -174,6 +181,7 @@ export default function RecallWritingScreen() {
           recalled: o.matched,
         })),
         durationMs: Math.max(1500, Date.now() - startedAtRef.current),
+        attemptId: `${attemptSeedRef.current}:${val}`,
       });
       setSaved(true);
       if (streakService && typeof streakService.incrementStreak === 'function') {
@@ -181,7 +189,7 @@ export default function RecallWritingScreen() {
       }
       notifyPracticeCompleted(lang);
     } catch {
-      /* non-blocking */
+      setSaveFailed(true);
     } finally {
       setSaving(false);
     }
@@ -291,6 +299,11 @@ export default function RecallWritingScreen() {
                 {saved && (
                   <p role="status" className="text-xs font-semibold text-success">
                     {copy.writeSaved}
+                  </p>
+                )}
+                {saveFailed && (
+                  <p role="alert" className="text-xs text-text-primary">
+                    {t('practice.ratingSaveError')}
                   </p>
                 )}
               </div>

@@ -106,25 +106,43 @@ export class MemorizationService {
     predictedInterval?: number,
     actualInterval?: number | null,
     profileId?: string,
+    _now?: Date | number,
+    _attemptId?: string,
   ): Promise<boolean> {
     try {
       const effectiveProfileId = profileId || this.profileId;
       const recordStr = await this.storageAdapter.getRecord(recordId);
       if (!recordStr) return false;
 
-      const record = recordStr;
+      const previousSnapshot: MemorizationRecord = {
+        ...recordStr,
+        fsrsState: { ...recordStr.fsrsState },
+        verseTexts: recordStr.verseTexts ? [...recordStr.verseTexts] : undefined,
+        tags: Array.isArray(recordStr.tags) ? [...recordStr.tags] : [],
+        wordPerformance: Array.isArray(recordStr.wordPerformance)
+          ? recordStr.wordPerformance.map((wp) => ({ ...wp }))
+          : [],
+      };
+      const record: MemorizationRecord = {
+        ...previousSnapshot,
+        fsrsState: newFsrsState,
+        nextReviewAt: newNextReviewAt,
+        lastReviewedAt: Date.now(),
+        reviewCount: (recordStr.reviewCount || 0) + 1,
+        wordPerformance: wordPerformance ?? previousSnapshot.wordPerformance,
+      };
 
       // Capture state before update
-      const stabilityBeforeValue = stabilityBefore ?? record.fsrsState.stability;
-      const difficultyBeforeValue = difficultyBefore ?? record.fsrsState.difficulty;
-      const actualIntervalValue = actualInterval !== undefined ? actualInterval : (record.fsrsState.lastInterval ?? null);
-      const predictedIntervalValue = predictedInterval !== undefined ? predictedInterval : record.fsrsState.nextInterval ?? 0;
-
-      record.fsrsState = newFsrsState;
-      record.nextReviewAt = newNextReviewAt;
-      record.lastReviewedAt = Date.now();
-      record.reviewCount = (record.reviewCount || 0) + 1;
-      if (wordPerformance) record.wordPerformance = wordPerformance;
+      const stabilityBeforeValue = stabilityBefore ?? previousSnapshot.fsrsState.stability;
+      const difficultyBeforeValue = difficultyBefore ?? previousSnapshot.fsrsState.difficulty;
+      const actualIntervalValue =
+        actualInterval !== undefined
+          ? actualInterval
+          : (previousSnapshot.fsrsState.lastInterval ?? null);
+      const predictedIntervalValue =
+        predictedInterval !== undefined
+          ? predictedInterval
+          : previousSnapshot.fsrsState.nextInterval ?? 0;
 
       await this.storageAdapter.saveRecord(record);
 
@@ -141,7 +159,12 @@ export class MemorizationService {
         difficultyAfter: newFsrsState.difficulty,
         wordPerformance: (wordPerformance ?? []) as unknown as WordPerformanceSnapshot[],
       };
-      await this.saveReviewLog(reviewLog, effectiveProfileId);
+      try {
+        await this.saveReviewLog(reviewLog, effectiveProfileId);
+      } catch (logError) {
+        await this.storageAdapter.saveRecord(previousSnapshot).catch(() => {});
+        throw logError;
+      }
 
       // Emit the record-level review event. The enriched payload carries
       // before/after FSRS state so TelemetryListener can record a

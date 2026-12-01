@@ -29,20 +29,26 @@ import {
   beginGlobalEnableMutation,
   buildDeferredWeeklyOccurrences,
   clampWeeklyReminderTime,
+  commitPrimaryNotificationsTarget,
+  commitWeeklyEnabledTarget,
   countActiveWeeklySlots,
+  getCompletedNativeWriteSeq,
   getGlobalNotificationMutationEpoch,
   importLocalNotifications,
   IOS_PENDING_NOTIFICATION_CAP,
   isGlobalNotificationDisabled,
   isGlobalNotificationMutationCurrent,
-  isWeeklyNotificationDisabled,
   isWeeklyNotificationMutationCurrent,
   isWeeklyReminderId,
   loadWeeklyPlan,
   loadWeeklyPlanBodies,
+  markManagedNotificationStorageWritten,
   MIN_HEALTHY_DEFERRED_HORIZON_WEEKS,
+  performNativeCancel,
+  performNativeSchedule,
   persistWeeklyCapacityState,
   planWeeklyNotifications,
+  reconcileNativeNotifications,
   type ReminderDay,
   type WeeklyPlanCapacityStatus,
 } from './weekly-reminder-plan';
@@ -220,6 +226,7 @@ export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings)
         cadence: normalizedCadence,
       }),
     );
+    markManagedNotificationStorageWritten();
   } catch {
     /* ignore quota errors */
   }
@@ -473,14 +480,43 @@ export class NotificationService {
       }
       await this.cancelDailyAndAdaptiveReminderIds(LocalNotifications, myGlobalEpoch);
       if (!canContinue()) {
+        await reconcileNativeNotifications();
         return [];
       }
 
       const granted = await this.ensurePermissions();
       if (!granted || !canContinue()) {
+        if (!canContinue()) {
+          await reconcileNativeNotifications();
+        }
         return [];
       }
 
+      const allRequestedDaily: Array<{
+        id: number;
+        title: string;
+        body: string;
+        schedule: { on: { hour: number; minute: number }; repeats: boolean };
+      }> = [];
+      for (let i = 0; i < config.frequency; i++) {
+        const timeStr = this.offsetTime(config.time, i, config.frequency);
+        const [hourStr, minStr] = timeStr.split(':');
+        const hour = parseInt(hourStr, 10);
+        const minute = parseInt(minStr, 10);
+        allRequestedDaily.push({
+          id: i + 1,
+          title: 'VersyFlow',
+          body: reminderBody,
+          schedule: { on: { hour, minute }, repeats: true },
+        });
+      }
+      commitPrimaryNotificationsTarget({
+        kind: 'daily',
+        epoch: myGlobalEpoch,
+        notifications: allRequestedDaily,
+      });
+
+      const seqBeforePending = getCompletedNativeWriteSeq();
       const afterCancelPending = await LocalNotifications.getPending();
       if (!canContinue()) {
         return [];
@@ -493,39 +529,20 @@ export class NotificationService {
         return [];
       }
 
-      const results: ScheduledReminderInfo[] = [];
-      const notificationsToSchedule: Array<{
-        id: number;
-        title: string;
-        body: string;
-        schedule: { on: { hour: number; minute: number }; repeats: boolean };
-      }> = [];
-
       const countToSchedule = Math.min(config.frequency, availableDailySlots);
+      const notificationsToSchedule = allRequestedDaily.slice(0, countToSchedule);
+      const results: ScheduledReminderInfo[] = [];
       for (let i = 0; i < countToSchedule; i++) {
-        const timeStr = this.offsetTime(config.time, i, config.frequency);
-        const [hourStr, minStr] = timeStr.split(':');
-        const hour = parseInt(hourStr, 10);
-        const minute = parseInt(minStr, 10);
-
-        notificationsToSchedule.push({
-          id: i + 1,
-          title: 'VersyFlow',
-          body: reminderBody,
-          schedule: { on: { hour, minute }, repeats: true },
-        });
-
-        results.push({ id: i + 1, time: timeStr });
+        results.push({ id: i + 1, time: this.offsetTime(config.time, i, config.frequency) });
       }
 
-      await LocalNotifications.schedule({ notifications: notificationsToSchedule });
+      await performNativeSchedule(LocalNotifications, notificationsToSchedule);
       if (!canContinue()) {
-        if (isGlobalNotificationDisabled() && notificationsToSchedule.length > 0) {
-          await LocalNotifications.cancel({
-            notifications: notificationsToSchedule.map(({ id }) => ({ id })),
-          }).catch(() => {});
-        }
+        await reconcileNativeNotifications();
         return [];
+      }
+      if (getCompletedNativeWriteSeq() !== seqBeforePending + 1) {
+        await reconcileNativeNotifications();
       }
       return results;
     } catch {
@@ -639,6 +656,7 @@ export class NotificationService {
             updatedAt: nowDate.getTime(),
           }),
         );
+        markManagedNotificationStorageWritten();
       } catch {
         /* ignore storage errors */
       }
@@ -702,6 +720,7 @@ export class NotificationService {
       const todayWeeklyReviewId = 100 + todayWeekday;
       const todayWeeklyMemId = 110 + todayWeekday;
 
+      const seqBeforePending = getCompletedNativeWriteSeq();
       const pending = await LocalNotifications.getPending();
       if (!canContinueGlobal()) {
         return snapshot;
@@ -775,9 +794,12 @@ export class NotificationService {
         })
         .map(({ id }) => ({ id }));
 
+      let ownWrites = 0;
       if (toCancel.length > 0) {
-        await LocalNotifications.cancel({ notifications: toCancel });
+        await performNativeCancel(LocalNotifications, toCancel);
+        ownWrites += 1;
         if (!canContinueGlobal()) {
+          await reconcileNativeNotifications();
           return snapshot;
         }
       }
@@ -897,10 +919,33 @@ export class NotificationService {
 
       const granted = await this.checkPermission();
       if (!granted || !canContinueGlobal()) {
+        if (!canContinueGlobal()) {
+          await reconcileNativeNotifications();
+        }
         return snapshot;
       }
 
+      commitPrimaryNotificationsTarget({
+        kind: 'adaptive',
+        epoch: myGlobalEpoch,
+        notifications: adaptiveNotifications.map((n) => ({
+          ...n,
+          schedule: n.schedule as unknown as Record<string, unknown>,
+        })),
+      });
+
       const includeWeeklyAtSchedule = includeWeeklyBeforePlan && canContinueWeekly();
+      if (includeWeeklyAtSchedule && effectiveHasSavedWeeklyPlan) {
+        commitWeeklyEnabledTarget({
+          epoch: myWeeklyEpoch,
+          plan: latestWeeklyPlan,
+          bodies: fallbackBodies,
+          quietHoursGuard: quietGuard,
+          completedToday: snapshot.completedToday,
+          nowDate,
+        });
+      }
+
       const allToSchedule = (
         includeWeeklyAtSchedule
           ? [...keptAdaptive, ...coordinatedWeeklyNotifications]
@@ -908,28 +953,16 @@ export class NotificationService {
       ).slice(0, maxAllowedToSchedule);
 
       if (allToSchedule.length > 0) {
-        await LocalNotifications.schedule({
-          notifications: allToSchedule,
-        });
-        if (!canContinueGlobal()) {
-          if (isGlobalNotificationDisabled()) {
-            await LocalNotifications.cancel({
-              notifications: allToSchedule.map(({ id }) => ({ id })),
-            }).catch(() => {});
-          }
-          return snapshot;
-        }
-        if (includeWeeklyAtSchedule && !canContinueWeekly()) {
-          if (isWeeklyNotificationDisabled()) {
-            const scheduledWeeklyIds = allToSchedule
-              .filter((n) => isWeeklyReminderId(n.id))
-              .map(({ id }) => ({ id }));
-            if (scheduledWeeklyIds.length > 0) {
-              await LocalNotifications.cancel({
-                notifications: scheduledWeeklyIds,
-              }).catch(() => {});
-            }
-          }
+        await performNativeSchedule(
+          LocalNotifications,
+          allToSchedule.map((n) => ({
+            ...n,
+            schedule: n.schedule as unknown as Record<string, unknown>,
+          })),
+        );
+        ownWrites += 1;
+        if (!canContinueGlobal() || (includeWeeklyAtSchedule && !canContinueWeekly())) {
+          await reconcileNativeNotifications();
           return snapshot;
         }
       }
@@ -951,6 +984,13 @@ export class NotificationService {
           completedToday: snapshot.completedToday,
           nowDate,
         });
+      }
+
+      if (
+        canContinueGlobal() &&
+        getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites
+      ) {
+        await reconcileNativeNotifications();
       }
     } catch {
       /* ignore native plugin errors */
@@ -995,22 +1035,21 @@ export class NotificationService {
           }
           const nonPreviewCount = pending.notifications.filter((n) => n.id !== 299).length;
           if (nonPreviewCount < IOS_PENDING_NOTIFICATION_CAP) {
-            await LocalNotifications.schedule({
-              notifications: [
-                {
-                  id: 299,
-                  title,
-                  body,
-                  schedule: { at: new Date(Date.now() + 1500) },
-                },
-              ],
-            });
+            await performNativeSchedule(LocalNotifications, [
+              {
+                id: 299,
+                title,
+                body,
+                schedule: { at: new Date(Date.now() + 1500) },
+              },
+            ]);
             if (!canContinueTest()) {
               if (isGlobalNotificationDisabled()) {
-                await LocalNotifications.cancel({
-                  notifications: [{ id: 299 }],
-                }).catch(() => {});
+                await performNativeCancel(LocalNotifications, [{ id: 299 }]).catch(
+                  () => {},
+                );
               }
+              await reconcileNativeNotifications();
               return { deliveredChannel: 'in-app', title, body, stageBadge: snapshot.stageBadge };
             }
             return { deliveredChannel: 'native', title, body, stageBadge: snapshot.stageBadge };
@@ -1085,7 +1124,13 @@ export class NotificationService {
       )
       .map(({ id }) => ({ id }));
     if (managed.length > 0) {
-      await LocalNotifications.cancel({ notifications: managed });
+      await performNativeCancel(LocalNotifications, managed);
+      if (
+        typeof expectedGlobalEpoch === 'number' &&
+        !isGlobalNotificationMutationCurrent(expectedGlobalEpoch)
+      ) {
+        await reconcileNativeNotifications();
+      }
     }
   }
 
@@ -1093,6 +1138,7 @@ export class NotificationService {
     LocalNotifications: LocalNotificationsPlugin,
     expectedGlobalEpoch?: number,
   ): Promise<void> {
+    const seqBeforePending = getCompletedNativeWriteSeq();
     const pending = await LocalNotifications.getPending();
     if (
       typeof expectedGlobalEpoch === 'number' &&
@@ -1108,8 +1154,24 @@ export class NotificationService {
           (notification.id >= 201 && notification.id <= 299),
       )
       .map(({ id }) => ({ id }));
+    let ownWrites = 0;
     if (managed.length > 0) {
-      await LocalNotifications.cancel({ notifications: managed });
+      await performNativeCancel(LocalNotifications, managed);
+      ownWrites += 1;
+      if (
+        typeof expectedGlobalEpoch === 'number' &&
+        !isGlobalNotificationMutationCurrent(expectedGlobalEpoch)
+      ) {
+        await reconcileNativeNotifications();
+        return;
+      }
+    }
+    if (
+      typeof expectedGlobalEpoch === 'number' &&
+      isGlobalNotificationMutationCurrent(expectedGlobalEpoch) &&
+      getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites
+    ) {
+      await reconcileNativeNotifications();
     }
   }
 

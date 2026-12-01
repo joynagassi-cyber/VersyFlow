@@ -46,8 +46,8 @@ export interface IMemorizationRepository {
 export interface IReviewLogRepository {
   /** Insert a review log entry. Idempotent on `id`. */
   append(userId: string, entry: ReviewLogEntry): Promise<void>;
-  /** All entries for a given memorization record, most recent first. */
-  listByRecord(recordId: string): Promise<ReviewLogEntry[]>;
+  /** All entries for a given memorization record (scoped to `userId` when provided), most recent first. */
+  listByRecord(recordId: string, userId?: string): Promise<ReviewLogEntry[]>;
   /** All entries for a user, most recent first. */
   listByUser(userId: string): Promise<ReviewLogEntry[]>;
 }
@@ -95,6 +95,20 @@ export interface CanonicalEndVerseCandidate {
   targetType?: 'single-verse' | 'passage';
 }
 
+function extractNonEmptyVerseTexts(texts?: readonly string[]): string[] {
+  if (!texts || texts.length === 0) return [];
+  return texts.map((t) => t.trim()).filter(Boolean);
+}
+
+function sameNonEmptyVerseTexts(
+  left: readonly string[] | undefined,
+  rightNonEmpty: readonly string[],
+): boolean {
+  const leftNonEmpty = extractNonEmptyVerseTexts(left);
+  if (leftNonEmpty.length !== rightNonEmpty.length) return false;
+  return leftNonEmpty.every((value, index) => value === rightNonEmpty[index]);
+}
+
 /**
  * Detect per-verse records emitted by the legacy `MemorizationSessionEngine`
  * (`73309cb`), which wrote **one record per verse** inside a passage session
@@ -103,9 +117,9 @@ export interface CanonicalEndVerseCandidate {
  * alongside per-verse `targetId: "${bookId}:${chapter}:${verse}:${translation}"`,
  * bare numeric `bibleVerseReference: "${verse}"`, and single-verse `bibleVerseText`.
  *
- * Ambiguous genuine passages (e.g. a real 3-verse passage `16–18` whose display
- * label is `"Jean 3:16"` without a dash) do NOT carry per-verse legacy engine
- * markers and are preserved as passages.
+ * Ambiguous or nested genuine passages (e.g. coexisting `16–18` and `17–18`
+ * whose `bibleVerseText` holds their opening verse, or a standalone passage
+ * without per-verse legacy engine markers) are preserved as passages.
  */
 export function isLegacyPerVersePassageSegment(
   record: CanonicalEndVerseCandidate,
@@ -125,7 +139,7 @@ export function isLegacyPerVersePassageSegment(
   }
 
   if (Array.isArray(record.verseTexts) && record.verseTexts.length > 1) {
-    const nonEmptyTexts = record.verseTexts.map((t) => t.trim()).filter(Boolean);
+    const nonEmptyTexts = extractNonEmptyVerseTexts(record.verseTexts);
     const trimmedBody = (record.bibleVerseText ?? '').trim();
 
     if (trimmedBody.length > 0 && nonEmptyTexts.length > 1) {
@@ -141,20 +155,25 @@ export function isLegacyPerVersePassageSegment(
       if (
         typeof record.endVerse === 'number' &&
         record.endVerse > record.verseNumber &&
-        record.verseTexts.length > record.endVerse - record.verseNumber + 1 &&
+        nonEmptyTexts.length > record.endVerse - record.verseNumber + 1 &&
         nonEmptyTexts.includes(trimmedBody)
       ) {
         return true;
       }
 
-      // Multi-row legacy passage session: sibling verse rows in the same chapter
-      // share the same session `endVerse` while each carries its single verse text
+      // Opening verse of a stripped-targetId `73309cb` session: requires BOTH the
+      // legacy bare-verse-number reference (`"16"`) AND a later sibling in the same
+      // chapter/translation sharing the exact same `endVerse` AND the exact same
+      // oversized `verseTexts` session array (which genuine nested passages like
+      // `17–18` with `[v17, v18]` never have).
       const recordEnd = record.endVerse;
+      const trimmedRef = (record.bibleVerseReference ?? '').trim();
       if (
         siblings &&
         typeof recordEnd === 'number' &&
-        recordEnd >= record.verseNumber &&
-        nonEmptyTexts.includes(trimmedBody) &&
+        recordEnd > record.verseNumber &&
+        trimmedRef === String(record.verseNumber) &&
+        trimmedBody === nonEmptyTexts[0] &&
         nonEmptyTexts.some((t) => t !== trimmedBody) &&
         siblings.some(
           (other) =>
@@ -162,9 +181,11 @@ export function isLegacyPerVersePassageSegment(
             other.bookId === record.bookId &&
             other.chapterNumber === record.chapterNumber &&
             other.translationId === record.translationId &&
-            other.verseNumber !== record.verseNumber &&
+            other.verseNumber > record.verseNumber &&
+            other.verseNumber <= recordEnd &&
             other.endVerse === recordEnd &&
-            other.verseNumber <= recordEnd,
+            (other.bibleVerseReference ?? '').trim() === String(other.verseNumber) &&
+            sameNonEmptyVerseTexts(other.verseTexts, nonEmptyTexts),
         )
       ) {
         return true;

@@ -1,6 +1,6 @@
 import { RecallFlipCard } from '@/components/memorization/RecallFlipCard';
 import { bibleBookName } from '@/lib/bible-book-name';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
@@ -37,6 +37,8 @@ export default function FlashcardScreen() {
   const [revealed, setRevealed] = useState(false);
   const [ratedCurrent, setRatedCurrent] = useState(false);
   const [savingRating, setSavingRating] = useState(false);
+  const [ratingFailed, setRatingFailed] = useState(false);
+  const attemptSeedRef = useRef<string>(crypto.randomUUID());
 
   useEffect(() => {
     let cancelled = false;
@@ -118,6 +120,7 @@ export default function FlashcardScreen() {
     const svc = getMemorizationService() as Partial<LocalMemorizationService>;
     if (typeof svc.recordLearningAttempt !== 'function') return;
     setSavingRating(true);
+    setRatingFailed(false);
     try {
       const updated = await svc.recordLearningAttempt({
         bookId: card.bookId,
@@ -127,8 +130,10 @@ export default function FlashcardScreen() {
         translationId: card.translationId || 'lsg',
         bibleVerseReference: card.bibleVerseReference || reference,
         bibleVerseText: card.bibleVerseText,
+        verseTexts: card.verseTexts,
         rating: val as FsrsRating,
         modality: 'flashcard',
+        attemptId: `${attemptSeedRef.current}:${val}`,
       });
       setCards((prev) =>
         prev.map((item, idx) => (idx === position ? updated.record : item)),
@@ -139,7 +144,7 @@ export default function FlashcardScreen() {
       }
       notifyPracticeCompleted(lang);
     } catch {
-      /* keep optional rating non-blocking */
+      setRatingFailed(true);
     } finally {
       setSavingRating(false);
     }
@@ -219,15 +224,22 @@ export default function FlashcardScreen() {
                     {copy.standaloneSaved}
                   </p>
                 )}
+                {ratingFailed && (
+                  <p role="alert" className="text-xs text-text-primary">
+                    {t('practice.ratingSaveError')}
+                  </p>
+                )}
               </div>
             )}
             {revealed && (
               <Button
                 className="min-h-12"
                 onClick={() => {
+                  attemptSeedRef.current = crypto.randomUUID();
                   setPosition((value) => value + 1);
                   setRevealed(false);
                   setRatedCurrent(false);
+                  setRatingFailed(false);
                 }}
               >
                 {t(

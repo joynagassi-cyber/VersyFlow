@@ -47,7 +47,9 @@ export default function FlashcardScreen() {
   const [revealed, setRevealed] = useState(0);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const startedAtRef = useRef<number>(Date.now());
+  const attemptSeedRef = useRef<string>(crypto.randomUUID());
 
   useEffect(() => {
     if (!sessionState && text) {
@@ -108,6 +110,7 @@ export default function FlashcardScreen() {
     const svc = getMemorizationService() as Partial<LocalMemorizationService>;
     if (typeof svc.recordLearningAttempt !== 'function') return;
     setSaving(true);
+    setSaveFailed(false);
     try {
       await svc.recordLearningAttempt({
         bookId,
@@ -119,6 +122,7 @@ export default function FlashcardScreen() {
         rating: val as FsrsRating,
         modality: 'flashcard',
         durationMs: Math.max(1000, Date.now() - startedAtRef.current),
+        attemptId: `${attemptSeedRef.current}:${val}`,
       });
       setSaved(true);
       if (streakService && typeof streakService.incrementStreak === 'function') {
@@ -126,7 +130,7 @@ export default function FlashcardScreen() {
       }
       notifyPracticeCompleted(lang);
     } catch {
-      /* non-blocking */
+      setSaveFailed(true);
     } finally {
       setSaving(false);
     }
@@ -179,8 +183,10 @@ export default function FlashcardScreen() {
           </button>
           <button
             onClick={() => {
+              attemptSeedRef.current = crypto.randomUUID();
               setRevealed(0);
               setSaved(false);
+              setSaveFailed(false);
             }}
             aria-label={t('memory.restartReveal', 'Revoir depuis le début')}
             className="flex items-center justify-center gap-2 rounded-2xl border border-border px-4 text-text-secondary"
@@ -199,6 +205,11 @@ export default function FlashcardScreen() {
             {saved && (
               <p role="status" className="text-xs font-semibold text-success">
                 {copy.standaloneSaved}
+              </p>
+            )}
+            {saveFailed && (
+              <p role="alert" className="text-xs text-text-primary">
+                {t('practice.ratingSaveError')}
               </p>
             )}
           </div>

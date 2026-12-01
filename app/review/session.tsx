@@ -75,7 +75,10 @@ export default function ReviewSessionScreen() {
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
   const sessionStartRef = useRef<number>(Date.now());
+  const cardAttemptSeedRef = useRef<string>(crypto.randomUUID());
+  const lastAttemptedRatingRef = useRef<Rating | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [missingRecordFailed, setMissingRecordFailed] = useState(false);
   const [feedback, setFeedback] = useState<{ scheduledDays: number; label: string } | null>(null);
   const [ratingsAccum, setRatingsAccum] = useState<{
     again: number;
@@ -211,11 +214,14 @@ export default function ReviewSessionScreen() {
   }, [profileId, params, attempt, lang]);
 
   const resetCard = () => {
+    cardAttemptSeedRef.current = crypto.randomUUID();
+    lastAttemptedRatingRef.current = null;
     setRevealed(false);
     setShowRating(false);
     setSelected(null);
     setFeedback(null);
     setSaveFailed(false);
+    setMissingRecordFailed(false);
   };
 
   const goNext = () => {
@@ -242,8 +248,10 @@ export default function ReviewSessionScreen() {
   const rate = async (rating: Rating) => {
     if (!current || savingRef.current) return;
     savingRef.current = true;
+    lastAttemptedRatingRef.current = rating;
     setSaving(true);
     setSaveFailed(false);
+    setMissingRecordFailed(false);
     cancelAutoReveal();
     setSelected(rating);
     setShowRating(true);
@@ -259,7 +267,8 @@ export default function ReviewSessionScreen() {
 
       const engine = getFsrsEngine();
       const review = await engine.review(priorState, rating);
-      await getMemorizationService(profileId).updateRecordAfterReview(
+      const attemptId = `${cardAttemptSeedRef.current}:${rating}`;
+      const updated = await getMemorizationService(profileId).updateRecordAfterReview(
         current.record.id,
         rating,
         review.state,
@@ -270,7 +279,17 @@ export default function ReviewSessionScreen() {
         review.scheduledDays,
         actualInterval,
         profileId,
+        nowMs,
+        attemptId,
       );
+      if (updated === false) {
+        setFeedback(null);
+        setShowRating(false);
+        setSelected(null);
+        setMissingRecordFailed(true);
+        setSaveFailed(true);
+        return;
+      }
       if (streakService && typeof streakService.incrementStreak === 'function') {
         void streakService.incrementStreak().catch(() => {});
       }
@@ -287,11 +306,23 @@ export default function ReviewSessionScreen() {
       setFeedback(null);
       setShowRating(false);
       setSelected(null);
+      setMissingRecordFailed(false);
       setSaveFailed(true);
     } finally {
       savingRef.current = false;
       setSaving(false);
     }
+  };
+
+  const recoverAfterSaveFailure = () => {
+    if (savingRef.current) return;
+    if (missingRecordFailed || lastAttemptedRatingRef.current === null) {
+      resetCard();
+      setIndex(0);
+      setAttempt((value) => value + 1);
+      return;
+    }
+    void rate(lastAttemptedRatingRef.current);
   };
 
   const ratingLabel = (rating: Rating) => {
@@ -448,7 +479,7 @@ export default function ReviewSessionScreen() {
               {t('session.tapToReveal', 'Tape pour révéler le verset')}
             </span>
             {autoRevealLeft !== null && autoRevealLeft > 0 && (
-              <span className="text-xs tabular-nums text-text-tertiary">
+              <span aria-hidden="true" className="text-xs tabular-nums text-text-tertiary">
                 {t('review.autoRevealIn', 'Révélation auto dans {{seconds}}s', { seconds: autoRevealLeft })}
               </span>
             )}
@@ -494,7 +525,22 @@ export default function ReviewSessionScreen() {
       )}
 
       {saving && <p role="status" className="mt-4 text-sm text-text-secondary">{t('common.saving')}</p>}
-      {saveFailed && <p role="alert" className="mt-4 text-sm text-text-primary">{t('practice.ratingSaveError')}</p>}
+      {saveFailed && (
+        <div
+          role="alert"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3.5 text-sm text-text-primary"
+        >
+          <span>{t('practice.ratingSaveError')}</span>
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={saving}
+            onClick={recoverAfterSaveFailure}
+          >
+            {t('common.retry')}
+          </Button>
+        </div>
+      )}
 
       {/* Feedback */}
       {showRating && feedback && selected && (

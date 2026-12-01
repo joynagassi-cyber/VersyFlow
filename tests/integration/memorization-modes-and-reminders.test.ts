@@ -14,6 +14,7 @@ import {
 } from '@/dev/mock/repositories';
 import {
   canonicalizeRecordEndVerse,
+  isLegacyPerVersePassageSegment,
   legacySingleVerseRecordUuid,
   recordUuid,
 } from '@/infrastructure/repository/ports';
@@ -1027,5 +1028,657 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(importedPassage?.bibleVerseReference).toBe('16');
     expect(importedPassage?.verseTexts).toEqual(johnTexts);
     expect(await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID)).toBeNull();
+  });
+
+  it('10b. Preserves genuine nested passages (16–18 and 17–18) across migration and backup import, even alongside legacy segments and single-verse records', async () => {
+    const T0 = Date.UTC(2026, 10, 29, 10, 0, 0);
+    const v16 = 'Car Dieu a tant aimé le monde qu’il a donné son Fils unique.';
+    const v17 = 'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.';
+    const v18 = 'Celui qui croit en lui n’est point jugé; mais celui qui ne croit pas est déjà jugé.';
+
+    const makeBaseFsrs = (stability: number, repetitions: number) => ({
+      stability,
+      difficulty: 4.5,
+      recallProbability: 0.9,
+      lastInterval: 3,
+      nextInterval: Math.round(stability),
+      elapsedDays: 1,
+      repetitions,
+      requestedRetention: 0.9,
+    });
+
+    // Exact reviewer scenario: two genuine nested passages 16–18 and 17–18 whose
+    // `bibleVerseText` matches their opening verse (`v16` and `v17` respectively)
+    const nestedPassage16to18 = {
+      id: recordUuid(USER_ID, {
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 16,
+        endVerse: 18,
+        translationId: 'lsg',
+      }),
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 18,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16-18',
+      bibleVerseText: v16,
+      verseTexts: [v16, v17, v18],
+      targetType: 'passage' as const,
+      targetId: 'joh:3:16-18:lsg',
+      status: 'in-progress' as const,
+      fsrsState: makeBaseFsrs(8.5, 3),
+      favorite: true,
+      tags: ['nested-16-18'],
+      createdAt: T0 - 12 * DAY_MS,
+      lastReviewedAt: T0 - DAY_MS,
+      nextReviewAt: T0 + 7 * DAY_MS,
+      reviewCount: 3,
+      totalReviewMinutes: 4,
+      wordPerformance: [],
+    };
+
+    const nestedPassage17to18 = {
+      id: recordUuid(USER_ID, {
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 17,
+        endVerse: 18,
+        translationId: 'lsg',
+      }),
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 17,
+      endVerse: 18,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:17-18',
+      bibleVerseText: v17,
+      verseTexts: [v17, v18],
+      targetType: 'passage' as const,
+      targetId: 'joh:3:17-18:lsg',
+      status: 'in-progress' as const,
+      fsrsState: makeBaseFsrs(6.2, 2),
+      favorite: false,
+      tags: ['nested-17-18'],
+      createdAt: T0 - 9 * DAY_MS,
+      lastReviewedAt: T0 - 2 * DAY_MS,
+      nextReviewAt: T0 + 5 * DAY_MS,
+      reviewCount: 2,
+      totalReviewMinutes: 2.5,
+      wordPerformance: [],
+    };
+
+    // Part A: Pure nested passages 16–18 + 17–18 survive repository migration untouched
+    expect(isLegacyPerVersePassageSegment(nestedPassage16to18, [nestedPassage16to18, nestedPassage17to18])).toBe(false);
+    expect(isLegacyPerVersePassageSegment(nestedPassage17to18, [nestedPassage16to18, nestedPassage17to18])).toBe(false);
+
+    mockDb.put('memorization_records', nestedPassage16to18);
+    mockDb.put('memorization_records', nestedPassage17to18);
+
+    const migratedNestedOnly = await memRepo.listByUser(USER_ID);
+    expect(migratedNestedOnly).toHaveLength(2);
+    const mig16to18 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    const mig17to18 = await service.getMemorizedRecord('joh', 3, 17, 'lsg', PROFILE_ID, 18);
+    expect(mig16to18?.endVerse).toBe(18);
+    expect(mig16to18?.verseTexts).toEqual([v16, v17, v18]);
+    expect(mig17to18?.endVerse).toBe(18);
+    expect(mig17to18?.verseTexts).toEqual([v17, v18]);
+    expect(await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID)).toBeNull();
+    expect(await service.getMemorizedRecord('joh', 3, 17, 'lsg', PROFILE_ID)).toBeNull();
+
+    // Part B: Mixed migration with nested passages 16–18 & 17–18 + legacy `73309cb` per-verse segments + single-verse records
+    mockDb.reset();
+    const legacySeg16 = {
+      id: 'legacy_seg_16',
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 18,
+      translationId: 'lsg',
+      bibleVerseReference: '16',
+      bibleVerseText: v16,
+      verseTexts: [v16, v17, v18],
+      targetType: 'passage' as const,
+      targetId: 'joh:3:16:lsg',
+      status: 'in-progress' as const,
+      fsrsState: makeBaseFsrs(3.1, 1),
+      favorite: false,
+      tags: [],
+      createdAt: T0 - 20 * DAY_MS,
+      lastReviewedAt: T0 - 5 * DAY_MS,
+      nextReviewAt: T0 - DAY_MS,
+      reviewCount: 1,
+      totalReviewMinutes: 1,
+      wordPerformance: [],
+    };
+    const legacySeg17StrippedTarget = {
+      ...legacySeg16,
+      id: 'legacy_seg_17',
+      verseNumber: 17,
+      bibleVerseReference: '17',
+      bibleVerseText: v17,
+      targetId: undefined,
+    };
+    const singleVerse18 = {
+      ...legacySeg16,
+      id: recordUuid(USER_ID, {
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 18,
+        endVerse: undefined,
+        translationId: 'lsg',
+      }),
+      verseNumber: 18,
+      endVerse: undefined,
+      bibleVerseReference: 'Jean 3:18',
+      bibleVerseText: v18,
+      verseTexts: [v18],
+      targetType: 'single-verse' as const,
+      targetId: undefined,
+    };
+
+    mockDb.put('memorization_records', nestedPassage16to18);
+    mockDb.put('memorization_records', nestedPassage17to18);
+    mockDb.put('memorization_records', legacySeg16);
+    mockDb.put('memorization_records', legacySeg17StrippedTarget);
+    mockDb.put('memorization_records', singleVerse18);
+
+    const mixedMigrated = await memRepo.listByUser(USER_ID);
+    // Expect 5 distinct canonical records: passages 16–18 & 17–18, plus single verses 16, 17, 18
+    expect(mixedMigrated).toHaveLength(5);
+
+    const after16to18 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    const after17to18 = await service.getMemorizedRecord('joh', 3, 17, 'lsg', PROFILE_ID, 18);
+    const afterSingle16 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const afterSingle17 = await service.getMemorizedRecord('joh', 3, 17, 'lsg', PROFILE_ID);
+    const afterSingle18 = await service.getMemorizedRecord('joh', 3, 18, 'lsg', PROFILE_ID);
+
+    expect(after16to18?.endVerse).toBe(18);
+    expect(after16to18?.verseTexts).toEqual([v16, v17, v18]);
+    expect(after17to18?.endVerse).toBe(18);
+    expect(after17to18?.verseTexts).toEqual([v17, v18]);
+    expect(afterSingle16?.endVerse).toBeUndefined();
+    expect(afterSingle16?.verseTexts).toEqual([v16]);
+    expect(afterSingle17?.endVerse).toBeUndefined();
+    expect(afterSingle17?.verseTexts).toEqual([v17]);
+    expect(afterSingle18?.endVerse).toBeUndefined();
+    expect(afterSingle18?.verseTexts).toEqual([v18]);
+
+    // Part C: Backup parse + import with nested passages + legacy segments + single-verse records
+    mockDb.reset();
+    const backupPayload = parseBackup(
+      JSON.stringify({
+        app: 'versyflow',
+        version: 1,
+        records: [
+          nestedPassage16to18,
+          nestedPassage17to18,
+          legacySeg16,
+          legacySeg17StrippedTarget,
+          singleVerse18,
+        ],
+      }),
+    );
+    const importedResult = await importBackup(
+      backupPayload,
+      {
+        getAllMemorized: () => service.getAllMemorized(PROFILE_ID),
+        saveMemorizedRecord: (r) => service.saveMemorizedRecord(r, PROFILE_ID),
+      },
+      () => true,
+    );
+    expect(importedResult).toEqual({ added: 5, skipped: 0, failed: false });
+
+    const imp16to18 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    const imp17to18 = await service.getMemorizedRecord('joh', 3, 17, 'lsg', PROFILE_ID, 18);
+    const impSingle16 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const impSingle17 = await service.getMemorizedRecord('joh', 3, 17, 'lsg', PROFILE_ID);
+    const impSingle18 = await service.getMemorizedRecord('joh', 3, 18, 'lsg', PROFILE_ID);
+
+    expect(imp16to18?.endVerse).toBe(18);
+    expect(imp16to18?.verseTexts).toEqual([v16, v17, v18]);
+    expect(imp17to18?.endVerse).toBe(18);
+    expect(imp17to18?.verseTexts).toEqual([v17, v18]);
+    expect(impSingle16?.endVerse).toBeUndefined();
+    expect(impSingle16?.verseTexts).toEqual([v16]);
+    expect(impSingle17?.endVerse).toBeUndefined();
+    expect(impSingle17?.verseTexts).toEqual([v17]);
+    expect(impSingle18?.endVerse).toBeUndefined();
+    expect(impSingle18?.verseTexts).toEqual([v18]);
+  });
+
+  it('11. Partitions migration, record aliases, and review-log reads strictly by owner when two accounts share identical legacy keys', async () => {
+    const T0 = Date.UTC(2026, 10, 29, 11, 0, 0);
+    const USER_A = 'user-account-A';
+    const USER_B = 'user-account-B';
+    const sharedLegacyKey = 'joh:3:16:lsg';
+
+    const serviceA = new LocalMemorizationService(
+      fsrs,
+      'profile-A',
+      async () => USER_A,
+      () => memRepo,
+      async (uid, entry) => {
+        await logRepo.append(uid, {
+          ...entry,
+          id: entry.id || crypto.randomUUID(),
+        });
+      },
+    );
+    const serviceB = new LocalMemorizationService(
+      fsrs,
+      'profile-B',
+      async () => USER_B,
+      () => memRepo,
+      async (uid, entry) => {
+        await logRepo.append(uid, {
+          ...entry,
+          id: entry.id || crypto.randomUUID(),
+        });
+      },
+    );
+
+    const makeLegacyRow = (userId: string, customId: string) => ({
+      id: customId,
+      userId,
+      learnerProfileId: `profile-${userId}`,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: 'Car Dieu a tant aimé le monde.',
+      targetId: sharedLegacyKey,
+      status: 'in-progress' as const,
+      fsrsState: {
+        stability: 4.5,
+        difficulty: 5,
+        recallProbability: 0.9,
+        lastInterval: 2,
+        nextInterval: 5,
+        elapsedDays: 1,
+        repetitions: 2,
+        requestedRetention: 0.9,
+      },
+      favorite: false,
+      tags: [],
+      createdAt: T0 - 5 * DAY_MS,
+      lastReviewedAt: T0 - DAY_MS,
+      nextReviewAt: T0 + 4 * DAY_MS,
+      reviewCount: 2,
+      totalReviewMinutes: 2,
+      wordPerformance: [],
+    });
+
+    mockDb.put('memorization_records', makeLegacyRow(USER_A, 'legacy_row_A'));
+    mockDb.put('memorization_records', makeLegacyRow(USER_B, 'legacy_row_B'));
+
+    // Both accounts have legacy review logs pointing to the EXACT SAME legacy key `joh:3:16:lsg`
+    mockDb.put('review_logs', {
+      id: 'log_account_A',
+      userId: USER_A,
+      memorizationRecordId: sharedLegacyKey,
+      answeredAt: T0 - 2 * DAY_MS,
+      rating: 'good',
+      actualInterval: 1,
+      predictedInterval: 4,
+      stabilityBefore: 2,
+      stabilityAfter: 4.5,
+      difficultyBefore: 5,
+      difficultyAfter: 5,
+      wordPerformance: [],
+    });
+    mockDb.put('review_logs', {
+      id: 'log_account_B',
+      userId: USER_B,
+      memorizationRecordId: sharedLegacyKey,
+      answeredAt: T0 - DAY_MS,
+      rating: 'easy',
+      actualInterval: 2,
+      predictedInterval: 7,
+      stabilityBefore: 3,
+      stabilityAfter: 6.5,
+      difficultyBefore: 4.8,
+      difficultyAfter: 4.5,
+      wordPerformance: [],
+    });
+
+    // Migrate ONLY Account A first
+    const migratedA = await memRepo.listByUser(USER_A);
+    expect(migratedA).toHaveLength(1);
+    const canonicalIdA = migratedA[0].id;
+
+    // Account B's raw review log MUST NOT have been rewritten to Account A's canonicalId!
+    const rawLogsAfterAMigration = mockDb.list<{
+      id: string;
+      userId: string;
+      memorizationRecordId: string;
+    }>('review_logs');
+    const rawLogB = rawLogsAfterAMigration.find((l) => l.id === 'log_account_B');
+    expect(rawLogB?.userId).toBe(USER_B);
+    expect(rawLogB?.memorizationRecordId).toBe(sharedLegacyKey);
+
+    // Account A only sees `log_account_A` across every read API (even before Account B migrates!)
+    const logsForAViaService = await serviceA.getReviewLogsForRecord(sharedLegacyKey);
+    expect(logsForAViaService.map((l) => l.id)).toEqual(['log_account_A']);
+    expect((await logRepo.listByRecord(canonicalIdA)).map((l) => l.id)).toEqual([
+      'log_account_A',
+    ]);
+    expect((await logRepo.listByRecord(sharedLegacyKey, USER_A)).map((l) => l.id)).toEqual([
+      'log_account_A',
+    ]);
+    expect((await logRepo.listByUser(USER_A)).map((l) => l.id)).toEqual(['log_account_A']);
+
+    // Now migrate Account B and verify Account B still exclusively owns `log_account_B`
+    const migratedB = await memRepo.listByUser(USER_B);
+    expect(migratedB).toHaveLength(1);
+    const canonicalIdB = migratedB[0].id;
+    expect(canonicalIdB).not.toBe(canonicalIdA);
+
+    const logsForBViaService = await serviceB.getReviewLogsForRecord(sharedLegacyKey);
+    expect(logsForBViaService.map((l) => l.id)).toEqual(['log_account_B']);
+    expect((await logRepo.listByRecord(canonicalIdB)).map((l) => l.id)).toEqual([
+      'log_account_B',
+    ]);
+    expect((await logRepo.listByRecord(sharedLegacyKey, USER_B)).map((l) => l.id)).toEqual([
+      'log_account_B',
+    ]);
+    expect((await logRepo.listByUser(USER_B)).map((l) => l.id)).toEqual(['log_account_B']);
+  });
+
+  it('12. Verifies the complete verse tuple after alias resolution so passage and single-verse lookups never cross-contaminate', async () => {
+    const T0 = Date.UTC(2026, 10, 29, 12, 0, 0);
+    const v16 = 'Car Dieu a tant aimé le monde.';
+    const v17 = 'Dieu n’a pas envoyé son Fils pour juger.';
+    const v18 = 'Celui qui croit en lui n’est point jugé.';
+
+    // 1. Seed a legacy `73309cb` row whose old `id` WAS the 16–18 passage UUID AND whose `targetId` WAS `joh:3:16:lsg`
+    const legacyPassageShapedUuid = recordUuid(USER_ID, {
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 18,
+      translationId: 'lsg',
+    });
+    mockDb.put('memorization_records', {
+      id: legacyPassageShapedUuid,
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 18,
+      translationId: 'lsg',
+      bibleVerseReference: '16',
+      bibleVerseText: v16,
+      verseTexts: [v16, v17, v18],
+      targetType: 'passage' as const,
+      targetId: 'joh:3:16:lsg',
+      status: 'in-progress' as const,
+      fsrsState: {
+        stability: 12,
+        difficulty: 4.2,
+        recallProbability: 0.9,
+        lastInterval: 6,
+        nextInterval: 12,
+        elapsedDays: 1,
+        repetitions: 4,
+        requestedRetention: 0.9,
+      },
+      favorite: true,
+      tags: [],
+      createdAt: T0 - 15 * DAY_MS,
+      lastReviewedAt: T0 - DAY_MS,
+      nextReviewAt: T0 + 11 * DAY_MS,
+      reviewCount: 4,
+      totalReviewMinutes: 5,
+      wordPerformance: [],
+    });
+
+    await memRepo.listByUser(USER_ID);
+
+    // Direction A (only single-verse 16 exists after migration):
+    const single16 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    expect(single16).not.toBeNull();
+    expect(single16?.endVerse).toBeUndefined();
+    expect(single16?.reviewCount).toBe(4);
+
+    // Searching for passage `16–18` MUST return `null` (NEVER single-verse `16`!)
+    const missingPassage = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    expect(missingPassage).toBeNull();
+
+    // Starting a new passage `16–18` starts from clean `reviewCount = 1` instead of inheriting `16`'s `reviewCount = 4`
+    const createdPassage = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 18,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16-18',
+      bibleVerseText: `${v16} ${v17} ${v18}`,
+      verseTexts: [v16, v17, v18],
+      rating: Rating.GOOD,
+      modality: 'review',
+      profileId: PROFILE_ID,
+      now: T0,
+    });
+    expect(createdPassage.record.endVerse).toBe(18);
+    expect(createdPassage.record.reviewCount).toBe(1);
+
+    // Both records now coexist: lookups in both directions return their own exact record
+    const bothSingle = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const bothPassage = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    expect(bothSingle?.endVerse).toBeUndefined();
+    expect(bothSingle?.reviewCount).toBe(4);
+    expect(bothPassage?.endVerse).toBe(18);
+    expect(bothPassage?.reviewCount).toBe(1);
+
+    // Direction B (only passage `16–18` exists):
+    await memRepo.remove(USER_ID, bothSingle!.id);
+    expect(await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID)).toBeNull();
+    expect(await service.toggleFavorite('joh:3:16:lsg', false)).toBe(false);
+    const remainingPassage = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
+    expect(remainingPassage?.endVerse).toBe(18);
+    expect(remainingPassage?.reviewCount).toBe(1);
+  });
+
+  it('13. Rolls back record mutations on review-log write failure and stays idempotent on retry across all learning modes and updateRecordAfterReview', async () => {
+    const T0 = Date.UTC(2026, 10, 29, 13, 0, 0);
+    let failNextLogWrite = false;
+
+    const resilientService = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => memRepo,
+      async (uid, entry) => {
+        if (failNextLogWrite) {
+          failNextLogWrite = false;
+          throw new Error('simulated-journal-failure');
+        }
+        await logRepo.append(uid, {
+          ...entry,
+          id: entry.id || crypto.randomUUID(),
+        });
+      },
+    );
+
+    // 1. Test every learning modality (`discover`, `cloze`, `flashcard`, `write`, `review`) on a brand-new verse (`0 -> 1`)
+    const modalities = ['discover', 'cloze', 'flashcard', 'write', 'review'] as const;
+    for (let idx = 0; idx < modalities.length; idx++) {
+      const modality = modalities[idx];
+      const verseNumber = 20 + idx;
+
+      failNextLogWrite = true;
+      await expect(
+        resilientService.recordLearningAttempt({
+          bookId: 'psa',
+          chapterNumber: 23,
+          verseNumber,
+          translationId: 'lsg',
+          bibleVerseReference: `Psaume 23:${verseNumber}`,
+          bibleVerseText: `Verset test ${verseNumber}`,
+          rating: Rating.GOOD,
+          modality,
+          wordObservations: [{ wordIndex: 0, word: 'Verset', recalled: true, recallTimeMs: 420 }],
+          durationMs: 30_000,
+          profileId: PROFILE_ID,
+          now: T0,
+        }),
+      ).rejects.toThrow('simulated-journal-failure');
+
+      // Failed attempt rolled back cleanly: NO phantom unlogged record exists yet
+      expect(
+        await resilientService.getMemorizedRecord('psa', 23, verseNumber, 'lsg', PROFILE_ID),
+      ).toBeNull();
+
+      // Retry (even WITHOUT passing `attemptId`!) succeeds with `reviewCount === 1` and 1 log
+      const retried = await resilientService.recordLearningAttempt({
+        bookId: 'psa',
+        chapterNumber: 23,
+        verseNumber,
+        translationId: 'lsg',
+        bibleVerseReference: `Psaume 23:${verseNumber}`,
+        bibleVerseText: `Verset test ${verseNumber}`,
+        rating: Rating.GOOD,
+        modality,
+        wordObservations: [{ wordIndex: 0, word: 'Verset', recalled: true, recallTimeMs: 420 }],
+        durationMs: 30_000,
+        profileId: PROFILE_ID,
+        now: T0,
+      });
+
+      expect(retried.record.reviewCount, `modality ${modality}`).toBe(1);
+      expect(retried.record.wordPerformance[0]?.totalAttempts, `modality ${modality}`).toBe(1);
+      expect(retried.record.totalReviewMinutes, `modality ${modality}`).toBe(0.5);
+      const logs = await resilientService.getReviewLogsForRecord(retried.record.id, PROFILE_ID);
+      expect(logs, `modality ${modality}`).toHaveLength(1);
+    }
+
+    // 2. Existing record (`reviewCount = 1`) fails journal write -> rolls back -> retry advances `1 -> 2` (NEVER `3`) for 1 new log
+    const target = await resilientService.getMemorizedRecord('psa', 23, 24, 'lsg', PROFILE_ID);
+    expect(target?.reviewCount).toBe(1);
+    const stabilityAfterFirst = target!.fsrsState.stability;
+
+    failNextLogWrite = true;
+    await expect(
+      resilientService.recordLearningAttempt({
+        bookId: 'psa',
+        chapterNumber: 23,
+        verseNumber: 24,
+        translationId: 'lsg',
+        bibleVerseReference: 'Psaume 23:24',
+        bibleVerseText: 'Verset test 24',
+        rating: Rating.GOOD,
+        modality: 'review',
+        profileId: PROFILE_ID,
+        now: T0 + 3 * DAY_MS,
+        attemptId: 'attempt-psa-23-24-r2',
+      }),
+    ).rejects.toThrow('simulated-journal-failure');
+
+    const afterRollback = await resilientService.getMemorizedRecord('psa', 23, 24, 'lsg', PROFILE_ID);
+    expect(afterRollback?.reviewCount).toBe(1);
+    expect(afterRollback?.fsrsState.stability).toBe(stabilityAfterFirst);
+
+    const secondCommit = await resilientService.recordLearningAttempt({
+      bookId: 'psa',
+      chapterNumber: 23,
+      verseNumber: 24,
+      translationId: 'lsg',
+      bibleVerseReference: 'Psaume 23:24',
+      bibleVerseText: 'Verset test 24',
+      rating: Rating.GOOD,
+      modality: 'review',
+      profileId: PROFILE_ID,
+      now: T0 + 3 * DAY_MS,
+      attemptId: 'attempt-psa-23-24-r2',
+    });
+    expect(secondCommit.record.reviewCount).toBe(2);
+    expect(await resilientService.getReviewLogsForRecord(target!.id, PROFILE_ID)).toHaveLength(2);
+
+    // Repeating the same `attemptId` after commit is an idempotent no-op
+    const duplicateCall = await resilientService.recordLearningAttempt({
+      bookId: 'psa',
+      chapterNumber: 23,
+      verseNumber: 24,
+      translationId: 'lsg',
+      bibleVerseReference: 'Psaume 23:24',
+      bibleVerseText: 'Verset test 24',
+      rating: Rating.GOOD,
+      modality: 'review',
+      profileId: PROFILE_ID,
+      now: T0 + 3 * DAY_MS,
+      attemptId: 'attempt-psa-23-24-r2',
+    });
+    expect(duplicateCall.record.reviewCount).toBe(2);
+    expect(await resilientService.getReviewLogsForRecord(target!.id, PROFILE_ID)).toHaveLength(2);
+
+    // 3. `updateRecordAfterReview`: journal failure rolls back `reviewCount`, and retry advances `2 -> 3` (NEVER `4`)
+    const nextReviewCalc = await fsrs.review(
+      secondCommit.record.fsrsState,
+      Rating.EASY,
+      T0 + 10 * DAY_MS,
+    );
+    failNextLogWrite = true;
+    await expect(
+      resilientService.updateRecordAfterReview(
+        target!.id,
+        Rating.EASY,
+        nextReviewCalc.state,
+        nextReviewCalc.due.getTime(),
+        [],
+        secondCommit.record.fsrsState.stability,
+        secondCommit.record.fsrsState.difficulty,
+        nextReviewCalc.scheduledDays,
+        7,
+        PROFILE_ID,
+        T0 + 10 * DAY_MS,
+        'review-update-psa-23-24-r3',
+      ),
+    ).rejects.toThrow('simulated-journal-failure');
+
+    const afterUpdateRollback = await resilientService.getMemorizedRecord(
+      'psa',
+      23,
+      24,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(afterUpdateRollback?.reviewCount).toBe(2);
+    expect(await resilientService.getReviewLogsForRecord(target!.id, PROFILE_ID)).toHaveLength(2);
+
+    const updateSucceeded = await resilientService.updateRecordAfterReview(
+      target!.id,
+      Rating.EASY,
+      nextReviewCalc.state,
+      nextReviewCalc.due.getTime(),
+      [],
+      secondCommit.record.fsrsState.stability,
+      secondCommit.record.fsrsState.difficulty,
+      nextReviewCalc.scheduledDays,
+      7,
+      PROFILE_ID,
+      T0 + 10 * DAY_MS,
+      'review-update-psa-23-24-r3',
+    );
+    expect(updateSucceeded).toBe(true);
+    const afterUpdateRetry = await resilientService.getMemorizedRecord(
+      'psa',
+      23,
+      24,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(afterUpdateRetry?.reviewCount).toBe(3);
+    expect(await resilientService.getReviewLogsForRecord(target!.id, PROFILE_ID)).toHaveLength(3);
   });
 });

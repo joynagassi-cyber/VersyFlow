@@ -329,8 +329,9 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     if (staleIds.size > 0) {
       const logs = mockDb.list<StoredReviewLog>('review_logs');
       for (const log of logs) {
+        if (log.userId !== uid) continue;
         const targetId = staleIds.get(log.memorizationRecordId);
-        if (targetId) {
+        if (targetId && log.memorizationRecordId !== targetId) {
           mockDb.put<StoredReviewLog>('review_logs', {
             ...log,
             memorizationRecordId: targetId,
@@ -390,6 +391,10 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       createdAt: existing?.createdAt ?? record.createdAt ?? Date.now(),
     };
     mockDb.put('memorization_records', next);
+    mockDb.removeWhere<StoredRecordAlias>(
+      'memorization_record_aliases',
+      (alias) => alias.userId === uid && alias.legacyId === id,
+    );
     recordMockMutation('memorization_records', existing ? 'update' : 'create', {
       id,
       reference: record.bibleVerseReference,
@@ -458,6 +463,36 @@ interface StoredReviewLog extends ReviewLogEntry {
   userId: string;
 }
 
+function buildOwnerEquivalentIds(
+  uid: string,
+  recordId: string,
+  userRecords: readonly StoredRecord[],
+  userAliases: readonly StoredRecordAlias[],
+): Set<string> {
+  const equivalentIds = new Set<string>([recordId]);
+  for (const alias of userAliases) {
+    if (alias.userId === uid && alias.legacyId === recordId) {
+      equivalentIds.add(alias.canonicalId);
+    }
+  }
+  for (const alias of userAliases) {
+    if (alias.userId === uid && equivalentIds.has(alias.canonicalId)) {
+      equivalentIds.add(alias.legacyId);
+    }
+  }
+  for (const row of userRecords) {
+    if (row.userId !== uid) continue;
+    const normalizedEnd = canonicalRecordEndVerse(row, userRecords);
+    if (normalizedEnd !== undefined) continue;
+    const legacyId = legacySingleVerseRecordUuid(uid, row);
+    if (equivalentIds.has(row.id) || equivalentIds.has(legacyId)) {
+      equivalentIds.add(row.id);
+      equivalentIds.add(legacyId);
+    }
+  }
+  return equivalentIds;
+}
+
 export class MockReviewLogRepository implements IReviewLogRepository {
   async append(userId: string, entry: ReviewLogEntry): Promise<void> {
     const uid = owner(userId);
@@ -481,47 +516,100 @@ export class MockReviewLogRepository implements IReviewLogRepository {
     });
   }
 
-  async listByRecord(recordId: string): Promise<ReviewLogEntry[]> {
-    const distinctUsers = new Set(
-      mockDb.list<StoredRecord>('memorization_records').map((row) => row.userId),
-    );
+  async listByRecord(recordId: string, userId?: string): Promise<ReviewLogEntry[]> {
     const memRepo = new MockMemorizationRepository();
+
+    if (typeof userId === 'string' && userId.length > 0) {
+      const scopedUid = owner(userId);
+      const userRecords = memRepo.deduplicateUserRecords(scopedUid);
+      const userAliases = mockDb
+        .list<StoredRecordAlias>('memorization_record_aliases')
+        .filter((alias) => alias.userId === scopedUid);
+      const equivalentIds = buildOwnerEquivalentIds(
+        scopedUid,
+        recordId,
+        userRecords,
+        userAliases,
+      );
+      return mockDb
+        .list<StoredReviewLog>('review_logs')
+        .filter(
+          (row) =>
+            row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId),
+        )
+        .sort((a, b) => b.answeredAt - a.answeredAt);
+    }
+
+    const distinctUsers = new Set<string>([
+      ...mockDb.list<StoredRecord>('memorization_records').map((row) => row.userId),
+      ...mockDb.list<StoredReviewLog>('review_logs').map((row) => row.userId),
+    ]);
     for (const uid of distinctUsers) {
       memRepo.deduplicateUserRecords(uid);
     }
 
-    const equivalentIds = new Set<string>([recordId]);
-    const aliases = mockDb.list<StoredRecordAlias>('memorization_record_aliases');
-    for (const alias of aliases) {
-      if (alias.legacyId === recordId) {
-        equivalentIds.add(alias.canonicalId);
-      }
-    }
-    for (const alias of aliases) {
-      if (equivalentIds.has(alias.canonicalId)) {
-        equivalentIds.add(alias.legacyId);
-      }
-    }
-    // Also match deterministic pre-normalization single-verse UUIDs in both directions
     const allRecords = mockDb.list<StoredRecord>('memorization_records');
-    for (const row of allRecords) {
-      const normalizedEnd = canonicalRecordEndVerse(row, allRecords);
-      if (normalizedEnd !== undefined) continue;
-      const legacyId = legacySingleVerseRecordUuid(row.userId, row);
-      if (equivalentIds.has(row.id) || equivalentIds.has(legacyId)) {
-        equivalentIds.add(row.id);
-        equivalentIds.add(legacyId);
+    const allAliases = mockDb.list<StoredRecordAlias>('memorization_record_aliases');
+    const allLogs = mockDb.list<StoredReviewLog>('review_logs');
+
+    const exactRecordOwners = new Set(
+      allRecords.filter((row) => row.id === recordId).map((row) => row.userId),
+    );
+    let scopedUid: string | null = null;
+    if (exactRecordOwners.size === 1) {
+      scopedUid = [...exactRecordOwners][0];
+    } else {
+      const candidateOwners = new Set<string>(exactRecordOwners);
+      for (const alias of allAliases) {
+        if (alias.legacyId === recordId || alias.canonicalId === recordId) {
+          candidateOwners.add(alias.userId);
+        }
+      }
+      for (const uid of distinctUsers) {
+        const userRecords = allRecords.filter((r) => r.userId === uid);
+        for (const row of userRecords) {
+          if (canonicalRecordEndVerse(row, userRecords) !== undefined) continue;
+          if (legacySingleVerseRecordUuid(uid, row) === recordId) {
+            candidateOwners.add(uid);
+          }
+        }
+      }
+      for (const log of allLogs) {
+        if (log.memorizationRecordId === recordId) {
+          candidateOwners.add(log.userId);
+        }
+      }
+      if (candidateOwners.size === 1) {
+        scopedUid = [...candidateOwners][0];
+      } else if (candidateOwners.size > 1) {
+        scopedUid = owner(undefined);
       }
     }
 
-    return mockDb
-      .list<StoredReviewLog>('review_logs')
-      .filter((row) => equivalentIds.has(row.memorizationRecordId))
+    if (!scopedUid) {
+      return [];
+    }
+
+    const userRecords = allRecords.filter((row) => row.userId === scopedUid);
+    const userAliases = allAliases.filter((alias) => alias.userId === scopedUid);
+    const equivalentIds = buildOwnerEquivalentIds(
+      scopedUid,
+      recordId,
+      userRecords,
+      userAliases,
+    );
+
+    return allLogs
+      .filter(
+        (row) =>
+          row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId),
+      )
       .sort((a, b) => b.answeredAt - a.answeredAt);
   }
 
   async listByUser(userId: string): Promise<ReviewLogEntry[]> {
     const uid = owner(userId);
+    new MockMemorizationRepository().deduplicateUserRecords(uid);
     return mockDb
       .list<StoredReviewLog>('review_logs')
       .filter((row) => row.userId === uid)

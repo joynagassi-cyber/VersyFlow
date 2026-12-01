@@ -41,6 +41,7 @@ import {
 import type { IStorage } from '@/infrastructure/storage/storage-types';
 import {
   canonicalizeRecordEndVerse,
+  normalizeEndVerse,
   recordUuid,
   type CanonicalEndVerseCandidate,
 } from '@/infrastructure/repository/ports';
@@ -157,6 +158,7 @@ export interface MemorizationRepoLike {
     userId: string,
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
   ): Promise<void>;
+  remove?(userId: string, recordId: string): Promise<void>;
   computeId?(
     userId: string,
     record: Pick<
@@ -195,12 +197,66 @@ export interface RecordLearningAttemptParams {
   durationMs?: number;
   profileId?: string;
   now?: Date | number;
+  /** Optional idempotency token for safe retry without double FSRS progression. */
+  attemptId?: string;
 }
 
 export interface RecordLearningAttemptResult {
   record: MemorizationRecord;
   scheduledDays: number;
   due: Date;
+}
+
+type ReviewLogWriteEntry = Omit<ReviewLogEntry, 'id'> & { id?: string };
+
+function cloneRecordSnapshot(record: MemorizationRecord): MemorizationRecord {
+  return {
+    ...record,
+    fsrsState: { ...record.fsrsState },
+    verseTexts: record.verseTexts ? [...record.verseTexts] : undefined,
+    tags: Array.isArray(record.tags) ? [...record.tags] : [],
+    wordPerformance: Array.isArray(record.wordPerformance)
+      ? record.wordPerformance.map((wp) => ({ ...wp }))
+      : [],
+  };
+}
+
+function parseLegacyCompositeKey(recordIdOrKey: string): {
+  bookId: string;
+  chapterNumber: number;
+  verseNumber: number;
+  endVerse: number | undefined;
+  translationId: string;
+} | null {
+  const parts = recordIdOrKey.split(':');
+  if (parts.length !== 4) return null;
+  const [bookId, chapRaw, verseRaw, translationId] = parts;
+  const chapterNumber = Number(chapRaw);
+  if (!bookId || !Number.isFinite(chapterNumber) || !translationId) return null;
+
+  const rangeMatch = /^(\d+)-(\d+)$/.exec(verseRaw.trim());
+  if (rangeMatch) {
+    const verseNumber = Number(rangeMatch[1]);
+    const rawEnd = Number(rangeMatch[2]);
+    if (!Number.isFinite(verseNumber) || !Number.isFinite(rawEnd)) return null;
+    return {
+      bookId,
+      chapterNumber,
+      verseNumber,
+      endVerse: normalizeEndVerse(verseNumber, rawEnd),
+      translationId,
+    };
+  }
+
+  const verseNumber = Number(verseRaw);
+  if (!Number.isFinite(verseNumber)) return null;
+  return {
+    bookId,
+    chapterNumber,
+    verseNumber,
+    endVerse: undefined,
+    translationId,
+  };
 }
 
 export class LocalMemorizationService extends MemorizationService {
@@ -210,8 +266,34 @@ export class LocalMemorizationService extends MemorizationService {
   private readonly myProfileId: string;
   private readonly reviewLogWriter: (
     userId: string,
-    entry: Omit<ReviewLogEntry, 'id'>,
+    entry: ReviewLogWriteEntry,
   ) => Promise<void>;
+  private readonly completedLearningAttempts = new Map<
+    string,
+    RecordLearningAttemptResult
+  >();
+  private readonly unrolledBackLearningAttempts = new Map<
+    string,
+    {
+      finalRecord: MemorizationRecord;
+      scheduledDays: number;
+      due: Date;
+      logEntry: ReviewLogWriteEntry;
+      rating: FsrsRating;
+      nextState: FsrsState;
+      durationMs: number;
+    }
+  >();
+  private readonly completedReviewUpdates = new Set<string>();
+  private readonly unrolledBackReviewUpdates = new Map<
+    string,
+    {
+      persistedId: string;
+      rating: FsrsRating;
+      nextState: FsrsState;
+      logEntry: ReviewLogWriteEntry;
+    }
+  >();
 
   constructor(
     fsrsEngine: IFsrsEngine,
@@ -220,7 +302,7 @@ export class LocalMemorizationService extends MemorizationService {
     repoFactory: () => MemorizationRepoLike = getMemorizationRepository,
     reviewLogWriter: (
       userId: string,
-      entry: Omit<ReviewLogEntry, 'id'>,
+      entry: ReviewLogWriteEntry,
     ) => Promise<void> = getReviewLogBridge,
   ) {
     super(NoopStorage, fsrsEngine, profileId);
@@ -259,44 +341,73 @@ export class LocalMemorizationService extends MemorizationService {
     return recordUuid(userId, normalizedTuple);
   }
 
+  private matchesRequestedTuple(
+    record: MemorizationRecord,
+    expected: {
+      bookId: string;
+      chapterNumber: number;
+      verseNumber: number;
+      endVerse: number | undefined;
+      translationId: string;
+    },
+    siblings?: readonly MemorizationRecord[],
+  ): boolean {
+    return (
+      record.bookId === expected.bookId &&
+      record.chapterNumber === expected.chapterNumber &&
+      record.verseNumber === expected.verseNumber &&
+      canonicalizeRecordEndVerse(record, siblings) === expected.endVerse &&
+      record.translationId === expected.translationId
+    );
+  }
+
+  private async rollbackRecordMutation(
+    userId: string,
+    persistedId: string,
+    previousSnapshot: MemorizationRecord | null,
+  ): Promise<boolean> {
+    try {
+      if (previousSnapshot) {
+        await this.repo.upsert(userId, this.toRepoRecord(previousSnapshot));
+        return true;
+      }
+      if (typeof this.repo.remove === 'function') {
+        await this.repo.remove(userId, persistedId);
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
   /**
    * Resolve an existing record by RFC-4122 UUID, legacy composite key
-   * (`book:chapter:verse:translation`), or exact tuple match.
+   * (`book:chapter:verse:translation` or `book:chapter:verse-end:translation`),
+   * or exact tuple match.
    */
   private async resolveExistingByIdOrKey(
     userId: string,
     recordIdOrKey: string,
   ): Promise<MemorizationRecord | null> {
+    const parsedTuple = parseLegacyCompositeKey(recordIdOrKey);
     const direct = await this.repo.getById(userId, recordIdOrKey);
-    if (direct) return direct;
+    if (direct && (!parsedTuple || this.matchesRequestedTuple(direct, parsedTuple))) {
+      return direct;
+    }
 
-    // Parse legacy composite key `bookId:chapter:verse:translationId`
-    const parts = recordIdOrKey.split(':');
-    if (parts.length === 4) {
-      const [bookId, chapRaw, verseRaw, translationId] = parts;
-      const chapterNumber = Number(chapRaw);
-      const verseNumber = Number(verseRaw);
-      if (bookId && Number.isFinite(chapterNumber) && Number.isFinite(verseNumber) && translationId) {
-        const uuid = this.computeCanonicalId(userId, {
-          bookId,
-          chapterNumber,
-          verseNumber,
-          endVerse: undefined,
-          translationId,
-        });
-        const byUuid = await this.repo.getById(userId, uuid);
-        if (byUuid) return byUuid;
-
-        const all = await this.repo.listByUser(userId);
-        const byTuple = all.find(
-          (r) =>
-            r.bookId === bookId &&
-            r.chapterNumber === chapterNumber &&
-            r.verseNumber === verseNumber &&
-            r.translationId === translationId,
-        );
-        if (byTuple) return byTuple;
+    if (parsedTuple) {
+      const uuid = this.computeCanonicalId(userId, parsedTuple);
+      const byUuid = await this.repo.getById(userId, uuid);
+      if (byUuid && this.matchesRequestedTuple(byUuid, parsedTuple)) {
+        return byUuid;
       }
+
+      const all = await this.repo.listByUser(userId);
+      const byTuple = all.find((r) =>
+        this.matchesRequestedTuple(r, parsedTuple, all),
+      );
+      if (byTuple) return byTuple;
     }
 
     return null;
@@ -409,9 +520,12 @@ export class LocalMemorizationService extends MemorizationService {
     if (!userId) return [];
     const existing = await this.resolveExistingByIdOrKey(userId, recordId);
     const canonicalId = existing?.id ?? recordId;
-    const byCanonical = await getReviewLogRepository().listByRecord(canonicalId);
+    const byCanonical = await getReviewLogRepository().listByRecord(
+      canonicalId,
+      userId,
+    );
     if (canonicalId === recordId) return byCanonical;
-    const byRaw = await getReviewLogRepository().listByRecord(recordId);
+    const byRaw = await getReviewLogRepository().listByRecord(recordId, userId);
     const merged = new Map<string, ReviewLogEntry>();
     for (const item of [...byCanonical, ...byRaw]) {
       merged.set(item.id, item);
@@ -431,33 +545,36 @@ export class LocalMemorizationService extends MemorizationService {
     const userId = await this.userIdProvider();
     if (!userId) return null;
 
-    const normalizedEnd = endVerse && endVerse > verse ? endVerse : undefined;
-
-    // 1. Canonical RFC-4122 UUID lookup (matches MockMemorizationRepository.upsert)
-    const canonicalId = this.computeCanonicalId(userId, {
+    const normalizedEnd = normalizeEndVerse(verse, endVerse);
+    const expectedTuple = {
       bookId,
       chapterNumber: chapter,
       verseNumber: verse,
       endVerse: normalizedEnd,
       translationId,
-    });
-    const byCanonical = await this.repo.getById(userId, canonicalId);
-    if (byCanonical) return this.normalizeRecord(byCanonical);
+    };
 
-    // 2. Legacy composite string lookup (for in-memory test stubs)
-    const legacyId = `${bookId}:${chapter}:${verse}:${translationId}`;
+    // 1. Canonical RFC-4122 UUID lookup — verify the full tuple after alias resolution
+    const canonicalId = this.computeCanonicalId(userId, expectedTuple);
+    const byCanonical = await this.repo.getById(userId, canonicalId);
+    if (byCanonical && this.matchesRequestedTuple(byCanonical, expectedTuple)) {
+      return this.normalizeRecord(byCanonical);
+    }
+
+    // 2. Legacy composite string lookup (for in-memory test stubs), scoped to the exact requested span
+    const legacyId =
+      normalizedEnd !== undefined
+        ? `${bookId}:${chapter}:${verse}-${normalizedEnd}:${translationId}`
+        : `${bookId}:${chapter}:${verse}:${translationId}`;
     const byLegacy = await this.repo.getById(userId, legacyId);
-    if (byLegacy) return this.normalizeRecord(byLegacy);
+    if (byLegacy && this.matchesRequestedTuple(byLegacy, expectedTuple)) {
+      return this.normalizeRecord(byLegacy);
+    }
 
     // 3. Fallback tuple scan (normalizes single-verse endVerse while keeping genuine passages distinct)
     const all = await this.repo.listByUser(userId);
-    const match = all.find(
-      (r) =>
-        r.bookId === bookId &&
-        r.chapterNumber === chapter &&
-        r.verseNumber === verse &&
-        canonicalizeRecordEndVerse(r, all) === normalizedEnd &&
-        r.translationId === translationId,
+    const match = all.find((r) =>
+      this.matchesRequestedTuple(r, expectedTuple, all),
     );
     return match ? this.normalizeRecord(match) : null;
   }
@@ -513,12 +630,40 @@ export class LocalMemorizationService extends MemorizationService {
     actualInterval?: number | null,
     profileId?: string,
     now?: Date | number,
+    attemptId?: string,
   ): Promise<boolean> {
     void profileId;
     const nowMs = resolveFsrsClock(now).getTime();
     const userId = await this.ownerOrThrow();
+    const attemptKey =
+      typeof attemptId === 'string' && attemptId.trim().length > 0
+        ? `${userId}:${attemptId.trim()}`
+        : null;
+
+    if (attemptKey && this.completedReviewUpdates.has(attemptKey)) {
+      return true;
+    }
+
+    if (attemptKey) {
+      const pendingUnrolled = this.unrolledBackReviewUpdates.get(attemptKey);
+      if (pendingUnrolled) {
+        await this.reviewLogWriter(userId, pendingUnrolled.logEntry);
+        this.unrolledBackReviewUpdates.delete(attemptKey);
+        this.completedReviewUpdates.add(attemptKey);
+        emitReviewEvents(
+          pendingUnrolled.persistedId,
+          pendingUnrolled.rating,
+          pendingUnrolled.nextState,
+          pendingUnrolled.logEntry,
+          0,
+        );
+        return true;
+      }
+    }
+
     const existing = await this.resolveExistingByIdOrKey(userId, recordId);
     if (!existing) return false;
+    const previousSnapshot = cloneRecordSnapshot(existing);
 
     const priorStability = stabilityBefore ?? existing.fsrsState?.stability ?? 0;
     const priorDifficulty = difficultyBefore ?? existing.fsrsState?.difficulty ?? 0;
@@ -531,27 +676,33 @@ export class LocalMemorizationService extends MemorizationService {
       predictedInterval ??
       Math.max(0, Math.round((newNextReviewAt - nowMs) / MS_PER_DAY));
 
-    existing.fsrsState = {
+    const nextFsrsState: FsrsState = {
       ...newFsrsState,
       lastReviewedAt: nowMs,
       dueAt: newNextReviewAt,
     };
-    existing.nextReviewAt = newNextReviewAt;
-    existing.lastReviewedAt = nowMs;
-    existing.reviewCount = (existing.reviewCount || 0) + 1;
-    existing.status = deriveNextStatus(existing.status, rating, existing.fsrsState);
-    if (wordPerformance && wordPerformance.length > 0) {
-      existing.wordPerformance = wordPerformance;
-    }
+    const updated: MemorizationRecord = {
+      ...existing,
+      fsrsState: nextFsrsState,
+      nextReviewAt: newNextReviewAt,
+      lastReviewedAt: nowMs,
+      reviewCount: (existing.reviewCount || 0) + 1,
+      status: deriveNextStatus(existing.status, rating, nextFsrsState),
+      wordPerformance:
+        wordPerformance && wordPerformance.length > 0
+          ? wordPerformance
+          : existing.wordPerformance,
+    };
 
-    await this.repo.upsert(userId, this.toRepoRecord(existing));
+    await this.repo.upsert(userId, this.toRepoRecord(updated));
 
-    const persistedId = existing.id || recordId;
-    const snapshots = (wordPerformance ?? existing.wordPerformance ?? []).map(
+    const persistedId = updated.id || recordId;
+    const snapshots = (wordPerformance ?? updated.wordPerformance ?? []).map(
       toWordPerformanceSnapshot,
     );
 
-    const logEntry: Omit<ReviewLogEntry, 'id'> = {
+    const logEntry: ReviewLogWriteEntry = {
+      ...(attemptId ? { id: attemptId } : {}),
       memorizationRecordId: persistedId,
       answeredAt: nowMs,
       rating: fsrsRatingToString(rating),
@@ -564,8 +715,29 @@ export class LocalMemorizationService extends MemorizationService {
       wordPerformance: snapshots,
     };
 
-    await this.reviewLogWriter(userId, logEntry);
-    emitReviewEvents(persistedId, rating, existing.fsrsState, logEntry, 0);
+    try {
+      await this.reviewLogWriter(userId, logEntry);
+    } catch (logError) {
+      const rolledBack = await this.rollbackRecordMutation(
+        userId,
+        persistedId,
+        previousSnapshot,
+      );
+      if (!rolledBack && attemptKey) {
+        this.unrolledBackReviewUpdates.set(attemptKey, {
+          persistedId,
+          rating,
+          nextState: nextFsrsState,
+          logEntry,
+        });
+      }
+      throw logError;
+    }
+
+    if (attemptKey) {
+      this.completedReviewUpdates.add(attemptKey);
+    }
+    emitReviewEvents(persistedId, rating, nextFsrsState, logEntry, 0);
 
     return true;
   }
@@ -574,10 +746,11 @@ export class LocalMemorizationService extends MemorizationService {
    * Unified deterministic FSRS-5 + word-occurrence write path across EVERY learning mode
    * (`discover`, `cloze`, `flashcard`, `write`, `review`).
    *
-   * Creates or updates the record idempotently, reconciles modality-specific pacing
-   * (so same-day passive reading cannot mechanically inflate long-term intervals while
+   * Creates or updates the record atomically and idempotently, reconciles modality-specific
+   * pacing (so same-day passive reading cannot mechanically inflate long-term intervals while
    * lapses always reactivate immediately), merges per-occurrence `wordPerformance`,
-   * writes an immutable `ReviewLogEntry`, and emits `REVIEW_COMPLETED`.
+   * writes an immutable `ReviewLogEntry` (rolling back the record on failure so a retry
+   * never applies FSRS progression twice), and emits `REVIEW_COMPLETED`.
    */
   async recordLearningAttempt(
     params: RecordLearningAttemptParams,
@@ -585,10 +758,38 @@ export class LocalMemorizationService extends MemorizationService {
     const nowDate = resolveFsrsClock(params.now);
     const nowMs = nowDate.getTime();
     const userId = await this.ownerOrThrow();
-    const normalizedEnd =
-      params.endVerse && params.endVerse > params.verseNumber
-        ? params.endVerse
-        : undefined;
+    const attemptKey =
+      typeof params.attemptId === 'string' && params.attemptId.trim().length > 0
+        ? `${userId}:${params.attemptId.trim()}`
+        : null;
+
+    if (attemptKey) {
+      const alreadyCompleted = this.completedLearningAttempts.get(attemptKey);
+      if (alreadyCompleted) {
+        return alreadyCompleted;
+      }
+      const pendingUnrolled = this.unrolledBackLearningAttempts.get(attemptKey);
+      if (pendingUnrolled) {
+        await this.reviewLogWriter(userId, pendingUnrolled.logEntry);
+        this.unrolledBackLearningAttempts.delete(attemptKey);
+        const committedResult: RecordLearningAttemptResult = {
+          record: pendingUnrolled.finalRecord,
+          scheduledDays: pendingUnrolled.scheduledDays,
+          due: pendingUnrolled.due,
+        };
+        this.completedLearningAttempts.set(attemptKey, committedResult);
+        emitReviewEvents(
+          pendingUnrolled.finalRecord.id,
+          pendingUnrolled.rating,
+          pendingUnrolled.nextState,
+          pendingUnrolled.logEntry,
+          pendingUnrolled.durationMs,
+        );
+        return committedResult;
+      }
+    }
+
+    const normalizedEnd = normalizeEndVerse(params.verseNumber, params.endVerse);
 
     const existing = await this.getMemorizedRecord(
       params.bookId,
@@ -598,6 +799,7 @@ export class LocalMemorizationService extends MemorizationService {
       params.profileId,
       normalizedEnd,
     );
+    const previousSnapshot = existing ? cloneRecordSnapshot(existing) : null;
 
     const priorState: FsrsState = existing?.fsrsState
       ? existing.fsrsState
@@ -676,7 +878,8 @@ export class LocalMemorizationService extends MemorizationService {
       (await this.repo.getById(userId, canonicalId)) ?? updatedRecord;
     const finalRecord = this.normalizeRecord(stored);
 
-    const logEntry: Omit<ReviewLogEntry, 'id'> = {
+    const logEntry: ReviewLogWriteEntry = {
+      ...(params.attemptId ? { id: params.attemptId } : {}),
       memorizationRecordId: finalRecord.id,
       answeredAt: nowMs,
       rating: fsrsRatingToString(params.rating),
@@ -689,7 +892,36 @@ export class LocalMemorizationService extends MemorizationService {
       wordPerformance: mergedWords.map(toWordPerformanceSnapshot),
     };
 
-    await this.reviewLogWriter(userId, logEntry);
+    try {
+      await this.reviewLogWriter(userId, logEntry);
+    } catch (logError) {
+      const rolledBack = await this.rollbackRecordMutation(
+        userId,
+        finalRecord.id,
+        previousSnapshot,
+      );
+      if (!rolledBack && attemptKey) {
+        this.unrolledBackLearningAttempts.set(attemptKey, {
+          finalRecord,
+          scheduledDays: reconciled.scheduledDays,
+          due: reconciled.due,
+          logEntry,
+          rating: params.rating,
+          nextState,
+          durationMs: params.durationMs ?? 0,
+        });
+      }
+      throw logError;
+    }
+
+    const result: RecordLearningAttemptResult = {
+      record: finalRecord,
+      scheduledDays: reconciled.scheduledDays,
+      due: reconciled.due,
+    };
+    if (attemptKey) {
+      this.completedLearningAttempts.set(attemptKey, result);
+    }
     emitReviewEvents(
       finalRecord.id,
       params.rating,
@@ -698,11 +930,7 @@ export class LocalMemorizationService extends MemorizationService {
       params.durationMs ?? 0,
     );
 
-    return {
-      record: finalRecord,
-      scheduledDays: reconciled.scheduledDays,
-      due: reconciled.due,
-    };
+    return result;
   }
 }
 
@@ -710,9 +938,12 @@ export class LocalMemorizationService extends MemorizationService {
 
 async function getReviewLogBridge(
   userId: string,
-  entry: Omit<ReviewLogEntry, 'id'>,
+  entry: ReviewLogWriteEntry,
 ): Promise<void> {
-  const full: ReviewLogEntry = { id: crypto.randomUUID(), ...entry };
+  const full: ReviewLogEntry = {
+    ...entry,
+    id: entry.id || crypto.randomUUID(),
+  };
   await getReviewLogRepository().append(userId, full);
 }
 
