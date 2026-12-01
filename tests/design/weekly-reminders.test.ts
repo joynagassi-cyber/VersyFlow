@@ -1,10 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
+  ADAPTIVE_SNAPSHOT_CACHE_KEY,
   applyWeeklyPlan,
+  buildWeeklyPlanNotifications,
   clearDeferredWeeklyReconvergenceTimers,
   DEFAULT_WEEKLY_PLAN,
   IOS_PENDING_NOTIFICATION_CAP,
   normalizeWeeklyPlan,
+  readStoredCompletedToday,
+  type ReminderDay,
   WEEKLY_PLAN_KEY,
 } from '@/services/weekly-reminder-plan';
 import { NotificationService } from '@/services/notification-service';
@@ -443,9 +447,26 @@ describe('planning hebdomadaire', () => {
     // À 08:15, aucune alarme récurrente du lundi n'est active pour éviter toute sonnerie à 09:30 / 20:00 aujourd’hui
     expect(pendingQueue.some((n) => n.schedule?.on?.weekday === 2)).toBe(false);
 
-    // Dès que les créneaux du jour sont passés (après 20:01 le même lundi, sans aucune navigation utilisateur),
-    // le minuteur de reconvergence rétablit automatiquement `{ on: { weekday: 2, ... }, repeats: true }` perpétuel !
-    await vi.advanceTimersByTimeAsync(12 * 3_600_000); // -> 20:15 le lundi 30 nov. 2026
+    // ÉTAPE INTERMÉDIAIRE CRITIQUE : à 10:00 le même lundi (ENTRE le créneau de 09:30 passé et celui de 20:00 à venir),
+    // `102` (09:30) a reconvergé en récurrence permanente, tandis que `112` (20:00) DOIT RESTER REPORTÉ
+    // à la semaine suivante (aucune alarme récurrente pour 20:00 le lundi déjà pratiqué !).
+    await vi.advanceTimersByTimeAsync(105 * 60_000); // -> 10:00 le lundi 30 nov. 2026
+    expect(readStoredCompletedToday(new Date(2026, 10, 30, 10, 0, 0))).toBe(true);
+    expect(localStorage.getItem(ADAPTIVE_SNAPSHOT_CACHE_KEY)).toBeTruthy();
+
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.on).toBeUndefined();
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at?.getFullYear()).toBe(2026);
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at?.getMonth()).toBe(11);
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at?.getDate()).toBe(7);
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at?.getHours()).toBe(20);
+
+    // Une fois le second créneau de 20:00 également passé (après 20:01 le même lundi, sans aucune navigation utilisateur),
+    // `112` reconverge lui aussi automatiquement vers `{ on: { weekday: 2, hour: 20, minute: 0 }, repeats: true }` !
+    await vi.advanceTimersByTimeAsync(10 * 3_600_000 + 15 * 60_000); // -> 20:15 le lundi 30 nov. 2026
 
     expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
       on: { weekday: 2, hour: 9, minute: 30 },
@@ -456,8 +477,127 @@ describe('planning hebdomadaire', () => {
       repeats: true,
     });
 
-    // Et la note produit documente explicitement l’horizon hors ligne (24–52 semaines / plafond 64) en FR et EN
-    expect(getMemorizationModeCopy('fr').weeklyDeferredHorizonNote).toMatch(/24.*52.*64/);
-    expect(getMemorizationModeCopy('en').weeklyDeferredHorizonNote).toMatch(/24.*52.*64/);
+    // Et la note produit documente explicitement l’horizon hors ligne (jusqu’à 52 semaines / plafond 64) en FR et EN
+    expect(getMemorizationModeCopy('fr').weeklyDeferredHorizonNote).toMatch(/52.*64/);
+    expect(getMemorizationModeCopy('en').weeklyDeferredHorizonNote).toMatch(/52.*64/);
+  });
+
+  it('partage la clé d’état de pratique avec NotificationService lors d’une reconvergence entre 09:30 et 20:00 et respecte strictement <= 64 notifications en cadence quotidienne avec 14 créneaux actifs', async () => {
+    vi.useFakeTimers();
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0); // Lundi 30 nov. 2026 08:15
+    vi.setSystemTime(practiceAt);
+    mocks.native = true;
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+    // 2 notifications tierces déjà en attente (108, 999) qui survivent aux annulations VersyFlow
+    let pendingQueue: SimNotif[] = [
+      { id: 108, title: 'OtherPluginA', body: 'foreign-1' },
+      { id: 999, title: 'OtherPluginB', body: 'foreign-2' },
+    ];
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      pendingQueue = [
+        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    const { getMemorizationService } = await import('@/services/memorization-service-factory');
+    const memSvc = getMemorizationService('default');
+    await memSvc.saveMemorizedRecord({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: 'Car Dieu a tant aimé le monde...',
+      status: 'in-progress',
+      fsrsState: {
+        stability: 2,
+        difficulty: 5,
+        recallProbability: 0.9,
+        lastInterval: 1,
+        nextInterval: 2,
+        elapsedDays: 0,
+        repetitions: 1,
+        requestedRetention: 0.9,
+      },
+      favorite: false,
+      tags: [],
+      createdAt: practiceAt.getTime() - 86_400_000,
+      lastReviewedAt: practiceAt.getTime(),
+      nextReviewAt: practiceAt.getTime() + 2 * 86_400_000,
+      reviewCount: 1,
+      totalReviewMinutes: 2,
+      wordPerformance: [],
+    });
+
+    // 14 créneaux hebdomadaires actifs (7 jours × 2 types : 09:30 et 20:00)
+    const allDays: ReminderDay[] = [1, 2, 3, 4, 5, 6, 7];
+    const full14SlotPlan = {
+      review: { enabled: true, time: '09:30', days: allDays },
+      memorization: { enabled: true, time: '20:00', days: allDays },
+    };
+    localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(full14SlotPlan));
+
+    // 1. Appel pur à buildWeeklyPlanNotifications : <= 58 hebdomadaires pour laisser place aux 6 rappels quotidiens (total <= 64, jamais 66)
+    const pureBuilt = buildWeeklyPlanNotifications(full14SlotPlan, bodies, {
+      quietHoursGuard: true,
+      completedToday: true,
+      now: practiceAt,
+    });
+    expect(pureBuilt.length + 6).toBeLessThanOrEqual(IOS_PENDING_NOTIFICATION_CAP);
+
+    // 2. Synchronisation complète en cadence `daily` (6 rappels adaptatifs) + 2 notifications tierces déjà en attente :
+    //    le total dans `pendingQueue` reste strictement <= 64 !
+    const service = new NotificationService();
+    const snap = await service.syncIntelligentSchedule({
+      settings: {
+        enabled: true,
+        time: '09:30',
+        cadence: 'daily',
+        adaptiveSpacing: false,
+        quietHoursGuard: true,
+      },
+      now: practiceAt,
+      locale: 'fr',
+    });
+    expect(snap.completedToday).toBe(true);
+    expect(snap.plannedNotifications).toHaveLength(6);
+    expect(pendingQueue.filter((n) => n.id >= 201 && n.id <= 299)).toHaveLength(6);
+    expect(pendingQueue.some((n) => n.id === 108)).toBe(true);
+    expect(pendingQueue.some((n) => n.id === 999)).toBe(true);
+    expect(pendingQueue.length).toBeLessThanOrEqual(IOS_PENDING_NOTIFICATION_CAP);
+
+    // 3. Avance l’horloge à 10:00 le même lundi (entre 09:30 et 20:00) après synchronisation par NotificationService :
+    //    la reconvergence lit bien `versyflow:adaptive-reminder-snapshot`, rétablit `102` (09:30) en `repeats: true`,
+    //    et NE RECRÉE PAS d’alarme récurrente pour `112` (20:00 le même lundi) !
+    await vi.advanceTimersByTimeAsync(105 * 60_000); // -> 10:00 le lundi 30 nov. 2026
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.on).toBeUndefined();
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at?.getDate()).toBe(7);
+    expect(pendingQueue.length).toBeLessThanOrEqual(IOS_PENDING_NOTIFICATION_CAP);
   });
 });

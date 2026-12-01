@@ -21,17 +21,22 @@ import {
 } from '@/domains/notifications/adaptive-reminder-engine';
 import { useAppearanceStore, appearanceStorePersist } from '@/store/appearance-store';
 import {
+  ADAPTIVE_REMINDER_SETTINGS_KEY,
+  ADAPTIVE_SNAPSHOT_CACHE_KEY,
   armDeferredWeeklyReconvergence,
   buildDeferredWeeklyOccurrences,
   buildWeeklyPlanNotifications,
   clampWeeklyReminderTime,
   clearDeferredWeeklyReconvergenceTimers,
   computeDeferredWeeklyHorizonWeeks,
+  IOS_PENDING_NOTIFICATION_CAP,
   isWeeklyReminderId,
   loadWeeklyPlan,
   loadWeeklyPlanBodies,
   type ReminderDay,
 } from './weekly-reminder-plan';
+
+export { ADAPTIVE_REMINDER_SETTINGS_KEY, ADAPTIVE_SNAPSHOT_CACHE_KEY };
 import { getMemorizationService } from './memorization-service-factory';
 
 export interface ReminderScheduleConfig {
@@ -59,8 +64,6 @@ export type ReminderDeliveryCapability =
   | 'demo';
 
 export const APPEARANCE_SETTINGS_KEY = 'versyflow:appearance:settings';
-export const ADAPTIVE_REMINDER_SETTINGS_KEY = 'versyflow:adaptive-reminder-settings';
-export const ADAPTIVE_SNAPSHOT_CACHE_KEY = 'versyflow:adaptive-reminder-snapshot';
 
 export const DEFAULT_ADAPTIVE_SETTINGS: AdaptiveReminderSettings = {
   enabled: false,
@@ -648,9 +651,27 @@ export class NotificationService {
         await LocalNotifications.cancel({ notifications: toCancel });
       }
 
+      const adaptiveNotifications = snapshot.plannedNotifications.map((item) => ({
+        id: item.id,
+        title: item.title,
+        body: item.body,
+        schedule: { at: item.at },
+      }));
+
+      const cancelledIds = new Set(toCancel.map((c) => c.id));
+      const survivingPending = pending.notifications.filter(
+        (n) => !cancelledIds.has(n.id),
+      );
+      const survivingNonWeeklyCount = survivingPending.filter(
+        (n) => !isWeeklyReminderId(n.id),
+      ).length;
+      const reservedForWeeklyBudget =
+        survivingNonWeeklyCount + adaptiveNotifications.length;
+
       const unmanagedHorizonWeeks = computeDeferredWeeklyHorizonWeeks({
         perpetualWeeklySlots: Math.max(0, unmanagedWeeklyTotal - unmanagedDeferredSpecs.length),
         deferredTodaySlots: unmanagedDeferredSpecs.length,
+        reservedNotifications: reservedForWeeklyBudget,
       });
       const unmanagedDeferredToSchedule = unmanagedDeferredSpecs.flatMap((spec) =>
         buildDeferredWeeklyOccurrences({
@@ -669,21 +690,19 @@ export class NotificationService {
               quietHoursGuard: quietGuard,
               completedToday: snapshot.completedToday,
               now: nowDate,
+              reservedNotifications: reservedForWeeklyBudget,
             },
           )
         : unmanagedDeferredToSchedule;
 
-      const adaptiveNotifications = snapshot.plannedNotifications.map((item) => ({
-        id: item.id,
-        title: item.title,
-        body: item.body,
-        schedule: { at: item.at },
-      }));
-
+      const maxAllowedToSchedule = Math.max(
+        0,
+        IOS_PENDING_NOTIFICATION_CAP - survivingPending.length,
+      );
       const allToSchedule = [
-        ...coordinatedWeeklyNotifications,
         ...adaptiveNotifications,
-      ];
+        ...coordinatedWeeklyNotifications,
+      ].slice(0, maxAllowedToSchedule);
 
       if (allToSchedule.length === 0) {
         return snapshot;

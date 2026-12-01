@@ -9,8 +9,8 @@ export interface WeeklyReminder { enabled: boolean; time: string; days: Reminder
 export type WeeklyReminderPlan = Record<WeeklyReminderKind, WeeklyReminder>;
 export const WEEKLY_PLAN_KEY = 'versyflow:weekly-reminder-plan';
 export const WEEKLY_BODIES_CACHE_KEY = 'versyflow:weekly-reminder-bodies';
-const ADAPTIVE_SETTINGS_STORAGE_KEY = 'versyflow:adaptive-reminder-settings:v1';
-const ADAPTIVE_SNAPSHOT_STORAGE_KEY = 'versyflow:adaptive-accompaniment:v1';
+export const ADAPTIVE_REMINDER_SETTINGS_KEY = 'versyflow:adaptive-reminder-settings';
+export const ADAPTIVE_SNAPSHOT_CACHE_KEY = 'versyflow:adaptive-reminder-snapshot';
 
 export const DEFAULT_WEEKLY_PLAN: WeeklyReminderPlan = {
   review: { enabled: false, time: '09:00', days: [2, 3, 4, 5, 6] },
@@ -41,7 +41,7 @@ export function clampWeeklyReminderTime(
 
 function readStoredQuietHoursGuard(): boolean {
   try {
-    const raw = localStorage.getItem(ADAPTIVE_SETTINGS_STORAGE_KEY);
+    const raw = localStorage.getItem(ADAPTIVE_REMINDER_SETTINGS_KEY);
     if (!raw) return true;
     const parsed = JSON.parse(raw) as { quietHoursGuard?: boolean };
     return parsed.quietHoursGuard !== false;
@@ -58,15 +58,57 @@ function isSameCalendarDay(a: Date, b: Date): boolean {
   );
 }
 
-function readStoredCompletedToday(nowDate: Date): boolean {
+export function readStoredCompletedToday(nowDate: Date): boolean {
   try {
-    const raw = localStorage.getItem(ADAPTIVE_SNAPSHOT_STORAGE_KEY);
+    const raw = localStorage.getItem(ADAPTIVE_SNAPSHOT_CACHE_KEY);
     if (!raw) return false;
     const parsed = JSON.parse(raw) as { completedToday?: boolean; updatedAt?: number };
     if (!parsed.completedToday || typeof parsed.updatedAt !== 'number') return false;
     return isSameCalendarDay(new Date(parsed.updatedAt), nowDate);
   } catch {
     return false;
+  }
+}
+
+export function persistSharedPracticeDayState(params: {
+  completedToday?: boolean;
+  quietHoursGuard?: boolean;
+  nowDate: Date;
+}): void {
+  if (typeof params.completedToday === 'boolean') {
+    try {
+      const existingRaw = localStorage.getItem(ADAPTIVE_SNAPSHOT_CACHE_KEY);
+      const existing = existingRaw
+        ? (JSON.parse(existingRaw) as Record<string, unknown>)
+        : {};
+      localStorage.setItem(
+        ADAPTIVE_SNAPSHOT_CACHE_KEY,
+        JSON.stringify({
+          ...(existing && typeof existing === 'object' ? existing : {}),
+          completedToday: params.completedToday,
+          updatedAt: params.nowDate.getTime(),
+        }),
+      );
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+  if (typeof params.quietHoursGuard === 'boolean') {
+    try {
+      const existingRaw = localStorage.getItem(ADAPTIVE_REMINDER_SETTINGS_KEY);
+      const existing = existingRaw
+        ? (JSON.parse(existingRaw) as Record<string, unknown>)
+        : {};
+      localStorage.setItem(
+        ADAPTIVE_REMINDER_SETTINGS_KEY,
+        JSON.stringify({
+          ...(existing && typeof existing === 'object' ? existing : {}),
+          quietHoursGuard: params.quietHoursGuard,
+        }),
+      );
+    } catch {
+      /* ignore storage errors */
+    }
   }
 }
 
@@ -152,26 +194,39 @@ function isolationState(): { installed: boolean; scopeActive: boolean } | null {
  *      explicitly disclosed in the weekly planner UI.
  */
 export const IOS_PENDING_NOTIFICATION_CAP = 64;
-export const ADAPTIVE_NOTIFICATION_RESERVE = 4;
+/**
+ * Default reserve for adaptive notifications when `reservedNotifications` is
+ * not explicitly passed (e.g. `daily` cadence after practice schedules 6 items).
+ * Live scheduling paths (`syncIntelligentSchedule`, `applyWeeklyPlan`,
+ * `reconvergeDeferredWeeklyReminders`) pass the exact count of adaptive +
+ * surviving pending notifications so `total <= 64` always holds.
+ */
+export const ADAPTIVE_NOTIFICATION_RESERVE = 6;
 export const WEEKLY_PENDING_NOTIFICATION_BUDGET =
-  IOS_PENDING_NOTIFICATION_CAP - ADAPTIVE_NOTIFICATION_RESERVE; // 60
-export const MIN_DEFERRED_WEEKLY_HORIZON_WEEKS = 24;
+  IOS_PENDING_NOTIFICATION_CAP - ADAPTIVE_NOTIFICATION_RESERVE; // 58
+export const MIN_DEFERRED_WEEKLY_HORIZON_WEEKS = 23;
 export const MAX_DEFERRED_WEEKLY_HORIZON_WEEKS = 52;
 export const DEFERRED_WEEKLY_HORIZON_WEEKS = MAX_DEFERRED_WEEKLY_HORIZON_WEEKS;
 
 export function computeDeferredWeeklyHorizonWeeks(params: {
   perpetualWeeklySlots: number;
   deferredTodaySlots: number;
+  reservedNotifications?: number;
 }): number {
   const deferred = Math.max(1, params.deferredTodaySlots);
   const perpetual = Math.max(0, params.perpetualWeeklySlots);
-  const available = Math.max(
-    deferred,
-    WEEKLY_PENDING_NOTIFICATION_BUDGET - perpetual,
+  const reserved = Math.max(
+    0,
+    params.reservedNotifications ?? ADAPTIVE_NOTIFICATION_RESERVE,
   );
+  const remainingForDeferred =
+    IOS_PENDING_NOTIFICATION_CAP - reserved - perpetual;
+  if (remainingForDeferred <= 0) {
+    return 0;
+  }
   return Math.min(
     MAX_DEFERRED_WEEKLY_HORIZON_WEEKS,
-    Math.max(1, Math.floor(available / deferred)),
+    Math.floor(remainingForDeferred / deferred),
   );
 }
 
@@ -260,7 +315,13 @@ export function buildDeferredWeeklyOccurrences(params: {
   body: string;
   schedule: { at: Date };
 }> {
-  const weeks = Math.max(1, params.horizonWeeks ?? DEFERRED_WEEKLY_HORIZON_WEEKS);
+  const weeks =
+    params.horizonWeeks === undefined
+      ? DEFERRED_WEEKLY_HORIZON_WEEKS
+      : Math.max(0, Math.floor(params.horizonWeeks));
+  if (weeks <= 0) {
+    return [];
+  }
   const occurrences: Array<{
     id: number;
     title: string;
@@ -302,6 +363,8 @@ export function buildWeeklyPlanNotifications(
     quietHoursGuard?: boolean;
     completedToday?: boolean;
     now?: Date | number;
+    /** Exact count of non-weekly notifications (adaptive + surviving foreign pending) sharing the 64-item OS budget. */
+    reservedNotifications?: number;
   },
 ): WeeklyPlanNotification[] {
   const nowDate =
@@ -336,6 +399,7 @@ export function buildWeeklyPlanNotifications(
   const horizonWeeks = computeDeferredWeeklyHorizonWeeks({
     perpetualWeeklySlots,
     deferredTodaySlots,
+    reservedNotifications: options?.reservedNotifications,
   });
 
   return (['review', 'memorization'] as const).flatMap<WeeklyPlanNotification>((kind, kindIndex) => {
@@ -392,7 +456,13 @@ export async function reconvergeDeferredWeeklyReminders(
   try {
     const { LocalNotifications } = await import('@capacitor/local-notifications');
     const pending = await LocalNotifications.getPending();
-    if (!pending.notifications.some((n) => isDeferredWeeklyHorizonId(n.id))) {
+    const hasDeferred = pending.notifications.some(
+      (n) =>
+        isDeferredWeeklyHorizonId(n.id) ||
+        (((n.id >= 101 && n.id <= 107) || (n.id >= 111 && n.id <= 117)) &&
+          Boolean(n.schedule?.at)),
+    );
+    if (!hasDeferred) {
       return;
     }
     const nowDate = nowOverride ?? new Date();
@@ -404,6 +474,7 @@ export async function reconvergeDeferredWeeklyReminders(
     const quietGuard = readStoredQuietHoursGuard();
     const completedToday = readStoredCompletedToday(nowDate);
     const ours = pending.notifications.filter((n) => isWeeklyReminderId(n.id));
+    const survivingNonWeeklyCount = pending.notifications.length - ours.length;
     if (ours.length > 0) {
       await LocalNotifications.cancel({
         notifications: ours.map(({ id }) => ({ id })),
@@ -413,10 +484,17 @@ export async function reconvergeDeferredWeeklyReminders(
       quietHoursGuard: quietGuard,
       completedToday,
       now: nowDate,
+      reservedNotifications: survivingNonWeeklyCount,
     });
     if (notifications.length > 0) {
       await LocalNotifications.schedule({ notifications });
     }
+    armDeferredWeeklyReconvergence({
+      plan,
+      quietHoursGuard: quietGuard,
+      completedToday,
+      nowDate,
+    });
   } catch {
     /* ignore native plugin errors */
   }
@@ -532,24 +610,31 @@ export async function applyWeeklyPlan(
   const ours = pending.notifications.filter((notification) =>
     isWeeklyReminderId(notification.id),
   );
+  const survivingNonWeeklyCount = pending.notifications.length - ours.length;
   if (ours.length) await LocalNotifications.cancel({ notifications: ours.map(({ id }) => ({ id })) });
-  if (!globallyEnabled) {
-    clearDeferredWeeklyReconvergenceTimers();
-    savePlanAndBodies();
-    return 'native';
-  }
   const nowDate =
     options?.now instanceof Date
       ? new Date(options.now.getTime())
       : typeof options?.now === 'number'
         ? new Date(options.now)
         : new Date();
+  persistSharedPracticeDayState({
+    completedToday: options?.completedToday,
+    quietHoursGuard: options?.quietHoursGuard,
+    nowDate,
+  });
+  if (!globallyEnabled) {
+    clearDeferredWeeklyReconvergenceTimers();
+    savePlanAndBodies();
+    return 'native';
+  }
   const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
   const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
   const notifications = buildWeeklyPlanNotifications(normalized, bodies, {
     quietHoursGuard: quietGuard,
     completedToday,
     now: nowDate,
+    reservedNotifications: survivingNonWeeklyCount,
   });
   if (notifications.length) await LocalNotifications.schedule({ notifications });
   savePlanAndBodies();
