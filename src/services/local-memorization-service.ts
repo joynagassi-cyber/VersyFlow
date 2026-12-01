@@ -22,7 +22,11 @@
 
 import { MemorizationService } from '@/domains/memorization/service';
 import { eventBus, DomainEventTypes } from '@/domains/events';
-import { fsrsRatingToString } from '@/domains/memorization/entities';
+import {
+  areRecordsEquivalentForCas,
+  fsrsRatingToString,
+  mergeAppliedAttempts,
+} from '@/domains/memorization/entities';
 import type {
   MemorizationRecord,
   MemorizationStatus,
@@ -56,17 +60,17 @@ const MS_PER_DAY = 86_400_000;
 const MAX_APPLIED_ATTEMPTS_PER_RECORD = 64;
 const COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY =
   'versyflow:memorization:committed-attempt-logs:v1';
-const MAX_STORED_COMMITTED_TOKENS = 512;
+const MAX_STORED_COMMITTED_TOKENS = 4096;
 
 /**
  * Module-scoped per-record mutation queues keyed by `${userId}:${canonicalRecordId}`
  * so concurrent writes on the same verse/passage (even across separate
- * `LocalMemorizationService` instances) execute atomically without lost updates
- * or rollbacks wiping out another succeeded attempt.
+ * `LocalMemorizationService` instances or session screens) execute atomically
+ * without lost updates or rollbacks wiping out another succeeded attempt.
  */
 const recordMutationQueues = new Map<string, Promise<void>>();
 
-async function withRecordMutationLock<T>(
+export async function withRecordMutationLock<T>(
   lockKey: string,
   fn: () => Promise<T>,
 ): Promise<T> {
@@ -482,30 +486,29 @@ export class LocalMemorizationService extends MemorizationService {
     userId: string,
     persistedId: string,
     previousSnapshot: MemorizationRecord | null,
-    expectedWritten: Pick<
-      MemorizationRecord,
-      'reviewCount' | 'lastReviewedAt'
-    >,
-    commitToken?: string,
+    expectedWritten: MemorizationRecord,
   ): Promise<boolean> {
     try {
       const current = await this.repo.getById(userId, persistedId);
-      if (current) {
-        const matchesCommitToken =
-          typeof commitToken === 'string' &&
-          Array.isArray(current.appliedAttempts) &&
-          current.appliedAttempts.some((a) => a.commitToken === commitToken);
-        const matchesFingerprint =
-          current.reviewCount === expectedWritten.reviewCount &&
-          current.lastReviewedAt === expectedWritten.lastReviewedAt;
-        if (!matchesCommitToken && !matchesFingerprint) {
-          // Another write superseded this record — never clobber or delete it.
-          return true;
-        }
+      if (!current) {
+        // If our failed attempt created the row and it is already gone, nothing
+        // remains to clean up; if the row existed before and another operation
+        // deleted it in the meantime, never resurrect it.
+        return previousSnapshot === null;
+      }
+
+      if (!areRecordsEquivalentForCas(current, expectedWritten)) {
+        // Another write modified or superseded this record after our upsert
+        // (even if it preserved our `commitToken` inside `appliedAttempts`) —
+        // never delete or overwrite the subsequent write.
+        return false;
       }
 
       if (previousSnapshot) {
-        await this.repo.upsert(userId, this.toRepoRecord(previousSnapshot));
+        await this.repo.upsert(userId, {
+          ...this.toRepoRecord(previousSnapshot),
+          appliedAttempts: previousSnapshot.appliedAttempts ?? [],
+        });
         return true;
       }
       if (typeof this.repo.remove === 'function') {
@@ -732,10 +735,20 @@ export class LocalMemorizationService extends MemorizationService {
       const currentOwner = await this.ownerOrThrow();
       if (expectedOwner && currentOwner !== expectedOwner)
         throw new Error('Backup account changed');
+      const existing = await this.resolveExistingByIdOrKey(
+        userId,
+        canonicalId,
+      ).catch(() => null);
+      const mergedAttempts = mergeAppliedAttempts(
+        existing?.appliedAttempts,
+        record.appliedAttempts,
+        MAX_APPLIED_ATTEMPTS_PER_RECORD,
+      );
       const full: MemorizationRecord = {
         id: canonicalId,
         ...record,
         learnerProfileId: profileId ?? this.myProfileId,
+        ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
       };
       await this.repo.upsert(userId, this.toRepoRecord(full));
     });
@@ -931,6 +944,8 @@ export class LocalMemorizationService extends MemorizationService {
       };
 
       await this.repo.upsert(userId, this.toRepoRecord(updated));
+      const storedAfterWrite =
+        (await this.repo.getById(userId, persistedId)) ?? updated;
 
       try {
         await this.reviewLogWriter(userId, logEntry);
@@ -939,11 +954,7 @@ export class LocalMemorizationService extends MemorizationService {
           userId,
           persistedId,
           previousSnapshot,
-          {
-            reviewCount: updated.reviewCount,
-            lastReviewedAt: updated.lastReviewedAt,
-          },
-          trimmedAttemptId ? commitToken : undefined,
+          storedAfterWrite,
         );
         if (!rolledBack && attemptKey) {
           this.unrolledBackReviewUpdates.set(attemptKey, {
@@ -1219,11 +1230,7 @@ export class LocalMemorizationService extends MemorizationService {
           userId,
           finalRecord.id,
           previousSnapshot,
-          {
-            reviewCount: updatedRecord.reviewCount,
-            lastReviewedAt: updatedRecord.lastReviewedAt,
-          },
-          trimmedAttemptId ? commitToken : undefined,
+          stored,
         );
         if (!rolledBack && attemptKey) {
           this.unrolledBackLearningAttempts.set(attemptKey, {

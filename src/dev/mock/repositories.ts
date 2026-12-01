@@ -252,6 +252,8 @@ function mergeDuplicateBucket(
       (a, b) => a.wordIndex - b.wordIndex,
     ),
     appliedAttempts: mergedAppliedAttempts,
+    writeRevision:
+      Math.max(0, ...bucket.map((r) => r.writeRevision ?? 0)) + 1,
     learnerProfileId:
       bucket.find((r) => r.learnerProfileId)?.learnerProfileId ?? '',
   };
@@ -420,6 +422,12 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     };
     const id = recordUuid(uid, normalizedRecord);
     const existing = healedRows.find((row) => row.id === id);
+    const resolvedAppliedAttempts =
+      record.appliedAttempts !== undefined
+        ? record.appliedAttempts.length > 0
+          ? record.appliedAttempts
+          : undefined
+        : existing?.appliedAttempts;
     const next: StoredRecord = {
       ...normalizedRecord,
       id,
@@ -427,6 +435,10 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       userId: uid,
       learnerProfileId: existing?.learnerProfileId ?? '',
       createdAt: existing?.createdAt ?? record.createdAt ?? Date.now(),
+      ...(resolvedAppliedAttempts !== undefined
+        ? { appliedAttempts: resolvedAppliedAttempts }
+        : { appliedAttempts: undefined }),
+      writeRevision: (existing?.writeRevision ?? 0) + 1,
     };
     mockDb.put('memorization_records', next);
     mockDb.removeWhere<StoredRecordAlias>(

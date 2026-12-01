@@ -5,7 +5,11 @@
 
 import { SessionEngine } from './session-engine';
 import { MemorizationStorageAdapter } from './storage-adapter';
-import { fsrsRatingToString } from './entities';
+import {
+  areRecordsEquivalentForCas,
+  fsrsRatingToString,
+  mergeAppliedAttempts,
+} from './entities';
 import type { IFsrsEngine, FsrsState } from '@/domains/fsrs';
 import { Rating as FsrsRating } from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
@@ -13,8 +17,49 @@ import { eventBus, DomainEventTypes } from '../events';
 import type { MemorizationRecord, PersistedAttemptRecord, ReviewLogEntry, WordPerformance, WordPerformanceSnapshot, MemorizationTarget} from './entities';
 import { MemorizationTargetType, ContentReference } from './entities';
 
+const COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY =
+  'versyflow:memorization:committed-attempt-logs:v1';
+const MAX_STORED_COMMITTED_TOKENS = 4096;
 const baseServiceRecordQueues = new Map<string, Promise<void>>();
 const baseServiceCommittedTokens = new Set<string>();
+
+function isBaseTokenCommitted(commitToken: string): boolean {
+  if (baseServiceCommittedTokens.has(commitToken)) return true;
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    const raw = localStorage.getItem(COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY);
+    if (!raw) return false;
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.includes(commitToken)) {
+      baseServiceCommittedTokens.add(commitToken);
+      return true;
+    }
+  } catch {
+    /* ignore storage errors */
+  }
+  return false;
+}
+
+function markBaseTokenCommitted(commitToken: string): void {
+  baseServiceCommittedTokens.add(commitToken);
+  try {
+    if (typeof localStorage === 'undefined') return;
+    const raw = localStorage.getItem(COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(parsed)
+      ? parsed.filter(
+          (t): t is string => typeof t === 'string' && t !== commitToken,
+        )
+      : [];
+    list.push(commitToken);
+    localStorage.setItem(
+      COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY,
+      JSON.stringify(list.slice(-MAX_STORED_COMMITTED_TOKENS)),
+    );
+  } catch {
+    /* ignore storage errors */
+  }
+}
 
 async function withBaseServiceRecordLock<T>(
   key: string,
@@ -62,10 +107,22 @@ export class MemorizationService {
   async saveMemorizedRecord(record: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>, profileId?: string): Promise<void> {
     const effectiveId = profileId || this.profileId;
     const recordId = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
-    // The service derives the profile id; it is the single source of truth, so it
-    // is applied AFTER the spread and is not part of the input type.
-    const fullRecord: MemorizationRecord = { id: recordId, ...record, learnerProfileId: effectiveId };
-    await this.storageAdapter.saveRecord(fullRecord);
+    await withBaseServiceRecordLock(`${effectiveId}:${recordId}`, async () => {
+      const existing = await this.storageAdapter.getRecord(recordId);
+      const mergedAttempts = mergeAppliedAttempts(
+        existing?.appliedAttempts,
+        record.appliedAttempts,
+      );
+      // The service derives the profile id; it is the single source of truth, so it
+      // is applied AFTER the spread and is not part of the input type.
+      const fullRecord: MemorizationRecord = {
+        id: recordId,
+        ...record,
+        learnerProfileId: effectiveId,
+        ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
+      };
+      await this.storageAdapter.saveRecord(fullRecord);
+    });
   }
 
   /**
@@ -152,11 +209,11 @@ export class MemorizationService {
               (a) => a.attemptId === trimmedAttemptId,
             );
             if (persisted) {
-              if (baseServiceCommittedTokens.has(persisted.commitToken)) {
+              if (isBaseTokenCommitted(persisted.commitToken)) {
                 return true;
               }
               await this.saveReviewLog(persisted.logEntry, effectiveProfileId);
-              baseServiceCommittedTokens.add(persisted.commitToken);
+              markBaseTokenCommitted(persisted.commitToken);
               return true;
             }
           }
@@ -237,12 +294,22 @@ export class MemorizationService {
           try {
             await this.saveReviewLog(reviewLog, effectiveProfileId);
           } catch (logError) {
-            await this.storageAdapter.saveRecord(previousSnapshot).catch(() => {});
+            const currentAfterFail = await this.storageAdapter
+              .getRecord(recordId)
+              .catch(() => null);
+            if (
+              currentAfterFail &&
+              areRecordsEquivalentForCas(currentAfterFail, record)
+            ) {
+              await this.storageAdapter
+                .saveRecord(previousSnapshot)
+                .catch(() => {});
+            }
             throw logError;
           }
 
           if (trimmedAttemptId) {
-            baseServiceCommittedTokens.add(commitToken);
+            markBaseTokenCommitted(commitToken);
           }
 
           eventBus.emit({

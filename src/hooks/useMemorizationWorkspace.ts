@@ -16,6 +16,7 @@ import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useSettingsStore } from '@/store/settings-store';
 import {
   fsrsRatingToString,
+  mergeAppliedAttempts,
   type MemorizationRecord,
   type ReviewLogEntry,
 } from '@/domains/memorization/entities';
@@ -300,6 +301,11 @@ export function useMemorizationWorkspace(
               ? Number((context.durationMs / 60_000).toFixed(2))
               : 0.25;
 
+          const mergedAttempts = mergeAppliedAttempts(
+            active.record?.appliedAttempts,
+            computed.appliedAttempts,
+          );
+
           const result: MemorizationRecord = {
             ...computed,
             endVerse: undefined,
@@ -318,6 +324,7 @@ export function useMemorizationWorkspace(
             favorite: active.record?.favorite ?? false,
             tags: active.record?.tags ?? [],
             createdAt: active.record?.createdAt ?? computed.createdAt,
+            ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
           };
 
           const logEntry: Omit<ReviewLogEntry, 'id'> = {

@@ -39,8 +39,10 @@ import {
   getMemorizationRepository,
   getSyncUserIdProvider,
 } from '@/infrastructure/repository/mode-repositories';
+import { withRecordMutationLock } from '@/services/local-memorization-service';
 import {
   fsrsRatingToString,
+  mergeAppliedAttempts,
   type MemorizationRecord,
   type ReviewLogEntry,
 } from '@/domains/memorization/entities';
@@ -240,27 +242,51 @@ export default function MemorizationSession() {
           ? record.bibleVerseReference
           : `${bibleBookName(record.bookId, lang)} ${record.chapterNumber}:${record.verseNumber}`;
 
-      await getMemorizationRepository().upsert(userId, {
-        bookId: record.bookId,
-        chapterNumber: record.chapterNumber,
-        verseNumber: record.verseNumber,
-        endVerse: undefined,
-        translationId: record.translationId,
-        bibleVerseReference: displayRef,
-        bibleVerseText: record.bibleVerseText,
-        verseTexts: [record.bibleVerseText],
-        status: record.status,
-        fsrsState: record.fsrsState,
-        nextReviewAt: record.nextReviewAt,
-        createdAt: record.createdAt,
-        lastReviewedAt: record.lastReviewedAt,
-        reviewCount: record.reviewCount,
-        totalReviewMinutes: record.totalReviewMinutes,
-        wordPerformance: record.wordPerformance,
-        favorite: record.favorite,
-        tags: record.tags,
-        targetId: record.targetId,
-        targetType: 'single-verse',
+      const repo = getMemorizationRepository();
+      const canonicalId =
+        typeof repo.computeId === 'function'
+          ? repo.computeId(userId, {
+              bookId: record.bookId,
+              chapterNumber: record.chapterNumber,
+              verseNumber: record.verseNumber,
+              endVerse: undefined,
+              translationId: record.translationId,
+            })
+          : `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
+
+      await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
+        const liveExisting =
+          typeof repo.getById === 'function'
+            ? await repo.getById(userId, canonicalId).catch(() => null)
+            : null;
+        const mergedAttempts = mergeAppliedAttempts(
+          liveExisting?.appliedAttempts,
+          record.appliedAttempts,
+        );
+
+        await repo.upsert(userId, {
+          bookId: record.bookId,
+          chapterNumber: record.chapterNumber,
+          verseNumber: record.verseNumber,
+          endVerse: undefined,
+          translationId: record.translationId,
+          bibleVerseReference: displayRef,
+          bibleVerseText: record.bibleVerseText,
+          verseTexts: [record.bibleVerseText],
+          status: record.status,
+          fsrsState: record.fsrsState,
+          nextReviewAt: record.nextReviewAt,
+          createdAt: record.createdAt,
+          lastReviewedAt: record.lastReviewedAt,
+          reviewCount: record.reviewCount,
+          totalReviewMinutes: record.totalReviewMinutes,
+          wordPerformance: record.wordPerformance,
+          favorite: record.favorite,
+          tags: record.tags,
+          targetId: record.targetId,
+          targetType: 'single-verse',
+          ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
+        });
       });
     },
     [lang],

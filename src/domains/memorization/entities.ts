@@ -125,6 +125,13 @@ export interface MemorizationRecord {
    * idempotent retry and crash/log-write resume survive service recreation.
    */
   appliedAttempts?: PersistedAttemptRecord[];
+
+  /**
+   * Optional monotonic per-record write counter incremented by repositories on
+   * every upsert so rollback compare-and-swap checks can detect any intervening
+   * write even if all visible fields and `appliedAttempts` were copied forward.
+   */
+  writeRevision?: number;
 }
 
 export interface PersistedAttemptRecord {
@@ -138,6 +145,147 @@ export interface PersistedAttemptRecord {
   nextState: FsrsState;
   durationMs: number;
   logEntry: Omit<ReviewLogEntry, 'id'> & { id?: string };
+}
+
+/**
+ * Merge durable `appliedAttempts` ledgers without losing prior entries when an
+ * update path (such as a memorization session rating or record save) omits or
+ * carries an older subset of `appliedAttempts`. Returns `undefined` when both
+ * inputs are empty so untouched records retain clean payload shapes.
+ */
+export function mergeAppliedAttempts(
+  base: readonly PersistedAttemptRecord[] | undefined,
+  incoming: readonly PersistedAttemptRecord[] | undefined,
+  maxEntries = 64,
+): PersistedAttemptRecord[] | undefined {
+  if (!base?.length && !incoming?.length) {
+    return undefined;
+  }
+  const byId = new Map<string, PersistedAttemptRecord>();
+  for (const entry of base ?? []) {
+    if (entry && typeof entry.attemptId === 'string' && entry.attemptId.length > 0) {
+      byId.set(entry.attemptId, entry);
+    }
+  }
+  for (const entry of incoming ?? []) {
+    if (entry && typeof entry.attemptId === 'string' && entry.attemptId.length > 0) {
+      byId.set(entry.attemptId, entry);
+    }
+  }
+  if (byId.size === 0) {
+    return undefined;
+  }
+  return Array.from(byId.values()).slice(-maxEntries);
+}
+
+function sameStringList(
+  a: readonly string[] | undefined,
+  b: readonly string[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    if (left[i] !== right[i]) return false;
+  }
+  return true;
+}
+
+function sameWordPerformanceList(
+  a: readonly WordPerformance[] | undefined,
+  b: readonly WordPerformance[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    const lw = left[i];
+    const rw = right[i];
+    if (
+      lw.wordIndex !== rw.wordIndex ||
+      lw.word !== rw.word ||
+      lw.correctRecalls !== rw.correctRecalls ||
+      lw.failedRecalls !== rw.failedRecalls ||
+      lw.avgRecallTimeMs !== rw.avgRecallTimeMs
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function sameAppliedAttemptSequence(
+  a: readonly PersistedAttemptRecord[] | undefined,
+  b: readonly PersistedAttemptRecord[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    if (
+      left[i].attemptId !== right[i].attemptId ||
+      left[i].commitToken !== right[i].commitToken
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Strict compare-and-swap predicate used before rolling back a record write
+ * whose subsequent `review_logs` append failed. Returns `true` ONLY when every
+ * persisted field, the monotonic `writeRevision` (when present), AND the exact
+ * `appliedAttempts` sequence still match the snapshot written by the failed
+ * attempt — never allowing a rollback to delete or overwrite a later write that
+ * preserved the failed attempt's `commitToken`.
+ */
+export function areRecordsEquivalentForCas(
+  current: MemorizationRecord,
+  expectedWritten: MemorizationRecord,
+): boolean {
+  if (
+    typeof current.writeRevision === 'number' ||
+    typeof expectedWritten.writeRevision === 'number'
+  ) {
+    if (current.writeRevision !== expectedWritten.writeRevision) {
+      return false;
+    }
+  }
+
+  const normalizeEnd = (rec: MemorizationRecord): number | undefined =>
+    typeof rec.endVerse === 'number' && rec.endVerse > rec.verseNumber
+      ? rec.endVerse
+      : undefined;
+
+  return (
+    current.reviewCount === expectedWritten.reviewCount &&
+    current.lastReviewedAt === expectedWritten.lastReviewedAt &&
+    current.nextReviewAt === expectedWritten.nextReviewAt &&
+    current.status === expectedWritten.status &&
+    Boolean(current.favorite) === Boolean(expectedWritten.favorite) &&
+    (current.totalReviewMinutes ?? 0) ===
+      (expectedWritten.totalReviewMinutes ?? 0) &&
+    current.bibleVerseText === expectedWritten.bibleVerseText &&
+    current.bibleVerseReference === expectedWritten.bibleVerseReference &&
+    normalizeEnd(current) === normalizeEnd(expectedWritten) &&
+    current.fsrsState?.stability === expectedWritten.fsrsState?.stability &&
+    current.fsrsState?.difficulty === expectedWritten.fsrsState?.difficulty &&
+    current.fsrsState?.repetitions === expectedWritten.fsrsState?.repetitions &&
+    current.fsrsState?.lastInterval ===
+      expectedWritten.fsrsState?.lastInterval &&
+    current.fsrsState?.nextInterval ===
+      expectedWritten.fsrsState?.nextInterval &&
+    sameStringList(current.tags, expectedWritten.tags) &&
+    sameWordPerformanceList(
+      current.wordPerformance,
+      expectedWritten.wordPerformance,
+    ) &&
+    sameAppliedAttemptSequence(
+      current.appliedAttempts,
+      expectedWritten.appliedAttempts,
+    )
+  );
 }
 
 // ====================

@@ -2410,4 +2410,381 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       ),
     ).toHaveLength(1);
   });
+
+  it('rollback never deletes or overwrites a subsequent write that preserved the failed attempt commitToken', async () => {
+    const T0 = new Date(2026, 10, 29, 10, 0, 0).getTime();
+
+    // 1. Brand-new record (`previousSnapshot === null`) where an intervening write
+    //    spreads the stored record (retaining `commitToken`) and mutates either
+    //    progression OR a non-fingerprint field (`favorite: true`).
+    let triggerInterveningOnCreate: (() => Promise<void>) | null = null;
+    const creatingService = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => memRepo,
+      async (uid, entry) => {
+        if (triggerInterveningOnCreate) {
+          const hook = triggerInterveningOnCreate;
+          triggerInterveningOnCreate = null;
+          await hook();
+          throw new Error('create-log-failed-after-intervening-write');
+        }
+        await logRepo.append(uid, { id: crypto.randomUUID(), ...entry });
+      },
+    );
+
+    triggerInterveningOnCreate = async () => {
+      const createdId = memRepo.computeId(USER_ID, {
+        bookId: 'rom',
+        chapterNumber: 8,
+        verseNumber: 28,
+        endVerse: undefined,
+        translationId: 'lsg',
+      });
+      const live = await memRepo.getById(USER_ID, createdId);
+      expect(live).not.toBeNull();
+      expect(live?.appliedAttempts).toHaveLength(1);
+      // Subsequent write preserves `live.appliedAttempts` (and even keeps
+      // `reviewCount` / `lastReviewedAt` identical while toggling `favorite`)!
+      await memRepo.upsert(USER_ID, {
+        ...live!,
+        favorite: true,
+        tags: ['preserved-after-intervening-write'],
+      });
+    };
+
+    await expect(
+      creatingService.recordLearningAttempt({
+        bookId: 'rom',
+        chapterNumber: 8,
+        verseNumber: 28,
+        translationId: 'lsg',
+        bibleVerseReference: 'Romains 8:28',
+        bibleVerseText: 'Toutes choses concourent au bien de ceux qui aiment Dieu.',
+        rating: Rating.GOOD,
+        modality: 'flashcard',
+        profileId: PROFILE_ID,
+        now: T0,
+        attemptId: 'att-create-with-intervening-write',
+      }),
+    ).rejects.toThrow('create-log-failed-after-intervening-write');
+
+    // Rollback MUST NOT have deleted the newly created record or stripped the intervening write!
+    const afterCreateRollback = await service.getMemorizedRecord(
+      'rom',
+      8,
+      28,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(afterCreateRollback).not.toBeNull();
+    expect(afterCreateRollback?.favorite).toBe(true);
+    expect(afterCreateRollback?.tags).toEqual([
+      'preserved-after-intervening-write',
+    ]);
+    expect(afterCreateRollback?.reviewCount).toBe(1);
+
+    // 2. Existing record where an intervening attempt/write preserves the failed
+    //    attempt's `commitToken` and advances `reviewCount` (both `recordLearningAttempt`
+    //    and `updateRecordAfterReview`, including on a custom repository without `writeRevision`).
+    const rawRecords = new Map<string, MemorizationRecord>();
+    let removeCalled = false;
+    const customRepoWithoutRevision = {
+      computeId: (
+        uid: string,
+        rec: Pick<
+          MemorizationRecord,
+          'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
+        >,
+      ) => recordUuid(uid, rec),
+      upsert: async (
+        uid: string,
+        rec: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
+      ) => {
+        const id = recordUuid(uid, rec);
+        const prev = rawRecords.get(id);
+        rawRecords.set(id, {
+          ...rec,
+          id,
+          learnerProfileId: prev?.learnerProfileId ?? PROFILE_ID,
+          appliedAttempts:
+            rec.appliedAttempts !== undefined
+              ? rec.appliedAttempts.length > 0
+                ? rec.appliedAttempts
+                : undefined
+              : prev?.appliedAttempts,
+        });
+      },
+      getById: async (_uid: string, id: string) => rawRecords.get(id) ?? null,
+      listByUser: async () => Array.from(rawRecords.values()),
+      listDueByUser: async () => [],
+      remove: async (_uid: string, id: string) => {
+        removeCalled = true;
+        rawRecords.delete(id);
+      },
+    };
+
+    let customInterveningHook: (() => Promise<void>) | null = null;
+    const customSvc = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => customRepoWithoutRevision,
+      async (uid, entry) => {
+        if (customInterveningHook) {
+          const fn = customInterveningHook;
+          customInterveningHook = null;
+          await fn();
+          throw new Error('custom-log-failed-after-later-attempt');
+        }
+        await logRepo.append(uid, { id: crypto.randomUUID(), ...entry });
+      },
+    );
+
+    // Attempt A creates record in custom repo (no `writeRevision`), then before A's
+    // log fails, a subsequent write appends Attempt B while preserving A's `commitToken`!
+    const customTargetId = recordUuid(USER_ID, {
+      bookId: 'php',
+      chapterNumber: 4,
+      verseNumber: 13,
+      endVerse: undefined,
+      translationId: 'lsg',
+    });
+    customInterveningHook = async () => {
+      const current = await customRepoWithoutRevision.getById(
+        USER_ID,
+        customTargetId,
+      );
+      expect(current).not.toBeNull();
+      await customRepoWithoutRevision.upsert(USER_ID, {
+        ...current!,
+        reviewCount: 2,
+        appliedAttempts: [
+          ...(current!.appliedAttempts ?? []),
+          {
+            ...current!.appliedAttempts![0],
+            attemptId: 'att-subsequent-b',
+            commitToken: 'tok-subsequent-b',
+          },
+        ],
+      });
+    };
+
+    await expect(
+      customSvc.recordLearningAttempt({
+        bookId: 'php',
+        chapterNumber: 4,
+        verseNumber: 13,
+        translationId: 'lsg',
+        bibleVerseReference: 'Philippiens 4:13',
+        bibleVerseText: 'Je puis tout par celui qui me fortifie.',
+        rating: Rating.GOOD,
+        modality: 'cloze',
+        profileId: PROFILE_ID,
+        now: T0 + DAY_MS,
+        attemptId: 'att-initial-a',
+      }),
+    ).rejects.toThrow('custom-log-failed-after-later-attempt');
+
+    expect(removeCalled).toBe(false);
+    const survivingCustom = await customRepoWithoutRevision.getById(
+      USER_ID,
+      customTargetId,
+    );
+    expect(survivingCustom).not.toBeNull();
+    expect(survivingCustom?.reviewCount).toBe(2);
+    expect(
+      survivingCustom?.appliedAttempts?.map((a) => a.attemptId),
+    ).toEqual(['att-initial-a', 'att-subsequent-b']);
+
+    // Also verify `updateRecordAfterReview` on an existing record does NOT overwrite
+    // a subsequent write that preserved `commitToken`:
+    customInterveningHook = async () => {
+      const current = await customRepoWithoutRevision.getById(
+        USER_ID,
+        customTargetId,
+      );
+      await customRepoWithoutRevision.upsert(USER_ID, {
+        ...current!,
+        reviewCount: 4,
+      });
+    };
+    const nextFsrs = await fsrs.review(
+      survivingCustom!.fsrsState,
+      Rating.GOOD,
+      T0 + 2 * DAY_MS,
+    );
+    await expect(
+      customSvc.updateRecordAfterReview(
+        customTargetId,
+        Rating.GOOD,
+        nextFsrs.state,
+        nextFsrs.due.getTime(),
+        [],
+        survivingCustom!.fsrsState.stability,
+        survivingCustom!.fsrsState.difficulty,
+        nextFsrs.scheduledDays,
+        1,
+        PROFILE_ID,
+        T0 + 2 * DAY_MS,
+        'att-review-c',
+      ),
+    ).rejects.toThrow('custom-log-failed-after-later-attempt');
+
+    const afterReviewRollback = await customRepoWithoutRevision.getById(
+      USER_ID,
+      customTargetId,
+    );
+    expect(afterReviewRollback?.reviewCount).toBe(4);
+  });
+
+  it('memorization session and repository/service saves preserve appliedAttempts so replaying an earlier attempt never applies twice', async () => {
+    const T0 = new Date(2026, 10, 29, 11, 0, 0).getTime();
+
+    // Step 1: Initial learning attempt commits with `attemptId: 'att-pre-session'`
+    const first = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      rating: Rating.GOOD,
+      modality: 'discover',
+      profileId: PROFILE_ID,
+      now: T0,
+      attemptId: 'att-pre-session',
+    });
+    expect(first.record.reviewCount).toBe(1);
+    expect(
+      first.record.appliedAttempts?.map((a) => a.attemptId),
+    ).toEqual(['att-pre-session']);
+
+    // Step 2: Run a MemorizationSessionEngine session hydrated with `initialRecords`
+    const sessionEngine = new MemorizationSessionEngine(
+      makeBibleRepo(),
+      fsrs,
+    );
+    const hydrated = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(hydrated).not.toBeNull();
+    await sessionEngine.startPassage(
+      {
+        bookId: 'joh',
+        chapter: 3,
+        verseStart: 16,
+        verseEnd: 16,
+        translationId: 'lsg',
+        learnerProfileId: PROFILE_ID,
+      },
+      { initialRecords: [hydrated!] },
+    );
+
+    const sessionRated = await sessionEngine.rateCurrentVerse(
+      Rating.GOOD,
+      T0 + DAY_MS,
+    );
+    expect(sessionRated).not.toBeNull();
+    expect(sessionRated!.reviewCount).toBe(2);
+    expect(
+      sessionRated!.appliedAttempts?.map((a) => a.attemptId),
+    ).toEqual(['att-pre-session']);
+
+    // Save through BOTH `service.saveMemorizedRecord` (even with `appliedAttempts` stripped)
+    // AND direct `memRepo.upsert` without `appliedAttempts` (matching session screen / workspace paths):
+    const {
+      appliedAttempts: _omitted,
+      id: _id,
+      learnerProfileId: _lp,
+      ...strippedPayload
+    } = sessionRated!;
+    void _omitted;
+    void _id;
+    void _lp;
+    await service.saveMemorizedRecord(strippedPayload, PROFILE_ID);
+    await memRepo.upsert(USER_ID, {
+      ...strippedPayload,
+      reviewCount: 3,
+    });
+
+    const afterSession = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(afterSession?.reviewCount).toBe(3);
+    expect(
+      afterSession?.appliedAttempts?.map((a) => a.attemptId),
+    ).toEqual(['att-pre-session']);
+
+    const logsBeforeReplay = await logRepo.listByRecord(
+      afterSession!.id,
+      USER_ID,
+    );
+    expect(logsBeforeReplay).toHaveLength(1);
+
+    // Step 3: Replay `'att-pre-session'` on BOTH the active service AND a brand-new
+    // cold-reloaded service instance — NEITHER may apply FSRS or append a second log!
+    const sameInstanceReplay = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      rating: Rating.GOOD,
+      modality: 'discover',
+      profileId: PROFILE_ID,
+      now: T0 + 2 * DAY_MS,
+      attemptId: 'att-pre-session',
+    });
+    expect(sameInstanceReplay.record.reviewCount).toBe(3);
+
+    const coldReloadService = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => memRepo,
+      async (uid, entry) => {
+        await logRepo.append(uid, { id: crypto.randomUUID(), ...entry });
+      },
+    );
+    const coldReplay = await coldReloadService.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      rating: Rating.GOOD,
+      modality: 'discover',
+      profileId: PROFILE_ID,
+      now: T0 + 2 * DAY_MS,
+      attemptId: 'att-pre-session',
+    });
+    expect(coldReplay.record.reviewCount).toBe(3);
+
+    const afterReplays = await coldReloadService.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(afterReplays?.reviewCount).toBe(3);
+    expect(await logRepo.listByRecord(afterReplays!.id, USER_ID)).toHaveLength(
+      1,
+    );
+  });
 });

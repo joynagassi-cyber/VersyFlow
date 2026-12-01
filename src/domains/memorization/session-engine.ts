@@ -209,6 +209,14 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
       wordPerformance: existingRecord?.wordPerformance ?? [],
       targetId: existingRecord?.targetId ?? recordKey,
       targetType: 'single-verse',
+      ...(existingRecord?.appliedAttempts &&
+      existingRecord.appliedAttempts.length > 0
+        ? {
+            appliedAttempts: existingRecord.appliedAttempts.map((entry) => ({
+              ...entry,
+            })),
+          }
+        : {}),
     };
 
     let status: MemorizationStatus;
