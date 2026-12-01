@@ -119,6 +119,25 @@ export interface MemorizationRecord {
 
   /** Target type (new field) */
   targetType?: MemorizationTargetType;
+
+  /**
+   * Bounded durable ledger of applied attempt mutations on this record so
+   * idempotent retry and crash/log-write resume survive service recreation.
+   */
+  appliedAttempts?: PersistedAttemptRecord[];
+}
+
+export interface PersistedAttemptRecord {
+  attemptId: string;
+  commitToken: string;
+  kind: 'learning' | 'review';
+  scheduledDays: number;
+  dueMs: number;
+  answeredAt: number;
+  rating: number;
+  nextState: FsrsState;
+  durationMs: number;
+  logEntry: Omit<ReviewLogEntry, 'id'> & { id?: string };
 }
 
 // ====================

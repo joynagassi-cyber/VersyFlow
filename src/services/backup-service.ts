@@ -103,10 +103,12 @@ function normalizeImportedRecord(
   siblings: readonly BackupRecord[],
 ): BackupRecord {
   const canonicalEnd = canonicalizeRecordEndVerse(record, siblings);
+  const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
   if (canonicalEnd !== undefined) {
     return {
       ...record,
       endVerse: canonicalEnd,
+      targetId: record.targetId === singleVerseKey ? undefined : record.targetId,
       targetType: 'passage',
     };
   }

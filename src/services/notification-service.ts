@@ -928,10 +928,56 @@ export class NotificationService {
       commitPrimaryNotificationsTarget({
         kind: 'adaptive',
         epoch: myGlobalEpoch,
+        nowDate,
         notifications: adaptiveNotifications.map((n) => ({
           ...n,
           schedule: n.schedule as unknown as Record<string, unknown>,
         })),
+        recompute: async (liveNow: Date) => {
+          const liveSettings = loadAdaptiveReminderSettings();
+          const liveWeeklyPlan = loadWeeklyPlan();
+          const [liveRecords, liveLogs] = await Promise.all([
+            memService.getAllMemorized().catch(() => []),
+            memService.getAllReviewLogs().catch(() => []),
+          ]);
+          let liveAnchorMs: number | null = previousAnchorMs;
+          try {
+            const rawCache = localStorage.getItem(ADAPTIVE_SNAPSHOT_CACHE_KEY);
+            if (rawCache) {
+              const parsed = JSON.parse(rawCache) as {
+                scheduleAnchorMs?: unknown;
+              };
+              if (
+                typeof parsed.scheduleAnchorMs === 'number' &&
+                Number.isFinite(parsed.scheduleAnchorMs)
+              ) {
+                liveAnchorMs = parsed.scheduleAnchorMs;
+              }
+            }
+          } catch {
+            /* ignore cache parse errors */
+          }
+          const liveSnapshot = evaluateAdaptiveAccompaniment({
+            enabled: liveSettings.enabled,
+            preferredTime: liveSettings.time,
+            frequency: normalizeFrequency(liveSettings.frequency),
+            cadence: liveSettings.cadence,
+            adaptiveSpacing: liveSettings.adaptiveSpacing,
+            quietHoursGuard: liveSettings.quietHoursGuard,
+            weeklyPlan: liveWeeklyPlan,
+            records: liveRecords,
+            reviewLogs: liveLogs,
+            scheduleAnchorMs: liveAnchorMs,
+            now: liveNow,
+            locale: options?.locale,
+          });
+          return liveSnapshot.plannedNotifications.map((item) => ({
+            id: item.id,
+            title: item.title,
+            body: item.body,
+            schedule: { at: item.at } as unknown as Record<string, unknown>,
+          }));
+        },
       });
 
       const includeWeeklyAtSchedule = includeWeeklyBeforePlan && canContinueWeekly();

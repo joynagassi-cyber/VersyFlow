@@ -134,9 +134,8 @@ export function isLegacyPerVersePassageSegment(
   }
 
   const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
-  if (record.targetId === singleVerseKey || record.id === singleVerseKey) {
-    return true;
-  }
+  const hasSingleVerseKey =
+    record.targetId === singleVerseKey || record.id === singleVerseKey;
 
   if (Array.isArray(record.verseTexts) && record.verseTexts.length > 1) {
     const nonEmptyTexts = extractNonEmptyVerseTexts(record.verseTexts);
@@ -161,21 +160,20 @@ export function isLegacyPerVersePassageSegment(
         return true;
       }
 
-      // Opening verse of a stripped-targetId `73309cb` session: requires BOTH the
-      // legacy bare-verse-number reference (`"16"`) AND a later sibling in the same
-      // chapter/translation sharing the exact same `endVerse` AND the exact same
-      // oversized `verseTexts` session array (which genuine nested passages like
-      // `17–18` with `[v17, v18]` never have).
+      // Opening verse of a `73309cb` per-verse passage session: requires the FULL
+      // legacy engine signature — bare numeric `bibleVerseReference` (`"16"`),
+      // single-verse `bibleVerseText` (`nonEmptyTexts[0]`, strictly shorter than
+      // the full multi-verse `verseTexts`), AND either the per-verse `singleVerseKey`
+      // (`targetId`/`id`) or a companion `73309cb` sibling in the same session.
+      // Genuine or ambiguous passages carrying an old single-verse `id`/`targetId`
+      // (`"joh:3:16:lsg"`) with a full reference or joined passage text are preserved.
       const recordEnd = record.endVerse;
       const trimmedRef = (record.bibleVerseReference ?? '').trim();
-      if (
-        siblings &&
+      const hasLegacyCompanionSibling =
+        Boolean(siblings) &&
         typeof recordEnd === 'number' &&
         recordEnd > record.verseNumber &&
-        trimmedRef === String(record.verseNumber) &&
-        trimmedBody === nonEmptyTexts[0] &&
-        nonEmptyTexts.some((t) => t !== trimmedBody) &&
-        siblings.some(
+        siblings!.some(
           (other) =>
             other !== record &&
             other.bookId === record.bookId &&
@@ -186,7 +184,15 @@ export function isLegacyPerVersePassageSegment(
             other.endVerse === recordEnd &&
             (other.bibleVerseReference ?? '').trim() === String(other.verseNumber) &&
             sameNonEmptyVerseTexts(other.verseTexts, nonEmptyTexts),
-        )
+        );
+
+      if (
+        typeof recordEnd === 'number' &&
+        recordEnd > record.verseNumber &&
+        trimmedRef === String(record.verseNumber) &&
+        trimmedBody === nonEmptyTexts[0] &&
+        nonEmptyTexts.some((t) => t !== trimmedBody) &&
+        (hasSingleVerseKey || hasLegacyCompanionSibling)
       ) {
         return true;
       }

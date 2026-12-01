@@ -1681,4 +1681,733 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(afterUpdateRetry?.reviewCount).toBe(3);
     expect(await resilientService.getReviewLogsForRecord(target!.id, PROFILE_ID)).toHaveLength(3);
   });
+
+  it('14. Preserves genuine multi-verse passages carrying a unitary legacy id or targetId ("joh:3:16:lsg") across repository migration and backup import', async () => {
+    const T0 = Date.UTC(2026, 10, 29, 9, 0, 0);
+    const fullPassageText = [
+      "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+      'Celui qui croit en lui n’est point jugé.',
+    ].join(' ');
+
+    // Direct unit check on `isLegacyPerVersePassageSegment`:
+    // A real 16-18 passage with unitary `id` AND `targetId === "joh:3:16:lsg"` MUST NOT be classified as a legacy single-verse segment.
+    expect(
+      isLegacyPerVersePassageSegment({
+        id: 'joh:3:16:lsg',
+        targetId: 'joh:3:16:lsg',
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 16,
+        endVerse: 18,
+        translationId: 'lsg',
+        bibleVerseReference: 'Jean 3:16-18',
+        bibleVerseText: fullPassageText,
+        verseTexts: [
+          "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+          'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+          'Celui qui croit en lui n’est point jugé.',
+        ],
+      }),
+    ).toBe(false);
+
+    // Even an ambiguous 16-18 passage with a single-verse display label ("Jean 3:16") AND unitary `id`/`targetId`
+    // MUST NOT be collapsed:
+    expect(
+      isLegacyPerVersePassageSegment({
+        id: 'joh:3:16:lsg',
+        targetId: 'joh:3:16:lsg',
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 16,
+        endVerse: 18,
+        translationId: 'lsg',
+        bibleVerseReference: 'Jean 3:16',
+        bibleVerseText: fullPassageText,
+        verseTexts: [
+          "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+          'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+          'Celui qui croit en lui n’est point jugé.',
+        ],
+      }),
+    ).toBe(false);
+
+    // Contrast: a true `73309cb` opening-verse segment (bare numeric ref "16", single-verse body,
+    // multi-verse session `verseTexts`, and unitary `targetId`/`id`) STILL collapses:
+    expect(
+      isLegacyPerVersePassageSegment({
+        id: 'joh:3:16:lsg',
+        targetId: 'joh:3:16:lsg',
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 16,
+        endVerse: 18,
+        translationId: 'lsg',
+        bibleVerseReference: '16',
+        bibleVerseText:
+          "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+        verseTexts: [
+          "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+          'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+          'Celui qui croit en lui n’est point jugé.',
+        ],
+      }),
+    ).toBe(true);
+
+    // (A) Repository migration with BOTH a real passage carrying unitary `id: "joh:3:16:lsg"` + `targetId: "joh:3:16:lsg"`
+    // AND a coexisting single-verse `3:16` record in the same user store:
+    const baseFsrs = await fsrs.newState(Rating.GOOD, T0 - 5 * DAY_MS);
+    mockDb.put('memorization_records', {
+      id: 'joh:3:16:lsg',
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      endVerse: 18,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16-18',
+      bibleVerseText: fullPassageText,
+      verseTexts: [
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+        'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
+        'Celui qui croit en lui n’est point jugé.',
+      ],
+      status: 'in-progress',
+      fsrsState: { ...baseFsrs, stability: 9.5, repetitions: 3 },
+      favorite: true,
+      tags: ['passage'],
+      createdAt: T0 - 5 * DAY_MS,
+      lastReviewedAt: T0 - DAY_MS,
+      nextReviewAt: T0 + 8 * DAY_MS,
+      reviewCount: 3,
+      totalReviewMinutes: 4,
+      wordPerformance: [],
+      targetId: 'joh:3:16:lsg',
+      targetType: 'passage',
+    });
+    mockDb.put('memorization_records', {
+      id: legacySingleVerseRecordUuid(USER_ID, {
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 16,
+        translationId: 'lsg',
+      }),
+      userId: USER_ID,
+      learnerProfileId: PROFILE_ID,
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      verseTexts: [
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      ],
+      status: 'in-progress',
+      fsrsState: { ...baseFsrs, stability: 3.1, repetitions: 1 },
+      favorite: false,
+      tags: ['single'],
+      createdAt: T0 - 2 * DAY_MS,
+      lastReviewedAt: T0 - DAY_MS,
+      nextReviewAt: T0 + 2 * DAY_MS,
+      reviewCount: 1,
+      totalReviewMinutes: 1,
+      wordPerformance: [],
+      targetId: 'joh:3:16:lsg',
+      targetType: 'single-verse',
+    });
+
+    const migratedAll = await service.getAllMemorized(PROFILE_ID);
+    const migratedPassage = migratedAll.find((r) => r.endVerse === 18);
+    const migratedSingle = migratedAll.find((r) => r.endVerse === undefined);
+
+    expect(migratedPassage).toBeDefined();
+    expect(migratedPassage?.bibleVerseReference).toBe('Jean 3:16-18');
+    expect(migratedPassage?.bibleVerseText).toBe(fullPassageText);
+    expect(migratedPassage?.reviewCount).toBe(3);
+    expect(migratedPassage?.targetId).not.toBe('joh:3:16:lsg');
+
+    expect(migratedSingle).toBeDefined();
+    expect(migratedSingle?.bibleVerseReference).toBe('Jean 3:16');
+    expect(migratedSingle?.reviewCount).toBe(1);
+
+    // Single-verse lookup (`endVerse === undefined`) strictly returns the single-verse sibling,
+    // while passage lookup (`endVerse === 18`) strictly returns the 16-18 passage:
+    const lookupSingle = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    const lookupPassage = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+      18,
+    );
+    expect(lookupSingle?.endVerse).toBeUndefined();
+    expect(lookupSingle?.reviewCount).toBe(1);
+    expect(lookupPassage?.endVerse).toBe(18);
+    expect(lookupPassage?.reviewCount).toBe(3);
+
+    // (B) Backup import with unitary `id` AND `targetId === "rom:8:31:lsg"` on a genuine 31-33 passage
+    // alongside a single-verse `rom:8:31:lsg` entry in the same backup payload:
+    const romPassageText =
+      'Que dirons-nous donc à l’égard de ces choses ? Lui qui n’a point épargné son propre Fils. Qui accusera les élus de Dieu ?';
+    const backupPayload = JSON.stringify({
+      app: 'versyflow',
+      version: 1,
+      records: [
+        {
+          id: 'rom:8:31:lsg',
+          targetId: 'rom:8:31:lsg',
+          targetType: 'passage',
+          bookId: 'rom',
+          chapterNumber: 8,
+          verseNumber: 31,
+          endVerse: 33,
+          translationId: 'lsg',
+          bibleVerseReference: 'Romains 8:31-33',
+          bibleVerseText: romPassageText,
+          verseTexts: [
+            'Que dirons-nous donc à l’égard de ces choses ?',
+            'Lui qui n’a point épargné son propre Fils.',
+            'Qui accusera les élus de Dieu ?',
+          ],
+          status: 'in-progress',
+          fsrsState: {
+            stability: 7.4,
+            difficulty: 4.5,
+            recallProbability: 0.94,
+            lastInterval: 3,
+            nextInterval: 7,
+            elapsedDays: 1,
+            repetitions: 2,
+            requestedRetention: 0.9,
+          },
+          favorite: true,
+          tags: [],
+          createdAt: T0 - 4 * DAY_MS,
+          lastReviewedAt: T0 - DAY_MS,
+          nextReviewAt: T0 + 6 * DAY_MS,
+          reviewCount: 2,
+          totalReviewMinutes: 3,
+          wordPerformance: [],
+        },
+        {
+          id: 'rom:8:31:lsg',
+          targetId: 'rom:8:31:lsg',
+          targetType: 'single-verse',
+          bookId: 'rom',
+          chapterNumber: 8,
+          verseNumber: 31,
+          translationId: 'lsg',
+          bibleVerseReference: 'Romains 8:31',
+          bibleVerseText: 'Que dirons-nous donc à l’égard de ces choses ?',
+          verseTexts: ['Que dirons-nous donc à l’égard de ces choses ?'],
+          status: 'in-progress',
+          fsrsState: {
+            stability: 2.2,
+            difficulty: 5.0,
+            recallProbability: 0.9,
+            lastInterval: 1,
+            nextInterval: 2,
+            elapsedDays: 0,
+            repetitions: 1,
+            requestedRetention: 0.9,
+          },
+          favorite: false,
+          tags: [],
+          createdAt: T0 - DAY_MS,
+          lastReviewedAt: T0 - DAY_MS,
+          nextReviewAt: T0 + DAY_MS,
+          reviewCount: 1,
+          totalReviewMinutes: 1,
+          wordPerformance: [],
+        },
+      ],
+    });
+
+    const parsedBackup = parseBackup(backupPayload);
+    const importRes = await importBackup(
+      parsedBackup,
+      {
+        getAllMemorized: () => service.getAllMemorized(PROFILE_ID),
+        saveMemorizedRecord: (r) => service.saveMemorizedRecord(r, PROFILE_ID),
+      },
+      () => true,
+    );
+    expect(importRes).toEqual({ added: 2, skipped: 0, failed: false });
+
+    const importedPassage = await service.getMemorizedRecord(
+      'rom',
+      8,
+      31,
+      'lsg',
+      PROFILE_ID,
+      33,
+    );
+    const importedSingle = await service.getMemorizedRecord(
+      'rom',
+      8,
+      31,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(importedPassage?.endVerse).toBe(33);
+    expect(importedPassage?.bibleVerseReference).toBe('Romains 8:31-33');
+    expect(importedPassage?.bibleVerseText).toBe(romPassageText);
+    expect(importedPassage?.reviewCount).toBe(2);
+    expect(importedPassage?.targetId).not.toBe('rom:8:31:lsg');
+    expect(importedSingle?.endVerse).toBeUndefined();
+    expect(importedSingle?.reviewCount).toBe(1);
+  });
+
+  it('15. Serializes concurrent attempts on the same verse and prevents a failing attempt rollback from deleting or reverting a succeeded attempt', async () => {
+    const T0 = Date.UTC(2026, 10, 29, 11, 0, 0);
+
+    // (A) Concurrent `recordLearningAttempt` on a brand-new verse where Attempt A's journal write
+    // suspends and fails AFTER Attempt B was already launched on the exact same verse:
+    let releaseAttemptALog!: () => void;
+    const attemptALogGate = new Promise<void>((resolve) => {
+      releaseAttemptALog = resolve;
+    });
+    let notifyAttemptAEnteredLog!: () => void;
+    const attemptAEnteredLog = new Promise<void>((resolve) => {
+      notifyAttemptAEnteredLog = resolve;
+    });
+
+    let logCallIndex = 0;
+    let failNextUpsert = false;
+    const realUpsert = memRepo.upsert.bind(memRepo);
+    memRepo.upsert = async (uid, record) => {
+      if (failNextUpsert) {
+        failNextUpsert = false;
+        throw new Error('simulated-upsert-failure');
+      }
+      return realUpsert(uid, record);
+    };
+
+    const concurrentService = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => memRepo,
+      async (uid, entry) => {
+        logCallIndex += 1;
+        if (logCallIndex === 1) {
+          notifyAttemptAEnteredLog();
+          await attemptALogGate;
+          throw new Error('attempt-A-log-failed');
+        }
+        await logRepo.append(uid, {
+          ...entry,
+          id: `log_conc_${logCallIndex}`,
+        });
+      },
+    );
+
+    const attemptAPromise = concurrentService.recordLearningAttempt({
+      bookId: 'php',
+      chapterNumber: 4,
+      verseNumber: 13,
+      translationId: 'lsg',
+      bibleVerseReference: 'Philippiens 4:13',
+      bibleVerseText: 'Je puis tout par celui qui me fortifie.',
+      rating: Rating.GOOD,
+      modality: 'cloze',
+      profileId: PROFILE_ID,
+      now: T0,
+      attemptId: 'conc-attempt-A',
+    });
+
+    await attemptAEnteredLog;
+
+    // Launch Attempt B while Attempt A is suspended inside `reviewLogWriter`:
+    const attemptBPromise = concurrentService.recordLearningAttempt({
+      bookId: 'php',
+      chapterNumber: 4,
+      verseNumber: 13,
+      translationId: 'lsg',
+      bibleVerseReference: 'Philippiens 4:13',
+      bibleVerseText: 'Je puis tout par celui qui me fortifie.',
+      rating: Rating.EASY,
+      modality: 'write',
+      profileId: PROFILE_ID,
+      now: T0 + 10_000,
+      attemptId: 'conc-attempt-B',
+    });
+
+    releaseAttemptALog();
+    const [resA, resB] = await Promise.allSettled([
+      attemptAPromise,
+      attemptBPromise,
+    ]);
+
+    expect(resA.status).toBe('rejected');
+    expect(resB.status).toBe('fulfilled');
+
+    const persistedAfterAB = await concurrentService.getMemorizedRecord(
+      'php',
+      4,
+      13,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(persistedAfterAB).not.toBeNull();
+    expect(persistedAfterAB?.reviewCount).toBe(1);
+    expect(persistedAfterAB?.lastReviewedAt).toBe(T0 + 10_000);
+    const logsAfterAB = await concurrentService.getReviewLogsForRecord(
+      persistedAfterAB!.id,
+      PROFILE_ID,
+    );
+    expect(logsAfterAB).toHaveLength(1);
+    expect(logsAfterAB[0]?.rating).toBe('easy');
+
+    // (B) Concurrent `repo.upsert` failure on Attempt C paired with succeeding Attempt D on the existing verse:
+    failNextUpsert = true;
+    const [resC, resD] = await Promise.allSettled([
+      concurrentService.recordLearningAttempt({
+        bookId: 'php',
+        chapterNumber: 4,
+        verseNumber: 13,
+        translationId: 'lsg',
+        bibleVerseReference: 'Philippiens 4:13',
+        bibleVerseText: 'Je puis tout par celui qui me fortifie.',
+        rating: Rating.HARD,
+        modality: 'review',
+        profileId: PROFILE_ID,
+        now: T0 + DAY_MS,
+        attemptId: 'conc-attempt-C-upsert-fail',
+      }),
+      concurrentService.recordLearningAttempt({
+        bookId: 'php',
+        chapterNumber: 4,
+        verseNumber: 13,
+        translationId: 'lsg',
+        bibleVerseReference: 'Philippiens 4:13',
+        bibleVerseText: 'Je puis tout par celui qui me fortifie.',
+        rating: Rating.GOOD,
+        modality: 'review',
+        profileId: PROFILE_ID,
+        now: T0 + DAY_MS + 5_000,
+        attemptId: 'conc-attempt-D-succeeds',
+      }),
+    ]);
+
+    expect(resC.status).toBe('rejected');
+    expect(resD.status).toBe('fulfilled');
+    const persistedAfterCD = await concurrentService.getMemorizedRecord(
+      'php',
+      4,
+      13,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(persistedAfterCD?.reviewCount).toBe(2);
+    expect(
+      await concurrentService.getReviewLogsForRecord(
+        persistedAfterCD!.id,
+        PROFILE_ID,
+      ),
+    ).toHaveLength(2);
+
+    // (C) Defense-in-depth CAS guard: if an out-of-band repository write advances the record
+    // while `reviewLogWriter` is pending and then `reviewLogWriter` throws, `rollbackRecordMutation`
+    // MUST detect the changed commitToken / fingerprint and refuse to overwrite or delete the newer state:
+    const casService = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => memRepo,
+      async () => {
+        const liveCurrent = await memRepo.getById(
+          USER_ID,
+          persistedAfterCD!.id,
+        );
+        await realUpsert(USER_ID, {
+          ...liveCurrent!,
+          reviewCount: 99,
+          lastReviewedAt: T0 + 20 * DAY_MS,
+          appliedAttempts: [],
+        });
+        throw new Error('out-of-band-concurrent-log-failure');
+      },
+    );
+
+    await expect(
+      casService.recordLearningAttempt({
+        bookId: 'php',
+        chapterNumber: 4,
+        verseNumber: 13,
+        translationId: 'lsg',
+        bibleVerseReference: 'Philippiens 4:13',
+        bibleVerseText: 'Je puis tout par celui qui me fortifie.',
+        rating: Rating.AGAIN,
+        modality: 'review',
+        profileId: PROFILE_ID,
+        now: T0 + 2 * DAY_MS,
+        attemptId: 'conc-attempt-E-cas-guard',
+      }),
+    ).rejects.toThrow('out-of-band-concurrent-log-failure');
+
+    const preservedOutOfBand = await concurrentService.getMemorizedRecord(
+      'php',
+      4,
+      13,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(preservedOutOfBand?.reviewCount).toBe(99);
+    expect(preservedOutOfBand?.lastReviewedAt).toBe(T0 + 20 * DAY_MS);
+  });
+
+  it('16. Persists attemptId idempotency across service recreation for both full-completion replay and partial-failure log resumption', async () => {
+    const T0 = Date.UTC(2026, 10, 29, 14, 0, 0);
+    let upsertCalls = 0;
+    const rawUpsert = memRepo.upsert.bind(memRepo);
+    let failRollbackUpsertOrRemove = false;
+    const rawRemove = memRepo.remove.bind(memRepo);
+
+    memRepo.upsert = async (uid, record) => {
+      if (failRollbackUpsertOrRemove) {
+        throw new Error('simulated-rollback-upsert-failure');
+      }
+      upsertCalls += 1;
+      return rawUpsert(uid, record);
+    };
+    memRepo.remove = async (uid, id) => {
+      if (failRollbackUpsertOrRemove) {
+        throw new Error('simulated-rollback-remove-failure');
+      }
+      return rawRemove(uid, id);
+    };
+
+    const makeServiceInstance = (shouldFailLog: boolean) =>
+      new LocalMemorizationService(
+        fsrs,
+        PROFILE_ID,
+        async () => USER_ID,
+        () => memRepo,
+        async (uid, entry) => {
+          if (shouldFailLog) {
+            throw new Error('simulated-log-crash-before-recreation');
+          }
+          await logRepo.append(uid, {
+            ...entry,
+            id: entry.id || `log_recreate_${Date.now()}_${Math.random()}`,
+          });
+        },
+      );
+
+    // 1. Répétition après succès complet + recréation d'une nouvelle instance `LocalMemorizationService`:
+    const serviceInstance1 = makeServiceInstance(false);
+    const firstResult = await serviceInstance1.recordLearningAttempt({
+      bookId: 'jos',
+      chapterNumber: 1,
+      verseNumber: 9,
+      translationId: 'lsg',
+      bibleVerseReference: 'Josué 1:9',
+      bibleVerseText: 'Fortifie-toi et prends courage.',
+      rating: Rating.GOOD,
+      modality: 'cloze',
+      profileId: PROFILE_ID,
+      now: T0,
+      attemptId: 'durable-attempt-complete-1',
+    });
+    expect(firstResult.record.reviewCount).toBe(1);
+    const upsertsAfterFirst = upsertCalls;
+    expect(
+      await serviceInstance1.getReviewLogsForRecord(
+        firstResult.record.id,
+        PROFILE_ID,
+      ),
+    ).toHaveLength(1);
+
+    // Recreate a brand-new service instance (empty in-memory state!) and replay `durable-attempt-complete-1`:
+    const serviceInstance2 = makeServiceInstance(false);
+    const replayedAcrossInstance = await serviceInstance2.recordLearningAttempt({
+      bookId: 'jos',
+      chapterNumber: 1,
+      verseNumber: 9,
+      translationId: 'lsg',
+      bibleVerseReference: 'Josué 1:9',
+      bibleVerseText: 'Fortifie-toi et prends courage.',
+      rating: Rating.GOOD,
+      modality: 'cloze',
+      profileId: PROFILE_ID,
+      now: T0 + 30_000,
+      attemptId: 'durable-attempt-complete-1',
+    });
+    expect(replayedAcrossInstance.record.reviewCount).toBe(1);
+    expect(replayedAcrossInstance.scheduledDays).toBe(
+      firstResult.scheduledDays,
+    );
+    expect(upsertCalls).toBe(upsertsAfterFirst);
+    expect(
+      await serviceInstance2.getReviewLogsForRecord(
+        firstResult.record.id,
+        PROFILE_ID,
+      ),
+    ).toHaveLength(1);
+
+    // Same cross-instance replay guarantee for `updateRecordAfterReview`:
+    const nextReview = await fsrs.review(
+      firstResult.record.fsrsState,
+      Rating.EASY,
+      T0 + 2 * DAY_MS,
+    );
+    expect(
+      await serviceInstance2.updateRecordAfterReview(
+        firstResult.record.id,
+        Rating.EASY,
+        nextReview.state,
+        nextReview.due.getTime(),
+        [],
+        firstResult.record.fsrsState.stability,
+        firstResult.record.fsrsState.difficulty,
+        nextReview.scheduledDays,
+        2,
+        PROFILE_ID,
+        T0 + 2 * DAY_MS,
+        'durable-review-update-2',
+      ),
+    ).toBe(true);
+    const upsertsAfterReviewUpdate = upsertCalls;
+
+    const serviceInstance3 = makeServiceInstance(false);
+    expect(
+      await serviceInstance3.updateRecordAfterReview(
+        firstResult.record.id,
+        Rating.EASY,
+        nextReview.state,
+        nextReview.due.getTime(),
+        [],
+        firstResult.record.fsrsState.stability,
+        firstResult.record.fsrsState.difficulty,
+        nextReview.scheduledDays,
+        2,
+        PROFILE_ID,
+        T0 + 2 * DAY_MS + 15_000,
+        'durable-review-update-2',
+      ),
+    ).toBe(true);
+    const afterReviewReplay = await serviceInstance3.getMemorizedRecord(
+      'jos',
+      1,
+      9,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(afterReviewReplay?.reviewCount).toBe(2);
+    expect(upsertCalls).toBe(upsertsAfterReviewUpdate);
+    expect(
+      await serviceInstance3.getReviewLogsForRecord(
+        firstResult.record.id,
+        PROFILE_ID,
+      ),
+    ).toHaveLength(2);
+
+    // 2. Reprise après échec partiel + recréation du service :
+    // `repo.upsert` succeeds (`reviewCount: 0 -> 1`), then `reviewLogWriter` fails AND rollback fails,
+    // leaving the progressed record persisted WITHOUT its review log.
+    // Replaying the same `attemptId` on a newly recreated service instance MUST write the missing log
+    // WITHOUT advancing FSRS a second time (`reviewCount` stays `1`, `upsertCalls` unchanged)!
+    const failingInstance = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => memRepo,
+      async () => {
+        failRollbackUpsertOrRemove = true;
+        throw new Error('journal-failed-and-rollback-blocked');
+      },
+    );
+
+    await expect(
+      failingInstance.recordLearningAttempt({
+        bookId: 'isa',
+        chapterNumber: 41,
+        verseNumber: 10,
+        translationId: 'lsg',
+        bibleVerseReference: 'Ésaïe 41:10',
+        bibleVerseText: 'Ne crains rien, car je suis avec toi.',
+        rating: Rating.GOOD,
+        modality: 'write',
+        profileId: PROFILE_ID,
+        now: T0 + 3 * DAY_MS,
+        attemptId: 'durable-attempt-partial-resume',
+      }),
+    ).rejects.toThrow('journal-failed-and-rollback-blocked');
+
+    failRollbackUpsertOrRemove = false;
+    const partialRecord = await serviceInstance3.getMemorizedRecord(
+      'isa',
+      41,
+      10,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(partialRecord?.reviewCount).toBe(1);
+    expect(
+      await serviceInstance3.getReviewLogsForRecord(
+        partialRecord!.id,
+        PROFILE_ID,
+      ),
+    ).toHaveLength(0);
+
+    const upsertsBeforeResume = upsertCalls;
+    const freshResumingInstance = makeServiceInstance(false);
+    const resumed = await freshResumingInstance.recordLearningAttempt({
+      bookId: 'isa',
+      chapterNumber: 41,
+      verseNumber: 10,
+      translationId: 'lsg',
+      bibleVerseReference: 'Ésaïe 41:10',
+      bibleVerseText: 'Ne crains rien, car je suis avec toi.',
+      rating: Rating.GOOD,
+      modality: 'write',
+      profileId: PROFILE_ID,
+      now: T0 + 3 * DAY_MS + 60_000,
+      attemptId: 'durable-attempt-partial-resume',
+    });
+
+    expect(resumed.record.reviewCount).toBe(1);
+    expect(upsertCalls).toBe(upsertsBeforeResume);
+    expect(
+      await freshResumingInstance.getReviewLogsForRecord(
+        partialRecord!.id,
+        PROFILE_ID,
+      ),
+    ).toHaveLength(1);
+
+    // And a subsequent replay across yet another fresh service instance does neither upsert nor second log write:
+    const postResumeInstance = makeServiceInstance(false);
+    const postResumeReplay = await postResumeInstance.recordLearningAttempt({
+      bookId: 'isa',
+      chapterNumber: 41,
+      verseNumber: 10,
+      translationId: 'lsg',
+      bibleVerseReference: 'Ésaïe 41:10',
+      bibleVerseText: 'Ne crains rien, car je suis avec toi.',
+      rating: Rating.GOOD,
+      modality: 'write',
+      profileId: PROFILE_ID,
+      now: T0 + 3 * DAY_MS + 120_000,
+      attemptId: 'durable-attempt-partial-resume',
+    });
+    expect(postResumeReplay.record.reviewCount).toBe(1);
+    expect(upsertCalls).toBe(upsertsBeforeResume);
+    expect(
+      await postResumeInstance.getReviewLogsForRecord(
+        partialRecord!.id,
+        PROFILE_ID,
+      ),
+    ).toHaveLength(1);
+  });
 });

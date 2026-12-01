@@ -2094,4 +2094,297 @@ describe('planning hebdomadaire', () => {
       });
     }
   });
+
+  it('dans reconcileNativeNotifications, recalcule à l’heure réelle d’exécution et avec l’état de pratique courant (réponse native retardée après le second créneau du même jour, après changement de jour, ou après pratique survenue en vol)', async () => {
+    mocks.native = true;
+    mocks.mock = false;
+    const bodies = { review: 'Révision', memorization: 'Mémorisation' };
+
+    type SimNotif = { id: number; schedule?: Record<string, unknown> };
+    let pendingQueue: SimNotif[] = [];
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never,
+    }));
+    mocks.cancel.mockImplementation(
+      async (opts?: { notifications: Array<{ id: number }> }) => {
+        const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+        pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+      },
+    );
+
+    vi.useFakeTimers();
+    try {
+      // 1. Contre-exemple exact : deux programmations lancées le lundi 30 nov. 2026 à 08:15
+      // (`completedToday: true`) avec deux créneaux du lundi (`09:30` ID 102 et `20:00` ID 112).
+      // La réponse native lente de la 1re programmation n’aboutit qu’à 21:00 (après 09:30 et 20:00),
+      // déclenchant `reconcileNativeNotifications()` à 21:00 -> les deux créneaux DOIVENT être
+      // récurrents (`{ on, repeats: true }`), sans aucun one-shot différé ni minuteur résiduel !
+      {
+        pendingQueue = [];
+        vi.setSystemTime(new Date(2026, 10, 30, 8, 15, 0));
+
+        const mondayDualSlotsPlan = normalizeWeeklyPlan({
+          review: { enabled: true, time: '09:30', days: [2] },
+          memorization: { enabled: true, time: '20:00', days: [2] },
+        });
+
+        let releaseDelayedSchedule!: () => void;
+        const delayedScheduleGate = new Promise<void>((resolve) => {
+          releaseDelayedSchedule = resolve;
+        });
+        let notifyEnteredDelayedSchedule!: () => void;
+        const enteredDelayedSchedule = new Promise<void>((resolve) => {
+          notifyEnteredDelayedSchedule = resolve;
+        });
+        let interceptFirstSchedule = true;
+
+        mocks.schedule.mockImplementation(
+          async (opts?: { notifications: unknown[] }) => {
+            const incoming = (opts?.notifications ?? []) as SimNotif[];
+            const applyIncoming = () => {
+              const incomingIds = new Set(incoming.map((n) => n.id));
+              pendingQueue = [
+                ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+                ...incoming,
+              ];
+            };
+            if (interceptFirstSchedule) {
+              interceptFirstSchedule = false;
+              notifyEnteredDelayedSchedule();
+              await delayedScheduleGate;
+              applyIncoming();
+              return { notifications: [] };
+            }
+            applyIncoming();
+            return { notifications: [] };
+          },
+        );
+
+        const firstApply = applyWeeklyPlan(mondayDualSlotsPlan, bodies, {
+          globalEnabled: true,
+          quietHoursGuard: true,
+          completedToday: true,
+        });
+        await enteredDelayedSchedule;
+
+        // Deuxième programmation également lancée à 08:15 pendant que la première attend le natif :
+        await applyWeeklyPlan(mondayDualSlotsPlan, bodies, {
+          globalEnabled: true,
+          quietHoursGuard: true,
+          completedToday: true,
+        });
+        // À 08:15 avant la réponse retardée, la file contient les one-shots différés (+7j..+36j)
+        expect(pendingQueue.find((n) => n.id === 102)?.schedule).toHaveProperty(
+          'at',
+        );
+        expect(pendingQueue.find((n) => n.id === 112)?.schedule).toHaveProperty(
+          'at',
+        );
+
+        // L’horloge avance jusqu’à 21:00 (après 09:30 ET 20:00) sans que les minuteurs JS aient tourné
+        // (suspension OS), puis la réponse native retardée arrive à 21:00 :
+        clearDeferredWeeklyReconvergenceTimers();
+        vi.setSystemTime(new Date(2026, 10, 30, 21, 0, 0));
+        releaseDelayedSchedule();
+        await firstApply;
+
+        expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+          on: { weekday: 2, hour: 9, minute: 30 },
+          repeats: true,
+        });
+        expect(pendingQueue.find((n) => n.id === 112)?.schedule).toEqual({
+          on: { weekday: 2, hour: 20, minute: 0 },
+          repeats: true,
+        });
+        expect(
+          pendingQueue.filter((n) => n.id >= 10000 && n.id <= 11399),
+        ).toHaveLength(0);
+        expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
+      }
+
+      // 2. Réponse native retardée après un changement de jour calendaire (lundi 08:15 -> mardi 07:00) :
+      // sans pratique mardi matin, `completedToday` redevient `false` pour mardi, donc NI les créneaux
+      // du lundi (102, 112) NI les créneaux à venir du mardi (103 à 09:30, 113 à 20:00) ne sont différés !
+      {
+        pendingQueue = [];
+        localStorage.clear();
+        vi.setSystemTime(new Date(2026, 10, 30, 8, 15, 0));
+
+        const monTuePlan = normalizeWeeklyPlan({
+          review: { enabled: true, time: '09:30', days: [2, 3] },
+          memorization: { enabled: true, time: '20:00', days: [2, 3] },
+        });
+
+        let releaseRolloverSchedule!: () => void;
+        const rolloverScheduleGate = new Promise<void>((resolve) => {
+          releaseRolloverSchedule = resolve;
+        });
+        let notifyEnteredRolloverSchedule!: () => void;
+        const enteredRolloverSchedule = new Promise<void>((resolve) => {
+          notifyEnteredRolloverSchedule = resolve;
+        });
+        let interceptFirst = true;
+
+        mocks.schedule.mockImplementation(
+          async (opts?: { notifications: unknown[] }) => {
+            const incoming = (opts?.notifications ?? []) as SimNotif[];
+            const applyIncoming = () => {
+              const incomingIds = new Set(incoming.map((n) => n.id));
+              pendingQueue = [
+                ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+                ...incoming,
+              ];
+            };
+            if (interceptFirst) {
+              interceptFirst = false;
+              notifyEnteredRolloverSchedule();
+              await rolloverScheduleGate;
+              applyIncoming();
+              return { notifications: [] };
+            }
+            applyIncoming();
+            return { notifications: [] };
+          },
+        );
+
+        const firstApply = applyWeeklyPlan(monTuePlan, bodies, {
+          globalEnabled: true,
+          quietHoursGuard: true,
+          completedToday: true,
+        });
+        await enteredRolloverSchedule;
+
+        await applyWeeklyPlan(monTuePlan, bodies, {
+          globalEnabled: true,
+          quietHoursGuard: true,
+          completedToday: true,
+        });
+
+        // Changement de jour : mardi 1er déc. 2026 à 07:00 (aucune pratique mardi)
+        clearDeferredWeeklyReconvergenceTimers();
+        vi.setSystemTime(new Date(2026, 11, 1, 7, 0, 0));
+        releaseRolloverSchedule();
+        await firstApply;
+
+        expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+          on: { weekday: 2, hour: 9, minute: 30 },
+          repeats: true,
+        });
+        expect(pendingQueue.find((n) => n.id === 112)?.schedule).toEqual({
+          on: { weekday: 2, hour: 20, minute: 0 },
+          repeats: true,
+        });
+        expect(pendingQueue.find((n) => n.id === 103)?.schedule).toEqual({
+          on: { weekday: 3, hour: 9, minute: 30 },
+          repeats: true,
+        });
+        expect(pendingQueue.find((n) => n.id === 113)?.schedule).toEqual({
+          on: { weekday: 3, hour: 20, minute: 0 },
+          repeats: true,
+        });
+        expect(
+          pendingQueue.filter((n) => n.id >= 10000 && n.id <= 11399),
+        ).toHaveLength(0);
+        expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
+      }
+
+      // 3. Pratique réalisée ENTRE le début des requêtes (lundi 08:00, `completedToday: false`)
+      // et la réconciliation native retardée (lundi 08:45, après une pratique enregistrée à 08:30) :
+      // `reconcileNativeNotifications()` lit l’état de pratique courant (`true`) et diffère 09:30 & 20:00 à +7j !
+      {
+        pendingQueue = [];
+        localStorage.clear();
+        vi.setSystemTime(new Date(2026, 10, 30, 8, 0, 0));
+
+        const mondayPlan = normalizeWeeklyPlan({
+          review: { enabled: true, time: '09:30', days: [2] },
+          memorization: { enabled: true, time: '20:00', days: [2] },
+        });
+
+        let releasePracticeRaceSchedule!: () => void;
+        const practiceRaceGate = new Promise<void>((resolve) => {
+          releasePracticeRaceSchedule = resolve;
+        });
+        let notifyEnteredPracticeRace!: () => void;
+        const enteredPracticeRace = new Promise<void>((resolve) => {
+          notifyEnteredPracticeRace = resolve;
+        });
+        let interceptFirst = true;
+
+        mocks.schedule.mockImplementation(
+          async (opts?: { notifications: unknown[] }) => {
+            const incoming = (opts?.notifications ?? []) as SimNotif[];
+            const applyIncoming = () => {
+              const incomingIds = new Set(incoming.map((n) => n.id));
+              pendingQueue = [
+                ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+                ...incoming,
+              ];
+            };
+            if (interceptFirst) {
+              interceptFirst = false;
+              notifyEnteredPracticeRace();
+              await practiceRaceGate;
+              applyIncoming();
+              return { notifications: [] };
+            }
+            applyIncoming();
+            return { notifications: [] };
+          },
+        );
+
+        const firstApply = applyWeeklyPlan(mondayPlan, bodies, {
+          globalEnabled: true,
+          quietHoursGuard: true,
+          completedToday: false,
+        });
+        await enteredPracticeRace;
+
+        await applyWeeklyPlan(mondayPlan, bodies, {
+          globalEnabled: true,
+          quietHoursGuard: true,
+          completedToday: false,
+        });
+        // À 08:00 avant pratique, 102 et 112 sont récurrents :
+        expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+          on: { weekday: 2, hour: 9, minute: 30 },
+          repeats: true,
+        });
+
+        // À 08:30 l’utilisateur réalise une pratique de mémorisation, puis à 08:45 la requête retardée se termine :
+        vi.setSystemTime(new Date(2026, 10, 30, 8, 30, 0));
+        const { getMemorizationService } = await import(
+          '@/services/memorization-service-factory'
+        );
+        const { Rating } = await import('@/domains/fsrs');
+        await getMemorizationService().recordLearningAttempt({
+          bookId: 'psa',
+          chapterNumber: 119,
+          verseNumber: 105,
+          translationId: 'lsg',
+          bibleVerseReference: 'Psaume 119:105',
+          bibleVerseText: 'Ta parole est une lampe à mes pieds.',
+          rating: Rating.GOOD,
+          modality: 'cloze',
+          now: new Date(2026, 10, 30, 8, 30, 0).getTime(),
+          attemptId: 'reconcile-live-practice-0830',
+        });
+
+        vi.setSystemTime(new Date(2026, 10, 30, 8, 45, 0));
+        releasePracticeRaceSchedule();
+        await firstApply;
+
+        expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+          at: new Date(2026, 11, 7, 9, 30, 0),
+        });
+        expect(pendingQueue.find((n) => n.id === 112)?.schedule).toEqual({
+          at: new Date(2026, 11, 7, 20, 0, 0),
+        });
+        clearDeferredWeeklyReconvergenceTimers();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

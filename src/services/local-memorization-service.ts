@@ -14,9 +14,10 @@
  *    (powering `ModeMask`'s `forgottenFirst` strategy).
  * 3. Provides `recordLearningAttempt()` — a single unified, modality-aware FSRS-5
  *    write path shared by every learning mode (`discover`, `cloze`, `flashcard`,
- *    `write`, `review`, and `memorization/session`) that always updates the record,
- *    writes an immutable `ReviewLogEntry`, emits telemetry/streak events, and
- *    refreshes intelligent local reminders.
+ *    `write`, `review`, and `memorization/session`) that serializes mutations per
+ *    canonical record, persists durable `appliedAttempts` alongside progression
+ *    so idempotency and resume survive service recreation, writes an immutable
+ *    `ReviewLogEntry`, emits telemetry/streak events, and refreshes reminders.
  */
 
 import { MemorizationService } from '@/domains/memorization/service';
@@ -25,6 +26,7 @@ import { fsrsRatingToString } from '@/domains/memorization/entities';
 import type {
   MemorizationRecord,
   MemorizationStatus,
+  PersistedAttemptRecord,
   ReviewLogEntry,
   WordPerformance,
   WordPerformanceSnapshot,
@@ -51,6 +53,94 @@ import {
 } from '@/infrastructure/repository/mode-repositories';
 
 const MS_PER_DAY = 86_400_000;
+const MAX_APPLIED_ATTEMPTS_PER_RECORD = 64;
+const COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY =
+  'versyflow:memorization:committed-attempt-logs:v1';
+const MAX_STORED_COMMITTED_TOKENS = 512;
+
+/**
+ * Module-scoped per-record mutation queues keyed by `${userId}:${canonicalRecordId}`
+ * so concurrent writes on the same verse/passage (even across separate
+ * `LocalMemorizationService` instances) execute atomically without lost updates
+ * or rollbacks wiping out another succeeded attempt.
+ */
+const recordMutationQueues = new Map<string, Promise<void>>();
+
+async function withRecordMutationLock<T>(
+  lockKey: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const previous = recordMutationQueues.get(lockKey) ?? Promise.resolve();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const queued = previous.catch(() => {}).then(() => gate);
+  recordMutationQueues.set(lockKey, queued);
+  await previous.catch(() => {});
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (recordMutationQueues.get(lockKey) === queued) {
+      recordMutationQueues.delete(lockKey);
+    }
+  }
+}
+
+const committedAttemptTokensMemory = new Set<string>();
+
+function readPersistedCommittedTokens(): string[] {
+  try {
+    if (typeof localStorage === 'undefined') return [];
+    const raw = localStorage.getItem(COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((v): v is string => typeof v === 'string');
+  } catch {
+    return [];
+  }
+}
+
+function isAttemptTokenCommitted(commitToken: string): boolean {
+  if (committedAttemptTokensMemory.has(commitToken)) return true;
+  const persisted = readPersistedCommittedTokens();
+  if (persisted.includes(commitToken)) {
+    committedAttemptTokensMemory.add(commitToken);
+    return true;
+  }
+  return false;
+}
+
+function markAttemptTokenCommitted(commitToken: string): void {
+  committedAttemptTokensMemory.add(commitToken);
+  try {
+    if (typeof localStorage === 'undefined') return;
+    const existing = readPersistedCommittedTokens().filter(
+      (token) => token !== commitToken,
+    );
+    existing.push(commitToken);
+    const bounded = existing.slice(-MAX_STORED_COMMITTED_TOKENS);
+    localStorage.setItem(
+      COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY,
+      JSON.stringify(bounded),
+    );
+  } catch {
+    /* ignore storage quota errors; in-memory set remains active */
+  }
+}
+
+function appendAppliedAttempt(
+  previous: readonly PersistedAttemptRecord[] | undefined,
+  entry: PersistedAttemptRecord,
+): PersistedAttemptRecord[] {
+  const filtered = (previous ?? []).filter(
+    (item) => item.attemptId !== entry.attemptId,
+  );
+  filtered.push(entry);
+  return filtered.slice(-MAX_APPLIED_ATTEMPTS_PER_RECORD);
+}
 
 export interface WordAttemptObservation {
   wordIndex: number;
@@ -85,7 +175,9 @@ export function mergeWordPerformance(
     const nextTotal = nextCorrect + nextFailed;
 
     const sampleMs =
-      typeof obs.recallTimeMs === 'number' && Number.isFinite(obs.recallTimeMs) && obs.recallTimeMs >= 0
+      typeof obs.recallTimeMs === 'number' &&
+      Number.isFinite(obs.recallTimeMs) &&
+      obs.recallTimeMs >= 0
         ? obs.recallTimeMs
         : prev?.avgRecallTimeMs ?? 0;
     const avgRecallTimeMs =
@@ -171,12 +263,12 @@ export interface MemorizationRepoLike {
 /** A no-op `IStorage` used only to satisfy the parent constructor. */
 export const NoopStorage: IStorage = {
   async get() {
-    return null;
+    return Promise.resolve(null);
   },
   async set() {},
   async delete() {},
   async getAllKeys() {
-    return [];
+    return Promise.resolve([]);
   },
   async clear() {},
 };
@@ -218,6 +310,13 @@ function cloneRecordSnapshot(record: MemorizationRecord): MemorizationRecord {
     wordPerformance: Array.isArray(record.wordPerformance)
       ? record.wordPerformance.map((wp) => ({ ...wp }))
       : [],
+    appliedAttempts: Array.isArray(record.appliedAttempts)
+      ? record.appliedAttempts.map((att) => ({
+          ...att,
+          nextState: { ...att.nextState },
+          logEntry: { ...att.logEntry },
+        }))
+      : undefined,
   };
 }
 
@@ -282,6 +381,7 @@ export class LocalMemorizationService extends MemorizationService {
       rating: FsrsRating;
       nextState: FsrsState;
       durationMs: number;
+      commitToken: string;
     }
   >();
   private readonly completedReviewUpdates = new Set<string>();
@@ -292,13 +392,14 @@ export class LocalMemorizationService extends MemorizationService {
       rating: FsrsRating;
       nextState: FsrsState;
       logEntry: ReviewLogWriteEntry;
+      commitToken: string;
     }
   >();
 
   constructor(
     fsrsEngine: IFsrsEngine,
     profileId: string = 'default',
-    userIdProvider: () => Promise<string | null> = async () => null,
+    userIdProvider: () => Promise<string | null> = () => Promise.resolve(null),
     repoFactory: () => MemorizationRepoLike = getMemorizationRepository,
     reviewLogWriter: (
       userId: string,
@@ -361,12 +462,48 @@ export class LocalMemorizationService extends MemorizationService {
     );
   }
 
+  private async resolveLockKeyForRecordId(
+    userId: string,
+    recordIdOrKey: string,
+  ): Promise<{ lockKey: string; targetId: string }> {
+    const parsedTuple = parseLegacyCompositeKey(recordIdOrKey);
+    if (parsedTuple) {
+      const canonicalId = this.computeCanonicalId(userId, parsedTuple);
+      return { lockKey: `${userId}:${canonicalId}`, targetId: canonicalId };
+    }
+    const existing = await this.resolveExistingByIdOrKey(userId, recordIdOrKey);
+    const targetId = existing
+      ? this.computeCanonicalId(userId, existing)
+      : recordIdOrKey;
+    return { lockKey: `${userId}:${targetId}`, targetId };
+  }
+
   private async rollbackRecordMutation(
     userId: string,
     persistedId: string,
     previousSnapshot: MemorizationRecord | null,
+    expectedWritten: Pick<
+      MemorizationRecord,
+      'reviewCount' | 'lastReviewedAt'
+    >,
+    commitToken?: string,
   ): Promise<boolean> {
     try {
+      const current = await this.repo.getById(userId, persistedId);
+      if (current) {
+        const matchesCommitToken =
+          typeof commitToken === 'string' &&
+          Array.isArray(current.appliedAttempts) &&
+          current.appliedAttempts.some((a) => a.commitToken === commitToken);
+        const matchesFingerprint =
+          current.reviewCount === expectedWritten.reviewCount &&
+          current.lastReviewedAt === expectedWritten.lastReviewedAt;
+        if (!matchesCommitToken && !matchesFingerprint) {
+          // Another write superseded this record — never clobber or delete it.
+          return true;
+        }
+      }
+
       if (previousSnapshot) {
         await this.repo.upsert(userId, this.toRepoRecord(previousSnapshot));
         return true;
@@ -423,9 +560,7 @@ export class LocalMemorizationService extends MemorizationService {
           : record.verseTexts;
     const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
     const resolvedTargetId =
-      normalizedEnd === undefined && record.targetId === singleVerseKey
-        ? undefined
-        : record.targetId;
+      record.targetId === singleVerseKey ? undefined : record.targetId;
     return {
       bookId: record.bookId,
       chapterNumber: record.chapterNumber,
@@ -447,6 +582,9 @@ export class LocalMemorizationService extends MemorizationService {
       tags: record.tags,
       targetId: resolvedTargetId,
       targetType: normalizedEnd ? 'passage' : 'single-verse',
+      ...(record.appliedAttempts && record.appliedAttempts.length > 0
+        ? { appliedAttempts: record.appliedAttempts }
+        : {}),
     } as Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>;
   }
 
@@ -590,32 +728,57 @@ export class LocalMemorizationService extends MemorizationService {
     if (expectedOwner && userId !== expectedOwner)
       throw new Error('Backup account changed');
     const canonicalId = this.computeCanonicalId(userId, record);
-    const full: MemorizationRecord = {
-      id: canonicalId,
-      ...record,
-      learnerProfileId: profileId ?? this.myProfileId,
-    };
-    await this.repo.upsert(userId, this.toRepoRecord(full));
+    await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
+      const currentOwner = await this.ownerOrThrow();
+      if (expectedOwner && currentOwner !== expectedOwner)
+        throw new Error('Backup account changed');
+      const full: MemorizationRecord = {
+        id: canonicalId,
+        ...record,
+        learnerProfileId: profileId ?? this.myProfileId,
+      };
+      await this.repo.upsert(userId, this.toRepoRecord(full));
+    });
   }
 
   async toggleFavorite(recordId: string, favorite: boolean): Promise<boolean> {
     const userId = await this.ownerOrThrow();
-    const existing = await this.resolveExistingByIdOrKey(userId, recordId);
-    if (!existing) return false;
-
-    existing.favorite = favorite;
-    await this.repo.upsert(userId, this.toRepoRecord(existing));
-
-    queueMicrotask(() => {
-      eventBus.emit({
-        id: crypto.randomUUID(),
-        type: DomainEventTypes.FAVORITE_TOGGLED,
-        timestamp: Date.now(),
-        payload: { recordId: existing.id, favorite },
-      });
+    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(
+      userId,
+      recordId,
+    );
+    return withRecordMutationLock(lockKey, async () => {
+      const existing = await this.resolveExistingByIdOrKey(userId, recordId);
+      if (!existing) return false;
+      const canonicalExistingId = this.computeCanonicalId(userId, existing);
+      const executeToggle = async (target: MemorizationRecord) => {
+        target.favorite = favorite;
+        await this.repo.upsert(userId, this.toRepoRecord(target));
+        queueMicrotask(() => {
+          eventBus.emit({
+            id: crypto.randomUUID(),
+            type: DomainEventTypes.FAVORITE_TOGGLED,
+            timestamp: Date.now(),
+            payload: { recordId: target.id, favorite },
+          });
+        });
+        return true;
+      };
+      if (canonicalExistingId !== targetId) {
+        return withRecordMutationLock(
+          `${userId}:${canonicalExistingId}`,
+          async () => {
+            const refreshed = await this.resolveExistingByIdOrKey(
+              userId,
+              recordId,
+            );
+            if (!refreshed) return false;
+            return executeToggle(refreshed);
+          },
+        );
+      }
+      return executeToggle(existing);
     });
-
-    return true;
   }
 
   async updateRecordAfterReview(
@@ -635,122 +798,209 @@ export class LocalMemorizationService extends MemorizationService {
     void profileId;
     const nowMs = resolveFsrsClock(now).getTime();
     const userId = await this.ownerOrThrow();
-    const attemptKey =
+    const trimmedAttemptId =
       typeof attemptId === 'string' && attemptId.trim().length > 0
-        ? `${userId}:${attemptId.trim()}`
+        ? attemptId.trim()
         : null;
+    const attemptKey = trimmedAttemptId ? `${userId}:${trimmedAttemptId}` : null;
 
-    if (attemptKey && this.completedReviewUpdates.has(attemptKey)) {
-      return true;
-    }
-
-    if (attemptKey) {
-      const pendingUnrolled = this.unrolledBackReviewUpdates.get(attemptKey);
-      if (pendingUnrolled) {
-        await this.reviewLogWriter(userId, pendingUnrolled.logEntry);
-        this.unrolledBackReviewUpdates.delete(attemptKey);
-        this.completedReviewUpdates.add(attemptKey);
-        emitReviewEvents(
-          pendingUnrolled.persistedId,
-          pendingUnrolled.rating,
-          pendingUnrolled.nextState,
-          pendingUnrolled.logEntry,
-          0,
+    const executeLocked = async (
+      lockedRecord: MemorizationRecord | null,
+    ): Promise<boolean> => {
+      if (trimmedAttemptId && lockedRecord?.appliedAttempts) {
+        const persistedAttempt = lockedRecord.appliedAttempts.find(
+          (a) => a.attemptId === trimmedAttemptId,
         );
-        return true;
+        if (persistedAttempt) {
+          if (isAttemptTokenCommitted(persistedAttempt.commitToken)) {
+            if (attemptKey) {
+              this.completedReviewUpdates.add(attemptKey);
+            }
+            return true;
+          }
+          await this.reviewLogWriter(userId, persistedAttempt.logEntry);
+          markAttemptTokenCommitted(persistedAttempt.commitToken);
+          if (attemptKey) {
+            this.unrolledBackReviewUpdates.delete(attemptKey);
+            this.completedReviewUpdates.add(attemptKey);
+          }
+          emitReviewEvents(
+            lockedRecord.id,
+            persistedAttempt.rating as FsrsRating,
+            persistedAttempt.nextState,
+            persistedAttempt.logEntry,
+            persistedAttempt.durationMs,
+          );
+          return true;
+        }
       }
-    }
 
-    const existing = await this.resolveExistingByIdOrKey(userId, recordId);
-    if (!existing) return false;
-    const previousSnapshot = cloneRecordSnapshot(existing);
+      if (attemptKey && !lockedRecord) {
+        if (this.completedReviewUpdates.has(attemptKey)) {
+          return true;
+        }
+        const pendingUnrolled = this.unrolledBackReviewUpdates.get(attemptKey);
+        if (pendingUnrolled) {
+          await this.reviewLogWriter(userId, pendingUnrolled.logEntry);
+          markAttemptTokenCommitted(pendingUnrolled.commitToken);
+          this.unrolledBackReviewUpdates.delete(attemptKey);
+          this.completedReviewUpdates.add(attemptKey);
+          emitReviewEvents(
+            pendingUnrolled.persistedId,
+            pendingUnrolled.rating,
+            pendingUnrolled.nextState,
+            pendingUnrolled.logEntry,
+            0,
+          );
+          return true;
+        }
+      }
 
-    const priorStability = stabilityBefore ?? existing.fsrsState?.stability ?? 0;
-    const priorDifficulty = difficultyBefore ?? existing.fsrsState?.difficulty ?? 0;
-    const computedActualInterval =
-      actualInterval ??
-      (existing.lastReviewedAt != null
-        ? Math.max(0, Math.round((nowMs - existing.lastReviewedAt) / MS_PER_DAY))
-        : existing.fsrsState?.lastInterval ?? null);
-    const computedPredictedInterval =
-      predictedInterval ??
-      Math.max(0, Math.round((newNextReviewAt - nowMs) / MS_PER_DAY));
+      if (!lockedRecord) return false;
+      const previousSnapshot = cloneRecordSnapshot(lockedRecord);
 
-    const nextFsrsState: FsrsState = {
-      ...newFsrsState,
-      lastReviewedAt: nowMs,
-      dueAt: newNextReviewAt,
-    };
-    const updated: MemorizationRecord = {
-      ...existing,
-      fsrsState: nextFsrsState,
-      nextReviewAt: newNextReviewAt,
-      lastReviewedAt: nowMs,
-      reviewCount: (existing.reviewCount || 0) + 1,
-      status: deriveNextStatus(existing.status, rating, nextFsrsState),
-      wordPerformance:
+      const priorStability =
+        stabilityBefore ?? lockedRecord.fsrsState?.stability ?? 0;
+      const priorDifficulty =
+        difficultyBefore ?? lockedRecord.fsrsState?.difficulty ?? 0;
+      const computedActualInterval =
+        actualInterval ??
+        (lockedRecord.lastReviewedAt != null
+          ? Math.max(
+              0,
+              Math.round((nowMs - lockedRecord.lastReviewedAt) / MS_PER_DAY),
+            )
+          : lockedRecord.fsrsState?.lastInterval ?? null);
+      const computedPredictedInterval =
+        predictedInterval ??
+        Math.max(0, Math.round((newNextReviewAt - nowMs) / MS_PER_DAY));
+
+      const nextFsrsState: FsrsState = {
+        ...newFsrsState,
+        lastReviewedAt: nowMs,
+        dueAt: newNextReviewAt,
+      };
+      const persistedId = lockedRecord.id || recordId;
+      const mergedWordPerf =
         wordPerformance && wordPerformance.length > 0
           ? wordPerformance
-          : existing.wordPerformance,
-    };
-
-    await this.repo.upsert(userId, this.toRepoRecord(updated));
-
-    const persistedId = updated.id || recordId;
-    const snapshots = (wordPerformance ?? updated.wordPerformance ?? []).map(
-      toWordPerformanceSnapshot,
-    );
-
-    const logEntry: ReviewLogWriteEntry = {
-      ...(attemptId ? { id: attemptId } : {}),
-      memorizationRecordId: persistedId,
-      answeredAt: nowMs,
-      rating: fsrsRatingToString(rating),
-      actualInterval: computedActualInterval,
-      predictedInterval: computedPredictedInterval,
-      stabilityBefore: priorStability,
-      stabilityAfter: newFsrsState.stability,
-      difficultyBefore: priorDifficulty,
-      difficultyAfter: newFsrsState.difficulty,
-      wordPerformance: snapshots,
-    };
-
-    try {
-      await this.reviewLogWriter(userId, logEntry);
-    } catch (logError) {
-      const rolledBack = await this.rollbackRecordMutation(
-        userId,
-        persistedId,
-        previousSnapshot,
+          : lockedRecord.wordPerformance;
+      const snapshots = (wordPerformance ?? mergedWordPerf ?? []).map(
+        toWordPerformanceSnapshot,
       );
-      if (!rolledBack && attemptKey) {
-        this.unrolledBackReviewUpdates.set(attemptKey, {
+
+      const logEntry: ReviewLogWriteEntry = {
+        ...(trimmedAttemptId ? { id: trimmedAttemptId } : {}),
+        memorizationRecordId: persistedId,
+        answeredAt: nowMs,
+        rating: fsrsRatingToString(rating),
+        actualInterval: computedActualInterval,
+        predictedInterval: computedPredictedInterval,
+        stabilityBefore: priorStability,
+        stabilityAfter: newFsrsState.stability,
+        difficultyBefore: priorDifficulty,
+        difficultyAfter: newFsrsState.difficulty,
+        wordPerformance: snapshots,
+      };
+
+      const commitToken = crypto.randomUUID();
+      const appliedAttempts = trimmedAttemptId
+        ? appendAppliedAttempt(lockedRecord.appliedAttempts, {
+            attemptId: trimmedAttemptId,
+            commitToken,
+            kind: 'review',
+            scheduledDays: computedPredictedInterval,
+            dueMs: newNextReviewAt,
+            answeredAt: nowMs,
+            rating,
+            nextState: nextFsrsState,
+            durationMs: 0,
+            logEntry,
+          })
+        : lockedRecord.appliedAttempts;
+
+      const updated: MemorizationRecord = {
+        ...lockedRecord,
+        fsrsState: nextFsrsState,
+        nextReviewAt: newNextReviewAt,
+        lastReviewedAt: nowMs,
+        reviewCount: (lockedRecord.reviewCount || 0) + 1,
+        status: deriveNextStatus(lockedRecord.status, rating, nextFsrsState),
+        wordPerformance: mergedWordPerf,
+        appliedAttempts,
+      };
+
+      await this.repo.upsert(userId, this.toRepoRecord(updated));
+
+      try {
+        await this.reviewLogWriter(userId, logEntry);
+      } catch (logError) {
+        const rolledBack = await this.rollbackRecordMutation(
+          userId,
           persistedId,
-          rating,
-          nextState: nextFsrsState,
-          logEntry,
-        });
+          previousSnapshot,
+          {
+            reviewCount: updated.reviewCount,
+            lastReviewedAt: updated.lastReviewedAt,
+          },
+          trimmedAttemptId ? commitToken : undefined,
+        );
+        if (!rolledBack && attemptKey) {
+          this.unrolledBackReviewUpdates.set(attemptKey, {
+            persistedId,
+            rating,
+            nextState: nextFsrsState,
+            logEntry,
+            commitToken,
+          });
+        }
+        throw logError;
       }
-      throw logError;
-    }
 
-    if (attemptKey) {
-      this.completedReviewUpdates.add(attemptKey);
-    }
-    emitReviewEvents(persistedId, rating, nextFsrsState, logEntry, 0);
+      if (trimmedAttemptId) {
+        markAttemptTokenCommitted(commitToken);
+      }
+      if (attemptKey) {
+        this.completedReviewUpdates.add(attemptKey);
+      }
+      emitReviewEvents(persistedId, rating, nextFsrsState, logEntry, 0);
 
-    return true;
+      return true;
+    };
+
+    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(
+      userId,
+      recordId,
+    );
+    return withRecordMutationLock(lockKey, async () => {
+      const existing = await this.resolveExistingByIdOrKey(userId, recordId);
+      if (existing) {
+        const canonicalExistingId = this.computeCanonicalId(userId, existing);
+        if (canonicalExistingId !== targetId) {
+          return withRecordMutationLock(
+            `${userId}:${canonicalExistingId}`,
+            async () => {
+              const refreshed = await this.resolveExistingByIdOrKey(
+                userId,
+                recordId,
+              );
+              return executeLocked(refreshed);
+            },
+          );
+        }
+      }
+      return executeLocked(existing);
+    });
   }
 
   /**
    * Unified deterministic FSRS-5 + word-occurrence write path across EVERY learning mode
    * (`discover`, `cloze`, `flashcard`, `write`, `review`).
    *
-   * Creates or updates the record atomically and idempotently, reconciles modality-specific
-   * pacing (so same-day passive reading cannot mechanically inflate long-term intervals while
-   * lapses always reactivate immediately), merges per-occurrence `wordPerformance`,
-   * writes an immutable `ReviewLogEntry` (rolling back the record on failure so a retry
-   * never applies FSRS progression twice), and emits `REVIEW_COMPLETED`.
+   * Serializes mutations per canonical record, persists durable `appliedAttempts`
+   * alongside the progression so idempotency and resume survive service recreation,
+   * and rolls back cleanly on `reviewLogWriter` failure without touching other
+   * concurrent attempts.
    */
   async recordLearningAttempt(
     params: RecordLearningAttemptParams,
@@ -758,86 +1008,12 @@ export class LocalMemorizationService extends MemorizationService {
     const nowDate = resolveFsrsClock(params.now);
     const nowMs = nowDate.getTime();
     const userId = await this.ownerOrThrow();
-    const attemptKey =
+    const trimmedAttemptId =
       typeof params.attemptId === 'string' && params.attemptId.trim().length > 0
-        ? `${userId}:${params.attemptId.trim()}`
+        ? params.attemptId.trim()
         : null;
-
-    if (attemptKey) {
-      const alreadyCompleted = this.completedLearningAttempts.get(attemptKey);
-      if (alreadyCompleted) {
-        return alreadyCompleted;
-      }
-      const pendingUnrolled = this.unrolledBackLearningAttempts.get(attemptKey);
-      if (pendingUnrolled) {
-        await this.reviewLogWriter(userId, pendingUnrolled.logEntry);
-        this.unrolledBackLearningAttempts.delete(attemptKey);
-        const committedResult: RecordLearningAttemptResult = {
-          record: pendingUnrolled.finalRecord,
-          scheduledDays: pendingUnrolled.scheduledDays,
-          due: pendingUnrolled.due,
-        };
-        this.completedLearningAttempts.set(attemptKey, committedResult);
-        emitReviewEvents(
-          pendingUnrolled.finalRecord.id,
-          pendingUnrolled.rating,
-          pendingUnrolled.nextState,
-          pendingUnrolled.logEntry,
-          pendingUnrolled.durationMs,
-        );
-        return committedResult;
-      }
-    }
-
+    const attemptKey = trimmedAttemptId ? `${userId}:${trimmedAttemptId}` : null;
     const normalizedEnd = normalizeEndVerse(params.verseNumber, params.endVerse);
-
-    const existing = await this.getMemorizedRecord(
-      params.bookId,
-      params.chapterNumber,
-      params.verseNumber,
-      params.translationId,
-      params.profileId,
-      normalizedEnd,
-    );
-    const previousSnapshot = existing ? cloneRecordSnapshot(existing) : null;
-
-    const priorState: FsrsState = existing?.fsrsState
-      ? existing.fsrsState
-      : await this.localFsrsEngine.newState(0, nowDate);
-
-    const stabilityBefore = priorState.stability ?? 0;
-    const difficultyBefore = priorState.difficulty ?? 0;
-    const actualInterval =
-      existing?.lastReviewedAt != null
-        ? Math.max(0, Math.round((nowMs - existing.lastReviewedAt) / MS_PER_DAY))
-        : null;
-
-    const rawReview = await this.localFsrsEngine.review(priorState, params.rating, nowDate);
-    const reconciled = reconcileModalityReview({
-      previousState: priorState,
-      rawReview,
-      modality: params.modality,
-      rating: params.rating,
-      maskRatio: params.maskRatio,
-      now: nowDate,
-    });
-
-    const dueMs = reconciled.due.getTime();
-    const mergedWords = mergeWordPerformance(
-      existing?.wordPerformance,
-      params.wordObservations,
-    );
-    const addedMinutes =
-      typeof params.durationMs === 'number' && params.durationMs > 0
-        ? Number((params.durationMs / 60_000).toFixed(2))
-        : 0.25;
-
-    const nextState: FsrsState = {
-      ...reconciled.state,
-      lastReviewedAt: nowMs,
-      dueAt: dueMs,
-    };
-    const nextStatus = deriveNextStatus(existing?.status, params.rating, nextState);
     const canonicalId = this.computeCanonicalId(userId, {
       bookId: params.bookId,
       chapterNumber: params.chapterNumber,
@@ -846,91 +1022,245 @@ export class LocalMemorizationService extends MemorizationService {
       translationId: params.translationId,
     });
 
-    const updatedRecord: MemorizationRecord = {
-      id: existing?.id ?? canonicalId,
-      learnerProfileId: params.profileId ?? existing?.learnerProfileId ?? this.myProfileId,
-      bookId: params.bookId,
-      chapterNumber: params.chapterNumber,
-      verseNumber: params.verseNumber,
-      endVerse: normalizedEnd,
-      translationId: params.translationId,
-      bibleVerseReference: params.bibleVerseReference || existing?.bibleVerseReference || '',
-      bibleVerseText: params.bibleVerseText || existing?.bibleVerseText || '',
-      verseTexts: params.verseTexts ?? existing?.verseTexts,
-      status: nextStatus,
-      fsrsState: nextState,
-      favorite: existing?.favorite ?? false,
-      tags: existing?.tags ?? [],
-      createdAt: existing?.createdAt ?? nowMs,
-      lastReviewedAt: nowMs,
-      nextReviewAt: dueMs,
-      reviewCount: (existing?.reviewCount ?? 0) + 1,
-      totalReviewMinutes: Number(((existing?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2)),
-      wordPerformance: mergedWords,
-      targetId: existing?.targetId ?? canonicalId,
-      targetType: normalizedEnd ? 'passage' : 'single-verse',
-    };
-
-    await this.repo.upsert(userId, this.toRepoRecord(updatedRecord));
-
-    // Re-read canonical stored id if the repository mutated it
-    const stored =
-      (await this.repo.getById(userId, canonicalId)) ?? updatedRecord;
-    const finalRecord = this.normalizeRecord(stored);
-
-    const logEntry: ReviewLogWriteEntry = {
-      ...(params.attemptId ? { id: params.attemptId } : {}),
-      memorizationRecordId: finalRecord.id,
-      answeredAt: nowMs,
-      rating: fsrsRatingToString(params.rating),
-      actualInterval,
-      predictedInterval: reconciled.scheduledDays,
-      stabilityBefore,
-      stabilityAfter: nextState.stability,
-      difficultyBefore,
-      difficultyAfter: nextState.difficulty,
-      wordPerformance: mergedWords.map(toWordPerformanceSnapshot),
-    };
-
-    try {
-      await this.reviewLogWriter(userId, logEntry);
-    } catch (logError) {
-      const rolledBack = await this.rollbackRecordMutation(
-        userId,
-        finalRecord.id,
-        previousSnapshot,
+    return withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
+      const existing = await this.getMemorizedRecord(
+        params.bookId,
+        params.chapterNumber,
+        params.verseNumber,
+        params.translationId,
+        params.profileId,
+        normalizedEnd,
       );
-      if (!rolledBack && attemptKey) {
-        this.unrolledBackLearningAttempts.set(attemptKey, {
-          finalRecord,
-          scheduledDays: reconciled.scheduledDays,
-          due: reconciled.due,
-          logEntry,
-          rating: params.rating,
-          nextState,
-          durationMs: params.durationMs ?? 0,
-        });
+
+      if (trimmedAttemptId && existing?.appliedAttempts) {
+        const persistedAttempt = existing.appliedAttempts.find(
+          (a) => a.attemptId === trimmedAttemptId,
+        );
+        if (persistedAttempt) {
+          const committedResult: RecordLearningAttemptResult = {
+            record: existing,
+            scheduledDays: persistedAttempt.scheduledDays,
+            due: new Date(persistedAttempt.dueMs),
+          };
+          if (isAttemptTokenCommitted(persistedAttempt.commitToken)) {
+            if (attemptKey) {
+              this.completedLearningAttempts.set(attemptKey, committedResult);
+            }
+            return committedResult;
+          }
+          await this.reviewLogWriter(userId, persistedAttempt.logEntry);
+          markAttemptTokenCommitted(persistedAttempt.commitToken);
+          if (attemptKey) {
+            this.unrolledBackLearningAttempts.delete(attemptKey);
+            this.completedLearningAttempts.set(attemptKey, committedResult);
+          }
+          emitReviewEvents(
+            existing.id,
+            persistedAttempt.rating as FsrsRating,
+            persistedAttempt.nextState,
+            persistedAttempt.logEntry,
+            persistedAttempt.durationMs,
+          );
+          return committedResult;
+        }
       }
-      throw logError;
-    }
 
-    const result: RecordLearningAttemptResult = {
-      record: finalRecord,
-      scheduledDays: reconciled.scheduledDays,
-      due: reconciled.due,
-    };
-    if (attemptKey) {
-      this.completedLearningAttempts.set(attemptKey, result);
-    }
-    emitReviewEvents(
-      finalRecord.id,
-      params.rating,
-      nextState,
-      logEntry,
-      params.durationMs ?? 0,
-    );
+      if (attemptKey && !existing) {
+        const pendingUnrolled = this.unrolledBackLearningAttempts.get(attemptKey);
+        if (pendingUnrolled) {
+          await this.reviewLogWriter(userId, pendingUnrolled.logEntry);
+          markAttemptTokenCommitted(pendingUnrolled.commitToken);
+          this.unrolledBackLearningAttempts.delete(attemptKey);
+          const committedResult: RecordLearningAttemptResult = {
+            record: pendingUnrolled.finalRecord,
+            scheduledDays: pendingUnrolled.scheduledDays,
+            due: pendingUnrolled.due,
+          };
+          this.completedLearningAttempts.set(attemptKey, committedResult);
+          emitReviewEvents(
+            pendingUnrolled.finalRecord.id,
+            pendingUnrolled.rating,
+            pendingUnrolled.nextState,
+            pendingUnrolled.logEntry,
+            pendingUnrolled.durationMs,
+          );
+          return committedResult;
+        }
+      }
 
-    return result;
+      const previousSnapshot = existing ? cloneRecordSnapshot(existing) : null;
+
+      const priorState: FsrsState = existing?.fsrsState
+        ? existing.fsrsState
+        : await this.localFsrsEngine.newState(0, nowDate);
+
+      const stabilityBefore = priorState.stability ?? 0;
+      const difficultyBefore = priorState.difficulty ?? 0;
+      const actualInterval =
+        existing?.lastReviewedAt != null
+          ? Math.max(
+              0,
+              Math.round((nowMs - existing.lastReviewedAt) / MS_PER_DAY),
+            )
+          : null;
+
+      const rawReview = await this.localFsrsEngine.review(
+        priorState,
+        params.rating,
+        nowDate,
+      );
+      const reconciled = reconcileModalityReview({
+        previousState: priorState,
+        rawReview,
+        modality: params.modality,
+        rating: params.rating,
+        maskRatio: params.maskRatio,
+        now: nowDate,
+      });
+
+      const dueMs = reconciled.due.getTime();
+      const mergedWords = mergeWordPerformance(
+        existing?.wordPerformance,
+        params.wordObservations,
+      );
+      const addedMinutes =
+        typeof params.durationMs === 'number' && params.durationMs > 0
+          ? Number((params.durationMs / 60_000).toFixed(2))
+          : 0.25;
+
+      const nextState: FsrsState = {
+        ...reconciled.state,
+        lastReviewedAt: nowMs,
+        dueAt: dueMs,
+      };
+      const nextStatus = deriveNextStatus(
+        existing?.status,
+        params.rating,
+        nextState,
+      );
+      const targetRecordId = existing?.id ?? canonicalId;
+
+      const logEntry: ReviewLogWriteEntry = {
+        ...(trimmedAttemptId ? { id: trimmedAttemptId } : {}),
+        memorizationRecordId: targetRecordId,
+        answeredAt: nowMs,
+        rating: fsrsRatingToString(params.rating),
+        actualInterval,
+        predictedInterval: reconciled.scheduledDays,
+        stabilityBefore,
+        stabilityAfter: nextState.stability,
+        difficultyBefore,
+        difficultyAfter: nextState.difficulty,
+        wordPerformance: mergedWords.map(toWordPerformanceSnapshot),
+      };
+
+      const commitToken = crypto.randomUUID();
+      const appliedAttempts = trimmedAttemptId
+        ? appendAppliedAttempt(existing?.appliedAttempts, {
+            attemptId: trimmedAttemptId,
+            commitToken,
+            kind: 'learning',
+            scheduledDays: reconciled.scheduledDays,
+            dueMs,
+            answeredAt: nowMs,
+            rating: params.rating,
+            nextState,
+            durationMs: params.durationMs ?? 0,
+            logEntry,
+          })
+        : existing?.appliedAttempts;
+
+      const updatedRecord: MemorizationRecord = {
+        id: targetRecordId,
+        learnerProfileId:
+          params.profileId ?? existing?.learnerProfileId ?? this.myProfileId,
+        bookId: params.bookId,
+        chapterNumber: params.chapterNumber,
+        verseNumber: params.verseNumber,
+        endVerse: normalizedEnd,
+        translationId: params.translationId,
+        bibleVerseReference:
+          params.bibleVerseReference || existing?.bibleVerseReference || '',
+        bibleVerseText:
+          params.bibleVerseText || existing?.bibleVerseText || '',
+        verseTexts: params.verseTexts ?? existing?.verseTexts,
+        status: nextStatus,
+        fsrsState: nextState,
+        favorite: existing?.favorite ?? false,
+        tags: existing?.tags ?? [],
+        createdAt: existing?.createdAt ?? nowMs,
+        lastReviewedAt: nowMs,
+        nextReviewAt: dueMs,
+        reviewCount: (existing?.reviewCount ?? 0) + 1,
+        totalReviewMinutes: Number(
+          ((existing?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
+        ),
+        wordPerformance: mergedWords,
+        targetId: existing?.targetId ?? canonicalId,
+        targetType: normalizedEnd ? 'passage' : 'single-verse',
+        appliedAttempts,
+      };
+
+      await this.repo.upsert(userId, this.toRepoRecord(updatedRecord));
+
+      // Re-read canonical stored id if the repository mutated it
+      const stored =
+        (await this.repo.getById(userId, canonicalId)) ?? updatedRecord;
+      const finalRecord = this.normalizeRecord(stored);
+      const effectiveLogEntry: ReviewLogWriteEntry =
+        finalRecord.id !== logEntry.memorizationRecordId
+          ? { ...logEntry, memorizationRecordId: finalRecord.id }
+          : logEntry;
+
+      try {
+        await this.reviewLogWriter(userId, effectiveLogEntry);
+      } catch (logError) {
+        const rolledBack = await this.rollbackRecordMutation(
+          userId,
+          finalRecord.id,
+          previousSnapshot,
+          {
+            reviewCount: updatedRecord.reviewCount,
+            lastReviewedAt: updatedRecord.lastReviewedAt,
+          },
+          trimmedAttemptId ? commitToken : undefined,
+        );
+        if (!rolledBack && attemptKey) {
+          this.unrolledBackLearningAttempts.set(attemptKey, {
+            finalRecord,
+            scheduledDays: reconciled.scheduledDays,
+            due: reconciled.due,
+            logEntry: effectiveLogEntry,
+            rating: params.rating,
+            nextState,
+            durationMs: params.durationMs ?? 0,
+            commitToken,
+          });
+        }
+        throw logError;
+      }
+
+      if (trimmedAttemptId) {
+        markAttemptTokenCommitted(commitToken);
+      }
+      const result: RecordLearningAttemptResult = {
+        record: finalRecord,
+        scheduledDays: reconciled.scheduledDays,
+        due: reconciled.due,
+      };
+      if (attemptKey) {
+        this.completedLearningAttempts.set(attemptKey, result);
+      }
+      emitReviewEvents(
+        finalRecord.id,
+        params.rating,
+        nextState,
+        effectiveLogEntry,
+        params.durationMs ?? 0,
+      );
+
+      return result;
+    });
   }
 }
 

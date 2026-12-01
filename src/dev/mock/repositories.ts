@@ -214,6 +214,24 @@ function mergeDuplicateBucket(
       ? winner.targetId
       : canonicalId;
 
+  const attemptsById = new Map<
+    string,
+    NonNullable<MemorizationRecord['appliedAttempts']>[number]
+  >();
+  for (const row of sorted) {
+    for (const att of row.appliedAttempts ?? []) {
+      if (!attemptsById.has(att.attemptId)) {
+        attemptsById.set(att.attemptId, att);
+      }
+    }
+  }
+  const mergedAppliedAttempts =
+    attemptsById.size > 0
+      ? Array.from(attemptsById.values())
+          .sort((a, b) => a.answeredAt - b.answeredAt)
+          .slice(-64)
+      : undefined;
+
   return {
     ...winner,
     id: canonicalId,
@@ -233,6 +251,7 @@ function mergeDuplicateBucket(
     wordPerformance: Array.from(wordsByIndex.values()).sort(
       (a, b) => a.wordIndex - b.wordIndex,
     ),
+    appliedAttempts: mergedAppliedAttempts,
     learnerProfileId:
       bucket.find((r) => r.learnerProfileId)?.learnerProfileId ?? '',
   };
@@ -282,19 +301,26 @@ export class MockMemorizationRepository implements IMemorizationRepository {
         translationId: sample.translationId,
       });
 
+      const sampleSingleVerseKey = `${sample.bookId}:${sample.chapterNumber}:${sample.verseNumber}:${sample.translationId}`;
+      const hasSingleVerseSiblingBucket = buckets.has(
+        `${sample.bookId}|${sample.chapterNumber}|${sample.verseNumber}|0|${sample.translationId}`,
+      );
       const expectedTargetType = canonicalEnd ? 'passage' : 'single-verse';
       const needsSingleVerseCleanup =
         canonicalEnd === undefined &&
         ((sample.verseTexts?.length ?? 0) > 1 ||
           /^\d+$/.test((sample.bibleVerseReference ?? '').trim()) ||
           sample.targetId !== canonicalId);
+      const needsPassageTargetCleanup =
+        canonicalEnd !== undefined && sample.targetId === sampleSingleVerseKey;
 
       const needsHeal =
         bucket.length > 1 ||
         sample.id !== canonicalId ||
         sample.endVerse !== canonicalEnd ||
         sample.targetType !== expectedTargetType ||
-        needsSingleVerseCleanup;
+        needsSingleVerseCleanup ||
+        needsPassageTargetCleanup;
 
       if (!needsHeal) {
         result.push(sample);
@@ -304,16 +330,28 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       const merged = mergeDuplicateBucket(uid, bucket, canonicalId, canonicalEnd);
       for (const old of bucket) {
         if (old.id !== canonicalId) {
-          staleIds.set(old.id, canonicalId);
-          persistRecordAlias(uid, old.id, canonicalId);
+          const skipClaimingSharedSingleKey =
+            canonicalEnd !== undefined &&
+            hasSingleVerseSiblingBucket &&
+            old.id === sampleSingleVerseKey;
+          if (!skipClaimingSharedSingleKey) {
+            staleIds.set(old.id, canonicalId);
+            persistRecordAlias(uid, old.id, canonicalId);
+          }
         }
         if (
           old.targetId &&
           old.targetId !== canonicalId &&
           old.targetId !== merged.targetId
         ) {
-          staleIds.set(old.targetId, canonicalId);
-          persistRecordAlias(uid, old.targetId, canonicalId);
+          const skipClaimingSharedSingleTarget =
+            canonicalEnd !== undefined &&
+            hasSingleVerseSiblingBucket &&
+            old.targetId === sampleSingleVerseKey;
+          if (!skipClaimingSharedSingleTarget) {
+            staleIds.set(old.targetId, canonicalId);
+            persistRecordAlias(uid, old.targetId, canonicalId);
+          }
         }
       }
       if (staleIds.size > 0) {
