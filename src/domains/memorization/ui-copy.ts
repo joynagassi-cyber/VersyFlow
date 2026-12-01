@@ -61,6 +61,14 @@ export function getMemorizationModeCopy(lang?: string | null) {
         'Rappels généraux désactivés : votre planning hebdomadaire est conservé, mais aucune notification ne sera émise tant que l’interrupteur général reste désactivé.',
       weeklyDeferredHorizonNote:
         'Silence le jour même après une séance : un créneau prévu plus tard dans la journée est reporté à la semaine suivante (jusqu’à 52 semaines préprogrammées hors ligne dans le plafond mobile de 64 notifications, puis reconverti automatiquement en récurrence permanente dès l’heure passée ou la réouverture suivante).',
+      weeklyCapacityPartial: (scheduled: number, requested: number) =>
+        `Programmation partielle : ${scheduled} créneau${scheduled > 1 ? 'x' : ''} sur ${requested} programmé${scheduled > 1 ? 's' : ''} sur l’appareil (plafond mobile de 64 notifications atteint). Les créneaux restants reprendront automatiquement dès qu’une place se libère.`,
+      weeklyCapacityUnscheduled: (requested: number) =>
+        `Plafond mobile de 64 notifications atteint : aucun des ${requested} créneau${requested > 1 ? 'x' : ''} n’a pu être programmé immédiatement. Votre planning est conservé et reprendra automatiquement dès qu’une place se libère.`,
+      weeklyCapacityHorizonReduced: (weeks: number) =>
+        `Planning enregistré avec horizon hors ligne réduit (${weeks} sem. préprogrammée${weeks > 1 ? 's' : ''} sous le plafond mobile de 64 notifications) ; la récurrence permanente reprendra automatiquement dès le créneau du jour passé.`,
+      adaptiveCapacityWarning: (scheduled: number, requested: number) =>
+        `Capacité mobile limitée (plafond de 64 notifications) : ${scheduled} rappel${scheduled > 1 ? 's' : ''} programmé${scheduled > 1 ? 's' : ''} sur ${requested} demandé${requested > 1 ? 's' : ''}. La reprise complète s’effectuera automatiquement dès qu’une place se libère.`,
     };
   }
 
@@ -110,5 +118,13 @@ export function getMemorizationModeCopy(lang?: string | null) {
       'Global reminders are off: your weekly schedule is saved locally, and no notifications will fire while the master switch is disabled.',
     weeklyDeferredHorizonNote:
       'Same-day silence after practice: a reminder scheduled later today is deferred to next week (up to 52 weeks pre-scheduled offline within the 64-notification mobile limit, and automatically restored to permanent weekly recurrence once today’s slot passes or on the next app wake).',
+    weeklyCapacityPartial: (scheduled: number, requested: number) =>
+      `Partial schedule: ${scheduled} of ${requested} weekly slot${requested === 1 ? '' : 's'} scheduled on this device (64-notification mobile limit reached). Remaining slots will resume automatically as space frees up.`,
+    weeklyCapacityUnscheduled: (requested: number) =>
+      `64-notification mobile limit reached: 0 of ${requested} weekly slot${requested === 1 ? '' : 's'} could be scheduled right now. Your plan is saved and will resume automatically as space frees up.`,
+    weeklyCapacityHorizonReduced: (weeks: number) =>
+      `Schedule saved with a reduced offline horizon (${weeks} pre-scheduled week${weeks === 1 ? '' : 's'} within the 64-notification mobile limit); permanent recurrence will resume automatically once today’s slot passes.`,
+    adaptiveCapacityWarning: (scheduled: number, requested: number) =>
+      `Limited mobile queue capacity (64-notification cap): ${scheduled} of ${requested} requested reminder${requested === 1 ? '' : 's'} scheduled. Full coverage will resume automatically as space frees up.`,
   };
 }

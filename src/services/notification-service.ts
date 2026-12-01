@@ -23,17 +23,22 @@ import { useAppearanceStore, appearanceStorePersist } from '@/store/appearance-s
 import {
   ADAPTIVE_REMINDER_SETTINGS_KEY,
   ADAPTIVE_SNAPSHOT_CACHE_KEY,
+  allocateDeferredWeeklyHorizons,
   armDeferredWeeklyReconvergence,
   buildDeferredWeeklyOccurrences,
-  buildWeeklyPlanNotifications,
   clampWeeklyReminderTime,
   clearDeferredWeeklyReconvergenceTimers,
-  computeDeferredWeeklyHorizonWeeks,
+  countActiveWeeklySlots,
   IOS_PENDING_NOTIFICATION_CAP,
   isWeeklyReminderId,
   loadWeeklyPlan,
   loadWeeklyPlanBodies,
+  markWeeklySchedulingDisabled,
+  MIN_HEALTHY_DEFERRED_HORIZON_WEEKS,
+  persistWeeklyCapacityState,
+  planWeeklyNotifications,
   type ReminderDay,
+  type WeeklyPlanCapacityStatus,
 } from './weekly-reminder-plan';
 
 export { ADAPTIVE_REMINDER_SETTINGS_KEY, ADAPTIVE_SNAPSHOT_CACHE_KEY };
@@ -432,6 +437,15 @@ export class NotificationService {
         return [];
       }
 
+      const afterCancelPending = await LocalNotifications.getPending();
+      const availableDailySlots = Math.max(
+        0,
+        IOS_PENDING_NOTIFICATION_CAP - afterCancelPending.notifications.length,
+      );
+      if (availableDailySlots === 0) {
+        return [];
+      }
+
       const results: ScheduledReminderInfo[] = [];
       const notificationsToSchedule: Array<{
         id: number;
@@ -440,7 +454,8 @@ export class NotificationService {
         schedule: { on: { hour: number; minute: number }; repeats: boolean };
       }> = [];
 
-      for (let i = 0; i < config.frequency; i++) {
+      const countToSchedule = Math.min(config.frequency, availableDailySlots);
+      for (let i = 0; i < countToSchedule; i++) {
         const timeStr = this.offsetTime(config.time, i, config.frequency);
         const [hourStr, minStr] = timeStr.split(':');
         const hour = parseInt(hourStr, 10);
@@ -525,32 +540,36 @@ export class NotificationService {
       locale: options?.locale,
     });
 
-    try {
-      localStorage.setItem(
-        ADAPTIVE_SNAPSHOT_CACHE_KEY,
-        JSON.stringify({
-          stage: snapshot.stage,
-          stageBadge: snapshot.stageBadge,
-          headline: snapshot.headline,
-          body: snapshot.body,
-          reassurance: snapshot.reassurance,
-          completedToday: snapshot.completedToday,
-          daysSinceLastPractice: snapshot.daysSinceLastPractice,
-          dueCount: snapshot.dueCount,
-          fragileCount: snapshot.fragileCount,
-          recommendedSessionSize: snapshot.recommendedSessionSize,
-          estimatedMinutes: snapshot.estimatedMinutes,
-          focusReference: snapshot.focusReference,
-          nextReminderAt: snapshot.nextReminderAt ? snapshot.nextReminderAt.toISOString() : null,
-          spacedHorizonDays: snapshot.spacedHorizonDays,
-          scheduleAnchorMs: snapshot.scheduleAnchorMs,
-          deliveryCapability: this.getDeliveryCapability(),
-          updatedAt: nowDate.getTime(),
-        }),
-      );
-    } catch {
-      /* ignore storage errors */
-    }
+    const persistSnapshotCache = () => {
+      try {
+        localStorage.setItem(
+          ADAPTIVE_SNAPSHOT_CACHE_KEY,
+          JSON.stringify({
+            stage: snapshot.stage,
+            stageBadge: snapshot.stageBadge,
+            headline: snapshot.headline,
+            body: snapshot.body,
+            reassurance: snapshot.reassurance,
+            completedToday: snapshot.completedToday,
+            daysSinceLastPractice: snapshot.daysSinceLastPractice,
+            dueCount: snapshot.dueCount,
+            fragileCount: snapshot.fragileCount,
+            recommendedSessionSize: snapshot.recommendedSessionSize,
+            estimatedMinutes: snapshot.estimatedMinutes,
+            focusReference: snapshot.focusReference,
+            nextReminderAt: snapshot.nextReminderAt ? snapshot.nextReminderAt.toISOString() : null,
+            spacedHorizonDays: snapshot.spacedHorizonDays,
+            scheduleAnchorMs: snapshot.scheduleAnchorMs,
+            capacityDiagnostics: snapshot.capacityDiagnostics,
+            deliveryCapability: this.getDeliveryCapability(),
+            updatedAt: nowDate.getTime(),
+          }),
+        );
+      } catch {
+        /* ignore storage errors */
+      }
+    };
+    persistSnapshotCache();
 
     if (isIsolatedDemo()) {
       clearWebTimer();
@@ -576,6 +595,7 @@ export class NotificationService {
       const { LocalNotifications } = await import('@capacitor/local-notifications');
       if (!mergedSettings.enabled) {
         clearDeferredWeeklyReconvergenceTimers();
+        markWeeklySchedulingDisabled(nowDate);
         await this.cancelAllVersyFlowReminderIds(LocalNotifications);
         return snapshot;
       }
@@ -665,59 +685,117 @@ export class NotificationService {
       const survivingNonWeeklyCount = survivingPending.filter(
         (n) => !isWeeklyReminderId(n.id),
       ).length;
-      const reservedForWeeklyBudget =
-        survivingNonWeeklyCount + adaptiveNotifications.length;
-
-      const unmanagedHorizonWeeks = computeDeferredWeeklyHorizonWeeks({
-        perpetualWeeklySlots: Math.max(0, unmanagedWeeklyTotal - unmanagedDeferredSpecs.length),
-        deferredTodaySlots: unmanagedDeferredSpecs.length,
-        reservedNotifications: reservedForWeeklyBudget,
-      });
-      const unmanagedDeferredToSchedule = unmanagedDeferredSpecs.flatMap((spec) =>
-        buildDeferredWeeklyOccurrences({
-          ...spec,
-          day: todayWeekday,
-          nowDate,
-          horizonWeeks: unmanagedHorizonWeeks,
-        }),
-      );
-
-      const coordinatedWeeklyNotifications = hasSavedWeeklyPlan
-        ? buildWeeklyPlanNotifications(
-            weeklyPlan,
-            fallbackBodies,
-            {
-              quietHoursGuard: quietGuard,
-              completedToday: snapshot.completedToday,
-              now: nowDate,
-              reservedNotifications: reservedForWeeklyBudget,
-            },
-          )
-        : unmanagedDeferredToSchedule;
-
       const maxAllowedToSchedule = Math.max(
         0,
         IOS_PENDING_NOTIFICATION_CAP - survivingPending.length,
       );
+
+      const requestedWeeklySlots = hasSavedWeeklyPlan
+        ? countActiveWeeklySlots(weeklyPlan)
+        : unmanagedDeferredSpecs.length;
+      const keptAdaptive =
+        maxAllowedToSchedule >= adaptiveNotifications.length + requestedWeeklySlots
+          ? adaptiveNotifications
+          : adaptiveNotifications.slice(
+              0,
+              Math.max(0, maxAllowedToSchedule - requestedWeeklySlots),
+            );
+      const reservedForWeeklyBudget =
+        survivingNonWeeklyCount + keptAdaptive.length;
+
+      const sortedUnmanagedSpecs = [...unmanagedDeferredSpecs].sort(
+        (a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute),
+      );
+      const unmanagedHorizons = allocateDeferredWeeklyHorizons({
+        perpetualWeeklySlots: Math.max(
+          0,
+          unmanagedWeeklyTotal - sortedUnmanagedSpecs.length,
+        ),
+        deferredTodaySlots: sortedUnmanagedSpecs.length,
+        reservedNotifications: reservedForWeeklyBudget,
+      });
+      const unmanagedDeferredToSchedule = sortedUnmanagedSpecs.flatMap(
+        (spec, idx) =>
+          buildDeferredWeeklyOccurrences({
+            ...spec,
+            day: todayWeekday,
+            nowDate,
+            horizonWeeks: unmanagedHorizons[idx] ?? 0,
+          }),
+      );
+
+      const weeklyPlanned = hasSavedWeeklyPlan
+        ? planWeeklyNotifications(weeklyPlan, fallbackBodies, {
+            quietHoursGuard: quietGuard,
+            completedToday: snapshot.completedToday,
+            now: nowDate,
+            reservedNotifications: reservedForWeeklyBudget,
+          })
+        : null;
+
+      const coordinatedWeeklyNotifications = weeklyPlanned
+        ? weeklyPlanned.notifications
+        : unmanagedDeferredToSchedule;
+
       const allToSchedule = [
-        ...adaptiveNotifications,
+        ...keptAdaptive,
         ...coordinatedWeeklyNotifications,
       ].slice(0, maxAllowedToSchedule);
 
-      if (allToSchedule.length === 0) {
-        return snapshot;
+      const scheduledWeeklySlots = weeklyPlanned
+        ? weeklyPlanned.capacity.scheduledSlots
+        : unmanagedHorizons.filter((w) => w > 0).length;
+      const minDeferredHorizonWeeks = weeklyPlanned
+        ? weeklyPlanned.capacity.minDeferredHorizonWeeks
+        : unmanagedHorizons.length > 0
+          ? Math.min(...unmanagedHorizons)
+          : null;
+
+      let diagStatus: WeeklyPlanCapacityStatus = 'ok';
+      const totalRequested = adaptiveNotifications.length + requestedWeeklySlots;
+      const totalScheduledSlots = keptAdaptive.length + scheduledWeeklySlots;
+      if (totalRequested > 0 && totalScheduledSlots === 0) {
+        diagStatus = 'unscheduled';
+      } else if (
+        scheduledWeeklySlots < requestedWeeklySlots ||
+        keptAdaptive.length < adaptiveNotifications.length
+      ) {
+        diagStatus = 'partial';
+      } else if (
+        minDeferredHorizonWeeks !== null &&
+        minDeferredHorizonWeeks < MIN_HEALTHY_DEFERRED_HORIZON_WEEKS
+      ) {
+        diagStatus = 'horizon-reduced';
       }
+
+      snapshot.capacityDiagnostics = {
+        degraded: diagStatus !== 'ok',
+        status: diagStatus,
+        scheduledAdaptiveCount: keptAdaptive.length,
+        requestedAdaptiveCount: adaptiveNotifications.length,
+        scheduledWeeklySlots,
+        requestedWeeklySlots,
+        minDeferredHorizonWeeks,
+      };
+      persistSnapshotCache();
 
       const granted = await this.checkPermission();
       if (!granted) {
         return snapshot;
       }
 
-      await LocalNotifications.schedule({
-        notifications: allToSchedule,
-      });
+      if (allToSchedule.length > 0) {
+        await LocalNotifications.schedule({
+          notifications: allToSchedule,
+        });
+      }
 
-      if (hasSavedWeeklyPlan) {
+      if (hasSavedWeeklyPlan && weeklyPlanned) {
+        persistWeeklyCapacityState({
+          globallyEnabled: true,
+          capacity: weeklyPlanned.capacity,
+          nowDate,
+        });
         armDeferredWeeklyReconvergence({
           plan: weeklyPlan,
           quietHoursGuard: quietGuard,
@@ -757,17 +835,21 @@ export class NotificationService {
         const granted = await this.ensurePermissions(true);
         if (granted) {
           const { LocalNotifications } = await import('@capacitor/local-notifications');
-          await LocalNotifications.schedule({
-            notifications: [
-              {
-                id: 299,
-                title,
-                body,
-                schedule: { at: new Date(Date.now() + 1500) },
-              },
-            ],
-          });
-          return { deliveredChannel: 'native', title, body, stageBadge: snapshot.stageBadge };
+          const pending = await LocalNotifications.getPending();
+          const nonPreviewCount = pending.notifications.filter((n) => n.id !== 299).length;
+          if (nonPreviewCount < IOS_PENDING_NOTIFICATION_CAP) {
+            await LocalNotifications.schedule({
+              notifications: [
+                {
+                  id: 299,
+                  title,
+                  body,
+                  schedule: { at: new Date(Date.now() + 1500) },
+                },
+              ],
+            });
+            return { deliveredChannel: 'native', title, body, stageBadge: snapshot.stageBadge };
+          }
         }
       } catch {
         /* fall through to in-app */
@@ -798,6 +880,8 @@ export class NotificationService {
    */
   async cancelAll(): Promise<void> {
     clearWebTimer();
+    clearDeferredWeeklyReconvergenceTimers();
+    markWeeklySchedulingDisabled();
     if (isIsolatedDemo()) {
       demoPermissionsGranted = false;
       return;

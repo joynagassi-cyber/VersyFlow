@@ -65,6 +65,16 @@ export interface PlannedLocalNotification {
   focusReference: string | null;
 }
 
+export interface ScheduleCapacityDiagnostics {
+  degraded: boolean;
+  status: 'ok' | 'horizon-reduced' | 'partial' | 'unscheduled';
+  scheduledAdaptiveCount: number;
+  requestedAdaptiveCount: number;
+  scheduledWeeklySlots: number;
+  requestedWeeklySlots: number;
+  minDeferredHorizonWeeks: number | null;
+}
+
 export interface AccompanimentSnapshot {
   stage: AccompanimentStage;
   stageBadge: string;
@@ -83,6 +93,8 @@ export interface AccompanimentSnapshot {
   plannedNotifications: PlannedLocalNotification[];
   /** Deterministic anchor timestamp (ms) used to prevent J+7 drift across resyncs */
   scheduleAnchorMs: number;
+  /** Explicit capacity diagnostics when the 64-notification OS ceiling compresses or omits reminders */
+  capacityDiagnostics?: ScheduleCapacityDiagnostics;
 }
 
 const MS_PER_DAY = 86_400_000;

@@ -281,6 +281,23 @@ export default function NotificationsScreen() {
             <p className="text-base font-semibold text-text-primary">{accompaniment.headline}</p>
             <p className="text-sm leading-relaxed text-text-secondary">{accompaniment.body}</p>
             <p className="text-xs text-text-muted">{copy.notificationsSpacedRuleBody}</p>
+            {accompaniment.capacityDiagnostics?.degraded && (
+              <p
+                role="alert"
+                className="rounded-xl border border-border bg-surface-tint px-3 py-2 text-xs font-medium leading-relaxed text-text-primary"
+              >
+                {accompaniment.capacityDiagnostics.status === 'horizon-reduced'
+                  ? copy.weeklyCapacityHorizonReduced(
+                      accompaniment.capacityDiagnostics.minDeferredHorizonWeeks ?? 1,
+                    )
+                  : copy.adaptiveCapacityWarning(
+                      accompaniment.capacityDiagnostics.scheduledAdaptiveCount +
+                        accompaniment.capacityDiagnostics.scheduledWeeklySlots,
+                      accompaniment.capacityDiagnostics.requestedAdaptiveCount +
+                        accompaniment.capacityDiagnostics.requestedWeeklySlots,
+                    )}
+              </p>
+            )}
 
             <div className="flex flex-wrap gap-2 pt-1">
               {accompaniment.dueCount > 0 && !accompaniment.completedToday && (

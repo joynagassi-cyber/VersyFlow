@@ -34,7 +34,13 @@ import type {
 } from '@/domains/notifications/adaptive-reminder-engine';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { WeeklyReminderPlanner } from '@/components/reminders/WeeklyReminderPlanner';
-import { applyWeeklyPlan, loadWeeklyPlan } from '@/services/weekly-reminder-plan';
+import {
+  applyWeeklyPlan,
+  loadWeeklyPlan,
+  loadWeeklyPlanCapacityState,
+  type WeeklyPlanApplyOutcome,
+  type WeeklyPlanCapacityReport,
+} from '@/services/weekly-reminder-plan';
 import { isNativePlatform } from '@/lib/platform';
 import { isMockMode } from '@/dev/mode';
 
@@ -56,8 +62,13 @@ export default function SettingsRemindersScreen() {
   const [cadence, setCadence] = useState<ReminderCadence>(
     () => loadAdaptiveReminderSettings().cadence ?? 'adaptive',
   );
-  const [pushStatus, setPushStatus] = useState<'idle' | 'scheduled' | 'web' | 'demo' | 'error'>('idle');
+  const [pushStatus, setPushStatus] = useState<
+    'idle' | 'scheduled' | 'degraded' | 'web' | 'demo' | 'error'
+  >('idle');
   const [snapshot, setSnapshot] = useState<AccompanimentSnapshot | null>(null);
+  const [weeklyCapacity, setWeeklyCapacity] = useState<WeeklyPlanCapacityReport | null>(
+    () => loadWeeklyPlanCapacityState()?.capacity ?? null,
+  );
   const [previewToast, setPreviewToast] = useState<{
     channel: 'native' | 'web' | 'in-app';
     title: string;
@@ -79,7 +90,10 @@ export default function SettingsRemindersScreen() {
         locale: lang,
       })
       .then((snap) => {
-        if (!cancelled) setSnapshot(snap);
+        if (!cancelled) {
+          setSnapshot(snap);
+          setWeeklyCapacity(loadWeeklyPlanCapacityState()?.capacity ?? null);
+        }
       })
       .catch(() => {});
     return () => {
@@ -106,8 +120,9 @@ export default function SettingsRemindersScreen() {
         locale: lang,
       });
       const weeklyPlan = loadWeeklyPlan();
+      let weeklyOutcome: WeeklyPlanApplyOutcome | null = null;
       if (weeklyPlan.review.enabled || weeklyPlan.memorization.enabled) {
-        await applyWeeklyPlan(
+        weeklyOutcome = await applyWeeklyPlan(
           weeklyPlan,
           {
             review: t('weeklyReminders.reviewBody', 'Prenez un moment pour réviser les versets que vous apprenez.'),
@@ -119,8 +134,24 @@ export default function SettingsRemindersScreen() {
           },
         );
       }
+      const latestWeeklyCap = loadWeeklyPlanCapacityState()?.capacity ?? null;
+      setWeeklyCapacity(latestWeeklyCap);
       setSnapshot(nextSnap);
-      setPushStatus(isMockMode() ? 'demo' : isNativePlatform() ? 'scheduled' : 'web');
+      const isDegraded =
+        Boolean(nextSnap.capacityDiagnostics?.degraded) ||
+        (weeklyOutcome !== null &&
+          weeklyOutcome !== 'native' &&
+          weeklyOutcome !== 'web' &&
+          weeklyOutcome !== 'demo');
+      setPushStatus(
+        isMockMode()
+          ? 'demo'
+          : isNativePlatform()
+            ? isDegraded
+              ? 'degraded'
+              : 'scheduled'
+            : 'web',
+      );
     } catch {
       setPushStatus('error');
     }
@@ -254,6 +285,23 @@ export default function SettingsRemindersScreen() {
           )}
 
           <p className="text-xs text-text-muted">{copy.adaptiveQuietHoursNote}</p>
+          {reminderEnabled && snapshot?.capacityDiagnostics?.degraded && (
+            <p
+              role="alert"
+              className="rounded-xl border border-border bg-surface-tint px-3 py-2 text-xs font-medium leading-relaxed text-text-primary"
+            >
+              {snapshot.capacityDiagnostics.status === 'horizon-reduced'
+                ? copy.weeklyCapacityHorizonReduced(
+                    snapshot.capacityDiagnostics.minDeferredHorizonWeeks ?? 1,
+                  )
+                : copy.adaptiveCapacityWarning(
+                    snapshot.capacityDiagnostics.scheduledAdaptiveCount +
+                      snapshot.capacityDiagnostics.scheduledWeeklySlots,
+                    snapshot.capacityDiagnostics.requestedAdaptiveCount +
+                      snapshot.capacityDiagnostics.requestedWeeklySlots,
+                  )}
+            </p>
+          )}
           {!isNativePlatform() && (
             <p role="note" className="rounded-xl border border-border bg-surface-tint px-3 py-2 text-xs leading-relaxed text-text-secondary">
               {copy.adaptiveWebLimitationNote}
@@ -418,6 +466,27 @@ export default function SettingsRemindersScreen() {
       {pushStatus === 'scheduled' && (
         <p role="status" className="weekly-planner-hint">
           {t('weeklyReminders.native', 'Planning enregistré et transmis à l’appareil.')}
+        </p>
+      )}
+      {pushStatus === 'degraded' && (
+        <p role="alert" className="weekly-planner-hint">
+          {weeklyCapacity?.status === 'unscheduled'
+            ? copy.weeklyCapacityUnscheduled(weeklyCapacity.requestedSlots)
+            : weeklyCapacity?.status === 'partial'
+              ? copy.weeklyCapacityPartial(
+                  weeklyCapacity.scheduledSlots,
+                  weeklyCapacity.requestedSlots,
+                )
+              : weeklyCapacity?.status === 'horizon-reduced'
+                ? copy.weeklyCapacityHorizonReduced(
+                    weeklyCapacity.minDeferredHorizonWeeks ?? 1,
+                  )
+                : copy.adaptiveCapacityWarning(
+                    (snapshot?.capacityDiagnostics?.scheduledAdaptiveCount ?? 0) +
+                      (snapshot?.capacityDiagnostics?.scheduledWeeklySlots ?? 0),
+                    (snapshot?.capacityDiagnostics?.requestedAdaptiveCount ?? 0) +
+                      (snapshot?.capacityDiagnostics?.requestedWeeklySlots ?? 0),
+                  )}
         </p>
       )}
       {pushStatus === 'web' && (

@@ -9,6 +9,7 @@ export interface WeeklyReminder { enabled: boolean; time: string; days: Reminder
 export type WeeklyReminderPlan = Record<WeeklyReminderKind, WeeklyReminder>;
 export const WEEKLY_PLAN_KEY = 'versyflow:weekly-reminder-plan';
 export const WEEKLY_BODIES_CACHE_KEY = 'versyflow:weekly-reminder-bodies';
+export const WEEKLY_CAPACITY_STATE_KEY = 'versyflow:weekly-reminder-capacity';
 export const ADAPTIVE_REMINDER_SETTINGS_KEY = 'versyflow:adaptive-reminder-settings';
 export const ADAPTIVE_SNAPSHOT_CACHE_KEY = 'versyflow:adaptive-reminder-snapshot';
 
@@ -205,29 +206,178 @@ export const ADAPTIVE_NOTIFICATION_RESERVE = 6;
 export const WEEKLY_PENDING_NOTIFICATION_BUDGET =
   IOS_PENDING_NOTIFICATION_CAP - ADAPTIVE_NOTIFICATION_RESERVE; // 58
 export const MIN_DEFERRED_WEEKLY_HORIZON_WEEKS = 23;
+export const MIN_HEALTHY_DEFERRED_HORIZON_WEEKS = 20;
 export const MAX_DEFERRED_WEEKLY_HORIZON_WEEKS = 52;
 export const DEFERRED_WEEKLY_HORIZON_WEEKS = MAX_DEFERRED_WEEKLY_HORIZON_WEEKS;
+
+export type WeeklyPlanCapacityStatus =
+  | 'ok'
+  | 'horizon-reduced'
+  | 'partial'
+  | 'unscheduled';
+
+export type WeeklyPlanApplyOutcome =
+  | 'native'
+  | 'native-partial'
+  | 'native-unscheduled'
+  | 'native-horizon-reduced'
+  | 'web'
+  | 'demo';
+
+export interface WeeklyPlanCapacityReport {
+  status: WeeklyPlanCapacityStatus;
+  degraded: boolean;
+  requestedSlots: number;
+  scheduledSlots: number;
+  omittedSlots: number;
+  deferredSlots: number;
+  scheduledDeferredSlots: number;
+  minDeferredHorizonWeeks: number | null;
+  maxDeferredHorizonWeeks: number | null;
+  availableCapacity: number;
+  reservedNotifications: number;
+}
+
+export interface StoredWeeklyCapacityState {
+  globallyEnabled: boolean;
+  capacity: WeeklyPlanCapacityReport;
+  updatedAt: number;
+}
+
+export function countActiveWeeklySlots(plan: WeeklyReminderPlan): number {
+  const normalized = normalizeWeeklyPlan(plan);
+  return (
+    (normalized.review.enabled ? normalized.review.days.length : 0) +
+    (normalized.memorization.enabled ? normalized.memorization.days.length : 0)
+  );
+}
+
+/**
+ * Distribute the remaining pending-notification budget across `deferredTodaySlots`
+ * deferred weekly slots without ever exceeding `IOS_PENDING_NOTIFICATION_CAP`
+ * and without dropping all slots to `0` when `0 < remaining < deferredTodaySlots`.
+ */
+export function allocateDeferredWeeklyHorizons(params: {
+  perpetualWeeklySlots: number;
+  deferredTodaySlots: number;
+  reservedNotifications?: number;
+}): number[] {
+  const deferredCount = Math.max(0, Math.floor(params.deferredTodaySlots));
+  if (deferredCount === 0) {
+    return [];
+  }
+  const perpetual = Math.max(0, Math.floor(params.perpetualWeeklySlots));
+  const reserved = Math.max(
+    0,
+    Math.floor(params.reservedNotifications ?? ADAPTIVE_NOTIFICATION_RESERVE),
+  );
+  const remainingForDeferred = Math.max(
+    0,
+    IOS_PENDING_NOTIFICATION_CAP - reserved - perpetual,
+  );
+  if (remainingForDeferred === 0) {
+    return Array.from({ length: deferredCount }, () => 0);
+  }
+  const base = Math.floor(remainingForDeferred / deferredCount);
+  const extra = remainingForDeferred % deferredCount;
+  return Array.from({ length: deferredCount }, (_, index) =>
+    Math.min(
+      MAX_DEFERRED_WEEKLY_HORIZON_WEEKS,
+      base + (index < extra ? 1 : 0),
+    ),
+  );
+}
 
 export function computeDeferredWeeklyHorizonWeeks(params: {
   perpetualWeeklySlots: number;
   deferredTodaySlots: number;
   reservedNotifications?: number;
+  slotIndex?: number;
 }): number {
-  const deferred = Math.max(1, params.deferredTodaySlots);
-  const perpetual = Math.max(0, params.perpetualWeeklySlots);
-  const reserved = Math.max(
-    0,
-    params.reservedNotifications ?? ADAPTIVE_NOTIFICATION_RESERVE,
-  );
-  const remainingForDeferred =
-    IOS_PENDING_NOTIFICATION_CAP - reserved - perpetual;
-  if (remainingForDeferred <= 0) {
-    return 0;
+  const horizons = allocateDeferredWeeklyHorizons({
+    perpetualWeeklySlots: params.perpetualWeeklySlots,
+    deferredTodaySlots: Math.max(1, params.deferredTodaySlots),
+    reservedNotifications: params.reservedNotifications,
+  });
+  const index = Math.max(0, Math.floor(params.slotIndex ?? 0));
+  return horizons[index] ?? 0;
+}
+
+export function loadWeeklyPlanCapacityState(): StoredWeeklyCapacityState | null {
+  try {
+    const raw = localStorage.getItem(WEEKLY_CAPACITY_STATE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredWeeklyCapacityState> | null;
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      typeof parsed.globallyEnabled !== 'boolean' ||
+      !parsed.capacity ||
+      typeof parsed.capacity !== 'object'
+    ) {
+      return null;
+    }
+    return parsed as StoredWeeklyCapacityState;
+  } catch {
+    return null;
   }
-  return Math.min(
-    MAX_DEFERRED_WEEKLY_HORIZON_WEEKS,
-    Math.floor(remainingForDeferred / deferred),
-  );
+}
+
+export function persistWeeklyCapacityState(params: {
+  globallyEnabled: boolean;
+  capacity: WeeklyPlanCapacityReport;
+  nowDate?: Date;
+}): void {
+  try {
+    const payload: StoredWeeklyCapacityState = {
+      globallyEnabled: params.globallyEnabled,
+      capacity: params.capacity,
+      updatedAt: (params.nowDate ?? new Date()).getTime(),
+    };
+    localStorage.setItem(WEEKLY_CAPACITY_STATE_KEY, JSON.stringify(payload));
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+export function markWeeklySchedulingDisabled(nowDate?: Date): void {
+  const existing = loadWeeklyPlanCapacityState();
+  persistWeeklyCapacityState({
+    globallyEnabled: false,
+    capacity: existing?.capacity ?? {
+      status: 'ok',
+      degraded: false,
+      requestedSlots: 0,
+      scheduledSlots: 0,
+      omittedSlots: 0,
+      deferredSlots: 0,
+      scheduledDeferredSlots: 0,
+      minDeferredHorizonWeeks: null,
+      maxDeferredHorizonWeeks: null,
+      availableCapacity: IOS_PENDING_NOTIFICATION_CAP,
+      reservedNotifications: 0,
+    },
+    nowDate,
+  });
+}
+
+function readStoredWeeklyGlobalConsent(): boolean | null {
+  const cap = loadWeeklyPlanCapacityState();
+  if (cap && typeof cap.globallyEnabled === 'boolean') {
+    return cap.globallyEnabled;
+  }
+  try {
+    const raw = localStorage.getItem('versyflow:appearance:settings');
+    if (raw) {
+      const parsed = JSON.parse(raw) as { reminderEnabled?: unknown };
+      if (typeof parsed.reminderEnabled === 'boolean') {
+        return parsed.reminderEnabled;
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return null;
 }
 
 export function deferredWeeklyHorizonId(
@@ -266,6 +416,7 @@ export function clearDeferredWeeklyReconvergenceTimers(): void {
  */
 export async function cancelWeeklyPlanNotifications(): Promise<void> {
   clearDeferredWeeklyReconvergenceTimers();
+  markWeeklySchedulingDisabled();
   const isolation = isolationState();
   if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive) || isMockMode()) {
     return;
@@ -356,6 +507,234 @@ export interface WeeklyPlanNotification {
     | { at: Date };
 }
 
+export interface PlannedWeeklyNotificationsResult {
+  notifications: WeeklyPlanNotification[];
+  capacity: WeeklyPlanCapacityReport;
+}
+
+interface InternalWeeklySlotCandidate {
+  canonicalIndex: number;
+  kind: WeeklyReminderKind;
+  kindIndex: 0 | 1;
+  day: ReminderDay;
+  primaryId: number;
+  hour: number;
+  minute: number;
+  isDeferredToday: boolean;
+  nextFireMs: number;
+}
+
+function listExpectedWeeklyPrimaryIds(normalized: WeeklyReminderPlan): number[] {
+  const ids: number[] = [];
+  (['review', 'memorization'] as const).forEach((kind, kindIndex) => {
+    const item = normalized[kind];
+    if (!item.enabled) return;
+    for (const day of item.days) {
+      ids.push(100 + kindIndex * 10 + day);
+    }
+  });
+  return ids;
+}
+
+export function planWeeklyNotifications(
+  normalized: WeeklyReminderPlan,
+  bodies: Record<WeeklyReminderKind, string>,
+  options?: {
+    quietHoursGuard?: boolean;
+    completedToday?: boolean;
+    now?: Date | number;
+    /** Exact count of non-weekly notifications (adaptive + surviving foreign pending) sharing the 64-item OS budget. */
+    reservedNotifications?: number;
+  },
+): PlannedWeeklyNotificationsResult {
+  const nowDate =
+    options?.now instanceof Date
+      ? new Date(options.now.getTime())
+      : typeof options?.now === 'number'
+        ? new Date(options.now)
+        : new Date();
+  const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
+  const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
+  const reservedNotifications = Math.max(
+    0,
+    Math.floor(options?.reservedNotifications ?? ADAPTIVE_NOTIFICATION_RESERVE),
+  );
+  const availableCapacity = Math.max(
+    0,
+    IOS_PENDING_NOTIFICATION_CAP - reservedNotifications,
+  );
+  // JS getDay(): 0=Sun..6=Sat -> Capacitor Weekday: 1=Sun..7=Sat
+  const todayWeekday = (nowDate.getDay() + 1) as ReminderDay;
+
+  const candidates: InternalWeeklySlotCandidate[] = [];
+  let canonicalIndex = 0;
+
+  (['review', 'memorization'] as const).forEach((kind, kindIndex) => {
+    const item = normalized[kind];
+    if (!item.enabled) return;
+    const [rawHour, rawMinute] = item.time.split(':').map(Number);
+    const { hour, minute } = clampWeeklyReminderTime(rawHour, rawMinute, quietGuard);
+
+    for (const day of item.days) {
+      const primaryId = 100 + kindIndex * 10 + day;
+      const todaySlotEnd = new Date(nowDate);
+      todaySlotEnd.setHours(hour, minute, 59, 999);
+      const slotStillAheadToday = nowDate.getTime() <= todaySlotEnd.getTime();
+      const isDeferredToday =
+        completedToday && day === todayWeekday && slotStillAheadToday;
+
+      const nextFire = new Date(nowDate);
+      if (day === todayWeekday) {
+        if (!completedToday && slotStillAheadToday) {
+          nextFire.setHours(hour, minute, 0, 0);
+        } else {
+          nextFire.setDate(nextFire.getDate() + 7);
+          nextFire.setHours(hour, minute, 0, 0);
+        }
+      } else {
+        const daysAhead = (day - todayWeekday + 7) % 7;
+        nextFire.setDate(nextFire.getDate() + daysAhead);
+        nextFire.setHours(hour, minute, 0, 0);
+      }
+
+      candidates.push({
+        canonicalIndex: canonicalIndex++,
+        kind,
+        kindIndex: kindIndex as 0 | 1,
+        day,
+        primaryId,
+        hour,
+        minute,
+        isDeferredToday,
+        nextFireMs: nextFire.getTime(),
+      });
+    }
+  });
+
+  const requestedSlots = candidates.length;
+  const deferredSlots = candidates.filter((c) => c.isDeferredToday).length;
+
+  if (requestedSlots === 0) {
+    return {
+      notifications: [],
+      capacity: {
+        status: 'ok',
+        degraded: false,
+        requestedSlots: 0,
+        scheduledSlots: 0,
+        omittedSlots: 0,
+        deferredSlots: 0,
+        scheduledDeferredSlots: 0,
+        minDeferredHorizonWeeks: null,
+        maxDeferredHorizonWeeks: null,
+        availableCapacity,
+        reservedNotifications,
+      },
+    };
+  }
+
+  const scheduledSlots = Math.min(requestedSlots, availableCapacity);
+  const omittedSlots = requestedSlots - scheduledSlots;
+
+  const prioritized = [...candidates].sort(
+    (a, b) => a.nextFireMs - b.nextFireMs || a.canonicalIndex - b.canonicalIndex,
+  );
+  const selectedIds = new Set(
+    prioritized.slice(0, scheduledSlots).map((c) => c.primaryId),
+  );
+
+  const selectedPerpetualCount = candidates.filter(
+    (c) => selectedIds.has(c.primaryId) && !c.isDeferredToday,
+  ).length;
+  const selectedDeferredPrioritized = prioritized.filter(
+    (c) => selectedIds.has(c.primaryId) && c.isDeferredToday,
+  );
+
+  const allocatedHorizons = allocateDeferredWeeklyHorizons({
+    perpetualWeeklySlots: selectedPerpetualCount,
+    deferredTodaySlots: selectedDeferredPrioritized.length,
+    reservedNotifications,
+  });
+
+  const deferredWeeksByPrimaryId = new Map<number, number>();
+  selectedDeferredPrioritized.forEach((slot, idx) => {
+    deferredWeeksByPrimaryId.set(slot.primaryId, allocatedHorizons[idx] ?? 0);
+  });
+
+  const notifications = candidates.flatMap<WeeklyPlanNotification>((slot) => {
+    if (!selectedIds.has(slot.primaryId)) {
+      return [];
+    }
+    if (slot.isDeferredToday) {
+      const weeks = deferredWeeksByPrimaryId.get(slot.primaryId) ?? 0;
+      return buildDeferredWeeklyOccurrences({
+        primaryId: slot.primaryId,
+        kindIndex: slot.kindIndex,
+        day: slot.day,
+        hour: slot.hour,
+        minute: slot.minute,
+        body: bodies[slot.kind],
+        nowDate,
+        horizonWeeks: weeks,
+      });
+    }
+    return [
+      {
+        id: slot.primaryId,
+        title: 'VersyFlow',
+        body: bodies[slot.kind],
+        schedule: {
+          on: {
+            weekday: slot.day as Weekday,
+            hour: slot.hour,
+            minute: slot.minute,
+          },
+          repeats: true as const,
+        },
+      },
+    ];
+  });
+
+  const allDeferredHorizons = candidates
+    .filter((c) => c.isDeferredToday)
+    .map((c) => deferredWeeksByPrimaryId.get(c.primaryId) ?? 0);
+  const scheduledDeferredSlots = allDeferredHorizons.filter((w) => w > 0).length;
+  const minDeferredHorizonWeeks =
+    allDeferredHorizons.length > 0 ? Math.min(...allDeferredHorizons) : null;
+  const maxDeferredHorizonWeeks =
+    allDeferredHorizons.length > 0 ? Math.max(...allDeferredHorizons) : null;
+
+  let status: WeeklyPlanCapacityStatus = 'ok';
+  if (scheduledSlots === 0) {
+    status = 'unscheduled';
+  } else if (omittedSlots > 0) {
+    status = 'partial';
+  } else if (
+    deferredSlots > 0 &&
+    minDeferredHorizonWeeks !== null &&
+    minDeferredHorizonWeeks < MIN_HEALTHY_DEFERRED_HORIZON_WEEKS
+  ) {
+    status = 'horizon-reduced';
+  }
+
+  return {
+    notifications: notifications.slice(0, availableCapacity),
+    capacity: {
+      status,
+      degraded: status !== 'ok',
+      requestedSlots,
+      scheduledSlots,
+      omittedSlots,
+      deferredSlots,
+      scheduledDeferredSlots,
+      minDeferredHorizonWeeks,
+      maxDeferredHorizonWeeks,
+      availableCapacity,
+      reservedNotifications,
+    },
+  };
+}
+
 export function buildWeeklyPlanNotifications(
   normalized: WeeklyReminderPlan,
   bodies: Record<WeeklyReminderKind, string>,
@@ -367,136 +746,99 @@ export function buildWeeklyPlanNotifications(
     reservedNotifications?: number;
   },
 ): WeeklyPlanNotification[] {
-  const nowDate =
-    options?.now instanceof Date
-      ? new Date(options.now.getTime())
-      : typeof options?.now === 'number'
-        ? new Date(options.now)
-        : new Date();
-  const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
-  const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
-  // JS getDay(): 0=Sun..6=Sat -> Capacitor Weekday: 1=Sun..7=Sat
-  const todayWeekday = (nowDate.getDay() + 1) as ReminderDay;
-
-  let perpetualWeeklySlots = 0;
-  let deferredTodaySlots = 0;
-  for (const kind of ['review', 'memorization'] as const) {
-    const item = normalized[kind];
-    if (!item.enabled) continue;
-    const [rawHour, rawMinute] = item.time.split(':').map(Number);
-    const { hour, minute } = clampWeeklyReminderTime(rawHour, rawMinute, quietGuard);
-    for (const day of item.days) {
-      const todaySlotEnd = new Date(nowDate);
-      todaySlotEnd.setHours(hour, minute, 59, 999);
-      if (completedToday && day === todayWeekday && nowDate.getTime() <= todaySlotEnd.getTime()) {
-        deferredTodaySlots += 1;
-      } else {
-        perpetualWeeklySlots += 1;
-      }
-    }
-  }
-
-  const horizonWeeks = computeDeferredWeeklyHorizonWeeks({
-    perpetualWeeklySlots,
-    deferredTodaySlots,
-    reservedNotifications: options?.reservedNotifications,
-  });
-
-  return (['review', 'memorization'] as const).flatMap<WeeklyPlanNotification>((kind, kindIndex) => {
-    const item = normalized[kind];
-    if (!item.enabled) return [];
-    const [rawHour, rawMinute] = item.time.split(':').map(Number);
-    const { hour, minute } = clampWeeklyReminderTime(rawHour, rawMinute, quietGuard);
-
-    return item.days.flatMap<WeeklyPlanNotification>((day) => {
-      const id = 100 + kindIndex * 10 + day;
-      if (completedToday && day === todayWeekday) {
-        const todaySlotEnd = new Date(nowDate);
-        todaySlotEnd.setHours(hour, minute, 59, 999);
-        // Only defer when today's scheduled minute has not yet fully elapsed;
-        // once `now > HH:MM:59.999`, `{ on: { weekday, hour, minute }, repeats: true }`
-        // naturally targets next week (`J+7`) and repeats perpetually without firing today.
-        if (nowDate.getTime() <= todaySlotEnd.getTime()) {
-          return buildDeferredWeeklyOccurrences({
-            primaryId: id,
-            kindIndex: kindIndex as 0 | 1,
-            day,
-            hour,
-            minute,
-            body: bodies[kind],
-            nowDate,
-            horizonWeeks,
-          });
-        }
-      }
-      return [
-        {
-          id,
-          title: 'VersyFlow',
-          body: bodies[kind],
-          schedule: { on: { weekday: day as Weekday, hour, minute }, repeats: true as const },
-        },
-      ];
-    });
-  });
+  return planWeeklyNotifications(normalized, bodies, options).notifications;
 }
 
 /**
  * Reconverge any deferred one-shot weekly occurrences back to permanent
  * `{ on: { weekday, hour, minute }, repeats: true }` once today's scheduled
- * minute has elapsed (`now > HH:MM:59.999`).
+ * minute has elapsed (`now > HH:MM:59.999`), AND recover any omitted/unscheduled
+ * weekly slots whenever pending-notification capacity opens up.
  */
 export async function reconvergeDeferredWeeklyReminders(
   nowOverride?: Date,
-): Promise<void> {
+): Promise<WeeklyPlanCapacityReport | null> {
   const isolation = isolationState();
   if (!isNativePlatform() || (isolation?.installed && isolation.scopeActive) || isMockMode()) {
-    return;
+    return null;
   }
   try {
+    if (readStoredWeeklyGlobalConsent() === false) {
+      return null;
+    }
+    const plan = loadWeeklyPlan();
+    const expectedPrimaryIds = listExpectedWeeklyPrimaryIds(plan);
+    if (expectedPrimaryIds.length === 0) {
+      return null;
+    }
+
     const { LocalNotifications } = await import('@capacitor/local-notifications');
     const pending = await LocalNotifications.getPending();
-    const hasDeferred = pending.notifications.some(
+    const ours = pending.notifications.filter((n) => isWeeklyReminderId(n.id));
+    const hasDeferredInPending = ours.some(
       (n) =>
         isDeferredWeeklyHorizonId(n.id) ||
         (((n.id >= 101 && n.id <= 107) || (n.id >= 111 && n.id <= 117)) &&
           Boolean(n.schedule?.at)),
     );
-    if (!hasDeferred) {
-      return;
+    const allPrimaryPerpetualPresent = expectedPrimaryIds.every((id) =>
+      ours.some((n) => n.id === id && Boolean(n.schedule?.on) && !n.schedule?.at),
+    );
+    const storedCapacityState = loadWeeklyPlanCapacityState();
+    const needsCapacityRecovery =
+      storedCapacityState?.globallyEnabled === true &&
+      storedCapacityState.capacity.degraded &&
+      !allPrimaryPerpetualPresent;
+
+    if (!hasDeferredInPending && !needsCapacityRecovery) {
+      return null;
     }
+
     const nowDate = nowOverride ?? new Date();
-    const plan = loadWeeklyPlan();
-    if (!plan.review.enabled && !plan.memorization.enabled) {
-      return;
-    }
     const bodies = loadWeeklyPlanBodies();
     const quietGuard = readStoredQuietHoursGuard();
     const completedToday = readStoredCompletedToday(nowDate);
-    const ours = pending.notifications.filter((n) => isWeeklyReminderId(n.id));
     const survivingNonWeeklyCount = pending.notifications.length - ours.length;
-    if (ours.length > 0) {
-      await LocalNotifications.cancel({
-        notifications: ours.map(({ id }) => ({ id })),
-      });
-    }
-    const notifications = buildWeeklyPlanNotifications(plan, bodies, {
+    const hardBudget = Math.max(
+      0,
+      IOS_PENDING_NOTIFICATION_CAP - survivingNonWeeklyCount,
+    );
+
+    const planned = planWeeklyNotifications(plan, bodies, {
       quietHoursGuard: quietGuard,
       completedToday,
       now: nowDate,
       reservedNotifications: survivingNonWeeklyCount,
     });
-    if (notifications.length > 0) {
-      await LocalNotifications.schedule({ notifications });
+    const notificationsToSchedule = planned.notifications.slice(0, hardBudget);
+
+    if (ours.length > 0 || notificationsToSchedule.length > 0) {
+      if (ours.length > 0) {
+        await LocalNotifications.cancel({
+          notifications: ours.map(({ id }) => ({ id })),
+        });
+      }
+      if (notificationsToSchedule.length > 0) {
+        await LocalNotifications.schedule({
+          notifications: notificationsToSchedule,
+        });
+      }
     }
+
+    persistWeeklyCapacityState({
+      globallyEnabled: true,
+      capacity: planned.capacity,
+      nowDate,
+    });
     armDeferredWeeklyReconvergence({
       plan,
       quietHoursGuard: quietGuard,
       completedToday,
       nowDate,
     });
+    return planned.capacity;
   } catch {
-    /* ignore native plugin errors */
+    return null;
   }
 }
 
@@ -572,7 +914,7 @@ export async function applyWeeklyPlan(
   plan: WeeklyReminderPlan,
   bodies: Record<WeeklyReminderKind, string>,
   options?: ApplyWeeklyPlanOptions,
-): Promise<'native' | 'web' | 'demo'> {
+): Promise<WeeklyPlanApplyOutcome> {
   const normalized = normalizeWeeklyPlan(plan);
   const savePlanAndBodies = () => {
     localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(normalized));
@@ -625,18 +967,31 @@ export async function applyWeeklyPlan(
   });
   if (!globallyEnabled) {
     clearDeferredWeeklyReconvergenceTimers();
+    markWeeklySchedulingDisabled(nowDate);
     savePlanAndBodies();
     return 'native';
   }
   const quietGuard = options?.quietHoursGuard ?? readStoredQuietHoursGuard();
   const completedToday = options?.completedToday ?? readStoredCompletedToday(nowDate);
-  const notifications = buildWeeklyPlanNotifications(normalized, bodies, {
+  const planned = planWeeklyNotifications(normalized, bodies, {
     quietHoursGuard: quietGuard,
     completedToday,
     now: nowDate,
     reservedNotifications: survivingNonWeeklyCount,
   });
-  if (notifications.length) await LocalNotifications.schedule({ notifications });
+  const hardBudget = Math.max(
+    0,
+    IOS_PENDING_NOTIFICATION_CAP - survivingNonWeeklyCount,
+  );
+  const notificationsToSchedule = planned.notifications.slice(0, hardBudget);
+  if (notificationsToSchedule.length > 0) {
+    await LocalNotifications.schedule({ notifications: notificationsToSchedule });
+  }
+  persistWeeklyCapacityState({
+    globallyEnabled: true,
+    capacity: planned.capacity,
+    nowDate,
+  });
   savePlanAndBodies();
   armDeferredWeeklyReconvergence({
     plan: normalized,
@@ -644,5 +999,8 @@ export async function applyWeeklyPlan(
     completedToday,
     nowDate,
   });
+  if (planned.capacity.status === 'partial') return 'native-partial';
+  if (planned.capacity.status === 'unscheduled') return 'native-unscheduled';
+  if (planned.capacity.status === 'horizon-reduced') return 'native-horizon-reduced';
   return 'native';
 }

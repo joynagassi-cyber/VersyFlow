@@ -1,13 +1,17 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   ADAPTIVE_SNAPSHOT_CACHE_KEY,
+  allocateDeferredWeeklyHorizons,
   applyWeeklyPlan,
   buildWeeklyPlanNotifications,
   clearDeferredWeeklyReconvergenceTimers,
+  computeDeferredWeeklyHorizonWeeks,
   DEFAULT_WEEKLY_PLAN,
   IOS_PENDING_NOTIFICATION_CAP,
+  loadWeeklyPlanCapacityState,
   normalizeWeeklyPlan,
   readStoredCompletedToday,
+  reconvergeDeferredWeeklyReminders,
   type ReminderDay,
   WEEKLY_PLAN_KEY,
 } from '@/services/weekly-reminder-plan';
@@ -599,5 +603,340 @@ describe('planning hebdomadaire', () => {
     expect(pendingQueue.find((n) => n.id === 112)?.schedule?.on).toBeUndefined();
     expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at?.getDate()).toBe(7);
     expect(pendingQueue.length).toBeLessThanOrEqual(IOS_PENDING_NOTIFICATION_CAP);
+  });
+
+  it('avec 63 notifications non hebdomadaires en attente et 2 créneaux récurrents, plafonne à 64 (jamais 65), signale une programmation partielle et reprend le créneau omis dès qu’une place se libère', async () => {
+    mocks.native = true;
+    const mondayMorning = new Date(2026, 10, 30, 8, 0, 0); // Lundi 30 nov. 2026 08:00
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+    let pendingQueue: SimNotif[] = Array.from({ length: 63 }, (_, i) => ({
+      id: 2000 + i,
+      title: 'Foreign',
+      body: `foreign-${i}`,
+    }));
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      pendingQueue = [
+        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    const twoRecurringSlotsPlan = {
+      review: { enabled: true, time: '09:30', days: [2, 7] as (2 | 7)[] },
+      memorization: { enabled: false, time: '19:00', days: [] },
+    };
+
+    const outcome = await applyWeeklyPlan(twoRecurringSlotsPlan, bodies, {
+      globalEnabled: true,
+      completedToday: false,
+      now: mondayMorning,
+    });
+
+    // Pas de succès silencieux ni de dépassement à 65 : 1 seul créneau (le plus proche : lundi 102) est programmé -> 64 au total
+    expect(outcome).toBe('native-partial');
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 107)).toBeUndefined();
+    expect(loadWeeklyPlanCapacityState()?.capacity).toMatchObject({
+      status: 'partial',
+      degraded: true,
+      requestedSlots: 2,
+      scheduledSlots: 1,
+      omittedSlots: 1,
+    });
+
+    // Une reconvergence déclenchée tant que les 63 notifications étrangères sont là maintient strictement <= 64
+    await reconvergeDeferredWeeklyReminders(mondayMorning);
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+
+    // Dès qu’une notification étrangère se libère (62 restantes), la reconvergence reprend automatiquement le 2e créneau (107)
+    pendingQueue = pendingQueue.filter((n) => n.id !== 2000);
+    const recovered = await reconvergeDeferredWeeklyReminders(mondayMorning);
+    expect(recovered?.status).toBe('ok');
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.repeats).toBe(true);
+    expect(pendingQueue.find((n) => n.id === 107)?.schedule).toEqual({
+      on: { weekday: 7, hour: 9, minute: 30 },
+      repeats: true,
+    });
+
+    // Et avec 64 notifications étrangères (0 place libre), aucun ajout au-delà de 64 et statut explicite `native-unscheduled`
+    pendingQueue = Array.from({ length: 64 }, (_, i) => ({
+      id: 3000 + i,
+      title: 'ForeignFull',
+      body: `full-${i}`,
+    }));
+    const fullOutcome = await applyWeeklyPlan(twoRecurringSlotsPlan, bodies, {
+      globalEnabled: true,
+      completedToday: false,
+      now: mondayMorning,
+    });
+    expect(fullOutcome).toBe('native-unscheduled');
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(loadWeeklyPlanCapacityState()?.capacity).toMatchObject({
+      status: 'unscheduled',
+      degraded: true,
+      requestedSlots: 2,
+      scheduledSlots: 0,
+      omittedSlots: 2,
+    });
+  });
+
+  it('après une pratique avec 2 créneaux du lundi et 63 notifications réservées, utilise la place disponible (1 rappel au lieu de 0), signale la dégradation et assure la reprise complète à la reconvergence', async () => {
+    vi.useFakeTimers();
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0); // Lundi 30 nov. 2026 08:15
+    vi.setSystemTime(practiceAt);
+    mocks.native = true;
+
+    // 1. Calcul d’horizon unitaire : 1 place restante pour 2 créneaux reportés donne [1, 0] (et non [0, 0] !)
+    expect(
+      allocateDeferredWeeklyHorizons({
+        perpetualWeeklySlots: 0,
+        deferredTodaySlots: 2,
+        reservedNotifications: 63,
+      }),
+    ).toEqual([1, 0]);
+    expect(
+      computeDeferredWeeklyHorizonWeeks({
+        perpetualWeeklySlots: 0,
+        deferredTodaySlots: 2,
+        reservedNotifications: 63,
+      }),
+    ).toBe(1);
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+    let pendingQueue: SimNotif[] = Array.from({ length: 63 }, (_, i) => ({
+      id: 4000 + i,
+      title: 'Foreign',
+      body: `foreign-${i}`,
+    }));
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      pendingQueue = [
+        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    const twoMondaySlotsPlan = {
+      review: { enabled: true, time: '09:30', days: [2] as 2[] },
+      memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
+    };
+
+    // 2. À 08:15 après pratique : la 64e place disponible est utilisée pour le créneau prioritaire `102` (lundi suivant 09:30),
+    //    et le statut retourné est explicitement `native-partial` (aucun succès silencieux)
+    const outcome = await applyWeeklyPlan(twoMondaySlotsPlan, bodies, {
+      globalEnabled: true,
+      quietHoursGuard: true,
+      completedToday: true,
+      now: practiceAt,
+    });
+    expect(outcome).toBe('native-partial');
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.at?.getDate()).toBe(7);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.at?.getHours()).toBe(9);
+    expect(pendingQueue.find((n) => n.id === 112)).toBeUndefined();
+
+    // 3. À 10:00 (entre 09:30 et 20:00) avec toujours 63 notifications étrangères :
+    //    `102` reconverge en `repeats: true`, `112` reste absent (pas d’alarme à 20:00 le jour pratiqué, total = 64),
+    //    et le minuteur de reprise pour 20:01 reste armé malgré l’absence de notification `{ at }` dans la file !
+    await vi.advanceTimersByTimeAsync(105 * 60_000); // -> 10:00
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 112)).toBeUndefined();
+
+    // 4. Une notification étrangère expire dans l’après-midi (62 restantes) ; à 20:01 (après le créneau de 20:00),
+    //    la reconvergence reprend automatiquement `112` en `repeats: true` même sans notification `{ at }` préalable !
+    pendingQueue = pendingQueue.filter((n) => n.id !== 4000);
+    await vi.advanceTimersByTimeAsync(10 * 3_600_000 + 15 * 60_000); // -> 20:15
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule).toEqual({
+      on: { weekday: 2, hour: 9, minute: 30 },
+      repeats: true,
+    });
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule).toEqual({
+      on: { weekday: 2, hour: 20, minute: 0 },
+      repeats: true,
+    });
+    expect(loadWeeklyPlanCapacityState()?.capacity.status).toBe('ok');
+
+    // 5. Et avec 62 notifications étrangères dès 08:15 (2 places libres pour 2 créneaux reportés),
+    //    les 2 créneaux obtiennent chacun 1 semaine (`native-horizon-reduced`) sans dépasser 64
+    vi.setSystemTime(practiceAt);
+    pendingQueue = Array.from({ length: 62 }, (_, i) => ({
+      id: 5000 + i,
+      title: 'Foreign62',
+      body: `f-${i}`,
+    }));
+    const reducedOutcome = await applyWeeklyPlan(twoMondaySlotsPlan, bodies, {
+      globalEnabled: true,
+      quietHoursGuard: true,
+      completedToday: true,
+      now: practiceAt,
+    });
+    expect(reducedOutcome).toBe('native-horizon-reduced');
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.at?.getDate()).toBe(7);
+    expect(pendingQueue.find((n) => n.id === 112)?.schedule?.at?.getDate()).toBe(7);
+  });
+
+  it('NotificationService (syncIntelligentSchedule, scheduleDailyReminders, sendGentleTestNotification) respecte aussi <= 64 avec 63/64 notifications réservées et publie capacityDiagnostics', async () => {
+    vi.useFakeTimers();
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0); // Lundi 30 nov. 2026 08:15
+    vi.setSystemTime(practiceAt);
+    mocks.native = true;
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+    let pendingQueue: SimNotif[] = Array.from({ length: 63 }, (_, i) => ({
+      id: 6000 + i,
+      title: 'Foreign',
+      body: `f-${i}`,
+    }));
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      pendingQueue = [
+        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    const { getMemorizationService } = await import('@/services/memorization-service-factory');
+    const memSvc = getMemorizationService('default');
+    await memSvc.saveMemorizedRecord({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: 'Car Dieu a tant aimé le monde...',
+      status: 'in-progress',
+      fsrsState: {
+        stability: 2,
+        difficulty: 5,
+        recallProbability: 0.9,
+        lastInterval: 1,
+        nextInterval: 2,
+        elapsedDays: 0,
+        repetitions: 1,
+        requestedRetention: 0.9,
+      },
+      favorite: false,
+      tags: [],
+      createdAt: practiceAt.getTime() - 86_400_000,
+      lastReviewedAt: practiceAt.getTime(),
+      nextReviewAt: practiceAt.getTime() + 2 * 86_400_000,
+      reviewCount: 1,
+      totalReviewMinutes: 2,
+      wordPerformance: [],
+    });
+
+    localStorage.setItem(
+      WEEKLY_PLAN_KEY,
+      JSON.stringify({
+        review: { enabled: true, time: '09:30', days: [2] },
+        memorization: { enabled: true, time: '20:00', days: [2] },
+      }),
+    );
+
+    const service = new NotificationService();
+    const snap = await service.syncIntelligentSchedule({
+      settings: { enabled: true, time: '09:30', cadence: 'daily', quietHoursGuard: true },
+      now: practiceAt,
+      locale: 'fr',
+    });
+
+    // La place libre (64e) est attribuée au créneau hebdomadaire prioritaire `102` (au lieu de 0 rappel hebdomadaire),
+    // le plafond de 64 est strictement respecté, et `capacityDiagnostics` signale explicitement la dégradation
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.at?.getDate()).toBe(7);
+    expect(snap.capacityDiagnostics).toMatchObject({
+      degraded: true,
+      status: 'partial',
+      scheduledWeeklySlots: 1,
+      requestedWeeklySlots: 2,
+    });
+
+    // `sendGentleTestNotification` ne pousse jamais la file à 65 quand les 64 emplacements sont occupés
+    const preview = await service.sendGentleTestNotification('fr');
+    expect(preview.deliveredChannel).toBe('in-app');
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
+
+    // `scheduleDailyReminders` plafonne également à 64 (1 seul sur 3 programmé quand 63 étrangères occupent la file)
+    pendingQueue = Array.from({ length: 63 }, (_, i) => ({
+      id: 7000 + i,
+      title: 'Foreign',
+      body: `f-${i}`,
+    }));
+    const scheduledDaily = await service.scheduleDailyReminders(
+      { enabled: true, frequency: 3, time: '08:00' },
+      'daily',
+    );
+    expect(scheduledDaily).toHaveLength(1);
+    expect(pendingQueue).toHaveLength(IOS_PENDING_NOTIFICATION_CAP);
   });
 });

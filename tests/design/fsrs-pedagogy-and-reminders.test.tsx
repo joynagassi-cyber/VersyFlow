@@ -197,4 +197,36 @@ describe('FSRS non-mechanical pedagogy & intelligent spaced reminders UI', () =>
     });
     expect(screen.getByRole('button', { name: /Démarrer en douceur/i })).toBeTruthy();
   });
+
+  it('WeeklyReminderPlanner surfaces an explicit alert (never silent full success) when the 64-notification budget is degraded', async () => {
+    const { persistWeeklyCapacityState } = await import('@/services/weekly-reminder-plan');
+    const { useAppearanceStore } = await import('@/store/appearance-store');
+    useAppearanceStore.getState().setReminderEnabled(true);
+    persistWeeklyCapacityState({
+      globallyEnabled: true,
+      capacity: {
+        status: 'partial',
+        degraded: true,
+        requestedSlots: 2,
+        scheduledSlots: 1,
+        omittedSlots: 1,
+        deferredSlots: 0,
+        scheduledDeferredSlots: 0,
+        minDeferredHorizonWeeks: null,
+        maxDeferredHorizonWeeks: null,
+        availableCapacity: 1,
+        reservedNotifications: 63,
+      },
+    });
+
+    render(
+      <MemoryRouter>
+        <SettingsRemindersScreen />
+      </MemoryRouter>,
+    );
+
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toMatch(/1 créneau sur 2.*64/);
+    expect(screen.queryByText('weeklyReminders.native')).toBeNull();
+  });
 });
