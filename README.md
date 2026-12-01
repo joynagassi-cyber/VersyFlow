@@ -1,207 +1,212 @@
-# VersyFlow
-
 <div align="center">
-  <img src="docs/assets/versyflow-banner.svg" alt="VersyFlow Banner" width="1200" height="600"/>
-</div>
+  <img src="docs/assets/versyflow-banner.png" alt="VersyFlow — Mémorisation biblique par répétition espacée" width="100%" />
 
-<div align="center">
+  <br />
 
-**Mémorisation biblique intuitive — Science • Élégance • Foi**
+  **Lire, méditer et retenir durablement la Parole — avec douceur, rigueur cognitive et confidentialité totale.**
 
-[![React Native](https://img.shields.io/badge/React%20Native-000?style=flat-square&logo=react)](https://reactnative.dev/)
-[![Expo](https://img.shields.io/badge/Expo-100059?style=flat-square&logo=expo)](https://expo.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=fff)](https://www.typescriptlang.org/)
-[![Rust](https://img.shields.io/badge/Rust-000?style=flat-square&logo=rust&logoColor=orange)](https://www.rust-lang.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+  <br />
 
+  [![React 18](https://img.shields.io/badge/React-18.3-1f2937?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=ffffff)](https://www.typescriptlang.org/)
+  [![Vite 6](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=ffffff)](https://vite.dev/)
+  [![Capacitor 8](https://img.shields.io/badge/Capacitor-8.5-119EFF?style=flat-square&logo=capacitor&logoColor=ffffff)](https://capacitorjs.com/)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
+  [![FSRS](https://img.shields.io/badge/Algorithme-FSRS-9D4E6D?style=flat-square)](#mémorisation--répétition-espacée-fsrs)
+  [![Licence MIT](https://img.shields.io/badge/Licence-MIT-6B7280?style=flat-square)](LICENSE)
 </div>
 
 ---
 
-## 📖 À propos
+## À propos
 
-**VersyFlow** est une application mobile de mémorisation des versets bibliques conçue pour offrir une expérience **élégante, scientifique et deeply spirituelle**.
+**VersyFlow** est une application multiplateforme (**Web, Android et iOS**) de lecture et de mémorisation biblique par **répétition espacée FSRS**, pensée comme un carnet d'étude paisible et éditorial.
 
-Elle combine :
-- Un **moteur FSRS (Free Spaced Repetition Scheduler)** écrit en Rust pour une précision maximale de mémorisation
-- Une architecture **React Native + Expo** pour une compatibilité multiplateforme fluide
-- Un support **multilingue** dès la conception (interface + traductions bibliques indépendantes)
-- Une approche **offline-first** totale
+Conçue selon une architecture **100 % locale et hors-ligne**, VersyFlow conserve l'intégralité de vos versets, journaux de révision, notes, collections et préférences directement sur votre appareil — sans compte imposé, sans latence réseau et sans télémétrie intrusive.
 
-## 🚀 Caractéristiques principales
+---
 
-### MVP (V0.1)
-| Fonctionnalité | Statut |
+## Fonctionnalités principales
+
+### Mémorisation & répétition espacée FSRS
+- **Verset unique et passages multi-versets** : mémorisation d'un verset isolé ou d'un passage complet avec continuité de progression et suivi fin de la performance mot par mot.
+- **Ateliers variés et progressifs** : découverte guidée, texte à trous (*cloze*), cartes mémoire (*flashcards*), écriture de rappel (*recall writing*), comparaison et révision sémantique.
+- **Planification FSRS bienveillante** : calcul déterministe des intervalles optimaux (`ts-fsrs` et moteur Rust/WASM dédié), maintien à échéance des passages maîtrisés, et mode **Reprise douce** pour résorber un arriéré sans surcharge.
+- **Suivi clair et honnête** : courbe de rétention, calendrier d'assiduité, historique détaillé des révisions, portions fragiles et jalons de maîtrise.
+
+### Lecture biblique éditoriale
+- **Louis Segond 1910 intégrale embarquée** (domaine public) : **66 livres, 1 189 chapitres et 31 170 versets** vérifiés par sommes de contrôle à chaque build.
+- **Chargement instantané par chapitre** : index structurel léger (~37 Ko) et chapitres chargés à la demande (~4 Ko par chapitre), complétés par la recherche plein texte, les notes personnelles et les collections thématiques.
+
+### Accompagnement & rappels respectueux
+- **Planification hebdomadaire et adaptative** : créneaux de révision et de mémorisation configurables par jour et par heure via `@capacitor/local-notifications`.
+- **Silence post-pratique & heures calmes** : suspension automatique du rappel du jour dès qu'une séance a été accomplie, garde-fou horaire (`07:30 – 21:00`) et gestion stricte du plafond natif de 64 notifications sur iOS et Android.
+
+### Esthétique éditoriale, thèmes & accessibilité
+- **Personnalisation riche et sobre** : **39 thèmes chromatiques** (clair et sombre, thème signature `lara-red`), **24 dégradés** et **46 thèmes photographiques** avec extraction automatique d'accent lisible.
+- **Accessibilité WCAG AA vérifiée** : contraste minimal `4,5:1` contrôlé automatiquement sur chaque paire texte/surface, modes *transparence réduite* et *contraste élevé*, respect de `prefers-reduced-motion`.
+- **Coquilles adaptatives** : navigation mobile dédiée, rail intermédiaire dès `768 px` et coquille bureau dès `1100 px`.
+
+### Internationalisation mondiale & espace Famille
+- **45 langues d'interface** : français, anglais, espagnol, allemand, portugais, arabe (RTL), hébreu (RTL), chinois simplifié/traditionnel, japonais, coréen, hindi, amharique, swahili, twi, yoruba, etc., avec polices dédiées par système d'écriture et formatage CLDR.
+- **Profils & mode Famille locaux** : gestion de plusieurs profils d'apprenants sur l'appareil, défis partagés et sauvegarde/restauration JSON portable validée par schéma (`Zod`).
+
+---
+
+## Pile technique
+
+| Couche | Technologies |
 |---|---|
-| Onboarding multilingue | ✅ Implémenté |
-| Navigation biblique (Livres → Chapitres → Versets) | ✅ Implémenté |
-| Session de mémorisation interactive | ✅ Implémenté |
-| Moteur FSRS intégré (via WASM) | ✅ Implémenté |
-| Révisions pilotées par FSRS | ✅ Implémenté |
-| Suivi de progression | ✅ Implémenté |
-| Design System "Rose & Frais" | ✅ Implémenté |
+| **Interface & Coquilles** | React 18, TypeScript 5.6, Vite 6, Ionic React Shell, React Router 6 |
+| **Design System** | Tailwind CSS, Radix UI, Vaul, Motion, icônes unifiées Solar (`@solar-icons/react`), polices `@fontsource/*` |
+| **Domaine & État** | Clean Architecture (`domains` · `services` · `infrastructure`), Zustand 5, Zod |
+| **Moteur cognitif** | FSRS (`ts-fsrs` 5 + crate Rust/WASM dans `rust/`) |
+| **Mobile natif & Stockage** | Capacitor 8 (Android & iOS), `@capacitor-community/sqlite`, `@capacitor/local-notifications`, stockage local isolable |
+| **Internationalisation** | `i18next`, `react-i18next`, `cldr-dates-full`, `cldr-numbers-full` (45 locales) |
+| **Qualité & Tests** | Vitest 3, Testing Library, Playwright, Cypress, ESLint, scripts d'audit statique et visuel |
 
-### V1+ (Roadmap)
-- Multi-traductions bibliques (LSG, KJV, NIV, NASB...)
-- Synchronisation cloud
-- Notifications intelligentes
-- Fonctionnalités sociales
-- Mode audio
-- Thèmes personnalisables
+---
 
-## 🏗️ Architecture
+## Architecture du projet
 
-```
+```text
 VersyFlow/
-├── app/                    # Écrans Expo Router
+├── app/                        # Écrans et parcours applicatifs (99 routes actives)
+│   ├── (tabs)/                 # Accueil, Bible, Mémorisation, Progression, Réglages
+│   ├── bible/                  # Explorateur et lecteur biblique par chapitre
+│   ├── memorization/           # Séances guidées et atelier multi-versets
+│   ├── memory/                 # Exercices ciblés (flashcards, écriture de rappel)
+│   ├── review/                 # File d'attente FSRS, séance, calendrier, historique
+│   ├── semantic/               # Exploration et révision sémantique
+│   ├── family/ & profile/      # Profils d'apprenants et espace famille local
+│   └── settings/               # Hub de réglages, apparence, notifications, sauvegarde
 ├── src/
-│   ├── components/         # Composants UI réutilisables (view uniquement)
-│   ├── domains/            # Couche domaine (Bible, FSRS, i18n)
-│   ├── services/           # Services métier (Repository pattern)
-│   ├── hooks/              # Custom React hooks
-│   ├── store/              # State management
-│   └── utils/              # Utilitaires
-├── rust/                   # Code Rust (FSRS engine)
-├── tests/                  # Tests unitaires et e2e
-└── docs/                   # Documentation complète du projet
+│   ├── domains/                # Modèles métier purs (bible, memorization, fsrs, notifications…)
+│   ├── services/               # Orchestration applicative (FSRS, file de révision, rappels, backup…)
+│   ├── infrastructure/         # Ports de dépôt, adaptateurs SQLite/local et chargement biblique
+│   ├── components/ & shells/   # Composants réutilisables et coquilles responsives
+│   ├── theme/ & styles/        # Jetons dynamiques, presets, thèmes photo et surfaces glass
+│   ├── i18n/                   # 45 catalogues de langues, règles plurielles et polices par écriture
+│   └── dev/                    # Mode démonstration isolé et jeux de données fictifs (/dev)
+├── data/bible/                 # Source canonique LSG 1910 (lsg.json)
+├── public/data/bible/lsg/      # Projection versionnée par chapitre (index.json + 1 189 fichiers)
+├── android/ & ios/             # Projets natifs Capacitor 8
+├── rust/                       # Noyau FSRS en Rust compilable en WebAssembly
+├── scripts/                    # Audits (plan, playbook, i18n, thèmes, projection biblique)
+├── tests/                      # Suites unitaires, d'intégration, API, sémantiques, design et e2e
+└── docs/                       # Documentation d'architecture, décisions et audits
 ```
 
-Voir [docs/09-architecture.md](docs/09-architecture.md) pour l'architecture détaillée.
+---
 
-## 📚 Documentation
+## Prérequis
 
-Toute la documentation du projet se trouve dans le dossier `docs/` :
+| Outil | Version recommandée | Usage |
+|---|---|---|
+| **Node.js** | `>= 20.x` | Développement, build Web et suites de tests |
+| **npm** | `>= 10.x` | Gestion des dépendances |
+| **Android Studio / JDK 21** | Optionnel | Compilation et exécution Android (`cap:run:android`) |
+| **Xcode** | `>= 15` (macOS, optionnel) | Compilation et exécution iOS (`cap:run:ios`) |
 
-| Document | Description |
-|----------|-------------|
-| [01-vision-produit.md](docs/01-vision-produit.md) | Vision, cible, différenciation |
-| [02-principes-produit.md](docs/02-principes-produit.md) | Principes architecturaux non négociables |
-| [03-prd.md](docs/03-prd.md) | Product Requirements Document |
-| [04-user-flows.md](docs/04-user-flows.md) | Parcours utilisateur |
-| [05-features.md](docs/05-features.md) | Fonctionnalités MVP/V1/Futur |
-| [06-design-system.md](docs/06-design-system.md) | Design System complet |
-| [07-design-tokens.md](docs/07-design-tokens.md) | Design Tokens |
-| [08-ui-screens.md](docs/08-ui-screens.md) | Spécifications écrans UI |
-| [09-architecture.md](docs/09-architecture.md) | Architecture technique |
-| [10-data-model.md](docs/10-data-model.md) | Modèle de données |
-| [11-bible-domain.md](docs/11-bible-domain.md) | Domaine biblique |
-| [12-internationalization.md](docs/12-internationalization.md) | Internationalisation |
-| [13-fsrs-domain.md](docs/13-fsrs-domain.md) | Domaine FSRS |
-| [14-folder-structure.md](docs/14-folder-structure.md) | Structure des dossiers |
-| [15-implementation-plan.md](docs/15-implementation-plan.md) | Plan d'implémentation |
-| [16-ai-dev-guide.md](docs/16-ai-dev-guide.md) | Guide développement IA |
-| [17-workflows-systeme.md](docs/17-workflows-systeme.md) | Workflows système |
-| [AUDIT.md](docs/AUDIT.md) | État mesuré du dépôt (routes, données, contrats) |
-| [DECISIONS.md](docs/DECISIONS.md) | Décisions d'architecture et de produit |
-| [SOURCES.md](docs/SOURCES.md) | Contenus externes et licences |
-| [35-frontend-only-mock-mode.md](archive/35-frontend-only-mock-mode.md) | Mode frontend seul (mock) — document historique |
+---
 
-## 🛠️ Prérequis
+## Démarrage rapide
 
-| Outil | Version minimale |
-|-------|-----------------|
-| Node.js | >= 18.x |
-| npm / pnpm | >= 9.x |
-| Expo CLI | >= 16.x |
-| Rust | >= 1.75 (pour compilation WASM) |
-| Xcode | >= 15 (iOS targeting) |
-| Android Studio | >= 2023 (API 26 targeting) |
-
-## 🏁 Démarrage rapide
+### 1. Installation et lancement Web
 
 ```bash
-# 1. Cloner le projet
+# Cloner le dépôt
 git clone https://github.com/joynagassi-cyber/VersyFlow.git
 cd VersyFlow
 
-# 2. Installer les dépendances
+# Installer les dépendances
 npm install
-# ou
-pnpm install
 
-# 3. Lancer l'application
-npx expo start
-
-# 4. Ouvrir sur un émulateur
-npx expo run:ios   # iOS
-npx expo run:android  # Android
+# Lancer le serveur de développement Vite
+npm run dev
 ```
 
-## 🧪 Mode frontend seul (mock) — tester sans backend
+### 2. Mode démonstration isolé (avec données pré-remplies)
 
-L'application tourne **100 % en frontend** : aucun backend, aucun réseau.
-Les données viennent d'un magasin local (localStorage) pré-rempli de
-versets/révisions/famille, derrière les interfaces de
-`src/infrastructure/repository/`. Le panneau `/dev` permet de vérifier l'état
-de la démo (graine, isolation, contrats).
+Le mode démo charge un jeu complet de versets, d'historiques de révision et de profils familiaux dans un espace de stockage strictement isolé de vos données personnelles :
 
 ```bash
-# API de test (:4000) + Vite en mode mock (:3000)
-npm run dev:mock
-
-#   App          → http://localhost:3000
-#   Panneau dev  → http://localhost:3000/dev
-#   Collecteur   → http://localhost:4000
+npm run dev:demo
 ```
 
-- Bascule mock ↔ live via `/dev`, `?data=mock|live`, ou `VITE_DATA_MODE`.
-- `npm run mock:server` : API de test seule.
-- `npm run build:mock` : build de production en mode mock.
-- Voir [docs/AUDIT.md](docs/AUDIT.md) pour l'état réel du dépôt, et
-  [archive/35-frontend-only-mock-mode.md](archive/35-frontend-only-mock-mode.md)
-  pour le document d'origine (historique).
+- Application : `http://localhost:3000`
+- Panneau d'inspection et de bascule Démo / Réel : `http://localhost:3000/dev`
 
-## 🧪 Tests
+### 3. Build de production & applications natives (Android / iOS)
 
 ```bash
-# Tests unitaires
+# Vérifier le corpus biblique et compiler l'application Web dans www/
+npm run build
+
+# Synchroniser le build Web avec les projets natifs Capacitor
+npm run cap:build
+
+# Lancer sur un appareil ou un émulateur
+npm run cap:run:android
+npm run cap:run:ios
+```
+
+---
+
+## Qualité, tests et contrats exécutables
+
+VersyFlow s'appuie sur des garde-fous automatisés couvrant le domaine FSRS, l'intégrité du corpus biblique, le contraste des 39 thèmes, l'absence d'emojis dans l'interface et la parité des 45 langues :
+
+```bash
+# Suite complète Vitest (unitaires, intégration, API, sémantique et design)
 npm test
 
-# Tests e2e
-npm run test:e2e
-
-# Vérification TypeScript
+# Vérification stricte des types TypeScript
 npm run typecheck
+
+# Analyse statique ESLint
+npm run lint
+
+# Audits du contrat Design System (C01–C18) et du Playbook UX/UI
+npm run plan:audit
+npm run playbook:audit
+
+# Vérification complète avant publication (types, lint UI, corpus LSG, tests design, audits)
+npm run verify
 ```
 
-## 📝 Conventions
+---
 
-- **Code style** : ESLint + Prettier (voir `.eslintrc.js`)
-- **Git** : Conventional Commits (`feat:`, `fix:`, `docs:`, etc.)
-- **Architecture** : Clean Architecture, Dependency Inversion
-- **Nommage** : PascalCase composants, camelCase variables/hooks, UPPER_CASE constantes
-- **Types** : Strict TypeScript (noImplicitAny)
+## Documentation
 
-## 🌍 Internationalisation
+| Document | Contenu |
+|---|---|
+| [docs/AUDIT.md](docs/AUDIT.md) | État réel et mesuré du dépôt (routes, corpus biblique, contrats exécutables) |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Journal des décisions d'architecture et de produit (ADR) |
+| [docs/SOURCES.md](docs/SOURCES.md) | Provenance et licences des textes bibliques, polices et visuels |
+| [BUILD-GUIDE.md](BUILD-GUIDE.md) | Guide détaillé de compilation Web, Android et iOS |
+| [docs/37-finition-premium.md](docs/37-finition-premium.md) | Spécification de finition éditoriale, typographique et visuelle |
+| [docs/09-architecture.md](docs/09-architecture.md) | Principes Clean Architecture et séparation des couches |
+| [docs/12-internationalization.md](docs/12-internationalization.md) | Architecture i18n, écritures non latines et prise en charge RTL |
+| [docs/13-fsrs-domain.md](docs/13-fsrs-domain.md) | Modélisation du domaine de répétition espacée FSRS |
 
-VersyFlow est conçu dès le départ pour être multilingue :
+---
 
-- **Langues de l'interface** : Français, Anglais, Arabe (RTL), Allemand, Chinois...
-- **Traductions bibliques** : LSG (MVP), extensible à KJV, NIV, NASB...
-- La langue UI et la traduction biblique sont **complètement indépendantes**
+## Contribuer
 
-Voir [docs/12-internationalization.md](docs/12-internationalization.md) pour plus de détails.
+1. Créer une branche de travail à partir de `main` (`feat/...`, `fix/...`, `docs/...`).
+2. Vérifier la conformité locale avec `npm run typecheck`, `npm run lint` et `npm test`.
+3. Suivre la convention **Conventional Commits** pour les messages de commit.
+4. Ouvrir une Pull Request décrivant clairement le changement et les vérifications effectuées.
 
-## 🤝 Contribuer
+---
 
-Les contributions sont les bienvenues ! Veuillez lire notre guide de développement dans [docs/16-ai-dev-guide.md](docs/16-ai-dev-guide.md).
+## Licence
 
-1. Fork le projet
-2. Créer une branche (`feature/nouvelle-fonctionnalite`)
-3. Commit vos changements (`feat: ...`)
-4. Pusher vers la branche
-5. Ouvrir une Pull Request
-
-## 📄 Licence
-
-Ce projet est sous licence MIT. Voir [LICENSE](LICENSE) pour plus de détails.
+Distribué sous licence **MIT**. Consultez le fichier [LICENSE](LICENSE) pour le texte complet, ainsi que [docs/SOURCES.md](docs/SOURCES.md) pour les licences des ressources embarquées (Louis Segond 1910 dans le domaine public, polices SIL OFL et données CLDR).
 
 ---
 
 <div align="center">
-
-**VersyFlow** — *La science de la mémorisation au service de la Parole*
-
-Made with ❤️ et foi • React Native • Expo • Rust • FSRS
-
+  <sub><strong>VersyFlow</strong> — La science de la mémoire au service d'une méditation fidèle et apaisée.</sub>
 </div>
