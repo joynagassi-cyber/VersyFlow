@@ -25,15 +25,21 @@ import {
   ADAPTIVE_SNAPSHOT_CACHE_KEY,
   allocateDeferredWeeklyHorizons,
   armDeferredWeeklyReconvergence,
+  beginGlobalDisableMutation,
+  beginGlobalEnableMutation,
   buildDeferredWeeklyOccurrences,
   clampWeeklyReminderTime,
-  clearDeferredWeeklyReconvergenceTimers,
   countActiveWeeklySlots,
+  getGlobalNotificationMutationEpoch,
+  importLocalNotifications,
   IOS_PENDING_NOTIFICATION_CAP,
+  isGlobalNotificationDisabled,
+  isGlobalNotificationMutationCurrent,
+  isWeeklyNotificationDisabled,
+  isWeeklyNotificationMutationCurrent,
   isWeeklyReminderId,
   loadWeeklyPlan,
   loadWeeklyPlanBodies,
-  markWeeklySchedulingDisabled,
   MIN_HEALTHY_DEFERRED_HORIZON_WEEKS,
   persistWeeklyCapacityState,
   planWeeklyNotifications,
@@ -193,6 +199,11 @@ export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings)
       ? settings.cadence
       : 'adaptive';
 
+  if (!normalizedEnabled) {
+    clearWebTimer();
+    beginGlobalDisableMutation();
+  }
+
   useAppearanceStore.setState({
     reminderEnabled: normalizedEnabled,
     reminderFrequency: normalizedFreq,
@@ -213,6 +224,13 @@ export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings)
     /* ignore quota errors */
   }
 }
+
+useAppearanceStore.subscribe((state, prevState) => {
+  if (prevState.reminderEnabled && !state.reminderEnabled) {
+    clearWebTimer();
+    beginGlobalDisableMutation();
+  }
+});
 
 function webNotificationKey(item: PlannedLocalNotification): string {
   return `${item.id}:${item.at.getTime()}`;
@@ -355,7 +373,7 @@ export class NotificationService {
     if (isIsolatedDemo()) return demoPermissionsGranted;
 
     try {
-      const { LocalNotifications } = await import('@capacitor/local-notifications');
+      const { LocalNotifications } = await importLocalNotifications();
       const status = await LocalNotifications.checkPermissions();
       this.permissionsGranted = status.display === 'granted';
       this.permissionsChecked = status.display !== 'prompt';
@@ -386,7 +404,7 @@ export class NotificationService {
     if (this.permissionsChecked && !forceRequest) return this.permissionsGranted;
 
     try {
-      const { LocalNotifications } = await import('@capacitor/local-notifications');
+      const { LocalNotifications } = await importLocalNotifications();
       let status = await LocalNotifications.checkPermissions();
 
       if (status.display === 'prompt' || forceRequest) {
@@ -411,12 +429,29 @@ export class NotificationService {
     config: ReminderScheduleConfig,
     reminderBody: string = 'Temps de révision !',
   ): Promise<ScheduledReminderInfo[]> {
+    if (!config.enabled) {
+      clearWebTimer();
+      const { globalEpoch: myDisableEpoch } = beginGlobalDisableMutation();
+      if (!isNativePlatform() || isIsolatedDemo()) {
+        return [];
+      }
+      try {
+        const { LocalNotifications } = await importLocalNotifications();
+        if (!isGlobalNotificationMutationCurrent(myDisableEpoch)) {
+          return [];
+        }
+        await this.cancelAllVersyFlowReminderIds(LocalNotifications, myDisableEpoch);
+      } catch {
+        /* ignore */
+      }
+      return [];
+    }
+
     if (!isNativePlatform()) {
       return [];
     }
 
     if (isIsolatedDemo()) {
-      if (!config.enabled) return [];
       const results: ScheduledReminderInfo[] = [];
       for (let i = 0; i < config.frequency; i++) {
         results.push({ id: i + 1, time: this.offsetTime(config.time, i, config.frequency) });
@@ -424,20 +459,32 @@ export class NotificationService {
       return results;
     }
 
+    const { globalEpoch: myGlobalEpoch } = beginGlobalEnableMutation({
+      preserveWeekly: true,
+    });
+    const canContinue = () =>
+      isGlobalNotificationMutationCurrent(myGlobalEpoch) &&
+      !isGlobalNotificationDisabled();
+
     try {
-      const { LocalNotifications } = await import('@capacitor/local-notifications');
-      if (!config.enabled) {
-        await this.cancelAllVersyFlowReminderIds(LocalNotifications);
+      const { LocalNotifications } = await importLocalNotifications();
+      if (!canContinue()) {
         return [];
       }
-      await this.cancelDailyAndAdaptiveReminderIds(LocalNotifications);
+      await this.cancelDailyAndAdaptiveReminderIds(LocalNotifications, myGlobalEpoch);
+      if (!canContinue()) {
+        return [];
+      }
 
       const granted = await this.ensurePermissions();
-      if (!granted) {
+      if (!granted || !canContinue()) {
         return [];
       }
 
       const afterCancelPending = await LocalNotifications.getPending();
+      if (!canContinue()) {
+        return [];
+      }
       const availableDailySlots = Math.max(
         0,
         IOS_PENDING_NOTIFICATION_CAP - afterCancelPending.notifications.length,
@@ -472,6 +519,14 @@ export class NotificationService {
       }
 
       await LocalNotifications.schedule({ notifications: notificationsToSchedule });
+      if (!canContinue()) {
+        if (isGlobalNotificationDisabled() && notificationsToSchedule.length > 0) {
+          await LocalNotifications.cancel({
+            notifications: notificationsToSchedule.map(({ id }) => ({ id })),
+          }).catch(() => {});
+        }
+        return [];
+      }
       return results;
     } catch {
       return [];
@@ -497,6 +552,28 @@ export class NotificationService {
       saveAdaptiveReminderSettings(mergedSettings);
     }
 
+    const nowDate =
+      options?.now instanceof Date
+        ? new Date(options.now.getTime())
+        : typeof options?.now === 'number'
+          ? new Date(options.now)
+          : new Date();
+
+    const mutationHandle = mergedSettings.enabled
+      ? beginGlobalEnableMutation()
+      : (() => {
+          clearWebTimer();
+          return beginGlobalDisableMutation(nowDate);
+        })();
+    const myGlobalEpoch = mutationHandle.globalEpoch;
+    const myWeeklyEpoch = mutationHandle.weeklyEpoch;
+    const canContinueGlobal = () =>
+      isGlobalNotificationMutationCurrent(myGlobalEpoch) &&
+      !isGlobalNotificationDisabled();
+    const canContinueWeekly = () =>
+      canContinueGlobal() &&
+      isWeeklyNotificationMutationCurrent(myWeeklyEpoch);
+
     const weeklyPlan = loadWeeklyPlan();
     const memService = getMemorizationService();
     const [records, reviewLogs] = await Promise.all([
@@ -517,12 +594,6 @@ export class NotificationService {
       /* ignore cache parse errors */
     }
 
-    const nowDate =
-      options?.now instanceof Date
-        ? new Date(options.now.getTime())
-        : typeof options?.now === 'number'
-          ? new Date(options.now)
-          : new Date();
     const normalizedFreq = normalizeFrequency(mergedSettings.frequency);
 
     const snapshot = evaluateAdaptiveAccompaniment({
@@ -541,6 +612,9 @@ export class NotificationService {
     });
 
     const persistSnapshotCache = () => {
+      if (!isGlobalNotificationMutationCurrent(myGlobalEpoch)) {
+        return;
+      }
       try {
         localStorage.setItem(
           ADAPTIVE_SNAPSHOT_CACHE_KEY,
@@ -569,6 +643,28 @@ export class NotificationService {
         /* ignore storage errors */
       }
     };
+
+    if (!mergedSettings.enabled) {
+      persistSnapshotCache();
+      if (isIsolatedDemo() || !isNativePlatform()) {
+        clearWebTimer();
+        return snapshot;
+      }
+      try {
+        const { LocalNotifications } = await importLocalNotifications();
+        if (!isGlobalNotificationMutationCurrent(myGlobalEpoch)) {
+          return snapshot;
+        }
+        await this.cancelAllVersyFlowReminderIds(LocalNotifications, myGlobalEpoch);
+      } catch {
+        /* ignore native plugin errors */
+      }
+      return snapshot;
+    }
+
+    if (!canContinueGlobal()) {
+      return snapshot;
+    }
     persistSnapshotCache();
 
     if (isIsolatedDemo()) {
@@ -577,7 +673,7 @@ export class NotificationService {
     }
 
     if (!isNativePlatform()) {
-      if (mergedSettings.enabled && snapshot.plannedNotifications.length > 0) {
+      if (canContinueGlobal() && snapshot.plannedNotifications.length > 0) {
         armWebSessionNotifications(snapshot.plannedNotifications);
       } else {
         clearWebTimer();
@@ -592,21 +688,27 @@ export class NotificationService {
     //   `quietHoursGuard` so practicing before a scheduled weekly slot silences today's
     //   repeating alarm (deferring it to `+7 days`) and enforces humane waking hours.
     try {
-      const { LocalNotifications } = await import('@capacitor/local-notifications');
-      if (!mergedSettings.enabled) {
-        clearDeferredWeeklyReconvergenceTimers();
-        markWeeklySchedulingDisabled(nowDate);
-        await this.cancelAllVersyFlowReminderIds(LocalNotifications);
+      const { LocalNotifications } = await importLocalNotifications();
+      if (!canContinueGlobal()) {
         return snapshot;
       }
 
+      const latestWeeklyPlan = loadWeeklyPlan();
+      const includeWeeklyAtPending = canContinueWeekly();
       const hasSavedWeeklyPlan =
-        weeklyPlan.review.enabled || weeklyPlan.memorization.enabled;
+        includeWeeklyAtPending &&
+        (latestWeeklyPlan.review.enabled || latestWeeklyPlan.memorization.enabled);
       const todayWeekday = (nowDate.getDay() + 1) as ReminderDay;
       const todayWeeklyReviewId = 100 + todayWeekday;
       const todayWeeklyMemId = 110 + todayWeekday;
 
       const pending = await LocalNotifications.getPending();
+      if (!canContinueGlobal()) {
+        return snapshot;
+      }
+      const includeWeeklyAfterPending = canContinueWeekly();
+      const effectiveHasSavedWeeklyPlan =
+        hasSavedWeeklyPlan && includeWeeklyAfterPending;
       const unmanagedDeferredSpecs: Array<{
         primaryId: number;
         kindIndex: 0 | 1;
@@ -616,9 +718,12 @@ export class NotificationService {
       }> = [];
       const fallbackBodies = loadWeeklyPlanBodies(options?.locale);
       const quietGuard = mergedSettings.quietHoursGuard !== false;
-      const unmanagedWeeklyTotal = !hasSavedWeeklyPlan
-        ? pending.notifications.filter((n) => (n.id >= 101 && n.id <= 107) || (n.id >= 111 && n.id <= 117)).length
-        : 0;
+      const unmanagedWeeklyTotal =
+        includeWeeklyAfterPending && !effectiveHasSavedWeeklyPlan
+          ? pending.notifications.filter(
+              (n) => (n.id >= 101 && n.id <= 107) || (n.id >= 111 && n.id <= 117),
+            ).length
+          : 0;
 
       const toCancel = pending.notifications
         .filter((notification) => {
@@ -626,11 +731,14 @@ export class NotificationService {
           if ((id >= 1 && id <= 3) || (id >= 201 && id <= 299)) {
             return true;
           }
-          if (hasSavedWeeklyPlan && isWeeklyReminderId(id)) {
+          if (!includeWeeklyAfterPending) {
+            return false;
+          }
+          if (effectiveHasSavedWeeklyPlan && isWeeklyReminderId(id)) {
             return true;
           }
           if (
-            !hasSavedWeeklyPlan &&
+            !effectiveHasSavedWeeklyPlan &&
             snapshot.completedToday &&
             (id === todayWeeklyReviewId || id === todayWeeklyMemId)
           ) {
@@ -669,6 +777,9 @@ export class NotificationService {
 
       if (toCancel.length > 0) {
         await LocalNotifications.cancel({ notifications: toCancel });
+        if (!canContinueGlobal()) {
+          return snapshot;
+        }
       }
 
       const adaptiveNotifications = snapshot.plannedNotifications.map((item) => ({
@@ -690,9 +801,12 @@ export class NotificationService {
         IOS_PENDING_NOTIFICATION_CAP - survivingPending.length,
       );
 
-      const requestedWeeklySlots = hasSavedWeeklyPlan
-        ? countActiveWeeklySlots(weeklyPlan)
-        : unmanagedDeferredSpecs.length;
+      const includeWeeklyBeforePlan = includeWeeklyAfterPending && canContinueWeekly();
+      const requestedWeeklySlots = includeWeeklyBeforePlan
+        ? effectiveHasSavedWeeklyPlan
+          ? countActiveWeeklySlots(latestWeeklyPlan)
+          : unmanagedDeferredSpecs.length
+        : 0;
       const keptAdaptive =
         maxAllowedToSchedule >= adaptiveNotifications.length + requestedWeeklySlots
           ? adaptiveNotifications
@@ -703,17 +817,21 @@ export class NotificationService {
       const reservedForWeeklyBudget =
         survivingNonWeeklyCount + keptAdaptive.length;
 
-      const sortedUnmanagedSpecs = [...unmanagedDeferredSpecs].sort(
-        (a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute),
-      );
-      const unmanagedHorizons = allocateDeferredWeeklyHorizons({
-        perpetualWeeklySlots: Math.max(
-          0,
-          unmanagedWeeklyTotal - sortedUnmanagedSpecs.length,
-        ),
-        deferredTodaySlots: sortedUnmanagedSpecs.length,
-        reservedNotifications: reservedForWeeklyBudget,
-      });
+      const sortedUnmanagedSpecs = includeWeeklyBeforePlan
+        ? [...unmanagedDeferredSpecs].sort(
+            (a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute),
+          )
+        : [];
+      const unmanagedHorizons = includeWeeklyBeforePlan
+        ? allocateDeferredWeeklyHorizons({
+            perpetualWeeklySlots: Math.max(
+              0,
+              unmanagedWeeklyTotal - sortedUnmanagedSpecs.length,
+            ),
+            deferredTodaySlots: sortedUnmanagedSpecs.length,
+            reservedNotifications: reservedForWeeklyBudget,
+          })
+        : [];
       const unmanagedDeferredToSchedule = sortedUnmanagedSpecs.flatMap(
         (spec, idx) =>
           buildDeferredWeeklyOccurrences({
@@ -724,23 +842,21 @@ export class NotificationService {
           }),
       );
 
-      const weeklyPlanned = hasSavedWeeklyPlan
-        ? planWeeklyNotifications(weeklyPlan, fallbackBodies, {
-            quietHoursGuard: quietGuard,
-            completedToday: snapshot.completedToday,
-            now: nowDate,
-            reservedNotifications: reservedForWeeklyBudget,
-          })
-        : null;
+      const weeklyPlanned =
+        includeWeeklyBeforePlan && effectiveHasSavedWeeklyPlan
+          ? planWeeklyNotifications(latestWeeklyPlan, fallbackBodies, {
+              quietHoursGuard: quietGuard,
+              completedToday: snapshot.completedToday,
+              now: nowDate,
+              reservedNotifications: reservedForWeeklyBudget,
+            })
+          : null;
 
-      const coordinatedWeeklyNotifications = weeklyPlanned
-        ? weeklyPlanned.notifications
-        : unmanagedDeferredToSchedule;
-
-      const allToSchedule = [
-        ...keptAdaptive,
-        ...coordinatedWeeklyNotifications,
-      ].slice(0, maxAllowedToSchedule);
+      const coordinatedWeeklyNotifications = includeWeeklyBeforePlan
+        ? weeklyPlanned
+          ? weeklyPlanned.notifications
+          : unmanagedDeferredToSchedule
+        : [];
 
       const scheduledWeeklySlots = weeklyPlanned
         ? weeklyPlanned.capacity.scheduledSlots
@@ -780,24 +896,57 @@ export class NotificationService {
       persistSnapshotCache();
 
       const granted = await this.checkPermission();
-      if (!granted) {
+      if (!granted || !canContinueGlobal()) {
         return snapshot;
       }
+
+      const includeWeeklyAtSchedule = includeWeeklyBeforePlan && canContinueWeekly();
+      const allToSchedule = (
+        includeWeeklyAtSchedule
+          ? [...keptAdaptive, ...coordinatedWeeklyNotifications]
+          : keptAdaptive
+      ).slice(0, maxAllowedToSchedule);
 
       if (allToSchedule.length > 0) {
         await LocalNotifications.schedule({
           notifications: allToSchedule,
         });
+        if (!canContinueGlobal()) {
+          if (isGlobalNotificationDisabled()) {
+            await LocalNotifications.cancel({
+              notifications: allToSchedule.map(({ id }) => ({ id })),
+            }).catch(() => {});
+          }
+          return snapshot;
+        }
+        if (includeWeeklyAtSchedule && !canContinueWeekly()) {
+          if (isWeeklyNotificationDisabled()) {
+            const scheduledWeeklyIds = allToSchedule
+              .filter((n) => isWeeklyReminderId(n.id))
+              .map(({ id }) => ({ id }));
+            if (scheduledWeeklyIds.length > 0) {
+              await LocalNotifications.cancel({
+                notifications: scheduledWeeklyIds,
+              }).catch(() => {});
+            }
+          }
+          return snapshot;
+        }
       }
 
-      if (hasSavedWeeklyPlan && weeklyPlanned) {
+      if (
+        includeWeeklyAtSchedule &&
+        canContinueWeekly() &&
+        effectiveHasSavedWeeklyPlan &&
+        weeklyPlanned
+      ) {
         persistWeeklyCapacityState({
           globallyEnabled: true,
           capacity: weeklyPlanned.capacity,
           nowDate,
         });
         armDeferredWeeklyReconvergence({
-          plan: weeklyPlan,
+          plan: latestWeeklyPlan,
           quietHoursGuard: quietGuard,
           completedToday: snapshot.completedToday,
           nowDate,
@@ -821,6 +970,8 @@ export class NotificationService {
     stageBadge: string;
   }> {
     const snapshot = await this.syncIntelligentSchedule({ locale });
+    const myTestEpoch = getGlobalNotificationMutationEpoch();
+    const canContinueTest = () => isGlobalNotificationMutationCurrent(myTestEpoch);
     const title =
       snapshot.plannedNotifications[0]?.title ??
       (locale?.startsWith('en') ? 'VersyFlow · Gentle companion' : 'VersyFlow · Rappel bienveillant');
@@ -833,9 +984,15 @@ export class NotificationService {
     if (isNativePlatform()) {
       try {
         const granted = await this.ensurePermissions(true);
-        if (granted) {
-          const { LocalNotifications } = await import('@capacitor/local-notifications');
+        if (granted && canContinueTest()) {
+          const { LocalNotifications } = await importLocalNotifications();
+          if (!canContinueTest()) {
+            return { deliveredChannel: 'in-app', title, body, stageBadge: snapshot.stageBadge };
+          }
           const pending = await LocalNotifications.getPending();
+          if (!canContinueTest()) {
+            return { deliveredChannel: 'in-app', title, body, stageBadge: snapshot.stageBadge };
+          }
           const nonPreviewCount = pending.notifications.filter((n) => n.id !== 299).length;
           if (nonPreviewCount < IOS_PENDING_NOTIFICATION_CAP) {
             await LocalNotifications.schedule({
@@ -848,6 +1005,14 @@ export class NotificationService {
                 },
               ],
             });
+            if (!canContinueTest()) {
+              if (isGlobalNotificationDisabled()) {
+                await LocalNotifications.cancel({
+                  notifications: [{ id: 299 }],
+                }).catch(() => {});
+              }
+              return { deliveredChannel: 'in-app', title, body, stageBadge: snapshot.stageBadge };
+            }
             return { deliveredChannel: 'native', title, body, stageBadge: snapshot.stageBadge };
           }
         }
@@ -862,7 +1027,7 @@ export class NotificationService {
         if (window.Notification.permission !== 'granted' && window.Notification.permission !== 'denied') {
           await window.Notification.requestPermission();
         }
-        if (window.Notification.permission === 'granted') {
+        if (canContinueTest() && window.Notification.permission === 'granted') {
           new window.Notification(title, { body, tag: 'versyflow-gentle-preview' });
           return { deliveredChannel: 'web', title, body, stageBadge: snapshot.stageBadge };
         }
@@ -880,8 +1045,7 @@ export class NotificationService {
    */
   async cancelAll(): Promise<void> {
     clearWebTimer();
-    clearDeferredWeeklyReconvergenceTimers();
-    markWeeklySchedulingDisabled();
+    const { globalEpoch: myDisableEpoch } = beginGlobalDisableMutation();
     if (isIsolatedDemo()) {
       demoPermissionsGranted = false;
       return;
@@ -891,8 +1055,10 @@ export class NotificationService {
     }
 
     try {
-      const { LocalNotifications } = await import('@capacitor/local-notifications');
-      await this.cancelAllVersyFlowReminderIds(LocalNotifications);
+      const { LocalNotifications } = await importLocalNotifications();
+      if (isGlobalNotificationMutationCurrent(myDisableEpoch)) {
+        await this.cancelAllVersyFlowReminderIds(LocalNotifications, myDisableEpoch);
+      }
     } catch {
       // Ignore errors on cancel
     }
@@ -902,8 +1068,15 @@ export class NotificationService {
 
   private async cancelDailyAndAdaptiveReminderIds(
     LocalNotifications: LocalNotificationsPlugin,
+    expectedGlobalEpoch?: number,
   ): Promise<void> {
     const pending = await LocalNotifications.getPending();
+    if (
+      typeof expectedGlobalEpoch === 'number' &&
+      !isGlobalNotificationMutationCurrent(expectedGlobalEpoch)
+    ) {
+      return;
+    }
     const managed = pending.notifications
       .filter(
         (notification) =>
@@ -918,8 +1091,15 @@ export class NotificationService {
 
   private async cancelAllVersyFlowReminderIds(
     LocalNotifications: LocalNotificationsPlugin,
+    expectedGlobalEpoch?: number,
   ): Promise<void> {
     const pending = await LocalNotifications.getPending();
+    if (
+      typeof expectedGlobalEpoch === 'number' &&
+      !isGlobalNotificationMutationCurrent(expectedGlobalEpoch)
+    ) {
+      return;
+    }
     const managed = pending.notifications
       .filter(
         (notification) =>

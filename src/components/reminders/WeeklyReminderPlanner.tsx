@@ -32,16 +32,21 @@ export function WeeklyReminderPlanner() {
   const save = async () => {
     setStatus('working');
     try {
+      const initialEnabled = useAppearanceStore.getState().reminderEnabled;
       const result = await applyWeeklyPlan(
         plan,
         {
           review: t('weeklyReminders.reviewBody', 'Prenez un moment pour réviser les versets que vous apprenez.'),
           memorization: t('weeklyReminders.memorizationBody', 'Prenez un moment pour mémoriser un passage biblique.'),
         },
-        { globalEnabled: reminderEnabled },
+        { globalEnabled: initialEnabled },
       );
-      setCapacityReport(loadWeeklyPlanCapacityState()?.capacity ?? null);
-      setStatus(!reminderEnabled ? 'paused' : result);
+      const latestCapacityState = loadWeeklyPlanCapacityState();
+      const liveEnabled =
+        useAppearanceStore.getState().reminderEnabled &&
+        latestCapacityState?.globallyEnabled !== false;
+      setCapacityReport(latestCapacityState?.capacity ?? null);
+      setStatus(!liveEnabled ? 'paused' : result);
     } catch {
       setStatus('error');
     }

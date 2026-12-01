@@ -103,22 +103,35 @@ export default function SettingsRemindersScreen() {
 
   const schedulePush = async () => {
     try {
+      const initialEnabled = useAppearanceStore.getState().reminderEnabled;
+      if (!initialEnabled) {
+        setPushStatus('idle');
+        return;
+      }
       if (isNativePlatform() && !isMockMode()) {
-        if (!(await notificationService.ensurePermissions(reminderEnabled))) {
+        if (!(await notificationService.ensurePermissions(initialEnabled))) {
           throw new Error('permission-denied');
         }
       } else if (!isNativePlatform() && !isMockMode()) {
         await notificationService.ensurePermissions(true);
       }
+      if (!useAppearanceStore.getState().reminderEnabled) {
+        setPushStatus('idle');
+        return;
+      }
       const nextSnap = await notificationService.syncIntelligentSchedule({
         settings: {
-          enabled: reminderEnabled,
+          enabled: true,
           frequency: safeFreq,
           time: reminderTime,
           cadence,
         },
         locale: lang,
       });
+      if (!useAppearanceStore.getState().reminderEnabled) {
+        setPushStatus('idle');
+        return;
+      }
       const weeklyPlan = loadWeeklyPlan();
       let weeklyOutcome: WeeklyPlanApplyOutcome | null = null;
       if (weeklyPlan.review.enabled || weeklyPlan.memorization.enabled) {
@@ -129,12 +142,20 @@ export default function SettingsRemindersScreen() {
             memorization: t('weeklyReminders.memorizationBody', 'Prenez un moment pour mémoriser un passage biblique.'),
           },
           {
-            globalEnabled: reminderEnabled,
+            globalEnabled: useAppearanceStore.getState().reminderEnabled,
             completedToday: nextSnap.completedToday,
           },
         );
       }
-      const latestWeeklyCap = loadWeeklyPlanCapacityState()?.capacity ?? null;
+      const latestCapacityState = loadWeeklyPlanCapacityState();
+      if (
+        !useAppearanceStore.getState().reminderEnabled ||
+        latestCapacityState?.globallyEnabled === false
+      ) {
+        setPushStatus('idle');
+        return;
+      }
+      const latestWeeklyCap = latestCapacityState?.capacity ?? null;
       setWeeklyCapacity(latestWeeklyCap);
       setSnapshot(nextSnap);
       const isDegraded =
@@ -159,10 +180,16 @@ export default function SettingsRemindersScreen() {
 
   const cancelPush = async () => {
     await notificationService.cancelAll();
+    if (useAppearanceStore.getState().reminderEnabled) {
+      return;
+    }
     const nextSnap = await notificationService.syncIntelligentSchedule({
       settings: { enabled: false },
       locale: lang,
     });
+    if (useAppearanceStore.getState().reminderEnabled) {
+      return;
+    }
     setSnapshot(nextSnap);
     setPushStatus('idle');
   };

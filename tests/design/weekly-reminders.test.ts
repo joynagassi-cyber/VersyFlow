@@ -4,11 +4,13 @@ import {
   allocateDeferredWeeklyHorizons,
   applyWeeklyPlan,
   buildWeeklyPlanNotifications,
+  cancelWeeklyPlanNotifications,
   clearDeferredWeeklyReconvergenceTimers,
   computeDeferredWeeklyHorizonWeeks,
   DEFAULT_WEEKLY_PLAN,
   getDeferredWeeklyReconvergenceTimerCount,
   IOS_PENDING_NOTIFICATION_CAP,
+  isWeeklyReminderId,
   loadWeeklyPlanCapacityState,
   normalizeWeeklyPlan,
   readStoredCompletedToday,
@@ -16,7 +18,8 @@ import {
   type ReminderDay,
   WEEKLY_PLAN_KEY,
 } from '@/services/weekly-reminder-plan';
-import { NotificationService } from '@/services/notification-service';
+import { NotificationService, saveAdaptiveReminderSettings } from '@/services/notification-service';
+import { useAppearanceStore } from '@/store/appearance-store';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 
 const mocks = vi.hoisted(() => ({
@@ -36,6 +39,7 @@ vi.mock('@/lib/platform', () => ({ isNativePlatform: () => mocks.native }));
 vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: mocks }));
 
 beforeEach(() => {
+  useAppearanceStore.setState({ reminderEnabled: false });
   clearDeferredWeeklyReconvergenceTimers();
   mocks.native = false;
   mocks.mock = false;
@@ -1069,5 +1073,728 @@ describe('planning hebdomadaire', () => {
       setTimeoutSpy.mock.calls.filter(([, delay]) => typeof delay === 'number' && delay > 0),
     ).toHaveLength(0);
     setTimeoutSpy.mockRestore();
+  });
+
+  it('une désactivation pendant une reconvergence déjà en vol (à chaque attente native avant ou pendant schedule) n’est jamais annulée et ne recrée ni rappel 102 ni globallyEnabled: true', async () => {
+    mocks.native = true;
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0); // Lundi 30 nov. 2026 08:15
+    const reconvergeAt = new Date(2026, 10, 30, 10, 0, 0); // Lundi 30 nov. 2026 10:00 (après 09:30)
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+
+    const createDeferredGate = <T>() => {
+      let release!: (value: T) => void;
+      let markEntered!: () => void;
+      const entered = new Promise<void>((resolve) => {
+        markEntered = resolve;
+      });
+      const promise = new Promise<T>((resolve) => {
+        release = resolve;
+      });
+      return { entered, markEntered, promise, release };
+    };
+
+    const plan = {
+      review: { enabled: true, time: '09:30', days: [2] as 2[] },
+      memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
+    };
+
+    const deactivators: Array<{
+      label: string;
+      deactivate: (service: NotificationService) => Promise<void> | void;
+    }> = [
+      {
+        label: 'cancelWeeklyPlanNotifications',
+        deactivate: async () => {
+          await cancelWeeklyPlanNotifications();
+        },
+      },
+      {
+        label: 'applyWeeklyPlan(globalEnabled: false)',
+        deactivate: async () => {
+          await applyWeeklyPlan(plan, bodies, {
+            globalEnabled: false,
+            now: reconvergeAt,
+          });
+        },
+      },
+      {
+        label: 'notificationService.cancelAll',
+        deactivate: async (service) => {
+          await service.cancelAll();
+        },
+      },
+      {
+        label: 'consent store setReminderEnabled(false) + cancelWeeklyPlanNotifications',
+        deactivate: async () => {
+          useAppearanceStore.setState({ reminderEnabled: true });
+          useAppearanceStore.getState().setReminderEnabled(false);
+          await cancelWeeklyPlanNotifications();
+        },
+      },
+    ];
+
+    const reconvergeStages = ['getPending', 'cancel', 'schedule'] as const;
+
+    for (const stage of reconvergeStages) {
+      for (const { label, deactivate } of deactivators) {
+        localStorage.clear();
+        clearDeferredWeeklyReconvergenceTimers();
+        useAppearanceStore.setState({ reminderEnabled: true });
+        const service = new NotificationService();
+
+        let pendingQueue: SimNotif[] = [{ id: 999, title: 'Foreign', body: 'keep' }];
+        let pauseNextStage = false;
+        let scheduleCallsWhileReconverging = 0;
+        const gate = createDeferredGate<void>();
+
+        mocks.getPending.mockImplementation(async () => {
+          if (pauseNextStage && stage === 'getPending') {
+            pauseNextStage = false;
+            gate.markEntered();
+            await gate.promise;
+          }
+          return {
+            notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+          };
+        });
+        mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+          const removeFromQueue = () => {
+            const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+            pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+          };
+          if (pauseNextStage && stage === 'cancel') {
+            pauseNextStage = false;
+            gate.markEntered();
+            await gate.promise;
+            removeFromQueue();
+            return;
+          }
+          removeFromQueue();
+        });
+        mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+          const applySchedule = () => {
+            const incoming = (opts?.notifications ?? []) as SimNotif[];
+            const incomingIds = new Set(incoming.map((n) => n.id));
+            pendingQueue = [
+              ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+              ...incoming,
+            ];
+          };
+          if (pauseNextStage && stage === 'schedule') {
+            pauseNextStage = false;
+            scheduleCallsWhileReconverging += 1;
+            gate.markEntered();
+            await gate.promise;
+            applySchedule();
+            return { notifications: [] };
+          }
+          scheduleCallsWhileReconverging += 1;
+          applySchedule();
+          return { notifications: [] };
+        });
+
+        // Programme initialement les rappels différés à 08:15 (lundi complété)
+        await applyWeeklyPlan(plan, bodies, {
+          globalEnabled: true,
+          quietHoursGuard: true,
+          completedToday: true,
+          now: practiceAt,
+        });
+        expect(pendingQueue.some((n) => n.id === 102)).toBe(true);
+        expect(loadWeeklyPlanCapacityState()?.globallyEnabled).toBe(true);
+
+        // Lance la reconvergence à 10:00 et la suspend exactement à `stage`
+        scheduleCallsWhileReconverging = 0;
+        pauseNextStage = true;
+        const inFlightReconvergence = reconvergeDeferredWeeklyReminders(reconvergeAt);
+        await gate.entered;
+
+        // Désactive pendant que la reconvergence est suspendue à l’attente native
+        await deactivate(service);
+        expect(pendingQueue.filter((n) => isWeeklyReminderId(n.id))).toEqual([]);
+        expect(loadWeeklyPlanCapacityState()?.globallyEnabled).toBe(false);
+
+        // Reprend la reconvergence suspendue : elle ne doit NI recréer `102`/`112`, NI réécrire `globallyEnabled: true`, NI réarmer de minuteur
+        gate.release();
+        const result = await inFlightReconvergence;
+
+        expect(result, `${stage} via ${label}`).toBeNull();
+        if (stage !== 'schedule') {
+          expect(scheduleCallsWhileReconverging, `${stage} via ${label}`).toBe(0);
+        }
+        expect(pendingQueue.find((n) => n.id === 102), `${stage} via ${label}`).toBeUndefined();
+        expect(
+          pendingQueue.filter((n) => isWeeklyReminderId(n.id)),
+          `${stage} via ${label}`,
+        ).toEqual([]);
+        expect(pendingQueue.map((n) => n.id), `${stage} via ${label}`).toEqual([999]);
+        expect(loadWeeklyPlanCapacityState()?.globallyEnabled, `${stage} via ${label}`).toBe(false);
+        expect(getDeferredWeeklyReconvergenceTimerCount(), `${stage} via ${label}`).toBe(0);
+      }
+    }
+  });
+
+  it('une désactivation intervenant à chaque attente native avant (ou pendant) schedule dans applyWeeklyPlan empêche toute programmation tardive et préserve globallyEnabled: false', async () => {
+    mocks.native = true;
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0);
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+
+    const plan = {
+      review: { enabled: true, time: '09:30', days: [2, 7] as (2 | 7)[] },
+      memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
+    };
+
+    const applyStages = [
+      'requestPermissions',
+      'getPending',
+      'cancel',
+      'schedule',
+    ] as const;
+
+    for (const stage of applyStages) {
+      localStorage.clear();
+      clearDeferredWeeklyReconvergenceTimers();
+      useAppearanceStore.setState({ reminderEnabled: true });
+
+      let pendingQueue: SimNotif[] = [
+        {
+          id: 102,
+          title: 'VersyFlow',
+          body: 'existing-weekly',
+          schedule: { on: { weekday: 2, hour: 9, minute: 0 }, repeats: true },
+        },
+        { id: 999, title: 'Foreign', body: 'keep' },
+      ];
+
+      let pauseStage = true;
+      let scheduleInvocations = 0;
+      let releaseStage!: () => void;
+      let markEntered!: () => void;
+      const enteredStage = new Promise<void>((resolve) => {
+        markEntered = resolve;
+      });
+      const stageGate = new Promise<void>((resolve) => {
+        releaseStage = resolve;
+      });
+
+      mocks.requestPermissions.mockImplementation(async () => {
+        if (pauseStage && stage === 'requestPermissions') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+        }
+        return { display: 'granted' };
+      });
+      mocks.getPending.mockImplementation(async () => {
+        if (pauseStage && stage === 'getPending') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+        }
+        return {
+          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+        };
+      });
+      mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+        const removeIds = () => {
+          const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+          pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+        };
+        if (pauseStage && stage === 'cancel') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+          removeIds();
+          return;
+        }
+        removeIds();
+      });
+      mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+        scheduleInvocations += 1;
+        const applyIncoming = () => {
+          const incoming = (opts?.notifications ?? []) as SimNotif[];
+          const incomingIds = new Set(incoming.map((n) => n.id));
+          pendingQueue = [
+            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+            ...incoming,
+          ];
+        };
+        if (pauseStage && stage === 'schedule') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+          applyIncoming();
+          return { notifications: [] };
+        }
+        applyIncoming();
+        return { notifications: [] };
+      });
+
+      const inFlightApply = applyWeeklyPlan(plan, bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: true,
+        now: practiceAt,
+      });
+      await enteredStage;
+
+      // La désactivation intervient pendant l’attente native `stage`
+      await cancelWeeklyPlanNotifications();
+
+      releaseStage();
+      await inFlightApply;
+
+      if (stage !== 'schedule') {
+        expect(scheduleInvocations, `applyWeeklyPlan paused at ${stage}`).toBe(0);
+      }
+      expect(
+        pendingQueue.filter((n) => isWeeklyReminderId(n.id)),
+        `applyWeeklyPlan paused at ${stage}`,
+      ).toEqual([]);
+      expect(pendingQueue.map((n) => n.id), `applyWeeklyPlan paused at ${stage}`).toEqual([999]);
+      expect(
+        loadWeeklyPlanCapacityState()?.globallyEnabled,
+        `applyWeeklyPlan paused at ${stage}`,
+      ).toBe(false);
+      expect(
+        getDeferredWeeklyReconvergenceTimerCount(),
+        `applyWeeklyPlan paused at ${stage}`,
+      ).toBe(0);
+
+      // Et une réactivation explicite ultérieure reprogramme proprement et repasse `globallyEnabled` à `true`
+      const reenableOutcome = await applyWeeklyPlan(plan, bodies, {
+        globalEnabled: true,
+        quietHoursGuard: true,
+        completedToday: false,
+        now: practiceAt,
+      });
+      expect(reenableOutcome, `re-enable after ${stage}`).toBe('native');
+      expect(loadWeeklyPlanCapacityState()?.globallyEnabled, `re-enable after ${stage}`).toBe(true);
+      expect(pendingQueue.some((n) => n.id === 102), `re-enable after ${stage}`).toBe(true);
+    }
+  });
+
+  it('une désactivation globale ou hebdomadaire intervenant à chaque attente native avant (ou pendant) schedule dans syncIntelligentSchedule ne reprogramme jamais d’alarme obsolète', async () => {
+    mocks.native = true;
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0);
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+
+    const plan = {
+      review: { enabled: true, time: '09:30', days: [2] as 2[] },
+      memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
+    };
+
+    const syncStages = [
+      'getPending',
+      'cancel',
+      'checkPermissions',
+      'schedule',
+    ] as const;
+
+    for (const stage of syncStages) {
+      localStorage.clear();
+      clearDeferredWeeklyReconvergenceTimers();
+      useAppearanceStore.setState({ reminderEnabled: true });
+      localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(plan));
+
+      let pendingQueue: SimNotif[] = [
+        { id: 201, title: 'VersyFlow', body: 'old-adaptive' },
+        {
+          id: 102,
+          title: 'VersyFlow',
+          body: 'old-weekly',
+          schedule: { on: { weekday: 2, hour: 9, minute: 30 }, repeats: true },
+        },
+        { id: 999, title: 'Foreign', body: 'keep' },
+      ];
+
+      let pauseStage = true;
+      let scheduleInvocations = 0;
+      let releaseStage!: () => void;
+      let markEntered!: () => void;
+      const enteredStage = new Promise<void>((resolve) => {
+        markEntered = resolve;
+      });
+      const stageGate = new Promise<void>((resolve) => {
+        releaseStage = resolve;
+      });
+
+      mocks.getPending.mockImplementation(async () => {
+        if (pauseStage && stage === 'getPending') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+        }
+        return {
+          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+        };
+      });
+      mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+        const removeIds = () => {
+          const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+          pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+        };
+        if (pauseStage && stage === 'cancel') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+          removeIds();
+          return;
+        }
+        removeIds();
+      });
+      mocks.checkPermissions.mockImplementation(async () => {
+        if (pauseStage && stage === 'checkPermissions') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+        }
+        return { display: 'granted' };
+      });
+      mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+        scheduleInvocations += 1;
+        const applyIncoming = () => {
+          const incoming = (opts?.notifications ?? []) as SimNotif[];
+          const incomingIds = new Set(incoming.map((n) => n.id));
+          pendingQueue = [
+            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+            ...incoming,
+          ];
+        };
+        if (pauseStage && stage === 'schedule') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+          applyIncoming();
+          return { notifications: [] };
+        }
+        applyIncoming();
+        return { notifications: [] };
+      });
+
+      const service = new NotificationService();
+      const inFlightSync = service.syncIntelligentSchedule({
+        settings: {
+          enabled: true,
+          time: '09:30',
+          cadence: 'daily',
+          adaptiveSpacing: false,
+          quietHoursGuard: true,
+        },
+        now: practiceAt,
+        locale: 'fr',
+      });
+      await enteredStage;
+
+      // Désactivation globale du consentement + annulation pendant l’attente native `stage`
+      saveAdaptiveReminderSettings({
+        enabled: false,
+        frequency: 1,
+        time: '09:30',
+        adaptiveSpacing: false,
+        quietHoursGuard: true,
+        cadence: 'daily',
+      });
+      await service.cancelAll();
+
+      releaseStage();
+      await inFlightSync;
+
+      if (stage !== 'schedule') {
+        expect(scheduleInvocations, `syncIntelligentSchedule paused at ${stage}`).toBe(0);
+      }
+      expect(pendingQueue.map((n) => n.id), `syncIntelligentSchedule paused at ${stage}`).toEqual([
+        999,
+      ]);
+      expect(
+        loadWeeklyPlanCapacityState()?.globallyEnabled,
+        `syncIntelligentSchedule paused at ${stage}`,
+      ).toBe(false);
+      expect(
+        getDeferredWeeklyReconvergenceTimerCount(),
+        `syncIntelligentSchedule paused at ${stage}`,
+      ).toBe(0);
+    }
+
+    // Et si seule `cancelWeeklyPlanNotifications()` intervient pendant `checkPermissions` d’un `syncIntelligentSchedule` actif,
+    // aucun rappel hebdomadaire n’est programmé et `globallyEnabled` reste `false`.
+    localStorage.clear();
+    clearDeferredWeeklyReconvergenceTimers();
+    useAppearanceStore.setState({ reminderEnabled: true });
+    localStorage.setItem(WEEKLY_PLAN_KEY, JSON.stringify(plan));
+
+    let weeklyOnlyQueue: SimNotif[] = [
+      {
+        id: 102,
+        title: 'VersyFlow',
+        body: 'old-weekly',
+        schedule: { on: { weekday: 2, hour: 9, minute: 30 }, repeats: true },
+      },
+      { id: 999, title: 'Foreign', body: 'keep' },
+    ];
+    let pauseCheckPerm = true;
+    let releaseCheckPerm!: () => void;
+    let markCheckPerm!: () => void;
+    const enteredCheckPerm = new Promise<void>((r) => {
+      markCheckPerm = r;
+    });
+    const checkPermGate = new Promise<void>((r) => {
+      releaseCheckPerm = r;
+    });
+
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: weeklyOnlyQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      weeklyOnlyQueue = weeklyOnlyQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.checkPermissions.mockImplementation(async () => {
+      if (pauseCheckPerm) {
+        pauseCheckPerm = false;
+        markCheckPerm();
+        await checkPermGate;
+      }
+      return { display: 'granted' };
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      weeklyOnlyQueue = [
+        ...weeklyOnlyQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    const service = new NotificationService();
+    const inFlightSyncWeeklyCancel = service.syncIntelligentSchedule({
+      settings: {
+        enabled: true,
+        time: '09:30',
+        cadence: 'daily',
+        adaptiveSpacing: false,
+        quietHoursGuard: true,
+      },
+      now: practiceAt,
+      locale: 'fr',
+    });
+    await enteredCheckPerm;
+    await cancelWeeklyPlanNotifications();
+    releaseCheckPerm();
+    await inFlightSyncWeeklyCancel;
+
+    expect(weeklyOnlyQueue.filter((n) => isWeeklyReminderId(n.id))).toEqual([]);
+    expect(loadWeeklyPlanCapacityState()?.globallyEnabled).toBe(false);
+    expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
+  });
+
+  it('une désactivation immédiate (avant la première attente native) ou à chaque attente de scheduleDailyReminders ne laisse aucune notification résiduelle', async () => {
+    mocks.native = true;
+    const practiceAt = new Date(2026, 10, 30, 8, 15, 0);
+    const reconvergeAt = new Date(2026, 10, 30, 10, 0, 0);
+
+    type SimNotif = {
+      id: number;
+      title?: string;
+      body?: string;
+      schedule?: {
+        on?: { weekday?: number; hour?: number; minute?: number };
+        at?: Date;
+        repeats?: boolean;
+      };
+    };
+
+    const plan = {
+      review: { enabled: true, time: '09:30', days: [2] as 2[] },
+      memorization: { enabled: false, time: '19:00', days: [] },
+    };
+
+    // 1. Préemption synchrone immédiate (pendant `import(...)` / `reconvergenceChain`, avant tout appel natif)
+    let pendingQueue: SimNotif[] = [{ id: 999, title: 'Foreign', body: 'keep' }];
+    mocks.getPending.mockImplementation(async () => ({
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+    }));
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
+    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+      const incoming = (opts?.notifications ?? []) as SimNotif[];
+      const incomingIds = new Set(incoming.map((n) => n.id));
+      pendingQueue = [
+        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+        ...incoming,
+      ];
+      return { notifications: [] };
+    });
+
+    await applyWeeklyPlan(plan, bodies, {
+      globalEnabled: true,
+      completedToday: true,
+      now: practiceAt,
+    });
+    expect(pendingQueue.some((n) => n.id === 102)).toBe(true);
+
+    const r1 = reconvergeDeferredWeeklyReminders(reconvergeAt);
+    const r2 = reconvergeDeferredWeeklyReminders(reconvergeAt);
+    const applyImmediate = applyWeeklyPlan(plan, bodies, {
+      globalEnabled: true,
+      completedToday: false,
+      now: reconvergeAt,
+    });
+    await cancelWeeklyPlanNotifications();
+    await Promise.all([r1, r2, applyImmediate]);
+
+    expect(pendingQueue.map((n) => n.id)).toEqual([999]);
+    expect(loadWeeklyPlanCapacityState()?.globallyEnabled).toBe(false);
+    expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
+
+    // 2. `scheduleDailyReminders` interrompu à chacune de ses attentes natives avant/pendant `schedule`
+    const dailyStages = [
+      'getPending-cancel',
+      'cancel',
+      'checkPermissions',
+      'requestPermissions',
+      'getPending-budget',
+      'schedule',
+    ] as const;
+
+    for (const stage of dailyStages) {
+      localStorage.clear();
+      clearDeferredWeeklyReconvergenceTimers();
+      pendingQueue = [
+        { id: 1, title: 'VersyFlow', body: 'old-daily' },
+        { id: 999, title: 'Foreign', body: 'keep' },
+      ];
+
+      let getPendingCount = 0;
+      let pauseStage = true;
+      let releaseStage!: () => void;
+      let markEntered!: () => void;
+      const enteredStage = new Promise<void>((r) => {
+        markEntered = r;
+      });
+      const stageGate = new Promise<void>((r) => {
+        releaseStage = r;
+      });
+
+      mocks.getPending.mockImplementation(async () => {
+        getPendingCount += 1;
+        if (
+          pauseStage &&
+          ((stage === 'getPending-cancel' && getPendingCount === 1) ||
+            (stage === 'getPending-budget' && getPendingCount === 2))
+        ) {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+        }
+        return {
+          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+        };
+      });
+      mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+        const removeIds = () => {
+          const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+          pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+        };
+        if (pauseStage && stage === 'cancel') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+          removeIds();
+          return;
+        }
+        removeIds();
+      });
+      mocks.checkPermissions.mockImplementation(async () => {
+        if (pauseStage && stage === 'checkPermissions') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+        }
+        return {
+          display: stage === 'requestPermissions' ? 'prompt' : 'granted',
+        };
+      });
+      mocks.requestPermissions.mockImplementation(async () => {
+        if (pauseStage && stage === 'requestPermissions') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+        }
+        return { display: 'granted' };
+      });
+      mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+        const applyIncoming = () => {
+          const incoming = (opts?.notifications ?? []) as SimNotif[];
+          const incomingIds = new Set(incoming.map((n) => n.id));
+          pendingQueue = [
+            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
+            ...incoming,
+          ];
+        };
+        if (pauseStage && stage === 'schedule') {
+          pauseStage = false;
+          markEntered();
+          await stageGate;
+          applyIncoming();
+          return { notifications: [] };
+        }
+        applyIncoming();
+        return { notifications: [] };
+      });
+
+      const service = new NotificationService();
+      const inFlightDaily = service.scheduleDailyReminders(
+        { enabled: true, frequency: 2, time: '08:00' },
+        'daily-body',
+      );
+      await enteredStage;
+      await service.scheduleDailyReminders({ enabled: false, frequency: 2, time: '08:00' });
+      releaseStage();
+      const scheduled = await inFlightDaily;
+
+      expect(scheduled, `scheduleDailyReminders paused at ${stage}`).toEqual([]);
+      expect(
+        pendingQueue.map((n) => n.id),
+        `scheduleDailyReminders paused at ${stage}`,
+      ).toEqual([999]);
+      expect(
+        loadWeeklyPlanCapacityState()?.globallyEnabled,
+        `scheduleDailyReminders paused at ${stage}`,
+      ).toBe(false);
+    }
   });
 });
