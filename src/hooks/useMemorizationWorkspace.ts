@@ -379,7 +379,14 @@ export function useMemorizationWorkspace(
             };
           }
 
-          const nowMs = state.answeredAt;
+          const nowMs = state.hasComputed
+            ? Math.max(
+                Date.now(),
+                state.answeredAt,
+                effectiveBase?.lastReviewedAt ?? 0,
+              )
+            : Math.max(state.answeredAt, effectiveBase?.lastReviewedAt ?? 0);
+          state.answeredAt = nowMs;
           const activeContext = state.context;
           const engineSnapshot =
             typeof (active.engine as { captureVerseSnapshot?: unknown })
@@ -737,13 +744,29 @@ export function useMemorizationWorkspace(
           state.persistedRecord ??
           state.computedRecord;
 
+        const persistedLogs =
+          saved &&
+          typeof (service as { getReviewLogsForRecord?: unknown })
+            .getReviewLogsForRecord === 'function'
+            ? await service
+                .getReviewLogsForRecord(saved.id, profileId)
+                .catch(() => null)
+            : null;
+
         if (currentGeneration !== generation.current) return;
         pending.current.delete(active.number);
         if (saved) {
           setEntries((current) =>
             current.map((entry) =>
               entry.number === active.number
-                ? { ...entry, record: saved, logs: entry.logs + 1 }
+                ? {
+                    ...entry,
+                    record: saved,
+                    logs: Math.max(
+                      entry.logs + 1,
+                      Array.isArray(persistedLogs) ? persistedLogs.length : 0,
+                    ),
+                  }
                 : entry,
             ),
           );

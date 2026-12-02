@@ -6,7 +6,9 @@
 import { SessionEngine } from './session-engine';
 import { MemorizationStorageAdapter } from './storage-adapter';
 import {
+  areOptionalRecordsEquivalent,
   fsrsRatingToString,
+  getRatingOrigin,
   mergeAppliedAttempts,
 } from './entities';
 import type { IFsrsEngine, FsrsState } from '@/domains/fsrs';
@@ -106,17 +108,69 @@ export class MemorizationService {
   async saveMemorizedRecord(record: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>, profileId?: string): Promise<void> {
     const effectiveId = profileId || this.profileId;
     const recordId = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
+    const origin = getRatingOrigin(record);
     await withBaseServiceRecordLock(`${effectiveId}:${recordId}`, async () => {
       const existing = await this.storageAdapter.getRecord(recordId);
+      if (
+        origin?.attemptRecord?.attemptId &&
+        existing?.appliedAttempts?.some(
+          (item) => item.attemptId === origin.attemptRecord?.attemptId,
+        )
+      ) {
+        return;
+      }
+
+      let candidate: Omit<MemorizationRecord, 'id' | 'learnerProfileId'> = record;
+      if (origin && !areOptionalRecordsEquivalent(existing, origin.priorSnapshot)) {
+        const effectiveAnsweredAt = Math.max(
+          origin.answeredAt,
+          existing?.lastReviewedAt ?? 0,
+        );
+        const priorState: FsrsState = existing
+          ? existing.fsrsState
+          : await this.fsrsEngine.newState(0, effectiveAnsweredAt);
+        const review = await this.fsrsEngine.review(
+          priorState,
+          origin.rating as FsrsRating,
+          effectiveAnsweredAt,
+        );
+        const nextStatus =
+          (origin.rating as FsrsRating) === FsrsRating.AGAIN
+            ? 'in-progress'
+            : existing?.status === 'mastered' ||
+                (review.state.stability > 30 && review.state.repetitions >= 5)
+              ? 'mastered'
+              : 'in-progress';
+        candidate = {
+          ...record,
+          status: nextStatus,
+          fsrsState: review.state,
+          favorite: existing ? existing.favorite : record.favorite,
+          tags: existing ? [...existing.tags] : record.tags,
+          createdAt: existing?.createdAt ?? record.createdAt,
+          lastReviewedAt: effectiveAnsweredAt,
+          nextReviewAt: review.due.getTime(),
+          reviewCount: (existing?.reviewCount ?? 0) + 1,
+          totalReviewMinutes:
+            (existing?.totalReviewMinutes ?? 0) + (origin.addedMinutes ?? 0),
+          wordPerformance: existing
+            ? existing.wordPerformance
+            : record.wordPerformance,
+        };
+      }
+
+      const incomingAttempts = origin?.attemptRecord
+        ? [...(candidate.appliedAttempts ?? []), origin.attemptRecord]
+        : candidate.appliedAttempts;
       const mergedAttempts = mergeAppliedAttempts(
         existing?.appliedAttempts,
-        record.appliedAttempts,
+        incomingAttempts,
       );
       // The service derives the profile id; it is the single source of truth, so it
       // is applied AFTER the spread and is not part of the input type.
       const fullRecord: MemorizationRecord = {
         id: recordId,
-        ...record,
+        ...candidate,
         learnerProfileId: effectiveId,
         ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
       };

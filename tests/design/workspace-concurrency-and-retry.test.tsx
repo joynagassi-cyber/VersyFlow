@@ -412,9 +412,13 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     );
     expect(finalRecord!.favorite).toBe(true);
     expect(finalRecord!.tags).toEqual(['pendant-echec']);
+    expect(finalRecord!.lastReviewedAt!).toBeGreaterThanOrEqual(
+      concurrent.record.lastReviewedAt!,
+    );
     expect(finalRecord!.wordPerformance.map((w) => w.wordIndex)).toEqual([0, 1]);
     expect(finalRecord!.totalReviewMinutes).toBeCloseTo(2, 2);
     expect(result.current.record?.reviewCount).toBe(3);
+    expect(result.current.reviewLogCount).toBe(3);
     expect(result.current.record?.favorite).toBe(true);
     expect(result.current.record?.tags).toEqual(['pendant-echec']);
 
@@ -530,6 +534,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     expect(finalRecord?.favorite).toBe(true);
     expect(result.current.record?.reviewCount).toBe(3);
     expect(result.current.record?.favorite).toBe(true);
+    expect(result.current.reviewLogCount).toBe(3);
 
     const logs = await logRepo.listByRecord(finalRecord!.id, USER_ID);
     expect(logs).toHaveLength(3);

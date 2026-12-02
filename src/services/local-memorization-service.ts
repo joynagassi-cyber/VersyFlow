@@ -894,13 +894,17 @@ export class LocalMemorizationService extends MemorizationService {
         if (origin) {
           if (!areOptionalRecordsEquivalent(existing, origin.priorSnapshot)) {
             recomputedFromLive = true;
+            const effectiveAnsweredAt = Math.max(
+              origin.answeredAt,
+              existing?.lastReviewedAt ?? 0,
+            );
             const priorState: FsrsState = existing
               ? existing.fsrsState
-              : await this.localFsrsEngine.newState(0, origin.answeredAt);
+              : await this.localFsrsEngine.newState(0, effectiveAnsweredAt);
             const rawReview = await this.localFsrsEngine.review(
               priorState,
               origin.rating as FsrsRating,
-              origin.answeredAt,
+              effectiveAnsweredAt,
             );
 
             let nextState: FsrsState;
@@ -912,12 +916,12 @@ export class LocalMemorizationService extends MemorizationService {
                 modality: origin.modality as LearningModality,
                 rating: origin.rating as FsrsRating,
                 maskRatio: origin.maskRatio,
-                now: origin.answeredAt,
+                now: effectiveAnsweredAt,
               });
               nextReviewAt = reconciled.due.getTime();
               nextState = {
                 ...reconciled.state,
-                lastReviewedAt: origin.answeredAt,
+                lastReviewedAt: effectiveAnsweredAt,
                 dueAt: nextReviewAt,
               };
             } else {
@@ -957,7 +961,7 @@ export class LocalMemorizationService extends MemorizationService {
               favorite: nextFavorite,
               tags: nextTags,
               createdAt: nextCreatedAt,
-              lastReviewedAt: origin.answeredAt,
+              lastReviewedAt: effectiveAnsweredAt,
               nextReviewAt,
               reviewCount: (existing?.reviewCount ?? 0) + 1,
               totalReviewMinutes: nextMinutes,
