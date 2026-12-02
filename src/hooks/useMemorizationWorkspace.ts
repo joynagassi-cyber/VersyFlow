@@ -258,10 +258,32 @@ export function useMemorizationWorkspace(
       const currentGeneration = generation.current;
       try {
         const nowMs = Date.now();
-        const priorState = active.record?.fsrsState ?? null;
+        const service = getMemorizationService(profileId);
         // Retry a failed record or review_log write idempotently without applying FSRS twice.
         let pendingState = pending.current.get(active.number);
         if (!pendingState) {
+          const liveExisting =
+            typeof service.getMemorizedRecord === 'function'
+              ? await service
+                  .getMemorizedRecord(
+                    coords.bookId,
+                    coords.chapter,
+                    active.number,
+                    coords.translationId,
+                    profileId,
+                  )
+                  .catch(() => null)
+              : null;
+          const baseRecord = liveExisting ?? active.record ?? null;
+          if (
+            baseRecord &&
+            typeof (active.engine as { syncRecord?: unknown }).syncRecord ===
+              'function'
+          ) {
+            active.engine.syncRecord(baseRecord);
+          }
+
+          const priorState = baseRecord?.fsrsState ?? null;
           const computed = await active.engine.rateCurrentVerse(rating);
           if (!computed) throw new Error('No rating produced');
 
@@ -293,7 +315,7 @@ export function useMemorizationWorkspace(
           }
 
           const mergedWords = mergeWordPerformance(
-            active.record?.wordPerformance ?? computed.wordPerformance,
+            baseRecord?.wordPerformance ?? computed.wordPerformance,
             context?.wordObservations,
           );
           const addedMinutes =
@@ -302,7 +324,7 @@ export function useMemorizationWorkspace(
               : 0.25;
 
           const mergedAttempts = mergeAppliedAttempts(
-            active.record?.appliedAttempts,
+            baseRecord?.appliedAttempts,
             computed.appliedAttempts,
           );
 
@@ -311,19 +333,19 @@ export function useMemorizationWorkspace(
             endVerse: undefined,
             targetType: 'single-verse',
             bibleVerseReference:
-              active.record?.bibleVerseReference && active.record.bibleVerseReference.includes(':')
-                ? active.record.bibleVerseReference
+              baseRecord?.bibleVerseReference && baseRecord.bibleVerseReference.includes(':')
+                ? baseRecord.bibleVerseReference
                 : referenceLabel,
             fsrsState: nextFsrsState,
             nextReviewAt,
             lastReviewedAt: nowMs,
             wordPerformance: mergedWords,
             totalReviewMinutes: Number(
-              ((active.record?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
+              ((baseRecord?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
             ),
-            favorite: active.record?.favorite ?? false,
-            tags: active.record?.tags ?? [],
-            createdAt: active.record?.createdAt ?? computed.createdAt,
+            favorite: baseRecord?.favorite ?? false,
+            tags: baseRecord?.tags ?? [],
+            createdAt: baseRecord?.createdAt ?? computed.createdAt,
             ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
           };
 
@@ -332,8 +354,8 @@ export function useMemorizationWorkspace(
             answeredAt: nowMs,
             rating: fsrsRatingToString(rating),
             actualInterval:
-              active.record?.lastReviewedAt != null
-                ? Math.max(0, Math.round((nowMs - active.record.lastReviewedAt) / 86_400_000))
+              baseRecord?.lastReviewedAt != null
+                ? Math.max(0, Math.round((nowMs - baseRecord.lastReviewedAt) / 86_400_000))
                 : null,
             predictedInterval: Math.max(
               0,
@@ -368,7 +390,6 @@ export function useMemorizationWorkspace(
           pending.current.set(active.number, pendingState);
         }
 
-        const service = getMemorizationService(profileId);
         if (!pendingState.recordSaved) {
           await service.saveMemorizedRecord(pendingState.record, profileId);
           const persistedRecord =

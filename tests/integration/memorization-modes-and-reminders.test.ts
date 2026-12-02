@@ -2173,6 +2173,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const rawUpsert = memRepo.upsert.bind(memRepo);
     let failRollbackUpsertOrRemove = false;
     const rawRemove = memRepo.remove.bind(memRepo);
+    const rawCompareAndRollback = memRepo.compareAndRollback.bind(memRepo);
 
     memRepo.upsert = async (uid, record) => {
       if (failRollbackUpsertOrRemove) {
@@ -2186,6 +2187,22 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
         throw new Error('simulated-rollback-remove-failure');
       }
       return rawRemove(uid, id);
+    };
+    memRepo.compareAndRollback = async (
+      uid,
+      persistedId,
+      expectedWritten,
+      previousRecord,
+    ) => {
+      if (failRollbackUpsertOrRemove) {
+        throw new Error('simulated-rollback-cas-failure');
+      }
+      return rawCompareAndRollback(
+        uid,
+        persistedId,
+        expectedWritten,
+        previousRecord,
+      );
     };
 
     const makeServiceInstance = (shouldFailLog: boolean) =>
@@ -2786,5 +2803,160 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(await logRepo.listByRecord(afterReplays!.id, USER_ID)).toHaveLength(
       1,
     );
+  });
+
+  it('executes CAS and rollback atomically in compareAndRollback so an intervening write to reviewCount=42 is never deleted or reverted', async () => {
+    const T0 = new Date(2026, 10, 29, 12, 0, 0).getTime();
+    const targetId = memRepo.computeId(USER_ID, {
+      bookId: 'mat',
+      chapterNumber: 5,
+      verseNumber: 9,
+      endVerse: undefined,
+      translationId: 'lsg',
+    });
+
+    // 1. Creation path (`previousRecord === null`): even if a separate `getById`
+    //    observed `reviewCount = 1` and a direct `upsert` wrote `reviewCount = 42`
+    //    right before `compareAndRollback` executes, the record MUST NOT be deleted.
+    const origCompareAndRollback = memRepo.compareAndRollback.bind(memRepo);
+    const origRemove = memRepo.remove.bind(memRepo);
+    let removeInvocations = 0;
+    memRepo.remove = async (uid: string, id: string) => {
+      removeInvocations += 1;
+      return origRemove(uid, id);
+    };
+
+    let injectPostCheckWrite = true;
+    memRepo.compareAndRollback = async (
+      uid,
+      persistedId,
+      expectedWritten,
+      previousRecord,
+    ) => {
+      if (injectPostCheckWrite) {
+        injectPostCheckWrite = false;
+        // Simulate an external read seeing `expectedWritten` (`reviewCount === 1`),
+        // followed immediately by an intervening direct write setting `reviewCount = 42`
+        // before the atomic repository rollback executes:
+        const observedBeforeIntervening = await memRepo.getById(uid, persistedId);
+        expect(observedBeforeIntervening?.reviewCount).toBe(1);
+        await memRepo.upsert(uid, {
+          ...observedBeforeIntervening!,
+          reviewCount: 42,
+          favorite: true,
+          tags: ['concurrent-42'],
+        });
+      }
+      return origCompareAndRollback(
+        uid,
+        persistedId,
+        expectedWritten,
+        previousRecord,
+      );
+    };
+
+    const failingCreateSvc = new LocalMemorizationService(
+      fsrs,
+      PROFILE_ID,
+      async () => USER_ID,
+      () => memRepo,
+      async () => {
+        throw new Error('log-write-failed-on-create');
+      },
+    );
+
+    await expect(
+      failingCreateSvc.recordLearningAttempt({
+        bookId: 'mat',
+        chapterNumber: 5,
+        verseNumber: 9,
+        translationId: 'lsg',
+        bibleVerseReference: 'Matthieu 5:9',
+        bibleVerseText: 'Heureux ceux qui procurent la paix.',
+        rating: Rating.GOOD,
+        modality: 'flashcard',
+        profileId: PROFILE_ID,
+        now: T0,
+        attemptId: 'att-atomic-cas-create',
+      }),
+    ).rejects.toThrow('log-write-failed-on-create');
+
+    expect(removeInvocations).toBe(0);
+    const surviving = await memRepo.getById(USER_ID, targetId);
+    expect(surviving).not.toBeNull();
+    expect(surviving?.reviewCount).toBe(42);
+    expect(surviving?.favorite).toBe(true);
+    expect(surviving?.tags).toEqual(['concurrent-42']);
+
+    // 2. Existing-record update path (`previousRecord !== null`): an intervening write
+    //    bumping `reviewCount` to 84 before `compareAndRollback` MUST NOT be reverted to 42.
+    injectPostCheckWrite = true;
+    memRepo.compareAndRollback = async (
+      uid,
+      persistedId,
+      expectedWritten,
+      previousRecord,
+    ) => {
+      if (injectPostCheckWrite) {
+        injectPostCheckWrite = false;
+        const observed = await memRepo.getById(uid, persistedId);
+        expect(observed?.reviewCount).toBe(43);
+        await memRepo.upsert(uid, {
+          ...observed!,
+          reviewCount: 84,
+        });
+      }
+      return origCompareAndRollback(
+        uid,
+        persistedId,
+        expectedWritten,
+        previousRecord,
+      );
+    };
+
+    await expect(
+      failingCreateSvc.recordLearningAttempt({
+        bookId: 'mat',
+        chapterNumber: 5,
+        verseNumber: 9,
+        translationId: 'lsg',
+        bibleVerseReference: 'Matthieu 5:9',
+        bibleVerseText: 'Heureux ceux qui procurent la paix.',
+        rating: Rating.GOOD,
+        modality: 'flashcard',
+        profileId: PROFILE_ID,
+        now: T0 + DAY_MS,
+        attemptId: 'att-atomic-cas-update',
+      }),
+    ).rejects.toThrow('log-write-failed-on-create');
+
+    const afterUpdateRace = await memRepo.getById(USER_ID, targetId);
+    expect(afterUpdateRace?.reviewCount).toBe(84);
+
+    // 3. Restore normal `compareAndRollback` and verify unobstructed rollback still works cleanly:
+    memRepo.compareAndRollback = origCompareAndRollback;
+    await expect(
+      failingCreateSvc.recordLearningAttempt({
+        bookId: 'mat',
+        chapterNumber: 5,
+        verseNumber: 9,
+        translationId: 'lsg',
+        bibleVerseReference: 'Matthieu 5:9',
+        bibleVerseText: 'Heureux ceux qui procurent la paix.',
+        rating: Rating.GOOD,
+        modality: 'flashcard',
+        profileId: PROFILE_ID,
+        now: T0 + 2 * DAY_MS,
+        attemptId: 'att-atomic-cas-clean-rollback',
+      }),
+    ).rejects.toThrow('log-write-failed-on-create');
+
+    const cleanlyRolledBack = await memRepo.getById(USER_ID, targetId);
+    expect(cleanlyRolledBack?.reviewCount).toBe(84);
+    expect(
+      cleanlyRolledBack?.appliedAttempts?.some(
+        (a) => a.attemptId === 'att-atomic-cas-clean-rollback',
+      ),
+    ).toBe(false);
   });
 });

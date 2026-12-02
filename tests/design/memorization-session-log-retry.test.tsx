@@ -223,4 +223,110 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
       'tok-prior-discover',
     ]);
   });
+
+  it('recalcule la notation depuis la fiche courante sous verrou sans écraser compteur, état FSRS, favori ni tags plus récents', async () => {
+    const staleAtSessionStart = {
+      id: 'uuid-canonical-joh-3-16',
+      learnerProfileId: 'prof-test',
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      verseTexts: ["Car Dieu a tant aimé le monde qu'il a donné son Fils unique."],
+      status: 'in-progress' as const,
+      fsrsState: {
+        stability: 2.4,
+        difficulty: 5.2,
+        recallProbability: 0.9,
+        lastInterval: 0,
+        nextInterval: 2,
+        elapsedDays: 0,
+        repetitions: 1,
+        requestedRetention: 0.9,
+      },
+      favorite: false,
+      tags: [],
+      createdAt: 1_764_700_000_000,
+      lastReviewedAt: 1_764_800_000_000,
+      nextReviewAt: 1_765_000_000_000,
+      reviewCount: 1,
+      totalReviewMinutes: 0.5,
+      wordPerformance: [],
+      writeRevision: 1,
+    };
+
+    const fresherLiveRecord = {
+      ...staleAtSessionStart,
+      fsrsState: {
+        stability: 18.5,
+        difficulty: 4.1,
+        recallProbability: 0.94,
+        lastInterval: 10,
+        nextInterval: 19,
+        elapsedDays: 10,
+        repetitions: 5,
+        requestedRetention: 0.9,
+      },
+      favorite: true,
+      tags: ['favori-soir', 'jean-3'],
+      lastReviewedAt: 1_766_000_000_000,
+      nextReviewAt: 1_767_600_000_000,
+      reviewCount: 5,
+      totalReviewMinutes: 4.25,
+      writeRevision: 5,
+    };
+
+    // Session s'initialise avec compteur = 1, favori = false, tags = []
+    mocks.getMemorizedRecord.mockResolvedValueOnce(staleAtSessionStart);
+    mocks.getById.mockResolvedValueOnce(staleAtSessionStart);
+
+    render(
+      <MemoryRouter initialEntries={['/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg']}>
+        <Routes>
+          <Route path="/memorization/session" element={<MemorizationSession />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const revealButton = await screen.findByRole('button', { name: 'journey.showText' });
+
+    // Entre-temps, la fiche courante passe à reviewCount = 5, favorite = true et tags récents
+    mocks.getById.mockResolvedValue(fresherLiveRecord);
+    mocks.getMemorizedRecord.mockResolvedValue(fresherLiveRecord);
+
+    fireEvent.click(revealButton);
+    fireEvent.click(screen.getByRole('button', { name: 'Bon' }));
+
+    await waitFor(() => {
+      expect(mocks.upsert).toHaveBeenCalledTimes(1);
+      expect(mocks.saveReviewLog).toHaveBeenCalledTimes(1);
+    });
+
+    const savedPayload = mocks.upsert.mock.calls[0]?.[1] as {
+      reviewCount: number;
+      favorite: boolean;
+      tags: string[];
+      totalReviewMinutes: number;
+      fsrsState: { stability: number; repetitions: number };
+    };
+    expect(savedPayload.reviewCount).toBe(6);
+    expect(savedPayload.favorite).toBe(true);
+    expect(savedPayload.tags).toEqual(['favori-soir', 'jean-3']);
+    expect(savedPayload.totalReviewMinutes).toBe(4.25);
+    expect(savedPayload.fsrsState.repetitions).toBe(6);
+    expect(savedPayload.fsrsState.stability).toBeGreaterThan(18.5);
+
+    const savedLog = mocks.saveReviewLog.mock.calls[0]?.[0] as {
+      stabilityBefore: number;
+      stabilityAfter: number;
+    };
+    expect(savedLog.stabilityBefore).toBe(18.5);
+    expect(savedLog.stabilityAfter).toBe(savedPayload.fsrsState.stability);
+
+    // Et fermer la session n'écrase jamais le dépôt avec d'anciennes fiches en mémoire
+    fireEvent.click(screen.getByRole('button', { name: /Fermer|common\.close/ }));
+    expect(mocks.upsert).toHaveBeenCalledTimes(1);
+  });
 });

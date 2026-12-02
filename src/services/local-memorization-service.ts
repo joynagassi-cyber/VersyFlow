@@ -255,6 +255,14 @@ export interface MemorizationRepoLike {
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
   ): Promise<void>;
   remove?(userId: string, recordId: string): Promise<void>;
+  compareAndRollback?(
+    userId: string,
+    persistedId: string,
+    expectedWritten: MemorizationRecord,
+    previousRecord:
+      | Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>
+      | null,
+  ): Promise<boolean>;
   computeId?(
     userId: string,
     record: Pick<
@@ -489,26 +497,33 @@ export class LocalMemorizationService extends MemorizationService {
     expectedWritten: MemorizationRecord,
   ): Promise<boolean> {
     try {
+      const previousPayload = previousSnapshot
+        ? {
+            ...this.toRepoRecord(previousSnapshot),
+            appliedAttempts: previousSnapshot.appliedAttempts ?? [],
+          }
+        : null;
+
+      if (typeof this.repo.compareAndRollback === 'function') {
+        return await this.repo.compareAndRollback(
+          userId,
+          persistedId,
+          expectedWritten,
+          previousPayload,
+        );
+      }
+
       const current = await this.repo.getById(userId, persistedId);
       if (!current) {
-        // If our failed attempt created the row and it is already gone, nothing
-        // remains to clean up; if the row existed before and another operation
-        // deleted it in the meantime, never resurrect it.
         return previousSnapshot === null;
       }
 
       if (!areRecordsEquivalentForCas(current, expectedWritten)) {
-        // Another write modified or superseded this record after our upsert
-        // (even if it preserved our `commitToken` inside `appliedAttempts`) —
-        // never delete or overwrite the subsequent write.
         return false;
       }
 
-      if (previousSnapshot) {
-        await this.repo.upsert(userId, {
-          ...this.toRepoRecord(previousSnapshot),
-          appliedAttempts: previousSnapshot.appliedAttempts ?? [],
-        });
+      if (previousPayload) {
+        await this.repo.upsert(userId, previousPayload);
         return true;
       }
       if (typeof this.repo.remove === 'function') {

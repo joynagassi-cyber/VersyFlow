@@ -32,6 +32,22 @@ export interface IMemorizationRepository {
   listByStatus(userId: string, status: MemorizationStatus): Promise<MemorizationRecord[]>;
   /** Delete a record by its deterministic id. */
   remove(userId: string, recordId: string): Promise<void>;
+  /**
+   * Atomically verify that the stored record for `persistedId` still matches
+   * `expectedWritten` and, in the same indivisible repository step without
+   * yielding between comparison and mutation, either restore `previousRecord`
+   * (when non-null) or delete `persistedId` (when `previousRecord === null`).
+   * Returns `true` when rolled back (or already absent on a creation rollback),
+   * and `false` when an intervening write or deletion superseded the record.
+   */
+  compareAndRollback(
+    userId: string,
+    persistedId: string,
+    expectedWritten: MemorizationRecord,
+    previousRecord:
+      | Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>
+      | null,
+  ): Promise<boolean>;
   /** Deterministic record id for a verse tuple. */
   computeId(
     userId: string,

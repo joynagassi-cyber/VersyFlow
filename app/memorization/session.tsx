@@ -41,6 +41,7 @@ import {
 } from '@/infrastructure/repository/mode-repositories';
 import { withRecordMutationLock } from '@/services/local-memorization-service';
 import {
+  areRecordsEquivalentForCas,
   fsrsRatingToString,
   mergeAppliedAttempts,
   type MemorizationRecord,
@@ -51,6 +52,32 @@ import { MemorizationSessionSkeleton } from '@/components/ui/ScreenSkeletons';
 
 const resolveUserId = async (): Promise<string | null> =>
   getSyncUserIdProvider().resolveUserId();
+
+function pickFreshestRecord(
+  repoCandidate: MemorizationRecord | null,
+  serviceCandidate: MemorizationRecord | null,
+): MemorizationRecord | null {
+  if (repoCandidate && !serviceCandidate) return repoCandidate;
+  if (!repoCandidate && serviceCandidate) return serviceCandidate;
+  if (!repoCandidate || !serviceCandidate) return null;
+
+  const repoRev = repoCandidate.writeRevision ?? 0;
+  const svcRev = serviceCandidate.writeRevision ?? 0;
+  if (repoRev !== svcRev) {
+    return repoRev > svcRev ? repoCandidate : serviceCandidate;
+  }
+  if (repoCandidate.reviewCount !== serviceCandidate.reviewCount) {
+    return repoCandidate.reviewCount > serviceCandidate.reviewCount
+      ? repoCandidate
+      : serviceCandidate;
+  }
+  const repoLast = repoCandidate.lastReviewedAt ?? 0;
+  const svcLast = serviceCandidate.lastReviewedAt ?? 0;
+  if (repoLast !== svcLast) {
+    return repoLast > svcLast ? repoCandidate : serviceCandidate;
+  }
+  return repoCandidate;
+}
 
 function parseReference(reference: string) {
   const match = reference.match(/^(.+?)\s*(\d+)(?::(\d+)(?:-(\d+))?)?$/i);
@@ -89,11 +116,10 @@ export default function MemorizationSession() {
     new Map<
       number,
       {
-        record: MemorizationRecord;
         rating: Rating;
-        priorStability: number;
-        priorDifficulty: number;
         answeredAt: number;
+        persistedRecord: MemorizationRecord | null;
+        logEntry: Omit<ReviewLogEntry, 'id'> | null;
         recordSaved: boolean;
         logSaved: boolean;
       }
@@ -230,112 +256,209 @@ export default function MemorizationSession() {
     setComplete(engine.isComplete());
   }, [engine]);
 
-  const persistRecord = useCallback(
-    async (record: MemorizationRecord) => {
-      const userId = await resolveUserId();
-      if (!userId) {
-        console.warn('[MemorizationSession] no user session; record not persisted');
-        return;
-      }
-      const displayRef =
-        record.bibleVerseReference && record.bibleVerseReference.includes(':')
-          ? record.bibleVerseReference
-          : `${bibleBookName(record.bookId, lang)} ${record.chapterNumber}:${record.verseNumber}`;
-
-      const repo = getMemorizationRepository();
-      const canonicalId =
-        typeof repo.computeId === 'function'
-          ? repo.computeId(userId, {
-              bookId: record.bookId,
-              chapterNumber: record.chapterNumber,
-              verseNumber: record.verseNumber,
-              endVerse: undefined,
-              translationId: record.translationId,
-            })
-          : `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
-
-      await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
-        const liveExisting =
-          typeof repo.getById === 'function'
-            ? await repo.getById(userId, canonicalId).catch(() => null)
-            : null;
-        const mergedAttempts = mergeAppliedAttempts(
-          liveExisting?.appliedAttempts,
-          record.appliedAttempts,
-        );
-
-        await repo.upsert(userId, {
-          bookId: record.bookId,
-          chapterNumber: record.chapterNumber,
-          verseNumber: record.verseNumber,
-          endVerse: undefined,
-          translationId: record.translationId,
-          bibleVerseReference: displayRef,
-          bibleVerseText: record.bibleVerseText,
-          verseTexts: [record.bibleVerseText],
-          status: record.status,
-          fsrsState: record.fsrsState,
-          nextReviewAt: record.nextReviewAt,
-          createdAt: record.createdAt,
-          lastReviewedAt: record.lastReviewedAt,
-          reviewCount: record.reviewCount,
-          totalReviewMinutes: record.totalReviewMinutes,
-          wordPerformance: record.wordPerformance,
-          favorite: record.favorite,
-          tags: record.tags,
-          targetId: record.targetId,
-          targetType: 'single-verse',
-          ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
-        });
-      });
-    },
-    [lang],
-  );
-
   const persistPendingRating = useCallback(
     async (state: {
-      record: MemorizationRecord;
       rating: Rating;
-      priorStability: number;
-      priorDifficulty: number;
       answeredAt: number;
+      persistedRecord: MemorizationRecord | null;
+      logEntry: Omit<ReviewLogEntry, 'id'> | null;
       recordSaved: boolean;
       logSaved: boolean;
     }) => {
+      if (!engine) {
+        throw new Error('[MemorizationSession] engine not ready');
+      }
       const userId = await resolveUserId();
       if (!userId) {
         throw new Error('[MemorizationSession] no user session; rating not persisted');
       }
 
-      if (!state.recordSaved) {
-        await persistRecord(state.record);
-        state.recordSaved = true;
+      const verse = engine.getCurrentVerseData();
+      if (!verse) {
+        throw new Error('[MemorizationSession] no active verse');
       }
 
+      const repo = getMemorizationRepository();
       const service = getMemorizationService(learnerProfileId);
-      if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
-        if (!state.logSaved) {
-          const canonicalId = getMemorizationRepository().computeId(userId, {
-            bookId: state.record.bookId,
-            chapterNumber: state.record.chapterNumber,
-            verseNumber: state.record.verseNumber,
+      const canonicalId =
+        typeof repo.computeId === 'function'
+          ? repo.computeId(userId, {
+              bookId: verse.bookId,
+              chapterNumber: verse.chapter,
+              verseNumber: verse.verse,
+              endVerse: undefined,
+              translationId: verse.translationId,
+            })
+          : `${verse.bookId}:${verse.chapter}:${verse.verse}:${verse.translationId}`;
+
+      if (!state.recordSaved) {
+        await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
+          const repoCandidate =
+            typeof repo.getById === 'function'
+              ? await repo.getById(userId, canonicalId).catch(() => null)
+              : null;
+          const serviceCandidate =
+            typeof service.getMemorizedRecord === 'function'
+              ? await service
+                  .getMemorizedRecord(
+                    verse.bookId,
+                    verse.chapter,
+                    verse.verse,
+                    verse.translationId,
+                    learnerProfileId,
+                  )
+                  .catch(() => null)
+              : null;
+          let liveExisting = pickFreshestRecord(repoCandidate, serviceCandidate);
+          const enginePrior =
+            engine
+              .getRecords()
+              .find(
+                (r) =>
+                  r.bookId === verse.bookId &&
+                  r.chapterNumber === verse.chapter &&
+                  r.verseNumber === verse.verse &&
+                  r.translationId === verse.translationId,
+              ) ?? null;
+          let effectivePrior = liveExisting ?? enginePrior;
+
+          if (
+            liveExisting &&
+            typeof (engine as { syncRecord?: unknown }).syncRecord === 'function'
+          ) {
+            engine.syncRecord(liveExisting);
+          }
+
+          let computed = await engine.rateCurrentVerse(
+            state.rating,
+            state.answeredAt,
+          );
+          if (!computed) {
+            throw new Error('[MemorizationSession] rating computation failed');
+          }
+
+          if (typeof repo.getById === 'function') {
+            const postComputeLive = await repo
+              .getById(userId, canonicalId)
+              .catch(() => null);
+            if (
+              postComputeLive &&
+              (!liveExisting ||
+                !areRecordsEquivalentForCas(postComputeLive, liveExisting))
+            ) {
+              liveExisting = postComputeLive;
+              effectivePrior = postComputeLive;
+              if (
+                typeof (engine as { syncRecord?: unknown }).syncRecord ===
+                'function'
+              ) {
+                engine.syncRecord(postComputeLive);
+              }
+              const recomputed = await engine.rateCurrentVerse(
+                state.rating,
+                state.answeredAt,
+              );
+              if (recomputed) {
+                computed = recomputed;
+              }
+            }
+          }
+
+          const displayRef =
+            effectivePrior?.bibleVerseReference &&
+            effectivePrior.bibleVerseReference.includes(':')
+              ? effectivePrior.bibleVerseReference
+              : computed.bibleVerseReference &&
+                  computed.bibleVerseReference.includes(':')
+                ? computed.bibleVerseReference
+                : `${bibleBookName(computed.bookId, lang)} ${computed.chapterNumber}:${computed.verseNumber}`;
+
+          const mergedAttempts = mergeAppliedAttempts(
+            effectivePrior?.appliedAttempts,
+            computed.appliedAttempts,
+          );
+          const priorStability = effectivePrior?.fsrsState?.stability ?? 0;
+          const priorDifficulty = effectivePrior?.fsrsState?.difficulty ?? 0;
+          const persistedFavorite =
+            effectivePrior !== null ? effectivePrior.favorite : computed.favorite;
+          const persistedTags =
+            effectivePrior !== null ? [...effectivePrior.tags] : computed.tags;
+          const persistedMinutes =
+            effectivePrior !== null
+              ? effectivePrior.totalReviewMinutes
+              : computed.totalReviewMinutes;
+          const persistedWordPerf =
+            effectivePrior !== null
+              ? effectivePrior.wordPerformance
+              : computed.wordPerformance;
+          const persistedCreatedAt =
+            effectivePrior?.createdAt ?? computed.createdAt;
+
+          await repo.upsert(userId, {
+            bookId: computed.bookId,
+            chapterNumber: computed.chapterNumber,
+            verseNumber: computed.verseNumber,
             endVerse: undefined,
-            translationId: state.record.translationId,
+            translationId: computed.translationId,
+            bibleVerseReference: displayRef,
+            bibleVerseText: computed.bibleVerseText,
+            verseTexts: [computed.bibleVerseText],
+            status: computed.status,
+            fsrsState: computed.fsrsState,
+            nextReviewAt: computed.nextReviewAt,
+            createdAt: persistedCreatedAt,
+            lastReviewedAt: computed.lastReviewedAt,
+            reviewCount: computed.reviewCount,
+            totalReviewMinutes: persistedMinutes,
+            wordPerformance: persistedWordPerf,
+            favorite: persistedFavorite,
+            tags: persistedTags,
+            targetId: computed.targetId,
+            targetType: 'single-verse',
+            ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
           });
-          const logEntry: Omit<ReviewLogEntry, 'id'> = {
+
+          const finalPersisted: MemorizationRecord = {
+            ...computed,
+            id: canonicalId,
+            bibleVerseReference: displayRef,
+            createdAt: persistedCreatedAt,
+            totalReviewMinutes: persistedMinutes,
+            wordPerformance: persistedWordPerf,
+            favorite: persistedFavorite,
+            tags: persistedTags,
+            ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
+          };
+          if (
+            typeof (engine as { syncRecord?: unknown }).syncRecord === 'function'
+          ) {
+            engine.syncRecord(finalPersisted);
+          }
+
+          state.persistedRecord = finalPersisted;
+          state.logEntry = {
             memorizationRecordId: canonicalId,
             answeredAt: state.answeredAt,
             rating: fsrsRatingToString(state.rating),
-            actualInterval: state.record.fsrsState.elapsedDays ?? null,
-            predictedInterval: state.record.fsrsState.nextInterval ?? 0,
-            stabilityBefore: state.priorStability,
-            stabilityAfter: state.record.fsrsState.stability,
-            difficultyBefore: state.priorDifficulty,
-            difficultyAfter: state.record.fsrsState.difficulty,
+            actualInterval: computed.fsrsState.elapsedDays ?? null,
+            predictedInterval: computed.fsrsState.nextInterval ?? 0,
+            stabilityBefore: priorStability,
+            stabilityAfter: computed.fsrsState.stability,
+            difficultyBefore: priorDifficulty,
+            difficultyAfter: computed.fsrsState.difficulty,
             wordPerformance: [],
           };
+          state.recordSaved = true;
+        });
+      }
+
+      if (
+        typeof (service as { saveReviewLog?: unknown }).saveReviewLog ===
+        'function'
+      ) {
+        if (!state.logSaved && state.logEntry) {
           // Never swallow review_log write failures: surface `saveError` and allow idempotent retry
-          await service.saveReviewLog(logEntry, learnerProfileId);
+          await service.saveReviewLog(state.logEntry, learnerProfileId);
           state.logSaved = true;
         }
       } else {
@@ -347,16 +470,7 @@ export default function MemorizationSession() {
       }
       notifyPracticeCompleted(lang);
     },
-    [lang, learnerProfileId, persistRecord],
-  );
-
-  const persistAllRecords = useCallback(
-    async (records: MemorizationRecord[]) => {
-      for (const record of records) {
-        await persistRecord(record);
-      }
-    },
-    [persistRecord],
+    [engine, lang, learnerProfileId],
   );
 
   const verseData = engine ? engine.getCurrentVerseData() : null;
@@ -414,8 +528,7 @@ export default function MemorizationSession() {
   const totalVerses = engine.getTotalVerses();
   const currentIndex = engine.getCurrentVerseIndex();
 
-  const closeSession = async () => {
-    await persistAllRecords(engine.getRecords());
+  const closeSession = () => {
     eventBus.emit({
       id: crypto.randomUUID(),
       type: DomainEventTypes.SESSION_ABANDONED,
@@ -438,16 +551,11 @@ export default function MemorizationSession() {
   const rateVerse = async (rating: Rating) => {
     let pendingState = pendingRatingRef.current.get(currentIndex);
     if (!pendingState) {
-      const priorStability = activeExistingRecord?.fsrsState?.stability ?? 0;
-      const priorDifficulty = activeExistingRecord?.fsrsState?.difficulty ?? 0;
-      const record = await engine.rateCurrentVerse(rating);
-      if (!record) return;
       pendingState = {
-        record,
         rating,
-        priorStability,
-        priorDifficulty,
         answeredAt: Date.now(),
+        persistedRecord: null,
+        logEntry: null,
         recordSaved: false,
         logSaved: false,
       };
@@ -456,13 +564,14 @@ export default function MemorizationSession() {
 
     await persistPendingRating(pendingState);
     pendingRatingRef.current.delete(currentIndex);
-    setLastScheduledDays(pendingState.record.fsrsState.nextInterval ?? 0);
+    setLastScheduledDays(
+      pendingState.persistedRecord?.fsrsState.nextInterval ?? 0,
+    );
     setRated(true);
     refresh();
   };
 
-  const proceedSession = async () => {
-    await persistAllRecords(engine.getRecords());
+  const proceedSession = () => {
     setRevealed(false);
     setRated(false);
     engine.nextVerse();
@@ -478,7 +587,7 @@ export default function MemorizationSession() {
     }
   };
 
-  const run = async (operation: () => Promise<void>) => {
+  const run = async (operation: () => Promise<void> | void) => {
     if (busy) return;
     setBusy(true);
     setSaveError(false);

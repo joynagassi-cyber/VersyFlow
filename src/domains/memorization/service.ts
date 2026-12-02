@@ -6,7 +6,6 @@
 import { SessionEngine } from './session-engine';
 import { MemorizationStorageAdapter } from './storage-adapter';
 import {
-  areRecordsEquivalentForCas,
   fsrsRatingToString,
   mergeAppliedAttempts,
 } from './entities';
@@ -294,17 +293,9 @@ export class MemorizationService {
           try {
             await this.saveReviewLog(reviewLog, effectiveProfileId);
           } catch (logError) {
-            const currentAfterFail = await this.storageAdapter
-              .getRecord(recordId)
-              .catch(() => null);
-            if (
-              currentAfterFail &&
-              areRecordsEquivalentForCas(currentAfterFail, record)
-            ) {
-              await this.storageAdapter
-                .saveRecord(previousSnapshot)
-                .catch(() => {});
-            }
+            await this.storageAdapter
+              .compareAndRestoreRecord(recordId, record, previousSnapshot)
+              .catch(() => false);
             throw logError;
           }
 

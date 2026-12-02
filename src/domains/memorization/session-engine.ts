@@ -155,6 +155,28 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
 
   // ---- rating / scoring ----
 
+  /**
+   * Synchronize an in-memory verse record with the latest persisted snapshot
+   * before computing a rating under a per-record lock, so external updates to
+   * `reviewCount`, `fsrsState`, `favorite`, `tags`, or `appliedAttempts` are
+   * never overwritten by stale session state.
+   */
+  syncRecord(record: MemorizationRecord): void {
+    const idx = this.records.findIndex(
+      (r) =>
+        r.id === record.id ||
+        (r.bookId === record.bookId &&
+          r.chapterNumber === record.chapterNumber &&
+          r.verseNumber === record.verseNumber &&
+          r.translationId === record.translationId),
+    );
+    if (idx >= 0) {
+      this.records[idx] = record;
+    } else {
+      this.records.push(record);
+    }
+  }
+
   async rateCurrentVerse(rating: Rating, now?: Date | number): Promise<MemorizationRecord | null> {
     if (this.verses.length === 0 || this.phase === 'idle' || this.abandoned) return null;
     if (!this.passageParams) return null;

@@ -22,6 +22,7 @@ import type { IStreakRepository, StreakRecord } from '@/domains/streaks/reposito
 import type { ITelemetryUploadPort } from '@/infrastructure/telemetry/upload-adapter';
 import type { MemorizationRecord } from '@/domains/memorization';
 import type { ReviewLogEntry } from '@/domains/memorization';
+import { areRecordsEquivalentForCas } from '@/domains/memorization/entities';
 import type { LearnerProfile } from '@/domains/learner-profile';
 import type { Family, FamilyMembership } from '@/domains/family';
 import type { FamilyInvitation } from '@/domains/family-invitation';
@@ -502,6 +503,87 @@ export class MockMemorizationRepository implements IMemorizationRepository {
         (alias.canonicalId === resolvedId || alias.legacyId === recordId),
     );
     recordMockMutation('memorization_records', 'delete', { id: resolvedId });
+  }
+
+  async compareAndRollback(
+    userId: string,
+    persistedId: string,
+    expectedWritten: MemorizationRecord,
+    previousRecord:
+      | Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>
+      | null,
+  ): Promise<boolean> {
+    const uid = owner(userId);
+    const healedRows = this.deduplicateUserRecords(uid);
+    const resolvedId = resolveUserRecordAlias(uid, healedRows, persistedId);
+    const current =
+      healedRows.find((row) => row.id === resolvedId && row.userId === uid) ??
+      null;
+
+    if (!current) {
+      return previousRecord === null;
+    }
+
+    if (!areRecordsEquivalentForCas(current, expectedWritten)) {
+      return false;
+    }
+
+    if (previousRecord === null) {
+      mockDb.removeWhere<StoredRecord>(
+        'memorization_records',
+        (row) => row.id === resolvedId && row.userId === uid,
+      );
+      mockDb.removeWhere<StoredRecordAlias>(
+        'memorization_record_aliases',
+        (alias) =>
+          alias.userId === uid &&
+          (alias.canonicalId === resolvedId || alias.legacyId === persistedId),
+      );
+      recordMockMutation('memorization_records', 'delete', { id: resolvedId });
+      return true;
+    }
+
+    const canonicalEnd = canonicalRecordEndVerse(previousRecord, healedRows);
+    const normalizedRef =
+      canonicalEnd === undefined &&
+      /^\d+$/.test((previousRecord.bibleVerseReference ?? '').trim())
+        ? `${bibleBookName(previousRecord.bookId, 'fr')} ${previousRecord.chapterNumber}:${previousRecord.verseNumber}`
+        : previousRecord.bibleVerseReference;
+    const resolvedAppliedAttempts =
+      previousRecord.appliedAttempts !== undefined
+        ? previousRecord.appliedAttempts.length > 0
+          ? previousRecord.appliedAttempts
+          : undefined
+        : undefined;
+
+    const restored: StoredRecord = {
+      ...previousRecord,
+      bibleVerseReference: normalizedRef,
+      endVerse: canonicalEnd,
+      verseTexts:
+        canonicalEnd !== undefined
+          ? previousRecord.verseTexts
+          : previousRecord.bibleVerseText
+            ? [previousRecord.bibleVerseText]
+            : previousRecord.verseTexts,
+      targetType: canonicalEnd ? ('passage' as const) : ('single-verse' as const),
+      id: resolvedId,
+      targetId: canonicalEnd ? previousRecord.targetId || resolvedId : resolvedId,
+      userId: uid,
+      learnerProfileId: current.learnerProfileId ?? '',
+      createdAt: previousRecord.createdAt ?? current.createdAt ?? Date.now(),
+      ...(resolvedAppliedAttempts !== undefined
+        ? { appliedAttempts: resolvedAppliedAttempts }
+        : { appliedAttempts: undefined }),
+      writeRevision: (current.writeRevision ?? 0) + 1,
+    };
+    mockDb.put('memorization_records', restored);
+    recordMockMutation('memorization_records', 'update', {
+      id: resolvedId,
+      reference: restored.bibleVerseReference,
+      status: restored.status,
+    });
+    return true;
   }
 }
 

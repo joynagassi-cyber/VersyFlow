@@ -9,11 +9,38 @@
  */
 
 import type { IStorage } from '@/infrastructure/storage/storage-types';
-import type { MemorizationRecord, ReviewLogEntry } from './entities';
+import {
+  areRecordsEquivalentForCas,
+  type MemorizationRecord,
+  type ReviewLogEntry,
+} from './entities';
 
 /** Maximum retry count for read-modify-write operations */
 const MAX_RETRY_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 100;
+const storageRecordKeyLocks = new Map<string, Promise<void>>();
+
+async function withStorageRecordKeyLock<T>(
+  storageKey: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const previous = storageRecordKeyLocks.get(storageKey) ?? Promise.resolve();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const queued = previous.catch(() => {}).then(() => gate);
+  storageRecordKeyLocks.set(storageKey, queued);
+  await previous.catch(() => {});
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (storageRecordKeyLocks.get(storageKey) === queued) {
+      storageRecordKeyLocks.delete(storageKey);
+    }
+  }
+}
 
 /**
  * Helper: serialize and persist a review log entry with read-modify-write retry
@@ -92,7 +119,28 @@ export class MemorizationStorageAdapter {
   ) {}
 
   async saveRecord(record: MemorizationRecord): Promise<void> {
-    await this.storage.set(this.keyPrefix + 'record:' + record.id, JSON.stringify(record));
+    const key = this.keyPrefix + 'record:' + record.id;
+    await withStorageRecordKeyLock(key, async () => {
+      await this.storage.set(key, JSON.stringify(record));
+    });
+  }
+
+  async compareAndRestoreRecord(
+    recordId: string,
+    expectedWritten: MemorizationRecord,
+    previousRecord: MemorizationRecord,
+  ): Promise<boolean> {
+    const key = this.keyPrefix + 'record:' + recordId;
+    return withStorageRecordKeyLock(key, async () => {
+      const str = await this.storage.get(key);
+      if (!str) return false;
+      const current = JSON.parse(str) as MemorizationRecord;
+      if (!areRecordsEquivalentForCas(current, expectedWritten)) {
+        return false;
+      }
+      await this.storage.set(key, JSON.stringify(previousRecord));
+      return true;
+    });
   }
 
   async saveReviewLog(logEntry: ReviewLogEntry): Promise<void> {
