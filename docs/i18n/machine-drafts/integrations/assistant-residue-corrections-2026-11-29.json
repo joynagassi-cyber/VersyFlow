@@ -1,0 +1,3216 @@
+{
+  "schemaVersion": 1,
+  "status": "assistant-residue-corrected-native-review-pending",
+  "nativeReviewed": false,
+  "appliedAt": "2026-11-29",
+  "totalReplacements": 569,
+  "localesCount": 45,
+  "knownLegacyLimitations": [],
+  "locales": [
+    {
+      "locale": "en",
+      "count": 1,
+      "beforeSha256": "13b94bc5d9db083fc3f646bd0620289b5eda0a7dd431ad09b85dfe49dcb2a5af",
+      "afterSha256": "b2e8df86f4fc8391aca3289a61177c90a3d437a89d4c13dac1bfb32870e9df60",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Select verse {n}"
+        }
+      ]
+    },
+    {
+      "locale": "ar",
+      "count": 1,
+      "beforeSha256": "a480667115dae328ef61e5ac622d5228904d730c5a094bc2059839ae453d5798",
+      "afterSha256": "5c81388faba2fb67bb40e1d51e281181bf1e6bda46ae3e348adaed903dff3194",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "تحديد الآية {n}"
+        }
+      ]
+    },
+    {
+      "locale": "de",
+      "count": 3,
+      "beforeSha256": "b25caaaa3aaf168731ea30131d3fb221db6b6770430a45ff1a6e0f5cc30dda33",
+      "afterSha256": "232a590216d7a11adcd61b3f3f8577c0e5c944a16dcfaacf2cd5752c5b607b5a",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Vers {n} auswählen"
+        },
+        {
+          "key": "progress.inProgress",
+          "before": "In Progress",
+          "after": "In Bearbeitung"
+        },
+        {
+          "key": "semantic.community",
+          "before": "Community",
+          "after": "Themengruppe"
+        }
+      ]
+    },
+    {
+      "locale": "zh",
+      "count": 2,
+      "beforeSha256": "04bb68eb266801ca32063c14d72b950a850709d7533ae8dab5231ffee1c1ecb5",
+      "afterSha256": "e798ff5f327f0a92636f96cec56064e004da30ba7241af8f24df2f5e86b26fe0",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "选择第 {n} 节经文"
+        },
+        {
+          "key": "stats.memoryVerse",
+          "before": "Verse 分析结果",
+          "after": "经文分析结果"
+        }
+      ]
+    },
+    {
+      "locale": "zh-Hant",
+      "count": 4,
+      "beforeSha256": "53bb4464a8f27b5747cebc7caecbba50ad99278660d63ccf8451c5227fcfabe0",
+      "afterSha256": "15226815aceb3942ec4adbf3877a8a5d803315ed33d04d802b731486d9c3f3b5",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "選擇第 {n} 節經文"
+        },
+        {
+          "key": "stats.memoryVerse",
+          "before": "Verse 分析結果",
+          "after": "經文分析結果"
+        },
+        {
+          "key": "progress.avgSession",
+          "before": "每 sessions 平均時間",
+          "after": "每次練習平均時間"
+        },
+        {
+          "key": "progress.sessionMetrics",
+          "before": "sessions 指標",
+          "after": "練習指標"
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "count": 1,
+      "beforeSha256": "793a9f3eb4c9e9a0b85497a2924ea47a557302326b0903a8ef1d2bccb4b4641d",
+      "afterSha256": "7d576765784fb9a5564f4605dc699679540c1487c77745c89f20c9126c0f9e0c",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Seleccionar el versículo {n}"
+        }
+      ]
+    },
+    {
+      "locale": "pt",
+      "count": 4,
+      "beforeSha256": "db982ab1cc728ff447fa022b20829870eed3c16f8e4611f4af64c99a8c57ce48",
+      "afterSha256": "e81eb7a30358e5bc39abb49bded9dfdc0a6b665cf1f24b7f7e780800411a282e",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Selecionar o versículo {n}"
+        },
+        {
+          "key": "settings.backup",
+          "before": "Backup",
+          "after": "Cópia de segurança"
+        },
+        {
+          "key": "session.flashcards",
+          "before": "Flashcards",
+          "after": "Cartões de memória"
+        },
+        {
+          "key": "memory.flashcard",
+          "before": "Flashcard",
+          "after": "Cartão de memória"
+        }
+      ]
+    },
+    {
+      "locale": "id",
+      "count": 1,
+      "beforeSha256": "96b170c0838adb0e291485119e3a5685253e348233a720e5e4494c669cb1016e",
+      "afterSha256": "dea90bbb26a35942b30231df06089e008fa532f209f7a4bbbb511b5dd8518690",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Pilih ayat {n}"
+        }
+      ]
+    },
+    {
+      "locale": "ms",
+      "count": 394,
+      "beforeSha256": "4578d51dc99b827d6e40f272f8c822e5e0c8b3c2699b0a0ef2a89ba8089a0bad",
+      "afterSha256": "e8414ba9229d5132021f583727b8f447b554552a2ab8bc3b3fbcc3f8632f762f",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Pilih ayat {n}"
+        },
+        {
+          "key": "common.saved",
+          "before": "Enregistré",
+          "after": "Disimpan"
+        },
+        {
+          "key": "common.saving",
+          "before": "Enregistrement…",
+          "after": "Menyimpan…"
+        },
+        {
+          "key": "common.remove",
+          "before": "Retirer",
+          "after": "Buang"
+        },
+        {
+          "key": "common.backToHome",
+          "before": "Retour à l'accueil",
+          "after": "Kembali ke laman utama"
+        },
+        {
+          "key": "common.navHome",
+          "before": "Accueil",
+          "after": "Utama"
+        },
+        {
+          "key": "common.navSettings",
+          "before": "Réglages",
+          "after": "Tetapan"
+        },
+        {
+          "key": "common.download",
+          "before": "Télécharger",
+          "after": "Muat turun"
+        },
+        {
+          "key": "common.off",
+          "before": "Désactivé",
+          "after": "Mati"
+        },
+        {
+          "key": "common.on",
+          "before": "Activé",
+          "after": "Hidup"
+        },
+        {
+          "key": "common.online",
+          "before": "Préférence synchronisée avec votre compte",
+          "after": "Keutamaan disegerakkan dengan akaun anda"
+        },
+        {
+          "key": "common.select",
+          "before": "Utiliser",
+          "after": "Guna"
+        },
+        {
+          "key": "onboarding.defaultTranslation",
+          "before": "Traduction par défaut",
+          "after": "Terjemahan lalai"
+        },
+        {
+          "key": "onboarding.fsrsDesc",
+          "before": "Découvrez FSRS : un algorithme intelligent qui s'adapte à votre cerveau pour une mémorisation durable des Écritures.",
+          "after": "Terokai FSRS: algoritma pintar yang menyesuaikan diri dengan otak anda untuk penghafalan Kitab Suci yang berkekalan."
+        },
+        {
+          "key": "onboarding.fsrsTitle",
+          "before": "La science de la mémorisation",
+          "after": "Sains penghafalan"
+        },
+        {
+          "key": "onboarding.getStarted",
+          "before": "Commencer à mémoriser",
+          "after": "Mula menghafal"
+        },
+        {
+          "key": "onboarding.reminderDesc",
+          "before": "Choisissez quand et combien de fois nous vous rappelons.",
+          "after": "Pilih bila dan berapa kerap kami mengingatkan anda."
+        },
+        {
+          "key": "onboarding.reminderEnabled",
+          "before": "Rappels activés",
+          "after": "Peringatan diaktifkan"
+        },
+        {
+          "key": "onboarding.reminderFrequency",
+          "before": "Fréquence des rappels",
+          "after": "Kekerapan peringatan"
+        },
+        {
+          "key": "onboarding.reminderTime",
+          "before": "Heure du rappel",
+          "after": "Masa peringatan"
+        },
+        {
+          "key": "onboarding.reminderTitle",
+          "before": "Rappels",
+          "after": "Peringatan"
+        },
+        {
+          "key": "onboarding.sessionDesc",
+          "before": "Choisissez votre objectif de versets par session.",
+          "after": "Pilih sasaran ayat setiap sesi anda."
+        },
+        {
+          "key": "onboarding.sessionFocusDesc",
+          "before": "Masque automatiquement les mots les plus oubliés pour vous concentrer sur l’essentiel.",
+          "after": "Menyembunyikan perkataan yang paling kerap anda lupa secara automatik untuk mengekalkan tumpuan anda."
+        },
+        {
+          "key": "onboarding.sessionFocusTitle",
+          "before": "Mode concentration",
+          "after": "Mod fokus"
+        },
+        {
+          "key": "onboarding.sessionGoal",
+          "before": "Objectif par session",
+          "after": "Sasaran setiap sesi"
+        },
+        {
+          "key": "onboarding.sessionTitle",
+          "before": "Configuration de session",
+          "after": "Tetapan sesi"
+        },
+        {
+          "key": "onboarding.tagline",
+          "before": "Mémorisation biblique intuitive",
+          "after": "Penghafalan Alkitab yang intuitif"
+        },
+        {
+          "key": "home.quickActions",
+          "before": "Actions rapides",
+          "after": "Tindakan pantas"
+        },
+        {
+          "key": "home.passageDesc",
+          "before": "Multi-versets",
+          "after": "Berbilang ayat"
+        },
+        {
+          "key": "home.review",
+          "before": "Réviser",
+          "after": "Ulang kaji"
+        },
+        {
+          "key": "home.progress",
+          "before": "Progression",
+          "after": "Kemajuan"
+        },
+        {
+          "key": "home.progressDesc",
+          "before": "Statistiques",
+          "after": "Statistik"
+        },
+        {
+          "key": "home.family",
+          "before": "Famille",
+          "after": "Keluarga"
+        },
+        {
+          "key": "home.familyDesc",
+          "before": "Partager",
+          "after": "Kongsi"
+        },
+        {
+          "key": "home.recentVerses",
+          "before": "Récemment mémorisés",
+          "after": "Baru dihafal"
+        },
+        {
+          "key": "home.encouragementCaption",
+          "before": "La parole de Dieu est utile et importante, un héritage éternel qui perdure à travers les temps.",
+          "after": "Firman Tuhan berguna dan penting, warisan kekal yang bertahan sepanjang zaman."
+        },
+        {
+          "key": "home.encouragementTitle",
+          "before": "L'héritage éternel",
+          "after": "Warisan kekal"
+        },
+        {
+          "key": "home.exploreDesc",
+          "before": "Livre & chapitre",
+          "after": "Kitab & bab"
+        },
+        {
+          "key": "home.streakLabel",
+          "before": "Série de jours",
+          "after": "Rentetan hari"
+        },
+        {
+          "key": "home.bibleVersions",
+          "before": "Versions de la Bible",
+          "after": "Versi Alkitab"
+        },
+        {
+          "key": "home.bibleVersionsDesc",
+          "before": "Téléchargées",
+          "after": "Dimuat turun"
+        },
+        {
+          "key": "bible.downloadFailed",
+          "before": "Échec du téléchargement",
+          "after": "Muat turun gagal"
+        },
+        {
+          "key": "bible.downloadNeeded",
+          "before": "Traduction non disponible hors ligne",
+          "after": "Terjemahan tidak tersedia di luar talian"
+        },
+        {
+          "key": "bible.emptyVerse",
+          "before": "Verset vide dans cette traduction",
+          "after": "Ayat kosong dalam terjemahan ini"
+        },
+        {
+          "key": "bible.notePlaceholder",
+          "before": "Écrivez une note sur ce verset...",
+          "after": "Tulis nota pada ayat ini..."
+        },
+        {
+          "key": "bible.noteTitle",
+          "before": "Note personnelle",
+          "after": "Nota peribadi"
+        },
+        {
+          "key": "bible.verses",
+          "before": "versets",
+          "after": "ayat"
+        },
+        {
+          "key": "session.activeSessionDescription",
+          "before": "Vous avez une session en cours. La reprendre ?",
+          "after": "Anda mempunyai sesi yang sedang berjalan. Sambung semula?"
+        },
+        {
+          "key": "session.activeSessionPersonalDescription",
+          "before": "Reprendre votre session personnelle en cours ?",
+          "after": "Sambung semula sesi peribadi anda yang sedang berjalan?"
+        },
+        {
+          "key": "session.completePrompt",
+          "before": "Complétez ce verset :",
+          "after": "Lengkapkan ayat ini:"
+        },
+        {
+          "key": "session.downloadingTranslation",
+          "before": "Téléchargement de la traduction…",
+          "after": "Memuat turun terjemahan…"
+        },
+        {
+          "key": "session.fullVerse",
+          "before": "Verset complet",
+          "after": "Ayat penuh"
+        },
+        {
+          "key": "session.mastered",
+          "before": "Maîtrise",
+          "after": "Penguasaan"
+        },
+        {
+          "key": "session.review",
+          "before": "À revoir",
+          "after": "Untuk diulang kaji"
+        },
+        {
+          "key": "session.swipeLeft",
+          "before": "Glisser à gauche : à revoir",
+          "after": "Leret ke kiri: ulang kaji"
+        },
+        {
+          "key": "session.swipeRight",
+          "before": "Glisser à droite : maîtrise",
+          "after": "Leret ke kanan: dikuasai"
+        },
+        {
+          "key": "session.tapToBack",
+          "before": "Tapez pour revenir",
+          "after": "Ketik untuk kembali"
+        },
+        {
+          "key": "session.tapToFlip",
+          "before": "Tapez pour voir la suite",
+          "after": "Ketik untuk lihat bahagian seterusnya"
+        },
+        {
+          "key": "session.toMemorize",
+          "before": "À mémoriser",
+          "after": "Untuk dihafal"
+        },
+        {
+          "key": "review.historyEmpty",
+          "before": "Aucune révision enregistrée",
+          "after": "Tiada ulang kaji direkodkan lagi"
+        },
+        {
+          "key": "review.historyEmptyHint",
+          "before": "Revisez des versets pour construire votre historique.",
+          "after": "Ulang kaji ayat untuk membina sejarah anda."
+        },
+        {
+          "key": "review.goQueue",
+          "before": "Voir la file",
+          "after": "Lihat giliran"
+        },
+        {
+          "key": "progress.lastWeek",
+          "before": "Semaine dernière",
+          "after": "Minggu lalu"
+        },
+        {
+          "key": "progress.avgSession",
+          "before": "Temps moyen par session",
+          "after": "Purata masa setiap sesi"
+        },
+        {
+          "key": "progress.consecutive",
+          "before": "Série consécutive",
+          "after": "Rentetan berturut-turut"
+        },
+        {
+          "key": "progress.days",
+          "before": "jours",
+          "after": "hari"
+        },
+        {
+          "key": "progress.empty",
+          "before": "Aucune progression enregistrée",
+          "after": "Tiada kemajuan direkodkan"
+        },
+        {
+          "key": "progress.emptyHint",
+          "before": "Commencez à mémoriser des versets.",
+          "after": "Mula menghafal ayat."
+        },
+        {
+          "key": "progress.loading",
+          "before": "Chargement des statistiques...",
+          "after": "Memuatkan statistik..."
+        },
+        {
+          "key": "progress.sessionMetrics",
+          "before": "Métriques de session",
+          "after": "Metrik sesi"
+        },
+        {
+          "key": "progress.startNow",
+          "before": "Commencer",
+          "after": "Mula sekarang"
+        },
+        {
+          "key": "progress.totalVerses",
+          "before": "Versets",
+          "after": "Ayat"
+        },
+        {
+          "key": "progress.trend",
+          "before": "Tendance hebdomadaire",
+          "after": "Trend mingguan"
+        },
+        {
+          "key": "progress.vsLastWeek",
+          "before": "vs semaine précédente",
+          "after": "berbanding minggu lalu"
+        },
+        {
+          "key": "settings.aboutDescription",
+          "before": "VersyFlow vous aide à mémoriser les versets bibliques grâce à la science de la répétition espacée (FSRS).",
+          "after": "VersyFlow membantu anda menghafal ayat Alkitab menggunakan sains ulangan jarak masa (FSRS)."
+        },
+        {
+          "key": "settings.links",
+          "before": "Liens",
+          "after": "Pautan"
+        },
+        {
+          "key": "settings.credits",
+          "before": "Crédits",
+          "after": "Penghargaan"
+        },
+        {
+          "key": "settings.creditMission",
+          "before": "Développé avec amour, pour la gloire de Dieu",
+          "after": "Dibangunkan dengan kasih, demi kemuliaan Tuhan"
+        },
+        {
+          "key": "settings.creditEngine",
+          "before": "Moteur FSRS par Dmytro Gutman",
+          "after": "Enjin FSRS oleh Dmytro Gutman"
+        },
+        {
+          "key": "settings.privacyTitle",
+          "before": "Données & Confidentialité",
+          "after": "Data & Privasi"
+        },
+        {
+          "key": "settings.anonymousAnalytics",
+          "before": "Partager l'analyse anonyme",
+          "after": "Kongsi analitik tanpa nama"
+        },
+        {
+          "key": "settings.crashReports",
+          "before": "Rapports de plantage",
+          "after": "Laporan ranap"
+        },
+        {
+          "key": "settings.downloadData",
+          "before": "Télécharger mes données",
+          "after": "Muat turun data saya"
+        },
+        {
+          "key": "settings.deleteAccount",
+          "before": "Supprimer mon compte",
+          "after": "Padam akaun saya"
+        },
+        {
+          "key": "settings.sync",
+          "before": "Synchronisation",
+          "after": "Penyegerakan"
+        },
+        {
+          "key": "settings.reminders",
+          "before": "Rappels",
+          "after": "Peringatan"
+        },
+        {
+          "key": "settings.privacy",
+          "before": "Confidentialité",
+          "after": "Privasi"
+        },
+        {
+          "key": "settings.data",
+          "before": "Données",
+          "after": "Data"
+        },
+        {
+          "key": "settings.backup",
+          "before": "Sauvegarde",
+          "after": "Sandaran"
+        },
+        {
+          "key": "settings.privacyPolicy",
+          "before": "Politique de confidentialité",
+          "after": "Dasar Privasi"
+        },
+        {
+          "key": "settings.privacyPolicyHint",
+          "before": "Voir nos conditions",
+          "after": "Lihat terma kami"
+        },
+        {
+          "key": "settings.tabEnabled",
+          "before": "Affiché dans la barre",
+          "after": "Dipaparkan dalam bar tab"
+        },
+        {
+          "key": "settings.tabHidden",
+          "before": "Masqué",
+          "after": "Tersembunyi"
+        },
+        {
+          "key": "settings.themeLight",
+          "before": "Clair",
+          "after": "Cerah"
+        },
+        {
+          "key": "settings.themeDark",
+          "before": "Sombre",
+          "after": "Gelap"
+        },
+        {
+          "key": "settings.themeSystem",
+          "before": "Système",
+          "after": "Sistem"
+        },
+        {
+          "key": "settings.accentColor",
+          "before": "Couleur d'accent",
+          "after": "Warna aksen"
+        },
+        {
+          "key": "settings.fontSize",
+          "before": "Taille de texte",
+          "after": "Saiz fon"
+        },
+        {
+          "key": "settings.display",
+          "before": "Affichage",
+          "after": "Paparan"
+        },
+        {
+          "key": "settings.verseNumbers",
+          "before": "Numéros de versets",
+          "after": "Nombor ayat"
+        },
+        {
+          "key": "settings.focusMode",
+          "before": "Mode concentration",
+          "after": "Mod fokus"
+        },
+        {
+          "key": "settings.reading",
+          "before": "Lecture",
+          "after": "Bacaan"
+        },
+        {
+          "key": "settings.sessionReminders",
+          "before": "Session & Rappels",
+          "after": "Sesi & Peringatan"
+        },
+        {
+          "key": "settings.family",
+          "before": "Famille",
+          "after": "Keluarga"
+        },
+        {
+          "key": "settings.familyActive",
+          "before": "Famille active",
+          "after": "Keluarga aktif"
+        },
+        {
+          "key": "settings.themeImage",
+          "before": "Thèmes d'image",
+          "after": "Tema imej"
+        },
+        {
+          "key": "settings.themeImagesCount",
+          "before": "{count} thèmes d'image",
+          "after": "{count} tema imej"
+        },
+        {
+          "key": "settings.themeReset",
+          "before": "Fond par défaut",
+          "after": "Tetap semula latar"
+        },
+        {
+          "key": "settings.themeWhite",
+          "before": "Blanc pur #FFFFFF",
+          "after": "Putih Tulen #FFFFFF"
+        },
+        {
+          "key": "settings.themeBlack",
+          "before": "Noir pur #121212",
+          "after": "Hitam Tulen #121212"
+        },
+        {
+          "key": "settings.themeResetHint",
+          "before": "Le fond de l’application reste blanc ou noir pur ; seuls les thèmes d’image le changent.",
+          "after": "Latar belakang lalai, warna aksen sahaja"
+        },
+        {
+          "key": "settings.themePick",
+          "before": "Choisir un thème",
+          "after": "Pilih tema"
+        },
+        {
+          "key": "settings.themeApplied",
+          "before": "Thème appliqué",
+          "after": "Tema digunakan"
+        },
+        {
+          "key": "settings.aide",
+          "before": "Aide",
+          "after": "Bantuan"
+        },
+        {
+          "key": "settings.apparence",
+          "before": "Apparence",
+          "after": "Penampilan"
+        },
+        {
+          "key": "settings.compte",
+          "before": "Compte",
+          "after": "Akaun"
+        },
+        {
+          "key": "settings.confidentialite",
+          "before": "Confidentialité",
+          "after": "Privasi"
+        },
+        {
+          "key": "settings.connected",
+          "before": "Connecté",
+          "after": "Bersambung"
+        },
+        {
+          "key": "settings.localAvailable",
+          "before": "En local",
+          "after": "Tempatan"
+        },
+        {
+          "key": "settings.localCount",
+          "before": "{count} version{plural} en local",
+          "after": "{count} versi{plural} tempatan"
+        },
+        {
+          "key": "settings.localMode",
+          "before": "Mode local",
+          "after": "Mod tempatan"
+        },
+        {
+          "key": "settings.localUser",
+          "before": "Utilisateur",
+          "after": "Pengguna"
+        },
+        {
+          "key": "settings.localVersions",
+          "before": "Disponible en local",
+          "after": "Tersedia secara tempatan"
+        },
+        {
+          "key": "settings.reminderConfig",
+          "before": "Rappels de révision",
+          "after": "Peringatan ulang kaji"
+        },
+        {
+          "key": "settings.sessionConfig",
+          "before": "Configuration de session",
+          "after": "Tetapan sesi"
+        },
+        {
+          "key": "settings.signOut",
+          "before": "Déconnexion",
+          "after": "Log keluar"
+        },
+        {
+          "key": "settings.signOutConfirm",
+          "before": "Êtes-vous sûr de vouloir vous déconnecter ?",
+          "after": "Adakah anda pasti mahu log keluar?"
+        },
+        {
+          "key": "settings.signOutTitle",
+          "before": "Déconnexion",
+          "after": "Log keluar"
+        },
+        {
+          "key": "settings.toDownload",
+          "before": "À télécharger",
+          "after": "Untuk dimuat turun"
+        },
+        {
+          "key": "errors.notFound",
+          "before": "Cette page n'existe pas",
+          "after": "Halaman ini tidak wujud"
+        },
+        {
+          "key": "comparison.addVersion",
+          "before": "Ajouter une version",
+          "after": "Tambah versi"
+        },
+        {
+          "key": "comparison.loadingTranslation",
+          "before": "Chargement de la traduction…",
+          "after": "Memuatkan terjemahan…"
+        },
+        {
+          "key": "comparison.unavailable",
+          "before": "Verset non disponible",
+          "after": "Ayat tidak tersedia"
+        },
+        {
+          "key": "comparison.allAdded",
+          "before": "Toutes les versions disponibles sont déjà ajoutées.",
+          "after": "Semua versi yang tersedia telah ditambah."
+        },
+        {
+          "key": "comparison.accuracyScore",
+          "before": "Score de précision",
+          "after": "Skor ketepatan"
+        },
+        {
+          "key": "comparison.fragilePortions",
+          "before": "Portions fragiles",
+          "after": "Bahagian rapuh"
+        },
+        {
+          "key": "comparison.missingWords",
+          "before": "Mots manquants",
+          "after": "Perkataan tertinggal"
+        },
+        {
+          "key": "comparison.result",
+          "before": "Résultat",
+          "after": "Keputusan"
+        },
+        {
+          "key": "comparison.reviewQueue",
+          "before": "Voir la file de révision",
+          "after": "Lihat giliran ulang kaji"
+        },
+        {
+          "key": "family.selectProfile",
+          "before": "Profil",
+          "after": "Pilih profil"
+        },
+        {
+          "key": "family.contextFamilyDesc",
+          "before": "Progression partagée",
+          "after": "Kemajuan dikongsi"
+        },
+        {
+          "key": "family.emptyMembers",
+          "before": "Aucun membre",
+          "after": "Tiada ahli"
+        },
+        {
+          "key": "family.enterCode",
+          "before": "Entrez le code d'invitation",
+          "after": "Masukkan kod jemputan"
+        },
+        {
+          "key": "family.expiryHint",
+          "before": "Le code expire dans 7 jours.",
+          "after": "Kod tamat tempoh dalam 7 hari."
+        },
+        {
+          "key": "family.familyActive",
+          "before": "Actif",
+          "after": "Aktif"
+        },
+        {
+          "key": "family.familyName",
+          "before": "Nom de la famille",
+          "after": "Nama keluarga"
+        },
+        {
+          "key": "family.familyNamePlaceholder",
+          "before": "Ex. Famille Martin",
+          "after": "Cth. Keluarga Ahmad"
+        },
+        {
+          "key": "family.invalidCode",
+          "before": "Code invalide",
+          "after": "Kod tidak sah"
+        },
+        {
+          "key": "family.inviteCode",
+          "before": "Code d'invitation",
+          "after": "Kod jemputan"
+        },
+        {
+          "key": "family.inviteHint",
+          "before": "Partagez le code ou le lien",
+          "after": "Kongsi kod atau pautan"
+        },
+        {
+          "key": "family.noFamiliesYet",
+          "before": "Aucune famille pour l'instant",
+          "after": "Belum ada keluarga"
+        },
+        {
+          "key": "family.noFamilyHint",
+          "before": "Commencez par rejoindre ou créer une famille.",
+          "after": "Mulakan dengan menyertai atau mencipta keluarga."
+        },
+        {
+          "key": "family.profileActive",
+          "before": "Profil actif",
+          "after": "Profil aktif"
+        },
+        {
+          "key": "family.roleMember",
+          "before": "Membre",
+          "after": "Ahli"
+        },
+        {
+          "key": "family.scannerDesc",
+          "before": "Le scanner QR sera disponible prochainement.",
+          "after": "Pengimbas QR akan tersedia tidak lama lagi."
+        },
+        {
+          "key": "family.shareCode",
+          "before": "Partager le code",
+          "after": "Kongsi kod"
+        },
+        {
+          "key": "family.shareDesc",
+          "before": "Rejoignez ma famille VersyFlow",
+          "after": "Sertai keluarga VersyFlow saya"
+        },
+        {
+          "key": "family.signedInRequired",
+          "before": "Connectez-vous pour rejoindre une famille",
+          "after": "Log masuk untuk menyertai keluarga"
+        },
+        {
+          "key": "semantic.title",
+          "before": "Mémoire sémantique",
+          "after": "Memori Semantik"
+        },
+        {
+          "key": "semantic.subtitle",
+          "before": "Concepts, versets et communautés",
+          "after": "Konsep, ayat & komuniti"
+        },
+        {
+          "key": "semantic.community",
+          "before": "Communauté",
+          "after": "Komuniti"
+        },
+        {
+          "key": "semantic.related",
+          "before": "Concepts liés",
+          "after": "Konsep berkaitan"
+        },
+        {
+          "key": "semantic.myConcepts",
+          "before": "Mes concepts",
+          "after": "Konsep saya"
+        },
+        {
+          "key": "semantic.myConceptsEmpty",
+          "before": "Aucun concept tagué pour l’instant. Utilisez l’action « Taguer » sur un verset pour créer le vôtre.",
+          "after": "Belum ada konsep ditanda. Gunakan tindakan \"Tag\" pada ayat untuk mencipta konsep anda sendiri."
+        },
+        {
+          "key": "semantic.crossRefs",
+          "before": "Références croisées",
+          "after": "Rujukan silang"
+        },
+        {
+          "key": "semantic.openVerse",
+          "before": "Ouvrir le verset",
+          "after": "Buka ayat"
+        },
+        {
+          "key": "semantic.openConcept",
+          "before": "Ouvrir le concept",
+          "after": "Buka konsep"
+        },
+        {
+          "key": "semantic.primary",
+          "before": "Principal",
+          "after": "Utama"
+        },
+        {
+          "key": "semantic.labels",
+          "before": "Autres langues",
+          "after": "Bahasa lain"
+        },
+        {
+          "key": "semantic.noConcepts",
+          "before": "Aucun concept actif",
+          "after": "Tiada konsep aktif"
+        },
+        {
+          "key": "semantic.noCommunity",
+          "before": "Aucune communauté",
+          "after": "Tiada komuniti"
+        },
+        {
+          "key": "semantic.noRelated",
+          "before": "Aucun lien direct",
+          "after": "Tiada pautan langsung"
+        },
+        {
+          "key": "semantic.noVerses",
+          "before": "Aucun verset lié",
+          "after": "Tiada ayat dipautkan"
+        },
+        {
+          "key": "semantic.noCrossRefs",
+          "before": "Aucune référence croisée",
+          "after": "Tiada rujukan silang"
+        },
+        {
+          "key": "semantic.expected",
+          "before": "Texte attendu",
+          "after": "Teks dijangka"
+        },
+        {
+          "key": "semantic.relatedTo",
+          "before": "Lié à",
+          "after": "Berkaitan dengan"
+        },
+        {
+          "key": "recallWriting.title",
+          "before": "Écriture de mémoire",
+          "after": "Penulisan Ingatan"
+        },
+        {
+          "key": "recallWriting.placeholder",
+          "before": "Écrivez le verset de mémoire...",
+          "after": "Tulis ayat daripada ingatan..."
+        },
+        {
+          "key": "recallWriting.compare",
+          "before": "Comparer",
+          "after": "Bandingkan"
+        },
+        {
+          "key": "recallWriting.reset",
+          "before": "Recommencer",
+          "after": "Mula semula"
+        },
+        {
+          "key": "recallWriting.matchScore",
+          "before": "Similarité",
+          "after": "Persamaan"
+        },
+        {
+          "key": "recallWriting.missing",
+          "before": "Manquant",
+          "after": "Tertinggal"
+        },
+        {
+          "key": "recallWriting.extraWords",
+          "before": "Mots en trop",
+          "after": "Perkataan berlebihan"
+        },
+        {
+          "key": "nav.account",
+          "before": "Compte",
+          "after": "Akaun"
+        },
+        {
+          "key": "nav.memorize",
+          "before": "Mémorisation",
+          "after": "Penghafalan"
+        },
+        {
+          "key": "nav.review",
+          "before": "Révisions",
+          "after": "Ulang kaji"
+        },
+        {
+          "key": "nav.semantic",
+          "before": "Mémoire sémantique",
+          "after": "Memori semantik"
+        },
+        {
+          "key": "nav.analytics",
+          "before": "Analytique",
+          "after": "Analitik"
+        },
+        {
+          "key": "nav.achievements",
+          "before": "Succès",
+          "after": "Pencapaian"
+        },
+        {
+          "key": "nav.search",
+          "before": "Recherche",
+          "after": "Carian"
+        },
+        {
+          "key": "nav.family",
+          "before": "Famille",
+          "after": "Keluarga"
+        },
+        {
+          "key": "nav.theme",
+          "before": "Thème et apparence",
+          "after": "Tema & Penampilan"
+        },
+        {
+          "key": "nav.settings",
+          "before": "Réglages",
+          "after": "Tetapan"
+        },
+        {
+          "key": "nav.signOut",
+          "before": "Se déconnecter",
+          "after": "Log keluar"
+        },
+        {
+          "key": "nav.mastery",
+          "before": "Maîtrise",
+          "after": "Penguasaan"
+        },
+        {
+          "key": "nav.history",
+          "before": "Historique de révision",
+          "after": "Sejarah ulang kaji"
+        },
+        {
+          "key": "nav.compare",
+          "before": "Comparer les traductions",
+          "after": "Bandingkan terjemahan"
+        },
+        {
+          "key": "nav.themeImage",
+          "before": "Thèmes d'image",
+          "after": "Tema imej"
+        },
+        {
+          "key": "search.placeholder",
+          "before": "Rechercher un verset...",
+          "after": "Cari ayat..."
+        },
+        {
+          "key": "search.popular",
+          "before": "Recherches populaires",
+          "after": "Carian popular"
+        },
+        {
+          "key": "search.recent",
+          "before": "Historique récent",
+          "after": "Sejarah terkini"
+        },
+        {
+          "key": "search.results",
+          "before": "résultat{plural}",
+          "after": "hasil{plural}"
+        },
+        {
+          "key": "search.noResults",
+          "before": "Aucun résultat",
+          "after": "Tiada hasil"
+        },
+        {
+          "key": "search.noResultsHint",
+          "before": "Essayez une autre référence ou un mot-clé.",
+          "after": "Cuba rujukan atau kata kunci lain."
+        },
+        {
+          "key": "search.memorize",
+          "before": "Mémoriser",
+          "after": "Hafal"
+        },
+        {
+          "key": "search.save",
+          "before": "Sauvegarder",
+          "after": "Simpan"
+        },
+        {
+          "key": "sync.idle",
+          "before": "Synchronisation",
+          "after": "Penyegerakan"
+        },
+        {
+          "key": "sync.connecting",
+          "before": "Connexion…",
+          "after": "Menyambung…"
+        },
+        {
+          "key": "sync.lastSynced",
+          "before": "Synchronisé",
+          "after": "Disegerakkan"
+        },
+        {
+          "key": "sync.error",
+          "before": "Erreur de synchronisation",
+          "after": "Ralat penyegerakan"
+        },
+        {
+          "key": "workspace.title",
+          "before": "Mémorisation",
+          "after": "Penghafalan"
+        },
+        {
+          "key": "workspace.loading",
+          "before": "Chargement du verset…",
+          "after": "Memuatkan ayat…"
+        },
+        {
+          "key": "workspace.openBible",
+          "before": "Ouvrir la Bible",
+          "after": "Buka Alkitab"
+        },
+        {
+          "key": "workspace.compare",
+          "before": "Comparer",
+          "after": "Bandingkan"
+        },
+        {
+          "key": "workspace.dueNow",
+          "before": "aujourd'hui",
+          "after": "hari ini"
+        },
+        {
+          "key": "workspace.dueTomorrow",
+          "before": "demain",
+          "after": "esok"
+        },
+        {
+          "key": "workspace.chooseTranslation",
+          "before": "Traduction",
+          "after": "Terjemahan"
+        },
+        {
+          "key": "workspace.autoHint",
+          "before": "Mots ciblés = les plus oubliés pour vous",
+          "after": "Perkataan sasaran = yang paling kerap anda lupa"
+        },
+        {
+          "key": "workspace.manualPick",
+          "before": "Je choisis",
+          "after": "Saya pilih"
+        },
+        {
+          "key": "workspace.signedHint",
+          "before": "Soulignés = à saisir au clavier",
+          "after": "Bergaris bawah = untuk ditaip pada papan kekunci"
+        },
+        {
+          "key": "workspace.verify",
+          "before": "Vérifier",
+          "after": "Semak"
+        },
+        {
+          "key": "workspace.result",
+          "before": "Résultat",
+          "after": "KEPUTUSAN"
+        },
+        {
+          "key": "workspace.diffWord",
+          "before": "diff mot à mot",
+          "after": "perbandingan kata demi kata"
+        },
+        {
+          "key": "workspace.wordsMasked",
+          "before": "mots masqués",
+          "after": "perkataan disembunyikan"
+        },
+        {
+          "key": "workspace.flip",
+          "before": "Retourner la carte",
+          "after": "Terbalikkan kad"
+        },
+        {
+          "key": "workspace.fullscreen",
+          "before": "Plein écran",
+          "after": "Skrin penuh"
+        },
+        {
+          "key": "workspace.exitFullscreen",
+          "before": "Quitter le plein écran",
+          "after": "Keluar skrin penuh"
+        },
+        {
+          "key": "workspace.cardsBack",
+          "before": "Verso · repérez les mots clés",
+          "after": "Belakang · kenal pasti kata kunci"
+        },
+        {
+          "key": "workspace.cardsHint",
+          "before": "Touchez pour retourner · glissez pour passer",
+          "after": "Ketik untuk terbalikkan · leret untuk lulus"
+        },
+        {
+          "key": "workspace.cardsRecommendation",
+          "before": "Excellent ! Le mode Écrire est recommandé.",
+          "after": "Cemerlang! Mod Tulis disyorkan."
+        },
+        {
+          "key": "workspace.didYouRemember",
+          "before": "Je m'en souvenais ?",
+          "after": "ADAKAH SAYA INGAT?"
+        },
+        {
+          "key": "workspace.passNextMode",
+          "before": "Passer au mode suivant",
+          "after": "Teruskan ke mod seterusnya"
+        },
+        {
+          "key": "workspace.prev",
+          "before": "Précédent",
+          "after": "Sebelumnya"
+        },
+        {
+          "key": "workspace.revealDone",
+          "before": "Verset révélé",
+          "after": "Ayat didedahkan"
+        },
+        {
+          "key": "workspace.revealNext",
+          "before": "Révéler le bloc",
+          "after": "Dedahkan blok"
+        },
+        {
+          "key": "workspace.revealProgress",
+          "before": "Bloc {current} / {total}",
+          "after": "Blok {current} / {total}"
+        },
+        {
+          "key": "workspace.revealRecommendation",
+          "before": "Le mode suivant est recommandé pour consolider la mémoire : {{next}}",
+          "after": "Mod seterusnya disyorkan untuk mengukuhkan ingatan: {{next}}"
+        },
+        {
+          "key": "workspace.tapToReveal",
+          "before": "Touchez pour révéler",
+          "after": "Ketik untuk dedahkan"
+        },
+        {
+          "key": "workspace.titleCase",
+          "before": "TITRE DU VERSET",
+          "after": "TAJUK AYAT"
+        },
+        {
+          "key": "workspace.writeFromMemory",
+          "before": "Écrivez le verset de mémoire",
+          "after": "Tulis ayat daripada ingatan"
+        },
+        {
+          "key": "workspace.writePlaceholder",
+          "before": "Écrivez le verset...",
+          "after": "Tulis ayat..."
+        },
+        {
+          "key": "workspace.writingRecall",
+          "before": "Rappel par écriture",
+          "after": "Ingatan melalui penulisan"
+        },
+        {
+          "key": "workspace.youWrote",
+          "before": "Vous avez écrit",
+          "after": "Anda menulis"
+        },
+        {
+          "key": "workspace.commentWasIt",
+          "before": "Comment c'était ?",
+          "after": "BAGAIMANA TADI?"
+        },
+        {
+          "key": "notifications.markAllRead",
+          "before": "Tout lire",
+          "after": "Tandakan semua dibaca"
+        },
+        {
+          "key": "notifications.allTab",
+          "before": "Toutes",
+          "after": "Semua"
+        },
+        {
+          "key": "notifications.unreadTab",
+          "before": "Non lues",
+          "after": "Belum dibaca"
+        },
+        {
+          "key": "notifications.empty",
+          "before": "Aucune notification",
+          "after": "Tiada pemberitahuan"
+        },
+        {
+          "key": "notifications.emptyAll",
+          "before": "Vos notifications apparaîtront ici",
+          "after": "Pemberitahuan anda akan muncul di sini"
+        },
+        {
+          "key": "notifications.emptyUnread",
+          "before": "Vous avez tout lu !",
+          "after": "Anda telah membaca semuanya!"
+        },
+        {
+          "key": "notifications.hoursAgo",
+          "before": "Il y a {h} h",
+          "after": "{h} jam lalu"
+        },
+        {
+          "key": "notifications.justNow",
+          "before": "À l'instant",
+          "after": "Sebentar tadi"
+        },
+        {
+          "key": "notifications.memorizedTitle",
+          "before": "Verset mémorisé",
+          "after": "Ayat dihafal"
+        },
+        {
+          "key": "notifications.milestoneLive",
+          "before": "Nouveau jalon débloqué",
+          "after": "Pencapaian baharu dibuka"
+        },
+        {
+          "key": "notifications.milestoneMessage",
+          "before": "{count} versets mémorisés",
+          "after": "{count} ayat dihafal"
+        },
+        {
+          "key": "notifications.milestoneTitle",
+          "before": "Jalon atteint",
+          "after": "Sasaran dicapai"
+        },
+        {
+          "key": "notifications.minAgo",
+          "before": "Il y a {min} min",
+          "after": "{min} min lalu"
+        },
+        {
+          "key": "notifications.reviewDoneTitle",
+          "before": "Révision terminée",
+          "after": "Ulang kaji selesai"
+        },
+        {
+          "key": "notifications.streakLive",
+          "before": "Série prolongée",
+          "after": "Rentetan dilanjutkan"
+        },
+        {
+          "key": "notifications.today",
+          "before": "Aujourd'hui",
+          "after": "Hari ini"
+        },
+        {
+          "key": "notifications.unread",
+          "before": "non lues",
+          "after": "belum dibaca"
+        },
+        {
+          "key": "profile.connected",
+          "before": "Connecté",
+          "after": "Bersambung"
+        },
+        {
+          "key": "profile.setName",
+          "before": "Définir un nom",
+          "after": "Tetapkan nama"
+        },
+        {
+          "key": "profile.preferences",
+          "before": "Préférences",
+          "after": "Keutamaan"
+        },
+        {
+          "key": "profile.activeProfile",
+          "before": "Profil actif",
+          "after": "Profil aktif"
+        },
+        {
+          "key": "profile.createProfile",
+          "before": "Créer un profil",
+          "after": "Cipta profil"
+        },
+        {
+          "key": "profile.manageProfiles",
+          "before": "Gérer les profils",
+          "after": "Urus profil"
+        },
+        {
+          "key": "profile.select",
+          "before": "Profil",
+          "after": "Pilih profil"
+        },
+        {
+          "key": "profile.who",
+          "before": "Qui apprend aujourd'hui ?",
+          "after": "Siapa yang belajar hari ini?"
+        },
+        {
+          "key": "profile.selectHint",
+          "before": "Choisis ton profil pour continuer",
+          "after": "Pilih profil anda untuk meneruskan"
+        },
+        {
+          "key": "profile.active",
+          "before": "Actif",
+          "after": "Aktif"
+        },
+        {
+          "key": "profile.avatar",
+          "before": "Choisis un avatar",
+          "after": "Pilih avatar"
+        },
+        {
+          "key": "profile.displayName",
+          "before": "Nom d'affichage",
+          "after": "Nama paparan"
+        },
+        {
+          "key": "profile.namePlaceholder",
+          "before": "Ex : Sarah, David...",
+          "after": "Cth: Sarah, Daud..."
+        },
+        {
+          "key": "profile.nameError",
+          "before": "Nom trop court (min 2)",
+          "after": "Nama terlalu pendek (min 2)"
+        },
+        {
+          "key": "profile.createError",
+          "before": "Impossible de créer le profil",
+          "after": "Tidak dapat mencipta profil"
+        },
+        {
+          "key": "profile.createCta",
+          "before": "Créer mon profil",
+          "after": "Cipta profil saya"
+        },
+        {
+          "key": "profile.create",
+          "before": "Créer un profil",
+          "after": "Cipta profil"
+        },
+        {
+          "key": "profile.confirmSignOut",
+          "before": "Voulez-vous vous déconnecter ?",
+          "after": "Adakah anda mahu log keluar?"
+        },
+        {
+          "key": "notFound.title",
+          "before": "Cette page n'existe pas",
+          "after": "Halaman ini tidak wujud"
+        },
+        {
+          "key": "notFound.subtitle",
+          "before": "Le lien est peut-être cassé ou la page a été déplacée.",
+          "after": "Pautan mungkin rosak atau halaman telah dialihkan."
+        },
+        {
+          "key": "notFound.back",
+          "before": "Retour à l'accueil",
+          "after": "Kembali ke laman utama"
+        },
+        {
+          "key": "auth.login",
+          "before": "Se connecter",
+          "after": "Log masuk"
+        },
+        {
+          "key": "auth.email",
+          "before": "Adresse e-mail",
+          "after": "Alamat e-mel"
+        },
+        {
+          "key": "auth.loginError",
+          "before": "Échec de la connexion",
+          "after": "Log masuk gagal"
+        },
+        {
+          "key": "auth.signup",
+          "before": "Créer un compte",
+          "after": "Cipta akaun"
+        },
+        {
+          "key": "auth.signupError",
+          "before": "Échec de l'inscription",
+          "after": "Pendaftaran gagal"
+        },
+        {
+          "key": "mastery.stats",
+          "before": "Statistiques",
+          "after": "Statistik"
+        },
+        {
+          "key": "mastery.memorized",
+          "before": "Versets mémorisés",
+          "after": "Ayat dihafal"
+        },
+        {
+          "key": "mastery.avgStability",
+          "before": "Stabilité moy.",
+          "after": "Purata kestabilan"
+        },
+        {
+          "key": "mastery.reviews",
+          "before": "Révisions",
+          "after": "Ulang kaji"
+        },
+        {
+          "key": "mastery.mastered",
+          "before": "Maîtrisés",
+          "after": "Dikuasai"
+        },
+        {
+          "key": "mastery.levels",
+          "before": "Niveaux de maîtrise",
+          "after": "Tahap penguasaan"
+        },
+        {
+          "key": "mastery.nextLevel",
+          "before": "Prochain niveau",
+          "after": "Tahap seterusnya"
+        },
+        {
+          "key": "mastery.stabilityRequired",
+          "before": "Stabilité moyenne requise",
+          "after": "Purata kestabilan diperlukan"
+        },
+        {
+          "key": "mastery.tips",
+          "before": "Conseils pour progresser",
+          "after": "Petua untuk maju"
+        },
+        {
+          "key": "mastery.tip1",
+          "before": "Révisez régulièrement pour maintenir votre streak",
+          "after": "Ulang kaji secara berkala untuk mengekalkan rentetan anda"
+        },
+        {
+          "key": "mastery.tip2",
+          "before": "Mémorisez 1-2 versets par jour",
+          "after": "Hafal 1-2 ayat setiap hari"
+        },
+        {
+          "key": "mastery.tip3",
+          "before": "Utilisez différentes stratégies de mémorisation",
+          "after": "Gunakan pelbagai strategi penghafalan"
+        },
+        {
+          "key": "collections.all",
+          "before": "Toutes",
+          "after": "Semua"
+        },
+        {
+          "key": "collections.memorized",
+          "before": "En mémorisation",
+          "after": "Sedang dihafal"
+        },
+        {
+          "key": "collections.favorites",
+          "before": "Favoris",
+          "after": "Kegemaran"
+        },
+        {
+          "key": "collections.empty",
+          "before": "Aucune collection",
+          "after": "Tiada koleksi"
+        },
+        {
+          "key": "collections.emptyHint",
+          "before": "Créez votre première collection.",
+          "after": "Cipta koleksi pertama anda."
+        },
+        {
+          "key": "collections.create",
+          "before": "Créer une collection",
+          "after": "Cipta koleksi"
+        },
+        {
+          "key": "collections.createHint",
+          "before": "Organisez vos versets préférés",
+          "after": "Susun ayat kegemaran anda"
+        },
+        {
+          "key": "collections.custom",
+          "before": "Collection personnalisée",
+          "after": "Koleksi tersuai"
+        },
+        {
+          "key": "collections.verses",
+          "before": "versets",
+          "after": "ayat"
+        },
+        {
+          "key": "collections.noVerses",
+          "before": "Aucun verset dans cette collection pour le moment",
+          "after": "Belum ada ayat dalam koleksi ini"
+        },
+        {
+          "key": "collections.namePlaceholder",
+          "before": "Nom de la collection",
+          "after": "Nama koleksi"
+        },
+        {
+          "key": "achievements.overall",
+          "before": "Progression globale",
+          "after": "Kemajuan keseluruhan"
+        },
+        {
+          "key": "achievements.unlockedOn",
+          "before": "succès débloqués",
+          "after": "pencapaian dibuka"
+        },
+        {
+          "key": "achievements.condition",
+          "before": "Condition",
+          "after": "Syarat"
+        },
+        {
+          "key": "achievements.unlockedAt",
+          "before": "Débloqué",
+          "after": "Dibuka"
+        },
+        {
+          "key": "achievements.showAll",
+          "before": "Voir tous les succès",
+          "after": "Lihat semua pencapaian"
+        },
+        {
+          "key": "achievements.howTo",
+          "before": "Comment débloquer des succès",
+          "after": "Cara membuka pencapaian"
+        },
+        {
+          "key": "achievements.tip1",
+          "before": "Mémorisez des versets régulièrement",
+          "after": "Hafal ayat secara berkala"
+        },
+        {
+          "key": "achievements.tip2",
+          "before": "Maintenez votre streak quotidien",
+          "after": "Kekalkan rentetan harian anda"
+        },
+        {
+          "key": "achievements.tip3",
+          "before": "Créez des collections thématiques",
+          "after": "Cipta koleksi bertema"
+        },
+        {
+          "key": "analytics.title",
+          "before": "Progression",
+          "after": "Kemajuan"
+        },
+        {
+          "key": "analytics.loading",
+          "before": "Chargement des statistiques...",
+          "after": "Memuatkan statistik..."
+        },
+        {
+          "key": "analytics.versesMemorized",
+          "before": "Versets mémorisés",
+          "after": "Ayat dihafal"
+        },
+        {
+          "key": "analytics.mastered",
+          "before": "Maîtrisés",
+          "after": "Dikuasai"
+        },
+        {
+          "key": "analytics.streak",
+          "before": "Streak (jours)",
+          "after": "Rentetan (hari)"
+        },
+        {
+          "key": "analytics.retention30",
+          "before": "Rétention sur 30 jours",
+          "after": "Pengekalan selama 30 hari"
+        },
+        {
+          "key": "analytics.noData",
+          "before": "Aucune donnée de rétention",
+          "after": "Tiada data pengekalan"
+        },
+        {
+          "key": "analytics.noDataHint",
+          "before": "Commencez à mémoriser pour voir vos courbes",
+          "after": "Mula menghafal untuk melihat lengkung anda"
+        },
+        {
+          "key": "analytics.weeklyTrend",
+          "before": "Tendance hebdomadaire",
+          "after": "Trend mingguan"
+        },
+        {
+          "key": "analytics.thisWeek",
+          "before": "Cette semaine",
+          "after": "Minggu ini"
+        },
+        {
+          "key": "analytics.lastWeek",
+          "before": "Semaine dernière",
+          "after": "Minggu lalu"
+        },
+        {
+          "key": "analytics.betterThan",
+          "before": "Meilleure que",
+          "after": "Lebih baik daripada"
+        },
+        {
+          "key": "analytics.worseThan",
+          "before": "Moins bien que",
+          "after": "Kurang baik daripada"
+        },
+        {
+          "key": "analytics.byStatus",
+          "before": "Verset par statut",
+          "after": "Ayat mengikut status"
+        },
+        {
+          "key": "analytics.inProgress",
+          "before": "En cours",
+          "after": "Sedang berjalan"
+        },
+        {
+          "key": "analytics.toReview",
+          "before": "À réviser",
+          "after": "Untuk diulang kaji"
+        },
+        {
+          "key": "analytics.totalTime",
+          "before": "Temps total d'apprentissage",
+          "after": "Jumlah masa pembelajaran"
+        },
+        {
+          "key": "memory.reveal",
+          "before": "Révéler",
+          "after": "Dedahkan"
+        },
+        {
+          "key": "memory.chooseMethod",
+          "before": "Choisir une méthode",
+          "after": "Pilih kaedah"
+        },
+        {
+          "key": "memory.start",
+          "before": "Commencer",
+          "after": "Mula"
+        },
+        {
+          "key": "history.today",
+          "before": "Aujourd'hui",
+          "after": "Hari ini"
+        },
+        {
+          "key": "history.yesterday",
+          "before": "Hier",
+          "after": "Semalam"
+        },
+        {
+          "key": "history.mastered",
+          "before": "Maîtrise",
+          "after": "Dikuasai"
+        },
+        {
+          "key": "history.inProgress",
+          "before": "En cours",
+          "after": "Sedang berjalan"
+        },
+        {
+          "key": "history.reviews",
+          "before": "Révisions",
+          "after": "Ulang kaji"
+        },
+        {
+          "key": "history.stability",
+          "before": "Stabilité",
+          "after": "Kestabilan"
+        },
+        {
+          "key": "history.success",
+          "before": "Réussite",
+          "after": "Kadar kejayaan"
+        },
+        {
+          "key": "history.timeline",
+          "before": "Chronologie des révisions",
+          "after": "Garis masa ulang kaji"
+        },
+        {
+          "key": "history.difficulty",
+          "before": "Difficulté",
+          "after": "Kesukaran"
+        },
+        {
+          "key": "history.stats",
+          "before": "Statistiques",
+          "after": "Statistik"
+        },
+        {
+          "key": "history.retention",
+          "before": "Rétention estimée",
+          "after": "Anggaran pengekalan"
+        },
+        {
+          "key": "history.goodEasy",
+          "before": "Bon / Facile",
+          "after": "Baik / Mudah"
+        },
+        {
+          "key": "history.toReview",
+          "before": "À revoir",
+          "after": "Untuk diulang kaji"
+        },
+        {
+          "key": "history.mastery",
+          "before": "Niveau de maîtrise",
+          "after": "Tahap penguasaan"
+        },
+        {
+          "key": "history.daysOfStability",
+          "before": " jours de stabilité",
+          "after": " hari kestabilan"
+        },
+        {
+          "key": "history.backQueue",
+          "before": "Retour à la file",
+          "after": "Kembali ke giliran"
+        },
+        {
+          "key": "history.daysAgo",
+          "before": "Il y a {count} jour{plural}",
+          "after": "{count} hari{plural} lalu"
+        },
+        {
+          "key": "history.goQueue",
+          "before": "Voir la file",
+          "after": "Lihat giliran"
+        },
+        {
+          "key": "dock.title",
+          "before": "Accès rapide",
+          "after": "Akses pantas"
+        },
+        {
+          "key": "dock.open",
+          "before": "Ouvrir les raccourcis",
+          "after": "Buka pintasan"
+        },
+        {
+          "key": "dock.memorize",
+          "before": "Mémoriser",
+          "after": "Hafal"
+        },
+        {
+          "key": "dock.review",
+          "before": "Réviser",
+          "after": "Ulang kaji"
+        },
+        {
+          "key": "dock.explore",
+          "before": "Explorer",
+          "after": "Teroka"
+        },
+        {
+          "key": "dock.compare",
+          "before": "Comparer",
+          "after": "Bandingkan"
+        },
+        {
+          "key": "dock.semantic",
+          "before": "Sémantique",
+          "after": "Semantik"
+        },
+        {
+          "key": "dock.search",
+          "before": "Recherche",
+          "after": "Carian"
+        },
+        {
+          "key": "settingsTab.data",
+          "before": "Données",
+          "after": "Data"
+        },
+        {
+          "key": "settingsTab.params",
+          "before": "Paramètres",
+          "after": "Tetapan"
+        },
+        {
+          "key": "common.navBible",
+          "before": "Bible",
+          "after": "Alkitab"
+        },
+        {
+          "key": "common.navStats",
+          "before": "Stats",
+          "after": "Statistik"
+        },
+        {
+          "key": "common.active",
+          "before": "Active",
+          "after": "Aktif"
+        },
+        {
+          "key": "home.passage",
+          "before": "Passage",
+          "after": "Petikan"
+        },
+        {
+          "key": "home.notes",
+          "before": "Notes & tags",
+          "after": "Nota & tag"
+        },
+        {
+          "key": "session.flashcards",
+          "before": "Flashcards",
+          "after": "Kad imbas"
+        },
+        {
+          "key": "memory.flashcard",
+          "before": "Flashcard",
+          "after": "Kad imbas"
+        },
+        {
+          "key": "settings.supportLink",
+          "before": "Support",
+          "after": "Sokongan"
+        },
+        {
+          "key": "settings.session",
+          "before": "Session",
+          "after": "Sesi"
+        },
+        {
+          "key": "settings.navigation",
+          "before": "Navigation",
+          "after": "Navigasi"
+        },
+        {
+          "key": "settings.themeMode",
+          "before": "Mode",
+          "after": "Mod"
+        },
+        {
+          "key": "settings.accent",
+          "before": "Accent",
+          "after": "Aksen"
+        },
+        {
+          "key": "comparison.versions",
+          "before": "versions",
+          "after": "versi"
+        },
+        {
+          "key": "comparison.active",
+          "before": "Active",
+          "after": "Aktif"
+        },
+        {
+          "key": "semantic.concept",
+          "before": "Concept",
+          "after": "Konsep"
+        },
+        {
+          "key": "semantic.tags",
+          "before": "Concepts",
+          "after": "Konsep"
+        },
+        {
+          "key": "semantic.concepts",
+          "before": "Concepts",
+          "after": "Konsep"
+        },
+        {
+          "key": "recallWriting.correct",
+          "before": "Correct",
+          "after": "Betul"
+        },
+        {
+          "key": "recallWriting.wrong",
+          "before": "Incorrect",
+          "after": "Salah"
+        },
+        {
+          "key": "nav.menu",
+          "before": "Navigation",
+          "after": "Navigasi"
+        },
+        {
+          "key": "nav.explore",
+          "before": "Bible",
+          "after": "Alkitab"
+        },
+        {
+          "key": "nav.collections",
+          "before": "Collections",
+          "after": "Koleksi"
+        },
+        {
+          "key": "nav.notifications",
+          "before": "Notifications",
+          "after": "Pemberitahuan"
+        },
+        {
+          "key": "notifications.title",
+          "before": "Notifications",
+          "after": "Pemberitahuan"
+        },
+        {
+          "key": "profile.local",
+          "before": "Local",
+          "after": "Tempatan"
+        },
+        {
+          "key": "mastery.streak",
+          "before": "Streak",
+          "after": "Rentetan"
+        },
+        {
+          "key": "dock.collections",
+          "before": "Collections",
+          "after": "Koleksi"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "count": 1,
+      "beforeSha256": "35000092d84536a43c3773df013a290f533697c449aaa2982af2ffdd07ba4ab6",
+      "afterSha256": "506f492fab024d2ddc04181833434b552f5395eb86c85084cd954c3927811937",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Chọn câu {n}"
+        }
+      ]
+    },
+    {
+      "locale": "hi",
+      "count": 1,
+      "beforeSha256": "03c65d9abced49e9ebdbfe25ef6db6361d768dddcab5f1eb6916093122d3681c",
+      "afterSha256": "d4492639c63e31a14f7b109d3aae2a9977a0a98aa2b36e181ed0ce0fca33a8c1",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "पद {n} चुनें"
+        }
+      ]
+    },
+    {
+      "locale": "sw",
+      "count": 1,
+      "beforeSha256": "985a81526b5049fd1d2efc4f662a6b91d81216527c62cbf7b83ac6da41ef8391",
+      "afterSha256": "7306642180776e67797087ba967c84cfe7432183c89ad5f6e7fc7fa47e919ee1",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Chagua mstari {n}"
+        }
+      ]
+    },
+    {
+      "locale": "ta",
+      "count": 5,
+      "beforeSha256": "7d7be313d63ffc8114dfa4b7075b782032e8d442fa97be6c2387c5d3a746308a",
+      "afterSha256": "fae3a4012aba31d507c8b9b6774fffb0ae1bf3ce54c1ecd9e98b1015b2011ae4",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "வசனம் {n}-ஐத் தேர்ந்தெடு"
+        },
+        {
+          "key": "common.online",
+          "before": "முferred setings synchronized with account",
+          "after": "விருப்பத்தேர்வு உங்கள் கணக்குடன் ஒத்திசைக்கப்பட்டது"
+        },
+        {
+          "key": "profile.preferences",
+          "before": "முferenceகள்",
+          "after": "விருப்பத்தேர்வுகள்"
+        },
+        {
+          "key": "workspace.titleCase",
+          "before": "VERSE TITLE",
+          "after": "வசனத் தலைப்பு"
+        },
+        {
+          "key": "onboarding.slide2Desc",
+          "before": "Rust-ல் optimised FSRS அளகோரிதம்",
+          "after": "Rust-இல் மேம்படுத்தப்பட்ட FSRS வழிமுறை"
+        }
+      ]
+    },
+    {
+      "locale": "te",
+      "count": 1,
+      "beforeSha256": "76e50a129b0809ac77b16d0aac52ac4aeaba308c9bad46d3054bcd617ec939da",
+      "afterSha256": "11f25d7575b1f1959510c9834de74e3097d506cefee99c899d4d02362405d41c",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "వచనం {n} ఎంచుకోండి"
+        }
+      ]
+    },
+    {
+      "locale": "th",
+      "count": 1,
+      "beforeSha256": "d787b083c6d317620d474687ac0b048e50dd20c1acd63c4574cd2b9142c97abe",
+      "afterSha256": "79cf29bfeea882f9c37401bc41c104787c72e70a31ef510dc7b5fd302bc5c9f8",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "เลือกข้อ {n}"
+        }
+      ]
+    },
+    {
+      "locale": "tr",
+      "count": 1,
+      "beforeSha256": "f2245e0c21107323f879178dfc92247dcc197e0b96c23e35c070f2a65c7ce290",
+      "afterSha256": "493e544b506ba400b50db602be993146695f08c850e7732e8827b97dd44ee071",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Ayet {n} seç"
+        }
+      ]
+    },
+    {
+      "locale": "ru",
+      "count": 10,
+      "beforeSha256": "19c1d83a5508e823659d8a1d5af373ed5228b5a4edcbbbf29a6523ac6e2ad66a",
+      "afterSha256": "4a4b87027ce892651a1ff07a6d7287b3db9250e9fddbc4219d36c5619a0a2d17",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Выбрать стих {n}"
+        },
+        {
+          "key": "nav.themeImage",
+          "before": "Thèmes d'image",
+          "after": "Фоновые темы"
+        },
+        {
+          "key": "home.encouragementCaption",
+          "before": "La parole de Dieu est utile et importante, un héritage éternel qui perdure à travers les temps.",
+          "after": "Слово Божье полезно и важно — вечное наследие, пребывающее сквозь века."
+        },
+        {
+          "key": "family.enterCode",
+          "before": "Entrez le code d'invitation",
+          "after": "Введите код приглашения"
+        },
+        {
+          "key": "settings.themeImage",
+          "before": "Thèmes d'image",
+          "after": "Фоновые темы"
+        },
+        {
+          "key": "settings.themeImagesCount",
+          "before": "{count} thèmes d'image",
+          "after": "{count} фоновых тем"
+        },
+        {
+          "key": "profile.who",
+          "before": "Qui apprend aujourd'hui ?",
+          "after": "Кто занимается сегодня?"
+        },
+        {
+          "key": "auth.noAccount",
+          "before": "Pas encore de compte ? S'inscrire",
+          "after": "Ещё нет аккаунта? Зарегистрироваться"
+        },
+        {
+          "key": "auth.resend",
+          "before": "Pas reçu le code ? Réenvoyer",
+          "after": "Не получили код? Отправить снова"
+        },
+        {
+          "key": "auth.welcomeSubtitle",
+          "before": "Connectez-vous pour synchroniser vos mémorisations sur le cloud, ou continuez en mode local.",
+          "after": "Войдите, чтобы синхронизировать заучивание в облаке, или продолжайте локально."
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "count": 1,
+      "beforeSha256": "d6e359424b7024b5c0838142e1d941bd3e2358f3943b35065e3ad9deaa50a0ab",
+      "afterSha256": "96d7cfecae0bc5a59078a88455ee29c922809a7b0005c23f7c8f161bba03edab",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "節 {n} を選択"
+        }
+      ]
+    },
+    {
+      "locale": "ko",
+      "count": 3,
+      "beforeSha256": "87009d69ac206498a1a7e3d0a34da4c29fd0ea5527801afb59a6114fb53cb90c",
+      "afterSha256": "e0a4030a9cf1f25873a273c73fc32cde88e8da1ad24899874da59f1afac0a150",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "{n}절 선택"
+        },
+        {
+          "key": "family.noFamilyHint",
+          "before": "가족에 참여하거나 만들erek 시작하세요.",
+          "after": "가족에 참여하거나 가족을 만들어 시작하세요."
+        },
+        {
+          "key": "stats.memoryVerse",
+          "before": "Verse 분석 완료",
+          "after": "구절 분석 완료"
+        }
+      ]
+    },
+    {
+      "locale": "he",
+      "count": 13,
+      "beforeSha256": "481565274df2d36504a15f2b0d4a4d6277471d24c6a03c974963e15aeb40900c",
+      "afterSha256": "cc2a00c44b16590c028b1cf443fdfbe03ce5d77bcf83c0cac66ab0d72a3e7ec1",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "בחר פסוק {n}"
+        },
+        {
+          "key": "settings.verseBar.title",
+          "before": "Avec ce verset…",
+          "after": "עם פסוק זה…"
+        },
+        {
+          "key": "settings.verseBar.memorize",
+          "before": "Mémoriser",
+          "after": "שינון"
+        },
+        {
+          "key": "settings.verseBar.copy",
+          "before": "Copier",
+          "after": "העתקה"
+        },
+        {
+          "key": "settings.verseBar.note",
+          "before": "Note",
+          "after": "הערה"
+        },
+        {
+          "key": "settings.verseBar.tag",
+          "before": "Taguer",
+          "after": "תיוג"
+        },
+        {
+          "key": "settings.verseBar.tagTo",
+          "before": "Taguer ce verset avec le concept",
+          "after": "תיוג פסוק זה עם מושג"
+        },
+        {
+          "key": "settings.verseBar.tagPlaceholder",
+          "before": "ex. foi, pardon, Éternel…",
+          "after": "למשל: אמונה, סליחה, חסד…"
+        },
+        {
+          "key": "settings.verseBar.tagHint",
+          "before": "Ajouté immédiatement à votre arbre sémantique",
+          "after": "מתווסף מיד לעץ הסמנטי שלך"
+        },
+        {
+          "key": "settings.verseBar.tagSaved",
+          "before": "Tagué — concept ajouté à votre arbre sémantique",
+          "after": "תויג — המושג נוסף לעץ הסמנטי שלך"
+        },
+        {
+          "key": "settings.verseBar.compare",
+          "before": "Comparer",
+          "after": "השוואה"
+        },
+        {
+          "key": "settings.verseBar.highlight",
+          "before": "Surligner",
+          "after": "הדגשה"
+        },
+        {
+          "key": "settings.verseBar.highlightCleared",
+          "before": "Surlignage retiré",
+          "after": "ההדגשה הוסרה"
+        }
+      ]
+    },
+    {
+      "locale": "nl",
+      "count": 23,
+      "beforeSha256": "f9934f5a7dce8bdb6c0484deb32aa0d9c4d786c3b48af46f72a22b706f4627e2",
+      "afterSha256": "48007a63d5d02ca45f1902226982dc7e572e00a0bfb0bc131658af51e26629df",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Selecteer vers {n}"
+        },
+        {
+          "key": "onboarding.sessionFocusTitle",
+          "before": "Mode concentration",
+          "after": "Focusmodus"
+        },
+        {
+          "key": "settings.iconFamilies.playful",
+          "before": "Pop, 3D & Mascotte",
+          "after": "Speels, 3D & Mascotte"
+        },
+        {
+          "key": "settings.creditEngine",
+          "before": "Moteur FSRS par Dmytro Gutman",
+          "after": "FSRS-engine door Dmytro Gutman"
+        },
+        {
+          "key": "settings.focusMode",
+          "before": "Mode concentration",
+          "after": "Focusmodus"
+        },
+        {
+          "key": "settings.localCount",
+          "before": "{count} version{plural} en local",
+          "after": "{count} lokale versie{plural}"
+        },
+        {
+          "key": "settings.links",
+          "before": "Links",
+          "after": "Koppelingen"
+        },
+        {
+          "key": "settings.credits",
+          "before": "Credits",
+          "after": "Bronvermelding"
+        },
+        {
+          "key": "family.familyActive",
+          "before": "Actif",
+          "after": "Actief"
+        },
+        {
+          "key": "family.invalidCode",
+          "before": "Code invalide",
+          "after": "Ongeldige code"
+        },
+        {
+          "key": "workspace.revealProgress",
+          "before": "Bloc {current} / {total}",
+          "after": "Blok {current} / {total}"
+        },
+        {
+          "key": "profile.namePlaceholder",
+          "before": "Ex : Sarah, David...",
+          "after": "Bijv. Sarah, David..."
+        },
+        {
+          "key": "analytics.streak",
+          "before": "Streak (jours)",
+          "after": "Reeks (dagen)"
+        },
+        {
+          "key": "history.daysAgo",
+          "before": "Il y a {count} jour{plural}",
+          "after": "{count} dag{plural} geleden"
+        },
+        {
+          "key": "dock.explore",
+          "before": "Explorer",
+          "after": "Verkennen"
+        },
+        {
+          "key": "settings.navigation",
+          "before": "Navigation",
+          "after": "Navigatie"
+        },
+        {
+          "key": "settings.themeMode",
+          "before": "Mode",
+          "after": "Modus"
+        },
+        {
+          "key": "comparison.versions",
+          "before": "versions",
+          "after": "versies"
+        },
+        {
+          "key": "nav.analytics",
+          "before": "Analytics",
+          "after": "Statistieken"
+        },
+        {
+          "key": "mastery.streak",
+          "before": "Streak",
+          "after": "Reeks"
+        },
+        {
+          "key": "session.flashcards",
+          "before": "Flashcards",
+          "after": "Geheugenkaarten"
+        },
+        {
+          "key": "memory.flashcard",
+          "before": "Flashcard",
+          "after": "Geheugenkaart"
+        },
+        {
+          "key": "settings.supportLink",
+          "before": "Support",
+          "after": "Ondersteuning"
+        }
+      ]
+    },
+    {
+      "locale": "pl",
+      "count": 2,
+      "beforeSha256": "12cc761910ea7666d9c064f999c95b131db54272cde9dc55b22416d146db5c67",
+      "afterSha256": "111796c2d993a93349d95d70adea854443324c9383f47a8803bf21292a4dc495",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Wybierz werset {n}"
+        },
+        {
+          "key": "workspace.autoProgressive",
+          "before": "Auto",
+          "after": "Automatycznie"
+        }
+      ]
+    },
+    {
+      "locale": "it",
+      "count": 6,
+      "beforeSha256": "17626693e90c02dd78d23d043e9af07aafd3578e5c09c089bf83cccc3962983b",
+      "afterSha256": "a29e7ae3cdab1b6d5d20ffbf96d56b717ea09c505286e8c942ea0a3377046226",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Seleziona il versetto {n}"
+        },
+        {
+          "key": "common.navHome",
+          "before": "Home",
+          "after": "Inizio"
+        },
+        {
+          "key": "nav.home",
+          "before": "Home",
+          "after": "Inizio"
+        },
+        {
+          "key": "settings.display",
+          "before": "Display",
+          "after": "Schermo"
+        },
+        {
+          "key": "settings.backup",
+          "before": "Backup",
+          "after": "Copia di sicurezza"
+        },
+        {
+          "key": "workspace.autoProgressive",
+          "before": "Auto",
+          "after": "Automatico"
+        }
+      ]
+    },
+    {
+      "locale": "fa",
+      "count": 1,
+      "beforeSha256": "1b2a24c80a1851a961b7dfb22a70e89b87f39bc10ecc77d0e8c767a9e57b1869",
+      "afterSha256": "1d1081f031419ad398540b1550500cc62f1aea73b968018c98c9689d9da1c008",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "انتخاب آیه {n}"
+        }
+      ]
+    },
+    {
+      "locale": "bn",
+      "count": 1,
+      "beforeSha256": "f811e97425477d3914280a9a5313ed7a40c5f037d2e00ccad17c54983c1501d3",
+      "afterSha256": "659e7eb4332d2b52fadf3df1d316d308c944d456598c8c1fd96031be813b95b7",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "পদ {n} নির্বাচন করুন"
+        }
+      ]
+    },
+    {
+      "locale": "ur",
+      "count": 2,
+      "beforeSha256": "b74ba2df70fe053969413e725915aef9beddb415768f420f1d81f2b376d80778",
+      "afterSha256": "e4d08af437696d44fcc85ea8343e4d29eaa4496f9673ac464d6f5196c329b528",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "آیت {n} منتخب کریں"
+        },
+        {
+          "key": "stats.cardReviewsUnit",
+          "before": "rev",
+          "after": "دہرائی"
+        }
+      ]
+    },
+    {
+      "locale": "am",
+      "count": 2,
+      "beforeSha256": "54ed8d523ce6cea37aa0db99e76d85f8e8d690827bd1c6e9f705f4dc86e752a4",
+      "afterSha256": "8893e3d2dd7d5fc4060005f6a90c5863e5e789aa4c1e120316df6d5505b419b0",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "ቁጥር {n} ይምረጡ"
+        },
+        {
+          "key": "bible.bookCount",
+          "before": "{count} book {plural}",
+          "after": "{count} መጽሐፍ{plural}"
+        }
+      ]
+    },
+    {
+      "locale": "ne",
+      "count": 1,
+      "beforeSha256": "fe7eda3c2442a9b91993971f54b36c298b22aecb088cf0140375792585c39c40",
+      "afterSha256": "a11bd13ccc220c974ebbb4311eb05c5baf5047f3b706a38df07b48bbc5d9d803",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "पद {n} छान्नुहोस्"
+        }
+      ]
+    },
+    {
+      "locale": "ha",
+      "count": 1,
+      "beforeSha256": "309854ce978e3608e28643ad6c5a0f4ff221515b4d1cd7c4667f9e1d03940138",
+      "afterSha256": "8c4f1c5a06b00e107a50b2a46e2b809da45b735065ed04bef6f49f0b3deeb980",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Zaɓi aya {n}"
+        }
+      ]
+    },
+    {
+      "locale": "yo",
+      "count": 1,
+      "beforeSha256": "339b7485ba6f717b4628082b42adb7d5691131f10144d667286200a31d1233df",
+      "afterSha256": "a3f99a0387463ffd7bca69f866c7ebdb535b838e36e652f5e6c32964ba886c4c",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Yan ẹsẹ {n}"
+        }
+      ]
+    },
+    {
+      "locale": "ku",
+      "count": 1,
+      "beforeSha256": "91fc24672cf863a43a668f833124b611eb198d42d28c4b2d10183319c02e9d40",
+      "afterSha256": "f77757796d51250471578664782d0d051fb9e873ed2c4734495cc2acd748d7f5",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Ayeta {n} hilbijêre"
+        }
+      ]
+    },
+    {
+      "locale": "ps",
+      "count": 11,
+      "beforeSha256": "ad4ba91a13373806bbddb26723622a267ddeb52aa22a5559228ed39b880304d6",
+      "afterSha256": "050fc5f9c55bac6996128aad2e498834a45480f08f1b32e42034a47b07212d3e",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "آیت {n} وټاکئ"
+        },
+        {
+          "key": "bible.noteTitle",
+          "before": "Note personnelle",
+          "after": "شخصي یادښت"
+        },
+        {
+          "key": "bible.verses",
+          "before": "versets",
+          "after": "آیتونه"
+        },
+        {
+          "key": "session.activeSessionDescription",
+          "before": "Vous avez une session en cours. La reprendre ?",
+          "after": "تاسو یوه روانه ناسته لرئ. آیا بیرته یې پیل کوئ؟"
+        },
+        {
+          "key": "session.activeSessionPersonalDescription",
+          "before": "Reprendre votre session personnelle en cours ?",
+          "after": "خپله روانه شخصي ناسته بیرته پیل کوئ؟"
+        },
+        {
+          "key": "session.swipeLeft",
+          "before": "کیڼ لاس ته ډubu: بیاکتنه",
+          "after": "کیڼ لور ته کش کړئ: بیاکتنه"
+        },
+        {
+          "key": "session.swipeRight",
+          "before": "ښي لاس ته ډubu: برلاسی والی",
+          "after": "ښي لور ته کش کړئ: بشپړه زده کړه"
+        },
+        {
+          "key": "settings.aboutDescription",
+          "before": "VersyFlow تاسو سره مرسته کوي چې د کتابي ایتونه د FSRS (间隔 repetition) علم له لارې حفظ کړئ.",
+          "after": "VersyFlow تاسو سره مرسته کوي چې د سپیڅلي کتاب آیتونه د واټن لرونکې بیاکتنې (FSRS) علم له لارې حفظ کړئ."
+        },
+        {
+          "key": "settings.accent",
+          "before": "Accent",
+          "after": "رنګیز ټینګار"
+        },
+        {
+          "key": "settings.focusMode",
+          "before": "Mode concentration",
+          "after": "د تمرکز حالت"
+        },
+        {
+          "key": "workspace.revealProgress",
+          "before": "Bloc {current} / {total}",
+          "after": "برخه {current} / {total}"
+        }
+      ]
+    },
+    {
+      "locale": "sd",
+      "count": 1,
+      "beforeSha256": "214bc66a33f0973ccf0cf0113eed87dc01f1a213aa24d508bb9481663706308a",
+      "afterSha256": "067171edc121079a83ec108f88749b5f93c61cb34225f59a08bd08f2dcb0b106",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "آيت {n} چونڊيو"
+        }
+      ]
+    },
+    {
+      "locale": "ml",
+      "count": 4,
+      "beforeSha256": "dd38f5283188ce3879fa998291433cbd64b63a173a2fcedb8ac522332e09d2cc",
+      "afterSha256": "d127bf69012ff8548895642d2489e7080096a5dc883fbf5a2bb294f906af2772",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "വാക്യം {n} തിരഞ്ഞെടുക്കുക"
+        },
+        {
+          "key": "stats.memoryVerse",
+          "before": "Verse വിശകലനം ചെയ്തു",
+          "after": "വാക്യം വിശകലനം ചെയ്തു"
+        },
+        {
+          "key": "familyPlus.pts",
+          "before": "points",
+          "after": "പോയിന്റുകൾ"
+        },
+        {
+          "key": "familyPlus.lastSync",
+          "before": "അവസാനത്തേത് sync",
+          "after": "അവസാന സിങ്ക്"
+        }
+      ]
+    },
+    {
+      "locale": "si",
+      "count": 1,
+      "beforeSha256": "d210459b66e31c5b07a63ea31814d450652e49647741a30eb721013e54a51721",
+      "afterSha256": "dc05505c0c6358a07264199a13d7dde044e75f1c36c52c21eb14570470cc556c",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "පදය {n} තෝරන්න"
+        }
+      ]
+    },
+    {
+      "locale": "km",
+      "count": 7,
+      "beforeSha256": "4562e713625b9e2bb112ab598b8d9a8afd2a3a7bf63d383f0796a6e0369dbc84",
+      "afterSha256": "a7727446fc30cb98508e070526ebf6b3bbcb6812c85254e8d043559a78efd378",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "ជ្រើសរើសខទី {n}"
+        },
+        {
+          "key": "onboarding.selectTranslation",
+          "before": "ជ្រើសរើសការបកប្រែរបible",
+          "after": "ជ្រើសរើសការបកប្រែព្រះគម្ពីរ"
+        },
+        {
+          "key": "onboarding.slide1Title",
+          "before": "ជ្រើសរើសការបកប្រែរបibleរបស់អ្នក",
+          "after": "ជ្រើសរើសការបកប្រែព្រះគម្ពីររបស់អ្នក"
+        },
+        {
+          "key": "onboarding.slide1Desc",
+          "before": "ក្នុងចំណោមការបកប្រែរបibleដែលមាន",
+          "after": "ពីការបកប្រែព្រះគម្ពីរដែលមាន"
+        },
+        {
+          "key": "home.explore",
+          "before": "ស្វែងយល់ពីរបible",
+          "after": "ស្វែងយល់ពីព្រះគម្ពីរ"
+        },
+        {
+          "key": "bible.explorer",
+          "before": "ស្វែងយល់ពីរបible",
+          "after": "ស្វែងយល់ពីព្រះគម្ពីរ"
+        },
+        {
+          "key": "settings.bibleTranslation",
+          "before": "ការបកប្រែរបible",
+          "after": "ការបកប្រែព្រះគម្ពីរ"
+        }
+      ]
+    },
+    {
+      "locale": "lo",
+      "count": 2,
+      "beforeSha256": "eb0ad24a05c70f97c544c76df16d14812eea6f2034208be770b1ccd71bd2cfd7",
+      "afterSha256": "e23ed4f8657321bb65275e2e162c234440b89a2b776bafe2ba4a8210095b2e16",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "ເລືອກຂໍ້ທີ {n}"
+        },
+        {
+          "key": "settings.themeWhite",
+          "before": "ແດງແຈ້ງ #FFFFFF",
+          "after": "ສີຂາວສົດ #FFFFFF"
+        }
+      ]
+    },
+    {
+      "locale": "my",
+      "count": 2,
+      "beforeSha256": "3c7da91d30bcc6ea96daa82d111238641cd6db01b58cacaae09fc77836a6c02b",
+      "afterSha256": "98bb81eedcf6387698db2ea43e9df15dfc374f4f17665f3ca1a90d076f5a8147",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "အပိုဒ်ငယ် {n} ကို ရွေးပါ"
+        },
+        {
+          "key": "appearanceEditor.accentPreview",
+          "before": "Active preview",
+          "after": "လက်ရှိ နမူနာကြည့်ရန်"
+        }
+      ]
+    },
+    {
+      "locale": "fil",
+      "count": 8,
+      "beforeSha256": "7c6520dd9476baf01610e567778eaea620df886a6e95c228822001c9c3b57467",
+      "afterSha256": "7424af70ceaae5d3db80a1dc069667a1d79672aa319aa37fa559613cf651881f",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Piliin ang talata {n}"
+        },
+        {
+          "key": "settings.localMode",
+          "before": "Local mode",
+          "after": "Lokal na mode"
+        },
+        {
+          "key": "comparison.available",
+          "before": "Available",
+          "after": "Magagamit"
+        },
+        {
+          "key": "auth.email",
+          "before": "Email address",
+          "after": "Address ng email"
+        },
+        {
+          "key": "family.contextPersonal",
+          "before": "Personal",
+          "after": "Pansarili"
+        },
+        {
+          "key": "common.error",
+          "before": "Error",
+          "after": "May mali"
+        },
+        {
+          "key": "session.flashcards",
+          "before": "Flashcards",
+          "after": "Mga flashcard"
+        },
+        {
+          "key": "settings.backup",
+          "before": "Backup",
+          "after": "Pag-backup"
+        }
+      ]
+    },
+    {
+      "locale": "ig",
+      "count": 1,
+      "beforeSha256": "c159225c5ed91ac8bdd10c2d844a4f7472681f27d36320666b8d1557d3705478",
+      "afterSha256": "6bfe1733084f28ef7409d169adae4188f362edad0c8ebcffa18fb8b79abc03e1",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Họrọ amaokwu {n}"
+        }
+      ]
+    },
+    {
+      "locale": "tw",
+      "count": 27,
+      "beforeSha256": "e7e241e6257a8a8244645a2920a653fc65772abd11ddb7a18b2a9ebf3bf88a03",
+      "afterSha256": "8416b705c9a4202587cd3dea3ca463dc3417c918f8b194edd61ee95bddf2b15d",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Paw nkyekyɛm {n}"
+        },
+        {
+          "key": "onboarding.slide1Desc",
+          "before": "Mawu a mʼBaibulo mʼmʼkati",
+          "after": "Efi Twerɛ Kronkron nkyerɛaseɛ a ɛwɔ hɔ mu"
+        },
+        {
+          "key": "home.quickActions",
+          "before": "Nzeru za mʼmʼmʼmʼmʼmʼmwina",
+          "after": "Ntɛm dwumadie"
+        },
+        {
+          "key": "home.passage",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Twerɛsɛm fã"
+        },
+        {
+          "key": "home.encouragementCaption",
+          "before": "Mawu a Mulungu ali ndi bwinou ndi kufunika, dziedzwa lokhala mʼmʼmʼmʼmʼmʼmʼmwina.",
+          "after": "Onyankopɔn asɛm yɛ mfasoɔ na ɛho hia, agyapadeɛ a ɛtena hɔ daa wɔ mmerɛ nyinaa mu."
+        },
+        {
+          "key": "home.exploreDesc",
+          "before": "Mʼmabuku ndi mʼmʼmakatete",
+          "after": "Nwoma ne ti"
+        },
+        {
+          "key": "bible.book",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Nwoma"
+        },
+        {
+          "key": "bible.noteTitle",
+          "before": "Zolemba zamʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Ankorankoro nsensanee"
+        },
+        {
+          "key": "session.nextReview",
+          "before": "Kuwunika: masiku {days} {plural} mʼmʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Nkaeɛ a ɛdi hɔ: nna {days}{plural} mu"
+        },
+        {
+          "key": "family.contextPersonal",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Ankorankoro"
+        },
+        {
+          "key": "family.switchContext",
+          "before": "Sinthani mʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Sesa beaɛ"
+        },
+        {
+          "key": "family.contextPersonalDesc",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina wofanana",
+          "after": "Me kokoam beaɛ"
+        },
+        {
+          "key": "comparison.title",
+          "before": "Mawu ofanana amʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Nkyerɛaseɛ Ntotoho"
+        },
+        {
+          "key": "semantic.subtitle",
+          "before": "Mawu, mawu ndi mʼmʼmʼmʼmʼmʼmwina",
+          "after": "Nsusuiɛ, nkyekyɛm ne akuo"
+        },
+        {
+          "key": "semantic.community",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Kuo"
+        },
+        {
+          "key": "semantic.noCommunity",
+          "before": "Palibe mʼmʼmʼmʼmʼmʼmwina",
+          "after": "Kuo biara nni hɔ"
+        },
+        {
+          "key": "settings.typeConfirm",
+          "before": "Lembani DELETED kuti muwone",
+          "after": "Twerɛ DELETE fa si so dua"
+        },
+        {
+          "key": "settings.tabEnabled",
+          "before": "Ikuyenda pa mʼmʼmʼmʼmʼmʼmwina",
+          "after": "Wɔada no adi wɔ tab bar no mu"
+        },
+        {
+          "key": "settings.themeSystem",
+          "before": "System",
+          "after": "Mfiri nhyehyɛeɛ"
+        },
+        {
+          "key": "mastery.levels",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmʼmwina wa kukonza",
+          "after": "Nimdeɛ gyinabea"
+        },
+        {
+          "key": "mastery.nextLevel",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina wotsatira",
+          "after": "Gyinabea a ɛdi hɔ"
+        },
+        {
+          "key": "collections.custom",
+          "before": "Zokonda zamʼmʼmʼmʼmʼmʼmwina",
+          "after": "Boaboa ano a wɔahyehyɛ"
+        },
+        {
+          "key": "achievements.tip1",
+          "before": "Kumbukirani mawu a mʼBaibulo mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Kae nkyekyɛm daa"
+        },
+        {
+          "key": "achievements.tip3",
+          "before": "Pangani zokonda zamʼmʼmʼmʼmʼmʼmwina",
+          "after": "Yɛ boaboa ano a ɛkura nsɛmti"
+        },
+        {
+          "key": "analytics.byStatus",
+          "before": "Mawu a mʼmʼmʼmʼmʼmʼmwina",
+          "after": "Nkyekyɛm sɛdeɛ ne tebea teɛ"
+        },
+        {
+          "key": "history.timeline",
+          "before": "Kuwunika mʼmʼmʼmʼmʼmʼmʼmʼmʼmwina",
+          "after": "Ntĩmu mmerɛ nhyehyɛeɛ"
+        },
+        {
+          "key": "history.mastery",
+          "before": "Mʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmʼmwina wa kukonza",
+          "after": "Nimdeɛ gyinabea"
+        }
+      ]
+    },
+    {
+      "locale": "so",
+      "count": 1,
+      "beforeSha256": "b20267dad7a4e0cbbd74e6e29e31ee308987d7e35aab83d5778cf5d733c3cb05",
+      "afterSha256": "192750e8a1d9b48165d3554f6d06ec048f986c0e46170b3221a3db1d577a82ca",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Dooro aayadda {n}"
+        }
+      ]
+    },
+    {
+      "locale": "dz",
+      "count": 2,
+      "beforeSha256": "3bf05f13a0baa034a6e9bc288c8a394f7a362101ad8fea4af7521fc64d79b328",
+      "afterSha256": "3a4058df8c2a6f80d631d2b95300e940f0b236c52891469ef3352856592c5c5c",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "ཚིག་བཅད་ {n} གདམ།"
+        },
+        {
+          "key": "session.allWordsRevealed",
+          "before": "ག-all་བསྒྲིགས་པ་ཡོད།",
+          "after": "མིང་ཚིག་ཆ་མཉམ་གསལ་སྟོན་འབད་ཡོད།"
+        }
+      ]
+    },
+    {
+      "locale": "st",
+      "count": 3,
+      "beforeSha256": "00f7ff2fc0a19d3bcbf4c2f817e2396ae4e79e08a26b91b566a027fd616620d2",
+      "afterSha256": "932d03adb4780c749922e9c90c3c216e7c985393a87a85ef88af74db34d9c201",
+      "entries": [
+        {
+          "key": "bible.selectVerseAria",
+          "before": "Sélectionner le verset {n}",
+          "after": "Khetha temana {n}"
+        },
+        {
+          "key": "onboarding.versionTypeModern",
+          "before": "Modern",
+          "after": "Ea sejoale-joale"
+        },
+        {
+          "key": "family.contextPersonal",
+          "before": "Personal",
+          "after": "Ea ka"
+        }
+      ]
+    },
+    {
+      "locale": "fr",
+      "count": 9,
+      "beforeSha256": "451175f88233394a81839acfdf9a13def07ac958af1d09e61baa0052697753a9",
+      "afterSha256": "8d419fa47239f029eade29d6858c307701c323b0f4a1496c0fe0f8a1ad5ee07d",
+      "entries": [
+        {
+          "key": "common.active",
+          "before": "Active",
+          "after": "Actif"
+        },
+        {
+          "key": "comparison.active",
+          "before": "Active",
+          "after": "Actif"
+        },
+        {
+          "key": "home.notes",
+          "before": "Notes & tags",
+          "after": "Notes et étiquettes"
+        },
+        {
+          "key": "session.flashcards",
+          "before": "Flashcards",
+          "after": "Cartes mémoire"
+        },
+        {
+          "key": "memory.flashcard",
+          "before": "Flashcard",
+          "after": "Carte mémoire"
+        },
+        {
+          "key": "familyPlus.modeFlashcard",
+          "before": "Flashcard",
+          "after": "Carte mémoire"
+        },
+        {
+          "key": "review.correct",
+          "before": "Correct!",
+          "after": "Correct !"
+        },
+        {
+          "key": "settings.navigationSection",
+          "before": "Navigation & Pages",
+          "after": "Navigation et pages"
+        },
+        {
+          "key": "mastery.streak",
+          "before": "Streak",
+          "after": "Série"
+        }
+      ]
+    }
+  ]
+}

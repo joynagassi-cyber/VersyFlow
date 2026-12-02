@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useVerseArrival } from '@/hooks/useVerseArrival';
 import { useAppearanceStore } from '@/store/appearance-store';
+import { runViewTransition } from '@/lib/view-transition';
 import type { BibleChapterData } from '@/domains/bible/repository-local';
 import type { SplitBibleIndex } from '@/domains/bible/split-index';
 import { bibleBookName } from '@/lib/bible-book-name';
@@ -116,11 +117,13 @@ export default function ContinuousBibleReader({
     setSelection(null);
   }, [initial, chapters.length, translationId]);
 
-  // Charge les chapitres de la fenêtre, plus quelques-uns d'avance.
+  // Charge les chapitres de la fenêtre, plus le chapitre suivant en préchargement (D4).
   useEffect(() => {
     let cancelled = false;
     const from = continuous ? range.start : initial;
-    const to = continuous ? Math.min(chapters.length, range.end + PREFETCH) : initial + 1;
+    const to = continuous
+      ? Math.min(chapters.length, range.end + PREFETCH)
+      : Math.min(chapters.length, initial + 2);
     for (let i = Math.max(0, from); i < to; i += 1) {
       const ref = chapters[i];
       if (!ref) continue;
@@ -201,7 +204,21 @@ export default function ContinuousBibleReader({
       : loaded[`${translationId}:${selection.bookId}:${selection.chapter}`] ?? null;
 
   return (
-    <div className="continuous-reader" ref={root}>
+    <div className="continuous-reader" data-continuous={continuous ? 'true' : 'false'} ref={root}>
+      {!continuous && chapters.length > 1 && (
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-2 h-[2px] w-full max-w-prose overflow-hidden rounded-full bg-border/60"
+        >
+          <span
+            className="block h-full bg-primary/70"
+            style={{
+              width: `${Math.min(100, Math.max(4, Math.round(((initial + 1) / chapters.length) * 100)))}%`,
+              transition: 'width var(--dur-standard, 331ms) var(--ease-standard)',
+            }}
+          />
+        </div>
+      )}
       <div className="reader-document mx-auto w-full max-w-prose">
         <div ref={before} className="continuous-boundary">
           {continuous && range.start > 0 && (
@@ -269,13 +286,17 @@ export default function ContinuousBibleReader({
           className="chapter-pagination"
           aria-label={t('bible.readingMode', 'Défilement des chapitres')}
         >
-          <button type="button" disabled={initial === 0} onClick={() => navigateChapter(initial - 1)}>
+          <button
+            type="button"
+            disabled={initial === 0}
+            onClick={() => runViewTransition(() => navigateChapter(initial - 1))}
+          >
             {t('bible.previousChapter', 'Chapitre précédent')}
           </button>
           <button
             type="button"
             disabled={initial === chapters.length - 1}
-            onClick={() => navigateChapter(initial + 1)}
+            onClick={() => runViewTransition(() => navigateChapter(initial + 1))}
           >
             {t('bible.nextChapter', 'Chapitre suivant')}
           </button>

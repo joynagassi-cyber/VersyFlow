@@ -169,7 +169,7 @@ export class StatsCalculator {
     const inProgressVerses = totalVerses - masteredVerses;
 
     const now = Date.now();
-    const dueForReview = records.filter(r => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered').length;
+    const dueForReview = records.filter(r => r.nextReviewAt !== null && r.nextReviewAt <= now).length;
 
     const weeklyTrend = await this.getWeeklyTrend();
 

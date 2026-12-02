@@ -8,7 +8,8 @@ import type { IFsrsEngine, FsrsState, FsrsReview} from '.';
 import { Rating, DEFAULT_FSRS_STATE } from '.';
 
 export class Sm2FallbackEngine implements IFsrsEngine {
-  newState(): Promise<FsrsState> {
+  newState(_requestedRetries = 0, now?: Date | number): Promise<FsrsState> {
+    void now;
     return Promise.resolve({ ...DEFAULT_FSRS_STATE });
   }
 
@@ -16,28 +17,35 @@ export class Sm2FallbackEngine implements IFsrsEngine {
     return { ...state };
   }
 
-  review(state: FsrsState, rating: Rating): Promise<FsrsReview> {
+  review(state: FsrsState, rating: Rating, now?: Date | number): Promise<FsrsReview> {
+    const nowMs =
+      now instanceof Date
+        ? now.getTime()
+        : typeof now === 'number' && Number.isFinite(now)
+          ? now
+          : Date.now();
     // Classic SM-2 algorithm (simpler but functional fallback)
-    const currentDifficulty = state.difficulty;
-    const currentInterval = state.lastInterval || 1;
+    const currentDifficulty = Number.isFinite(state.difficulty) ? state.difficulty : 5;
+    const currentInterval = Number.isFinite(state.lastInterval) && state.lastInterval > 0 ? state.lastInterval : 1;
+    const safeRating = Math.min(4, Math.max(1, Math.round(Number.isFinite(rating) ? rating : 3)));
 
     // Update difficulty: harder ratings increase difficulty
     const newDifficulty = Math.max(0, Math.min(10,
-      currentDifficulty - 1.3 + (4 - rating) * 0.5
+      currentDifficulty - 1.3 + (4 - safeRating) * 0.5
     ));
 
     // Calculate new interval based on rating
     let newInterval: number;
-    if (rating === Rating.AGAIN) {
+    if (safeRating === Rating.AGAIN) {
       // Reset to 1 day
       newInterval = 1;
     } else if (currentInterval === 0 || currentInterval < 1) {
       // First review or near-zero → 1 day
       newInterval = 1;
-    } else if (rating === Rating.EASY) {
+    } else if (safeRating === Rating.EASY) {
       // Maximum boost × 3.0
       newInterval = Math.max(1, Math.round(currentInterval * 3.0));
-    } else if (rating === Rating.HARD) {
+    } else if (safeRating === Rating.HARD) {
       // Moderate boost × 1.2
       newInterval = Math.max(1, Math.round(currentInterval * 1.2));
     } else {
@@ -46,10 +54,12 @@ export class Sm2FallbackEngine implements IFsrsEngine {
     }
 
     // Calculate new stability (approximate)
-    const stabilityMultiplier = rating === Rating.EASY ? 3.0 :
-      rating === Rating.GOOD ? 2.5 :
-      rating === Rating.HARD ? 1.0 : 0.1;
-    const newStability = Math.max(0.1, state.stability * stabilityMultiplier);
+    const stabilityMultiplier = safeRating === Rating.EASY ? 3.0 :
+      safeRating === Rating.GOOD ? 2.5 :
+      safeRating === Rating.HARD ? 1.0 : 0.1;
+    const baseStability = Number.isFinite(state.stability) && state.stability > 0 ? state.stability : 1;
+    const newStability = Math.max(0.1, baseStability * stabilityMultiplier);
+    const dueMs = nowMs + newInterval * 86400000;
 
     const newState: FsrsState = {
       stability: newStability,
@@ -58,13 +68,17 @@ export class Sm2FallbackEngine implements IFsrsEngine {
       lastInterval: currentInterval,
       nextInterval: newInterval,
       elapsedDays: newInterval,
-      repetitions: state.repetitions + 1,
-      requestedRetention: state.requestedRetention,
+      repetitions: (Number.isFinite(state.repetitions) ? state.repetitions : 0) + 1,
+      requestedRetention: state.requestedRetention || 0.9,
+      cardState: safeRating === Rating.AGAIN ? 3 : 2,
+      lapses: (state.lapses ?? 0) + (safeRating === Rating.AGAIN ? 1 : 0),
+      lastReviewedAt: nowMs,
+      dueAt: dueMs,
     };
 
     return Promise.resolve({
       state: newState,
-      due: new Date(Date.now() + newInterval * 86400000),
+      due: new Date(dueMs),
       stability: newStability,
       scheduledDays: newInterval,
       recurring: true,

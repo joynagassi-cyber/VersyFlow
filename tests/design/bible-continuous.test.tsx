@@ -33,10 +33,16 @@ describe('manuscrit biblique continu', () => {
   it('conserve la suite des chapitres au changement de livre', () => {
     expect(flattenChapters(index).map(({ bookId, chapter }) => `${bookId}:${chapter}`)).toEqual(['gen:1', 'gen:2', 'exo:1']);
   });
-  it('affiche deux chapitres d’affilée et sélectionne le verset avec sa vraie référence', async () => {
+  it('s’ouvre par défaut en chapitre par chapitre (D4) et enchaîne deux chapitres en lecture continue', async () => {
     const host = document.createElement('div'); document.body.append(host);
     const root = createRoot(host);
     await act(async () => { root.render(<MemoryRouter><ContinuousBibleReader index={index} initialBookId="gen" initialChapter={2} translationId="lsg" getChapter={getChapter} /></MemoryRouter>); });
+    // D4 : Chapitre par chapitre par défaut (un chapitre affiché, pagination présente)
+    expect(useAppearanceStore.getState().bibleContinuous).toBe(false);
+    expect(host.querySelectorAll('.reading-chapter')).toHaveLength(1);
+    expect(host.querySelector('.chapter-pagination')).not.toBeNull();
+    // Passage en lecture continue : deux chapitres d’affilée + préchargement
+    await act(async () => { useAppearanceStore.getState().setBibleContinuous(true); });
     expect(host.querySelectorAll('.reading-chapter')).toHaveLength(2);
     // La lettrine flottante a cédé la place à un numéral de chapitre posé en
     // marge : elle décalait le premier verset de deux lignes à chaque chapitre.

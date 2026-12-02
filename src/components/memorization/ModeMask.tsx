@@ -1,32 +1,18 @@
 /**
  * ModeMask — le rappel par mots masqués, en saisie réelle (E).
  *
- * Ce que l'écran était, et ce qu'il ne pouvait pas faire : le verset
- * s'affichait en mots cliquables ; « masquer » consistait à souligner un mot
- * et à laisser le texte lisible dessous, et « Vérifier » reconstruisait une
- * chaîne en remplaçant les mots masqués par du vide — l'utilisateur n'écrivait
- * jamais rien. Le score mesurait donc le silence, pas la mémoire. Et le
- * masquage n'avait aucune gradation : impossible de demander plus.
- *
- * Ce que l'écran fait maintenant :
- *
- *  1. **un mot masqué est une case vide** (`.mem-mask-input`) que l'utilisateur
- *     remplit au clavier ; le texte du verset n'est jamais lisible sous le
- *     masque ;
- *  2. **trois niveaux de masquage** (un mot sur trois, deux sur trois, tous)
- *     réglables par deux boutons (`mem-mask-less` / `mem-mask-more`) ; le
- *     niveau ne redescend pas tout seul, et changer de niveau conserve ce qui
- *     est déjà écrit ;
- *  3. **deux façons de choisir** : « Progressif » (le service propose les mots,
- *     les plus oubliés d'abord d'après `wordPerformance`) ou « Je choisis »
- *     (un mot se masque au toucher) ;
- *  4. **Vérifier compare mot à mot ce qui a été saisi** (`compareWrittenRecall`
- *     sur les seules cases), marque chaque case juste ou fausse, affiche le
- *     mot attendu sous une case fausse, et propose « Nouvel essai » — un
- *     résultat n'est plus une impasse.
+ * Connecté de bout en bout au moteur FSRS-5 et au suivi des occurrences de mots :
+ *  1. Chaque mot masqué est une vraie case à remplir (`.mem-mask-input`).
+ *  2. Trois paliers progressifs (`1/3`, `2/3`, `1`), avec priorité aux indices
+ *     les plus oubliés (`forgottenFirst` alimenté par `wordPerformance`).
+ *  3. Ignore proprement les jetons de pure ponctuation isolée (« , » , —) lors
+ *     du masquage automatique afin de ne jamais piéger l'apprenant.
+ *  4. Distingue chaque occurrence d'un mot répété par son indice exact `index`,
+ *     propose une recommandation FSRS réaliste selon la densité de masquage,
+ *     affiche les prochains intervalles réels et enregistre la performance mot à mot.
  */
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
@@ -37,16 +23,27 @@ import {
   RefreshIcon as Refresh,
   SparklesIcon as Sparkles,
 } from '@/components/ui/solar-icons';
+import { RatingBar } from '@/components/ui/RatingBar';
 import { cn } from '@/lib/utils';
+import { hapticSuccess, hapticTap } from '@/lib/haptics';
 import { getComparisonEngine } from '@/services/recall-comparison-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
+import {
+  Rating as FsrsRating,
+  buildRatingPreviews,
+  evaluateLearningAttempt,
+} from '@/domains/fsrs';
+import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
+import type { WordAttemptObservation } from '@/services/local-memorization-service';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 
 export interface ModeMaskProps {
   text: string;
   referenceLabel: string;
-  /** Existing record (used to seed the \"auto\" mask with the
+  /** Existing record (used to seed the "auto" mask with the
    *  most-forgotten words of this verse, when available). */
   record?: MemorizationRecord | null;
+  onRate?: (rating: FsrsRating, context?: WorkspaceRateContext) => Promise<void>;
   onRecommendNext?: (score: number) => void;
   onNextMode?: () => void;
 }
@@ -86,10 +83,8 @@ export function spreadMaskedIndices(
       picked.push(index);
     }
   }
-  if (picked.length >= count) return picked;
+  if (picked.length >= count) return picked.sort((a, b) => a - b);
 
-  // Pas à pas entier : `Math.round((k * (total - 1)) / (count - 1))` peut
-  // répéter un indice quand count est grand, d'où le while de rattrapage.
   let cursor = 0;
   while (picked.length < count && cursor < total) {
     const index = Math.round((cursor * (total - 1)) / Math.max(1, count - 1));
@@ -99,7 +94,6 @@ export function spreadMaskedIndices(
     }
     cursor += 1;
   }
-  // Filet de sécurité : verset très court, la répartition peut caler.
   for (let index = 0; picked.length < count && index < total; index += 1) {
     if (!seen.has(index)) {
       seen.add(index);
@@ -114,13 +108,19 @@ function forgottenFirst(record: MemorizationRecord | null | undefined): number[]
   if (!record?.wordPerformance?.length) return [];
   return [...record.wordPerformance]
     .filter((entry) => entry.failedRecalls > 0)
-    .sort((a, b) => b.failedRecalls - a.failedRecalls)
+    .sort(
+      (a, b) =>
+        b.failedRecalls / Math.max(1, (b.correctRecalls ?? 0) + b.failedRecalls) -
+          a.failedRecalls / Math.max(1, (a.correctRecalls ?? 0) + a.failedRecalls) ||
+        b.failedRecalls - a.failedRecalls,
+    )
     .map((entry) => entry.wordIndex);
 }
 
 interface WordCheck {
   index: number;
   expected: string;
+  normalizedKey: string;
   given: string;
   correct: boolean;
 }
@@ -129,22 +129,60 @@ export function ModeMask({
   text,
   referenceLabel,
   record,
+  onRate,
   onRecommendNext,
   onNextMode,
 }: ModeMaskProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n?.resolvedLanguage || i18n?.language;
+  const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
+  const startedAtRef = useRef<number>(Date.now());
+
   const [maskMode, setMaskMode] = useState<MaskMode>('auto');
   const [level, setLevel] = useState<MaskLevel>(1);
   const [manualMasked, setManualMasked] = useState<Set<number>>(new Set());
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [checks, setChecks] = useState<WordCheck[] | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [savedRating, setSavedRating] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
+  const comparisonEngine = useMemo(() => getComparisonEngine(), []);
+
+  // Indices contenant de vrais caractères lexicaux (exclut « , » ou — isolés)
+  const lexicalIndices = useMemo(() => {
+    const valid: number[] = [];
+    words.forEach((w, idx) => {
+      if (comparisonEngine.normalize(w).length > 0) valid.push(idx);
+    });
+    return valid;
+  }, [words, comparisonEngine]);
+
+  const occurrenceCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const w of words) {
+      const k = comparisonEngine.normalize(w);
+      if (k) map.set(k, (map.get(k) ?? 0) + 1);
+    }
+    return map;
+  }, [words, comparisonEngine]);
 
   const autoMasked = useMemo(() => {
-    const count = maskedCountFor(level, words.length);
-    return new Set(spreadMaskedIndices(count, words.length, forgottenFirst(record)));
-  }, [level, record, words.length]);
+    if (lexicalIndices.length === 0) return new Set<number>();
+    const count = maskedCountFor(level, lexicalIndices.length);
+    const lexicalPosByWordIdx = new Map<number, number>();
+    lexicalIndices.forEach((wordIdx, pos) => lexicalPosByWordIdx.set(wordIdx, pos));
+    const mappedPriority = forgottenFirst(record)
+      .map((wordIdx) => lexicalPosByWordIdx.get(wordIdx))
+      .filter((pos): pos is number => pos !== undefined);
+    const chosenLexicalPositions = spreadMaskedIndices(
+      count,
+      lexicalIndices.length,
+      mappedPriority,
+    );
+    return new Set(chosenLexicalPositions.map((pos) => lexicalIndices[pos]));
+  }, [level, record, lexicalIndices]);
 
   const masked = maskMode === 'auto' ? autoMasked : manualMasked;
   const maskedIndices = useMemo(
@@ -158,10 +196,78 @@ export function ModeMask({
     return checks.filter((check) => check.correct).length / checks.length;
   }, [checks]);
 
+  const effectiveMaskRatio = useMemo(() => {
+    if (lexicalIndices.length === 0) return MASK_LEVELS[level - 1];
+    return Math.min(1, Math.max(0.15, maskedIndices.length / lexicalIndices.length));
+  }, [lexicalIndices.length, maskedIndices.length, level]);
+
+  const repeatedOccurrenceMisses = useMemo(() => {
+    if (!checks) return 0;
+    return checks.filter(
+      (c) => !c.correct && c.normalizedKey && (occurrenceCounts.get(c.normalizedKey) ?? 1) > 1,
+    ).length;
+  }, [checks, occurrenceCounts]);
+
+  const pedagogy = useMemo(
+    () =>
+      evaluateLearningAttempt(
+        {
+          modality: 'cloze',
+          accuracy: score,
+          maskRatio: effectiveMaskRatio,
+          repeatedOccurrenceMisses,
+        },
+        lang,
+      ),
+    [score, effectiveMaskRatio, repeatedOccurrenceMisses, lang],
+  );
+
+  const ratingPreviews = useMemo(
+    () =>
+      buildRatingPreviews(record?.fsrsState, {
+        locale: lang,
+        modality: 'cloze',
+        maskRatio: effectiveMaskRatio,
+      }),
+    [record?.fsrsState, lang, effectiveMaskRatio],
+  );
+
+  const ratingOptions = useMemo(
+    () => [
+      {
+        value: FsrsRating.AGAIN,
+        label: t('session.ratingAgain', 'À revoir'),
+        hint: ratingPreviews[FsrsRating.AGAIN].intervalText,
+        recommended: pedagogy.recommendedRating === FsrsRating.AGAIN,
+        className: 'bg-error-light text-error',
+      },
+      {
+        value: FsrsRating.HARD,
+        label: t('session.ratingHard', 'Difficile'),
+        hint: ratingPreviews[FsrsRating.HARD].intervalText,
+        recommended: pedagogy.recommendedRating === FsrsRating.HARD,
+        className: 'bg-warning-light text-warning',
+      },
+      {
+        value: FsrsRating.GOOD,
+        label: t('session.ratingGood', 'Bon'),
+        hint: ratingPreviews[FsrsRating.GOOD].intervalText,
+        recommended: pedagogy.recommendedRating === FsrsRating.GOOD,
+        className: 'bg-primary text-on-primary',
+      },
+      {
+        value: FsrsRating.EASY,
+        label: t('session.ratingEasy', 'Facile'),
+        hint: ratingPreviews[FsrsRating.EASY].intervalText,
+        recommended: pedagogy.recommendedRating === FsrsRating.EASY,
+        className: 'bg-success-light text-success',
+      },
+    ],
+    [t, ratingPreviews, pedagogy.recommendedRating],
+  );
+
   const toggleWord = (index: number) => {
     if (locked) return;
-    // Le choix manuel reste possible quel que soit le mode : c'est le geste
-    // qui décide, et il bascule sur « Je choisis » pour rester lisible.
     setMaskMode('manual');
     setManualMasked((previous) => {
       const next = new Set(previous);
@@ -182,15 +288,19 @@ export function ModeMask({
 
   const handleVerify = () => {
     if (maskedIndices.length === 0) return;
-    const engine = getComparisonEngine();
     const result: WordCheck[] = maskedIndices.map((index) => {
       const expected = words[index] ?? '';
+      const normalizedKey = comparisonEngine.normalize(expected);
       const given = (answers[index] ?? '').trim();
       const correct =
-        given.length > 0 && engine.normalize(given) === engine.normalize(expected);
-      return { index, expected, given, correct };
+        normalizedKey.length === 0
+          ? true
+          : given.length > 0 && comparisonEngine.normalize(given) === normalizedKey;
+      return { index, expected, normalizedKey, given, correct };
     });
     setChecks(result);
+    setSavedRating(false);
+    setSaveError(false);
     const ratio = result.filter((check) => check.correct).length / result.length;
     onRecommendNext?.(ratio);
   };
@@ -198,6 +308,40 @@ export function ModeMask({
   const handleRetry = () => {
     setChecks(null);
     setAnswers({});
+    setSavedRating(false);
+    setSaveError(false);
+    startedAtRef.current = Date.now();
+  };
+
+  const handleRate = async (value: number | string) => {
+    if (!onRate || !checks || saving || savedRating) return;
+    setSaving(true);
+    setSaveError(false);
+    const observations: WordAttemptObservation[] = checks
+      .filter((c) => c.normalizedKey.length > 0)
+      .map((c) => ({
+        wordIndex: c.index,
+        word: c.expected,
+        recalled: c.correct,
+      }));
+    try {
+      await onRate(value as FsrsRating, {
+        modality: 'cloze',
+        maskRatio: effectiveMaskRatio,
+        wordObservations: observations,
+        durationMs: Math.max(1000, Date.now() - startedAtRef.current),
+      });
+      setSavedRating(true);
+      if (Number(value) >= Number(FsrsRating.GOOD)) {
+        hapticSuccess();
+      } else {
+        hapticTap();
+      }
+    } catch {
+      setSaveError(true);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const checkFor = (index: number) => checks?.find((check) => check.index === index);
@@ -374,7 +518,6 @@ export function ModeMask({
               : undefined
           }
         >
-
           <div className="mb-3 flex items-center justify-between">
             <span className="mem-label">
               {t('workspace.result', 'RÉSULTAT')} · {t('workspace.wordsFound', 'mots retrouvés')}
@@ -389,7 +532,7 @@ export function ModeMask({
             </span>
           </div>
 
-          <div className="mb-4 flex flex-wrap gap-1.5" aria-live="polite">
+          <div className="mb-3 flex flex-wrap gap-1.5" aria-live="polite">
             <span className="rounded-full bg-success/15 px-2.5 py-1 text-xs font-bold text-success">
               {t('workspace.correctCount', 'justes')} {checks.filter((check) => check.correct).length}
             </span>
@@ -401,9 +544,44 @@ export function ModeMask({
             )}
           </div>
 
+          {repeatedOccurrenceMisses > 0 && (
+            <p className="mb-3 rounded-xl bg-surface-tint px-3 py-2 text-xs text-text-secondary">
+              {copy.repeatedWordNotice(repeatedOccurrenceMisses)}
+            </p>
+          )}
+
+          {onRate && (
+            <div className="mb-4 space-y-2 rounded-2xl bg-surface-tint p-3">
+              <p className="text-xs font-semibold text-text-primary">
+                {pedagogy.headline}
+              </p>
+              <p className="text-xs leading-relaxed text-text-secondary">
+                {pedagogy.guidance}
+              </p>
+              <p className="pt-1 text-xs font-medium text-text-muted">
+                {copy.maskRatePrompt}
+              </p>
+              <RatingBar
+                options={ratingOptions}
+                disabled={saving || savedRating}
+                onSelect={(v) => void handleRate(v)}
+              />
+              {saveError && (
+                <p role="alert" className="text-xs text-error">
+                  {t('practice.ratingSaveError')}
+                </p>
+              )}
+              {savedRating && (
+                <p role="status" className="text-xs font-semibold text-success">
+                  {copy.maskSaved}
+                </p>
+              )}
+            </div>
+          )}
+
           {score >= 0.9 && (
             <button type="button" onClick={onNextMode} className="mem-cta-success">
-              <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+              <DuoIcon icon={ArrowRight} size={16} className="directional" />
               {t('workspace.passNextMode', 'Passer au mode suivant')}
             </button>
           )}

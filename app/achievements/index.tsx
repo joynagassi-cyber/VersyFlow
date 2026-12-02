@@ -244,7 +244,7 @@ export default function AchievementScreen() {
               {t('achievements.overall', 'Progression globale')}
             </p>
             <p className="mt-1 text-xs text-text-muted tabular-nums">
-              {unlockedCount} {t('achievements.unlockedOn', 'succes debloques')} sur {achievements.length}
+              {unlockedCount} / {achievements.length} {t('achievements.unlockedOn', 'succes debloques')}
             </p>
           </div>
         </div>

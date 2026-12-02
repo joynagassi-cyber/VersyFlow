@@ -16,6 +16,8 @@ import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { useAppearanceStore } from '@/store/appearance-store';
 import {
   THEME_CATEGORIES,
+  categoryDisplayName,
+  themeDisplayName,
   themeLandscapeUrl,
   themeThumbUrl,
   type ThemeCatalogEntry,
@@ -23,7 +25,7 @@ import {
 import { cn } from '@/lib/utils';
 
 export default function ThemePickerScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const colorThemeId = useAppearanceStore((s) => s.colorThemeId);
   const backgroundType = useAppearanceStore((s) => s.backgroundType);
   const setBackgroundType = useAppearanceStore((s) => s.setBackgroundType);
@@ -84,7 +86,10 @@ export default function ThemePickerScreen() {
                 className="touch-target flex min-h-12 w-full items-center justify-between gap-3 py-3 text-start"
               >
                 <span className="text-sm font-bold text-text-primary">
-                  {t(`appearanceEditor.cat_${cat.id}`, cat.name)}
+                  {t(
+                    `appearanceEditor.cat_${cat.id}`,
+                    categoryDisplayName(cat, i18n.language),
+                  )}
                 </span>
                 <span className="text-xs text-text-muted">
                   {cat.themes.length} · {open ? '▲' : '▼'}
@@ -101,7 +106,7 @@ export default function ThemePickerScreen() {
                     const available = entry.id !== 'obj-miroir';
                     const title = t(
                       `appearanceEditor.theme_${entry.id}`,
-                      entry.name,
+                      themeDisplayName(entry, i18n.language),
                     );
                     return (
                       <button

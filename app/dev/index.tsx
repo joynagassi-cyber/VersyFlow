@@ -61,6 +61,7 @@ const COLLECTION_LABELS: Record<MockCollectionName, string> = {
   users: 'Comptes',
   learner_profiles: 'Profils',
   memorization_records: 'Versets mémorisés',
+  memorization_record_aliases: 'Alias de migration',
   review_logs: 'Révisions',
   streaks: 'Séries (streaks)',
   families: 'Familles',

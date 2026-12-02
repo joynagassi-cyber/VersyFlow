@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { ArrowLeft01Icon } from '@/components/ui/solar-icons';
+import { AppIcon } from '@/components/brand/AppIcon';
 
 interface OnboardingShellProps {
   step: number;
@@ -41,7 +42,8 @@ export function OnboardingShell({
     >
       <header className="mb-8 border-b border-border pb-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <span className="font-serif text-xl tracking-wide text-text-primary">
+          <span className="inline-flex items-center gap-2.5 font-serif text-xl tracking-wide text-text-primary">
+            <AppIcon size={28} rounded alt="" />
             VersyFlow
           </span>
           <span className="text-sm text-text-secondary">

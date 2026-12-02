@@ -1,16 +1,27 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { hapticSuccess, hapticTap } from '@/lib/haptics';
 import {
   buildRevealSteps,
   type PracticeVerse,
   type RevealLevel,
 } from '@/domains/memorization/practice-passage';
+import {
+  Rating as FsrsRating,
+  describeMemoryPhase,
+  evaluateLearningAttempt,
+} from '@/domains/fsrs';
+import type { MemorizationRecord } from '@/domains/memorization/entities';
+import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 
 export interface ModeRevealProps {
   text: string;
   referenceLabel: string;
   verses?: PracticeVerse[];
+  record?: MemorizationRecord | null;
+  onRate?: (rating: FsrsRating, context?: WorkspaceRateContext) => Promise<void>;
   onRecommendNext?: (score: number) => void;
   onNextMode?: () => void;
 }
@@ -25,10 +36,16 @@ function RevealPassage({
   text,
   verses,
   referenceLabel,
+  record,
+  onRate,
   onRecommendNext,
   onNextMode,
 }: ModeRevealProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n?.resolvedLanguage || i18n?.language;
+  const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
+  const startedAtRef = useRef<number>(Date.now());
+
   const source = useMemo(
     () =>
       verses ??
@@ -41,20 +58,64 @@ function RevealPassage({
   const [level, setLevel] = useState<RevealLevel>('phrase');
   const steps = useMemo(() => buildRevealSteps(source, level), [source, level]);
   const [revealed, setRevealed] = useState(0);
+  const [anchored, setAnchored] = useState(false);
+  const [anchoring, setAnchoring] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+
   const complete = steps.length > 0 && revealed === steps.length;
+  const phaseSummary = useMemo(
+    () => describeMemoryPhase(record?.fsrsState, undefined, lang),
+    [record?.fsrsState, lang],
+  );
+  const pedagogy = useMemo(
+    () => evaluateLearningAttempt({ modality: 'discover', accuracy: 1 }, lang),
+    [lang],
+  );
+
   const advance = () => {
     if (revealed >= steps.length) return;
     const next = revealed + 1;
     setRevealed(next);
-    if (next === steps.length) onRecommendNext?.(1);
+    if (next === steps.length) {
+      hapticSuccess();
+      onRecommendNext?.(1);
+    } else {
+      hapticTap();
+    }
   };
+
+  const handleAnchorInitial = async () => {
+    if (!onRate || anchoring || anchored) return;
+    setAnchoring(true);
+    setSaveError(false);
+    try {
+      await onRate(FsrsRating.GOOD, {
+        modality: 'discover',
+        durationMs: Math.max(1000, Date.now() - startedAtRef.current),
+      });
+      hapticSuccess();
+      setAnchored(true);
+    } catch {
+      setSaveError(true);
+    } finally {
+      setAnchoring(false);
+    }
+  };
+
   let offset = 0;
   return (
-    <section className="space-y-8 py-8" aria-label={referenceLabel}>
+    <section className="space-y-8 py-4" aria-label={referenceLabel}>
       <div className="space-y-3">
-        <h2 className="font-serif text-2xl text-text-primary">
-          {t('rehearsal.revealTitle')}
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-serif text-2xl text-text-primary">
+            {t('rehearsal.revealTitle')}
+          </h2>
+          {record && (
+            <span className="rounded-full bg-surface-tint px-3 py-1 text-xs font-semibold text-text-secondary">
+              {phaseSummary.badge}
+            </span>
+          )}
+        </div>
         <p className="max-w-prose text-base leading-relaxed text-text-secondary">
           {t('rehearsal.revealHint')}
         </p>
@@ -146,6 +207,16 @@ function RevealPassage({
               {t('rehearsal.tryMask')}
             </Button>
           )}
+          {complete && onRate && !anchored && (
+            <Button
+              variant="secondary"
+              className="min-h-12"
+              disabled={anchoring}
+              onClick={() => void handleAnchorInitial()}
+            >
+              {copy.anchorInitialCta}
+            </Button>
+          )}
           <Button
             variant="outline"
             className="min-h-12"
@@ -170,10 +241,22 @@ function RevealPassage({
           </Button>
         </div>
       )}
-      {complete && (
-        <p role="status" className="text-base text-text-secondary">
-          {t('rehearsal.revealedHint')}
+      {saveError && (
+        <p role="alert" className="text-base text-error">
+          {t('practice.ratingSaveError')}
         </p>
+      )}
+      {complete && (
+        <div className="space-y-1.5">
+          <p role="status" className="text-base text-text-secondary">
+            {t('rehearsal.revealedHint')}
+          </p>
+          {onRate && (
+            <p className="text-xs text-text-muted">
+              {anchored ? copy.anchorInitialSaved : pedagogy.guidance}
+            </p>
+          )}
+        </div>
       )}
     </section>
   );

@@ -22,6 +22,7 @@ export const MOCK_COLLECTIONS = [
   'users',
   'learner_profiles',
   'memorization_records',
+  'memorization_record_aliases',
   'review_logs',
   'streaks',
   'families',
@@ -79,9 +80,12 @@ export class MockDb {
   private listeners = new Set<Listener>();
   private persistTimer: ReturnType<typeof setTimeout> | null = null;
   private memoryOnly = false;
+  private lastSeenRaw: string | null = null;
 
   constructor() {
-    this.state = this.read() ?? emptyState();
+    const initialRaw = this.readRaw();
+    this.lastSeenRaw = initialRaw;
+    this.state = initialRaw ? (this.parseRaw(initialRaw) ?? emptyState()) : emptyState();
     if (typeof window !== 'undefined') {
       window.addEventListener('storage', (event) => {
         if (event.key !== MOCK_DB_STORAGE_KEY) return;
@@ -109,11 +113,17 @@ export class MockDb {
   // Persistence
   // ------------------------------------------------------------------
 
-  private read(): MockDbState | null {
+  private readRaw(): string | null {
     try {
       if (typeof localStorage === 'undefined') return null;
-      const raw = localStorage.getItem(MOCK_DB_STORAGE_KEY);
-      if (!raw) return null;
+      return localStorage.getItem(MOCK_DB_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  private parseRaw(raw: string): MockDbState | null {
+    try {
       const parsed: unknown = JSON.parse(raw);
       if (!isRecord(parsed) || !isRecord(parsed.collections)) return null;
       const collections = emptyCollections();
@@ -133,16 +143,97 @@ export class MockDb {
     }
   }
 
+  private read(): MockDbState | null {
+    const raw = this.readRaw();
+    if (!raw) return null;
+    this.lastSeenRaw = raw;
+    return this.parseRaw(raw);
+  }
+
   private persist(): void {
     if (this.memoryOnly) return;
     try {
       if (typeof localStorage === 'undefined') throw new Error('no localStorage');
-      localStorage.setItem(MOCK_DB_STORAGE_KEY, JSON.stringify(this.state));
+      const serialized = JSON.stringify(this.state);
+      localStorage.setItem(MOCK_DB_STORAGE_KEY, serialized);
+      this.lastSeenRaw = serialized;
     } catch {
       // Quota exceeded / private mode: keep working in memory for this tab so
       // manual testing never breaks on a storage error.
       this.memoryOnly = true;
       console.warn('[mock-db] localStorage indisponible — stockage en mémoire.');
+    }
+  }
+
+  /**
+   * Synchronously flush any pending debounced write to `localStorage` so
+   * critical mutations (such as memorization records and review logs) are
+   * immediately visible across tabs.
+   */
+  flush(): void {
+    if (this.persistTimer !== null) {
+      clearTimeout(this.persistTimer);
+      this.persistTimer = null;
+    }
+    this.persist();
+  }
+
+  /**
+   * Pull any external (cross-tab) `localStorage` changes committed outside this
+   * `MockDb` instance before reading or performing a CAS write, without
+   * discarding pending in-tab mutations.
+   */
+  syncExternalStorage(): void {
+    if (this.memoryOnly) return;
+    const raw = this.readRaw();
+    if (raw === null || raw === this.lastSeenRaw) return;
+    this.lastSeenRaw = raw;
+    const external = this.parseRaw(raw);
+    if (!external) return;
+
+    if (this.persistTimer === null) {
+      this.state = external;
+      return;
+    }
+
+    // Merge newer external memorization records & append-only review logs while
+    // keeping local pending mutations intact.
+    const localRecords = this.state.collections.memorization_records as Array<{
+      id?: string;
+      writeRevision?: number;
+    }>;
+    const byRecordId = new Map<string, { id?: string; writeRevision?: number }>();
+    for (const row of localRecords) {
+      if (row && typeof row.id === 'string') {
+        byRecordId.set(row.id, row);
+      }
+    }
+    for (const extRow of external.collections.memorization_records as Array<{
+      id?: string;
+      writeRevision?: number;
+    }>) {
+      if (!extRow || typeof extRow.id !== 'string') continue;
+      const current = byRecordId.get(extRow.id);
+      if (
+        !current ||
+        (extRow.writeRevision ?? 0) > (current.writeRevision ?? 0)
+      ) {
+        byRecordId.set(extRow.id, clone(extRow));
+      }
+    }
+    this.state.collections.memorization_records = Array.from(byRecordId.values());
+
+    const localLogs = this.state.collections.review_logs as Array<{ id?: string }>;
+    const logIds = new Set(
+      localLogs
+        .map((entry) => entry?.id)
+        .filter((id): id is string => typeof id === 'string'),
+    );
+    for (const extLog of external.collections.review_logs as Array<{ id?: string }>) {
+      if (extLog && typeof extLog.id === 'string' && !logIds.has(extLog.id)) {
+        localLogs.push(clone(extLog));
+        logIds.add(extLog.id);
+      }
     }
   }
 

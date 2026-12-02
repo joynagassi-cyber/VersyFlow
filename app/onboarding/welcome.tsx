@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/auth-store';
+import { AppIcon } from '@/components/brand/AppIcon';
 
 /** Playbook §04 / §13: a promise and one entry, not a mandatory carousel. */
 export default function WelcomeScreen() {
@@ -8,7 +9,7 @@ export default function WelcomeScreen() {
   const authenticated = useAuthStore((state) => state.isAuthenticated);
   return (
     <main aria-labelledby="welcome-title" className="screen-column-narrow mx-auto flex min-h-full w-full flex-col justify-center px-6 py-10 md:px-10 md:py-16">
-      <header className="mb-12 border-b border-border pb-6"><span className="font-serif text-2xl tracking-wide text-text-primary">VersyFlow</span></header>
+      <header className="mb-12 border-b border-border pb-6"><span className="inline-flex items-center gap-3 font-serif text-2xl tracking-wide text-text-primary"><AppIcon size={32} rounded alt="" />VersyFlow</span></header>
       <section className="max-w-prose">
         <p className="mb-5 text-sm text-text-secondary">{t('setup.welcomeKicker')}</p>
         <h1 id="welcome-title" className="page-title-lg font-serif">{t('setup.welcomeTitle')}</h1>

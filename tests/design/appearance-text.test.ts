@@ -4,10 +4,17 @@ import { resolveTheme } from '@/theme/resolve-theme';
 import { useAppearanceStore } from '@/store/appearance-store';
 
 describe('onglet Texte', () => {
-  it('propose trois polices interface et six polices lecture sans perdre les anciens identifiants', () => {
+  it('propose 5 personnalités de lecture nommées (sans Playfair Display) sans perdre les anciens identifiants', () => {
     expect(APPEARANCE_UI_FONTS.map((font) => font.id)).toEqual(['system', 'lora', 'spectral']);
-    expect(APPEARANCE_READING_FONTS).toHaveLength(6);
-    expect(new Set(APPEARANCE_READING_FONTS.map((font) => font.id)).size).toBe(6);
+    expect(APPEARANCE_READING_FONTS.map((font) => font.id)).toEqual([
+      'literata',
+      'source-serif-4',
+      'spectral',
+      'lora',
+      'merriweather',
+    ]);
+    expect(APPEARANCE_READING_FONTS.some((font) => font.id === 'playfair-display')).toBe(false);
+    expect(findBibleFont('playfair-display').id).toBe('playfair-display');
     expect(findBibleFont('spectral').id).toBe('spectral');
     expect(uiFontFamilyOf('spectral')).toContain('Spectral');
   });

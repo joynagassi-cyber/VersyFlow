@@ -16,7 +16,7 @@ import { isNativePlatform } from '@/lib/platform';
 const FREQUENCIES = [1, 2, 3, 5];
 
 export default function OnboardingReminderConfig() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const reminderFrequency = useAppearanceStore((state) => state.reminderFrequency);
   const reminderTime = useAppearanceStore((state) => state.reminderTime);
@@ -42,7 +42,16 @@ export default function OnboardingReminderConfig() {
       if (!isMockMode()) {
         try {
           if (reminderEnabled) await notificationService.ensurePermissions(true);
-          await notificationService.scheduleDailyReminders({ enabled: reminderEnabled, frequency: reminderFrequency, time: reminderTime }, t('reminders.notificationBody', 'Temps de révision !'));
+          const safeFreq: 1 | 2 | 3 =
+            reminderFrequency >= 3 ? 3 : reminderFrequency === 2 ? 2 : 1;
+          await notificationService.syncIntelligentSchedule({
+            settings: {
+              enabled: reminderEnabled,
+              frequency: safeFreq,
+              time: reminderTime,
+            },
+            locale: i18n?.resolvedLanguage || i18n?.language || 'fr',
+          });
         } catch { /* Refused OS permissions do not block access to the saved space. */ }
       }
       markOnboardingReady(user.userId, activeProfile.id);

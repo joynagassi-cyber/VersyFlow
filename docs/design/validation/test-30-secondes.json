@@ -1,0 +1,72 @@
+{
+  "verifiedAt": "2026-11-30T08:18:38.723Z",
+  "cpuThrottleRate": 4,
+  "pass": true,
+  "failureCount": 0,
+  "failures": [],
+  "criteria": {
+    "c1_calmImmediateOpen": {
+      "pass": true,
+      "homeReadyMs": 6813,
+      "blockingDialogs": 0,
+      "pageErrors": 0
+    },
+    "c2_typographyCarriesScreen": {
+      "pass": true,
+      "john1Flow": true,
+      "psalm23AutoBlocks": true,
+      "chapterByChapterDefault": true,
+      "textAlign": "start",
+      "hyphens": "none",
+      "hasNbspAfterVerseNumber": true,
+      "africanExtendedLatinFont": "\"Literata Variable\", \"Noto Serif\", Georgia, serif, \"Noto Serif\", system-ui, sans-serif"
+    },
+    "c3_zeroLoadingFlash": {
+      "pass": true,
+      "skeletonNodesObservedOnLocalBibleRead": 0
+    },
+    "c4_physicalSpringMotion": {
+      "pass": true,
+      "durTap": "221ms",
+      "durStandard": "331ms",
+      "durPanel": "346ms",
+      "durReveal": "480ms",
+      "dataMotion": "full"
+    },
+    "c5_spatialContinuityAcrossModes": {
+      "pass": true,
+      "maxTopDeltaPx": 0,
+      "maxLeftDeltaPx": 0,
+      "modeRects": {
+        "reveal": {
+          "top": 232.83,
+          "left": 16
+        },
+        "mask": {
+          "top": 232.83,
+          "left": 16
+        },
+        "cards": {
+          "top": 232.83,
+          "left": 16
+        },
+        "write": {
+          "top": 232.83,
+          "left": 16
+        }
+      }
+    },
+    "c6_calmFrenchMicrocopy": {
+      "pass": true,
+      "shoutedAllCapsPresent": false,
+      "calmSentencePresent": true
+    },
+    "c7_lightDarkSurfaceCoherence": {
+      "pass": true,
+      "darkThemeApplied": true,
+      "lightOverflow": false,
+      "darkOverflow": false,
+      "desktopKeyboardShortcut3ActivatedCards": true
+    }
+  }
+}

@@ -24,7 +24,7 @@ import { goBackSafely } from '@/lib/navigation';
 
 // Fixed: Structure — memorization workspace now wrapped in FullScreenPage shell (showBack=false keeps its custom ShellHeader)
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -32,6 +32,8 @@ import {
   ArrowLeft01Icon as ArrowLeft,
   ArrowLeftRightIcon as ArrowLeftRight,
 } from '@/components/ui/solar-icons';
+import { runViewTransition } from '@/lib/view-transition';
+import { hapticSelection } from '@/lib/haptics';
 
 import { useSettingsStore } from '@/store/settings-store';
 import {
@@ -130,6 +132,44 @@ export default function MemorizationWorkspace() {
   const [mode, setMode] = useState<ModeId>('reveal');
   const [lastScore, setLastScore] = useState<number | null>(null);
 
+  const switchMode = useCallback((next: ModeId) => {
+    runViewTransition(() => {
+      setMode(next);
+      setLastScore(null);
+    });
+  }, []);
+
+  // §5.4 / D8 : Raccourcis clavier 1–4 sur bureau (ignorés dans un champ texte).
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const map: Record<string, ModeId> = {
+        '1': 'reveal',
+        '2': 'mask',
+        '3': 'cards',
+        '4': 'write',
+      };
+      const next = map[event.key];
+      if (next && next !== mode) {
+        event.preventDefault();
+        hapticSelection();
+        switchMode(next);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mode, switchMode]);
+
   const recommendedNext: ModeId | null = useMemo(() => {
     // After "Révéler" is revealed fully, recommend "Masquer"; after
     // "Masquer" verified ≥ 0.9, recommend "Cartes"; after "Cartes"
@@ -151,8 +191,7 @@ export default function MemorizationWorkspace() {
     // Jump to the recommended mode (default: next in the D/E/F/G order).
     const order: ModeId[] = ['reveal', 'mask', 'cards', 'write'];
     const idx = order.indexOf(mode);
-    setMode(order[Math.min(idx + 1, order.length - 1)]);
-    setLastScore(null);
+    switchMode(order[Math.min(idx + 1, order.length - 1)]);
   };
 
   const changeTranslation = (id: string) => {
@@ -244,10 +283,7 @@ export default function MemorizationWorkspace() {
         {/* Stable method navigation, before the exercise on every viewport. */}
         <ModeSwitcher
           active={mode}
-          onChange={(next) => {
-            setMode(next);
-            setLastScore(null);
-          }}
+          onChange={switchMode}
           recommendedNext={recommendedNext}
         />
 
@@ -267,11 +303,34 @@ export default function MemorizationWorkspace() {
           {status === 'error' && <LocalReadError onRetry={workspace.retry} />}
 
           {status === 'ready' && (
-            <div className="space-y-3 pt-2">
+            <div className="space-y-4 pt-3">
+              {/* §5.4 / D8 : ancre persistante [data-workspace-verse] à position fixe (±0 px) entre les 4 modes */}
+              <div
+                data-workspace-verse=""
+                style={{ viewTransitionName: 'workspace-verse' }}
+              >
+                {mode === 'reveal' && (
+                  <ModeReveal
+                    {...modeProps}
+                    referenceLabel={workspace.passageReference}
+                    verses={workspace.verses}
+                  />
+                )}
+                {mode === 'mask' && (
+                  <ModeMask key={referenceLabel} {...modeProps} />
+                )}
+                {mode === 'cards' && (
+                  <ModeCards key={referenceLabel} {...modeProps} />
+                )}
+                {mode === 'write' && (
+                  <ModeWrite key={referenceLabel} {...modeProps} />
+                )}
+              </div>
+
               {mode !== 'reveal' && workspace.verses.length > 1 && (
                 <nav
                   aria-label={t('rehearsal.passageNavigation')}
-                  className="space-y-4 border-b border-border py-6"
+                  className="space-y-4 border-t border-border py-6"
                 >
                   <p role="status" className="text-sm text-text-secondary">
                     {t(
@@ -311,23 +370,6 @@ export default function MemorizationWorkspace() {
                     ))}
                   </div>
                 </nav>
-              )}
-
-              {mode === 'reveal' && (
-                <ModeReveal
-                  {...modeProps}
-                  referenceLabel={workspace.passageReference}
-                  verses={workspace.verses}
-                />
-              )}
-              {mode === 'mask' && (
-                <ModeMask key={referenceLabel} {...modeProps} />
-              )}
-              {mode === 'cards' && (
-                <ModeCards key={referenceLabel} {...modeProps} />
-              )}
-              {mode === 'write' && (
-                <ModeWrite key={referenceLabel} {...modeProps} />
               )}
             </div>
           )}
@@ -378,7 +420,7 @@ function ShellHeader({
             </div>
           )}
         </div>
-        <div className="flex h-10 w-10 items-center justify-center">
+        <div className="flex min-h-12 min-w-12 items-center justify-center">
           {right}
         </div>
       </div>

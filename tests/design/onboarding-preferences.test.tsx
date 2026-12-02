@@ -36,10 +36,16 @@ describe('rappels : option explicite et non bloquante', () => {
     for (const radio of screen.getAllByRole('radio')) expect(radio).not.toBeDisabled();
   });
   it('permet de terminer sans activer les notifications', async () => {
+    const { loadAdaptiveReminderSettings, notificationService } = await import(
+      '@/services/notification-service'
+    );
     render(<Reminders />);
     fireEvent.click(screen.getByRole('button', { name: 'common.continue' }));
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith('/onboarding/journey/success'));
     expect(useAppearanceStore.getState().reminderEnabled).toBe(false);
+    expect(loadAdaptiveReminderSettings().enabled).toBe(false);
+    const snap = await notificationService.syncIntelligentSchedule({ locale: 'fr' });
+    expect(snap.plannedNotifications).toEqual([]);
   });
 });
 

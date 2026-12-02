@@ -11,12 +11,15 @@ export enum Rating {
   EASY = 4,    // Recall effortlessly
 }
 
+/** FSRS-5 card lifecycle phase: 0=New, 1=Learning, 2=Review, 3=Relearning */
+export type FsrsCardPhase = 0 | 1 | 2 | 3;
+
 export interface FsrsState {
-  /** Days until P(recall) = 0.9 */
+  /** Days until P(recall) = requestedRetention */
   stability: number;
   /** 0-10 scale, higher = harder */
   difficulty: number;
-  /** Current recall probability at last review */
+  /** Current recall probability at last review / evaluation */
   recallProbability: number;
   /** Days since last review (0 for new) */
   lastInterval: number;
@@ -28,12 +31,22 @@ export interface FsrsState {
   repetitions: number;
   /** Target retention (default 0.9) */
   requestedRetention: number;
+  /** Optional FSRS-5 card lifecycle state: 0=New, 1=Learning, 2=Review, 3=Relearning */
+  cardState?: FsrsCardPhase;
+  /** Optional cumulative lapse count (AGAIN on graduated Review cards) */
+  lapses?: number;
+  /** Optional intra-day learning / relearning step index */
+  learningSteps?: number;
+  /** Optional deterministic epoch ms of the previous review */
+  lastReviewedAt?: number | null;
+  /** Optional deterministic epoch ms when the next review is due */
+  dueAt?: number | null;
 }
 
 export interface FsrsReview {
   /** Updated state after review */
   state: FsrsState;
-  /** Next review date */
+  /** Next review date (intra-day learning step or multi-day review) */
   due: Date;
   /** New stability in days */
   stability: number;
@@ -46,23 +59,26 @@ export interface FsrsReview {
 /**
  * Core FSRS engine interface.
  * Implementations:
- * - WasmFsrsEngine (Rust/WASM) — primary
+ * - WasmFsrsEngine (Rust/WASM) — optional bridge
+ * - TsFsrsEngine (TypeScript FSRS-5) — deterministic primary
  * - Sm2FallbackEngine (JavaScript) — backup
- * - MockFsrsEngine — testing
  */
 export interface IFsrsEngine {
-  /** Create a new FSRS state for a new verse */
-  newState(requestedRetries: number): Promise<FsrsState>;
+  /** Create a new FSRS state for a new verse (deterministic at optional `now`) */
+  newState(requestedRetries: number, now?: Date | number): Promise<FsrsState>;
 
-  /** Get the current FSRS state without modification */
-  currentState(state: FsrsState): FsrsState;
+  /** Get the current FSRS state without mutating input (optionally evaluated at `now`) */
+  currentState(state: FsrsState, now?: Date | number): FsrsState;
 
-  /** Process a review rating and return updated state + scheduled review */
-  review(state: FsrsState, rating: Rating): Promise<FsrsReview>;
+  /** Process a review rating at deterministic clock `now` and return updated state + due date */
+  review(state: FsrsState, rating: Rating, now?: Date | number): Promise<FsrsReview>;
+
+  /** Preview all 4 rating outcomes deterministically at `now` without mutating state */
+  previewRatings?(state: FsrsState, now?: Date | number): Record<Rating, FsrsReview>;
 
   /** Explain what each parameter means for UI tooltips */
   explain(state: FsrsState, rating: Rating): Record<string, string>;
 
-  /** Get IDs of verses needing review based on nextReviewAt */
+  /** Get IDs of verses needing review based on `now` */
   getDueItems(states: FsrsState[], now: Date): string[];
 }

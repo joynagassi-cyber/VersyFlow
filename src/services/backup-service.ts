@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { BIBLE_BOOKS } from '@/domains/bible/entities';
+import { bibleBookName } from '@/lib/bible-book-name';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
+import {
+  canonicalizeRecordEndVerse,
+  type CanonicalEndVerseCandidate,
+} from '@/infrastructure/repository/ports';
 
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 const nonnegative = z.number().finite().nonnegative();
@@ -79,15 +84,47 @@ export function parseBackup(text: string): BackupRecord[] {
   if (list.length > 10000) throw new Error('backup-count');
   return z.array(recordSchema).max(10000).parse(list);
 }
-function key(r: BackupRecord) {
+function key(
+  r: CanonicalEndVerseCandidate,
+  siblings?: readonly CanonicalEndVerseCandidate[],
+) {
+  const normalizedEnd = canonicalizeRecordEndVerse(r, siblings) ?? 0;
   return JSON.stringify([
     r.bookId,
     r.chapterNumber,
     r.verseNumber,
-    r.endVerse ?? 0,
+    normalizedEnd,
     r.translationId,
   ]);
 }
+
+function normalizeImportedRecord(
+  record: BackupRecord,
+  siblings: readonly BackupRecord[],
+): BackupRecord {
+  const canonicalEnd = canonicalizeRecordEndVerse(record, siblings);
+  const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
+  if (canonicalEnd !== undefined) {
+    return {
+      ...record,
+      endVerse: canonicalEnd,
+      targetId: record.targetId === singleVerseKey ? undefined : record.targetId,
+      targetType: 'passage',
+    };
+  }
+  const normalizedRef = /^\d+$/.test(record.bibleVerseReference.trim())
+    ? `${bibleBookName(record.bookId, 'fr')} ${record.chapterNumber}:${record.verseNumber}`
+    : record.bibleVerseReference;
+  return {
+    ...record,
+    bibleVerseReference: normalizedRef,
+    endVerse: undefined,
+    verseTexts: [record.bibleVerseText],
+    targetId: undefined,
+    targetType: 'single-verse',
+  };
+}
+
 /** Add-only import: existing passages and their FSRS progress are never overwritten.
  * Not transactional: a device write failure reports how many records were saved.
  * A retry reads current records again and safely skips those already added.
@@ -105,15 +142,16 @@ export async function importBackup(
   try {
     if (!sameOwner()) throw new Error('owner changed');
     const existing = await service.getAllMemorized();
-    const seen = new Set(existing.map(key));
+    const seen = new Set(existing.map((r) => key(r, existing)));
     for (const record of records) {
       if (!sameOwner()) throw new Error('owner changed');
-      if (seen.has(key(record))) {
+      const recordKey = key(record, records);
+      if (seen.has(recordKey)) {
         skipped++;
         continue;
       }
-      await service.saveMemorizedRecord(record);
-      seen.add(key(record));
+      await service.saveMemorizedRecord(normalizeImportedRecord(record, records));
+      seen.add(recordKey);
       added++;
     }
     return { added, skipped, failed: false };

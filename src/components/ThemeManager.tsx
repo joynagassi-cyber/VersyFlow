@@ -30,14 +30,18 @@ import {
   applyThemeColor,
 } from '@/theme/surface-triplets';
 import { applyAppIcon } from '@/theme/app-icons';
+import { useMotionGuard } from '@/hooks/useMotionGuard';
 
 export function ThemeManager() {
+  useMotionGuard();
   const glassSettings = useAppearanceStore((s) => s.glassSettings);
   const accent = useAppearanceStore((s) => s.accent);
   const fixedAccentId = useAppearanceStore((s) => s.fixedAccentId);
   const presetId = useAppearanceStore((s) => s.presetId);
   const reducedTransparency = useAppearanceStore((s) => s.reducedTransparency);
   const highContrast = useAppearanceStore((s) => s.highContrast);
+  const motionLevel = useAppearanceStore((s) => s.motionLevel);
+  const sessionMotionDegraded = useAppearanceStore((s) => s.sessionMotionDegraded);
   const backgroundType = useAppearanceStore((s) => s.backgroundType);
   const gradientId = useAppearanceStore((s) => s.gradientId);
   const uiFontId = useAppearanceStore((s) => s.uiFontId);
@@ -132,6 +136,23 @@ export function ThemeManager() {
   useEffect(() => {
     void applyAppIcon(appIconId);
   }, [appIconId]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const osReduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const effective =
+      motionLevel === 'none'
+        ? 'none'
+        : sessionMotionDegraded ||
+            motionLevel === 'reduced' ||
+            (motionLevel === 'system' && osReduced)
+          ? 'reduced'
+          : 'full';
+    document.documentElement.dataset.motion = effective;
+  }, [motionLevel, sessionMotionDegraded]);
 
   useEffect(() => {
     applyReadingVars({

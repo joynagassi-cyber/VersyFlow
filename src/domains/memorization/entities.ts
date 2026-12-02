@@ -119,6 +119,306 @@ export interface MemorizationRecord {
 
   /** Target type (new field) */
   targetType?: MemorizationTargetType;
+
+  /**
+   * Bounded durable ledger of applied attempt mutations on this record so
+   * idempotent retry and crash/log-write resume survive service recreation.
+   */
+  appliedAttempts?: PersistedAttemptRecord[];
+
+  /**
+   * Optional monotonic per-record write counter incremented by repositories on
+   * every upsert so rollback compare-and-swap checks can detect any intervening
+   * write even if all visible fields and `appliedAttempts` were copied forward.
+   */
+  writeRevision?: number;
+}
+
+export interface PersistedAttemptRecord {
+  attemptId: string;
+  commitToken: string;
+  kind: 'learning' | 'review';
+  scheduledDays: number;
+  dueMs: number;
+  answeredAt: number;
+  rating: number;
+  nextState: FsrsState;
+  durationMs: number;
+  logEntry: Omit<ReviewLogEntry, 'id'> & { id?: string };
+}
+
+/**
+ * Merge durable `appliedAttempts` ledgers without losing prior entries when an
+ * update path (such as a memorization session rating or record save) omits or
+ * carries an older subset of `appliedAttempts`. Returns `undefined` when both
+ * inputs are empty so untouched records retain clean payload shapes.
+ */
+export function mergeAppliedAttempts(
+  base: readonly PersistedAttemptRecord[] | undefined,
+  incoming: readonly PersistedAttemptRecord[] | undefined,
+  maxEntries = 64,
+): PersistedAttemptRecord[] | undefined {
+  if (!base?.length && !incoming?.length) {
+    return undefined;
+  }
+  const byId = new Map<string, PersistedAttemptRecord>();
+  for (const entry of base ?? []) {
+    if (entry && typeof entry.attemptId === 'string' && entry.attemptId.length > 0) {
+      byId.set(entry.attemptId, entry);
+    }
+  }
+  for (const entry of incoming ?? []) {
+    if (entry && typeof entry.attemptId === 'string' && entry.attemptId.length > 0) {
+      byId.set(entry.attemptId, entry);
+    }
+  }
+  if (byId.size === 0) {
+    return undefined;
+  }
+  return Array.from(byId.values()).slice(-maxEntries);
+}
+
+function sameStringList(
+  a: readonly string[] | undefined,
+  b: readonly string[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    if (left[i] !== right[i]) return false;
+  }
+  return true;
+}
+
+function sameWordPerformanceList(
+  a: readonly WordPerformance[] | undefined,
+  b: readonly WordPerformance[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    const lw = left[i];
+    const rw = right[i];
+    if (
+      lw.wordIndex !== rw.wordIndex ||
+      lw.word !== rw.word ||
+      lw.correctRecalls !== rw.correctRecalls ||
+      lw.failedRecalls !== rw.failedRecalls ||
+      lw.avgRecallTimeMs !== rw.avgRecallTimeMs
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function sameAppliedAttemptSequence(
+  a: readonly PersistedAttemptRecord[] | undefined,
+  b: readonly PersistedAttemptRecord[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    if (
+      left[i].attemptId !== right[i].attemptId ||
+      left[i].commitToken !== right[i].commitToken
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Strict compare-and-swap predicate used before rolling back a record write
+ * whose subsequent `review_logs` append failed. Returns `true` ONLY when every
+ * persisted field, the monotonic `writeRevision` (when present), AND the exact
+ * `appliedAttempts` sequence still match the snapshot written by the failed
+ * attempt — never allowing a rollback to delete or overwrite a later write that
+ * preserved the failed attempt's `commitToken`.
+ */
+export function areRecordsEquivalentForCas(
+  current: MemorizationRecord,
+  expectedWritten: MemorizationRecord,
+): boolean {
+  if (
+    typeof current.writeRevision === 'number' ||
+    typeof expectedWritten.writeRevision === 'number'
+  ) {
+    if (current.writeRevision !== expectedWritten.writeRevision) {
+      return false;
+    }
+  }
+
+  const normalizeEnd = (rec: MemorizationRecord): number | undefined =>
+    typeof rec.endVerse === 'number' && rec.endVerse > rec.verseNumber
+      ? rec.endVerse
+      : undefined;
+
+  return (
+    current.reviewCount === expectedWritten.reviewCount &&
+    current.lastReviewedAt === expectedWritten.lastReviewedAt &&
+    current.nextReviewAt === expectedWritten.nextReviewAt &&
+    current.status === expectedWritten.status &&
+    Boolean(current.favorite) === Boolean(expectedWritten.favorite) &&
+    (current.totalReviewMinutes ?? 0) ===
+      (expectedWritten.totalReviewMinutes ?? 0) &&
+    current.bibleVerseText === expectedWritten.bibleVerseText &&
+    current.bibleVerseReference === expectedWritten.bibleVerseReference &&
+    normalizeEnd(current) === normalizeEnd(expectedWritten) &&
+    current.fsrsState?.stability === expectedWritten.fsrsState?.stability &&
+    current.fsrsState?.difficulty === expectedWritten.fsrsState?.difficulty &&
+    current.fsrsState?.repetitions === expectedWritten.fsrsState?.repetitions &&
+    current.fsrsState?.lastInterval ===
+      expectedWritten.fsrsState?.lastInterval &&
+    current.fsrsState?.nextInterval ===
+      expectedWritten.fsrsState?.nextInterval &&
+    sameStringList(current.tags, expectedWritten.tags) &&
+    sameWordPerformanceList(
+      current.wordPerformance,
+      expectedWritten.wordPerformance,
+    ) &&
+    sameAppliedAttemptSequence(
+      current.appliedAttempts,
+      expectedWritten.appliedAttempts,
+    )
+  );
+}
+
+/**
+ * Null-safe CAS equality check for optional record snapshots (`null` matches
+ * `null`; non-null pairs delegate to `areRecordsEquivalentForCas`).
+ */
+export function areOptionalRecordsEquivalent(
+  left: MemorizationRecord | null | undefined,
+  right: MemorizationRecord | null | undefined,
+): boolean {
+  const normLeft = left ?? null;
+  const normRight = right ?? null;
+  if (normLeft === null && normRight === null) return true;
+  if (normLeft === null || normRight === null) return false;
+  return areRecordsEquivalentForCas(normLeft, normRight);
+}
+
+export class MemorizationRecordCasConflictError extends Error {
+  readonly currentRecord: MemorizationRecord | null;
+
+  constructor(currentRecord: MemorizationRecord | null) {
+    super('[Memorization] CAS conflict: live record changed before write');
+    this.name = 'MemorizationRecordCasConflictError';
+    this.currentRecord = currentRecord;
+  }
+}
+
+export function isMemorizationRecordCasConflictError(
+  err: unknown,
+): err is MemorizationRecordCasConflictError {
+  return (
+    err instanceof MemorizationRecordCasConflictError ||
+    (err instanceof Error && err.name === 'MemorizationRecordCasConflictError')
+  );
+}
+
+export interface RatingOriginMetadata {
+  priorSnapshot: MemorizationRecord | null;
+  rating: number;
+  answeredAt: number;
+  modality?: string;
+  maskRatio?: number;
+  addedMinutes?: number;
+  wordObservations?: Array<{
+    wordIndex: number;
+    word: string;
+    recalled: boolean;
+    recallTimeMs?: number;
+  }>;
+  attemptRecord?: PersistedAttemptRecord;
+}
+
+const RATING_ORIGIN_SYMBOL: unique symbol = Symbol(
+  'versyflow.memorization.ratingOrigin',
+);
+
+const MAX_DETACHED_RATING_ORIGINS = 128;
+const detachedRatingOrigins = new Map<string, RatingOriginMetadata>();
+
+function computeRatingOriginFingerprint(target: unknown): string | null {
+  if (!target || typeof target !== 'object') return null;
+  const rec = target as Partial<MemorizationRecord>;
+  if (
+    typeof rec.bookId !== 'string' ||
+    typeof rec.chapterNumber !== 'number' ||
+    typeof rec.verseNumber !== 'number' ||
+    typeof rec.translationId !== 'string' ||
+    typeof rec.lastReviewedAt !== 'number' ||
+    typeof rec.nextReviewAt !== 'number' ||
+    typeof rec.reviewCount !== 'number' ||
+    typeof rec.createdAt !== 'number' ||
+    typeof rec.fsrsState?.stability !== 'number' ||
+    typeof rec.fsrsState?.difficulty !== 'number'
+  ) {
+    return null;
+  }
+  return [
+    rec.bookId,
+    rec.chapterNumber,
+    rec.verseNumber,
+    rec.translationId,
+    rec.createdAt,
+    rec.lastReviewedAt,
+    rec.nextReviewAt,
+    rec.reviewCount,
+    rec.fsrsState.stability,
+    rec.fsrsState.difficulty,
+  ].join('|');
+}
+
+/**
+ * Attach non-enumerable rating provenance to a computed `MemorizationRecord` so
+ * `saveMemorizedRecord` can detect concurrent writes between computation and
+ * persistence (and replay the rating atomically on top of the live record)
+ * without polluting `Object.keys`, JSON serialization, or deep-equality checks.
+ * Also indexes an exact 10-field fingerprint so object-spread copies
+ * (`const { id, learnerProfileId, ...rest } = rated`) retain provenance.
+ */
+export function attachRatingOrigin<T extends object>(
+  target: T,
+  origin: RatingOriginMetadata,
+): T {
+  Object.defineProperty(target, RATING_ORIGIN_SYMBOL, {
+    value: origin,
+    enumerable: false,
+    configurable: true,
+    writable: true,
+  });
+  const fp = computeRatingOriginFingerprint(target);
+  if (fp) {
+    if (detachedRatingOrigins.has(fp)) {
+      detachedRatingOrigins.delete(fp);
+    }
+    detachedRatingOrigins.set(fp, origin);
+    while (detachedRatingOrigins.size > MAX_DETACHED_RATING_ORIGINS) {
+      const oldest = detachedRatingOrigins.keys().next().value;
+      if (oldest === undefined) break;
+      detachedRatingOrigins.delete(oldest);
+    }
+  }
+  return target;
+}
+
+export function getRatingOrigin(
+  target: unknown,
+): RatingOriginMetadata | undefined {
+  if (!target || typeof target !== 'object') return undefined;
+  const direct = (
+    target as { [RATING_ORIGIN_SYMBOL]?: RatingOriginMetadata }
+  )[RATING_ORIGIN_SYMBOL];
+  if (direct) return direct;
+  const fp = computeRatingOriginFingerprint(target);
+  return fp ? detachedRatingOrigins.get(fp) : undefined;
 }
 
 // ====================
@@ -397,4 +697,7 @@ export interface VerificationResult {
 
   /** Portions of the verse that are fragile (frequently missed) */
   fragilePortions: Array<{ start: number; end: number; accuracy: number }>;
+
+  /** Optional raw user answer captured during compare() for occurrence-exact LCS tracking */
+  userInput?: string;
 }

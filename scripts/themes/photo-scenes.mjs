@@ -1,226 +1,166 @@
 /**
- * Les 20 scènes photo demandées — source de vérité unique.
+ * Photographies professionnelles de nature & de chemins contemplatifs.
  *
- * Chaque scène est déclinée en **deux cadrages volontairement différents** :
+ * Chaque scène provient d'une photographie haute résolution authentique (Unsplash,
+ * licence libre, 3000 px+, zéro génération IA, zéro filigrane) déclinée en :
  *  - paysage 3:2 (1248 × 832) pour le bureau ;
- *  - portrait 2:3 (832 × 1248) pour le mobile.
- * Le cadrage portrait n'est pas un recadrage du paysage : les prompts le
- * décrivent séparément (sujet recentré, espace calme en bas pour le texte).
- *
- * Contraintes communes à tous les prompts :
- *  - photoréaliste, lumière douce, composition calme ;
- *  - **aucun texte, logo, filigrane, visage identifiable au premier plan** ;
- *  - zones sombres/unies pour que le voile et les cartes restent lisibles.
- *
- * Utilisé par `import-photo-themes.mjs` et repris dans
- * `docs/design/photo-themes.md`.
+ *  - portrait 2:3 (832 × 1248) pour le mobile ;
+ *  - vignette 320 × 213 pour le sélecteur.
  */
 
 export const PHOTO_SCENES = [
-  /* ------------------------------ Nature (10) ------------------------------ */
+  /* --------------------------- Photos · Nature (6) ------------------------- */
   {
-    id: 'pho-feuilles',
-    name: 'Feuillages superposés',
+    id: 'pho-lac',
+    name: 'Lac des Dolomites',
+    nameEn: 'Dolomites Mirror Lake',
     category: 'photos-nature',
-    color: '#1E8449',
-    motif: 'feuilles épaisses vert vif superposées, lumière douce, arrière-plan sombre',
+    color: '#1B4F72',
+    sourcePhoto: 'site-unsplash-com-photos-alpine-lake-ref-2.jpg',
+    motif: 'eaux émeraude d’un lac alpin reflétant les sommets des Dolomites à l’aube',
     scene:
-      'thick vivid green leaves layered in an artistic overlapping composition, soft natural daylight, shallow depth of field, deep dark green background',
+      'authentic landscape photograph of crystal-clear alpine lake reflecting sunlit Dolomite peaks at sunrise, calm emerald water',
   },
   {
-    id: 'pho-aurore',
-    name: 'Aurore boréale',
+    id: 'pho-aube-alpine',
+    name: 'Aube sur les cimes',
+    nameEn: 'Alpine Dawn',
     category: 'photos-nature',
-    color: '#0E6655',
-    motif: 'aurore boréale verte au-dessus d’un lac et de montagnes enneigées',
+    color: '#21618C',
+    sourcePhoto: 'site-unsplash-com-photos-alpine-lake-ref-3.jpg',
+    motif: 'crêtes dorées par le soleil levant se mirant dans un lac immobile',
     scene:
-      'green and teal aurora borealis above a still lake and snowy mountains, starry night sky, long exposure, calm water reflections',
+      'authentic landscape photograph of golden sunrise mountain peaks mirrored perfectly in a tranquil deep-blue mountain lake',
+  },
+  {
+    id: 'pho-cervin',
+    name: 'Reflet du Cervin',
+    nameEn: 'Matterhorn Reflection',
+    category: 'photos-nature',
+    color: '#283747',
+    sourcePhoto: 'site-unsplash-com-photos-alpine-lake-ref-5.jpg',
+    motif: 'silhouette majestueuse du Cervin reflétée dans l’eau calme au crépuscule',
+    scene:
+      'authentic landscape photograph of the Matterhorn reflected in a still alpine tarn beneath soft twilight colors',
   },
   {
     id: 'pho-foret-brume',
-    name: 'Forêt brumeuse',
+    name: 'Sapins dans la brume',
+    nameEn: 'Misty Pine Forest',
     category: 'photos-nature',
     color: '#1E8449',
-    motif: 'sous-bois brumeux au lever du jour, faisceaux de lumière',
+    sourcePhoto: 'site-unsplash-com-photos-misty-mountain--4.jpg',
+    motif: 'versant de conifères enveloppé d’une brume matinale silencieuse',
     scene:
-      'misty temperate forest at sunrise, soft light rays through tall trees, damp moss, muted greens, quiet atmosphere',
+      'authentic landscape photograph of a misty evergreen pine hillside veiled in soft morning fog',
   },
   {
-    id: 'pho-cascade',
-    name: 'Cascade',
+    id: 'pho-canopee-brume',
+    name: 'Canopée boréale',
+    nameEn: 'Foggy Boreal Pines',
     category: 'photos-nature',
     color: '#0E6655',
-    motif: 'cascade dans une forêt, rochers couverts de mousse',
+    sourcePhoto: 'site-unsplash-com-photos-misty-mountain--2.jpg',
+    motif: 'forêt profonde de pins bleutés parcourue de nappes de brume légère',
     scene:
-      'small waterfall in a green forest, moss covered rocks, silky flowing water, soft overcast light',
+      'authentic aerial photograph of a dense blue-green pine forest shrouded in drifting mountain mist',
   },
   {
     id: 'pho-dunes',
-    name: 'Dunes au coucher du soleil',
+    name: 'Dunes au soleil couchant',
+    nameEn: 'Golden Sand Dunes',
     category: 'photos-nature',
     color: '#B9770E',
-    motif: 'dunes de sable et leurs ondulations à la lumière dorée',
+    sourcePhoto: 'site-unsplash-com-photos-desert-sand-dun-2.jpg',
+    motif: 'crêtes de sable doré sculptées par le vent dans la lumière du soir',
     scene:
-      'sand dunes with smooth wind shaped ridges at golden hour, warm soft light, long shadows, minimalist desert landscape',
+      'authentic desert photograph of wind-sculpted golden sand dunes with long gentle shadows at golden hour',
+  },
+
+  /* ------------------------------ Chemins (6) ------------------------------ */
+  {
+    id: 'pho-sentier-oliviers',
+    name: 'Sentier des oliviers',
+    nameEn: 'Olive Grove Path',
+    category: 'chemins',
+    color: '#27AE60',
+    sourcePhoto: 'site-unsplash-com-photos-ancient-olive-t-3.jpg',
+    motif: 'chemin paisible bordé de murets de pierre sèche au cœur d’une oliveraie',
+    scene:
+      'authentic Mediterranean photograph of a quiet country path winding beside dry-stone walls through an olive grove',
   },
   {
-    id: 'pho-lac',
-    name: 'Lac de montagne',
-    category: 'photos-nature',
-    color: '#1B4F72',
-    motif: 'lac calme et reflets de montagnes à l’aube',
+    id: 'pho-moisson-or',
+    name: 'Chemin des blés',
+    nameEn: 'Golden Wheat Path',
+    category: 'chemins',
+    color: '#CA6F1E',
+    sourcePhoto: 'site-unsplash-com-photos-golden-wheat-fi-1.jpg',
+    motif: 'sentier traversant un champ de blé mûr sous un ciel ambré du soir',
     scene:
-      'calm alpine lake mirroring mountains at dawn, cold blue tones, thin mist over the water',
+      'authentic countryside photograph of a serene path leading through a golden wheat field at warm sunset',
+  },
+  {
+    id: 'pho-passage-ancien',
+    name: 'Arche millénaire',
+    nameEn: 'Ancient Stone Archway',
+    category: 'chemins',
+    color: '#8D6E63',
+    sourcePhoto: 'site-unsplash-com-photos-jerusalem-old-c-4.jpg',
+    motif: 'passage voûté en pierres patinées par les siècles invitant au silence',
+    scene:
+      'authentic architectural photograph of a historic stone archway and ancient textured masonry wall',
   },
   {
     id: 'pho-vague',
-    name: 'Vague déferlante',
-    category: 'photos-nature',
-    color: '#21618C',
-    motif: 'vague qui déferle, écume et lumière rasante',
+    name: 'Rivage d’émeraude',
+    nameEn: 'Emerald Shoreline',
+    category: 'chemins',
+    color: '#0E6655',
+    sourcePhoto: 'unsplash-high-resolution-calm-ocean-wave-1.jpg',
+    motif: 'onde turquoise bordée d’écume blanche caressant un rivage de sable clair',
     scene:
-      'breaking ocean wave with white foam, backlit by low sun, deep blue water, dynamic but uncluttered',
-  },
-  {
-    id: 'pho-lavande',
-    name: 'Champ de lavande',
-    category: 'photos-nature',
-    color: '#566573',
-    motif: 'rangées de lavande au crépuscule, ciel doux',
-    scene:
-      'rows of lavender fields at dusk, soft violet blue sky, distant hills, gentle light, wide open space',
+      'authentic aerial coastal photograph of a calm emerald-turquoise wave meeting pristine white sand',
   },
   {
     id: 'pho-falaise',
-    name: 'Falaise côtière',
-    category: 'photos-nature',
+    name: 'Falaises & Embruns',
+    nameEn: 'Misty Sea Cliffs',
+    category: 'chemins',
     color: '#283747',
-    motif: 'falaises et océan, embruns, lumière grise',
+    sourcePhoto: 'site-unsplash-com-photos-dramatic-ocean--2.jpg',
+    motif: 'houle argentée et embruns au pied de hautes falaises océaniques',
     scene:
-      'dramatic coastal cliffs above a deep blue ocean, sea spray, overcast silver light, moody calm',
+      'authentic coastal photograph of misty ocean waves meeting rugged cliffs in soft atmospheric light',
   },
   {
-    id: 'pho-coquelicots',
-    name: 'Coquelicots',
-    category: 'photos-nature',
-    color: '#B03A2E',
-    motif: 'champ de coquelicots rouges dans une lumière chaude',
+    id: 'pho-horizon-desert',
+    name: 'Horizon du désert',
+    nameEn: 'Desert Twilight',
+    category: 'chemins',
+    color: '#7D3C98',
+    sourcePhoto: 'site-unsplash-com-photos-desert-sand-dun-1.jpg',
+    motif: 'ondulations du désert à perte de vue sous les lueurs roses du crépuscule',
     scene:
-      'field of red poppies in warm evening light, shallow depth of field, soft blurred background, gentle breeze',
-  },
-
-  /* ---------------------------- Vie / loisirs (10) -------------------------- */
-  {
-    id: 'pho-voiture',
-    name: 'Voiture de sport',
-    category: 'photos-vie',
-    color: '#B03A2E',
-    motif: 'voiture de sport élégante, reflets de carrosserie, route déserte',
-    scene:
-      'elegant red sports car on an empty mountain road at golden hour, glossy reflections, low camera angle, no visible brand logo',
-  },
-  {
-    id: 'pho-football',
-    name: 'Football',
-    category: 'photos-vie',
-    color: '#1E8449',
-    motif: 'ballon sur la pelouse d’un stade, lumière de fin de journée',
-    scene:
-      'football on the grass of a stadium pitch, late afternoon light, goal net softly blurred in the background, no advertising, no team logo',
-  },
-  {
-    id: 'pho-cafe-livre',
-    name: 'Café & livre',
-    category: 'photos-vie',
-    color: '#B9770E',
-    motif: 'tasse de café et livre ouvert sur une table en bois',
-    scene:
-      'coffee cup and open book on a wooden table by a window, warm morning light, shallow depth of field, cozy and quiet',
-  },
-  {
-    id: 'pho-velo',
-    name: 'Vélo en ville',
-    category: 'photos-vie',
-    color: '#21618C',
-    motif: 'vélo posé contre un mur de ville au soleil',
-    scene:
-      'bicycle leaning against a sunlit city wall, spring morning, soft shadows, European street, no signage text',
-  },
-  {
-    id: 'pho-table',
-    name: 'Table partagée',
-    category: 'photos-vie',
-    color: '#CA6F1E',
-    motif: 'table de repas vue du dessus, plats simples à partager',
-    scene:
-      'overhead view of a shared meal table, simple dishes, bread and fruit, warm natural light, hands out of frame',
-  },
-  {
-    id: 'pho-surf',
-    name: 'Surf',
-    category: 'photos-vie',
-    color: '#1565C0',
-    motif: 'planche de surf et océan au lever du jour',
-    scene:
-      'surfboard planted in the sand facing a calm ocean at sunrise, warm light, distant waves, no text on the board',
-  },
-  {
-    id: 'pho-randonnee',
-    name: 'Randonnée',
-    category: 'photos-vie',
-    color: '#1E8449',
-    motif: 'sentier de montagne et sac à dos, horizon dégagé',
-    scene:
-      'hiking trail through green hills, backpack resting on a rock, expansive horizon, soft daylight, no people faces',
-  },
-  {
-    id: 'pho-cuisine',
-    name: 'Cuisine',
-    category: 'photos-vie',
-    color: '#CA6F1E',
-    motif: 'plan de travail, ingrédients frais, préparation en cours',
-    scene:
-      'kitchen counter with fresh ingredients and a cutting board, hands preparing vegetables, warm home light, no packaging text',
-  },
-  {
-    id: 'pho-bibliotheque',
-    name: 'Bibliothèque',
-    category: 'photos-vie',
-    color: '#6E2C00',
-    motif: 'étagères de livres anciens, lumière chaude et poussière en suspens',
-    scene:
-      'old wooden bookshelves filled with books, warm lamp light, dust in the air, calm library atmosphere, no readable titles',
-  },
-  {
-    id: 'pho-guitare',
-    name: 'Guitare acoustique',
-    category: 'photos-vie',
-    color: '#6E2C00',
-    motif: 'guitare acoustique dans une pièce calme, lumière de fin de jour',
-    scene:
-      'acoustic guitar resting on a chair in a quiet room, late afternoon light through curtains, warm tones, no brand logo',
+      'authentic desert landscape photograph of rippled sand stretching toward a soft rose-and-indigo twilight horizon',
   },
 ];
 
-/** Cadrages attendus, en pixels (identiques aux thèmes existants). */
 export const PHOTO_SIZES = {
   landscape: { width: 1248, height: 832 },
   portrait: { width: 832, height: 1248 },
-  thumb: { width: 320 },
+  thumb: { width: 320, height: null },
 };
 
-/**
- * Prompts complets. Le cadrage est décrit explicitement pour que les deux
- * formats d'une même scène soient cohérents **sans** être un simple
- * agrandissement/recadrage de l'autre.
- */
 export function buildPrompt(scene, format) {
-  const base = `${scene.scene}, photorealistic photography, high detail, natural colors, soft light, cinematic but calm`;
-  const common =
-    'no text, no logo, no watermark, no brand, no identifiable face in focus, uncluttered composition with calm negative space for UI overlays';
   const framing =
     format === 'landscape'
-      ? 'horizontal 3:2 landscape composition, subject in the right half, darker quiet area on the left for interface text'
-      : 'vertical 2:3 portrait composition, subject in the upper half, calm darker area at the bottom for interface text';
-  return `${base}, ${framing}, ${common}`;
+      ? 'horizontal 3:2 wide framing, generous negative space on the sides'
+      : 'vertical 2:3 mobile wallpaper framing, subject slightly higher than center, calm uncluttered lower third so overlaid cards stay legible';
+  return [
+    `Authentic high-resolution photograph of ${scene.scene}.`,
+    `Composition: ${framing}.`,
+    'Natural light, editorial photography, subtle tonal contrast, calm mood suitable as an app background behind translucent glass.',
+    'Strict constraints: no text, no logo, no watermark, no signature, no frame, no identifiable face in focus.',
+  ].join(' ');
 }

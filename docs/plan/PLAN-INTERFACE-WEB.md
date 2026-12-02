@@ -82,7 +82,7 @@ observable** et **une preuve**. Le lot indique le tour de travail prévu.
 | ID | Tâche | Critère | Preuve | État |
 | --- | --- | --- | --- | --- |
 | 2.1 | Fil de fer de la coquille bureau | zones, largeurs, collage écrits | `docs/wireframes/desktop-shell.html` | **FAIT** |
-| 2.2 | Contrat de jetons rédigé | format + pont + animation documentés | `docs/design/design-system.md` | **FAIT** |
+| 2.2 | Contrat de jetons rédigé | format + pont + animation documentés | `docs/design/design-tokens.md` | **FAIT** |
 | 2.3 | Seuils responsives arbitrés | tableau breakpoints décidé | audit §3 + `useIsDesktop.ts` | **FAIT** |
 
 ### Phase 3 — Système de jetons central — `FAIT`
@@ -104,7 +104,7 @@ observable** et **une preuve**. Le lot indique le tour de travail prévu.
 | ID | Tâche | Critère | Preuve | État |
 | --- | --- | --- | --- | --- |
 | 4.1 | Un résolveur unique (palette → fond → accent → voile) | 1 seul point d'écriture des jetons | `ThemeManager.tsx` (effective), mais logique répartie entre `ThemeManager` et `theme-presets.ts` | **PARTIEL** |
-| 4.2 | Priorité d'accent documentée | image > libre > preset > palette | `docs/design/design-system.md` §7 | **FAIT** |
+| 4.2 | Priorité d'accent documentée | image > libre > preset > palette | `docs/design/design-tokens.md` §7 | **FAIT** |
 | 4.3 | Application au point racine | `<html>` uniquement | `setShadcnAccentVars` | **FAIT** |
 | 4.4 | Persistance raccordée | store existant | `appearance-store.ts` | **FAIT** |
 | 4.5 | Extraction asynchrone sans course | garde-fou + cache + invalidation | C13 | **FAIT** |

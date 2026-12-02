@@ -62,7 +62,7 @@ describe('horloge de chargement commune', () => {
       </MemoryRouter>,
     );
     act(() => {
-      vi.advanceTimersByTime(119);
+      vi.advanceTimersByTime(199);
     });
     expect(container.querySelector('.route-loading-layer')).toBeNull();
     act(() => {
