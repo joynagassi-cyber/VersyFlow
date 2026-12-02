@@ -541,4 +541,92 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
     expect(savedLog.rating).toBe('easy');
     expect(savedLog.stabilityBefore).toBe(0);
   });
+
+  it('propage les erreurs de lecture pendant la notation sans écraser la fiche existante, puis aboutit au nouvel essai après rétablissement', async () => {
+    const existingRecord = {
+      id: 'uuid-canonical-joh-3-16',
+      learnerProfileId: 'prof-test',
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      verseTexts: [
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      ],
+      status: 'in-progress' as const,
+      fsrsState: {
+        stability: 9.4,
+        difficulty: 4.8,
+        recallProbability: 0.91,
+        lastInterval: 5,
+        nextInterval: 9,
+        elapsedDays: 5,
+        repetitions: 3,
+        requestedRetention: 0.9,
+      },
+      favorite: true,
+      tags: ['matin'],
+      createdAt: 1_764_000_000_000,
+      lastReviewedAt: 1_765_000_000_000,
+      nextReviewAt: 1_765_800_000_000,
+      reviewCount: 3,
+      totalReviewMinutes: 2.0,
+      wordPerformance: [],
+      writeRevision: 3,
+    };
+
+    mocks.getMemorizedRecord.mockResolvedValueOnce(existingRecord);
+
+    render(
+      <MemoryRouter
+        initialEntries={[
+          '/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg',
+        ]}
+      >
+        <Routes>
+          <Route path="/memorization/session" element={<MemorizationSession />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const revealButton = await screen.findByRole('button', {
+      name: 'journey.showText',
+    });
+    fireEvent.click(revealButton);
+
+    // Forcer une erreur de stockage sur la lecture live pendant la notation
+    mocks.getById.mockRejectedValueOnce(new Error('session-read-io-error'));
+
+    const goodButton = screen.getByRole('button', { name: 'Bon' });
+    fireEvent.click(goodButton);
+
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('practice.ratingSaveError');
+    expect(mocks.upsert).not.toHaveBeenCalled();
+    expect(mocks.saveReviewLog).not.toHaveBeenCalled();
+
+    // Rétablissement du stockage -> nouvel essai réussi avec reviewCount = 4 et métadonnées préservées
+    mocks.getById.mockResolvedValue(existingRecord);
+    mocks.getMemorizedRecord.mockResolvedValue(existingRecord);
+
+    fireEvent.click(goodButton);
+
+    await waitFor(() => {
+      expect(mocks.upsert).toHaveBeenCalledTimes(1);
+      expect(mocks.saveReviewLog).toHaveBeenCalledTimes(1);
+    });
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    const succeededPayload = mocks.upsert.mock.calls[0]?.[1] as {
+      reviewCount: number;
+      favorite: boolean;
+      tags: string[];
+    };
+    expect(succeededPayload.reviewCount).toBe(4);
+    expect(succeededPayload.favorite).toBe(true);
+    expect(succeededPayload.tags).toEqual(['matin']);
+  });
 });

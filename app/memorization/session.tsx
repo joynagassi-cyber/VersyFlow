@@ -192,9 +192,13 @@ export default function MemorizationSession() {
         const initialRecords: MemorizationRecord[] = [];
         const finalEnd = resolvedEnd || resolvedStart;
         for (let v = resolvedStart; v <= finalEnd; v++) {
-          const existing = await service
-            .getMemorizedRecord(resolvedBook, resolvedChapter, v, translationId, learnerProfileId)
-            .catch(() => null);
+          const existing = await service.getMemorizedRecord(
+            resolvedBook,
+            resolvedChapter,
+            v,
+            translationId,
+            learnerProfileId,
+          );
           if (existing) {
             initialRecords.push(existing);
           }
@@ -304,19 +308,17 @@ export default function MemorizationSession() {
           try {
             const repoCandidate =
               typeof repo.getById === 'function'
-                ? await repo.getById(userId, canonicalId).catch(() => null)
+                ? await repo.getById(userId, canonicalId)
                 : null;
             const serviceCandidate =
               typeof service.getMemorizedRecord === 'function'
-                ? await service
-                    .getMemorizedRecord(
-                      verse.bookId,
-                      verse.chapter,
-                      verse.verse,
-                      verse.translationId,
-                      learnerProfileId,
-                    )
-                    .catch(() => null)
+                ? await service.getMemorizedRecord(
+                    verse.bookId,
+                    verse.chapter,
+                    verse.verse,
+                    verse.translationId,
+                    learnerProfileId,
+                  )
                 : null;
             let liveExisting = pickFreshestRecord(repoCandidate, serviceCandidate);
             const enginePrior =
@@ -369,9 +371,7 @@ export default function MemorizationSession() {
             }
 
             if (typeof repo.getById === 'function') {
-              const postComputeLive = await repo
-                .getById(userId, canonicalId)
-                .catch(() => null);
+              const postComputeLive = await repo.getById(userId, canonicalId);
               const freshestPostCompute = pickFreshestRecord(
                 postComputeLive,
                 effectivePrior,

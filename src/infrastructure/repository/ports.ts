@@ -12,12 +12,23 @@
 
 import type { MemorizationRecord, MemorizationStatus, ReviewLogEntry } from '@/domains/memorization/entities';
 
+export interface MemorizationUpsertOptions {
+  /**
+   * When provided (including `null` for an expected-absent record), the
+   * repository atomically verifies in the same indivisible storage step that
+   * the current stored record matches `expectedPrior` before writing, and
+   * throws `MemorizationRecordCasConflictError` on mismatch.
+   */
+  expectedPrior?: MemorizationRecord | null;
+}
+
 /** Read/write surface for memorization records, scoped by owner id. */
 export interface IMemorizationRepository {
   /** Upsert the record for a user + verse + translation. */
   upsert(
     userId: string,
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
+    options?: MemorizationUpsertOptions,
   ): Promise<void>;
   /** Read a single record by deterministic id, or `null` when absent. */
   getById(userId: string, recordId: string): Promise<MemorizationRecord | null>;

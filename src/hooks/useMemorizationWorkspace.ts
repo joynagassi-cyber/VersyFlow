@@ -628,30 +628,26 @@ export function useMemorizationWorkspace(
                 for (let attempt = 0; attempt < MAX_CAS_ATTEMPTS; attempt++) {
                   const before =
                     typeof service.getMemorizedRecord === 'function'
-                      ? await service
-                          .getMemorizedRecord(
-                            coords.bookId,
-                            coords.chapter,
-                            active.number,
-                            coords.translationId,
-                            profileId,
-                          )
-                          .catch(() => null)
+                      ? await service.getMemorizedRecord(
+                          coords.bookId,
+                          coords.chapter,
+                          active.number,
+                          coords.translationId,
+                          profileId,
+                        )
                       : null;
 
                   const step = await computeStepFromLiveBase(before, false);
 
                   const after =
                     typeof service.getMemorizedRecord === 'function'
-                      ? await service
-                          .getMemorizedRecord(
-                            coords.bookId,
-                            coords.chapter,
-                            active.number,
-                            coords.translationId,
-                            profileId,
-                          )
-                          .catch(() => null)
+                      ? await service.getMemorizedRecord(
+                          coords.bookId,
+                          coords.chapter,
+                          active.number,
+                          coords.translationId,
+                          profileId,
+                        )
                       : null;
 
                   if (!areOptionalRecordsEquivalent(before, after)) {

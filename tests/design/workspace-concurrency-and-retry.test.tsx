@@ -1,13 +1,22 @@
-import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Rating, TsFsrsEngine } from '@/domains/fsrs';
 import { MemorizationSessionEngine } from '@/domains/memorization/session-engine';
 import { LocalMemorizationService } from '@/services/local-memorization-service';
-import { mockDb } from '@/dev/mock/db';
+import { MOCK_DB_STORAGE_KEY, MockDb, mockDb } from '@/dev/mock/db';
 import {
   MockMemorizationRepository,
   MockReviewLogRepository,
 } from '@/dev/mock/repositories';
+import ModeCards from '@/components/memorization/ModeCards';
 
 const USER_ID = 'usr_workspace_cas_test';
 const PROFILE_ID = 'prf_workspace_cas_test';
@@ -21,7 +30,11 @@ const shared = vi.hoisted(() => ({
 }));
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ i18n: { language: 'fr', resolvedLanguage: 'fr' } }),
+  useTranslation: () => ({
+    t: (key: string, fallback?: string) =>
+      typeof fallback === 'string' ? fallback : key,
+    i18n: { language: 'fr', resolvedLanguage: 'fr' },
+  }),
 }));
 
 vi.mock('@/hooks/useActiveProfile', () => ({
@@ -538,5 +551,347 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
 
     const logs = await logRepo.listByRecord(finalRecord!.id, USER_ID);
     expect(logs).toHaveLength(3);
+  });
+
+  it('5. Reproduction revue P1 (UI ModeCards + workspace + service + dépôt mock) : deux lectures getById en erreur ne sont jamais traitées comme une absence, affichent une alerte, préservent intégralement la fiche et permettent un nouvel essai réussi après retour du stockage', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+
+    const seeded = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: VERSE_TEXT,
+      rating: Rating.GOOD,
+      modality: 'discover',
+      durationMs: 30_000,
+      profileId: PROFILE_ID,
+      now: T0,
+      attemptId: 'seed-read-failure',
+    });
+    await service.saveMemorizedRecord(
+      {
+        ...seeded.record,
+        favorite: true,
+        tags: ['precieux'],
+      },
+      PROFILE_ID,
+    );
+
+    function WorkspaceCardsHarness() {
+      const ws = useMemorizationWorkspace(coords);
+      if (ws.status !== 'ready') {
+        return <div data-testid="ws-loading">loading</div>;
+      }
+      return (
+        <ModeCards
+          text={ws.verseText}
+          referenceLabel={ws.referenceLabel}
+          record={ws.record}
+          onRate={ws.rate}
+        />
+      );
+    }
+
+    render(<WorkspaceCardsHarness />);
+    const flipBtn = await screen.findByRole('button', {
+      name: 'workspace.flip',
+    });
+
+    const upsertSpy = vi.spyOn(memRepo, 'upsert');
+    const getByIdSpy = vi
+      .spyOn(memRepo, 'getById')
+      .mockRejectedValueOnce(new Error('storage-read-1-failed'))
+      .mockRejectedValueOnce(new Error('storage-read-2-failed'));
+
+    // Retourner la carte puis noter « Bon » pendant la panne de lecture
+    fireEvent.click(flipBtn);
+    const goodBtn = screen.getByRole('button', { name: /session\.ratingGood/ });
+    fireEvent.click(goodBtn);
+
+    // 1er essai : erreur propagée -> alerte visible, aucune écriture destructive !
+    const alert1 = await screen.findByRole('alert');
+    expect(alert1.textContent).toContain('practice.ratingSaveError');
+    expect(upsertSpy).not.toHaveBeenCalled();
+
+    // 2e essai (consomme la seconde erreur injectée) : toujours alerte et aucune écriture !
+    fireEvent.click(goodBtn);
+    await waitFor(() => {
+      expect(getByIdSpy).toHaveBeenCalledTimes(2);
+    });
+    expect(screen.getByRole('alert').textContent).toContain(
+      'practice.ratingSaveError',
+    );
+    expect(upsertSpy).not.toHaveBeenCalled();
+
+    // La fiche stockée est intégralement intacte (reviewCount=1, favorite=true, tags, seed-read-failure)
+    const untouchedRows = mockDb.list<{
+      id: string;
+      reviewCount: number;
+      favorite: boolean;
+      tags: string[];
+      appliedAttempts?: Array<{ attemptId: string }>;
+    }>('memorization_records');
+    expect(untouchedRows).toHaveLength(1);
+    expect(untouchedRows[0].reviewCount).toBe(1);
+    expect(untouchedRows[0].favorite).toBe(true);
+    expect(untouchedRows[0].tags).toEqual(['precieux']);
+    expect(
+      untouchedRows[0].appliedAttempts?.map((a) => a.attemptId),
+    ).toEqual(['seed-read-failure']);
+
+    // 3e essai après retour du stockage : réussite propre -> reviewCount=2, favorite=true et tokens préservés
+    fireEvent.click(goodBtn);
+    await waitFor(() => {
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(screen.getByRole('status').textContent).toContain(
+        'rehearsal.ratingSaved',
+      );
+    });
+    expect(upsertSpy).toHaveBeenCalledTimes(1);
+
+    const recovered = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(recovered).not.toBeNull();
+    expect(recovered!.reviewCount).toBe(2);
+    expect(recovered!.favorite).toBe(true);
+    expect(recovered!.tags).toEqual(['precieux']);
+    expect(
+      recovered!.appliedAttempts?.some(
+        (a) => a.attemptId === 'seed-read-failure',
+      ),
+    ).toBe(true);
+    expect(recovered!.appliedAttempts).toHaveLength(2);
+  });
+
+  it('6. Erreur isolée sur la seconde lecture (after, après calcul du mutateur) : interrompt sans écrire, restaure le moteur et aboutit à reviewCount=2 au nouvel essai', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+
+    const seeded = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: VERSE_TEXT,
+      rating: Rating.GOOD,
+      modality: 'discover',
+      durationMs: 30_000,
+      profileId: PROFILE_ID,
+      now: T0,
+      attemptId: 'seed-after-read-error',
+    });
+    await service.saveMemorizedRecord(
+      {
+        ...seeded.record,
+        favorite: true,
+        tags: ['intact'],
+      },
+      PROFILE_ID,
+    );
+
+    const { result } = renderHook(() => useMemorizationWorkspace(coords));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+
+    const origGetById = memRepo.getById.bind(memRepo);
+    const upsertSpy = vi.spyOn(memRepo, 'upsert');
+    let readCallIndex = 0;
+    vi.spyOn(memRepo, 'getById').mockImplementation(async (uid, recordId) => {
+      readCallIndex += 1;
+      // 1re lecture (before) réussit ; 2e lecture (after, contrôle CAS) échoue !
+      if (readCallIndex === 2) {
+        throw new Error('storage-after-read-failed');
+      }
+      return origGetById(uid, recordId);
+    });
+
+    await act(async () => {
+      await expect(
+        result.current.rate(Rating.GOOD, {
+          modality: 'flashcard',
+          durationMs: 25_000,
+        }),
+      ).rejects.toThrow('storage-after-read-failed');
+    });
+
+    expect(upsertSpy).not.toHaveBeenCalled();
+    const stillUntouched = await origGetById(USER_ID, seeded.record.id);
+    expect(stillUntouched?.reviewCount).toBe(1);
+    expect(stillUntouched?.favorite).toBe(true);
+    expect(stillUntouched?.tags).toEqual(['intact']);
+    expect(
+      stillUntouched?.appliedAttempts?.map((a) => a.attemptId),
+    ).toEqual(['seed-after-read-error']);
+
+    // Nouvel essai après retour du stockage : aucun double comptage, reviewCount passe exactement à 2
+    await act(async () => {
+      await result.current.rate(Rating.GOOD, {
+        modality: 'flashcard',
+        durationMs: 25_000,
+      });
+    });
+
+    expect(upsertSpy).toHaveBeenCalledTimes(1);
+    const committed = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(committed?.reviewCount).toBe(2);
+    expect(committed?.favorite).toBe(true);
+    expect(committed?.tags).toEqual(['intact']);
+    expect(
+      committed?.appliedAttempts?.some(
+        (a) => a.attemptId === 'seed-after-read-error',
+      ),
+    ).toBe(true);
+    expect(committed?.appliedAttempts).toHaveLength(2);
+  });
+
+  it('7. saveMemorizedRecord propage les erreurs de lecture (initiale et post-recalcul) sans écrire, et détecte atomiquement une écriture inter-onglets via localStorage au moment d’upsert', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+
+    const seeded = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: VERSE_TEXT,
+      rating: Rating.GOOD,
+      modality: 'discover',
+      durationMs: 30_000,
+      profileId: PROFILE_ID,
+      now: T0,
+      attemptId: 'seed-save-read-check',
+    });
+    await service.toggleFavorite(seeded.record.id, true);
+
+    const staleEngine = new MemorizationSessionEngine(
+      {
+        getBooks: () => Promise.resolve([]),
+        getBook: () => Promise.resolve(null),
+        getChapter: () => Promise.resolve(null),
+        getVerse: () =>
+          Promise.resolve({
+            number: 16,
+            text: VERSE_TEXT,
+          }),
+        getChapterVerses: () => Promise.resolve([]),
+        getVerseCount: () => Promise.resolve(1),
+      },
+      fsrs,
+    );
+    await staleEngine.startPassage({
+      bookId: 'joh',
+      chapter: 3,
+      verseStart: 16,
+      verseEnd: 16,
+      translationId: 'lsg',
+      learnerProfileId: PROFILE_ID,
+    });
+    const staleComputed = await staleEngine.rateCurrentVerse(
+      Rating.GOOD,
+      T0 + 86_400_000,
+    );
+    expect(staleComputed).not.toBeNull();
+
+    const origGetById = memRepo.getById.bind(memRepo);
+    const upsertSpy = vi.spyOn(memRepo, 'upsert');
+    let saveReadCall = 0;
+    const getByIdSpy = vi
+      .spyOn(memRepo, 'getById')
+      .mockImplementation(async (uid, recordId) => {
+        saveReadCall += 1;
+        // 1er essai : échec lecture initiale (appel 1)
+        if (saveReadCall === 1) {
+          throw new Error('save-initial-read-failed');
+        }
+        // 2e essai : lecture initiale réussit (appel 2), lecture post-recalcul échoue (appel 3)
+        if (saveReadCall === 3) {
+          throw new Error('save-post-read-failed');
+        }
+        return origGetById(uid, recordId);
+      });
+
+    await expect(
+      service.saveMemorizedRecord(staleComputed!, PROFILE_ID),
+    ).rejects.toThrow('save-initial-read-failed');
+    expect(upsertSpy).not.toHaveBeenCalled();
+
+    await expect(
+      service.saveMemorizedRecord(staleComputed!, PROFILE_ID),
+    ).rejects.toThrow('save-post-read-failed');
+    expect(upsertSpy).not.toHaveBeenCalled();
+
+    getByIdSpy.mockRestore();
+
+    // La fiche existante est demeurée intacte
+    const intact = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(intact?.reviewCount).toBe(1);
+    expect(intact?.favorite).toBe(true);
+
+    // Simulation inter-onglets hors verrou module : juste avant que l'onglet A n'exécute upsert,
+    // un second onglet persiste une révision plus récente directement dans localStorage !
+    const origUpsert = memRepo.upsert.bind(memRepo);
+    let injectedCrossTabWrite = false;
+    vi.spyOn(memRepo, 'upsert').mockImplementation(
+      async (uid, record, options) => {
+        if (!injectedCrossTabWrite) {
+          injectedCrossTabWrite = true;
+          const otherTabDb = new MockDb();
+          const currentRows = otherTabDb.list<Record<string, unknown>>(
+            'memorization_records',
+          );
+          const existingRow = currentRows.find(
+            (r) => r.id === seeded.record.id,
+          )!;
+          otherTabDb.put('memorization_records', {
+            ...existingRow,
+            id: seeded.record.id,
+            reviewCount: 4,
+            writeRevision: ((existingRow.writeRevision as number) ?? 1) + 10,
+            tags: ['autre-onglet'],
+          });
+          otherTabDb.flush();
+          expect(localStorage.getItem(MOCK_DB_STORAGE_KEY)).toContain(
+            'autre-onglet',
+          );
+        }
+        return origUpsert(uid, record, options);
+      },
+    );
+
+    await service.saveMemorizedRecord(staleComputed!, PROFILE_ID);
+
+    const reconciled = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(reconciled?.reviewCount).toBe(5);
+    expect(reconciled?.favorite).toBe(true);
+    expect(reconciled?.tags).toEqual(['autre-onglet']);
+    expect(
+      reconciled?.appliedAttempts?.some(
+        (a) => a.attemptId === 'seed-save-read-check',
+      ),
+    ).toBe(true);
   });
 });

@@ -303,6 +303,25 @@ export function areOptionalRecordsEquivalent(
   return areRecordsEquivalentForCas(normLeft, normRight);
 }
 
+export class MemorizationRecordCasConflictError extends Error {
+  readonly currentRecord: MemorizationRecord | null;
+
+  constructor(currentRecord: MemorizationRecord | null) {
+    super('[Memorization] CAS conflict: live record changed before write');
+    this.name = 'MemorizationRecordCasConflictError';
+    this.currentRecord = currentRecord;
+  }
+}
+
+export function isMemorizationRecordCasConflictError(
+  err: unknown,
+): err is MemorizationRecordCasConflictError {
+  return (
+    err instanceof MemorizationRecordCasConflictError ||
+    (err instanceof Error && err.name === 'MemorizationRecordCasConflictError')
+  );
+}
+
 export interface RatingOriginMetadata {
   priorSnapshot: MemorizationRecord | null;
   rating: number;

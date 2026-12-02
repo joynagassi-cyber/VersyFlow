@@ -22,6 +22,9 @@ vi.mock('@/domains/bible/repository-local', () => ({
   },
 }));
 vi.mock('@/services/fsrs-factory', () => ({ getFsrsEngine: () => ({}) }));
+vi.mock('@/services/streak-service', () => ({
+  streakService: { incrementStreak: () => Promise.resolve(true) },
+}));
 vi.mock('@/services/memorization-service-factory', () => ({
   getMemorizationService: () => ({
     getMemorizedRecord: getRecord,

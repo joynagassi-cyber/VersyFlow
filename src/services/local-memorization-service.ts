@@ -23,12 +23,15 @@
 import { MemorizationService } from '@/domains/memorization/service';
 import { eventBus, DomainEventTypes } from '@/domains/events';
 import {
+  MemorizationRecordCasConflictError,
   areOptionalRecordsEquivalent,
   areRecordsEquivalentForCas,
   fsrsRatingToString,
   getRatingOrigin,
+  isMemorizationRecordCasConflictError,
   mergeAppliedAttempts,
 } from '@/domains/memorization/entities';
+export { MemorizationRecordCasConflictError };
 import type {
   MemorizationRecord,
   MemorizationStatus,
@@ -256,6 +259,7 @@ export interface MemorizationRepoLike {
   upsert(
     userId: string,
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
+    options?: { expectedPrior?: MemorizationRecord | null },
   ): Promise<void>;
   remove?(userId: string, recordId: string): Promise<void>;
   compareAndRollback?(
@@ -331,16 +335,6 @@ export interface AtomicRecordMutationStep<T> {
 export interface SaveMemorizedRecordOptions {
   expectedPrior?: MemorizationRecord | null;
   ratingOrigin?: RatingOriginMetadata;
-}
-
-export class MemorizationRecordCasConflictError extends Error {
-  readonly currentRecord: MemorizationRecord | null;
-
-  constructor(currentRecord: MemorizationRecord | null) {
-    super('[LocalMemorizationService] CAS conflict: live record changed before write');
-    this.name = 'MemorizationRecordCasConflictError';
-    this.currentRecord = currentRecord;
-  }
 }
 
 type ReviewLogWriteEntry = Omit<ReviewLogEntry, 'id'> & { id?: string };
@@ -600,6 +594,41 @@ export class LocalMemorizationService extends MemorizationService {
     return null;
   }
 
+  /**
+   * Resolve an existing record for a known verse/passage coordinate tuple:
+   * checks `getById(userId, canonicalId)` first, and when genuinely absent at
+   * `canonicalId`, checks `listByUser(userId)` for legacy composite-key rows.
+   * Never swallows storage read errors as `null`.
+   */
+  private async resolveExistingForTuple(
+    userId: string,
+    canonicalId: string,
+    coords: {
+      bookId: string;
+      chapterNumber: number;
+      verseNumber: number;
+      endVerse?: number;
+      translationId: string;
+    },
+  ): Promise<MemorizationRecord | null> {
+    const expectedTuple = {
+      bookId: coords.bookId,
+      chapterNumber: coords.chapterNumber,
+      verseNumber: coords.verseNumber,
+      endVerse: normalizeEndVerse(coords.verseNumber, coords.endVerse),
+      translationId: coords.translationId,
+    };
+    const direct = await this.repo.getById(userId, canonicalId);
+    if (direct && this.matchesRequestedTuple(direct, expectedTuple)) {
+      return direct;
+    }
+    const all = await this.repo.listByUser(userId);
+    const byTuple = all.find((r) =>
+      this.matchesRequestedTuple(r, expectedTuple, all),
+    );
+    return byTuple ?? null;
+  }
+
   private toRepoRecord(record: MemorizationRecord) {
     const normalizedEnd = canonicalizeRecordEndVerse(record);
     const resolvedVerseTexts =
@@ -798,20 +827,22 @@ export class LocalMemorizationService extends MemorizationService {
           throw new Error('Backup account changed');
         }
 
-        const rawBefore = await this.resolveExistingByIdOrKey(
+        const rawBefore = await this.resolveExistingForTuple(
           userId,
           canonicalId,
-        ).catch(() => null);
+          coords,
+        );
         const before = rawBefore
           ? this.normalizeRecord(cloneRecordSnapshot(rawBefore))
           : null;
 
         const step = await mutator(before ? cloneRecordSnapshot(before) : null);
 
-        const rawAfter = await this.resolveExistingByIdOrKey(
+        const rawAfter = await this.resolveExistingForTuple(
           userId,
           canonicalId,
-        ).catch(() => null);
+          coords,
+        );
         const after = rawAfter
           ? this.normalizeRecord(cloneRecordSnapshot(rawAfter))
           : null;
@@ -838,7 +869,19 @@ export class LocalMemorizationService extends MemorizationService {
           learnerProfileId: profileId ?? this.myProfileId,
           ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
         };
-        await this.repo.upsert(userId, this.toRepoRecord(full));
+        try {
+          await this.repo.upsert(userId, this.toRepoRecord(full), {
+            expectedPrior: after,
+          });
+        } catch (err) {
+          if (
+            isMemorizationRecordCasConflictError(err) &&
+            attempt + 1 < MAX_CAS_ATTEMPTS
+          ) {
+            continue;
+          }
+          throw err;
+        }
         const stored =
           (await this.repo.getById(userId, canonicalId).catch(() => null)) ??
           full;
@@ -863,6 +906,9 @@ export class LocalMemorizationService extends MemorizationService {
       throw new Error('Backup account changed');
     const canonicalId = this.computeCanonicalId(userId, record);
     const origin = options?.ratingOrigin ?? getRatingOrigin(record);
+    const hasExplicitExpectedPrior = Boolean(
+      options && 'expectedPrior' in options,
+    );
     const MAX_CAS_ATTEMPTS = 6;
 
     await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
@@ -870,10 +916,11 @@ export class LocalMemorizationService extends MemorizationService {
         const currentOwner = await this.ownerOrThrow();
         if (expectedOwner && currentOwner !== expectedOwner)
           throw new Error('Backup account changed');
-        const rawExisting = await this.resolveExistingByIdOrKey(
+        const rawExisting = await this.resolveExistingForTuple(
           userId,
           canonicalId,
-        ).catch(() => null);
+          record,
+        );
         const existing = rawExisting
           ? this.normalizeRecord(cloneRecordSnapshot(rawExisting))
           : null;
@@ -978,10 +1025,11 @@ export class LocalMemorizationService extends MemorizationService {
 
         let latestExisting = existing;
         if (recomputedFromLive) {
-          const rawPost = await this.resolveExistingByIdOrKey(
+          const rawPost = await this.resolveExistingForTuple(
             userId,
             canonicalId,
-          ).catch(() => null);
+            record,
+          );
           const postExisting = rawPost
             ? this.normalizeRecord(cloneRecordSnapshot(rawPost))
             : null;
@@ -1011,7 +1059,27 @@ export class LocalMemorizationService extends MemorizationService {
           learnerProfileId: profileId ?? this.myProfileId,
           ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
         };
-        await this.repo.upsert(userId, this.toRepoRecord(full));
+        if (origin) {
+          try {
+            await this.repo.upsert(userId, this.toRepoRecord(full), {
+              expectedPrior: latestExisting,
+            });
+          } catch (err) {
+            if (
+              isMemorizationRecordCasConflictError(err) &&
+              attempt + 1 < MAX_CAS_ATTEMPTS
+            ) {
+              continue;
+            }
+            throw err;
+          }
+        } else if (hasExplicitExpectedPrior) {
+          await this.repo.upsert(userId, this.toRepoRecord(full), {
+            expectedPrior: options?.expectedPrior ?? null,
+          });
+        } else {
+          await this.repo.upsert(userId, this.toRepoRecord(full));
+        }
         return;
       }
 

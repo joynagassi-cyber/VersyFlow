@@ -12,7 +12,10 @@
  * dashboard.
  */
 
-import type { IMemorizationRepository } from '@/infrastructure/repository/ports';
+import type {
+  IMemorizationRepository,
+  MemorizationUpsertOptions,
+} from '@/infrastructure/repository/ports';
 import type { IReviewLogRepository } from '@/infrastructure/repository/ports';
 import type { ITranslationPreferenceRepository } from '@/infrastructure/repository/ports';
 import type { ILearnerProfileRepository } from '@/domains/learner-profile/repository';
@@ -22,7 +25,11 @@ import type { IStreakRepository, StreakRecord } from '@/domains/streaks/reposito
 import type { ITelemetryUploadPort } from '@/infrastructure/telemetry/upload-adapter';
 import type { MemorizationRecord } from '@/domains/memorization';
 import type { ReviewLogEntry } from '@/domains/memorization';
-import { areRecordsEquivalentForCas } from '@/domains/memorization/entities';
+import {
+  MemorizationRecordCasConflictError,
+  areOptionalRecordsEquivalent,
+  areRecordsEquivalentForCas,
+} from '@/domains/memorization/entities';
 import type { LearnerProfile } from '@/domains/learner-profile';
 import type { Family, FamilyMembership } from '@/domains/family';
 import type { FamilyInvitation } from '@/domains/family-invitation';
@@ -262,6 +269,7 @@ function mergeDuplicateBucket(
 
 export class MockMemorizationRepository implements IMemorizationRepository {
   private rows(): StoredRecord[] {
+    mockDb.syncExternalStorage();
     return mockDb.list<StoredRecord>('memorization_records');
   }
 
@@ -400,6 +408,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
   async upsert(
     userId: string,
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
+    options?: MemorizationUpsertOptions,
   ): Promise<void> {
     const uid = owner(userId);
     const healedRows = this.deduplicateUserRecords(uid);
@@ -423,6 +432,16 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     };
     const id = recordUuid(uid, normalizedRecord);
     const existing = healedRows.find((row) => row.id === id);
+    if (options && 'expectedPrior' in options) {
+      if (
+        !areOptionalRecordsEquivalent(
+          existing ?? null,
+          options.expectedPrior ?? null,
+        )
+      ) {
+        throw new MemorizationRecordCasConflictError(existing ?? null);
+      }
+    }
     const resolvedAppliedAttempts =
       record.appliedAttempts !== undefined
         ? record.appliedAttempts.length > 0
@@ -446,6 +465,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       'memorization_record_aliases',
       (alias) => alias.userId === uid && alias.legacyId === id,
     );
+    mockDb.flush();
     recordMockMutation('memorization_records', existing ? 'update' : 'create', {
       id,
       reference: record.bibleVerseReference,
@@ -502,6 +522,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
         alias.userId === uid &&
         (alias.canonicalId === resolvedId || alias.legacyId === recordId),
     );
+    mockDb.flush();
     recordMockMutation('memorization_records', 'delete', { id: resolvedId });
   }
 
@@ -539,6 +560,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
           alias.userId === uid &&
           (alias.canonicalId === resolvedId || alias.legacyId === persistedId),
       );
+      mockDb.flush();
       recordMockMutation('memorization_records', 'delete', { id: resolvedId });
       return true;
     }
@@ -578,6 +600,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       writeRevision: (current.writeRevision ?? 0) + 1,
     };
     mockDb.put('memorization_records', restored);
+    mockDb.flush();
     recordMockMutation('memorization_records', 'update', {
       id: resolvedId,
       reference: restored.bibleVerseReference,
@@ -627,6 +650,7 @@ function buildOwnerEquivalentIds(
 
 export class MockReviewLogRepository implements IReviewLogRepository {
   async append(userId: string, entry: ReviewLogEntry): Promise<void> {
+    mockDb.syncExternalStorage();
     const uid = owner(userId);
     const rows = new MockMemorizationRepository().deduplicateUserRecords(uid);
     const canonicalRecordId = resolveUserRecordAlias(
@@ -641,6 +665,7 @@ export class MockReviewLogRepository implements IReviewLogRepository {
       memorizationRecordId: canonicalRecordId,
       userId: uid,
     });
+    mockDb.flush();
     recordMockMutation('review_logs', 'create', {
       id,
       recordId: canonicalRecordId,
@@ -649,6 +674,7 @@ export class MockReviewLogRepository implements IReviewLogRepository {
   }
 
   async listByRecord(recordId: string, userId?: string): Promise<ReviewLogEntry[]> {
+    mockDb.syncExternalStorage();
     const memRepo = new MockMemorizationRepository();
 
     if (typeof userId === 'string' && userId.length > 0) {
