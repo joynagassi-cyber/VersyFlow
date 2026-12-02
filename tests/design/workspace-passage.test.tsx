@@ -1,7 +1,8 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-const { getVerse, save, saveLog, compute } = vi.hoisted(() => ({
+const { getVerse, getRecord, save, saveLog, compute } = vi.hoisted(() => ({
   getVerse: vi.fn(),
+  getRecord: vi.fn(),
   save: vi.fn(),
   saveLog: vi.fn(),
   compute: vi.fn(),
@@ -23,7 +24,7 @@ vi.mock('@/domains/bible/repository-local', () => ({
 vi.mock('@/services/fsrs-factory', () => ({ getFsrsEngine: () => ({}) }));
 vi.mock('@/services/memorization-service-factory', () => ({
   getMemorizationService: () => ({
-    getMemorizedRecord: () => Promise.resolve(null),
+    getMemorizedRecord: getRecord,
     getReviewLogsForRecord: () => Promise.resolve([]),
     saveMemorizedRecord: save,
     saveReviewLog: saveLog,
@@ -68,6 +69,7 @@ beforeEach(() => {
     (_t: string, _b: string, _c: number, number: number) =>
       Promise.resolve({ text: `Text ${number}` }),
   );
+  getRecord.mockResolvedValue(null);
   save.mockResolvedValue(undefined);
   saveLog.mockResolvedValue(undefined);
 });
@@ -147,6 +149,101 @@ describe('atelier multi-versets — source et notation du bon verset', () => {
     expect(saveLog).toHaveBeenCalledTimes(2);
     expect(result.current.record?.verseNumber).toBe(15);
     expect(result.current.reviewLogCount).toBe(1);
+  });
+  it('recalcule sur la fiche fraîche après un échec suivi d’une écriture concurrente sans écraser favori ni tags', async () => {
+    save
+      .mockRejectedValueOnce(new Error('quota'))
+      .mockResolvedValueOnce(undefined);
+    const { result } = renderHook(() => useMemorizationWorkspace(coords));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+
+    await act(async () => {
+      await expect(result.current.rate(3)).rejects.toThrow('quota');
+    });
+    expect(compute).toHaveBeenCalledTimes(1);
+
+    // Une écriture concurrente met à jour la fiche avant le nouvel essai
+    const concurrentRecord = {
+      id: '15',
+      learnerProfileId: 'p',
+      bookId: 'gen',
+      chapterNumber: 3,
+      verseNumber: 15,
+      translationId: 'lsg',
+      bibleVerseReference: 'Genèse 3:15',
+      bibleVerseText: 'Text 15',
+      status: 'in-progress' as const,
+      fsrsState: {
+        stability: 4.5,
+        difficulty: 5,
+        recallProbability: 0.9,
+        lastInterval: 1,
+        nextInterval: 4,
+        elapsedDays: 1,
+        repetitions: 2,
+        requestedRetention: 0.9,
+      },
+      favorite: true,
+      tags: ['concurrent'],
+      createdAt: 1,
+      lastReviewedAt: 100,
+      nextReviewAt: 200,
+      reviewCount: 2,
+      totalReviewMinutes: 1.5,
+      wordPerformance: [],
+      appliedAttempts: [
+        {
+          attemptId: 'att-concurrent',
+          commitToken: 'tok-concurrent',
+          kind: 'learning' as const,
+          scheduledDays: 4,
+          dueMs: 200,
+          answeredAt: 100,
+          rating: 3,
+          nextState: {
+            stability: 4.5,
+            difficulty: 5,
+            recallProbability: 0.9,
+            lastInterval: 1,
+            nextInterval: 4,
+            elapsedDays: 1,
+            repetitions: 2,
+            requestedRetention: 0.9,
+          },
+          durationMs: 15_000,
+          logEntry: {
+            memorizationRecordId: '15',
+            answeredAt: 100,
+            rating: 'good' as const,
+            actualInterval: null,
+            predictedInterval: 4,
+            stabilityBefore: 2,
+            stabilityAfter: 4.5,
+            difficultyBefore: 5,
+            difficultyAfter: 5,
+            wordPerformance: [],
+          },
+        },
+      ],
+    };
+    getRecord.mockResolvedValue(concurrentRecord);
+
+    await act(async () => {
+      await result.current.rate(3);
+    });
+    expect(compute).toHaveBeenCalledTimes(2);
+    expect(save).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        verseNumber: 15,
+        favorite: true,
+        tags: ['concurrent'],
+        totalReviewMinutes: 1.75,
+        appliedAttempts: expect.arrayContaining([
+          expect.objectContaining({ attemptId: 'att-concurrent' }) as unknown,
+        ]) as unknown,
+      }),
+      'p',
+    );
   });
   it('sort d’une lecture bloquée, permet de réessayer et ignore le résultat tardif', async () => {
     vi.useFakeTimers();

@@ -5,7 +5,7 @@
  */
 
 import type { SessionState, VerificationResult, ExerciseStrategy, MaskingConfig, MemorizationTargetType, MemorizationStatus } from './entities';
-import { SessionPhase, DEFAULT_MVP_STRATEGY, getMaskingConfigForStability } from './entities';
+import { SessionPhase, DEFAULT_MVP_STRATEGY, attachRatingOrigin, getMaskingConfigForStability } from './entities';
 import { ComparisonEngine } from './comparison-engine';
 import type { IWordFailureTracker } from './tracker';
 import { Rating } from '@/domains/fsrs';
@@ -85,7 +85,7 @@ export interface IMemorizationSessionEngine {
   /** Move to previous verse; returns false if already at first verse */
   prevVerse(): boolean;
   /** Rate the current verse with FSRS. Returns the built MemorizationRecord (null on guard). */
-  rateCurrentVerse(rating: Rating): Promise<MemorizationRecord | null>;
+  rateCurrentVerse(rating: Rating, now?: Date | number): Promise<MemorizationRecord | null>;
   /** Get data for the currently displayed verse */
   getCurrentVerseData(): VerseData | null;
   /** Get overall passage progress in [0, 1] */
@@ -309,6 +309,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
           r.translationId === verse.translationId),
     );
     const existingRecord = existingIndex >= 0 ? this.records[existingIndex] : undefined;
+    const priorSnapshot = existingRecord ? cloneEngineRecord(existingRecord) : null;
 
     const priorState: FsrsState = existingRecord
       ? existingRecord.fsrsState
@@ -357,7 +358,14 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
     } else {
       status = 'in-progress';
     }
-    const newRecord: MemorizationRecord = { ...provisionalRecord, status };
+    const newRecord: MemorizationRecord = attachRatingOrigin(
+      { ...provisionalRecord, status },
+      {
+        priorSnapshot,
+        rating,
+        answeredAt: nowMs,
+      },
+    );
 
     // Upsert deterministically so re-rating a verse never duplicates records
     if (existingIndex >= 0) {

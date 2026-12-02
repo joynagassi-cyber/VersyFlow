@@ -348,7 +348,7 @@ export default function VerseActionBar({
         const { getFsrsEngine } = await import('@/services/fsrs-factory');
         const fsrs = getFsrsEngine();
         const fsrsState = await fsrs.newState(0);
-        await svc.saveMemorizedRecord({
+        const initialRecord = {
           bookId,
           chapterNumber: chapter,
           verseNumber: verse,
@@ -357,7 +357,7 @@ export default function VerseActionBar({
           bibleVerseReference: reference,
           bibleVerseText: verseText ?? '',
           verseTexts: verseText ? [verseText] : [],
-          status: 'new',
+          status: 'new' as const,
           fsrsState,
           nextReviewAt: 0,
           createdAt: Date.now(),
@@ -367,7 +367,35 @@ export default function VerseActionBar({
           wordPerformance: [],
           favorite: next,
           tags: [],
-        });
+        };
+        const atomicSvc = svc as typeof svc & {
+          mutateMemorizedRecordAtomically?: (
+            coords: {
+              bookId: string;
+              chapterNumber: number;
+              verseNumber: number;
+              translationId: string;
+            },
+            mutator: (current: typeof existing) => Promise<{
+              nextRecord: typeof initialRecord;
+              result: null;
+            }>,
+          ) => Promise<unknown>;
+        };
+        if (typeof atomicSvc.mutateMemorizedRecordAtomically === 'function') {
+          await atomicSvc.mutateMemorizedRecordAtomically(
+            { bookId, chapterNumber: chapter, verseNumber: verse, translationId: translation },
+            (liveCurrent) =>
+              Promise.resolve({
+                nextRecord: liveCurrent
+                  ? { ...liveCurrent, favorite: next }
+                  : initialRecord,
+                result: null,
+              }),
+          );
+        } else {
+          await svc.saveMemorizedRecord(initialRecord);
+        }
       }
       eventBus.emit({
         id: crypto.randomUUID(),

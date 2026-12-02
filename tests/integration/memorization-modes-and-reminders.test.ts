@@ -2959,4 +2959,136 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       ),
     ).toBe(false);
   });
+
+  it('20. Reconciles deferred engine ratings against concurrent recordLearningAttempt writes in saveMemorizedRecord without losing progression or metadata', async () => {
+    const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
+
+    // 1. Seed initial card at reviewCount = 1 via recordLearningAttempt
+    const initial = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      rating: Rating.GOOD,
+      modality: 'discover',
+      durationMs: 30_000,
+      profileId: PROFILE_ID,
+      now: T0,
+      attemptId: 'att-initial-1',
+    });
+    expect(initial.record.reviewCount).toBe(1);
+
+    // 2. Hydrate MemorizationSessionEngine from initial (reviewCount = 1) and compute
+    //    a deferred rating BEFORE the concurrent write lands (`deferred.reviewCount === 2`).
+    const hydrated = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(hydrated?.reviewCount).toBe(1);
+
+    const engine = new MemorizationSessionEngine(makeBibleRepo(), fsrs);
+    await engine.startPassage(
+      {
+        bookId: 'joh',
+        chapter: 3,
+        verseStart: 16,
+        verseEnd: 16,
+        translationId: 'lsg',
+        learnerProfileId: PROFILE_ID,
+      },
+      { initialRecords: [hydrated!] },
+    );
+    const deferred = await engine.rateCurrentVerse(Rating.GOOD, T0 + 2 * DAY_MS);
+    expect(deferred).not.toBeNull();
+    expect(deferred!.reviewCount).toBe(2);
+
+    // 3. Concurrent `recordLearningAttempt` + favorite + tags update succeed first (`reviewCount = 2`).
+    const concurrent = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      rating: Rating.GOOD,
+      modality: 'flashcard',
+      durationMs: 60_000,
+      wordObservations: [
+        { wordIndex: 0, word: 'Car', recalled: true, recallTimeMs: 350 },
+      ],
+      profileId: PROFILE_ID,
+      now: T0 + DAY_MS,
+      attemptId: 'att-concurrent-2',
+    });
+    expect(concurrent.record.reviewCount).toBe(2);
+    await service.toggleFavorite(concurrent.record.id, true);
+    const beforeDeferredSave = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    await memRepo.upsert(USER_ID, {
+      ...beforeDeferredSave!,
+      favorite: true,
+      tags: ['soir', 'concurrent'],
+    });
+
+    // 4. Now persist the deferred rating (`saveMemorizedRecord`), even as a spread payload:
+    //    must detect the concurrent progression and advance to reviewCount = 3 instead of collapsing to 2!
+    const {
+      id: _omitId,
+      learnerProfileId: _omitLp,
+      ...deferredPayload
+    } = deferred!;
+    void _omitId;
+    void _omitLp;
+    await service.saveMemorizedRecord(deferredPayload, PROFILE_ID);
+
+    const finalRecord = await service.getMemorizedRecord(
+      'joh',
+      3,
+      16,
+      'lsg',
+      PROFILE_ID,
+    );
+    expect(finalRecord).not.toBeNull();
+    expect(finalRecord!.reviewCount).toBe(3);
+    expect(finalRecord!.fsrsState.repetitions).toBe(3);
+    expect(finalRecord!.fsrsState.stability).toBeGreaterThan(
+      concurrent.record.fsrsState.stability,
+    );
+    expect(finalRecord!.favorite).toBe(true);
+    expect(finalRecord!.tags).toEqual(['soir', 'concurrent']);
+    expect(finalRecord!.totalReviewMinutes).toBeCloseTo(1.5, 2);
+    expect(finalRecord!.wordPerformance).toHaveLength(1);
+    expect(
+      finalRecord!.appliedAttempts?.map((a) => a.attemptId),
+    ).toEqual(['att-initial-1', 'att-concurrent-2']);
+
+    // 5. Replaying `att-concurrent-2` remains strictly idempotent (`reviewCount` stays 3).
+    const replay = await service.recordLearningAttempt({
+      bookId: 'joh',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText:
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      rating: Rating.GOOD,
+      modality: 'flashcard',
+      profileId: PROFILE_ID,
+      now: T0 + DAY_MS,
+      attemptId: 'att-concurrent-2',
+    });
+    expect(replay.record.reviewCount).toBe(3);
+  });
 });

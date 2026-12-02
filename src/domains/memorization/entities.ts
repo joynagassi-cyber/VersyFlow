@@ -288,6 +288,120 @@ export function areRecordsEquivalentForCas(
   );
 }
 
+/**
+ * Null-safe CAS equality check for optional record snapshots (`null` matches
+ * `null`; non-null pairs delegate to `areRecordsEquivalentForCas`).
+ */
+export function areOptionalRecordsEquivalent(
+  left: MemorizationRecord | null | undefined,
+  right: MemorizationRecord | null | undefined,
+): boolean {
+  const normLeft = left ?? null;
+  const normRight = right ?? null;
+  if (normLeft === null && normRight === null) return true;
+  if (normLeft === null || normRight === null) return false;
+  return areRecordsEquivalentForCas(normLeft, normRight);
+}
+
+export interface RatingOriginMetadata {
+  priorSnapshot: MemorizationRecord | null;
+  rating: number;
+  answeredAt: number;
+  modality?: string;
+  maskRatio?: number;
+  addedMinutes?: number;
+  wordObservations?: Array<{
+    wordIndex: number;
+    word: string;
+    recalled: boolean;
+    recallTimeMs?: number;
+  }>;
+  attemptRecord?: PersistedAttemptRecord;
+}
+
+const RATING_ORIGIN_SYMBOL: unique symbol = Symbol(
+  'versyflow.memorization.ratingOrigin',
+);
+
+const MAX_DETACHED_RATING_ORIGINS = 128;
+const detachedRatingOrigins = new Map<string, RatingOriginMetadata>();
+
+function computeRatingOriginFingerprint(target: unknown): string | null {
+  if (!target || typeof target !== 'object') return null;
+  const rec = target as Partial<MemorizationRecord>;
+  if (
+    typeof rec.bookId !== 'string' ||
+    typeof rec.chapterNumber !== 'number' ||
+    typeof rec.verseNumber !== 'number' ||
+    typeof rec.translationId !== 'string' ||
+    typeof rec.lastReviewedAt !== 'number' ||
+    typeof rec.nextReviewAt !== 'number' ||
+    typeof rec.reviewCount !== 'number' ||
+    typeof rec.createdAt !== 'number' ||
+    typeof rec.fsrsState?.stability !== 'number' ||
+    typeof rec.fsrsState?.difficulty !== 'number'
+  ) {
+    return null;
+  }
+  return [
+    rec.bookId,
+    rec.chapterNumber,
+    rec.verseNumber,
+    rec.translationId,
+    rec.createdAt,
+    rec.lastReviewedAt,
+    rec.nextReviewAt,
+    rec.reviewCount,
+    rec.fsrsState.stability,
+    rec.fsrsState.difficulty,
+  ].join('|');
+}
+
+/**
+ * Attach non-enumerable rating provenance to a computed `MemorizationRecord` so
+ * `saveMemorizedRecord` can detect concurrent writes between computation and
+ * persistence (and replay the rating atomically on top of the live record)
+ * without polluting `Object.keys`, JSON serialization, or deep-equality checks.
+ * Also indexes an exact 10-field fingerprint so object-spread copies
+ * (`const { id, learnerProfileId, ...rest } = rated`) retain provenance.
+ */
+export function attachRatingOrigin<T extends object>(
+  target: T,
+  origin: RatingOriginMetadata,
+): T {
+  Object.defineProperty(target, RATING_ORIGIN_SYMBOL, {
+    value: origin,
+    enumerable: false,
+    configurable: true,
+    writable: true,
+  });
+  const fp = computeRatingOriginFingerprint(target);
+  if (fp) {
+    if (detachedRatingOrigins.has(fp)) {
+      detachedRatingOrigins.delete(fp);
+    }
+    detachedRatingOrigins.set(fp, origin);
+    while (detachedRatingOrigins.size > MAX_DETACHED_RATING_ORIGINS) {
+      const oldest = detachedRatingOrigins.keys().next().value;
+      if (oldest === undefined) break;
+      detachedRatingOrigins.delete(oldest);
+    }
+  }
+  return target;
+}
+
+export function getRatingOrigin(
+  target: unknown,
+): RatingOriginMetadata | undefined {
+  if (!target || typeof target !== 'object') return undefined;
+  const direct = (
+    target as { [RATING_ORIGIN_SYMBOL]?: RatingOriginMetadata }
+  )[RATING_ORIGIN_SYMBOL];
+  if (direct) return direct;
+  const fp = computeRatingOriginFingerprint(target);
+  return fp ? detachedRatingOrigins.get(fp) : undefined;
+}
+
 // ====================
 // Memorization Status
 // ====================

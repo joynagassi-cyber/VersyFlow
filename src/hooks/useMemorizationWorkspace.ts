@@ -8,6 +8,9 @@ import type { WrittenRecallResult } from '@/domains/memorization/comparison-engi
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import {
   mergeWordPerformance,
+  withRecordMutationLock,
+  type AtomicRecordMutationStep,
+  type MutateMemorizedRecordCoords,
   type WordAttemptObservation,
 } from '@/services/local-memorization-service';
 import { notifyPracticeCompleted } from '@/services/notification-service';
@@ -15,9 +18,13 @@ import { streakService } from '@/services/streak-service';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useSettingsStore } from '@/store/settings-store';
 import {
+  areOptionalRecordsEquivalent,
+  attachRatingOrigin,
   fsrsRatingToString,
   mergeAppliedAttempts,
   type MemorizationRecord,
+  type MemorizationStatus,
+  type PersistedAttemptRecord,
   type ReviewLogEntry,
 } from '@/domains/memorization/entities';
 import {
@@ -87,13 +94,68 @@ export interface MemorizationWorkspaceApi {
   reviewLogCount: number;
 }
 
+type WorkspaceLogEntry = Omit<ReviewLogEntry, 'id'> & { id?: string };
+
 interface PendingWorkspaceRating {
+  attemptId: string;
+  commitToken: string;
   rating: FsrsRating;
-  record: MemorizationRecord;
+  answeredAt: number;
+  context?: WorkspaceRateContext;
+  hasComputed: boolean;
+  computedBase: MemorizationRecord | null;
+  computedRecord: MemorizationRecord | null;
   persistedRecord: MemorizationRecord | null;
-  logEntry: Omit<ReviewLogEntry, 'id'>;
+  logEntry: WorkspaceLogEntry | null;
   recordSaved: boolean;
   logSaved: boolean;
+}
+
+function cloneWorkspaceRecord(record: MemorizationRecord): MemorizationRecord {
+  return {
+    ...record,
+    fsrsState: record.fsrsState ? { ...record.fsrsState } : record.fsrsState,
+    verseTexts: record.verseTexts ? [...record.verseTexts] : undefined,
+    tags: Array.isArray(record.tags) ? [...record.tags] : [],
+    wordPerformance: Array.isArray(record.wordPerformance)
+      ? record.wordPerformance.map((wp) => ({ ...wp }))
+      : [],
+    ...(Array.isArray(record.appliedAttempts)
+      ? {
+          appliedAttempts: record.appliedAttempts.map((att) => ({
+            ...att,
+            nextState: { ...att.nextState },
+            logEntry: { ...att.logEntry },
+          })),
+        }
+      : {}),
+  };
+}
+
+function pickFreshestWorkspaceRecord(
+  liveCandidate: MemorizationRecord | null,
+  fallbackCandidate: MemorizationRecord | null,
+): MemorizationRecord | null {
+  if (liveCandidate && !fallbackCandidate) return liveCandidate;
+  if (!liveCandidate && fallbackCandidate) return fallbackCandidate;
+  if (!liveCandidate || !fallbackCandidate) return null;
+
+  const liveRev = liveCandidate.writeRevision ?? 0;
+  const fallbackRev = fallbackCandidate.writeRevision ?? 0;
+  if (liveRev !== fallbackRev) {
+    return liveRev > fallbackRev ? liveCandidate : fallbackCandidate;
+  }
+  if (liveCandidate.reviewCount !== fallbackCandidate.reviewCount) {
+    return liveCandidate.reviewCount > fallbackCandidate.reviewCount
+      ? liveCandidate
+      : fallbackCandidate;
+  }
+  const liveLast = liveCandidate.lastReviewedAt ?? 0;
+  const fallbackLast = fallbackCandidate.lastReviewedAt ?? 0;
+  if (liveLast !== fallbackLast) {
+    return liveLast > fallbackLast ? liveCandidate : fallbackCandidate;
+  }
+  return liveCandidate;
 }
 
 /** Load the entire requested selection atomically; exercise each actual verse
@@ -258,49 +320,91 @@ export function useMemorizationWorkspace(
       saving.current = true;
       const currentGeneration = generation.current;
       try {
-        const nowMs = Date.now();
         const service = getMemorizationService(profileId);
-        // Retry a failed record or review_log write idempotently without applying FSRS twice.
+        // Preserve durable attempt identity across retries; only reset if the
+        // previous attempt has not saved its record yet AND the rating changed.
         let pendingState = pending.current.get(active.number);
         if (
           !pendingState ||
           (!pendingState.recordSaved && pendingState.rating !== rating)
         ) {
+          pendingState = {
+            attemptId: crypto.randomUUID(),
+            commitToken: crypto.randomUUID(),
+            rating,
+            answeredAt: Date.now(),
+            context,
+            hasComputed: false,
+            computedBase: null,
+            computedRecord: null,
+            persistedRecord: null,
+            logEntry: null,
+            recordSaved: false,
+            logSaved: false,
+          };
+          pending.current.set(active.number, pendingState);
+        }
+
+        const state = pendingState;
+
+        const computeStepFromLiveBase = async (
+          liveExisting: MemorizationRecord | null,
+          hasAuthoritativeLiveRead: boolean,
+        ): Promise<AtomicRecordMutationStep<WorkspaceLogEntry>> => {
+          const alreadyCommittedAttempt = liveExisting?.appliedAttempts?.find(
+            (item) => item.attemptId === state.attemptId,
+          );
+          if (liveExisting && alreadyCommittedAttempt) {
+            return {
+              skipWrite: true,
+              nextRecord: liveExisting,
+              result: alreadyCommittedAttempt.logEntry,
+            };
+          }
+
+          const effectiveBase = hasAuthoritativeLiveRead
+            ? liveExisting
+            : (liveExisting ?? active.record ?? null);
+
+          if (
+            state.hasComputed &&
+            state.computedRecord &&
+            state.logEntry &&
+            areOptionalRecordsEquivalent(effectiveBase, state.computedBase)
+          ) {
+            return {
+              skipWrite: false,
+              nextRecord: state.computedRecord,
+              result: state.logEntry,
+            };
+          }
+
+          const nowMs = state.answeredAt;
+          const activeContext = state.context;
           const engineSnapshot =
             typeof (active.engine as { captureVerseSnapshot?: unknown })
               .captureVerseSnapshot === 'function'
               ? active.engine.captureVerseSnapshot()
               : null;
-          const liveExisting =
-            typeof service.getMemorizedRecord === 'function'
-              ? await service
-                  .getMemorizedRecord(
-                    coords.bookId,
-                    coords.chapter,
-                    active.number,
-                    coords.translationId,
-                    profileId,
-                  )
-                  .catch(() => null)
-              : null;
-          const baseRecord = liveExisting ?? active.record ?? null;
-          if (
-            typeof (active.engine as { syncCurrentVerseRecord?: unknown })
-              .syncCurrentVerseRecord === 'function'
-          ) {
-            active.engine.syncCurrentVerseRecord(baseRecord);
-          } else if (
-            baseRecord &&
-            typeof (active.engine as { syncRecord?: unknown }).syncRecord ===
-              'function'
-          ) {
-            active.engine.syncRecord(baseRecord);
-          }
 
-          const priorState = baseRecord?.fsrsState ?? null;
           let computed: MemorizationRecord | null = null;
           try {
-            computed = await active.engine.rateCurrentVerse(rating);
+            if (
+              typeof (active.engine as { syncCurrentVerseRecord?: unknown })
+                .syncCurrentVerseRecord === 'function'
+            ) {
+              active.engine.syncCurrentVerseRecord(effectiveBase);
+            } else if (
+              effectiveBase &&
+              typeof (active.engine as { syncRecord?: unknown }).syncRecord ===
+                'function'
+            ) {
+              active.engine.syncRecord(effectiveBase);
+            }
+            computed = await active.engine.rateCurrentVerse(
+              state.rating,
+              nowMs,
+            );
           } finally {
             if (
               engineSnapshot &&
@@ -312,11 +416,13 @@ export function useMemorizationWorkspace(
           }
           if (!computed) throw new Error('No rating produced');
 
-          // Reconcile modality-specific FSRS pacing when full FSRS state is present
+          const priorState = effectiveBase?.fsrsState ?? null;
           let nextFsrsState = computed.fsrsState;
           let nextReviewAt = computed.nextReviewAt ?? nowMs + 86_400_000;
+          let nextStatus: MemorizationStatus = computed.status;
+
           if (
-            context?.modality &&
+            activeContext?.modality &&
             computed.fsrsState &&
             typeof computed.fsrsState.stability === 'number' &&
             computed.nextReviewAt != null
@@ -330,68 +436,69 @@ export function useMemorizationWorkspace(
                 scheduledDays: computed.fsrsState.nextInterval ?? 0,
                 recurring: true,
               },
-              modality: context.modality,
-              rating,
-              maskRatio: context.maskRatio,
+              modality: activeContext.modality,
+              rating: state.rating,
+              maskRatio: activeContext.maskRatio,
               now: nowMs,
             });
-            nextFsrsState = reconciled.state;
             nextReviewAt = reconciled.due.getTime();
+            nextFsrsState = {
+              ...reconciled.state,
+              lastReviewedAt: nowMs,
+              dueAt: nextReviewAt,
+            };
+            if ((state.rating as number) === 1) {
+              nextStatus = 'in-progress';
+            } else if (
+              effectiveBase?.status === 'mastered' ||
+              (nextFsrsState.stability > 30 &&
+                (nextFsrsState.repetitions ?? 0) >= 5)
+            ) {
+              nextStatus = 'mastered';
+            } else {
+              nextStatus = 'in-progress';
+            }
           }
 
           const mergedWords = mergeWordPerformance(
-            baseRecord?.wordPerformance ?? computed.wordPerformance,
-            context?.wordObservations,
+            effectiveBase?.wordPerformance ?? computed.wordPerformance,
+            activeContext?.wordObservations,
           );
+          const durationMs =
+            activeContext?.durationMs && activeContext.durationMs > 0
+              ? Math.round(activeContext.durationMs)
+              : 15_000;
           const addedMinutes =
-            context?.durationMs && context.durationMs > 0
-              ? Number((context.durationMs / 60_000).toFixed(2))
+            activeContext?.durationMs && activeContext.durationMs > 0
+              ? Number((activeContext.durationMs / 60_000).toFixed(2))
               : 0.25;
 
-          const mergedAttempts = mergeAppliedAttempts(
-            baseRecord?.appliedAttempts,
-            computed.appliedAttempts,
+          const predictedInterval = Math.max(
+            0,
+            Math.round((nextReviewAt - nowMs) / 86_400_000),
           );
-
-          const result: MemorizationRecord = {
-            ...computed,
-            endVerse: undefined,
-            targetType: 'single-verse',
-            bibleVerseReference:
-              baseRecord?.bibleVerseReference && baseRecord.bibleVerseReference.includes(':')
-                ? baseRecord.bibleVerseReference
-                : referenceLabel,
-            fsrsState: nextFsrsState,
-            nextReviewAt,
-            lastReviewedAt: nowMs,
-            wordPerformance: mergedWords,
-            totalReviewMinutes: Number(
-              ((baseRecord?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
-            ),
-            favorite: baseRecord?.favorite ?? false,
-            tags: baseRecord?.tags ?? [],
-            createdAt: baseRecord?.createdAt ?? computed.createdAt,
-            ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
-          };
-
-          const logEntry: Omit<ReviewLogEntry, 'id'> = {
-            memorizationRecordId: result.id,
+          const logEntry: WorkspaceLogEntry = {
+            id: state.attemptId,
+            memorizationRecordId: effectiveBase?.id ?? computed.id,
             answeredAt: nowMs,
-            rating: fsrsRatingToString(rating),
+            rating: fsrsRatingToString(state.rating),
             actualInterval:
-              baseRecord?.lastReviewedAt != null
-                ? Math.max(0, Math.round((nowMs - baseRecord.lastReviewedAt) / 86_400_000))
+              effectiveBase?.lastReviewedAt != null
+                ? Math.max(
+                    0,
+                    Math.round(
+                      (nowMs - effectiveBase.lastReviewedAt) / 86_400_000,
+                    ),
+                  )
                 : null,
-            predictedInterval: Math.max(
-              0,
-              Math.round(((result.nextReviewAt ?? nowMs) - nowMs) / 86_400_000),
-            ),
+            predictedInterval,
             stabilityBefore: priorState?.stability ?? 0,
-            stabilityAfter: result.fsrsState?.stability ?? 0,
+            stabilityAfter: nextFsrsState?.stability ?? 0,
             difficultyBefore: priorState?.difficulty ?? 0,
-            difficultyAfter: result.fsrsState?.difficulty ?? 0,
-            wordPerformance: (result.wordPerformance ?? []).map((w) => {
-              const total = (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
+            difficultyAfter: nextFsrsState?.difficulty ?? 0,
+            wordPerformance: (mergedWords ?? []).map((w) => {
+              const total =
+                (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
               const recalled = w.failedRecalls === 0 && total > 0;
               return {
                 wordIndex: w.wordIndex,
@@ -405,32 +512,180 @@ export function useMemorizationWorkspace(
             }),
           };
 
-          pendingState = {
-            rating,
-            record: result,
-            persistedRecord: null,
+          const attemptRecord: PersistedAttemptRecord = {
+            attemptId: state.attemptId,
+            commitToken: state.commitToken,
+            kind: 'learning',
+            scheduledDays: nextFsrsState?.nextInterval ?? predictedInterval,
+            dueMs: nextReviewAt,
+            answeredAt: nowMs,
+            rating: state.rating,
+            nextState: nextFsrsState,
+            durationMs,
             logEntry,
-            recordSaved: false,
-            logSaved: false,
           };
-          pending.current.set(active.number, pendingState);
-        }
 
-        if (!pendingState.recordSaved) {
-          await service.saveMemorizedRecord(pendingState.record, profileId);
-          const persistedRecord =
-            typeof service.getMemorizedRecord === 'function'
-              ? await service
-                  .getMemorizedRecord(
-                    coords.bookId,
-                    coords.chapter,
-                    active.number,
-                    coords.translationId,
-                    profileId,
-                  )
-                  .catch(() => null)
-              : null;
-          const saved = persistedRecord ?? pendingState.record;
+          const mergedAttempts = mergeAppliedAttempts(
+            effectiveBase?.appliedAttempts ?? computed.appliedAttempts,
+            [attemptRecord],
+          );
+
+          const baseSnapshot = effectiveBase
+            ? cloneWorkspaceRecord(effectiveBase)
+            : null;
+          const result: MemorizationRecord = attachRatingOrigin(
+            {
+              ...computed,
+              status: nextStatus,
+              endVerse: undefined,
+              targetType: 'single-verse',
+              bibleVerseReference:
+                effectiveBase?.bibleVerseReference &&
+                effectiveBase.bibleVerseReference.includes(':')
+                  ? effectiveBase.bibleVerseReference
+                  : referenceLabel,
+              fsrsState: nextFsrsState,
+              nextReviewAt,
+              lastReviewedAt: nowMs,
+              wordPerformance: mergedWords,
+              totalReviewMinutes: Number(
+                (
+                  (effectiveBase?.totalReviewMinutes ?? 0) + addedMinutes
+                ).toFixed(2),
+              ),
+              favorite:
+                effectiveBase?.favorite ?? computed.favorite ?? false,
+              tags: effectiveBase
+                ? [...effectiveBase.tags]
+                : (computed.tags ?? []),
+              createdAt: effectiveBase?.createdAt ?? computed.createdAt,
+              ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
+            },
+            {
+              priorSnapshot: baseSnapshot,
+              rating: state.rating,
+              answeredAt: nowMs,
+              modality: activeContext?.modality,
+              maskRatio: activeContext?.maskRatio,
+              addedMinutes,
+              wordObservations: activeContext?.wordObservations,
+              attemptRecord,
+            },
+          );
+
+          state.hasComputed = true;
+          state.computedBase = baseSnapshot;
+          state.computedRecord = result;
+          state.logEntry = logEntry;
+
+          return {
+            skipWrite: false,
+            nextRecord: result,
+            result: logEntry,
+          };
+        };
+
+        if (!state.recordSaved) {
+          const atomicService = service as typeof service & {
+            mutateMemorizedRecordAtomically?: <T>(
+              targetCoords: MutateMemorizedRecordCoords,
+              mutator: (
+                current: MemorizationRecord | null,
+              ) => Promise<AtomicRecordMutationStep<T>>,
+              targetProfileId?: string,
+            ) => Promise<{ persistedRecord: MemorizationRecord; result: T }>;
+          };
+
+          let saved: MemorizationRecord;
+          let committedLog: WorkspaceLogEntry;
+
+          if (typeof atomicService.mutateMemorizedRecordAtomically === 'function') {
+            const outcome = await atomicService.mutateMemorizedRecordAtomically(
+              {
+                bookId: coords.bookId,
+                chapterNumber: coords.chapter,
+                verseNumber: active.number,
+                translationId: coords.translationId,
+              },
+              (liveExisting) => computeStepFromLiveBase(liveExisting, true),
+              profileId,
+            );
+            saved = outcome.persistedRecord;
+            committedLog = outcome.result;
+          } else {
+            const fallbackLockKey = `workspace:${profileId}:${coords.bookId}:${coords.chapter}:${active.number}:${coords.translationId}`;
+            const outcome = await withRecordMutationLock(
+              fallbackLockKey,
+              async () => {
+                const MAX_CAS_ATTEMPTS = 4;
+                for (let attempt = 0; attempt < MAX_CAS_ATTEMPTS; attempt++) {
+                  const before =
+                    typeof service.getMemorizedRecord === 'function'
+                      ? await service
+                          .getMemorizedRecord(
+                            coords.bookId,
+                            coords.chapter,
+                            active.number,
+                            coords.translationId,
+                            profileId,
+                          )
+                          .catch(() => null)
+                      : null;
+
+                  const step = await computeStepFromLiveBase(before, false);
+
+                  const after =
+                    typeof service.getMemorizedRecord === 'function'
+                      ? await service
+                          .getMemorizedRecord(
+                            coords.bookId,
+                            coords.chapter,
+                            active.number,
+                            coords.translationId,
+                            profileId,
+                          )
+                          .catch(() => null)
+                      : null;
+
+                  if (!areOptionalRecordsEquivalent(before, after)) {
+                    if (attempt + 1 < MAX_CAS_ATTEMPTS) {
+                      continue;
+                    }
+                    throw new Error('Workspace rating CAS conflict');
+                  }
+
+                  if (!step.skipWrite) {
+                    await service.saveMemorizedRecord(
+                      step.nextRecord as MemorizationRecord,
+                      profileId,
+                    );
+                  }
+
+                  const persisted =
+                    typeof service.getMemorizedRecord === 'function'
+                      ? await service
+                          .getMemorizedRecord(
+                            coords.bookId,
+                            coords.chapter,
+                            active.number,
+                            coords.translationId,
+                            profileId,
+                          )
+                          .catch(() => null)
+                      : null;
+                  return {
+                    persistedRecord:
+                      persisted ?? (step.nextRecord as MemorizationRecord),
+                    result: step.result,
+                  };
+                }
+                throw new Error('Workspace rating CAS conflict');
+              },
+            );
+            saved = outcome.persistedRecord;
+            committedLog = outcome.result;
+          }
+
           if (
             typeof (active.engine as { commitVerseRecord?: unknown })
               .commitVerseRecord === 'function'
@@ -442,42 +697,70 @@ export function useMemorizationWorkspace(
           ) {
             active.engine.syncRecord(saved);
           }
-          pendingState.persistedRecord = saved;
-          pendingState.logEntry = {
-            ...pendingState.logEntry,
+          state.persistedRecord = saved;
+          state.logEntry = {
+            ...committedLog,
             memorizationRecordId: saved.id,
           };
-          pendingState.recordSaved = true;
+          state.recordSaved = true;
         }
-
-        const saved = pendingState.persistedRecord ?? pendingState.record;
 
         // Persist immutable review log (surface failures so caller can alert & retry idempotently).
         if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
-          if (!pendingState.logSaved) {
-            await service.saveReviewLog(pendingState.logEntry, profileId);
-            pendingState.logSaved = true;
+          if (!state.logSaved && state.logEntry) {
+            await service.saveReviewLog(state.logEntry, profileId);
+            state.logSaved = true;
           }
-          void streakService.incrementStreak().catch(() => {});
+          void Promise.resolve(streakService.incrementStreak()).catch(() => {});
           notifyPracticeCompleted(resolvedLang);
         } else {
-          pendingState.logSaved = true;
+          state.logSaved = true;
         }
+
+        const refreshedRecord =
+          typeof service.getMemorizedRecord === 'function'
+            ? await service
+                .getMemorizedRecord(
+                  coords.bookId,
+                  coords.chapter,
+                  active.number,
+                  coords.translationId,
+                  profileId,
+                )
+                .catch(() => null)
+            : null;
+        const saved =
+          pickFreshestWorkspaceRecord(
+            refreshedRecord,
+            state.persistedRecord ?? state.computedRecord,
+          ) ??
+          state.persistedRecord ??
+          state.computedRecord;
 
         if (currentGeneration !== generation.current) return;
         pending.current.delete(active.number);
-        setEntries((current) =>
-          current.map((entry) =>
-            entry.number === active.number
-              ? { ...entry, record: saved, logs: entry.logs + 1 }
-              : entry,
-          ),
-        );
+        if (saved) {
+          setEntries((current) =>
+            current.map((entry) =>
+              entry.number === active.number
+                ? { ...entry, record: saved, logs: entry.logs + 1 }
+                : entry,
+            ),
+          );
+        }
       } finally {
         saving.current = false;
       }
     },
-    [active, profileId, referenceLabel, resolvedLang],
+    [
+      active,
+      coords.bookId,
+      coords.chapter,
+      coords.translationId,
+      profileId,
+      referenceLabel,
+      resolvedLang,
+    ],
   );
 
   return {

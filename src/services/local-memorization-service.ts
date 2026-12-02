@@ -23,14 +23,17 @@
 import { MemorizationService } from '@/domains/memorization/service';
 import { eventBus, DomainEventTypes } from '@/domains/events';
 import {
+  areOptionalRecordsEquivalent,
   areRecordsEquivalentForCas,
   fsrsRatingToString,
+  getRatingOrigin,
   mergeAppliedAttempts,
 } from '@/domains/memorization/entities';
 import type {
   MemorizationRecord,
   MemorizationStatus,
   PersistedAttemptRecord,
+  RatingOriginMetadata,
   ReviewLogEntry,
   WordPerformance,
   WordPerformanceSnapshot,
@@ -309,6 +312,35 @@ export interface RecordLearningAttemptResult {
   record: MemorizationRecord;
   scheduledDays: number;
   due: Date;
+}
+
+export interface MutateMemorizedRecordCoords {
+  bookId: string;
+  chapterNumber: number;
+  verseNumber: number;
+  endVerse?: number;
+  translationId: string;
+}
+
+export interface AtomicRecordMutationStep<T> {
+  skipWrite?: boolean;
+  nextRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>;
+  result: T;
+}
+
+export interface SaveMemorizedRecordOptions {
+  expectedPrior?: MemorizationRecord | null;
+  ratingOrigin?: RatingOriginMetadata;
+}
+
+export class MemorizationRecordCasConflictError extends Error {
+  readonly currentRecord: MemorizationRecord | null;
+
+  constructor(currentRecord: MemorizationRecord | null) {
+    super('[LocalMemorizationService] CAS conflict: live record changed before write');
+    this.name = 'MemorizationRecordCasConflictError';
+    this.currentRecord = currentRecord;
+  }
 }
 
 type ReviewLogWriteEntry = Omit<ReviewLogEntry, 'id'> & { id?: string };
@@ -642,7 +674,7 @@ export class LocalMemorizationService extends MemorizationService {
   }
 
   override async saveReviewLog(
-    logEntry: Omit<ReviewLogEntry, 'id'>,
+    logEntry: Omit<ReviewLogEntry, 'id'> & { id?: string },
     profileId?: string,
   ): Promise<void> {
     void profileId;
@@ -737,35 +769,249 @@ export class LocalMemorizationService extends MemorizationService {
 
   // ---- Persistence (single write path) ----
 
+  /**
+   * Execute an atomic read-compute-CAS-write transaction on a canonical record
+   * under the shared per-record FIFO lock (`${userId}:${canonicalId}`).
+   * If an out-of-band repository write alters the record while `mutator` awaits
+   * async computation (such as FSRS scheduling), `mutator` is automatically
+   * re-invoked with the freshest persisted snapshot before `upsert`.
+   */
+  async mutateMemorizedRecordAtomically<T>(
+    coords: MutateMemorizedRecordCoords,
+    mutator: (
+      current: MemorizationRecord | null,
+    ) => Promise<AtomicRecordMutationStep<T>>,
+    profileId?: string,
+    expectedOwner?: string,
+  ): Promise<{ persistedRecord: MemorizationRecord; result: T }> {
+    const userId = await this.ownerOrThrow();
+    if (expectedOwner && userId !== expectedOwner) {
+      throw new Error('Backup account changed');
+    }
+    const canonicalId = this.computeCanonicalId(userId, coords);
+    const MAX_CAS_ATTEMPTS = 6;
+
+    return withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
+      for (let attempt = 0; attempt < MAX_CAS_ATTEMPTS; attempt++) {
+        const currentOwner = await this.ownerOrThrow();
+        if (expectedOwner && currentOwner !== expectedOwner) {
+          throw new Error('Backup account changed');
+        }
+
+        const rawBefore = await this.resolveExistingByIdOrKey(
+          userId,
+          canonicalId,
+        ).catch(() => null);
+        const before = rawBefore
+          ? this.normalizeRecord(cloneRecordSnapshot(rawBefore))
+          : null;
+
+        const step = await mutator(before ? cloneRecordSnapshot(before) : null);
+
+        const rawAfter = await this.resolveExistingByIdOrKey(
+          userId,
+          canonicalId,
+        ).catch(() => null);
+        const after = rawAfter
+          ? this.normalizeRecord(cloneRecordSnapshot(rawAfter))
+          : null;
+
+        if (!areOptionalRecordsEquivalent(before, after)) {
+          if (attempt + 1 < MAX_CAS_ATTEMPTS) {
+            continue;
+          }
+          throw new MemorizationRecordCasConflictError(after);
+        }
+
+        if (step.skipWrite && after) {
+          return { persistedRecord: after, result: step.result };
+        }
+
+        const mergedAttempts = mergeAppliedAttempts(
+          after?.appliedAttempts,
+          step.nextRecord.appliedAttempts,
+          MAX_APPLIED_ATTEMPTS_PER_RECORD,
+        );
+        const full: MemorizationRecord = {
+          ...step.nextRecord,
+          id: canonicalId,
+          learnerProfileId: profileId ?? this.myProfileId,
+          ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
+        };
+        await this.repo.upsert(userId, this.toRepoRecord(full));
+        const stored =
+          (await this.repo.getById(userId, canonicalId).catch(() => null)) ??
+          full;
+        return {
+          persistedRecord: this.normalizeRecord(stored),
+          result: step.result,
+        };
+      }
+
+      throw new MemorizationRecordCasConflictError(null);
+    });
+  }
+
   async saveMemorizedRecord(
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>,
     profileId?: string,
     expectedOwner?: string,
+    options?: SaveMemorizedRecordOptions,
   ): Promise<void> {
     const userId = await this.ownerOrThrow();
     if (expectedOwner && userId !== expectedOwner)
       throw new Error('Backup account changed');
     const canonicalId = this.computeCanonicalId(userId, record);
+    const origin = options?.ratingOrigin ?? getRatingOrigin(record);
+    const MAX_CAS_ATTEMPTS = 6;
+
     await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
-      const currentOwner = await this.ownerOrThrow();
-      if (expectedOwner && currentOwner !== expectedOwner)
-        throw new Error('Backup account changed');
-      const existing = await this.resolveExistingByIdOrKey(
-        userId,
-        canonicalId,
-      ).catch(() => null);
-      const mergedAttempts = mergeAppliedAttempts(
-        existing?.appliedAttempts,
-        record.appliedAttempts,
-        MAX_APPLIED_ATTEMPTS_PER_RECORD,
-      );
-      const full: MemorizationRecord = {
-        id: canonicalId,
-        ...record,
-        learnerProfileId: profileId ?? this.myProfileId,
-        ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
-      };
-      await this.repo.upsert(userId, this.toRepoRecord(full));
+      for (let attempt = 0; attempt < MAX_CAS_ATTEMPTS; attempt++) {
+        const currentOwner = await this.ownerOrThrow();
+        if (expectedOwner && currentOwner !== expectedOwner)
+          throw new Error('Backup account changed');
+        const rawExisting = await this.resolveExistingByIdOrKey(
+          userId,
+          canonicalId,
+        ).catch(() => null);
+        const existing = rawExisting
+          ? this.normalizeRecord(cloneRecordSnapshot(rawExisting))
+          : null;
+
+        if (
+          origin?.attemptRecord?.attemptId &&
+          existing?.appliedAttempts?.some(
+            (item) => item.attemptId === origin.attemptRecord?.attemptId,
+          )
+        ) {
+          return;
+        }
+
+        let candidateRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId'> =
+          record;
+        let recomputedFromLive = false;
+
+        if (origin) {
+          if (!areOptionalRecordsEquivalent(existing, origin.priorSnapshot)) {
+            recomputedFromLive = true;
+            const priorState: FsrsState = existing
+              ? existing.fsrsState
+              : await this.localFsrsEngine.newState(0, origin.answeredAt);
+            const rawReview = await this.localFsrsEngine.review(
+              priorState,
+              origin.rating as FsrsRating,
+              origin.answeredAt,
+            );
+
+            let nextState: FsrsState;
+            let nextReviewAt: number;
+            if (origin.modality) {
+              const reconciled = reconcileModalityReview({
+                previousState: existing?.fsrsState ?? null,
+                rawReview,
+                modality: origin.modality as LearningModality,
+                rating: origin.rating as FsrsRating,
+                maskRatio: origin.maskRatio,
+                now: origin.answeredAt,
+              });
+              nextReviewAt = reconciled.due.getTime();
+              nextState = {
+                ...reconciled.state,
+                lastReviewedAt: origin.answeredAt,
+                dueAt: nextReviewAt,
+              };
+            } else {
+              nextState = rawReview.state;
+              nextReviewAt = rawReview.due.getTime();
+            }
+
+            const nextStatus = deriveNextStatus(
+              existing?.status,
+              origin.rating as FsrsRating,
+              nextState,
+            );
+            const nextWords = origin.wordObservations?.length
+              ? mergeWordPerformance(
+                  existing?.wordPerformance,
+                  origin.wordObservations,
+                )
+              : existing
+                ? existing.wordPerformance
+                : record.wordPerformance;
+            const nextMinutes =
+              (existing?.totalReviewMinutes ?? 0) + (origin.addedMinutes ?? 0);
+            const nextFavorite = existing ? existing.favorite : record.favorite;
+            const nextTags = existing ? [...existing.tags] : record.tags;
+            const nextCreatedAt = existing?.createdAt ?? record.createdAt;
+            const nextReference =
+              existing?.bibleVerseReference &&
+              existing.bibleVerseReference.includes(':')
+                ? existing.bibleVerseReference
+                : record.bibleVerseReference;
+
+            candidateRecord = {
+              ...record,
+              bibleVerseReference: nextReference,
+              status: nextStatus,
+              fsrsState: nextState,
+              favorite: nextFavorite,
+              tags: nextTags,
+              createdAt: nextCreatedAt,
+              lastReviewedAt: origin.answeredAt,
+              nextReviewAt,
+              reviewCount: (existing?.reviewCount ?? 0) + 1,
+              totalReviewMinutes: nextMinutes,
+              wordPerformance: nextWords,
+            };
+          }
+        } else if (options && 'expectedPrior' in options) {
+          if (
+            !areOptionalRecordsEquivalent(existing, options.expectedPrior ?? null)
+          ) {
+            throw new MemorizationRecordCasConflictError(existing);
+          }
+        }
+
+        let latestExisting = existing;
+        if (recomputedFromLive) {
+          const rawPost = await this.resolveExistingByIdOrKey(
+            userId,
+            canonicalId,
+          ).catch(() => null);
+          const postExisting = rawPost
+            ? this.normalizeRecord(cloneRecordSnapshot(rawPost))
+            : null;
+          if (!areOptionalRecordsEquivalent(existing, postExisting)) {
+            if (attempt + 1 < MAX_CAS_ATTEMPTS) {
+              continue;
+            }
+            throw new MemorizationRecordCasConflictError(postExisting);
+          }
+          latestExisting = postExisting;
+        }
+
+        const incomingAttempts = origin?.attemptRecord
+          ? appendAppliedAttempt(
+              candidateRecord.appliedAttempts,
+              origin.attemptRecord,
+            )
+          : candidateRecord.appliedAttempts;
+        const mergedAttempts = mergeAppliedAttempts(
+          latestExisting?.appliedAttempts,
+          incomingAttempts,
+          MAX_APPLIED_ATTEMPTS_PER_RECORD,
+        );
+        const full: MemorizationRecord = {
+          id: canonicalId,
+          ...candidateRecord,
+          learnerProfileId: profileId ?? this.myProfileId,
+          ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
+        };
+        await this.repo.upsert(userId, this.toRepoRecord(full));
+        return;
+      }
+
+      throw new MemorizationRecordCasConflictError(null);
     });
   }
 
