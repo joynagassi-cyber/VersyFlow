@@ -44,6 +44,38 @@ export interface PassageStartOptions {
   initialRecords?: MemorizationRecord[];
 }
 
+/** Snapshot of a single verse slot inside `MemorizationSessionEngine` for atomic rollback on persistence failure */
+export interface EngineVerseSnapshot {
+  verseIndex: number;
+  phase: 'idle' | 'preview' | 'rated';
+  wasRated: boolean;
+  priorRecord: MemorizationRecord | null;
+}
+
+function cloneEngineRecord(record: MemorizationRecord): MemorizationRecord {
+  return {
+    ...record,
+    fsrsState: { ...record.fsrsState },
+    verseTexts: record.verseTexts ? [...record.verseTexts] : undefined,
+    tags: [...record.tags],
+    wordPerformance: record.wordPerformance.map((w) => ({ ...w })),
+    ...(record.appliedAttempts
+      ? {
+          appliedAttempts: record.appliedAttempts.map((attempt) => ({
+            ...attempt,
+            nextState: { ...attempt.nextState },
+            logEntry: {
+              ...attempt.logEntry,
+              wordPerformance: attempt.logEntry.wordPerformance.map((w) => ({
+                ...w,
+              })),
+            },
+          })),
+        }
+      : {}),
+  };
+}
+
 /** Interface for the passage-level session engine */
 export interface IMemorizationSessionEngine {
   /** Start a passage session by loading all verses from the bible repo */
@@ -155,6 +187,17 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
 
   // ---- rating / scoring ----
 
+  private matchesVerseSlot(record: MemorizationRecord, verse: VerseData): boolean {
+    const recordKey = `${verse.bookId}:${verse.chapter}:${verse.verse}:${verse.translationId}`;
+    return (
+      record.id === recordKey ||
+      (record.bookId === verse.bookId &&
+        record.chapterNumber === verse.chapter &&
+        record.verseNumber === verse.verse &&
+        record.translationId === verse.translationId)
+    );
+  }
+
   /**
    * Synchronize an in-memory verse record with the latest persisted snapshot
    * before computing a rating under a per-record lock, so external updates to
@@ -162,19 +205,84 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
    * never overwritten by stale session state.
    */
   syncRecord(record: MemorizationRecord): void {
+    const cloned = cloneEngineRecord(record);
     const idx = this.records.findIndex(
       (r) =>
-        r.id === record.id ||
-        (r.bookId === record.bookId &&
-          r.chapterNumber === record.chapterNumber &&
-          r.verseNumber === record.verseNumber &&
-          r.translationId === record.translationId),
+        r.id === cloned.id ||
+        (r.bookId === cloned.bookId &&
+          r.chapterNumber === cloned.chapterNumber &&
+          r.verseNumber === cloned.verseNumber &&
+          r.translationId === cloned.translationId),
     );
     if (idx >= 0) {
-      this.records[idx] = record;
+      this.records[idx] = cloned;
     } else {
-      this.records.push(record);
+      this.records.push(cloned);
     }
+  }
+
+  /**
+   * Align the active verse slot with `record` (or clear any uncommitted record
+   * when `record === null`) before computing a rating.
+   */
+  syncCurrentVerseRecord(record: MemorizationRecord | null): void {
+    const verse = this.verses[this.currentIndex];
+    if (!verse) return;
+    if (record === null) {
+      this.records = this.records.filter((r) => !this.matchesVerseSlot(r, verse));
+      return;
+    }
+    this.syncRecord(record);
+  }
+
+  /**
+   * Capture the current verse's pre-rating engine state so a failed persistence
+   * attempt can roll the engine back without leaving an uncommitted repetition.
+   */
+  captureVerseSnapshot(): EngineVerseSnapshot | null {
+    const verse = this.verses[this.currentIndex];
+    if (!verse) return null;
+    const existing = this.records.find((r) => this.matchesVerseSlot(r, verse)) ?? null;
+    return {
+      verseIndex: this.currentIndex,
+      phase: this.phase,
+      wasRated: this.ratedVerseIndices.has(this.currentIndex),
+      priorRecord: existing ? cloneEngineRecord(existing) : null,
+    };
+  }
+
+  /**
+   * Restore a snapshot captured via `captureVerseSnapshot()` after a persistence
+   * failure so retrying never double-applies the rating on top of uncommitted state.
+   */
+  restoreVerseSnapshot(snapshot: EngineVerseSnapshot): void {
+    const verse = this.verses[snapshot.verseIndex];
+    if (!verse) return;
+    this.records = this.records.filter((r) => !this.matchesVerseSlot(r, verse));
+    if (snapshot.priorRecord !== null) {
+      this.records.push(cloneEngineRecord(snapshot.priorRecord));
+    }
+    if (snapshot.wasRated) {
+      this.ratedVerseIndices.add(snapshot.verseIndex);
+    } else {
+      this.ratedVerseIndices.delete(snapshot.verseIndex);
+    }
+    this.completedCount = this.ratedVerseIndices.size;
+    if (this.currentIndex === snapshot.verseIndex) {
+      this.phase = snapshot.phase;
+    }
+  }
+
+  /**
+   * Commit a durably persisted verse record into the engine's active slot and
+   * mark the verse rated (used both after fresh computation and when retrying a
+   * cached pending computation whose first write failed).
+   */
+  commitVerseRecord(record: MemorizationRecord): void {
+    this.syncRecord(record);
+    this.ratedVerseIndices.add(this.currentIndex);
+    this.completedCount = this.ratedVerseIndices.size;
+    this.phase = 'rated';
   }
 
   async rateCurrentVerse(rating: Rating, now?: Date | number): Promise<MemorizationRecord | null> {

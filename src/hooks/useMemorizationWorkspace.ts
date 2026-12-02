@@ -88,6 +88,7 @@ export interface MemorizationWorkspaceApi {
 }
 
 interface PendingWorkspaceRating {
+  rating: FsrsRating;
   record: MemorizationRecord;
   persistedRecord: MemorizationRecord | null;
   logEntry: Omit<ReviewLogEntry, 'id'>;
@@ -261,7 +262,15 @@ export function useMemorizationWorkspace(
         const service = getMemorizationService(profileId);
         // Retry a failed record or review_log write idempotently without applying FSRS twice.
         let pendingState = pending.current.get(active.number);
-        if (!pendingState) {
+        if (
+          !pendingState ||
+          (!pendingState.recordSaved && pendingState.rating !== rating)
+        ) {
+          const engineSnapshot =
+            typeof (active.engine as { captureVerseSnapshot?: unknown })
+              .captureVerseSnapshot === 'function'
+              ? active.engine.captureVerseSnapshot()
+              : null;
           const liveExisting =
             typeof service.getMemorizedRecord === 'function'
               ? await service
@@ -276,6 +285,11 @@ export function useMemorizationWorkspace(
               : null;
           const baseRecord = liveExisting ?? active.record ?? null;
           if (
+            typeof (active.engine as { syncCurrentVerseRecord?: unknown })
+              .syncCurrentVerseRecord === 'function'
+          ) {
+            active.engine.syncCurrentVerseRecord(baseRecord);
+          } else if (
             baseRecord &&
             typeof (active.engine as { syncRecord?: unknown }).syncRecord ===
               'function'
@@ -284,7 +298,18 @@ export function useMemorizationWorkspace(
           }
 
           const priorState = baseRecord?.fsrsState ?? null;
-          const computed = await active.engine.rateCurrentVerse(rating);
+          let computed: MemorizationRecord | null = null;
+          try {
+            computed = await active.engine.rateCurrentVerse(rating);
+          } finally {
+            if (
+              engineSnapshot &&
+              typeof (active.engine as { restoreVerseSnapshot?: unknown })
+                .restoreVerseSnapshot === 'function'
+            ) {
+              active.engine.restoreVerseSnapshot(engineSnapshot);
+            }
+          }
           if (!computed) throw new Error('No rating produced');
 
           // Reconcile modality-specific FSRS pacing when full FSRS state is present
@@ -381,6 +406,7 @@ export function useMemorizationWorkspace(
           };
 
           pendingState = {
+            rating,
             record: result,
             persistedRecord: null,
             logEntry,
@@ -405,6 +431,17 @@ export function useMemorizationWorkspace(
                   .catch(() => null)
               : null;
           const saved = persistedRecord ?? pendingState.record;
+          if (
+            typeof (active.engine as { commitVerseRecord?: unknown })
+              .commitVerseRecord === 'function'
+          ) {
+            active.engine.commitVerseRecord(saved);
+          } else if (
+            typeof (active.engine as { syncRecord?: unknown }).syncRecord ===
+            'function'
+          ) {
+            active.engine.syncRecord(saved);
+          }
           pendingState.persistedRecord = saved;
           pendingState.logEntry = {
             ...pendingState.logEntry,
