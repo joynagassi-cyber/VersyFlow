@@ -40,6 +40,18 @@ export default defineConfig({
       input: resolve(__dirname, 'index.html'),
       output: {
         manualChunks: {
+          'vendor-ionic': ['@ionic/react', '@ionic/react-router'],
+          'vendor-capacitor': [
+            '@capacitor/core',
+            '@capacitor/app',
+            '@capacitor/network',
+            '@capacitor/haptics',
+            '@capacitor/keyboard',
+            '@capacitor/status-bar',
+          ],
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-zustand': ['zustand'],
+          'vendor-i18n': ['i18next', 'react-i18next'],
           'vendor-motion': ['motion/react'],
           'skeleton-layouts': [
             resolve(__dirname, 'src/design/route-layouts.json'),

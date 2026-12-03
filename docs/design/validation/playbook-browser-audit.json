@@ -1,0 +1,171 @@
+{
+  "date": "2026-11-29",
+  "scope": "Emulated Chromium verification for C02 (200% font zoom), H01 (keyboard focus & Escape dismissal), I02 (CLS <= 0.10), and J15 (320..1920px responsive sweep). Physical iOS/Android hardware (D02, D03, J01, J05) and legal review (K01) remain external.",
+  "failureCount": 0,
+  "failures": [],
+  "checks": {
+    "C02_zoom200": {
+      "cases": 10,
+      "passed": 10,
+      "results": [
+        {
+          "route": "/tabs/home",
+          "width": 390,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/bible/explorer/joh/3",
+          "width": 390,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/memorization",
+          "width": 390,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/progress",
+          "width": 390,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/settings",
+          "width": 390,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/home",
+          "width": 1280,
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/bible/explorer/joh/3",
+          "width": 1280,
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/memorization",
+          "width": 1280,
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/progress",
+          "width": 1280,
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/settings",
+          "width": 1280,
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowPx": 0,
+          "pass": true
+        }
+      ]
+    },
+    "H01_keyboard": {
+      "steps": 7,
+      "distinctFocused": 7,
+      "allVisibleFocus": true,
+      "dialogOpenedAndDismissed": true,
+      "sample": [
+        {
+          "tag": "button",
+          "text": "Accueil",
+          "hasVisibleFocus": true
+        },
+        {
+          "tag": "button",
+          "text": "Bible",
+          "hasVisibleFocus": true
+        },
+        {
+          "tag": "button",
+          "text": "Mémoire",
+          "hasVisibleFocus": true
+        },
+        {
+          "tag": "button",
+          "text": "Progression",
+          "hasVisibleFocus": true
+        },
+        {
+          "tag": "button",
+          "text": "Révisions",
+          "hasVisibleFocus": true
+        }
+      ],
+      "pass": true
+    },
+    "I02_cls": {
+      "cases": 5,
+      "passed": 5,
+      "results": [
+        {
+          "route": "/tabs/home",
+          "cls": 0.0002,
+          "pass": true
+        },
+        {
+          "route": "/bible/explorer/joh/3",
+          "cls": 0,
+          "pass": true
+        },
+        {
+          "route": "/tabs/memorization",
+          "cls": 0.0008,
+          "pass": true
+        },
+        {
+          "route": "/tabs/progress",
+          "cls": 0.0002,
+          "pass": true
+        },
+        {
+          "route": "/tabs/settings",
+          "cls": 0.0003,
+          "pass": true
+        }
+      ]
+    },
+    "J15_viewports": {
+      "cases": 30,
+      "passed": 30,
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ]
+    }
+  }
+}

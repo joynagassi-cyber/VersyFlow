@@ -1,94 +1,40 @@
 {
-  "date": "2026-11-25",
-  "status": "44-locales-structurally-complete; dzongkha-and-native-review-blocked",
+  "date": "2026-11-29",
+  "status": "45-locales-structurally-complete; native-review-blocked",
   "registeredLocales": 45,
-  "structurallyCompleteLocales": 44,
+  "structurallyCompleteLocales": 45,
   "remainingByLocale": {
     "tw": 0,
-    "dz": 562
+    "dz": 0
   },
-  "structuralMissing": 562,
+  "structuralMissing": 0,
   "placeholderMismatches": 0,
-  "integratedEntries": 54894,
+  "integratedEntries": 55456,
   "integratedByStatus": {
     "machine-translated-native-review-pending": 52273,
     "technical-invariant": 473,
-    "assistant-authored-native-review-pending": 2142
+    "assistant-authored-native-review-pending": 2704
   },
   "reusedFrenchManyForms": 6,
   "contextCorrectionsNotDoubleCounted": 69,
+  "residueCorrectionsNotDoubleCounted": 569,
+  "twiLegacyReauthoredNotDoubleCounted": 555,
   "additionalTargetPluralForms": 78,
   "nativeReviewed": false,
   "worldwideReleaseReady": false,
-  "scopeLimit": "Direct keys against English reference plus target CLDR families. Automated tests do not certify native linguistic quality, all 92 screens/states, all devices or all glyphs. Scripture datasets and business backend unchanged.",
+  "knownLegacyLimitations": [],
+  "scopeLimit": "Direct keys against English reference plus target CLDR families. Automated tests do not certify native linguistic quality, all screens/states, all devices or all glyphs. Scripture datasets and business backend unchanged.",
   "evidenceArchiveSha256": "c4aa0cf8997077bdd783f7de5e98e95fd26c226e523a80fa3babd298769e213a",
-  "priorLotChecks": {
-    "globalVitest": {
-      "files": 255,
-      "tests": 2228,
-      "passed": true
-    },
-    "targetedSourceChangeGuard": {
-      "tests": 3,
-      "passed": true
-    },
-    "pythonPlaceholderAndBoundaryTests": {
-      "tests": 13,
-      "passed": true
-    },
-    "worldBrowser": {
-      "cases": 45,
-      "passed": 45
-    },
-    "crossContentBrowser": {
-      "cases": 8,
-      "passed": 8
-    },
-    "adaptiveScriptLayouts": {
-      "cases": 64,
-      "passed": 64
-    },
-    "typecheck": true,
-    "productionBuild": true,
-    "mockBuild": true,
-    "generatedResources": true,
-    "scopedESLint": {
-      "errors": 0,
-      "existingWarnings": 2
-    },
-    "gitDiffCheck": true
-  },
-  "priorLotChecksScope": "Before the additional 1,281 Twi assistant drafts; browser/build/global results do not validate the new Twi wording.",
   "checks": {
-    "i18nVitest": {
-      "files": 16,
-      "tests": 228,
-      "passed": true
-    },
-    "dzongkhaProvenanceVitest": {
-      "files": 1,
-      "tests": 3,
-      "passed": true
-    },
-    "typecheck": true,
-    "applicationTypecheck": true,
-    "productionBuild": true,
-    "mockBuild": true,
-    "twiDzongkhaBrowser": {
-      "cases": 16,
-      "passed": 16,
-      "results": "docs/design/validation/twi-dzongkha-drafts/results.json"
-    },
     "dictionaryAudit": {
-      "missing": 562,
+      "missing": 0,
       "placeholderMismatches": 0
     },
-    "worldwideReleaseReady": false,
-    "generatedResources": true,
-    "scopedESLint": {
-      "errors": 0,
-      "warnings": 0
+    "residueAudit": {
+      "hardErrorCount": 0,
+      "nativeReviewed": false
     },
-    "gitDiffCheck": true
+    "worldwideReleaseReady": false,
+    "generatedResources": true
   }
 }

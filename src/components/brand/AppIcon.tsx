@@ -19,12 +19,15 @@ export function AppIcon({
   iconId,
 }: AppIconProps) {
   const activeIconId = useAppearanceStore((s) => s.appIconId);
-  const src = getAppIconUrl(iconId ?? activeIconId);
+  const resolvedId = iconId ?? activeIconId;
+  const src = getAppIconUrl(resolvedId);
 
   return (
     <img
       src={src}
       alt={alt}
+      aria-hidden={alt === '' ? true : undefined}
+      data-brand-app-icon={resolvedId}
       className={className}
       style={{
         width: size,

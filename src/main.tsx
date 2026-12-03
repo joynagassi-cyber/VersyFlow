@@ -251,7 +251,6 @@ import {
 } from '@/store/settings-store';
 import {
   initializeAppearanceStore,
-  useAppearanceStore,
 } from '@/store/appearance-store';
 import { initializeUiStore } from '@/store/ui-store';
 import { ThemeManager } from '@/components/ThemeManager';
@@ -367,20 +366,13 @@ const bootStoresPromise = (async () => {
   }
 })();
 
-/** Boot-time reminder scheduling with the notification body translated in
- *  the active UI language and the reminder config read from the store —
- *  the service itself stays dependency-injected (no store/i18next access). */
+/** Boot-time reminder synchronization: migrates/cancels any legacy repeating
+ *  daily IDs (`1..3`) and syncs adaptive FSRS-aware reminders solely when the
+ *  learner explicitly opted in via `useAppearanceStore`. */
 async function scheduleBootReminders() {
-  const { reminderEnabled, reminderFrequency, reminderTime } =
-    useAppearanceStore.getState();
-  await notificationService.scheduleDailyReminders(
-    {
-      enabled: reminderEnabled,
-      frequency: reminderFrequency,
-      time: reminderTime,
-    },
-    i18next.t('reminders.notificationBody', 'Temps de révision !'),
-  );
+  await notificationService.syncIntelligentSchedule({
+    locale: i18next.resolvedLanguage || i18next.language || 'fr',
+  });
 }
 
 /** Periodic session refresh: re-checks and

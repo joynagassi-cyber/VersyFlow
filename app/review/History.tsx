@@ -138,7 +138,7 @@ export default function ReviewHistoryScreen() {
           const perRecord = await Promise.all(
             withReviews.map((r) =>
               getReviewLogRepository()
-                .listByRecord(r.id)
+                .listByRecord(r.id, userId ?? undefined)
                 .catch(() => []),
             ),
           );

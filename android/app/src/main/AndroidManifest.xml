@@ -11,12 +11,8 @@
       <data android:scheme="https"/>
     </intent>
   </queries>
-  <application android:name=".MainApplication" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="true" android:theme="@style/AppTheme" android:supportsRtl="true">
+  <application android:name=".MainApplication" android:label="@string/app_name" android:icon="@drawable/ic_app_icon_01_rose_origine" android:roundIcon="@drawable/ic_app_icon_01_rose_origine" android:allowBackup="true" android:theme="@style/AppTheme" android:supportsRtl="true">
     <activity android:name=".MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.App.SplashScreen" android:exported="true" android:screenOrientation="portrait">
-      <intent-filter>
-        <action android:name="android.intent.action.MAIN"/>
-        <category android:name="android.intent.category.LAUNCHER"/>
-      </intent-filter>
       <intent-filter>
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
@@ -24,5 +20,434 @@
         <data android:scheme="com.versyflow.app"/>
       </intent-filter>
     </activity>
+    <activity-alias
+      android:name=".MainActivityDefault"
+      android:enabled="true"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_01_rose_origine"
+      android:roundIcon="@drawable/ic_app_icon_01_rose_origine"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityBulleCandy3D"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_02_bulle_candy_3d"
+      android:roundIcon="@drawable/ic_app_icon_02_bulle_candy_3d"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityMascotteRegard"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_03_mascotte_regard"
+      android:roundIcon="@drawable/ic_app_icon_03_mascotte_regard"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityPrismeNeon"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_04_prisme_neon"
+      android:roundIcon="@drawable/ic_app_icon_04_prisme_neon"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityTerminalCRT1984"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_05_terminal_crt_1984"
+      android:roundIcon="@drawable/ic_app_icon_05_terminal_crt_1984"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityCoffreTitane"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_06_coffre_titane"
+      android:roundIcon="@drawable/ic_app_icon_06_coffre_titane"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityReacteurHUD"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_07_reacteur_hud"
+      android:roundIcon="@drawable/ic_app_icon_07_reacteur_hud"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityEclipseDiamant"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_08_eclipse_diamant"
+      android:roundIcon="@drawable/ic_app_icon_08_eclipse_diamant"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityCosmosCometes"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_09_cosmos_cometes"
+      android:roundIcon="@drawable/ic_app_icon_09_cosmos_cometes"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityLuneMonochrome"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_10_lune_monochrome"
+      android:roundIcon="@drawable/ic_app_icon_10_lune_monochrome"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityFilArgentOLED"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_11_fil_argent_oled"
+      android:roundIcon="@drawable/ic_app_icon_11_fil_argent_oled"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityVitrailCathedrale"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_12_vitrail_cathedrale"
+      android:roundIcon="@drawable/ic_app_icon_12_vitrail_cathedrale"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivitySceauCireRoyale"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_13_sceau_cire_royale"
+      android:roundIcon="@drawable/ic_app_icon_13_sceau_cire_royale"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityReliureCuirOr"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_14_reliure_cuir_or"
+      android:roundIcon="@drawable/ic_app_icon_14_reliure_cuir_or"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityAstrolabeCeleste"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_15_astrolabe_celeste"
+      android:roundIcon="@drawable/ic_app_icon_15_astrolabe_celeste"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityPixelArcade16Bit"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_16_pixel_arcade_16bit"
+      android:roundIcon="@drawable/ic_app_icon_16_pixel_arcade_16bit"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityGrandeVagueOcean"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_17_grande_vague_ocean"
+      android:roundIcon="@drawable/ic_app_icon_17_grande_vague_ocean"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityValleeMontagnesAube"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_18_vallee_montagnes_aube"
+      android:roundIcon="@drawable/ic_app_icon_18_vallee_montagnes_aube"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityCouronneOlivier"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_19_couronne_olivier"
+      android:roundIcon="@drawable/ic_app_icon_19_couronne_olivier"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityDioramaPapier3D"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_20_diorama_papier_3d"
+      android:roundIcon="@drawable/ic_app_icon_20_diorama_papier_3d"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityNoelCouronneHoux"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_21_noel_couronne_houx"
+      android:roundIcon="@drawable/ic_app_icon_21_noel_couronne_houx"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityPaquesCollinesFleurs"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_22_paques_collines_fleurs"
+      android:roundIcon="@drawable/ic_app_icon_22_paques_collines_fleurs"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityFeteLanternesOr"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_23_fete_lanternes_or"
+      android:roundIcon="@drawable/ic_app_icon_23_fete_lanternes_or"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityNuitEtoileBethleem"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_24_nuit_etoile_bethleem"
+      android:roundIcon="@drawable/ic_app_icon_24_nuit_etoile_bethleem"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityGraveBible"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_25_grave_bible"
+      android:roundIcon="@drawable/ic_app_icon_25_grave_bible"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityGraveArbre"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_26_grave_arbre"
+      android:roundIcon="@drawable/ic_app_icon_26_grave_arbre"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityGraveNuages"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_27_grave_nuages"
+      android:roundIcon="@drawable/ic_app_icon_27_grave_nuages"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityGraveTerre"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_28_grave_terre"
+      android:roundIcon="@drawable/ic_app_icon_28_grave_terre"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityGraveMer"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_29_grave_mer"
+      android:roundIcon="@drawable/ic_app_icon_29_grave_mer"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityEditionFeminine"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_30_edition_feminine"
+      android:roundIcon="@drawable/ic_app_icon_30_edition_feminine"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityEditionMinimaliste"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_31_edition_minimaliste"
+      android:roundIcon="@drawable/ic_app_icon_31_edition_minimaliste"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityPierreTaillee"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_32_pierre_taillee"
+      android:roundIcon="@drawable/ic_app_icon_32_pierre_taillee"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name=".MainActivityStyleArtistique"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@drawable/ic_app_icon_33_style_artistique"
+      android:roundIcon="@drawable/ic_app_icon_33_style_artistique"
+      android:label="@string/app_name"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity-alias>
   </application>
 </manifest>

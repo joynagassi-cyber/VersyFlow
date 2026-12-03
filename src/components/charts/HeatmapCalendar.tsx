@@ -65,8 +65,8 @@ export function HeatmapCalendar({ cells, max, weekdayLabels, monthLabels }: Heat
 
       <div className="mt-2 flex items-center justify-between text-2xs text-text-muted">
         <span>{monthLabels?.join(' · ')}</span>
-        <span className="flex items-center gap-1">
-          Moins
+        <span className="flex items-center gap-1" aria-hidden="true">
+          −
           {LEVELS.map((alpha) => (
             <span
               key={alpha}
@@ -75,7 +75,7 @@ export function HeatmapCalendar({ cells, max, weekdayLabels, monthLabels }: Heat
               style={{ backgroundColor: `color-mix(in srgb, var(--acc) ${Math.round(alpha * 100)}%, var(--gc))` }}
             />
           ))}
-          Plus
+          +
         </span>
       </div>
     </div>

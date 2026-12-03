@@ -114,8 +114,8 @@ export default function ComparisonResultScreen({ record, userAnswer }: Props) {
             <div className="space-y-2">
               {lastVerification.fragilePortions.map((portion, i) => (
                 <div key={i} className="flex items-center justify-between text-sm">
-                  <span className="text-text-secondary">
-                    Positions {portion.start + 1}-{portion.end}
+                  <span className="text-text-secondary tabular-nums">
+                    #{portion.start + 1}–{portion.end}
                   </span>
                   <span className="font-semibold" style={{ color: scoreColor }}>
                     {Math.round(portion.accuracy * 100)}%

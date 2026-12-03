@@ -554,6 +554,7 @@ export function reassignMockOwner(fromUserId: string, toUserId: string): number 
   };
 
   reown('memorization_records', 'userId');
+  reown('memorization_record_aliases', 'userId');
   reown('review_logs', 'userId');
   reown('streaks', 'userId');
   reown('learner_profiles', 'accountId');

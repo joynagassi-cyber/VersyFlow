@@ -21,7 +21,7 @@ import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Menu01Icon } from '@/components/ui/solar-icons';
 import { BottomTabs } from '@/components/navigation/BottomTabs';
 import { HamburgerMenu } from '@/components/navigation/HamburgerMenu';
-import { Logo } from '@/components/brand/Logo';
+import { AppIcon } from '@/components/brand/AppIcon';
 import { useUiStore } from '@/store/ui-store';
 import { DemoModeBadge } from '@/components/dev/DemoModeBadge';
 import { SkipLink } from '@/components/layout/SkipLink';
@@ -56,8 +56,8 @@ export function MobileShell() {
               />
             </button>
             <div className="flex items-center gap-2">
-              <span className="brand-tile">
-                <Logo size={24} />
+              <span className="brand-tile" aria-hidden="true">
+                <AppIcon size={24} rounded alt="" />
               </span>
               <span className="text-primary text-base font-extrabold">
                 VersyFlow

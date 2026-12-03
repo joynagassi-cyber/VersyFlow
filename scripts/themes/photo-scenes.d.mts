@@ -1,21 +1,21 @@
-/** Types du module JS partagé `photo-scenes.mjs` (script + tests). */
-export type PhotoSceneFormat = 'landscape' | 'portrait';
-
 export interface PhotoScene {
   id: string;
   name: string;
-  category: 'photos-nature' | 'photos-vie';
+  nameEn: string;
+  category: 'photos-nature' | 'chemins';
   color: string;
+  sourcePhoto: string;
   motif: string;
   scene: string;
 }
 
-export declare const PHOTO_SCENES: PhotoScene[];
-
-export declare const PHOTO_SIZES: {
+export const PHOTO_SCENES: PhotoScene[];
+export const PHOTO_SIZES: {
   landscape: { width: number; height: number };
   portrait: { width: number; height: number };
-  thumb: { width: number };
+  thumb: { width: number; height: number | null };
 };
-
-export declare function buildPrompt(scene: PhotoScene, format: PhotoSceneFormat): string;
+export function buildPrompt(
+  scene: PhotoScene,
+  format: 'landscape' | 'portrait',
+): string;

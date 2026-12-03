@@ -246,20 +246,25 @@ const record = (id, section, label, verdict, detail, proof) =>
   );
 }
 
-/* §2.5 — alpha Tailwind ------------------------------------------------------ */
+/* §2.5 — alpha Tailwind & surfaces AA sur image ----------------------------- */
 {
   const alphaHelper = /const alpha = \(token\) => `color-mix\(in srgb/.test(tailwind);
   const wrapped = countMatches(tailwind, /alpha\('var\(--/g);
-  const glass = /\.surface-glass\s*\{[\s\S]{0,300}bg-card\/40[\s\S]{0,200}blur-2xl/.test(globals);
-  const glassConsumed = countMatches(themePicker, /surface-glass/g);
-  const veilAsImage = /\.surface-glass[\s\S]{0,500}background-image:\s*linear-gradient\(\s*color-mix\(in srgb, var\(--tint\) 22%/.test(globals);
+  // Current WCAG AA contract (see tests/design/contrast-surfaces.test.ts):
+  // 40% glass failed 4.5:1 on extreme photos, so surfaces use var(--gc) with
+  // --glass-alpha-min >= 0.80 and reduced-transparency / high-contrast fallbacks.
+  const floorMatch = globals.match(/--glass-alpha-min:\s*([\d.]+)/);
+  const glassFloor = floorMatch ? Number(floorMatch[1]) : 0;
+  const gcSurfaces =
+    /\.surface-glass\s*\{[\s\S]{0,220}background:\s*var\(--gc\)/.test(globals) &&
+    /html\[data-bg='image'\]\s*:is\(\.card-glass,\s*\.surface-glass,\s*\.bible-card\)\s*\{\s*background:\s*var\(--gc\)/.test(globals);
   record(
     'C06',
     '§2.5',
-    'Alpha dérivable sur les variables ; recette de verre 40 % + 40 px + voile',
-    alphaHelper && wrapped >= 10 && glass && glassConsumed > 0 && veilAsImage ? 'PASS' : 'PARTIAL',
-    `helper: ${alphaHelper} · ${wrapped} jetons dérivables · .surface-glass: ${glass} · consommée ${glassConsumed}× · voile en background-image: ${veilAsImage}`,
-    'grep -o "surface-glass{[^}]*}" www/assets/*.css (après build)',
+    'Alpha dérivable sur les variables ; surfaces var(--gc) à plancher AA >= 0.80',
+    alphaHelper && wrapped >= 10 && glassFloor >= 0.8 && gcSurfaces ? 'PASS' : 'PARTIAL',
+    `helper: ${alphaHelper} · ${wrapped} jetons dérivables · --glass-alpha-min: ${glassFloor} · surfaces var(--gc): ${gcSurfaces}`,
+    'npx vitest run tests/design/contrast-surfaces.test.ts',
   );
 }
 
@@ -359,14 +364,18 @@ const record = (id, section, label, verdict, detail, proof) =>
   // La mesure est plafonnée en pixels ET en caractères (68ch) : le test
   // reconnaît les deux formes.
   const tokens = /--reading-width: (720px|min\(720px,\s*68ch\))/.test(globals) && /--reading-wide: 1060px/.test(globals);
-  const shells = ['src/components/layout/FullScreenPage.tsx', 'src/components/onboarding/OnboardingShell.tsx'];
-  const shellHasColumn = shells.every((f) => exists(f) && /screen-column/.test(read(f)));
+  const directShells = ['src/components/layout/FullScreenPage.tsx', 'src/components/onboarding/OnboardingShell.tsx'];
+  const compositeShells = ['src/components/family/FamilyKit.tsx'];
+  const shells = [...directShells, ...compositeShells];
+  const shellHasColumn =
+    directShells.every((f) => exists(f) && /screen-column/.test(read(f))) &&
+    compositeShells.every((f) => exists(f) && /from '@\/components\/layout\/FullScreenPage'/.test(read(f)));
   // Un écran est couvert s'il porte la classe, ou s'il passe par une coquille qui la porte.
-  // `app/__dev/**` est exclu : c'est un outil de développement (laboratoire
-  // responsive), pas un écran de contenu, et il n'existe pas dans le build de
-  // production. Un canevas de travail doit pouvoir occuper toute la largeur.
+  // `app/__dev/**` et les purs alias de redirection (`<Navigate ... replace />`) sont exclus.
   const screens = walk('app', /\.tsx$/).filter(
-    (f) => !/(_layout|\(tabs\)\/_layout|splash|__dev|\.test\.)/.test(f),
+    (f) =>
+      !/(_layout|\(tabs\)\/_layout|splash|__dev|\.test\.)/.test(f) &&
+      !/^\s*import\s+\{\s*Navigate\s*\}[\s\S]*return\s+<Navigate\b/.test(read(f)),
   );
   const covered = screens.filter((f) => {
     const src = read(f);
@@ -459,15 +468,18 @@ const record = (id, section, label, verdict, detail, proof) =>
 /* §4.6 — signatures / presets ------------------------------------------------ */
 {
   const presets = new Set(presetBlocks.map((b) => b.name)).size;
-  const gradients = countMatches(read('src/theme/tweakcn-presets.ts'), /className: 'grad-/g);
-  const themes = countMatches(read('src/theme/theme-catalog.ts'), /motif:/g);
+  const gradients = countMatches(read('src/theme/gradients.ts'), /className: 'grad-/g);
+  const themes =
+    countMatches(read('src/theme/grida-themes.generated.ts'), /motif:/g) +
+    countMatches(read('src/theme/sacred-themes.generated.ts'), /motif:/g) +
+    countMatches(read('src/theme/photo-themes.generated.ts'), /motif:/g);
   record(
     'C16',
     '§4.6',
-    'Registres de thèmes : presets, dégradés et thèmes image déclarés une seule fois',
-    presets >= 20 && gradients >= 10 && themes >= 100 ? 'PASS' : 'FAIL',
-    `${presets} presets · ${gradients} dégradés · ${themes} thèmes image`,
-    'grep -c "motif:" src/theme/theme-catalog.ts',
+    'Registres de thèmes : presets, dégradés (clair/sombre) et thèmes photo authentiques déclarés une seule fois',
+    presets >= 20 && gradients >= 24 && themes >= 24 ? 'PASS' : 'FAIL',
+    `${presets} presets · ${gradients} dégradés · ${themes} thèmes photo`,
+    'grep -c "motif:" src/theme/{sacred,photo}-themes.generated.ts',
   );
 }
 

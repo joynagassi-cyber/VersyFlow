@@ -143,6 +143,45 @@ describe('MemorizationSessionEngine', () => {
     expect(engine.getCurrentVerseIndex()).toBe(1);
   });
 
+  // PAS-ENG-003B: direct jumps are bounded and preserve rated status
+  it('goToVerse should jump within bounds and restore rated phase when returning', async () => {
+    await engine.startPassage(params);
+
+    expect(engine.goToVerse(-1)).toBe(false);
+    expect(engine.goToVerse(3)).toBe(false);
+    expect(engine.goToVerse(1)).toBe(true);
+    expect(engine.getCurrentVerseIndex()).toBe(1);
+    expect(engine.getPhase()).toBe('preview');
+
+    await engine.rateCurrentVerse(Rating.HARD);
+    expect(engine.isVerseRated(1)).toBe(true);
+
+    expect(engine.goToVerse(0)).toBe(true);
+    expect(engine.getPhase()).toBe('preview');
+    expect(engine.isVerseRated(0)).toBe(false);
+
+    expect(engine.goToVerse(1)).toBe(true);
+    expect(engine.getPhase()).toBe('rated');
+    expect(engine.isVerseRated()).toBe(true);
+    expect(engine.getProgress()).toBeCloseTo(1 / 3, 4);
+  });
+
+  // PAS-ENG-003C: mounted-rated indices can be restored without touching FSRS records
+  it('restoreRatedVerseIndices restores local rated state, progress and phase', async () => {
+    await engine.startPassage(params);
+
+    engine.restoreRatedVerseIndices([0, 1, 99, -1, 1]);
+
+    expect(engine.getRatedVerseIndices()).toEqual([0, 1]);
+    expect(engine.isVerseRated(0)).toBe(true);
+    expect(engine.isVerseRated(1)).toBe(true);
+    expect(engine.isVerseRated(2)).toBe(false);
+    expect(engine.getProgress()).toBeCloseTo(2 / 3, 4);
+    expect(engine.goToVerse(1)).toBe(true);
+    expect(engine.getPhase()).toBe('rated');
+    expect(engine.getRecords()).toEqual([]);
+  });
+
   // PAS-ENG-004: boundary guards prevent over-navigation
   it('nextVerse at end should return false', async () => {
     await engine.startPassage(params);
@@ -274,5 +313,54 @@ describe('MemorizationSessionEngine', () => {
     const translations = engine2.getRecords().map(r => r.translationId);
     expect(translations).toContain('lsg');
     expect(translations).toContain('nvs');
+  });
+
+  // PAS-ENG-012: captureVerseSnapshot / restoreVerseSnapshot prevents double-counting on failed save retry
+  it('restores prior verse state (new or existing) after a failed save so retrying does not double-count', async () => {
+    // 1. New verse: capture snapshot before rating -> restore -> re-rate stays at reviewCount = 1
+    const singleParams: PassageTargetParams = {
+      ...params,
+      verseStart: 16,
+      verseEnd: 16,
+    };
+    await engine.startPassage(singleParams);
+    const snapNew = engine.captureVerseSnapshot();
+    expect(snapNew?.priorRecord).toBeNull();
+    expect(snapNew?.wasRated).toBe(false);
+
+    const firstAttempt = await engine.rateCurrentVerse(Rating.GOOD, 1_765_000_000_000);
+    expect(firstAttempt?.reviewCount).toBe(1);
+    expect(engine.isComplete()).toBe(true);
+
+    // Simulate failed upsert: restore snapshot
+    engine.restoreVerseSnapshot(snapNew!);
+    expect(engine.getRecords()).toHaveLength(0);
+    expect(engine.isComplete()).toBe(false);
+    expect(engine.getProgress()).toBe(0);
+    expect(engine.getPhase()).toBe('preview');
+
+    // Retry rating -> reviewCount is still 1 (never 2)
+    const retried = await engine.rateCurrentVerse(Rating.GOOD, 1_765_000_000_000);
+    expect(retried?.reviewCount).toBe(1);
+    expect(retried?.fsrsState.repetitions).toBe(1);
+
+    // 2. Existing verse (reviewCount = 2): capture snapshot -> rate (3) -> restore -> retry stays at 3
+    const secondPass = await engine.rateCurrentVerse(Rating.GOOD, 1_765_100_000_000);
+    expect(secondPass?.reviewCount).toBe(2);
+
+    const snapExisting = engine.captureVerseSnapshot();
+    expect(snapExisting?.priorRecord?.reviewCount).toBe(2);
+    expect(snapExisting?.wasRated).toBe(true);
+
+    const failedThird = await engine.rateCurrentVerse(Rating.GOOD, 1_765_200_000_000);
+    expect(failedThird?.reviewCount).toBe(3);
+
+    engine.restoreVerseSnapshot(snapExisting!);
+    expect(engine.getRecords()[0]?.reviewCount).toBe(2);
+    expect(engine.isComplete()).toBe(true);
+
+    const retriedThird = await engine.rateCurrentVerse(Rating.GOOD, 1_765_200_000_000);
+    expect(retriedThird?.reviewCount).toBe(3);
+    expect(retriedThird?.fsrsState.repetitions).toBe(3);
   });
 });

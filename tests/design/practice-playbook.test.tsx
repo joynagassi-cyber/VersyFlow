@@ -1,10 +1,12 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(), getChapter: vi.fn(), reload: vi.fn(),
   queue: vi.fn(), review: vi.fn(), update: vi.fn(),
+  incrementStreak: vi.fn().mockResolvedValue(undefined),
+  notifyCompleted: vi.fn(),
   params: new URLSearchParams(), state: null as unknown,
 }));
 vi.mock('react-router-dom', () => ({
@@ -21,13 +23,20 @@ vi.mock('@/hooks/useActiveProfile', () => ({ useActiveProfile: () => ({ activePr
 vi.mock('@/services/fsrs-factory', () => ({ getFsrsEngine: () => ({ review: mocks.review }) }));
 vi.mock('@/services/review-queue-service', () => ({ ReviewQueueService: class { getPrioritizedQueue = mocks.queue; } }));
 vi.mock('@/services/memorization-service-factory', () => ({ getMemorizationService: () => ({ updateRecordAfterReview: mocks.update }) }));
+vi.mock('@/services/streak-service', () => ({ streakService: { incrementStreak: mocks.incrementStreak } }));
+vi.mock('@/services/notification-service', () => ({ notifyPracticeCompleted: mocks.notifyCompleted }));
 vi.mock('@/services/events-service', () => ({ eventBus: { emit: vi.fn() }, DomainEventTypes: {} }));
 import Start from '../../app/memorization/start';
 import Confirm from '../../app/memorization/confirm';
 import Review from '../../app/review/session';
 
 afterEach(cleanup);
-beforeEach(() => { vi.clearAllMocks(); mocks.params = new URLSearchParams(); mocks.state = null; });
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocks.incrementStreak.mockResolvedValue(undefined);
+  mocks.params = new URLSearchParams();
+  mocks.state = null;
+});
 
 describe('choix de méthode — passage complet et choix clavier', () => {
   it('ne permet pas de démarrer avec seulement une partie du passage', async () => {
@@ -85,9 +94,66 @@ describe('séance de révision — erreurs récupérables', () => {
     fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
     await screen.findByRole('alert');
     expect(screen.queryByText('practice.reviewInDays')).toBeNull();
+    expect(mocks.incrementStreak).not.toHaveBeenCalled();
+    expect(mocks.notifyCompleted).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
     expect(await screen.findByText('practice.reviewInDays')).toBeTruthy();
     expect(mocks.update).toHaveBeenCalledTimes(2);
+    const first = mocks.update.mock.calls[0];
+    const retry = mocks.update.mock.calls[1];
+    expect(first[11]).toBe(retry[11]);
+    expect(first[12]).toEqual(retry[12]);
+    expect(first[12]).toEqual({
+      sessionId: expect.any(String),
+      startedAt: expect.any(Number),
+      answerReveal: 'manual',
+    });
+    expect(mocks.incrementStreak).toHaveBeenCalledTimes(1);
+    expect(mocks.notifyCompleted).toHaveBeenCalledTimes(1);
+  });
+  it('distingue la révélation automatique dans les données transmises', async () => {
+    mocks.queue.mockResolvedValue([{ id: 'v_auto', bibleVerseReference: 'Jean 3:16', bibleVerseText: 'Texte', fsrsState: {}, nextReviewAt: null }]);
+    mocks.review.mockResolvedValue({ state: {}, due: new Date(), scheduledDays: 4 });
+    mocks.update.mockResolvedValue(true);
+    vi.useFakeTimers();
+    try {
+      await act(async () => { render(<Review />); });
+      expect(screen.getByRole('button', { name: 'session.tapToReveal' })).toBeTruthy();
+      await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
+      fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
+      await act(async () => { await Promise.resolve(); });
+      expect(mocks.update).toHaveBeenCalledTimes(1);
+      expect(mocks.update.mock.calls[0][12]).toMatchObject({ answerReveal: 'automatic' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it('traite updateRecordAfterReview retournant false (fiche introuvable) comme un échec sans streak ni notification et permet de recharger la file', async () => {
+    mocks.queue
+      .mockResolvedValueOnce([{ id: 'v_stale', bibleVerseReference: 'Jean 3:16', bibleVerseText: 'Texte obsolète', fsrsState: {}, nextReviewAt: null }])
+      .mockResolvedValueOnce([{ id: 'v_fresh', bibleVerseReference: 'Psaume 23:1', bibleVerseText: 'L’Éternel est mon berger', fsrsState: {}, nextReviewAt: null }]);
+    mocks.review.mockResolvedValue({ state: {}, due: new Date(), scheduledDays: 5 });
+    mocks.update.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+
+    render(<Review />);
+    fireEvent.click(await screen.findByRole('button', { name: 'session.tapToReveal' }));
+    fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('practice.ratingSaveError');
+    expect(screen.queryByText('practice.reviewInDays')).toBeNull();
+    expect(mocks.incrementStreak).not.toHaveBeenCalled();
+    expect(mocks.notifyCompleted).not.toHaveBeenCalled();
+
+    // Reprise explicite : recharge la file à jour, puis valide la nouvelle fiche
+    fireEvent.click(screen.getByRole('button', { name: 'common.retry' }));
+    await screen.findByText('Psaume 23:1');
+    fireEvent.click(await screen.findByRole('button', { name: 'session.tapToReveal' }));
+    fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
+
+    expect(await screen.findByText('practice.reviewInDays')).toBeTruthy();
+    expect(mocks.incrementStreak).toHaveBeenCalledTimes(1);
+    expect(mocks.notifyCompleted).toHaveBeenCalledTimes(1);
   });
 });

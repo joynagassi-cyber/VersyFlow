@@ -1,21 +1,21 @@
-/** Types du module JS partagé `sacred-scenes.mjs` (script + tests). */
-export type SacredSceneFormat = 'landscape' | 'portrait';
-
 export interface SacredScene {
   id: string;
   name: string;
-  category: 'foi-victoire' | 'architecture-sacree';
+  nameEn: string;
+  category: 'architecture-sacree' | 'lumieres';
   color: string;
+  sourcePhoto: string;
   motif: string;
   scene: string;
 }
 
-export declare const SACRED_SCENES: SacredScene[];
-
-export declare const SACRED_SIZES: {
+export const SACRED_SCENES: SacredScene[];
+export const SACRED_SIZES: {
   landscape: { width: number; height: number };
   portrait: { width: number; height: number };
-  thumb: { width: number };
+  thumb: { width: number; height: number };
 };
-
-export declare function buildSacredPrompt(scene: SacredScene, format: SacredSceneFormat): string;
+export function buildSacredPrompt(
+  scene: SacredScene,
+  format: 'landscape' | 'portrait',
+): string;

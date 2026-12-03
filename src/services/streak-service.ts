@@ -131,3 +131,24 @@ export class StreakService {
     });
   }
 }
+
+export const streakService = {
+  async incrementStreak(profileId: string = 'default'): Promise<boolean> {
+    try {
+      const [{ getMemorizationService }, { getStreakRepository, getSyncUserIdProvider }] =
+        await Promise.all([
+          import('./memorization-service-factory'),
+          import('@/infrastructure/repository/mode-repositories'),
+        ]);
+      const svc = new StreakService(
+        getMemorizationService(profileId),
+        profileId,
+        getStreakRepository(),
+        () => Promise.resolve(getSyncUserIdProvider().resolveUserId()),
+      );
+      return await svc.incrementStreak();
+    } catch {
+      return false;
+    }
+  },
+};

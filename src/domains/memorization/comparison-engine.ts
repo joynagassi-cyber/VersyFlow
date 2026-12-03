@@ -37,6 +37,27 @@ export interface WrittenRecallResult {
   }>;
 }
 
+export interface WordOccurrenceOutcome {
+  /** 0-based index in the whitespace-delimited surface tokens of the verse */
+  wordIndex: number;
+  /** Original surface token (including attached punctuation if any) */
+  surfaceWord: string;
+  /** Normalized lexical key for occurrence grouping */
+  normalizedWord: string;
+  /** 1-based occurrence number of this normalized word within the verse */
+  occurrenceIndex: number;
+  /** Total number of times this normalized word appears in the verse */
+  totalOccurrences: number;
+  /** Whether this specific occurrence was matched in sequence */
+  matched: boolean;
+}
+
+export interface WordOccurrenceDiagnostic {
+  outcomes: WordOccurrenceOutcome[];
+  accuracy: number;
+  repeatedOccurrenceMisses: number;
+}
+
 /**
  * Comparison Engine — Compare user answer against expected verse
  * Returns structured diagnostic for UI, FSRS adjustment, and user feedback
@@ -45,6 +66,17 @@ export interface WrittenRecallResult {
 
 import type { VerificationResult } from './entities';
 export type { VerificationResult } from './entities';
+
+function stripAccidentalLeadingVerseNumber(userInput: string, expectedVerse: string): string {
+  const trimmedInput = (userInput ?? '').trim();
+  const trimmedExpected = (expectedVerse ?? '').trim();
+  // Only strip a leading numeric verse marker (e.g. "16 Car Dieu...") when
+  // the expected verse itself does NOT start with that number.
+  if (/^\d{1,3}[\s.:)\]-]+\S/.test(trimmedInput) && !/^\d/.test(trimmedExpected)) {
+    return trimmedInput.replace(/^\d{1,3}[\s.:)\]-]+/, '');
+  }
+  return userInput ?? '';
+}
 
 /**
  * ComparisonEngine — Pure domain logic for text comparison
@@ -56,8 +88,9 @@ export class ComparisonEngine {
    * Returns a structured verification result with word-level analysis
    */
   compare(userInput: string, expectedVerse: string): VerificationResult {
+    const cleanedInput = stripAccidentalLeadingVerseNumber(userInput, expectedVerse);
     const normalizedExpected = this.normalize(expectedVerse);
-    const normalizedInput = this.normalize(userInput);
+    const normalizedInput = this.normalize(cleanedInput);
 
     const expectedWords = this.tokenize(normalizedExpected);
     const providedWords = this.tokenize(normalizedInput);
@@ -84,23 +117,20 @@ export class ComparisonEngine {
       characterDiffs: [], // Future: character-level diff
       strongPortions,
       fragilePortions,
+      userInput,
     };
   }
 
   /**
    * Compare a verse written from memory against the expected verse text.
    *
-   * P0.1 WRITING RECALL: deterministic LCS word diff. The expected verse
-   * is rendered as word chips: correct (green), wrong (red, with the
-   * substituted word), missing (highlighted). Extra words are listed
-   * after the verse. No second cognitive score is derived — the caller
-   * should not layer a memorization assessment on top of this result.
-   *
+   * P0.1 WRITING RECALL: deterministic LCS word diff.
    * Pure and synchronous. Public for unit testing.
    */
   compareWrittenRecall(written: string, expected: string): WrittenRecallResult {
+    const cleanedWritten = stripAccidentalLeadingVerseNumber(written, expected);
     const expectedWords = this.tokenize(this.normalize(expected));
-    const writtenWords = this.tokenize(this.normalize(written));
+    const writtenWords = this.tokenize(this.normalize(cleanedWritten));
 
     const lcs = this.lcsLength(expectedWords, writtenWords);
     const wordDiffs: WrittenRecallResult['wordDiffs'] = [];
@@ -287,11 +317,17 @@ export class ComparisonEngine {
    * typographic variants are part of the class.
    */
   normalize(text: string): string {
-    return text.toLowerCase().trim()
-      .replace(/['‘’]/g, ' ')  // Apostrophes (ASCII + typographic) → space
-      .replace(/[.,;:!?"«»“”]/g, '')  // Remove remaining punctuation
-      .replace(/\s+/g, ' ')        // Normalize multiple spaces to single space
-      .trim();                      // Drop the leading space left by «/’ at start
+    if (!text) return '';
+    return text
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/œ/g, 'oe')
+      .replace(/æ/g, 'ae')
+      .replace(/['‘’ʼ`]/g, ' ') // Apostrophes (ASCII + typographic + modifier) → space
+      .replace(/[—–―−]/g, ' ') // Em/en dashes → space so compound clauses separate cleanly
+      .replace(/[.,;:!?"«»“”‹›()[\]{}]/g, '') // Remove remaining punctuation
+      .replace(/[\s\u00A0\u202F]+/g, ' ') // Normalize standard + non-breaking whitespace
+      .trim();
   }
 
   /**
@@ -299,17 +335,18 @@ export class ComparisonEngine {
    * Public for unit testing.
    */
   tokenize(text: string): string[] {
+    if (!text) return [];
     return text.split(' ').filter(w => w.length > 0);
   }
 
   /**
-   * Align expected vs provided words using position-based matching
-   * - "correct": expected[i] === provided[i] (case-insensitive match)
-   * - "missing": expected word not found at expected position, and not in provided
-   * - "substituted": expected[i] !== provided[i] but word exists elsewhere in provided
-   * - "extra": provided word not found in expected at all
-   * - "transpositions": adjacent words swapped
-   * Public for unit testing.
+   * Align expected vs provided words with deterministic occurrence multiplicity:
+   * - Exact positional matches consume 1 occurrence first.
+   * - Remaining occurrences in `provided` distinguish displaced words (`substituted`)
+   *   from genuinely omitted occurrences (`missing`), even when a word repeats
+   *   multiple times in the same verse (e.g. Jean 1:1, Ésaïe 6:3).
+   * - Repeated identical adjacent words (`"saint saint"`) are never misflagged
+   *   as transpositions.
    */
   alignWords(expected: string[], provided: string[]): WordAlignment {
     const alignment: WordAlignment = {
@@ -322,51 +359,174 @@ export class ComparisonEngine {
 
     const expectedLower = expected.map(w => w.toLowerCase());
     const providedLower = provided.map(w => w.toLowerCase());
-    const providedSet = new Set(providedLower);
-    const expectedSet = new Set(expectedLower);
 
-    // Detect transpositions (adjacent swapped words)
+    // Detect true adjacent transpositions (requires distinct swapped tokens)
     for (let i = 0; i < Math.min(expectedLower.length, providedLower.length) - 1; i++) {
       if (
+        expectedLower[i] !== expectedLower[i + 1] &&
         expectedLower[i] === providedLower[i + 1] &&
         expectedLower[i + 1] === providedLower[i]
       ) {
         alignment.transpositions.push({ first: i, second: i + 1 });
+        i++; // Advance past the swapped pair so overlapping 3-grams aren't double-counted
       }
     }
 
-    // Positional alignment
+    // Build remaining occurrence pool of non-positionally-matched provided words
+    const remainingProvided = new Map<string, number>();
+    for (let j = 0; j < providedLower.length; j++) {
+      const isDirectMatch = j < expectedLower.length && expectedLower[j] === providedLower[j];
+      if (!isDirectMatch) {
+        remainingProvided.set(providedLower[j], (remainingProvided.get(providedLower[j]) ?? 0) + 1);
+      }
+    }
+
+    // Positional alignment with per-occurrence consumption
     for (let i = 0; i < expectedLower.length; i++) {
       const expWord = expectedLower[i];
       const provWord = i < providedLower.length ? providedLower[i] : null;
 
       if (i < providedLower.length && expWord === provWord) {
-        // Direct positional match
         alignment.correct.push({ position: i, word: expected[i] });
-      } else if (!providedSet.has(expWord)) {
-        // Word not in provided at all → missing
-        alignment.missing.push({ position: i, word: expected[i] });
-      } else if (i < providedLower.length) {
-        // Word exists elsewhere in provided but not at this position → substitution
-        alignment.substituted.push({
-          position: i,
-          expected: expected[i],
-          got: provided[i] || '',
-        });
       } else {
-        // No corresponding position in provided
-        alignment.missing.push({ position: i, word: expected[i] });
+        const availableElsewhere = remainingProvided.get(expWord) ?? 0;
+        if (availableElsewhere > 0 && i < providedLower.length) {
+          remainingProvided.set(expWord, availableElsewhere - 1);
+          alignment.substituted.push({
+            position: i,
+            expected: expected[i],
+            got: provided[i] || '',
+          });
+        } else {
+          alignment.missing.push({ position: i, word: expected[i] });
+        }
       }
     }
 
-    // Extra words: in provided but not in expected
-    for (let i = 0; i < providedLower.length; i++) {
-      if (!expectedSet.has(providedLower[i])) {
-        alignment.extra.push({ position: i, word: provided[i] });
+    // Extra words: count occurrences in provided exceeding occurrences in expected
+    const remainingExpected = new Map<string, number>();
+    for (const w of expectedLower) {
+      remainingExpected.set(w, (remainingExpected.get(w) ?? 0) + 1);
+    }
+    // First consume direct positional matches from remainingExpected so any excess
+    // duplicate sits at the non-matching position
+    const directMatchedProvidedIndices = new Set<number>();
+    for (let j = 0; j < Math.min(expectedLower.length, providedLower.length); j++) {
+      if (expectedLower[j] === providedLower[j]) {
+        directMatchedProvidedIndices.add(j);
+        remainingExpected.set(providedLower[j], (remainingExpected.get(providedLower[j]) ?? 1) - 1);
+      }
+    }
+    for (let j = 0; j < providedLower.length; j++) {
+      if (directMatchedProvidedIndices.has(j)) continue;
+      const w = providedLower[j];
+      const rem = remainingExpected.get(w) ?? 0;
+      if (rem > 0) {
+        remainingExpected.set(w, rem - 1);
+      } else {
+        alignment.extra.push({ position: j, word: provided[j] });
       }
     }
 
     return alignment;
+  }
+
+  /**
+   * Evaluate every surface word token (0..N-1) of `expectedVerse` against `userInput`
+   * using LCS sequence alignment, preserving exact occurrence indices (`1..K`) when
+   * the same word appears multiple times in the verse.
+   *
+   * Used by `ModeWrite`, `recall-writing`, and `LocalMemorizationService` to update
+   * `wordPerformance` per exact `wordIndex` (powering `ModeMask`'s `forgottenFirst`).
+   */
+  evaluateWordOccurrences(expectedVerse: string, userInput: string): WordOccurrenceDiagnostic {
+    const surfaceTokens = (expectedVerse ?? '')
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length > 0);
+    if (surfaceTokens.length === 0) {
+      return { outcomes: [], accuracy: 1, repeatedOccurrenceMisses: 0 };
+    }
+
+    const cleanedInput = stripAccidentalLeadingVerseNumber(userInput, expectedVerse);
+    // Expand each surface token into its normalized sub-tokens (e.g. "l'homme" → ["l", "homme"])
+    // while tracking which surface token index owns each sub-token.
+    const flatExpected: string[] = [];
+    const ownerSurfaceIndices: number[] = [];
+    const surfaceLexicalKeys: string[] = [];
+
+    surfaceTokens.forEach((surface, surfaceIdx) => {
+      const subTokens = this.tokenize(this.normalize(surface));
+      const lexicalKey = subTokens.join("'") || surface.toLowerCase();
+      surfaceLexicalKeys.push(lexicalKey);
+      for (const sub of subTokens) {
+        flatExpected.push(sub);
+        ownerSurfaceIndices.push(surfaceIdx);
+      }
+    });
+
+    const flatWritten = this.tokenize(this.normalize(cleanedInput));
+    const steps = this.diffWords(flatExpected, flatWritten);
+    const subMatched = new Array<boolean>(flatExpected.length).fill(false);
+    for (const step of steps) {
+      if (step.kind === 'equal') {
+        subMatched[step.i] = true;
+      }
+    }
+
+    // A surface token is matched when all of its normalized sub-tokens matched
+    // (punctuation-only surface tokens with 0 sub-tokens default to matched).
+    const totalCounts = new Map<string, number>();
+    for (const key of surfaceLexicalKeys) {
+      totalCounts.set(key, (totalCounts.get(key) ?? 0) + 1);
+    }
+
+    const runningCounts = new Map<string, number>();
+    const outcomes: WordOccurrenceOutcome[] = [];
+    let matchedSurfaceCount = 0;
+    let lexicallyScorableCount = 0;
+    let repeatedOccurrenceMisses = 0;
+
+    for (let sIdx = 0; sIdx < surfaceTokens.length; sIdx++) {
+      const key = surfaceLexicalKeys[sIdx];
+      const occIdx = (runningCounts.get(key) ?? 0) + 1;
+      runningCounts.set(key, occIdx);
+      const totalOcc = totalCounts.get(key) ?? 1;
+
+      const ownedPositions: number[] = [];
+      for (let fIdx = 0; fIdx < ownerSurfaceIndices.length; fIdx++) {
+        if (ownerSurfaceIndices[fIdx] === sIdx) ownedPositions.push(fIdx);
+      }
+
+      const isPunctOnly = ownedPositions.length === 0;
+      const matched = isPunctOnly ? true : ownedPositions.every((p) => subMatched[p]);
+      if (!isPunctOnly) {
+        lexicallyScorableCount++;
+        if (matched) {
+          matchedSurfaceCount++;
+        } else if (totalOcc > 1) {
+          repeatedOccurrenceMisses++;
+        }
+      }
+
+      outcomes.push({
+        wordIndex: sIdx,
+        surfaceWord: surfaceTokens[sIdx],
+        normalizedWord: key,
+        occurrenceIndex: occIdx,
+        totalOccurrences: totalOcc,
+        matched,
+      });
+    }
+
+    const accuracy =
+      lexicallyScorableCount === 0 ? 1 : matchedSurfaceCount / lexicallyScorableCount;
+
+    return {
+      outcomes,
+      accuracy,
+      repeatedOccurrenceMisses,
+    };
   }
 
   /**

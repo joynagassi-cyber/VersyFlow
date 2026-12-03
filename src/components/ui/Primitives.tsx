@@ -32,6 +32,7 @@ import {
 import type { CSSProperties as ReactCSSProperties } from 'react';
 export type CSSProperties = ReactCSSProperties;
 import { useTheme, useAppTheme } from '@/theme/useTheme';
+import i18next from '@/i18n/i18next-init';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -569,7 +570,7 @@ export const ActivityIndicator = ({
         name="circles"
         color={resolvedColor as any}
         style={{ width: spinSize, height: spinSize } as React.CSSProperties}
-        aria-label="Loading"
+        aria-label={i18next.t('common.loading', { defaultValue: 'Loading' })}
       />
     </div>
   );

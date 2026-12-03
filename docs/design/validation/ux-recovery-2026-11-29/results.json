@@ -1,0 +1,55 @@
+{
+  "desktopNavigation": {
+    "railVisibleOnHome": true,
+    "mobileTabsVisibleDesktop": false,
+    "floatingPlusCount": 0
+  },
+  "bibleReader": {
+    "bibleRailVisibleDefault": true,
+    "verseCount": 115
+  },
+  "themesAndContrast": {
+    "lightAudit": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "sec": "",
+      "pinks": 0
+    },
+    "darkAudit": {
+      "bg": "rgb(10, 10, 10)",
+      "bgRgb": [
+        10,
+        10,
+        10
+      ],
+      "secColor": "color(srgb 0.905882 0.898039 0.894118)",
+      "secRgb": [
+        231,
+        229,
+        228
+      ]
+    },
+    "darkSecondaryContrast": 15.77
+  },
+  "mobileFlows": {
+    "mobileTabButtons": 6,
+    "navEditorLoaded": true,
+    "progressSvgCount": 13,
+    "profileTabsCount": 0,
+    "pageErrors": []
+  },
+  "locale_ms": {
+    "clean": true,
+    "overflow": false,
+    "errors": 0
+  },
+  "locale_tw": {
+    "clean": true,
+    "overflow": false,
+    "errors": 0
+  },
+  "locale_dz": {
+    "clean": true,
+    "overflow": false,
+    "errors": 0
+  }
+}

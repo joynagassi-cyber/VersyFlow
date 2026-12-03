@@ -25,6 +25,9 @@ import { execFileSync } from 'node:child_process';
 import { inflateSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { GRIDA_SCENES } from './themes/grida-scenes.mjs';
+import { SACRED_SCENES } from './themes/sacred-scenes.mjs';
+import { PHOTO_SCENES } from './themes/photo-scenes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES_DIR = join(root, 'public', 'themes');
@@ -34,17 +37,13 @@ const STRICT = process.argv.includes('--strict');
 /* ------------------------------------------------------------------ catalogue */
 
 function readCatalog() {
-  const src = readFileSync(join(root, 'src', 'theme', 'theme-catalog.ts'), 'utf8');
-  const out = [];
-  const categoryRe = /id:\s*'([a-z]+)',\s*\n\s*name:\s*'([^']*)',\s*\n\s*themes:\s*\[([\s\S]*?)\n\s{4}\],/g;
-  for (const cat of src.matchAll(categoryRe)) {
-    for (const t of cat[3].matchAll(
-      /\{ id: '([a-z0-9-]+)', name: '([^']*)', color: '(#[0-9a-fA-F]{6})'/g,
-    )) {
-      out.push({ category: cat[1], categoryLabel: cat[2], id: t[1], label: t[2], color: t[3] });
-    }
-  }
-  return out;
+  return [...GRIDA_SCENES, ...SACRED_SCENES, ...PHOTO_SCENES].map((scene) => ({
+    category: scene.category,
+    categoryLabel: scene.category,
+    id: scene.id,
+    label: scene.name,
+    color: scene.color,
+  }));
 }
 
 /* ---------------------------------------------------------------------- PNG */
@@ -134,11 +133,14 @@ export function pngMeanColor(buffer) {
 /* -------------------------------------------------------------------- sortie */
 
 const PROVENANCE = {
-  generator: 'scripts/generate-themes.mjs',
-  model: 'agnes-image-2.5-flash',
-  endpoint: 'https://apihub.agnes-ai.com/v1/images/generations',
-  promptStyle: 'nature photoréaliste, scène complète, lavis teinté dans la famille du thème',
-  licence: 'contenu généré pour VersyFlow — aucune image tierce, aucun visuel sous licence externe',
+  generator:
+    'scripts/themes/import-grida-themes.mjs + scripts/themes/import-sacred-themes.mjs + scripts/themes/import-photo-themes.mjs',
+  model: 'none (Grida Apache-2.0 studio assets + authentic optical photography)',
+  endpoint: 'https://github.com/gridaco/grida + https://unsplash.com/license',
+  promptStyle:
+    'collections studio officielles Grida (Apache-2.0) & photographies haute résolution authentiques — zéro IA cliché',
+  licence:
+    'Apache-2.0 (gridaco/grida) & Unsplash License — ressources studio et photographies authentiques libres de droits',
   formats: {
     portrait: '832×1248 (mobile, appliqué comme fond)',
     landscape: '1248×832 (bureau, sélection et bandeau)',
@@ -221,17 +223,7 @@ const expected = new Set(
   entries.flatMap((e) => [e.portrait.path.split('/').pop(), e.landscape.path.split('/').pop()]),
 );
 const strays = [];
-// Les catégories photo et sacrées sont décrites par leurs manifestes générés
-// (`photo-themes.generated.ts`, `sacred-themes.generated.ts`) et contrôlées par
-// leurs propres suites (`photo-themes.test.ts`, `sacred-themes.test.ts`).
-const MANAGED_WEBP_CATEGORIES = new Set([
-  'photos-nature',
-  'photos-vie',
-  'foi-victoire',
-  'architecture-sacree',
-]);
 for (const category of readdirSync(THEMES_DIR)) {
-  if (MANAGED_WEBP_CATEGORIES.has(category)) continue;
   const dir = join(THEMES_DIR, category);
   try {
     for (const file of readdirSync(dir)) {

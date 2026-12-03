@@ -8,7 +8,7 @@
  *  - 'premium'  : 28 Collectible expressive, engraved & atelier editions (#02–#20, #25–#33)
  */
 
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 
 export type AppIconTier = 'free' | 'seasonal' | 'premium';
 
@@ -381,18 +381,51 @@ export function getAppIconUrl(id: string | null | undefined): string {
 interface NativeAppIconBridge {
   change?: (options: { name: string; suppressNotification?: boolean; disable?: string[] }) => Promise<void>;
   reset?: (options?: { suppressNotification?: boolean; disable?: string[] }) => Promise<void>;
+  isSupported?: () => Promise<{ value: boolean }>;
+}
+
+const NativeAppIcon = registerPlugin<NativeAppIconBridge>('AppIcon');
+
+function buildWebManifestDataUrl(iconHref: string): string {
+  const origin =
+    typeof window !== 'undefined' &&
+    window.location?.origin &&
+    window.location.origin !== 'null'
+      ? window.location.origin
+      : '';
+  const absoluteIcon = origin && iconHref.startsWith('/') ? `${origin}${iconHref}` : iconHref;
+  const startUrl = origin ? `${origin}/` : '/';
+  const manifest = {
+    name: 'VersyFlow',
+    short_name: 'VersyFlow',
+    description: 'VersyFlow — Mémorisation de versets bibliques',
+    start_url: startUrl,
+    scope: startUrl,
+    display: 'standalone',
+    background_color: '#fbf9f9',
+    theme_color: '#f9f6f7',
+    icons: [
+      { src: absoluteIcon, sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: absoluteIcon, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+      { src: absoluteIcon, sizes: '1024x1024', type: 'image/png', purpose: 'any' },
+    ],
+  };
+  return `data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifest))}`;
 }
 
 /**
  * Applies the selected app icon across platforms:
- *  - Web / Desktop browser: updates `<link rel="icon">` & `<link rel="apple-touch-icon">` live.
- *  - Mobile (Capacitor iOS / Android): invokes native AppIcon plugin bridge when installed.
+ *  - Web / Desktop browser: updates `<link rel="icon">`, `<link rel="apple-touch-icon">`,
+ *    `<link rel="manifest">` (PWA / desktop install icon), and `html[data-app-icon]`.
+ *  - Mobile (Capacitor iOS / Android): invokes the native `AppIcon` Capacitor plugin
+ *    (`UIApplication.shared.setAlternateIconName` on iOS, `<activity-alias>` swap on Android).
  */
 export async function applyAppIcon(id: string | null | undefined): Promise<void> {
   const entry = findAppIcon(id);
   const href = getAppIconUrl(entry.id);
 
   if (typeof document !== 'undefined') {
+    document.documentElement.dataset.appIcon = entry.id;
     const selectors = ["link[rel='icon']", "link[rel='shortcut icon']", "link[rel='apple-touch-icon']"];
     const links = document.querySelectorAll<HTMLLinkElement>(selectors.join(', '));
     if (links.length === 0) {
@@ -407,14 +440,20 @@ export async function applyAppIcon(id: string | null | undefined): Promise<void>
         link.href = href;
       });
     }
+
+    const manifestLink = document.querySelector<HTMLLinkElement>("link[rel='manifest']");
+    if (manifestLink) {
+      manifestLink.href =
+        entry.id === DEFAULT_APP_ICON_ID ? '/manifest.webmanifest' : buildWebManifestDataUrl(href);
+    }
   }
 
   if (Capacitor.isNativePlatform()) {
     try {
-      const plugins = (
+      const globalBridge = (
         globalThis as unknown as { Capacitor?: { Plugins?: { AppIcon?: NativeAppIconBridge } } }
-      ).Capacitor?.Plugins;
-      const bridge = plugins?.AppIcon;
+      ).Capacitor?.Plugins?.AppIcon;
+      const bridge: NativeAppIconBridge | undefined = globalBridge ?? NativeAppIcon;
       if (!bridge) return;
 
       const platform = Capacitor.getPlatform();
@@ -426,10 +465,14 @@ export async function applyAppIcon(id: string | null | undefined): Promise<void>
         }
       } else if (platform === 'android') {
         const others = APP_ICONS.filter((item) => item.id !== entry.id).map((item) => item.androidAlias);
-        await bridge.change?.({ name: entry.androidAlias, disable: others });
+        if (entry.id === DEFAULT_APP_ICON_ID && bridge.reset) {
+          await bridge.reset({ disable: others });
+        } else {
+          await bridge.change?.({ name: entry.androidAlias, disable: others });
+        }
       }
     } catch {
-      /* Native plugin optional until native rebuild — web & UI state remain synced */
+      /* Native plugin unavailable or rejected on unsupported OS — web & UI state remain synced */
     }
   }
 }

@@ -303,7 +303,7 @@ describe('StatsCalculator', () => {
       expect(stats.longestStreak).toBe(3);
     });
 
-    it('calculates dueForReview', async () => {
+    it('calculates dueForReview including mastered verses once their due date arrives', async () => {
       const now = Date.now();
       const records = [
         makeRecord({
@@ -312,13 +312,17 @@ describe('StatsCalculator', () => {
         }),
         makeRecord({
           status: 'mastered',
-          nextReviewAt: now - 86400000, // mastered, should not count
+          nextReviewAt: now + 30 * 86400000, // mastered and scheduled in the future -> not due
+        }),
+        makeRecord({
+          status: 'mastered',
+          nextReviewAt: now - 86400000, // mastered and past due -> must re-enter due count
         }),
       ];
       vi.spyOn(mockService, 'getAllMemorized').mockResolvedValue(records);
 
       const stats = await calculator.getStats(0);
-      expect(stats.dueForReview).toBe(1);
+      expect(stats.dueForReview).toBe(2);
     });
 
     it('calculates avgSessionDurationMin', async () => {

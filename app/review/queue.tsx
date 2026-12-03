@@ -1,9 +1,10 @@
 /**
  * Review Queue Screen — list of verses due for review
- * Real data via ReviewQueueService; Tailwind + i18n + Lucide.
+ * Real data via ReviewQueueService + compassionate "Reprise douce" triage
+ * when a learner returns with an overdue backlog.
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -11,6 +12,7 @@ import {
   AlertCircleIcon as AlertCircle,
   CheckmarkCircle01Icon as CheckCircle,
   PlayIcon as Play,
+  SparklesIcon as Sparkles,
 } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
@@ -19,6 +21,8 @@ import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import { getFsrsEngine } from '@/services/fsrs-factory';
 import { ReviewQueueService } from '@/services/review-queue-service';
+import { buildGentleBacklogPlan, describeMemoryPhase } from '@/domains/fsrs';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 import { ReviewQueueSkeleton } from '@/components/ui/ScreenSkeletons';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -31,12 +35,13 @@ interface ReviewItem {
 export default function ReviewQueueScreen() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage || i18n.language;
+  const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
   const { activeProfile } = useActiveProfile();
   const profileId = activeProfile?.id ?? 'default';
 
   const [items, setItems] = useState<ReviewItem[]>([]);
   const [loading, setLoading] = useState(true);
-
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(async () => {
@@ -70,11 +75,26 @@ export default function ReviewQueueScreen() {
   const due = items.filter((i) => !i.isOverdue);
   const totalDue = items.length;
 
-  // Une seule règle de date pour toute l'app : le jour de CALENDRIER local,
-  // formaté par Intl dans la langue de l'utilisateur (45 locales), et non un
-  // ternaire français/anglais doublé d'un arrondi en tranches de 24 h.
+  const gentlePlan = useMemo(
+    () =>
+      buildGentleBacklogPlan(
+        items.map(({ record }) => ({
+          id: record.id,
+          reference:
+            record.bibleVerseReference ||
+            `${record.bookId} ${record.chapterNumber}:${record.verseNumber}`,
+          fsrsState: record.fsrsState,
+          nextReviewAt: record.nextReviewAt,
+          lastReviewedAt: record.lastReviewedAt,
+        })),
+        undefined,
+        lang,
+      ),
+    [items, lang],
+  );
+
   const formatDate = (timestamp: number | null) =>
-    timestamp ? relativeDayLabel(timestamp, i18n.resolvedLanguage || i18n.language) : '';
+    timestamp ? relativeDayLabel(timestamp, lang) : '';
 
   const renderSection = (title: string, list: ReviewItem[], icon: React.ReactNode) =>
     list.length === 0 ? null : (
@@ -91,6 +111,7 @@ export default function ReviewQueueScreen() {
             const ref =
               record.bibleVerseReference ||
               `${record.bookId} ${record.chapterNumber}:${record.verseNumber}`;
+            const phase = describeMemoryPhase(record.fsrsState, undefined, lang);
             return (
               <button
                 key={record.id}
@@ -99,19 +120,19 @@ export default function ReviewQueueScreen() {
                 }
                 className="touch-target w-full border-b border-border py-5 text-start"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="card-title">{ref}</span>
-                  <span
-                    className="text-sm text-text-secondary"
-                  >
+                  <span className="text-sm text-text-secondary">
                     {over ? t('editorial.earlierReviews') : t('editorial.plannedReviews')}
                   </span>
                 </div>
                 <p className="mt-1.5 line-clamp-2 text-sm text-text-secondary">
                   {record.bibleVerseText}
                 </p>
-                <div className="mt-2 text-xs text-text-muted">
-                  {formatDate(record.nextReviewAt)}
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-text-muted">
+                  <span>{formatDate(record.nextReviewAt)}</span>
+                  <span>·</span>
+                  <span>{phase.badge}</span>
                 </div>
               </button>
             );
@@ -157,10 +178,49 @@ export default function ReviewQueueScreen() {
   return (
     <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
       <p className="mb-6 max-w-prose text-base leading-relaxed text-text-secondary">{t('editorial.reviewIntro')}</p>
-      <Button className="mb-6 min-h-12 w-full whitespace-normal" onClick={() => navigate(`/review/session?recordId=${encodeURIComponent(items[0].record.id)}`)}>
-        <DuoIcon icon={Play} size={20} />
-        {t('review.startReview', 'Commencer la révision')} ({totalDue})
-      </Button>
+
+      {gentlePlan.needsGentleMode ? (
+        <section className="mb-6 space-y-3 rounded-2xl border border-border bg-surface p-4">
+          <div className="flex items-center gap-2">
+            <DuoIcon icon={Sparkles} size={20} className="text-primary" />
+            <span className="text-xs font-bold uppercase tracking-wide text-primary">
+              {copy.gentleQueueBadge}
+            </span>
+          </div>
+          <h2 className="font-serif text-xl text-text-primary">{gentlePlan.headline}</h2>
+          <p className="text-sm leading-relaxed text-text-secondary">{gentlePlan.reassurance}</p>
+          <Button
+            className="min-h-12 w-full whitespace-normal"
+            onClick={() =>
+              navigate(
+                `/review/session?gentle=1&limit=${gentlePlan.recommendedBatchSize}`,
+              )
+            }
+          >
+            <DuoIcon icon={Play} size={20} />
+            {gentlePlan.ctaLabel}
+          </Button>
+          <Button
+            variant="outline"
+            className="min-h-12 w-full whitespace-normal"
+            onClick={() =>
+              navigate(`/review/session?recordId=${encodeURIComponent(items[0].record.id)}`)
+            }
+          >
+            {copy.fullQueueSecondary(totalDue)}
+          </Button>
+        </section>
+      ) : (
+        <Button
+          className="mb-6 min-h-12 w-full whitespace-normal"
+          onClick={() =>
+            navigate(`/review/session?recordId=${encodeURIComponent(items[0].record.id)}`)
+          }
+        >
+          <DuoIcon icon={Play} size={20} />
+          {t('review.startReview', 'Commencer la révision')} ({totalDue})
+        </Button>
+      )}
 
       {renderSection(
         t('editorial.earlierReviews'),
@@ -172,7 +232,6 @@ export default function ReviewQueueScreen() {
         due,
         <DuoIcon icon={CheckCircle} size={20} className="text-primary" />,
       )}
-
     </FullScreenPage>
   );
 }

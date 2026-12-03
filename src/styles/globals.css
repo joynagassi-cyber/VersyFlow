@@ -243,13 +243,16 @@ ion-content::part(background) {
    * The column width (max-width) is the user-tunable `--reading-line-length`.
    */
   .verse-flow {
-    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', Georgia, serif);
-    font-size: var(--reading-font-size, 19px);
-    line-height: var(--reading-line-height, 1.75);
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', 'Noto Serif', Georgia, serif);
+    font-size: var(--reading-font-size, 1.1875rem);
+    line-height: var(--reading-line-height, 1.68);
     letter-spacing: var(--reading-letter-spacing, 0.01em);
-    text-align: justify;
-    hyphens: auto;
-    max-width: var(--reading-line-length, 42em);
+    font-variation-settings: 'opsz' var(--reading-font-opsz, 19);
+    font-synthesis: none;
+    text-align: start;
+    hyphens: none;
+    text-wrap: pretty;
+    max-width: var(--reading-line-length, 62ch);
     margin-inline: auto;
     /* Le numéral de chapitre flotte : sans contexte de formatage il
        déborderait sur l'en-tête du chapitre suivant. */
@@ -279,9 +282,9 @@ ion-content::part(background) {
   .manuscript-verse.is-selected {
     text-decoration-line: underline;
     text-decoration-style: dotted;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 1.5px;
     text-decoration-color: var(--acc-text, var(--color-primary));
-    text-underline-offset: 0.32em;
+    text-underline-offset: 0.34em;
   }
 
   /* A translucent full-glyph wash, cloned on each wrapped line.
@@ -366,8 +369,8 @@ ion-content::part(background) {
     color: var(--color-primary); margin-bottom: 14px;
   }
   .mem-label {
-    display: block; font-size: 12px; font-weight: 800;
-    letter-spacing: 0.14em; text-transform: uppercase;
+    display: block; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--color-text-muted); margin-bottom: 8px;
   }
   .mem-pill {
@@ -390,7 +393,7 @@ ion-content::part(background) {
   .mem-cta-success {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     width: 100%; padding: 14px 18px; border: none; border-radius: 999px;
-    background: var(--color-success); color: #fff;
+    background: var(--color-success); color: var(--on-status);
     font-size: 14px; font-weight: 800; cursor: pointer;
   }
 
@@ -409,7 +412,7 @@ ion-content::part(background) {
   .mem-block.done .mem-check {
     position: absolute; top: 8px; right: 10px;
     width: 18px; height: 18px; border-radius: 50%;
-    background: var(--color-success); color: #fff;
+    background: var(--color-success); color: var(--on-status);
     display: flex; align-items: center; justify-content: center;
   }
   .mem-block.current {
@@ -455,7 +458,7 @@ ion-content::part(background) {
   }
   .mem-success-celebration .ic {
     position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%;
-    background: var(--color-success); color: #fff;
+    background: var(--color-success); color: var(--on-status);
     display: flex; align-items: center; justify-content: center;
   }
   .mem-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
@@ -538,11 +541,11 @@ ion-content::part(background) {
   .mem-diff-col.written .verse { font-size: 13px; line-height: 22px; color: var(--color-text-primary); }
   .mem-diff-col.written .word-missing {
     background: color-mix(in srgb, var(--color-warning) 18%, transparent);
-    color: var(--color-warning); font-weight: 700; padding: 1px 3px; border-radius: calc(4px * var(--radius-scale, 1));
+    color: color-mix(in srgb, var(--color-warning) 52%, var(--ink-contrast, var(--tx))); font-weight: 700; padding: 1px 3px; border-radius: calc(4px * var(--radius-scale, 1));
   }
   .mem-diff-col.written .word-wrong {
     background: color-mix(in srgb, var(--color-error) 14%, transparent);
-    color: var(--color-error); font-weight: 700;
+    color: color-mix(in srgb, var(--color-error) 62%, var(--ink-contrast, var(--tx))); font-weight: 700;
     text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;
     padding: 1px 3px; border-radius: calc(4px * var(--radius-scale, 1));
   }
@@ -562,8 +565,8 @@ ion-content::part(background) {
   }
   .mem-reference-input::placeholder { color: var(--color-text-muted); font-weight: 500; letter-spacing: 0; }
   .mem-reference-input:focus { border-color: var(--color-primary); }
-  .mem-reference-input.is-correct { border-color: var(--color-success); color: var(--color-success); background: color-mix(in srgb, var(--color-success) 10%, transparent); }
-  .mem-reference-input.is-wrong { border-color: var(--color-error); color: var(--color-error); background: color-mix(in srgb, var(--color-error) 8%, transparent); }
+  .mem-reference-input.is-correct { border-color: var(--color-success); color: color-mix(in srgb, var(--color-success) 56%, var(--ink-contrast, var(--tx))); background: color-mix(in srgb, var(--color-success) 10%, transparent); }
+  .mem-reference-input.is-wrong { border-color: var(--color-error); color: color-mix(in srgb, var(--color-error) 62%, var(--ink-contrast, var(--tx))); background: color-mix(in srgb, var(--color-error) 8%, transparent); }
 
   /* Masquage — mots cliquables */
   .mem-mask-flow {
@@ -585,27 +588,27 @@ ion-content::part(background) {
   .mem-mask-word.is-tappable:hover { background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
   .mem-mask-word.is-masked {
     background: color-mix(in srgb, var(--color-primary) 10%, transparent);
-    color: var(--color-primary);
+    color: var(--acc-text);
     text-decoration: underline; text-decoration-thickness: 2px;
-    text-underline-offset: 4px; text-decoration-color: var(--color-primary);
+    text-underline-offset: 4px; text-decoration-color: var(--acc-text);
   }
-  .mem-mask-word.is-correct { background: color-mix(in srgb, var(--color-success) 14%, transparent); color: var(--color-success); }
-  .mem-mask-word.is-missing { background: color-mix(in srgb, var(--color-warning) 22%, transparent); color: var(--color-warning); font-weight: 700; }
+  .mem-mask-word.is-correct { background: color-mix(in srgb, var(--color-success) 14%, transparent); color: color-mix(in srgb, var(--color-success) 56%, var(--ink-contrast, var(--tx))); }
+  .mem-mask-word.is-missing { background: color-mix(in srgb, var(--color-warning) 22%, transparent); color: color-mix(in srgb, var(--color-warning) 52%, var(--ink-contrast, var(--tx))); font-weight: 700; }
   /* La case du mot masqué : un champ, pas un soulignement. Le texte du verset
      n'est jamais visible dessous — c'est tout l'exercice. La largeur suit
      `ch` du mot attendu : le squelette du texte reste stable au remplissage. */
   .mem-mask-input {
     display: inline-block; min-width: 3ch; padding: 2px 6px; margin: 0 2px;
-    font: inherit; text-align: center; color: var(--color-primary);
+    font: inherit; text-align: center; color: var(--acc-text);
     background: color-mix(in srgb, var(--color-primary) 8%, transparent);
-    border: none; border-bottom: 2px solid var(--color-primary);
+    border: none; border-bottom: 2px solid var(--acc-text);
     border-radius: calc(8px * var(--radius-scale, 1)) calc(8px * var(--radius-scale, 1)) calc(4px * var(--radius-scale, 1)) calc(4px * var(--radius-scale, 1)); outline: none;
     transition: background 120ms ease, border-color 120ms ease;
   }
   .mem-mask-input::placeholder { color: var(--color-text-muted); }
-  .mem-mask-input:focus { border-bottom-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 14%, transparent); }
-  .mem-mask-input.is-correct { color: var(--color-success); border-bottom-color: var(--color-success); background: color-mix(in srgb, var(--color-success) 12%, transparent); }
-  .mem-mask-input.is-wrong { color: var(--color-error); border-bottom-color: var(--color-error); background: color-mix(in srgb, var(--color-error) 10%, transparent); }
+  .mem-mask-input:focus { border-bottom-color: var(--acc-text); background: color-mix(in srgb, var(--color-primary) 14%, transparent); }
+  .mem-mask-input.is-correct { color: color-mix(in srgb, var(--color-success) 56%, var(--ink-contrast, var(--tx))); border-bottom-color: var(--color-success); background: color-mix(in srgb, var(--color-success) 12%, transparent); }
+  .mem-mask-input.is-wrong { color: color-mix(in srgb, var(--color-error) 62%, var(--ink-contrast, var(--tx))); border-bottom-color: var(--color-error); background: color-mix(in srgb, var(--color-error) 10%, transparent); }
   /* Deux boutons de niveau : cible de 32 px, jamais un picto de 14 px seul. */
   .mem-level-btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -642,7 +645,7 @@ ion-content::part(background) {
     outline: 2px solid var(--color-warning); outline-offset: 1px;
   }
   .mem-switcher-pill button .badge {
-    background: var(--color-warning); color: #fff; font-size: 12px; font-weight: 800;
+    background: var(--color-warning); color: var(--on-status); font-size: 12px; font-weight: 800;
     padding: 1px 5px; border-radius: calc(4px * var(--radius-scale, 1)); letter-spacing: 0.04em;
   }
 
@@ -1296,7 +1299,8 @@ html[data-bg='image'][data-contrast='high'] :is(.card-glass, .surface-glass, .bi
   --sh: color-mix(in srgb, var(--tx) 18%, transparent);
   --v1: color-mix(in srgb, var(--tint) 12%, color-mix(in srgb, var(--gc) 20%, transparent));
   --v2: color-mix(in srgb, var(--tint) 18%, color-mix(in srgb, var(--gc) 55%, transparent));
-  --acc-text: color-mix(in srgb, var(--acc) 50%, var(--tx));
+  --ink-contrast: color-mix(in srgb, var(--tx) 30%, var(--on-status));
+  --acc-text: color-mix(in srgb, var(--acc) 36%, var(--ink-contrast));
   /* Les actions pleines utilisent la paire primaire/encre du preset. */
   --premium-on: var(--color-on-primary);
 }
@@ -1313,11 +1317,30 @@ html[data-bg='image'][data-contrast='high'] :is(.card-glass, .surface-glass, .bi
   --sh: color-mix(in srgb, var(--bg) 35%, transparent);
   --v1: color-mix(in srgb, var(--tint) 30%, transparent);
   --v2: color-mix(in srgb, var(--tint) 50%, color-mix(in srgb, var(--bg) 78%, transparent));
-  --acc-text: color-mix(in srgb, var(--acc) 70%, var(--tx));
+  --ink-contrast: var(--tx);
+  --acc-text: color-mix(in srgb, var(--acc) 38%, var(--tx));
   /* Encre posée sur l'accent : on part du FOND sombre, pas d'un blanc qui
      rendrait le texte illisible sur un dégradé clair. */
   --premium-on: var(--color-on-primary);
 }
+/* Les presets nativement sombres (`darkOnly: true`) peignent un fond noir même
+   lorsque `data-theme='light'` : leur ancre de contraste reste `--tx` clair. */
+:root:is([data-preset='neon-pink-black'], [data-preset='dark-green']),
+.appearance-preview:is([data-preset='neon-pink-black'], [data-preset='dark-green']) {
+  --ink-contrast: var(--tx);
+}
+
+/* L'encre d'accent (`text-primary`) et les encres d'état (`text-error`,
+   `text-success`, `text-warning`, `text-info`) sont posées sur du papier ou
+   une surface teintée, jamais sur un aplat : elles passent par `--acc-text`
+   et un mélange calibré avec `--ink-contrast` afin de garantir >= 4,5:1 sur
+   les 39 presets (y compris parchemin/ocre clair), les accents fixes, les
+   dégradés et les thèmes image. */
+.text-primary { color: var(--acc-text); }
+.text-error { color: color-mix(in srgb, var(--color-error) 56%, var(--ink-contrast)); }
+.text-success { color: color-mix(in srgb, var(--color-success) 50%, var(--ink-contrast)); }
+.text-warning { color: color-mix(in srgb, var(--color-warning) 44%, var(--ink-contrast)); }
+.text-info { color: color-mix(in srgb, var(--color-info) 54%, var(--ink-contrast)); }
 html[data-bg='image']::before { filter: var(--bg-filter, none); }
 /* Le voile protège le BAS de l'écran (là où vivent les cartes) et laisse le
    HAUT respirer : c'est ce dégradé qui distingue une image « posée » d'une
@@ -1468,6 +1491,58 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
   --solar-secondary-opacity: 0;
   color: color-mix(in srgb, var(--tx) 82%, var(--mut));
 }
+/* Dans un aplat, une pastille inversée ou un contrôle d'état, l'icône hérite
+   de l'encre de contraste du contenant (`--on-accent`, `--on-status`, `--gc`,
+   `--acc-text`). `:where()` garde la spécificité à (0, 2, 0) pour ne jamais
+   concurrencer les règles de navigation (0, 4, 0) déclarées plus bas. */
+:where(
+  .bg-primary,
+  .bg-text-primary,
+  .bg-success,
+  .bg-error,
+  .bg-warning,
+  .bg-info,
+  .text-on-primary,
+  .text-on-status,
+  .text-background,
+  .text-primary,
+  .text-error,
+  .text-success,
+  .text-warning,
+  .text-info,
+  .mem-pill,
+  .mem-cta-success,
+  .mem-block.done .mem-check,
+  .mem-success-celebration .ic,
+  .mem-switcher-pill button.active,
+  .verse-action-btn,
+  .verse-bar-primary,
+  .hl-swatch.is-applied,
+  .journey-primary,
+  .home-primary,
+  .rail-brand-mark,
+  .profile-avatar-edit,
+  .appearance-example-button,
+  .appearance-apply,
+  .appearance-segment-button[aria-pressed='true'],
+  .appearance-tabs button[aria-pressed='true'],
+  .reading-preferences-options button[aria-pressed='true'],
+  .settings-toggle[aria-pressed='true']
+) :is(.solar.icon-ink, .solar.solar-accent) {
+  color: currentColor;
+}
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-on-primary) { color: var(--color-on-primary); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-on-status) { color: var(--on-status); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-background) { color: var(--color-background); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-primary) { color: var(--acc-text); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-text-primary) { color: var(--color-text-primary); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-text-secondary) { color: var(--color-text-secondary); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-text-muted) { color: var(--color-text-muted); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-error) { color: color-mix(in srgb, var(--color-error) 56%, var(--ink-contrast)); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-success) { color: color-mix(in srgb, var(--color-success) 50%, var(--ink-contrast)); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-warning) { color: color-mix(in srgb, var(--color-warning) 44%, var(--ink-contrast)); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-info) { color: color-mix(in srgb, var(--color-info) 54%, var(--ink-contrast)); }
+:is(.solar.icon-ink, .solar.solar-accent):where(.text-current) { color: currentColor; }
 /* L'encre reste plus sombre que `--mut` : aucune régression de contraste sur
    les icônes purement décoratives (barre d'état, en-têtes, dialogue). */
 
@@ -1769,11 +1844,14 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 @media (min-width: 560px) { .appearance-gradient-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .appearance-gradient-option { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0; background: transparent; border: 0; text-align: start; cursor: pointer; }
 .appearance-gradient-option:focus-visible .appearance-gradient { outline: 2px solid var(--acc); outline-offset: 2px; }
-.appearance-gradient { position: relative; display: grid; place-items: center; height: 68px; width: 100%; border-radius: calc(16px * var(--radius-scale, 1)); transition: transform 150ms ease; }
+.appearance-gradient { position: relative; display: grid; place-items: center; height: 86px; width: 100%; border-radius: calc(16px * var(--radius-scale, 1)); background-size: cover; background-position: center; overflow: hidden; transition: transform 150ms ease; }
+.appearance-gradient-dots { position: absolute; inset-block-end: 8px; inset-inline-start: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--gc) 72%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid color-mix(in srgb, var(--tx) 12%, transparent); }
+.appearance-gradient-dots i { display: block; width: 8px; height: 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.28); }
+.appearance-gradient-mode-pill { font-size: 12px; font-weight: 500; color: var(--mut); }
 .appearance-gradient-option:active .appearance-gradient { transform: scale(.98); }
 .appearance-gradient,.appearance-thumbnail { border: 1px solid var(--bd); }
 .appearance-gradient.is-active,.appearance-thumbnail.is-active { outline: 2px solid var(--acc); outline-offset: 2px; }
-.appearance-gradient-name { color: var(--tx); font-size: 13px; font-weight: 600; line-height: 1.3; text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appearance-gradient-name { color: var(--tx); font-size: 13px; font-weight: 600; line-height: 1.3; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .appearance-gradient-label { color: var(--tx); background: var(--gc); }
 .appearance-thumbnail { background: color-mix(in srgb,var(--tx) 6%,transparent); }
 .appearance-thumbnail-check { color: var(--tx); background: var(--gc); border-radius: 50%; padding: 2px; }
@@ -1811,8 +1889,8 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .appearance-image-picker { display: grid; gap: 12px; }
 .appearance-categories { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; }
 .appearance-categories button { white-space: nowrap; flex: none; }
-.appearance-image-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 10px; }
-.appearance-image-option { min-width: 0; text-align: start; color: var(--tx); }
+.appearance-image-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 10px; align-items: start; }
+.appearance-image-option { min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: start; color: var(--tx); }
 /* 3/2 = le ratio exact des visuels produits (1248x832, 832x1248 recadrés en
    paysage). En 4/3, `object-fit: cover` rognait 15 % de la hauteur : le sujet
    des portraits composés « haut » disparaissait de la vignette.
@@ -2068,8 +2146,14 @@ html[data-app-bg='gradient'] .icon-chip {
 .reminders-page .border-primary { border-color: var(--acc); }
 .reminders-page .bg-surface { background-color: var(--gc); }
 .reminders-page .bg-surface-tint { background-color: color-mix(in srgb,var(--tx) 9%,var(--gc)); }
-/* Le voile est propre aux fonds image, pas aux dégradés ou au fond uni. */
-.appearance-preview-window:not([data-preview-background='image'])::before { display: none; }
+/* Le voile photographique ne s'applique pas au fond uni ; pour un dégradé,
+   l'aperçu utilise le voile adaptatif `--gradient-wash` garantissant >= 5:1. */
+.appearance-preview-window[data-preview-background='none']::before { display: none; }
+.appearance-preview-window[data-preview-background='gradient']::before {
+  display: block;
+  background: color-mix(in srgb, var(--gc) var(--gradient-wash, 30%), transparent);
+  opacity: 1;
+}
 
 /* Un dégradé réellement peint sur chaque surface, avec un voile adapté au
    contraste de ses couleurs ; les textes restent au premier plan. */
@@ -2158,32 +2242,34 @@ html[data-app-bg='gradient'] {
   --acc-text: color-mix(in srgb,var(--color-primary) 25%,var(--tx));
 }
 @supports (background: color-mix(in srgb, white 50%, transparent)) {
-  html[data-app-bg='gradient'] :is(button.bg-primary, a.bg-primary, [role='button'].bg-primary, .home-primary, .brand-tile, .mobile-tabs [aria-current='page'] > .bg-primary, .desktop-rail [aria-current='page']) {
+  html[data-app-bg='gradient'] :is(button.bg-primary, a.bg-primary, [role='button'].bg-primary, .bg-primary, .home-primary, .mem-pill, .verse-bar-primary, .journey-primary, .brand-tile, .mobile-tabs [aria-current='page'] > .bg-primary, .desktop-rail [aria-current='page']) {
     background: var(--gradient-action);
+    background-color: var(--gc);
     color: var(--tx);
   }
-  html[data-app-bg='gradient'] :is(button.bg-primary, a.bg-primary, [role='button'].bg-primary, .home-primary) .solar { color: var(--tx); }
+  html[data-app-bg='gradient'] :is(button.bg-primary, a.bg-primary, [role='button'].bg-primary, .bg-primary, .home-primary, .mem-pill, .verse-bar-primary, .journey-primary) .solar { color: var(--tx); }
   html[data-app-bg='gradient'] .mobile-tabs [aria-current='page'] > .bg-primary\/12 { background: var(--glass-gradient); }
-  html[data-app-bg='gradient'] .app-main ion-fab-button::part(native) { background: var(--gradient-action); color: var(--tx); }
+  html[data-app-bg='gradient'] .app-main ion-fab-button::part(native) { background: var(--gradient-action); background-color: var(--gc); color: var(--tx); }
 }
 @supports (background: color-mix(in srgb, white 50%, transparent)) {
-  html[data-app-bg='gradient'] .desktop-rail button.bg-primary { background: var(--gradient-action); color: var(--tx); }
+  html[data-app-bg='gradient'] .desktop-rail button.bg-primary { background: var(--gradient-action); background-color: var(--gc); color: var(--tx); }
   html[data-app-bg='gradient'] .desktop-rail button.bg-primary .solar { color: var(--tx); }
-  html[data-app-bg='gradient'] .mobile-tabs [aria-current='page'] > .bg-primary { background: var(--gradient-action); }
+  html[data-app-bg='gradient'] .mobile-tabs [aria-current='page'] > .bg-primary { background: var(--gradient-action); background-color: var(--gc); }
   /* La pastille choisie est un contrôle actif de la barre de verset : elle
      suit elle aussi le dégradé, comme les boutons actifs d'Apparence. */
-  html[data-app-bg='gradient'] .verse-action-btn.is-primary { background: var(--gradient-action); color: var(--tx); }
+  html[data-app-bg='gradient'] .verse-action-btn.is-primary { background: var(--gradient-action); background-color: var(--gc); color: var(--tx); }
+  html[data-app-bg='gradient'] .verse-action-btn.is-primary .solar { color: var(--tx); }
 }
 /* Les libellés restent lisibles même si le premier arrêt est très clair ou
    très sombre ; leur teinte vient néanmoins du dégradé sélectionné. */
 html[data-app-bg='gradient'] .text-primary { color: var(--acc-text); }
+html[data-app-bg='gradient'] .text-on-primary { color: var(--tx); }
 @supports (background: color-mix(in srgb, white 50%, transparent)) {
   html[data-app-bg='gradient'] button[class*='bg-primary/'] { background-image: var(--glass-gradient); color: var(--tx); }
   html[data-app-bg='gradient'] .settings-premium .settings-toggle[aria-pressed='true'],
   html[data-app-bg='gradient'] .appearance-segment-button[aria-pressed='true'],
-  html[data-app-bg='gradient'] .appearance-tabs button[aria-pressed='true'],
   html[data-app-bg='gradient'] .appearance-apply,
-  html[data-app-bg='gradient'] .appearance-example-button { background: var(--gradient-action); color: var(--tx); }
+  html[data-app-bg='gradient'] .appearance-example-button { background: var(--gradient-action); background-color: var(--gc); color: var(--tx); }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -2208,10 +2294,74 @@ html[data-app-bg='gradient'] .text-primary { color: var(--acc-text); }
   --motion-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0.6, 0.3, 1);
   --ease-emphasized: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Dossier Premium v0.8 — Annexe A : 4 jetons de mouvement (repli WebView ancienne d'abord) */
+  --dur-tap: 221ms;
+  --dur-standard: 331ms;
+  --dur-panel: 346ms;
+  --dur-reveal: 480ms;
+  --dur-exit-factor: 0.65;
+  --ease-tap: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard-spring: cubic-bezier(0.2, 0, 0, 1);
+  --ease-panel: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Un seul anneau de focus, une seule cible tactile minimale. */
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --tap-min: 40px;
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-tap: linear(0, 0.026, 0.087, 0.167, 0.256, 0.345, 0.43, 0.509, 0.581, 0.644, 0.7, 0.748, 0.789, 0.825, 0.854, 0.879, 0.901, 0.918, 0.933, 0.945, 0.955, 0.963, 0.97, 0.975, 1);
+    --ease-standard-spring: linear(0, 0.025, 0.089, 0.178, 0.279, 0.383, 0.486, 0.582, 0.67, 0.746, 0.812, 0.867, 0.911, 0.947, 0.974, 0.994, 1.009, 1.018, 1.024, 1.027, 1.028, 1.027, 1.025, 1.023, 1);
+    --ease-panel: linear(0, 0.017, 0.06, 0.119, 0.19, 0.265, 0.341, 0.416, 0.488, 0.554, 0.615, 0.671, 0.72, 0.764, 0.802, 0.836, 0.865, 0.89, 0.91, 0.928, 0.943, 0.955, 0.965, 0.973, 1);
+  }
+}
+
+/* Règles typographiques fines D6 (§4.7) + pile explicite alias africains D2 (§4.3) */
+:where(h1, h2, h3) {
+  text-wrap: balance;
+  font-synthesis: none;
+}
+:where(p) {
+  text-wrap: pretty;
+}
+:where(.alias-input, [data-african-latin]) {
+  font-family: var(--reading-font-family, 'Source Serif 4'), 'Noto Serif', system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+/* D4 : virtualisation CSS des chapitres hors écran en lecture continue */
+.continuous-reader[data-continuous='true'] .reading-chapter {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* D8 : View Transitions plafonnées <= 400 ms, verset persistant entre modes */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-group(workspace-verse) {
+  animation-duration: var(--dur-panel, 346ms);
+  animation-timing-function: var(--ease-panel);
+}
+
+/* D10 : Niveaux de mouvement (Complet / Réduit / Aucun) */
+html[data-motion='reduced'] :where(*, *::before, *::after) {
+  animation-duration: 150ms !important;
+  transition-duration: 150ms !important;
+}
+html[data-motion='reduced'] .skeleton::after {
+  animation: none !important;
+}
+html[data-motion='none'] :where(*, *::before, *::after) {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 
 /* 1. Focus clavier — visible, contrasté, identique partout.
@@ -2252,6 +2402,14 @@ html { -webkit-tap-highlight-color: transparent; }
     animation: none;
     transition: none;
     scroll-behavior: auto;
+  }
+  .verse-bar,
+  .verse-action-btn,
+  .verse-action-icon,
+  .verse-action-swatch-dot,
+  .hl-swatch {
+    animation: none;
+    transition: none;
   }
   /* Un seul indicateur reste animé : le disque des boutons occupés, qui dit
      « l'action est en cours » et n'a pas d'équivalent statique. Le balayage du
@@ -2352,10 +2510,10 @@ html[data-platform='android'] { --tap-min: 48px; }
     background: linear-gradient(
       90deg,
       transparent,
-      color-mix(in srgb, var(--tx, var(--color-text-primary)) 7%, transparent),
+      color-mix(in srgb, var(--tx, var(--color-text-primary)) 8%, transparent),
       transparent
     );
-    animation: skeleton-sweep 1.4s var(--ease-standard) infinite;
+    animation: skeleton-sweep 1.6s var(--ease-standard) 0.7s infinite;
   }
 }
 @keyframes skeleton-sweep {
@@ -2774,12 +2932,12 @@ ion-tab-button::part(native):focus-visible {
 }
 
 /* Catalogue de dégradés : échantillon lisible, nom séparé et sélection explicite. */
-.appearance-gradient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
-.appearance-gradient-option { min-width: 0; display: grid; gap: 8px; text-align: center; color: var(--mut); }
+.appearance-gradient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; align-items: start; }
+.appearance-gradient-option { min-width: 0; display: grid; align-content: start; gap: 8px; text-align: center; color: var(--mut); }
 .appearance-gradient-swatch { position: relative; display: block; width: 100%; aspect-ratio: 1.65; border-radius: calc(16px * var(--radius-scale, 1)); box-shadow: inset 0 0 0 1px var(--bd); }
 .appearance-gradient-option:focus-visible { outline: 2px solid var(--tx); outline-offset: 4px; border-radius: calc(16px * var(--radius-scale, 1)); }
 .appearance-gradient-check { position: absolute; bottom: -6px; right: -6px; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: var(--tx); background: var(--gc); box-shadow: 0 2px 8px var(--sh); }
-.appearance-gradient-name { text-transform: capitalize; font-size: 12px; line-height: 1.3; color: var(--mut); }
+.appearance-gradient-name { text-transform: none; font-size: 12px; line-height: 1.3; color: var(--mut); }
 .appearance-gradient-option[aria-pressed='true'] .appearance-gradient-name { color: var(--tx); font-weight: 700; }
 @media (min-width: 600px) { .appearance-gradient-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .appearance-gradient-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -2905,60 +3063,107 @@ ion-tab-button::part(native):focus-visible {
 [data-hl='sky'] { --hl: var(--hl-sky); }
 [data-hl='violet'] { --hl: var(--hl-violet); }
 
+.hl-swatch[data-hl='accent'] { --on-hl: var(--on-accent); }
+.hl-swatch:is([data-hl='gold'], [data-hl='leaf'], [data-hl='sky'], [data-hl='violet']) { --on-hl: #14100f; }
+:root[data-theme='light'] .hl-swatch[data-hl='violet'] { --on-hl: #ffffff; }
+
 .hl-swatch {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: max(34px, var(--tap-min, 34px));
+  height: max(34px, var(--tap-min, 34px));
+  padding: 0;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--hl) 55%, var(--bd));
-  background: color-mix(in srgb, var(--hl) var(--hl-alpha), transparent);
+  border: 1.5px solid color-mix(in srgb, var(--hl) 62%, var(--bd));
+  background: color-mix(in srgb, var(--hl) var(--hl-alpha), var(--gc));
   color: var(--tx);
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  cursor: pointer;
+  transition:
+    transform var(--motion-fast, 140ms) var(--ease-standard, ease),
+    box-shadow var(--motion-fast, 140ms) var(--ease-standard, ease),
+    background-color var(--motion-fast, 140ms) var(--ease-standard, ease);
 }
-.hl-swatch:active { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .hl-swatch:hover {
+    transform: translateY(-1px) scale(1.05);
+    border-color: var(--hl);
+  }
+}
+.hl-swatch:active { transform: scale(0.93); }
 .hl-swatch.is-applied {
   background: var(--hl);
-  color: var(--gc);
-  box-shadow: 0 0 0 2px var(--gc), 0 0 0 3px var(--hl);
+  border-color: transparent;
+  color: var(--on-hl, var(--on-accent));
+  box-shadow: 0 0 0 2px var(--gc), 0 0 0 3.5px var(--hl);
+}
+html[data-app-bg='gradient'] .hl-swatch[data-hl='accent'].is-applied {
+  background: var(--gradient-action);
+  background-color: var(--gc);
+  color: var(--tx);
 }
 
-/* ── Barre d'actions du verset ─────────────────────────────────────────────
-   Deux rangées plutôt qu'une : un en-tête (référence + sortie) puis les
-   actions. Sur une seule ligne, la référence et sept boutons se disputaient
-   la largeur d'un téléphone, et la barre débordait en défilement horizontal.
-   Ici les boutons se partagent la rangée à parts égales (`flex: 1 1 0`), donc
-   la barre ne peut pas dépasser, quelle que soit la largeur. */
+/* ── Barre d'actions éditoriale du lecteur biblique ────────────────────────
+   Architecture en deux strates équilibrées :
+     1. En-tête éditorial : repère coloré + référence serif + compteur +
+        capsule principale « Mémoriser » + bouton de fermeture.
+     2. Rangée symétrique des 6 outils de lecture (`flex: 1 1 0` sur écran
+        large, grille 3×2 sans case orpheline sous 460 px). */
+@keyframes verse-bar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 .verse-bar {
   position: sticky;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 30;
-  margin: 18px auto 0;
+  margin: 20px auto 0;
   width: 100%;
-  max-width: 560px;
-  padding: 6px 8px 8px;
-  border: 1px solid var(--bd);
-  border-radius: calc(20px * var(--radius-scale, 1));
+  max-width: 568px;
+  padding: 10px 10px 8px;
+  border: 1px solid color-mix(in srgb, var(--tx) 12%, var(--bd));
+  border-radius: calc(22px * var(--radius-scale, 1));
   background: var(--gc);
   color: var(--tx);
-  box-shadow: 0 14px 38px var(--sh);
+  box-shadow:
+    0 18px 44px -10px color-mix(in srgb, var(--tx) 20%, transparent),
+    0 2px 10px -2px color-mix(in srgb, var(--tx) 10%, transparent);
+  animation: verse-bar-enter var(--dur-tap, 220ms) var(--ease-emphasized, cubic-bezier(0.22, 0.61, 0.36, 1)) both;
 }
 .verse-bar-head {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 2px 4px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 2px 4px 10px;
   min-width: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--tx) 9%, var(--bd));
 }
 .verse-bar-reference {
   display: flex;
-  align-items: baseline;
-  gap: 7px;
-  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 92px;
   min-width: 0;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mut);
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia, serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--tx);
+}
+.verse-bar-indicator {
+  flex: none;
+  width: 4px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--hl, var(--acc));
 }
 .verse-bar-reference-text {
   overflow: hidden;
@@ -2968,64 +3173,193 @@ ion-tab-button::part(native):focus-visible {
 }
 .verse-bar-count {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--acc) 11%, var(--bg));
+  font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter, sans-serif);
+  font-size: 12px;
   font-weight: 600;
   color: var(--acc-text);
   font-variant-numeric: tabular-nums;
 }
-.verse-bar-row { display: flex; align-items: center; gap: 2px; }
+.verse-bar-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+.verse-bar-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding-top: 6px;
+}
 .verse-action-btn {
   flex: 1 1 0;
   min-width: 0;
-  display: grid;
-  place-items: center;
-  height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 54px;
+  padding: 6px 4px;
   border: 0;
-  border-radius: calc(12px * var(--radius-scale, 1));
+  border-radius: calc(14px * var(--radius-scale, 1));
   background: transparent;
   color: var(--tx);
-  transition: background-color 150ms ease, color 150ms ease;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast, 140ms) var(--ease-standard, ease),
+    color var(--motion-fast, 140ms) var(--ease-standard, ease),
+    box-shadow var(--motion-fast, 140ms) var(--ease-standard, ease),
+    transform var(--motion-instant, 90ms) var(--ease-standard, ease);
 }
-.verse-action-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
-.verse-action-btn:active { background: color-mix(in srgb, var(--tx) 8%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .verse-action-btn:not(.is-primary):not(.is-active):hover {
+    background: color-mix(in srgb, var(--tx) 6%, transparent);
+  }
+  .verse-action-btn.is-primary:hover {
+    filter: brightness(1.05);
+  }
+}
+.verse-action-btn:focus-visible { outline: 2px solid var(--acc-text); outline-offset: -2px; }
+.verse-action-btn:active { transform: scale(0.97); }
+.verse-action-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  transition: background-color var(--motion-fast, 140ms) var(--ease-standard, ease);
+}
+.verse-action-swatch-dot {
+  position: absolute;
+  inset-inline-end: -1px;
+  inset-block-end: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hl, var(--acc));
+  box-shadow: 0 0 0 1.5px var(--gc);
+}
+.verse-action-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  max-width: 100%;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .verse-action-btn.is-active {
-  background: color-mix(in srgb, var(--acc) 13%, transparent);
+  background: color-mix(in srgb, var(--acc) 11%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 26%, transparent);
   color: var(--acc-text);
 }
-/* L'action principale de la barre : mémoriser. Un seul bouton plein, sinon
-   trois boutons colorés se neutralisent. */
+.verse-action-btn.is-active .verse-action-label {
+  font-weight: 600;
+}
+/* L'action principale de la barre : mémoriser. Capsule sculptée dans l'en-tête. */
 .verse-action-btn.is-primary { background: var(--acc); color: var(--on-accent); }
-.verse-action-btn.is-muted { color: var(--mut); }
-.verse-bar-head .verse-action-btn {
+.verse-bar-head .verse-action-btn.verse-bar-cta {
   flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
+  flex-direction: row;
+  width: auto;
+  height: auto;
+  min-height: max(40px, var(--tap-min, 40px));
+  padding: 8px 15px;
+  gap: 7px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--acc) 40%, transparent);
+}
+.verse-bar-head .verse-action-btn.verse-bar-cta .verse-action-label {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: visible;
+}
+.verse-action-btn.is-muted {
+  color: color-mix(in srgb, var(--tx) 76%, var(--mut));
+}
+.verse-bar-head .verse-action-btn.verse-bar-close {
+  flex: 0 0 auto;
+  width: max(40px, var(--tap-min, 40px));
+  height: max(40px, var(--tap-min, 40px));
+  min-height: max(40px, var(--tap-min, 40px));
+  padding: 0;
+  border-radius: 999px;
+}
+
+@media (max-width: 459px) {
+  .verse-bar-head .verse-action-btn.verse-bar-cta {
+    padding: 7px 13px;
+  }
+  .verse-bar-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .verse-action-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 .verse-bar-palette {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 6px;
-  padding: 8px 2px 2px;
-  border-top: 1px solid var(--bd);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: calc(14px * var(--radius-scale, 1));
+  background: color-mix(in srgb, var(--tx) 4.5%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--tx) 8%, var(--bd));
 }
 .verse-bar-palette-label {
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--mut);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--tx) 72%, var(--mut));
 }
-.verse-bar-swatches { display: flex; gap: 8px; margin-inline-start: auto; }
+.verse-bar-palette-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.verse-bar-swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .verse-bar-clear {
-  border: 0;
-  background: transparent;
-  color: var(--mut);
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(34px, var(--tap-min, 34px));
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--tx) 14%, var(--bd));
+  border-radius: 999px;
+  background: var(--gc);
+  color: var(--tx);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--motion-fast, 140ms) ease;
 }
-.verse-bar-clear:hover { color: var(--tx); }
+@media (hover: hover) and (pointer: fine) {
+  .verse-bar-clear:hover {
+    background: color-mix(in srgb, var(--tx) 6%, var(--gc));
+  }
+}
 
 .verse-bar-field {
   margin-top: 6px;
@@ -3041,7 +3375,7 @@ ion-tab-button::part(native):focus-visible {
 }
 .verse-bar-field-title {
   margin: 0 0 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mut);
 }
@@ -3050,9 +3384,9 @@ ion-tab-button::part(native):focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--color-success);
+  color: color-mix(in srgb, var(--color-success) 56%, var(--tx));
 }
 .verse-bar-input,
 .verse-bar-textarea {
@@ -3071,25 +3405,31 @@ ion-tab-button::part(native):focus-visible {
 .verse-bar-field-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 10px;
 }
 .verse-bar-ghost,
 .verse-bar-primary {
   border: 0;
   border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
-.verse-bar-ghost { background: transparent; color: var(--mut); }
+.verse-bar-ghost {
+  background: color-mix(in srgb, var(--tx) 6%, transparent);
+  color: var(--tx);
+}
 .verse-bar-primary { background: var(--acc); color: var(--on-accent); }
-.verse-bar-primary:disabled { opacity: 0.5; }
+.verse-bar-primary:disabled { opacity: 0.45; }
 html:is([data-bg='image'],[data-app-bg='gradient']) .reading-header .full-screen-back { color: var(--tx); }
 /* La barre d'actions se peint avec `--gc`, la surface opaque du preset : sur
    une image ou un dégradé elle reste lisible sans règle dédiée. */
 html:is([data-bg='image'],[data-app-bg='gradient']) .verse-bar { background: var(--gc); color: var(--tx); }
-html:is([data-bg='image'],[data-app-bg='gradient']) .verse-bar :is(.verse-bar-reference,.verse-bar-palette-label,.verse-bar-field-title,.verse-action-btn.is-muted) { color: var(--mut); }
+html:is([data-bg='image'],[data-app-bg='gradient']) .verse-bar .verse-bar-palette-label { color: color-mix(in srgb, var(--tx) 72%, var(--mut)); }
+html:is([data-bg='image'],[data-app-bg='gradient']) .verse-bar .verse-bar-field-title { color: var(--mut); }
+html:is([data-bg='image'],[data-app-bg='gradient']) .verse-bar .verse-action-btn.is-muted { color: color-mix(in srgb, var(--tx) 76%, var(--mut)); }
 /* Les raccourcis du lecteur utilisent les jetons du fond effectivement
    affiché, y compris pour les presets sombres activés en mode clair. */
 .reading-header .full-screen-back { color: var(--color-text-primary); background: color-mix(in srgb,var(--color-text-primary) 8%,transparent); }
@@ -3438,8 +3778,12 @@ html:is([data-transparency='reduced'],[data-contrast='high']) { --panel-bg: var(
 :root .app-main :is(.g2,.card-glass,.surface-glass):focus-visible { outline: 2px solid var(--acc-text); outline-offset: 2px; }
 :root { --shell-wash: color-mix(in srgb, var(--shell-bg) 80%, transparent); }
 :root[data-theme='dark'] { --shell-wash: color-mix(in srgb, var(--shell-bg) 92%, transparent); }
+html[data-app-bg='gradient'] { --shell-wash: color-mix(in srgb, var(--shell-bg) var(--gradient-wash, 30%), transparent); }
+html[data-app-bg='gradient'][data-theme='dark'] { --shell-wash: color-mix(in srgb, var(--shell-bg) var(--gradient-wash, 32%), transparent); }
 .desktop-shell, .mobile-shell .app-main {
   background-image: linear-gradient(var(--shell-wash),var(--shell-wash)), var(--app-bg-image, none);
+  background-size: cover;
+  background-position: center;
 }
 @media (max-width: 767px) {
   :root .mobile-shell .mobile-content :is(.g2,.card-glass,.surface-glass,.stat-card,.stats-chart),
@@ -3536,23 +3880,14 @@ html:is([data-transparency='reduced'],[data-contrast='high']) :is(.desktop-shell
 .desktop-rail .rail-brand-mark,.mobile-header .brand-tile { background:transparent; box-shadow:none; border:0; }
 .shell-host { height:100%; min-height:0; }
 .appearance-shell { height:100%; min-height:0; overflow:hidden; }
-.focus-exit { position:fixed; bottom:calc(env(safe-area-inset-bottom) + 12px); right:16px; z-index:80; min-height:48px; padding:8px 16px; border:1px solid var(--stroke); border-radius:999px; background:var(--bg-card); color:var(--text-primary); }
+.focus-exit { position:fixed; bottom:calc(env(safe-area-inset-bottom) + 12px); right:16px; z-index:80; min-height:48px; padding:8px 16px; border:1px solid var(--bd); border-radius:999px; background:var(--gc); color:var(--tx); box-shadow:var(--shadow-float); }
 html[data-bible-focus] .desktop-rail,html[data-bible-focus] .desktop-header,html[data-bible-focus] .mobile-header,html[data-bible-focus] .mobile-tabs,html[data-bible-focus] ion-fab { display:none!important; }
 html[data-bible-focus] .desktop-shell { left:0!important; width:100%!important; padding:0!important; }
 html[data-bible-focus] .desktop-shell aside { display:none!important; }
 html[data-bible-focus] .embedded-page > header { display:none; }
 html[data-bible-focus] .embedded-page .app-canvas { padding-bottom:84px; }
 html[data-bible-focus] .desktop-shell .desktop-inset { margin:0; height:100%; border:0; border-radius:0; }
-/* Reader tools: named actions and opaque, bounded editors, not tiny popovers. */
-.verse-bar-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
-.verse-bar-row .verse-action-btn { height:auto; min-height:56px; gap:4px; padding:8px 2px; align-content:center; }
-.verse-action-label { font-size:12px; line-height:1.25; max-width:100%; overflow-wrap:anywhere; }
-.verse-bar-head .verse-action-btn { width:48px; height:48px; }
-.verse-bar-palette { flex-wrap:wrap; gap:12px; }
-.verse-bar-palette-label { width:100%; }
-.verse-bar-swatches { margin-inline-start:0; flex-wrap:wrap; gap:6px; }
-.verse-bar .hl-swatch { width:48px; height:48px; }
-.verse-bar-clear { min-height:48px; padding-inline:12px; font-size:13px; }
+/* Reader tools: opaque, bounded editors with full 48px dialog targets. */
 .reader-tool-dialog { background:var(--gc); color:var(--tx); border:1px solid var(--bd); max-height:calc(100dvh - 32px); overflow-y:auto; max-width:520px; border-radius: calc(20px * var(--radius-scale, 1)); }
 .reader-tool-dialog > h2 { padding-inline-end:40px; }
 .reader-tool-dialog > button:last-child { min-width:48px; min-height:48px; }

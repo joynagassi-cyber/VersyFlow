@@ -5,13 +5,84 @@
 
 import { SessionEngine } from './session-engine';
 import { MemorizationStorageAdapter } from './storage-adapter';
-import { fsrsRatingToString } from './entities';
+import {
+  areOptionalRecordsEquivalent,
+  fsrsRatingToString,
+  getRatingOrigin,
+  mergeAppliedAttempts,
+} from './entities';
 import type { IFsrsEngine, FsrsState } from '@/domains/fsrs';
 import { Rating as FsrsRating } from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
 import { eventBus, DomainEventTypes } from '../events';
-import type { MemorizationRecord, ReviewLogEntry, WordPerformance, WordPerformanceSnapshot, MemorizationTarget} from './entities';
+import type { MemorizationRecord, PersistedAttemptRecord, ReviewLogEntry, WordPerformance, WordPerformanceSnapshot, MemorizationTarget} from './entities';
 import { MemorizationTargetType, ContentReference } from './entities';
+
+const COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY =
+  'versyflow:memorization:committed-attempt-logs:v1';
+const MAX_STORED_COMMITTED_TOKENS = 4096;
+const baseServiceRecordQueues = new Map<string, Promise<void>>();
+const baseServiceCommittedTokens = new Set<string>();
+
+function isBaseTokenCommitted(commitToken: string): boolean {
+  if (baseServiceCommittedTokens.has(commitToken)) return true;
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    const raw = localStorage.getItem(COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY);
+    if (!raw) return false;
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.includes(commitToken)) {
+      baseServiceCommittedTokens.add(commitToken);
+      return true;
+    }
+  } catch {
+    /* ignore storage errors */
+  }
+  return false;
+}
+
+function markBaseTokenCommitted(commitToken: string): void {
+  baseServiceCommittedTokens.add(commitToken);
+  try {
+    if (typeof localStorage === 'undefined') return;
+    const raw = localStorage.getItem(COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(parsed)
+      ? parsed.filter(
+          (t): t is string => typeof t === 'string' && t !== commitToken,
+        )
+      : [];
+    list.push(commitToken);
+    localStorage.setItem(
+      COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY,
+      JSON.stringify(list.slice(-MAX_STORED_COMMITTED_TOKENS)),
+    );
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+async function withBaseServiceRecordLock<T>(
+  key: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const previous = baseServiceRecordQueues.get(key) ?? Promise.resolve();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const queued = previous.catch(() => {}).then(() => gate);
+  baseServiceRecordQueues.set(key, queued);
+  await previous.catch(() => {});
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (baseServiceRecordQueues.get(key) === queued) {
+      baseServiceRecordQueues.delete(key);
+    }
+  }
+}
 
 export class MemorizationService {
   private storageAdapter: MemorizationStorageAdapter;
@@ -37,10 +108,74 @@ export class MemorizationService {
   async saveMemorizedRecord(record: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>, profileId?: string): Promise<void> {
     const effectiveId = profileId || this.profileId;
     const recordId = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
-    // The service derives the profile id; it is the single source of truth, so it
-    // is applied AFTER the spread and is not part of the input type.
-    const fullRecord: MemorizationRecord = { id: recordId, ...record, learnerProfileId: effectiveId };
-    await this.storageAdapter.saveRecord(fullRecord);
+    const origin = getRatingOrigin(record);
+    await withBaseServiceRecordLock(`${effectiveId}:${recordId}`, async () => {
+      const existing = await this.storageAdapter.getRecord(recordId);
+      if (
+        origin?.attemptRecord?.attemptId &&
+        existing?.appliedAttempts?.some(
+          (item) => item.attemptId === origin.attemptRecord?.attemptId,
+        )
+      ) {
+        return;
+      }
+
+      let candidate: Omit<MemorizationRecord, 'id' | 'learnerProfileId'> = record;
+      if (origin && !areOptionalRecordsEquivalent(existing, origin.priorSnapshot)) {
+        const effectiveAnsweredAt = Math.max(
+          origin.answeredAt,
+          existing?.lastReviewedAt ?? 0,
+        );
+        const priorState: FsrsState = existing
+          ? existing.fsrsState
+          : await this.fsrsEngine.newState(0, effectiveAnsweredAt);
+        const review = await this.fsrsEngine.review(
+          priorState,
+          origin.rating as FsrsRating,
+          effectiveAnsweredAt,
+        );
+        const nextStatus =
+          (origin.rating as FsrsRating) === FsrsRating.AGAIN
+            ? 'in-progress'
+            : existing?.status === 'mastered' ||
+                (review.state.stability > 30 && review.state.repetitions >= 5)
+              ? 'mastered'
+              : 'in-progress';
+        candidate = {
+          ...record,
+          status: nextStatus,
+          fsrsState: review.state,
+          favorite: existing ? existing.favorite : record.favorite,
+          tags: existing ? [...existing.tags] : record.tags,
+          createdAt: existing?.createdAt ?? record.createdAt,
+          lastReviewedAt: effectiveAnsweredAt,
+          nextReviewAt: review.due.getTime(),
+          reviewCount: (existing?.reviewCount ?? 0) + 1,
+          totalReviewMinutes:
+            (existing?.totalReviewMinutes ?? 0) + (origin.addedMinutes ?? 0),
+          wordPerformance: existing
+            ? existing.wordPerformance
+            : record.wordPerformance,
+        };
+      }
+
+      const incomingAttempts = origin?.attemptRecord
+        ? [...(candidate.appliedAttempts ?? []), origin.attemptRecord]
+        : candidate.appliedAttempts;
+      const mergedAttempts = mergeAppliedAttempts(
+        existing?.appliedAttempts,
+        incomingAttempts,
+      );
+      // The service derives the profile id; it is the single source of truth, so it
+      // is applied AFTER the spread and is not part of the input type.
+      const fullRecord: MemorizationRecord = {
+        id: recordId,
+        ...candidate,
+        learnerProfileId: effectiveId,
+        ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
+      };
+      await this.storageAdapter.saveRecord(fullRecord);
+    });
   }
 
   /**
@@ -106,84 +241,160 @@ export class MemorizationService {
     predictedInterval?: number,
     actualInterval?: number | null,
     profileId?: string,
+    _now?: Date | number,
+    attemptId?: string,
   ): Promise<boolean> {
-    try {
-      const effectiveProfileId = profileId || this.profileId;
-      const recordStr = await this.storageAdapter.getRecord(recordId);
-      if (!recordStr) return false;
+    const effectiveProfileId = profileId || this.profileId;
+    const trimmedAttemptId =
+      typeof attemptId === 'string' && attemptId.trim().length > 0
+        ? attemptId.trim()
+        : null;
 
-      const record = recordStr;
+    return withBaseServiceRecordLock(
+      `${effectiveProfileId}:${recordId}`,
+      async () => {
+        try {
+          const recordStr = await this.storageAdapter.getRecord(recordId);
+          if (!recordStr) return false;
 
-      // Capture state before update
-      const stabilityBeforeValue = stabilityBefore ?? record.fsrsState.stability;
-      const difficultyBeforeValue = difficultyBefore ?? record.fsrsState.difficulty;
-      const actualIntervalValue = actualInterval !== undefined ? actualInterval : (record.fsrsState.lastInterval ?? null);
-      const predictedIntervalValue = predictedInterval !== undefined ? predictedInterval : record.fsrsState.nextInterval ?? 0;
+          if (trimmedAttemptId && Array.isArray(recordStr.appliedAttempts)) {
+            const persisted = recordStr.appliedAttempts.find(
+              (a) => a.attemptId === trimmedAttemptId,
+            );
+            if (persisted) {
+              if (isBaseTokenCommitted(persisted.commitToken)) {
+                return true;
+              }
+              await this.saveReviewLog(persisted.logEntry, effectiveProfileId);
+              markBaseTokenCommitted(persisted.commitToken);
+              return true;
+            }
+          }
 
-      record.fsrsState = newFsrsState;
-      record.nextReviewAt = newNextReviewAt;
-      record.lastReviewedAt = Date.now();
-      record.reviewCount = (record.reviewCount || 0) + 1;
-      if (wordPerformance) record.wordPerformance = wordPerformance;
+          const previousSnapshot: MemorizationRecord = {
+            ...recordStr,
+            fsrsState: { ...recordStr.fsrsState },
+            verseTexts: recordStr.verseTexts ? [...recordStr.verseTexts] : undefined,
+            tags: Array.isArray(recordStr.tags) ? [...recordStr.tags] : [],
+            wordPerformance: Array.isArray(recordStr.wordPerformance)
+              ? recordStr.wordPerformance.map((wp) => ({ ...wp }))
+              : [],
+            appliedAttempts: Array.isArray(recordStr.appliedAttempts)
+              ? recordStr.appliedAttempts.map((att) => ({ ...att }))
+              : undefined,
+          };
 
-      await this.storageAdapter.saveRecord(record);
+          // Capture state before update
+          const stabilityBeforeValue =
+            stabilityBefore ?? previousSnapshot.fsrsState.stability;
+          const difficultyBeforeValue =
+            difficultyBefore ?? previousSnapshot.fsrsState.difficulty;
+          const actualIntervalValue =
+            actualInterval !== undefined
+              ? actualInterval
+              : (previousSnapshot.fsrsState.lastInterval ?? null);
+          const predictedIntervalValue =
+            predictedInterval !== undefined
+              ? predictedInterval
+              : previousSnapshot.fsrsState.nextInterval ?? 0;
 
-      // Create and save review log entry
-      const reviewLog: Omit<ReviewLogEntry, 'id'> = {
-        memorizationRecordId: recordId,
-        answeredAt: Date.now(),
-        rating: fsrsRatingToString(rating),
-        actualInterval: actualIntervalValue,
-        predictedInterval: predictedIntervalValue,
-        stabilityBefore: stabilityBeforeValue,
-        stabilityAfter: newFsrsState.stability,
-        difficultyBefore: difficultyBeforeValue,
-        difficultyAfter: newFsrsState.difficulty,
-        wordPerformance: (wordPerformance ?? []) as unknown as WordPerformanceSnapshot[],
-      };
-      await this.saveReviewLog(reviewLog, effectiveProfileId);
+          const nowMs = Date.now();
+          const reviewLog: Omit<ReviewLogEntry, 'id'> = {
+            memorizationRecordId: recordId,
+            answeredAt: nowMs,
+            rating: fsrsRatingToString(rating),
+            actualInterval: actualIntervalValue,
+            predictedInterval: predictedIntervalValue,
+            stabilityBefore: stabilityBeforeValue,
+            stabilityAfter: newFsrsState.stability,
+            difficultyBefore: difficultyBeforeValue,
+            difficultyAfter: newFsrsState.difficulty,
+            wordPerformance: (wordPerformance ?? []) as unknown as WordPerformanceSnapshot[],
+          };
+          const commitToken = crypto.randomUUID();
+          const nextAttempts: PersistedAttemptRecord[] | undefined = trimmedAttemptId
+            ? [
+                ...(previousSnapshot.appliedAttempts ?? []).filter(
+                  (a) => a.attemptId !== trimmedAttemptId,
+                ),
+                {
+                  attemptId: trimmedAttemptId,
+                  commitToken,
+                  kind: 'review' as const,
+                  scheduledDays: predictedIntervalValue,
+                  dueMs: newNextReviewAt,
+                  answeredAt: nowMs,
+                  rating,
+                  nextState: newFsrsState,
+                  durationMs: 0,
+                  logEntry: reviewLog,
+                },
+              ].slice(-64)
+            : previousSnapshot.appliedAttempts;
 
-      // Emit the record-level review event. The enriched payload carries
-      // before/after FSRS state so TelemetryListener can record a
-      // `review.completed` telemetry event without a PII round-trip.
-      eventBus.emit({
-        id: crypto.randomUUID(),
-        type: DomainEventTypes.RECORD_REVIEWED,
-        timestamp: Date.now(),
-        payload: {
-          recordId,
-          rating,
-          previousStability: stabilityBeforeValue,
-          newStability: newFsrsState.stability,
-          previousDifficulty: difficultyBeforeValue,
-          newDifficulty: newFsrsState.difficulty,
-          predictedInterval: predictedIntervalValue,
-        },
-      });
+          const record: MemorizationRecord = {
+            ...previousSnapshot,
+            fsrsState: newFsrsState,
+            nextReviewAt: newNextReviewAt,
+            lastReviewedAt: nowMs,
+            reviewCount: (recordStr.reviewCount || 0) + 1,
+            wordPerformance: wordPerformance ?? previousSnapshot.wordPerformance,
+            ...(nextAttempts ? { appliedAttempts: nextAttempts } : {}),
+          };
 
-      // Emit the session-level completion event (used by TelemetryListener
-      // and any other consumers that track session boundaries).
-      eventBus.emit({
-        id: crypto.randomUUID(),
-        type: DomainEventTypes.REVIEW_COMPLETED,
-        timestamp: Date.now(),
-        payload: {
-          recordId,
-          rating,
-          previousStability: stabilityBeforeValue,
-          newStability: newFsrsState.stability,
-          previousDifficulty: difficultyBeforeValue,
-          newDifficulty: newFsrsState.difficulty,
-          predictedInterval: predictedIntervalValue,
-          timeSpentMs: 0,
-        },
-      });
+          await this.storageAdapter.saveRecord(record);
 
-      return true;
-    } catch (error) {
-      console.error('[MemorizationService] updateRecordAfterReview failed:', error);
-      return false;
-    }
+          try {
+            await this.saveReviewLog(reviewLog, effectiveProfileId);
+          } catch (logError) {
+            await this.storageAdapter
+              .compareAndRestoreRecord(recordId, record, previousSnapshot)
+              .catch(() => false);
+            throw logError;
+          }
+
+          if (trimmedAttemptId) {
+            markBaseTokenCommitted(commitToken);
+          }
+
+          eventBus.emit({
+            id: crypto.randomUUID(),
+            type: DomainEventTypes.RECORD_REVIEWED,
+            timestamp: Date.now(),
+            payload: {
+              recordId,
+              rating,
+              previousStability: stabilityBeforeValue,
+              newStability: newFsrsState.stability,
+              previousDifficulty: difficultyBeforeValue,
+              newDifficulty: newFsrsState.difficulty,
+              predictedInterval: predictedIntervalValue,
+            },
+          });
+
+          eventBus.emit({
+            id: crypto.randomUUID(),
+            type: DomainEventTypes.REVIEW_COMPLETED,
+            timestamp: Date.now(),
+            payload: {
+              recordId,
+              rating,
+              previousStability: stabilityBeforeValue,
+              newStability: newFsrsState.stability,
+              previousDifficulty: difficultyBeforeValue,
+              newDifficulty: newFsrsState.difficulty,
+              predictedInterval: predictedIntervalValue,
+              timeSpentMs: 0,
+            },
+          });
+
+          return true;
+        } catch (error) {
+          console.error('[MemorizationService] updateRecordAfterReview failed:', error);
+          return false;
+        }
+      },
+    );
   }
 
   /**

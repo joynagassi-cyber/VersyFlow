@@ -1,0 +1,4111 @@
+{
+  "locale": "dz",
+  "nativeName": "རྫོང་ཁ",
+  "direction": "ltr",
+  "sourceLocale": "en",
+  "nativeReviewed": false,
+  "provider": "Assistant-authored Dzongkha drafts (2026-11-29); native speaker review pending",
+  "count": 562,
+  "entries": [
+    {
+      "key": "settingsPolish.navigationPageHint",
+      "source": "Choose the pages shown in your mobile navigation and their order.",
+      "translation": "ཁྱོད་ཀྱི་འགྲུལ་འཕྲིན་འགྲུལ་བསྐྱོད་ནང་སྟོན་ནིའི་ཤོག་ལེབ་ཚུ་དང་དེ་ཚུའི་གོ་རིམ་གདམ་ཁ་རྐྱབས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.navigationHelp",
+      "source": "The first five pages appear in the bottom bar. The rest appear in More. Home and Bible are fixed. Tap a grip, then a destination, or drag the grip.",
+      "translation": "ཤོག་ལེབ་དང་པ་ལྔ་འོག་གི་ཐིག་ཁྲམ་ནང་འཐོནམ་ཨིན། ལྷག་མ་ཚུ་ཧེང་བཀལ་ནང་འཐོནམ་ཨིན། གདོང་ཤོག་དང་དམ་པའི་གསུང་རབ་གཉིས་གནས་ས་བརྟན་ཏོག་ཏོ་ཨིན། འཛིན་བཟུང་ལུ་མནན་ཞིནམ་ལས་འགྲོ་ཡུལ་གདམ། ཡང་ན་འཛིན་བཟུང་འདྲུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.moveBefore",
+      "source": "Choose the row to insert this page before.",
+      "translation": "ཤོག་ལེབ་འདི་གྲལ་ཐིག་ག་འདི་གི་སྔོན་མར་བཙུགས་ནི་ཨིན་ན་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.navEnabled",
+      "source": "Your shortcuts, in order",
+      "translation": "ཁྱོད་ཀྱི་མགྱོགས་ལམ་ཚུ་གོ་རིམ་བཞིན་དུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.inMore",
+      "source": "In More",
+      "translation": "ཧེང་བཀལ་ནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.removePage",
+      "source": "Remove {{page}} from shortcuts",
+      "translation": "{{page}} མགྱོགས་ལམ་ལས་བཏོན་གཏང་།",
+      "placeholders": [
+        "page"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.addPage",
+      "source": "Add {{page}} to shortcuts",
+      "translation": "{{page}} མགྱོགས་ལམ་ནང་ཁ་སྐོང་རྐྱབས།",
+      "placeholders": [
+        "page"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.contextPages",
+      "source": "Screens linked to a verse, family or session",
+      "translation": "ཚིག་བཅད་དང་བཟའ་ཚང་ཡང་ན་ལས་རིམ་དང་འབྲེལ་བའི་གསལ་གཞི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.contextHelp",
+      "source": "These screens are listed here but open from their parent page: their content requires a selection or an ongoing session.",
+      "translation": "གསལ་གཞི་འདི་ཚུ་ན་ལུ་ཐོ་བཀོད་ཡོད་རུང་རྩ་བའི་ཤོག་ལེབ་ལས་ཁ་ཕྱེཝ་ཨིན། དེ་ཚུའི་ནང་དོན་ལུ་གདམ་ཁ་ཅིག་གམ་འཕྲོ་མཐུད་བཞིན་པའི་ལས་རིམ་ཅིག་དགོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.mobileOnly",
+      "source": "Bottom bar customisation is available on mobile. Desktop destinations remain in the sidebar.",
+      "translation": "འོག་གི་ཐིག་ཁྲམ་སྒེར་སྒྲིག་འདི་འགྲུལ་འཕྲིན་ནང་འཐོབ་ཚུགས། གློག་རིག་གི་འགྲོ་ཡུལ་ཚུ་ཟུར་གྱི་ཐིག་ཁྲམ་ནང་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverSaveError",
+      "source": "Storage is full: your previous cover is preserved.",
+      "translation": "གསོག་མཛོད་གང་སོང་ཡོད། ཁྱོད་ཀྱི་ཧེ་མའི་རྒྱབ་གཟུགས་ཉམས་སྲུང་འབད་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverFileError",
+      "source": "Choose a JPEG, PNG or WebP image smaller than 8 MB.",
+      "translation": "8 MB ལས་ཆུང་བའི་ JPEG འམ་ PNG ཡང་ན་ WebP པར་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverUnavailable",
+      "source": "Remote image unavailable: showing a local cover.",
+      "translation": "ཐག་རིང་གི་པར་འཐོབ་མི་ཚུགས། ཉེ་གནས་ཀྱི་རྒྱབ་གཟུགས་སྟོན་དོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverPrivacy",
+      "source": "Public Wikimedia Commons search, no account or key. Your search words are sent to Wikimedia; selecting an image loads it from their servers.",
+      "translation": "མི་མང་ Wikimedia Commons འཚོལ་ཞིབ་ལུ་རྩིས་ཐོ་དང་ལྡེ་མིག་མི་དགོ། ཁྱོད་ཀྱི་འཚོལ་ཚིག་ཚུ་ Wikimedia ལུ་གཏངམ་ཨིན་མས། པར་ཅིག་གདམ་པ་ཅིན་ཁོང་གི་སར་བར་ལས་མངོན་གསལ་འབདཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.localCovers",
+      "source": "Available offline",
+      "translation": "ཡོངས་འབྲེལ་མེད་པར་འཐོབ་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverNetwork",
+      "source": "Image service unavailable. Try again or choose a local image.",
+      "translation": "པར་གྱི་ཞབས་ཏོག་འཐོབ་མི་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད་གནང་ཡང་ན་ཉེ་གནས་ཀྱི་པར་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.coverEmpty",
+      "source": "No reusable landscape found. Try English keywords.",
+      "translation": "ལོག་ལག་ལེན་འཐབ་བཏུབ་པའི་ཡུལ་ལྗོངས་པར་མ་ཐོབ། ཨིང་ལིཤ་གི་གཙོ་ཚིག་ལག་ལེན་འཐབ་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination18",
+      "source": "Discover family",
+      "translation": "བཟའ་ཚང་ངོ་སྤྲོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination21",
+      "source": "Family leaderboard",
+      "translation": "བཟའ་ཚང་གི་ཨང་རིམ་ཐོ་ཡིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination27",
+      "source": "Family sync",
+      "translation": "བཟའ་ཚང་མཉམ་འབྱུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination41",
+      "source": "Theme catalogue",
+      "translation": "བརྗོད་དོན་དཀར་ཆག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination43",
+      "source": "Semantic memory",
+      "translation": "དོན་སྤྱིའི་དྲན་ཤེས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination46",
+      "source": "Semantic tree",
+      "translation": "དོན་སྤྱིའི་ལྗོན་ཤིང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination48",
+      "source": "Semantic review",
+      "translation": "དོན་སྤྱིའི་བསྐྱར་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.destination49",
+      "source": "Semantic data",
+      "translation": "དོན་སྤྱིའི་གནས་སྡུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.previewReference",
+      "source": "Psalm 119:105",
+      "translation": "གསུང་མགུར་ ༡༡༩:༡༠༥",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.previewVerse",
+      "source": "Thy word is a lamp unto my feet, and a light unto my path.",
+      "translation": "ཁྱོད་ཀྱི་གསུང་རབ་འདི་ངེའི་རྐང་པའི་སྒྲོན་མེ་དང་། ངེའི་ལམ་གྱི་འོད་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.previewHint",
+      "source": "Text adjustments appear here without leaving this page.",
+      "translation": "ཤོག་ལེབ་འདི་མ་སྤངས་པར་ཡིག་གཟུགས་བདེ་སྒྲིག་ཚུ་ན་ལུ་འཐོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.automaticAccent",
+      "source": "Automatic · theme or image",
+      "translation": "རང་བཞིན་ · བརྗོད་དོན་ནམ་པར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.appearanceIntro",
+      "source": "Choose a theme, then adjust your reading. Every change is immediately visible throughout the interface.",
+      "translation": "བརྗོད་དོན་ཅིག་གདམ་ཞིནམ་ལས་ཁྱོད་ཀྱི་ལྷག་སྟངས་བདེ་སྒྲིག་འབད། བསྒྱུར་བཅོས་རེ་རེ་ངོས་འདྲ་བ་ཧྲིལ་བུའི་ནང་འཕྲལ་ཁམས་ཅིག་མཐོང་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.languageHint",
+      "source": "Search for your language or browse a few at a time. This choice does not change your Bible translation.",
+      "translation": "ཁྱོད་རའི་སྐད་ཡིག་འཚོལ་ཡང་ན་ཚན་པ་རེ་རེ་བཞིན་བལྟ། གདམ་ཁ་འདི་གིས་ཁྱོད་ཀྱི་དམ་པའི་གསུང་རབ་སྐད་བསྒྱུར་མི་སོར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.galleryHint",
+      "source": "Choose a setting for reading. Background images and readability settings remain independent.",
+      "translation": "ལྷག་ནིའི་དོན་ལུ་མཐའ་འཁོར་ཅིག་གདམ། རྒྱབ་གཟུགས་པར་དང་ལྷག་བདེའི་སྒྲིག་སྟངས་ཚུ་སོ་སོར་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.mission",
+      "source": "Keep Scripture in memory",
+      "translation": "དམ་པའི་གསུང་རབ་སེམས་ཁར་བཞག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.localData",
+      "source": "Your passages, profiles and activity are stored locally in this app. Remote synchronization is not available. Export a backup before changing devices.",
+      "translation": "ཁྱོད་ཀྱི་གསུང་ཚན་དང་གསལ་བཤད་ དེ་ལས་བྱ་བ་ཚུ་གློག་རིམ་འདི་ནང་ཉེ་གནས་སུ་བསྲུངས་ཡོད། ཐག་རིང་མཉམ་འབྱུང་འཐོབ་མི་ཚུགས། ཐབས་འཕྲུལ་མ་སོར་བའི་ཧེ་མ་རྒྱབ་ཐག་འདྲ་བཤུས་ཕྱིར་འདྲེན་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.projectCode",
+      "source": "Project source on GitHub",
+      "translation": "GitHub ནང་གི་ལས་འགུལ་ཨ་མའི་གནས་ཚུལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.privacyLocal",
+      "source": "Your space stays local",
+      "translation": "ཁྱོད་ཀྱི་ས་ཁོངས་འདི་ཐབས་འཕྲུལ་འདི་ནང་རང་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.privacyHint",
+      "source": "This version sends neither usage analytics nor crash reports to a server. There are no pretend consent switches: these services are not offered.",
+      "translation": "ཐོན་རིམ་འདི་གིས་ལག་ལེན་དབྱེ་ཞིབ་དང་འཕྲོ་བརླག་སྙན་ཞུ་གཉིས་ཆ་ར་སར་བར་ལུ་མི་གཏང་། བཅོས་མའི་གནང་བའི་གློག་སྒོ་མེད། ཞབས་ཏོག་འདི་ཚུ་མི་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.deleteUnavailable",
+      "source": "Remote account deletion is not offered in this local version. Use the backup and data tools to manage information on this device.",
+      "translation": "ཉེ་གནས་ཐོན་རིམ་འདི་ནང་ཐག་རིང་རྩིས་ཐོ་བཏོན་གཏང་ནི་མེད། ཐབས་འཕྲུལ་འདི་ནང་གི་བརྡ་དོན་འཛིན་སྐྱོང་འབད་ནི་ལུ་རྒྱབ་ཐག་དང་གནས་སྡུད་ལག་ཆས་ཚུ་ལག་ལེན་འཐབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.backup",
+      "source": "Back up and export",
+      "translation": "རྒྱབ་ཐག་འདྲ་བཤུས་དང་ཕྱིར་འདྲེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsPolish.themeSaved",
+      "source": "Changes apply immediately.",
+      "translation": "བསྒྱུར་བཅོས་ཚུ་འཕྲལ་ཁམས་ཅིག་ལག་ལེན་འཐབ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.passagePosition",
+      "source": "Passage {{current}} of {{total}}",
+      "translation": "གསུང་ཚན་ {{total}} ལས་ {{current}}",
+      "placeholders": [
+        "current",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.revealLevel",
+      "source": "Reveal level",
+      "translation": "གསལ་སྟོན་གནས་རིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.levelHint",
+      "source": "Choose how much each tap reveals. Changing the level restarts the exercise.",
+      "translation": "མནན་ཐེངས་རེ་གིས་ག་དེམ་ཅིག་གསལ་སྟོན་འབད་ནི་ཨིན་ན་གདམ། གནས་རིམ་སོར་བ་ཅིན་སྦྱོང་ལཱ་ལོག་འགོ་བཙུགསཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.cardFront",
+      "source": "Front · Recall the text",
+      "translation": "མདུན་ངོས་ · གསུང་ཚིག་དྲན་གསོ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.cardBack",
+      "source": "Back · Check your recall",
+      "translation": "རྒྱབ་ངོས་ · ཁྱོད་ཀྱི་དྲན་ཤེས་བརྟག་དཔྱད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.material",
+      "source": "Material",
+      "translation": "ངོས་གཞིའི་རྒྱུ་ཆ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.palettes",
+      "source": "Interface palette",
+      "translation": "ངོས་འདྲ་བའི་ཚོས་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.noThemes",
+      "source": "No themes match this search.",
+      "translation": "འཚོལ་ཞིབ་འདི་དང་མཐུན་པའི་བརྗོད་དོན་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practicePolish.allThemes",
+      "source": "Explore all {{count}} themes",
+      "translation": "བརྗོད་དོན་ {{count}} ཆ་མཉམ་བལྟ།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.reviewEvents_one",
+      "source": "{{count, worldInteger}} recorded review",
+      "translation": "ཐོ་བཀོད་འབད་བའི་བསྐྱར་སྦྱོང་ལས་རིམ་: {{count, worldInteger}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Recorded memory practice sessions: {{count, worldInteger}}"
+    },
+    {
+      "key": "homeDesign.reviewEvents_other",
+      "source": "{{count, worldInteger}} recorded reviews",
+      "translation": "ཐོ་བཀོད་འབད་བའི་བསྐྱར་སྦྱོང་ལས་རིམ་: {{count, worldInteger}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Recorded memory practice sessions: {{count, worldInteger}}"
+    },
+    {
+      "key": "homeDesign.memberEvents_one",
+      "source": "{{count, worldInteger}} member with recorded activity",
+      "translation": "བྱ་བ་ཐོ་བཀོད་ཡོད་པའི་འཐུས་མི་: {{count, worldInteger}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Members with recorded activity: {{count, worldInteger}}"
+    },
+    {
+      "key": "homeDesign.memberEvents_other",
+      "source": "{{count, worldInteger}} members with recorded activity",
+      "translation": "བྱ་བ་ཐོ་བཀོད་ཡོད་པའི་འཐུས་མི་: {{count, worldInteger}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Members with recorded activity: {{count, worldInteger}}"
+    },
+    {
+      "key": "homeDesign.reviewedToday_one",
+      "source": "{{count, worldInteger}} verse reviewed today",
+      "translation": "ད་རིས་སྦྱོང་བརྡར་འབད་བའི་ཚིག་བཅད་: {{count, worldInteger}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Bible verses practised today: {{count, worldInteger}}"
+    },
+    {
+      "key": "homeDesign.reviewedToday_other",
+      "source": "{{count, worldInteger}} verses reviewed today",
+      "translation": "ད་རིས་སྦྱོང་བརྡར་འབད་བའི་ཚིག་བཅད་: {{count, worldInteger}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Bible verses practised today: {{count, worldInteger}}"
+    },
+    {
+      "key": "homeDesign.familyCalendarHint",
+      "source": "One dot = one member with recorded activity. Local data.",
+      "translation": "ཚེག་གཅིག་ = བྱ་བ་ཐོ་བཀོད་ཡོད་པའི་འཐུས་མི་གཅིག ཉེ་གནས་གནས་སྡུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.familyIntro",
+      "source": "One passage, each at their own pace.",
+      "translation": "གསུང་ཚན་གཅིག རང་རང་སོ་སོའི་མགྱོགས་ཚད་ཐོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.noChallenge",
+      "source": "A passage to share, a challenge to live together.",
+      "translation": "མཉམ་སྤྱོད་འབད་ནིའི་གསུང་ཚན་ཅིག མཉམ་གཅིག་སྐྱོང་ནིའི་གདོང་ལེན་ཅིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.challengeProgress",
+      "source": "{{done}} of {{total}} participants have finished",
+      "translation": "བཅའ་མར་གཏོགས་མི་ {{total}} ལས་ {{done}} མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activityHint",
+      "source": "Challenges and reactions are recorded on this device.",
+      "translation": "གདོང་ལེན་དང་ལན་འདེབས་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་ཐོ་བཀོད་འབད་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.familyStartHint",
+      "source": "Create your family or join your loved ones to share your passages.",
+      "translation": "ཁྱོད་རའི་གསུང་ཚན་ཚུ་མཉམ་སྤྱོད་འབད་ནི་ལུ་བཟའ་ཚང་བཟོ་ཡང་ན་གཉེན་ཉེ་ཚུ་དང་མཉམ་དུ་འཛུལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activityEmpty",
+      "source": "Your shared story begins here. Family activity will appear as you take part in challenges.",
+      "translation": "ཁྱོད་ཚུའི་མཉམ་སྤྱོད་ལོ་རྒྱུས་ན་ལས་འགོ་བཙུགསཔ་ཨིན། གདོང་ལེན་ནང་བཅའ་མར་གཏོགས་པའི་སྐབས་བཟའ་ཚང་གི་བྱ་བ་ཚུ་འཐོན་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activity_challenge-started",
+      "source": "started the challenge",
+      "translation": "གདོང་ལེན་འགོ་བཙུགས་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activity_level-up",
+      "source": "reached a new level",
+      "translation": "གནས་རིམ་གསརཔ་ལུ་ལྷོད་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "homeDesign.activity_missed",
+      "source": "has not reviewed recently",
+      "translation": "ཉེ་ཆར་བསྐྱར་སྦྱོང་མ་འབད་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.revealTitle",
+      "source": "Reveal the passage",
+      "translation": "གསུང་ཚན་གསལ་སྟོན་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.revealHint",
+      "source": "Recall the passage. Each press reveals the next part in its original order, keeping verses separate.",
+      "translation": "གསུང་ཚན་དྲན་གསོ་འབད། མནན་ཐེངས་རེ་གིས་ཚིག་བཅད་ཚུ་སོ་སོར་བཞག་སྟེ་འགོ་མའི་གོ་རིམ་བཞིན་ཆ་ཤས་ཤུལ་མམ་གསལ་སྟོན་འབདཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.revealProgress",
+      "source": "{{current}} of {{total}} parts revealed",
+      "translation": "ཆ་ཤས་ {{total}} ལས་ {{current}} གསལ་སྟོན་འབད་ཡོད།",
+      "placeholders": [
+        "current",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.tryMask",
+      "source": "Try masking",
+      "translation": "སྦ་བཞག་ཐབས་ལམ་ཚོད་ལྟ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.revealedHint",
+      "source": "The entire passage is now visible. This indicates a complete reading, not a measure of memorization.",
+      "translation": "ད་ལྟོ་གསུང་ཚན་ཧྲིལ་བུ་མཐོང་ཚུགས། འདི་གིས་ལྷག་ཚར་བའི་བརྡ་སྟོནམ་མ་གཏོགས་བློ་ལུ་བཟུང་བའི་ཚད་གཞི་མེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.currentVerse",
+      "source": "Verse {{current}} of {{total}} — {{reference}}",
+      "translation": "ཚིག་བཅད་ {{total}} ལས་ {{current}} — {{reference}}",
+      "placeholders": [
+        "current",
+        "total",
+        "reference"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.individualRating",
+      "source": "In this exercise, a rating applies only to the displayed verse. Choose another verse to continue the passage.",
+      "translation": "སྦྱོང་ལཱ་འདི་ནང་གནས་ཚད་འདི་སྟོན་ཡོད་པའི་ཚིག་བཅད་རྐྱངམ་གཅིག་ལུ་འཇུགཔ་ཨིན། གསུང་ཚན་འཕྲོ་མཐུད་ནི་ལུ་ཚིག་བཅད་གཞན་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "rehearsal.ratingSaved",
+      "source": "Your rating was saved for this verse.",
+      "translation": "ཚིག་བཅད་འདིའི་དོན་ལུ་ཁྱོད་ཀྱི་གནས་ཚད་བསྲུངས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reader.chooseVerseHint",
+      "source": "Reading opens at this verse. A subtle marker will show it briefly, then disappear.",
+      "translation": "ལྷག་ནི་འདི་ཚིག་བཅད་འདི་ལས་ཁ་ཕྱེཝ་ཨིན། རྟགས་འཇམ་པོ་ཅིག་གིས་ཡུདཔ་ཅིག་སྟོན་ཞིནམ་ལས་ཡལ་འགྱོ་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reader.loadingPassage",
+      "source": "Opening {{book}}, chapter {{chapter}}…",
+      "translation": "{{book}} ལེའུ་ {{chapter}} ཁ་ཕྱེ་དོ་…",
+      "placeholders": [
+        "book",
+        "chapter"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reader.chapterReadError",
+      "source": "The text could not be read. Passages already opened remain available.",
+      "translation": "ཡིག་ཚིག་ལྷག་མ་ཚུགས། ཧེ་མ་ལས་ཁ་ཕྱེ་ཡོད་པའི་གསུང་ཚན་ཚུ་འཐོབ་ཚུགས་པར་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.progressIntro",
+      "source": "A record of your journey, without speed targets or comparisons with others.",
+      "translation": "མགྱོགས་ཚད་ཀྱི་དམིགས་གཏད་དང་གཞན་དང་ག་བསྡུར་མེད་པའི་ཁྱོད་རའི་འགྲུལ་ལམ་གྱི་ཐོ་ཡིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.openCalendar",
+      "source": "View my review calendar",
+      "translation": "ངེའི་བསྐྱར་སྦྱོང་ཟླ་ཐོ་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.homeIntro",
+      "source": "A moment to read, keep and return to Scripture.",
+      "translation": "དམ་པའི་གསུང་རབ་ལྷག་ནི་དང་ཉར་ཚགས་འབད་ནི་ དེ་ལས་ལོག་འོང་ནིའི་དུས་ཚོད་ཅིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.loadError",
+      "source": "Your passages are unavailable",
+      "translation": "ཁྱོད་ཀྱི་གསུང་ཚན་ཚུ་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.localErrorHint",
+      "source": "Local data could not be read. No changes were made. Please try again.",
+      "translation": "ཉེ་གནས་ཀྱི་གནས་སྡུད་ལྷག་མ་ཚུགས། བསྒྱུར་བཅོས་ག་ནི་ཡང་མ་འབད། ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.firstPassageHint",
+      "source": "Choose a Bible passage to begin, at your own pace.",
+      "translation": "ཁྱོད་རའི་མགྱོགས་ཚད་ཐོག་འགོ་བཙུགས་ནི་ལུ་དམ་པའི་གསུང་རབ་ཀྱི་གསུང་ཚན་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.returnToPassage",
+      "source": "Return to Scripture",
+      "translation": "དམ་པའི་གསུང་རབ་ལུ་ལོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.reviewError",
+      "source": "Your review queue is unavailable",
+      "translation": "ཁྱོད་ཀྱི་བསྐྱར་སྦྱོང་གྲལ་རིམ་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.reviewIntro",
+      "source": "Return to the passages ready for review, at your own pace.",
+      "translation": "ཁྱོད་རའི་མགྱོགས་ཚད་ཐོག་བསྐྱར་སྦྱོང་གི་དོན་ལུ་གྲ་སྒྲིག་ཡོད་པའི་གསུང་ཚན་ཚུ་ལུ་ལོག་ཤོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.plannedReviews",
+      "source": "On your schedule",
+      "translation": "ཁྱོད་ཀྱི་དུས་ཚོད་འཆར་གཞི་ནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.bibleIntro",
+      "source": "Choose a book, then a chapter.",
+      "translation": "དཔེ་དེབ་ཅིག་གདམ་ཞིནམ་ལས་ལེའུ་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "editorial.bibleUnavailable",
+      "source": "This translation is not available on this device. Choose an available translation.",
+      "translation": "སྐད་བསྒྱུར་འདི་ཐབས་འཕྲུལ་འདི་ནང་འཐོབ་མི་ཚུགས། འཐོབ་ཚུགས་པའི་སྐད་བསྒྱུར་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.passageUnavailable",
+      "source": "This passage is unavailable",
+      "translation": "གསུང་ཚན་འདི་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.passageUnavailableHint",
+      "source": "The complete passage could not be read. Try again or return to the Bible to choose another passage.",
+      "translation": "གསུང་ཚན་ཧྲིལ་བུ་ལྷག་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད་གནང་ཡང་ན་གསུང་ཚན་གཞན་གདམ་ནི་ལུ་དམ་པའི་གསུང་རབ་ནང་ལོག་འགྱོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.startBlocked",
+      "source": "The complete passage must load before you can begin.",
+      "translation": "ཁྱོད་ཀྱིས་འགོ་མ་བཙུགས་པའི་ཧེ་མ་གསུང་ཚན་ཧྲིལ་བུ་མངོན་གསལ་འབད་དགོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.noSession",
+      "source": "No session to display",
+      "translation": "སྟོན་ནིའི་ལས་རིམ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.noSessionHint",
+      "source": "Open a passage from the Bible to begin a session.",
+      "translation": "ལས་རིམ་ཅིག་འགོ་བཙུགས་ནི་ལུ་དམ་པའི་གསུང་རབ་ལས་གསུང་ཚན་ཅིག་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.sessionEndHint",
+      "source": "Take a moment to read this passage again, or return to it in a future session.",
+      "translation": "གསུང་ཚན་འདི་ལོག་ལྷག་ནིའི་དུས་ཚོད་བཏོན་ཡང་ན་མ་འོངས་པའི་ལས་རིམ་ནང་ལོག་ཤོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.scheduleUnknown",
+      "source": "Check your review queue for passages to revisit.",
+      "translation": "ལོག་བལྟ་དགོ་པའི་གསུང་ཚན་ཚུའི་དོན་ལུ་ཁྱོད་ཀྱི་བསྐྱར་སྦྱོང་གྲལ་རིམ་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.reviewInDays_one",
+      "source": "In {{days}} day",
+      "translation": "བསྐྱར་སྦྱོང་ཤུལ་མམ་ཚུན་གྱི་ཞག་གྲངས་: {{days}}",
+      "placeholders": [
+        "days"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Days until the next practice: {{days}}"
+    },
+    {
+      "key": "practice.reviewInDays_other",
+      "source": "In {{days}} days",
+      "translation": "བསྐྱར་སྦྱོང་ཤུལ་མམ་ཚུན་གྱི་ཞག་གྲངས་: {{days}}",
+      "placeholders": [
+        "days"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Days until the next practice: {{days}}"
+    },
+    {
+      "key": "practice.reviewInDays",
+      "source": "In {{days}} days",
+      "translation": "བསྐྱར་སྦྱོང་ཤུལ་མམ་ཚུན་གྱི་ཞག་གྲངས་: {{days}}",
+      "placeholders": [
+        "days"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Days until the next practice: {{days}}"
+    },
+    {
+      "key": "practice.globalStatsHint",
+      "source": "These figures cover all your saved passages, not just the session you have left.",
+      "translation": "ཨང་གྲངས་འདི་ཚུ་གིས་ཁྱོད་ཀྱིས་བཞག་མི་ལས་རིམ་རྐྱངམ་གཅིག་མེན་པར་བསྲུངས་ཡོད་པའི་གསུང་ཚན་ཆ་མཉམ་ཚུདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.summaryReadError",
+      "source": "Statistics could not be read. Try again to view your journey.",
+      "translation": "ཚད་རྩིས་ལྷག་མ་ཚུགས། ཁྱོད་ཀྱི་འགྲུལ་ལམ་བལྟ་ནི་ལུ་ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.ratingSaveError",
+      "source": "Your response could not be saved. The passage is still here: select your rating again to retry.",
+      "translation": "ཁྱོད་ཀྱི་ལན་བསྲུང་མ་ཚུགས། གསུང་ཚན་འདི་ན་ལུ་རང་ཡོད། ལོག་འབད་ནི་ལུ་ཁྱོད་ཀྱི་གནས་ཚད་ལོག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "practice.sessionPosition",
+      "source": "Position in the session",
+      "translation": "ལས་རིམ་ནང་གི་གནས་ས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.profileNameError",
+      "source": "Enter a name between 2 and 30 characters.",
+      "translation": "ཡིག་འབྲུ་ ༢ ལས་ ༣༠ གི་བར་ན་ཡོད་པའི་མིང་ཅིག་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.languageHint",
+      "source": "Choose the interface language. You can change it later in settings.",
+      "translation": "ངོས་འདྲ་བའི་སྐད་ཡིག་གདམ། ཤུལ་ལས་སྒྲིག་སྟངས་ནང་སོར་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.searchLanguageExample",
+      "source": "Français, English, العربية…",
+      "translation": "རྫོང་ཁ། Français, English, العربية…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.languageError",
+      "source": "The language could not be applied. Please try again.",
+      "translation": "སྐད་ཡིག་ལག་ལེན་འཐབ་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.noLanguage",
+      "source": "No language found. Try its name or language code.",
+      "translation": "སྐད་ཡིག་མ་ཐོབ། དེའི་མིང་ངམ་སྐད་ཡིག་ཨང་རྟགས་ལག་ལེན་འཐབ་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.welcomeKicker",
+      "source": "A space for Scripture",
+      "translation": "དམ་པའི་གསུང་རབ་ཀྱི་ས་ཁོངས་ཅིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.welcomeDescription",
+      "source": "Find the passages that accompany you and learn to keep them in memory, at your own pace.",
+      "translation": "ཁྱོད་དང་མཉམ་དུ་འགྲོགས་མི་གསུང་ཚན་ཚུ་འཚོལ་ཏེ་ཁྱོད་རའི་མགྱོགས་ཚད་ཐོག་བློ་ལུ་བཟུང་ནི་ལྷབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.welcomeRead",
+      "source": "Read a passage in context.",
+      "translation": "གསུང་ཚན་ཅིག་སྐབས་དོན་དང་བཅས་ལྷག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.welcomeKeep",
+      "source": "Learn it a few words at a time.",
+      "translation": "མིང་ཚིག་ཉུང་ཤོས་རེ་བྱས་ཏེ་ལྷབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.welcomeReturn",
+      "source": "Return to it through review.",
+      "translation": "བསྐྱར་སྦྱོང་ཐོག་ལས་དེ་ལུ་ལོག་ཤོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.localNotice",
+      "source": "Your space is kept on this device. Sign-in currently uses a local identity, without cloud sync.",
+      "translation": "ཁྱོད་ཀྱི་ས་ཁོངས་འདི་ཐབས་འཕྲུལ་འདི་ནང་བཞག་ཡོད། ད་ལྟོ་ནང་བསྐྱོད་འདི་སྤྲིན་མཛོད་མཉམ་འབྱུང་མེད་པར་ཉེ་གནས་ངོ་རྟགས་ལག་ལེན་འཐབ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.returning",
+      "source": "I already have a space · Sign in",
+      "translation": "ང་ལུ་ཧེ་མ་ལས་ས་ཁོངས་ཡོད་ · ནང་བསྐྱོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.profileDescription",
+      "source": "A name to recognise your personal space. No public profile to curate.",
+      "translation": "ཁྱོད་རའི་སྒེར་གྱི་ས་ཁོངས་ངོས་འཛིན་འབད་ནིའི་མིང་ཅིག མི་མང་གསལ་བཤད་བཟོ་དགོཔ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.profileNameHint",
+      "source": "Between 2 and 30 characters. A first name or nickname is enough.",
+      "translation": "ཡིག་འབྲུ་ ༢ ལས་ ༣༠ གི་བར་ན། མིང་དང་པམ་མ་གཅེས་མིང་རྐྱངམ་གཅིག་གིས་འཐུས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.adjustLater",
+      "source": "Language, appearance and pace remain available in settings.",
+      "translation": "སྐད་ཡིག་དང་འཆར་སྣང་ དེ་ལས་མགྱོགས་ཚད་ཚུ་སྒྲིག་སྟངས་ནང་འཐོབ་ཚུགས་པར་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.readyDescription",
+      "source": "You can now choose a passage and begin at your own pace.",
+      "translation": "ད་ལྟོ་ཁྱོད་ཀྱིས་གསུང་ཚན་ཅིག་གདམ་སྟེ་རང་གི་མགྱོགས་ཚད་ཐོག་འགོ་བཙུགས་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.bibleHint",
+      "source": "Begin with a translation whose text is available on this device.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་ཡིག་ཚིག་འཐོབ་ཚུགས་པའི་སྐད་བསྒྱུར་ཅིག་གིས་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.noBible",
+      "source": "No translation is bundled on this device. An available translation is needed to continue.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་སྐད་བསྒྱུར་མཉམ་སྦྲགས་མེད། འཕྲོ་མཐུད་ནི་ལུ་འཐོབ་ཚུགས་པའི་སྐད་བསྒྱུར་ཅིག་དགོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.bibleLater",
+      "source": "The interface language and Bible language are separate choices. You can change translations later.",
+      "translation": "ངོས་འདྲ་བའི་སྐད་ཡིག་དང་དམ་པའི་གསུང་རབ་ཀྱི་སྐད་ཡིག་གཉིས་གདམ་ཁ་སོ་སོ་ཨིན། ཤུལ་ལས་སྐད་བསྒྱུར་སོར་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.otherBibles",
+      "source": "About other translations",
+      "translation": "སྐད་བསྒྱུར་གཞན་ཚུའི་སྐོར་ལས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.unavailableBibles",
+      "source": "These translations are listed in the catalogue, but their text is not bundled here. They cannot be selected to begin.",
+      "translation": "སྐད་བསྒྱུར་འདི་ཚུ་དཀར་ཆག་ནང་ཐོ་བཀོད་ཡོད་རུང་དེ་ཚུའི་ཡིག་ཚིག་ན་ལུ་མཉམ་སྦྲགས་མེད། འགོ་བཙུགས་ནི་ལུ་གདམ་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.rhythmHint",
+      "source": "Choose a number of verses per session. This is a guide, not a score or a daily obligation.",
+      "translation": "ལས་རིམ་རེ་ལུ་ཚིག་བཅད་ཀྱི་གྱངས་ཁ་ཅིག་གདམ། འདི་ལམ་སྟོན་ཙམ་ཅིག་ཨིནམ་ལས་སྐུགས་སམ་ཉིན་བསྟར་གྱི་འགན་ཁུར་མེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.reminderHint",
+      "source": "A reminder, only if you want one. You can continue without enabling notifications.",
+      "translation": "ཁྱོད་ར་ལུ་དགོ་པ་ཅིན་རྐྱངམ་གཅིག་དྲན་བསྐུལ་ཅིག བརྡ་བསྐུལ་མ་ཕྱེ་བར་འཕྲོ་མཐུད་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.reminderEnableHint",
+      "source": "Enable reminders above to choose a frequency and time.",
+      "translation": "ཐེངས་གྲངས་དང་ཆུ་ཚོད་གདམ་ནི་ལུ་གོང་གི་དྲན་བསྐུལ་ཚུ་ལྕོགས་ཅན་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.fsrsTitle",
+      "source": "Return at the right time",
+      "translation": "དུས་ཚོད་འོས་འབབ་ཅན་ལུ་ལོག་ཤོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.fsrsDescription",
+      "source": "Spaced reviews help you revisit a passage after an interval adapted to your responses.",
+      "translation": "བར་མཚམས་ཅན་གྱི་བསྐྱར་སྦྱོང་གིས་ཁྱོད་ཀྱི་ལན་དང་བསྟུན་པའི་དུས་ཡུན་ཤུལ་ལས་གསུང་ཚན་ལོག་བལྟ་ནི་ལུ་ཕན་ཐོགས་འབདཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "setup.fsrsBody",
+      "source": "After each review, indicate how easily you recalled the passage. VersyFlow uses this response to schedule your next review. This is a learning aid, not a measure of your faith.",
+      "translation": "བསྐྱར་སྦྱོང་རེ་རེའི་ཤུལ་ལས་གསུང་ཚན་དྲན་གསོ་འབད་ནི་ག་དེམ་ཅིག་འཇམ་ཏོང་ཏོ་བྱུང་ཡི་ག་སྟོན། VersyFlow གིས་ལན་འདི་ལག་ལེན་འཐབ་སྟེ་ཁྱོད་ཀྱི་བསྐྱར་སྦྱོང་ཤུལ་མམ་དུས་ཚོད་བཀོདཔ་ཨིན། འདི་ལྷབ་སྦྱོང་གི་གྲོགས་རམ་ཅིག་ཨིནམ་ལས་ཁྱོད་ཀྱི་དད་པའི་ཚད་གཞི་མེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.benefit1Desc",
+      "source": "Review each verse just before you forget it: maximum retention for minimal effort.",
+      "translation": "ཚིག་བཅད་རེ་རེ་མ་བརྗེད་པའི་ཧེ་མ་ཏག་ཏག་ལུ་བསྐྱར་སྦྱོང་འབད། འབད་རྩོལ་ཆུང་ངུ་གིས་བློ་འཛིན་མཐོ་ཤོས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.benefit2Desc",
+      "source": "No time wasted on what you already know. Focus on what still needs your attention.",
+      "translation": "ཧེ་མ་ལས་ཤེས་མི་ཚུ་ལུ་དུས་ཚོད་འཕྲོ་བརླག་མི་འགྱོ། ད་རུང་དོ་སྣང་དགོ་མི་ཚུ་ལུ་དམིགས་གཏད་བསྐྱེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.benefit3Title",
+      "source": "Backed by research",
+      "translation": "ཞིབ་འཚོལ་གྱིས་རྒྱབ་སྐྱོར་ཡོདཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.benefit3Desc",
+      "source": "Built on advanced cognitive research (Free Spaced Repetition Scheduler).",
+      "translation": "མཐོ་རིམ་ཤེས་རིག་ཞིབ་འཚོལ་ (Free Spaced Repetition Scheduler) གཞི་བཞག་སྟེ་བཟོ་ཡོདཔ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.welcomeTitle",
+      "source": "Memorise the Word, at your own pace",
+      "translation": "ཁྱོད་རའི་མགྱོགས་ཚད་ཐོག་གསུང་རབ་བློ་ལུ་བཟུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.welcomeSubtitle",
+      "source": "Anchored verses, spaced review and tracked progress — nothing around the text.",
+      "translation": "བརྟན་པོར་བཞག་པའི་ཚིག་བཅད་དང་བར་མཚམས་ཅན་གྱི་བསྐྱར་སྦྱོང་ དེ་ལས་ཡར་རྒྱས་ཀྱི་ཐོ་ — གསུང་ཚིག་གི་མཐའ་འཁོར་ལུ་ཟང་ཟིང་ག་ནི་ཡང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.slide1Verse",
+      "source": "Your word is a lamp for my feet, a light on my path.",
+      "translation": "ཁྱོད་ཀྱི་གསུང་རབ་འདི་ངེའི་རྐང་པའི་སྒྲོན་མེ་དང་། ངེའི་ལམ་གྱི་འོད་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.slide1VerseRef",
+      "source": "Psalm 119:105 · KJV",
+      "translation": "གསུང་མགུར་ ༡༡༩:༡༠༥ · KJV",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.fsrsRetentionOptimal",
+      "source": "Optimal retention",
+      "translation": "བློ་འཛིན་ལེགས་ཤོས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.selectLanguageHint",
+      "source": "This language will be used for the interface and will filter suggested Bible translations.",
+      "translation": "སྐད་ཡིག་འདི་ངོས་འདྲ་བའི་དོན་ལུ་ལག་ལེན་འཐབ་ནི་དང་འོས་སྦྱོར་འབད་བའི་དམ་པའི་གསུང་རབ་སྐད་བསྒྱུར་ཚུ་བཙགས་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.optimalRetention",
+      "source": "Optimal FSRS retention",
+      "translation": "FSRS བློ་འཛིན་ལེགས་ཤོས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboarding.naturalForgetting",
+      "source": "Natural forgetting without review",
+      "translation": "བསྐྱར་སྦྱོང་མེད་པར་རང་བཞིན་གྱིས་བརྗེད་འགྱོ་ནི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.firstVerseHint",
+      "source": "Pick a passage: it becomes your verse of the day, in the translation you chose.",
+      "translation": "གསུང་ཚན་ཅིག་གདམ། འདི་ཁྱོད་ཀྱིས་གདམ་པའི་སྐད་བསྒྱུར་ནང་ཁྱོད་ཀྱི་ཉིན་མའི་ཚིག་བཅད་ལུ་འགྱུརཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.streakUnavailable",
+      "source": "Streak unavailable",
+      "translation": "རྒྱུན་མཐུད་ཐོ་འཐོབ་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.streakWeekLabel",
+      "source": "Streak over the last seven days, in universal time",
+      "translation": "འཛམ་གླིང་སྤྱི་ཚོད་ནང་འདས་པའི་ཉིནམ་བདུན་གྱི་རྒྱུན་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.noRecentVerses",
+      "source": "No verse memorised yet",
+      "translation": "ད་ལྟོ་ཚིག་བཅད་བློ་ལུ་བཟུང་ཡོདཔ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.notesDesc",
+      "source": "Semantic memory",
+      "translation": "དོན་སྤྱིའི་དྲན་ཤེས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.weekAria",
+      "source": "Streak over the last seven days in universal time",
+      "translation": "འཛམ་གླིང་སྤྱི་ཚོད་ནང་འདས་པའི་ཉིནམ་བདུན་གྱི་རྒྱུན་མཐུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.noMemorizedYet",
+      "source": "No memorized verse yet",
+      "translation": "ད་ལྟོ་བློ་ལུ་བཟུང་བའི་ཚིག་བཅད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "home.streakKeepGoing",
+      "source": "keep going at your own pace",
+      "translation": "ཁྱོད་རའི་མགྱོགས་ཚད་ཐོག་འཕྲོ་མཐུད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.leaveFocus",
+      "source": "Leave focus mode",
+      "translation": "དམིགས་གཏད་ཐབས་ལམ་ལས་ཐོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.enterFocus",
+      "source": "Read without distractions",
+      "translation": "སེམས་གཡེང་མེད་པར་ལྷག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.firstSelectedVerse",
+      "source": "First verse of the selection",
+      "translation": "གདམ་ཁའི་ཚིག་བཅད་དང་པ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.chapterNotInTranslation",
+      "source": "This chapter is not present in this translation.",
+      "translation": "ལེའུ་འདི་སྐད་བསྒྱུར་འདི་ནང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.translationNotShipped",
+      "source": "This translation is not bundled with the app.",
+      "translation": "སྐད་བསྒྱུར་འདི་གློག་རིམ་དང་མཉམ་སྦྲགས་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.highlightColors.accent",
+      "source": "Theme accent",
+      "translation": "བརྗོད་དོན་གྱི་གཙོ་མདོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.bookCount",
+      "source": "{count} book{plural}",
+      "translation": "དཔེ་དེབ་ {count}{plural}",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "bible.noResults",
+      "source": "No results for",
+      "translation": "གྲུབ་འབྲས་མ་ཐོབ་:",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "session.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "སྐར་ཆ་ {{seconds}} ནང་རང་བཞིན་གསལ་སྟོན།",
+      "placeholders": [
+        "seconds"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "session.noFlashcards",
+      "source": "No cards to review",
+      "translation": "བསྐྱར་སྦྱོང་འབད་ནིའི་ཤོག་བྱང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "session.noFlashcardsHint",
+      "source": "Cards fill up with the verses you memorise on this device.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་ཁྱོད་ཀྱིས་བློ་ལུ་བཟུང་མི་ཚིག་བཅད་ཚུ་གིས་ཤོག་བྱང་ཚུ་གངམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "session.cardsUnavailable",
+      "source": "Cards unavailable right now",
+      "translation": "ད་ལྟོ་ཤོག་བྱང་ཚུ་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "session.cardsUnavailableHint",
+      "source": "Verses could not be read on this device. Nothing was erased.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་ཚིག་བཅད་ཚུ་ལྷག་མ་ཚུགས། ག་ནི་ཡང་བསུབས་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "review.autoRevealIn",
+      "source": "Auto-reveal in {{seconds}}s",
+      "translation": "སྐར་ཆ་ {{seconds}} ནང་རང་བཞིན་གསལ་སྟོན།",
+      "placeholders": [
+        "seconds"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "review.summaryUnavailable",
+      "source": "Summary unavailable right now",
+      "translation": "ད་ལྟོ་བཅུད་དོན་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "review.summaryUnavailableHint",
+      "source": "Statistics could not be read. Your session is still recorded.",
+      "translation": "ཚད་རྩིས་ལྷག་མ་ཚུགས། ཁྱོད་ཀྱི་ལས་རིམ་ད་རུང་ཐོ་བཀོད་འབད་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.unavailableHint",
+      "source": "Try again later to see your progress.",
+      "translation": "ཁྱོད་ཀྱི་ཡར་རྒྱས་བལྟ་ནི་ལུ་ཤུལ་ལས་ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.noComparison",
+      "source": "No comparison available",
+      "translation": "ག་བསྡུར་འཐོབ་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.masteryExplanation",
+      "source": "Mastered verses out of all memorized verses",
+      "translation": "བློ་ལུ་བཟུང་བའི་ཚིག་བཅད་ཆ་མཉམ་ལས་བྱང་ཆུབ་པའི་ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "progress.avgReview",
+      "source": "Average time per review",
+      "translation": "བསྐྱར་སྦྱོང་རེ་ལུ་ཆ་སྙོམས་དུས་ཚོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.openHubHint",
+      "source": "Appearance, translation, data, privacy",
+      "translation": "འཆར་སྣང་། སྐད་བསྒྱུར། གནས་སྡུད། སྒེར་གསང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.bgNoneHint",
+      "source": "The theme background, with no image or gradient.",
+      "translation": "པར་དང་མདོག་རིམ་མེད་པའི་བརྗོད་དོན་རྒྱབ་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.bgImageHint",
+      "source": "The theme gallery background, with an accent drawn from the image.",
+      "translation": "པར་ལས་བཏོན་པའི་གཙོ་མདོག་དང་བཅས་པའི་བརྗོད་དོན་པར་མཛོད་རྒྱབ་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.themePreset",
+      "source": "Colour preset",
+      "translation": "ཚོས་གཞི་སྔོན་སྒྲིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.themePresetHint",
+      "source": "Official palette applied across the whole interface.",
+      "translation": "ངོས་འདྲ་བ་ཧྲིལ་བུའི་ནང་ལག་ལེན་འཐབ་པའི་གཞུང་འབྲེལ་ཚོས་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.deleteAccountHint",
+      "source": "Deleting the account requires a connected session: it is not possible offline from this device, so that unsynced data is never deleted.",
+      "translation": "རྩིས་ཐོ་བཏོན་གཏང་ནི་ལུ་མཐུད་ཡོད་པའི་ལས་རིམ་ཅིག་དགོ། མཉམ་འབྱུང་མ་འབད་བའི་གནས་སྡུད་ནམ་ཡང་མ་བསུབ་ནིའི་དོན་ལུ་ཐབས་འཕྲུལ་འདི་ལས་ཡོངས་འབྲེལ་མེད་པར་འབད་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.scope",
+      "source": "Export the memorized passages for this local account, including their saved progress. Notes, settings and detailed review history are not included.",
+      "translation": "ཉེ་གནས་རྩིས་ཐོ་འདིའི་བློ་ལུ་བཟུང་བའི་གསུང་ཚན་དང་བསྲུངས་ཡོད་པའི་ཡར་རྒྱས་ཚུ་ཕྱིར་འདྲེན་འབད། དྲན་ཐོ་དང་སྒྲིག་སྟངས་ དེ་ལས་རྒྱས་བཤད་བསྐྱར་སྦྱོང་ལོ་རྒྱུས་ཚུ་མི་ཚུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.localOnly",
+      "source": "Automatic backups and cloud sync are not available. Export a file manually and keep a copy in a safe place. Signing in does not enable cloud storage.",
+      "translation": "རང་བཞིན་རྒྱབ་ཐག་དང་སྤྲིན་མཛོད་མཉམ་འབྱུང་འཐོབ་མི་ཚུགས། ཡིག་སྣོད་ལག་ཐོག་ལས་ཕྱིར་འདྲེན་འབད་དེ་འདྲ་བཤུས་ཅིག་ཉེན་སྲུང་ཅན་གྱི་ས་ཁར་བཞག ནང་བསྐྱོད་འབད་མི་གིས་སྤྲིན་མཛོད་གསོག་འཇོག་ལྕོགས་ཅན་མི་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.preview",
+      "source": "{{count}} passage(s) validated in this file.",
+      "translation": "ཡིག་སྣོད་འདི་ནང་གསུང་ཚན་ {{count}} བདེན་དཔྱད་འབད་ཡོད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.preserve",
+      "source": "Only missing passages will be added to the current account. Existing passages and their progress will not be replaced. An interrupted import can be resumed by selecting the same file again.",
+      "translation": "ད་ལྟོའི་རྩིས་ཐོ་ནང་མ་ཚང་བའི་གསུང་ཚན་ཚུ་རྐྱངམ་གཅིག་ཁ་སྐོང་རྐྱབ་འོང་། ཧེ་མ་ལས་ཡོད་པའི་གསུང་ཚན་དང་དེ་ཚུའི་ཡར་རྒྱས་ཚབ་མི་བཙུགས། བར་ཆད་བྱུང་བའི་ནང་འདྲེན་འདི་ཡིག་སྣོད་དེ་རང་ལོག་གདམ་སྟེ་འཕྲོ་མཐུད་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.result",
+      "source": "{{count}} passage(s) added · {{skipped}} already present or duplicated.",
+      "translation": "གསུང་ཚན་ {{count}} ཁ་སྐོང་རྐྱབས་ཡོད་ · {{skipped}} ཧེ་མ་ལས་ཡོདཔ་མ་ཟློས་པ།",
+      "placeholders": [
+        "count",
+        "skipped"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.partial",
+      "source": "Import stopped: {{count}} passage(s) added, {{skipped}} skipped. Existing progress was not replaced. Select the file again to resume.",
+      "translation": "ནང་འདྲེན་བཀག་ཡོད་: གསུང་ཚན་ {{count}} ཁ་སྐོང་རྐྱབས་ཡོད། {{skipped}} བཞག་ཡོད། ཧེ་མ་ལས་ཡོད་པའི་ཡར་རྒྱས་ཚབ་མ་བཙུགས། འཕྲོ་མཐུད་ནི་ལུ་ཡིག་སྣོད་ལོག་གདམ།",
+      "placeholders": [
+        "count",
+        "skipped"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.accountRequired",
+      "source": "Sign in to a local account to export or import passages.",
+      "translation": "གསུང་ཚན་ཕྱིར་འདྲེན་ནམ་ནང་འདྲེན་འབད་ནི་ལུ་ཉེ་གནས་རྩིས་ཐོ་ནང་བསྐྱོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.invalidFile",
+      "source": "Invalid or unsupported backup. Use a VersyFlow version 1 file or a legacy record array, no larger than 10 MB. Nothing was imported.",
+      "translation": "ནུས་མེད་དམ་རྒྱབ་སྐྱོར་མེད་པའི་རྒྱབ་ཐག 10 MB ལས་མ་སྦོམ་པའི་ VersyFlow ཐོན་རིམ་ ༡ གི་ཡིག་སྣོད་དམ་ཧེ་མའི་དྲན་ཐོ་ལག་ལེན་འཐབ། ག་ནི་ཡང་ནང་འདྲེན་མ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.cloud",
+      "source": "Cloud sync",
+      "translation": "སྤྲིན་མཛོད་མཉམ་འབྱུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.exported",
+      "source": "{{count}} verse(s) exported",
+      "translation": "ཚིག་བཅད་ {{count}} ཕྱིར་འདྲེན་འབད་ཡོད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.backupScreen.exportFailed",
+      "source": "Export is not possible right now",
+      "translation": "ད་ལྟོ་ཕྱིར་འདྲེན་འབད་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appIconHint",
+      "source": "On mobile, updates your home-screen icon. On web and desktop, updates the tab favicon and in-app brand icon.",
+      "translation": "འགྲུལ་འཕྲིན་ནང་ཁྱོད་ཀྱི་གདོང་ཤོག་ངོས་དཔར་དུས་མཐུན་བཟོཝ་ཨིན། ཝེབ་དང་གློག་རིག་ནང་མཆོང་ལྡེའི་ངོས་དཔར་དང་གློག་རིམ་ནང་གི་ལས་རྟགས་དུས་མཐུན་བཟོཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.appIconSeasonal",
+      "source": "Free seasonal edition",
+      "translation": "དུས་ཚིགས་ཀྱི་རིན་མེད་དཔར་ཐེངས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.playful",
+      "source": "Pop, 3D & Mascot",
+      "translation": "དེང་རབས་དང་ 3D དེ་ལས་བཀྲ་ཤིས་གཟུགས་བརྙན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.engraved",
+      "source": "Carved in Creation",
+      "translation": "བཀོད་པའི་རྡོ་བརྐོས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.atelier",
+      "source": "Atelier, Stone & Couture",
+      "translation": "བཟོ་གྲྭ་དང་རྡོ་བརྐོས་ དེ་ལས་འཚེམ་དྲུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.retroTech",
+      "source": "Retro, Mecha & Cyber-HUD",
+      "translation": "སྔོན་སྲོལ་དང་འཕྲུལ་ཆས་ དེ་ལས་དྲ་རྒྱའི་བརྡ་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.cosmos",
+      "source": "Cosmos, Moon & Stained Glass",
+      "translation": "མཁའ་དབྱིངས་དང་ཟླ་བ་ དེ་ལས་ཚོན་ཤེལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.sanctuary",
+      "source": "Treasures, Wax Seal & Arcade",
+      "translation": "གཏེར་མཛོད་དང་ལཱ་ཐམ་ དེ་ལས་གཞུ་དབྱིབས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.iconFamilies.illustrated",
+      "source": "Illustrated Worlds & 3D Paper",
+      "translation": "རི་མོའི་འཇིག་རྟེན་དང་ 3D ཤོག་གུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.reducedTransparencyHint",
+      "source": "Opaque surfaces, no glass effect.",
+      "translation": "དྭངས་གསལ་མེད་པའི་ངོས་གཞི། ཤེལ་གྱི་ནུས་པ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.highContrastHint",
+      "source": "Stronger outlines, dimmed decorative background.",
+      "translation": "མཐའ་ཐིག་གསལ་ཤོས་དང་མཛེས་རྒྱན་རྒྱབ་གཞི་མདངས་དམའ་བ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.learningSection",
+      "source": "Semantic Learning",
+      "translation": "དོན་སྤྱིའི་ལྷབ་སྦྱོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.devPanel",
+      "source": "Test panel (mock, local data)",
+      "translation": "བརྟག་དཔྱད་སྒྲོམ་ (དཔེ་བཟོས་ ཉེ་གནས་གནས་སྡུད)",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.semanticTree",
+      "source": "Semantic tree & modes",
+      "translation": "དོན་སྤྱིའི་ལྗོན་ཤིང་དང་ཐབས་ལམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navigationSettings",
+      "source": "Visible pages & menu",
+      "translation": "མཐོང་ཚུགས་པའི་ཤོག་ལེབ་དང་དཀར་ཆག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navigationHint",
+      "source": "Choose which pages are visible in the bottom navigation bar. Hiding a page does not remove its feature.",
+      "translation": "འོག་གི་འགྲུལ་བསྐྱོད་ཐིག་ཁྲམ་ནང་ཤོག་ལེབ་ག་འདི་ཚུ་མཐོང་ཚུགས་ག་གདམ། ཤོག་ལེབ་སྦ་བཞག་མི་གིས་དེའི་ཁྱད་ཆོས་མི་བཏོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navigationMenu",
+      "source": "Menu pages (hamburger)",
+      "translation": "དཀར་ཆག་གི་ཤོག་ལེབ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.testNotification",
+      "source": "Test a local notification",
+      "translation": "ཉེ་གནས་བརྡ་བསྐུལ་ཅིག་བརྟག་དཔྱད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.notificationPushHint",
+      "source": "Enables push reminders on this device (no server) using the times above.",
+      "translation": "གོང་གི་ཆུ་ཚོད་ཚུ་ལག་ལེན་འཐབ་སྟེ་ཐབས་འཕྲུལ་འདི་ནང་ (སར་བར་མེད་པར་) དྲན་བསྐུལ་ལྕོགས་ཅན་བཟོཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.remindersDemoNote",
+      "source": "Demo mode: reminders are saved on this device only, no notification is actually scheduled.",
+      "translation": "དཔེ་སྟོན་ཐབས་ལམ་: དྲན་བསྐུལ་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་རྐྱངམ་གཅིག་བསྲུངས་ཡོད། བརྡ་བསྐུལ་ངོ་མ་དུས་ཚོད་བཀོད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.tagTo",
+      "source": "Tag this verse with a concept",
+      "translation": "ཚིག་བཅད་འདི་ལུ་དོན་སྤྱི་ཅིག་གི་ངོ་རྟགས་བཀལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.tagPlaceholder",
+      "source": "e.g. faith, forgiveness, Eternal…",
+      "translation": "དཔེར་ན་ དད་པ། བཟོད་བསྲན། རྟག་བརྟན་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.tagHint",
+      "source": "Added immediately to your semantic tree",
+      "translation": "ཁྱོད་ཀྱི་དོན་སྤྱིའི་ལྗོན་ཤིང་ནང་འཕྲལ་ཁམས་ཅིག་ཁ་སྐོང་རྐྱབས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.verseBar.tagSaved",
+      "source": "Tagged — concept added to your semantic tree",
+      "translation": "ངོ་རྟགས་བཀལ་ཡོད་ — དོན་སྤྱི་འདི་ཁྱོད་ཀྱི་དོན་སྤྱིའི་ལྗོན་ཤིང་ནང་ཁ་སྐོང་རྐྱབས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.activitiesSection",
+      "source": "Activities & Personal Data",
+      "translation": "བྱ་བ་དང་སྒེར་གྱི་གནས་སྡུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataRow",
+      "source": "My activities, tags & highlights",
+      "translation": "ངེའི་བྱ་བ་དང་ངོ་རྟགས་ དེ་ལས་ཚོན་རྟགས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataHighlightsCount",
+      "source": "{count} highlighted verse{plural}",
+      "translation": "ཚོན་རྟགས་བཀལ་བའི་ཚིག་བཅད་ {count}{plural}",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.dataSemanticTags",
+      "source": "My semantic tags",
+      "translation": "ངེའི་དོན་སྤྱིའི་ངོ་རྟགས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.navMenuToggleHint",
+      "source": "Choose which hamburger menu pages stay visible.",
+      "translation": "དཀར་ཆག་གི་ཤོག་ལེབ་ག་འདི་ཚུ་མཐོང་ཚུགས་པར་བཞག་ནི་ཨིན་ན་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.remindersOffHint",
+      "source": "Reminders stay off: no notification will be sent on this device.",
+      "translation": "དྲན་བསྐུལ་བཀག་སྟེ་ཡོད་: ཐབས་འཕྲུལ་འདི་ནང་བརྡ་བསྐུལ་ག་ནི་ཡང་མི་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.probingTranslations",
+      "source": "Checking available translations…",
+      "translation": "འཐོབ་ཚུགས་པའི་སྐད་བསྒྱུར་ཚུ་ཞིབ་དཔྱད་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.translationNotInBuild",
+      "source": "This version is not included in this build: it cannot be downloaded.",
+      "translation": "ཐོན་རིམ་འདི་བཟོ་སྐྲུན་འདི་ནང་མ་ཚུདཔ་ལས་ཕབ་ལེན་འབད་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.translationNotInBuildHint",
+      "source": "This version is not included in this build.",
+      "translation": "ཐོན་རིམ་འདི་བཟོ་སྐྲུན་འདི་ནང་མ་ཚུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settings.probeFailed",
+      "source": "The “on device / to download” status could not be determined. Translations included in this build remain usable.",
+      "translation": "“ཐབས་འཕྲུལ་ནང་ཡོདཔ་ / ཕབ་ལེན་འབད་དགོཔ་” གི་གནས་སྟངས་ངེས་གཏན་བཟོ་མ་ཚུགས། བཟོ་སྐྲུན་འདི་ནང་ཚུད་པའི་སྐད་བསྒྱུར་ཚུ་ལག་ལེན་འཐབ་བཏུབ་པར་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "comparison.autoLanguage",
+      "source": "Active version language",
+      "translation": "ལག་ལེན་བཞིན་པའི་ཐོན་རིམ་གྱི་སྐད་ཡིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "family.localAnswersHint",
+      "source": "In local mode, session answers stay here: there is no remote server to send them to.",
+      "translation": "ཉེ་གནས་ཐབས་ལམ་ནང་ལས་རིམ་གྱི་ལན་ཚུ་ན་ལུ་སྡོདཔ་ཨིན་: གཏང་སའི་ཐག་རིང་སར་བར་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "family.emptyMembersHint",
+      "source": "Invite the first person: the streak and the leaderboard fill up from their first review.",
+      "translation": "མི་དང་པ་མགྲོན་བརྡ་འབད་: ཁོང་གི་བསྐྱར་སྦྱོང་དང་པ་ལས་རྒྱུན་མཐུད་དང་ཨང་རིམ་ཐོ་ཡིག་གངམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "family.generateFailed",
+      "source": "The code could not be created. Try again in a moment.",
+      "translation": "ཨང་རྟགས་བཟོ་མ་ཚུགས། ཡུདཔ་ཅིག་ལས་ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "semantic.translationUnavailable",
+      "source": "This translation is not shipped on this device; semantic cues are still shown.",
+      "translation": "སྐད་བསྒྱུར་འདི་ཐབས་འཕྲུལ་འདི་ནང་མེད་རུང་དོན་སྤྱིའི་བརྡ་མཚོན་ཚུ་ད་རུང་སྟོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "semantic.textsUnavailable",
+      "source": "Verse text is not shipped on this device; only references are shown.",
+      "translation": "ཚིག་བཅད་ཀྱི་ཡིག་ཚིག་ཐབས་འཕྲུལ་འདི་ནང་མེད་པས་ལུང་འདྲེན་རྐྱངམ་གཅིག་སྟོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.autoFlipIn",
+      "source": "Auto-flip in {{seconds}}s",
+      "translation": "སྐར་ཆ་ {{seconds}} ནང་རང་བཞིན་སྒྱུར་ནི།",
+      "placeholders": [
+        "seconds"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.maskMode",
+      "source": "Masking mode",
+      "translation": "སྦ་བཞག་ཐབས་ལམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.maskLevel",
+      "source": "Masking level",
+      "translation": "སྦ་བཞག་གནས་རིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.maskLevelHint",
+      "source": "The higher the level, the more words to recall.",
+      "translation": "གནས་རིམ་མཐོ་སུ་འགྱོ་བ་ཅིན་དྲན་གསོ་འབད་དགོ་པའི་མིང་ཚིག་མང་སུ་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.manualMaskHint",
+      "source": "Tap a word to mask or unmask it.",
+      "translation": "མིང་ཚིག་ཅིག་སྦ་ནི་འམ་གསལ་སྟོན་འབད་ནི་ལུ་དེ་གུ་མནན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.manualHint",
+      "source": "Tap a visible word to mask it.",
+      "translation": "མཐོང་ཚུགས་པའི་མིང་ཚིག་ཅིག་སྦ་ནི་ལུ་དེ་གུ་མནན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.typeHint",
+      "source": "Type in the blanks: memory speaks, not the text.",
+      "translation": "ས་སྟོང་ཚུ་ནང་ཡི་གུ་བྲིས་: ཡིག་ཚིག་མེན་པར་དྲན་ཤེས་ཀྱིས་སླབ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.decreaseMask",
+      "source": "Mask fewer words",
+      "translation": "མིང་ཚིག་ཉུང་སུ་སྦ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.increaseMask",
+      "source": "Mask more words",
+      "translation": "མིང་ཚིག་མང་སུ་སྦ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.maskThisWord",
+      "source": "Mask this word",
+      "translation": "མིང་ཚིག་འདི་སྦ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.maskedWordInput",
+      "source": "Masked word {{index}}",
+      "translation": "སྦ་བཞག་པའི་མིང་ཚིག་ {{index}}",
+      "placeholders": [
+        "index"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.wordsFound",
+      "source": "words recalled",
+      "translation": "དྲན་གསོ་འབད་བའི་མིང་ཚིག་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.cardsRecallVerse",
+      "source": "Recall the verse from memory",
+      "translation": "ཚིག་བཅད་འདི་བློ་ཐོག་ལས་དྲན་གསོ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.flipBack",
+      "source": "Back to the reference",
+      "translation": "ལུང་འདྲེན་ལུ་ལོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.referenceFromMemory",
+      "source": "THE REFERENCE, FROM MEMORY",
+      "translation": "བློ་ཐོག་ལས་ལུང་འདྲེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.referencePlaceholder",
+      "source": "Book chapter:verse",
+      "translation": "དཔེ་དེབ་ ལེའུ་:ཚིག་བཅད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "workspace.referenceExpected",
+      "source": "Expected reference: {{reference}}",
+      "translation": "རེ་བ་བསྐྱེད་པའི་ལུང་འདྲེན་: {{reference}}",
+      "placeholders": [
+        "reference"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notifications.unavailable",
+      "source": "Notifications unavailable right now",
+      "translation": "ད་ལྟོ་བརྡ་བསྐུལ་ཚུ་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.avatarHint",
+      "source": "Without a photo, an illustration is chosen automatically from your name.",
+      "translation": "པར་མེད་པ་ཅིན་ཁྱོད་ཀྱི་མིང་ལས་རི་མོ་ཅིག་རང་བཞིན་གྱིས་གདམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.sloganPlaceholder",
+      "source": "e.g. “Sharp mind, strong faith”",
+      "translation": "དཔེར་ན་ “རིག་པ་གསལ་ཏོག་ཏོ། དད་པ་བརྟན་ཏོག་ཏོ།”",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.sloganHint",
+      "source": "Optional — shown under your name on your profile (60 characters max).",
+      "translation": "གདམ་ཁ་ཅན་ — ཁྱོད་ཀྱི་གསལ་བཤད་ནང་མིང་གི་འོག་ལུ་སྟོནམ་ཨིན་ (མང་ཤོས་ཡིག་འབྲུ་ ༦༠)།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.harmonizedCover",
+      "source": "Local harmonized cover",
+      "translation": "ཉེ་གནས་མཐུན་སྒྲིག་ཅན་གྱི་རྒྱབ་གཟུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.defaultSlogan",
+      "source": "A verse meditated daily takes lasting root.",
+      "translation": "ཉིན་བསྟར་བསྒོམས་པའི་ཚིག་བཅད་ཀྱིས་རྩ་བ་བརྟན་པོ་ཚུགསཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "profile.localPrivacyNote",
+      "source": "Your profile photo is stored on this device.",
+      "translation": "ཁྱོད་ཀྱི་གསལ་བཤད་པར་འདི་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "mastery.loading",
+      "source": "Loading mastery…",
+      "translation": "བྱང་ཆུབ་གནས་རིམ་མངོན་གསལ་འབད་དོ་…",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "mastery.noneYet",
+      "source": "No verse worked on yet",
+      "translation": "ད་ལྟོ་སྦྱོང་བརྡར་འབད་བའི་ཚིག་བཅད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "mastery.noneYetHint",
+      "source": "Start a memorization session: mastery appears after the first one.",
+      "translation": "བློ་འཛིན་ལས་རིམ་ཅིག་འགོ་བཙུགས་: ལས་རིམ་དང་པའི་ཤུལ་ལས་བྱང་ཆུབ་གནས་རིམ་འཐོན་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "mastery.unavailable",
+      "source": "Mastery unavailable right now",
+      "translation": "ད་ལྟོ་བྱང་ཆུབ་གནས་རིམ་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "mastery.unavailableHint",
+      "source": "Levels could not be read. Nothing was erased.",
+      "translation": "གནས་རིམ་ཚུ་ལྷག་མ་ཚུགས། ག་ནི་ཡང་བསུབས་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "collections.favoritesUnavailable",
+      "source": "Your favorites could not be read. Your data is intact.",
+      "translation": "ཁྱོད་ཀྱི་དགའ་ཤོས་ཚུ་ལྷག་མ་ཚུགས། ཁྱོད་ཀྱི་གནས་སྡུད་ཉམས་མེད་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "achievements.noneYetHint",
+      "source": "Memorize a first verse: achievements unlock as you review.",
+      "translation": "ཚིག་བཅད་དང་པ་བློ་ལུ་བཟུང་: བསྐྱར་སྦྱོང་འབད་བའི་སྐབས་གྲུབ་འབྲས་ཚུ་ཁ་ཕྱེ་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "achievements.unavailable",
+      "source": "Achievements unavailable right now",
+      "translation": "ད་ལྟོ་གྲུབ་འབྲས་ཚུ་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "achievements.unavailableHint",
+      "source": "Your progress could not be read on this device. Nothing is lost.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་ཁྱོད་ཀྱི་ཡར་རྒྱས་ལྷག་མ་ཚུགས། ག་ནི་ཡང་བརླག་སྟོར་མ་ཤོར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.revealFromMemory",
+      "source": "Recall the verse word by word, without reading it.",
+      "translation": "ཚིག་བཅད་འདི་མ་ལྷག་པར་མིང་ཚིག་རེ་རེ་བཞིན་བློ་ཐོག་ལས་དྲན་གསོ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodProgressive",
+      "source": "Progressive masking",
+      "translation": "རིམ་གྱིས་སྦ་བཞག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodProgressiveDesc",
+      "source": "Words disappear one by one, from the last to the first.",
+      "translation": "མིང་ཚིག་ཚུ་མཇུག་ལས་འགོ་ཚུན་རེ་རེ་བཞིན་ཡལ་འགྱོཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodIncremental",
+      "source": "Incremental reveal",
+      "translation": "རིམ་གྱིས་གསལ་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodIncrementalDesc",
+      "source": "The verse comes back in small groups of words.",
+      "translation": "ཚིག་བཅད་འདི་མིང་ཚིག་སྡེ་ཚན་ཆུང་ཀུ་རེ་བྱས་ཏེ་ལོག་འཐོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodRecall",
+      "source": "Active recall",
+      "translation": "རང་སྟོབས་དྲན་གསོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodRecallDesc",
+      "source": "Recite from memory, then check.",
+      "translation": "བློ་ཐོག་ལས་སྐྱོར་ཞིནམ་ལས་བརྟག་དཔྱད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodCardsDesc",
+      "source": "Front: the opening words. Back: the whole verse.",
+      "translation": "མདུན་ངོས་: འགོ་བཙུགས་མིང་ཚིག་ཚུ། རྒྱབ་ངོས་: ཚིག་བཅད་ཧྲིལ་བུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodWritingDesc",
+      "source": "Write the verse, word by word, and see the gaps.",
+      "translation": "ཚིག་བཅད་འདི་མིང་ཚིག་རེ་རེ་བཞིན་བྲིས་ཏེ་མ་ཚང་ས་ཚུ་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodSmart",
+      "source": "Adaptive masking",
+      "translation": "བསྟུན་ཤེས་སྦ་བཞག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.methodSmartDesc",
+      "source": "Harder words stay hidden longer.",
+      "translation": "མིང་ཚིག་ལཱ་ཁག་ཚུ་ཡུན་རིངམོ་སྦེ་སྦ་སྟེ་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "memory.noVerseChosenHint",
+      "source": "Pick a verse in the Bible: the method will apply to its text.",
+      "translation": "དམ་པའི་གསུང་རབ་ནང་ཚིག་བཅད་ཅིག་གདམ་: ཐབས་ལམ་འདི་དེའི་ཡིག་ཚིག་ལུ་འཇུག་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.chronologicalSubtitle",
+      "source": "Timeline and full list",
+      "translation": "དུས་རིམ་དང་ཐོ་ཡིག་ཆ་ཚང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.emptyDesc",
+      "source": "Your review sessions will appear here chronologically after your first review.",
+      "translation": "ཁྱོད་ཀྱི་བསྐྱར་སྦྱོང་དང་པའི་ཤུལ་ལས་བསྐྱར་སྦྱོང་ལས་རིམ་ཚུ་དུས་རིམ་བཞིན་ན་ལུ་འཐོན་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.avgStability",
+      "source": "Avg. stability",
+      "translation": "ཆ་སྙོམས་བརྟན་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.legacyNotice",
+      "source": "Last known review ({{count}} total) — earlier sessions are not reconstructed.",
+      "translation": "མཐའ་མའི་ཤེས་རྟོགས་བསྐྱར་སྦྱོང་ (བསྡོམས་ {{count}}) — ཧེ་མའི་ལས་རིམ་ཚུ་ལོག་བཟོ་མེད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.unavailable",
+      "source": "History unavailable right now",
+      "translation": "ད་ལྟོ་ལོ་རྒྱུས་འཐོབ་མི་ཚུགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "history.unavailableDesc",
+      "source": "Reviews could not be read on this device. Nothing was erased.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་བསྐྱར་སྦྱོང་ཚུ་ལྷག་མ་ཚུགས། ག་ནི་ཡང་བསུབས་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.conceptMissing",
+      "source": "This concept was not found",
+      "translation": "དོན་སྤྱི་འདི་མ་ཐོབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.communityMissing",
+      "source": "This community was not found",
+      "translation": "སྡེ་ཚན་འདི་མ་ཐོབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.semanticMissingHint",
+      "source": "Return to your references to choose another item.",
+      "translation": "རྣམ་གྲངས་གཞན་ཅིག་གདམ་ནི་ལུ་ཁྱོད་རའི་ལུང་འདྲེན་ཚུ་ལུ་ལོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.readError",
+      "source": "This content could not be read",
+      "translation": "ནང་དོན་འདི་ལྷག་མ་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.readErrorHint",
+      "source": "No data was deleted. Try again to read your local content.",
+      "translation": "གནས་སྡུད་ག་ནི་ཡང་བསུབས་མེད། ཁྱོད་ཀྱི་ཉེ་གནས་ནང་དོན་ལྷག་ནི་ལུ་ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.semanticIntro",
+      "source": "Explore the ideas connecting your passages. Your own concepts stay separate from the references included with the app.",
+      "translation": "ཁྱོད་ཀྱི་གསུང་ཚན་ཚུ་མཐུད་མི་བསམ་གཞི་ཚུ་ཞིབ་འཚོལ་འབད། ཁྱོད་རའི་དོན་སྤྱི་ཚུ་གློག་རིམ་ནང་ཡོད་པའི་ལུང་འདྲེན་ཚུ་ལས་སོ་སོར་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.concepts",
+      "source": "Concepts",
+      "translation": "དོན་སྤྱི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.collectionsIntro",
+      "source": "Gather passages by theme. Your collections are stored on this device.",
+      "translation": "བརྗོད་དོན་བཞིན་གསུང་ཚན་ཚུ་བསྡུ་སྒྲིག་འབད། ཁྱོད་ཀྱི་ཕྱོགས་སྒྲིག་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.collectionNameError",
+      "source": "Enter a name between 1 and 60 characters.",
+      "translation": "ཡིག་འབྲུ་ ༡ ལས་ ༦༠ གི་བར་ན་ཡོད་པའི་མིང་ཅིག་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.collectionDuplicate",
+      "source": "A collection already has this name.",
+      "translation": "ཕྱོགས་སྒྲིག་ཅིག་ལུ་ཧེ་མ་ལས་མིང་འདི་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.collectionSaveError",
+      "source": "The collection could not be saved. Your name is still here: try again.",
+      "translation": "ཕྱོགས་སྒྲིག་བསྲུང་མ་ཚུགས། ཁྱོད་ཀྱི་མིང་ད་རུང་ན་ལུ་ཡོད་: ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.collectionNameHint",
+      "source": "Up to 60 characters. Choose an easy-to-find name.",
+      "translation": "ཡིག་འབྲུ་ ༦༠ ཚུན། འཚོལ་འཇམ་པའི་མིང་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.freeRecallHint",
+      "source": "Free practice to recall your passages. This view does not change your mastery level or review schedule.",
+      "translation": "ཁྱོད་ཀྱི་གསུང་ཚན་ཚུ་དྲན་གསོ་འབད་ནིའི་རང་དབང་སྦྱོང་བརྡར། མཐོང་སྣང་འདི་གིས་ཁྱོད་ཀྱི་བྱང་ཆུབ་གནས་རིམ་མམ་བསྐྱར་སྦྱོང་དུས་ཚོད་མི་སོར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.freeRecallEnd",
+      "source": "You have gone through your passages. Find scheduled reviews in your queue.",
+      "translation": "ཁྱོད་ཀྱིས་གསུང་ཚན་ཚུ་བལྟ་ཚར་ཡི། ཁྱོད་ཀྱི་གྲལ་རིམ་ནང་དུས་ཚོད་བཀོད་པའི་བསྐྱར་སྦྱོང་ཚུ་འཚོལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.recallBeforeReveal",
+      "source": "Take a moment to recall the passage, then show the text to compare with the original.",
+      "translation": "གསུང་ཚན་དྲན་གསོ་འབད་ནི་ལུ་དུས་ཚོད་དུམ་གྲ་ཅིག་བཏོན་ཞིནམ་ལས་ངོ་མ་དང་ག་བསྡུར་འབད་ནི་ལུ་ཡིག་ཚིག་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.rateAfterReveal",
+      "source": "After showing the text, rate your recall.",
+      "translation": "ཡིག་ཚིག་སྟོན་ཚར་བའི་ཤུལ་ལས་ཁྱོད་ཀྱི་དྲན་ཤེས་ལུ་གནས་ཚད་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "journey.continueHint",
+      "source": "Show the text and choose a rating before continuing.",
+      "translation": "འཕྲོ་མ་མཐུད་པའི་ཧེ་མ་ཡིག་ཚིག་སྟོན་ཏེ་གནས་ཚད་ཅིག་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.saveError",
+      "source": "Your space could not be saved. Please try again.",
+      "translation": "ཁྱོད་ཀྱི་ས་ཁོངས་བསྲུང་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.shareDesc",
+      "source": "Invitations and group learning are still in development.",
+      "translation": "མགྲོན་བརྡ་དང་སྡེ་ཚན་ལྷབ་སྦྱོང་ཚུ་ད་རུང་བཟོ་བསྐྲུན་འབད་བཞིན་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.demoBible",
+      "source": "In the local demo, only the bundled Louis Segond translation is available on this device.",
+      "translation": "ཉེ་གནས་དཔེ་སྟོན་ནང་ཐབས་འཕྲུལ་འདི་གུ་མཉམ་སྦྲགས་ཡོད་པའི་ Louis Segond སྐད་བསྒྱུར་རྐྱངམ་གཅིག་འཐོབ་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.demoNotice",
+      "source": "Local demo: use fictional credentials, not a personal password. This account will not be synced.",
+      "translation": "ཉེ་གནས་དཔེ་སྟོན་: སྒེར་གྱི་གསང་ཚིག་མེན་པར་བཅོས་མའི་ངོ་སྤྲོད་ཡིག་ཆ་ལག་ལེན་འཐབ། རྩིས་ཐོ་འདི་མཉམ་འབྱུང་མི་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.welcomeKicker",
+      "source": "A journey of faith, one verse at a time.",
+      "translation": "དད་པའི་འགྲུལ་ལམ་ཅིག ཚིག་བཅད་རེ་རེ་བཞིན་དུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.welcomeLabel",
+      "source": "WELCOME HOME",
+      "translation": "བྱོན་པ་ལེགས་སོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.welcomeTitle",
+      "source": "Keep the Word close to your heart.",
+      "translation": "གསུང་རབ་འདི་ཁྱོད་རའི་སྙིང་ཁར་ཉེ་བར་བཞག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.welcomeMessage",
+      "source": "Resist the devil with the Word. Preserve an eternal legacy.",
+      "translation": "གསུང་རབ་ཀྱི་ཐོག་ལས་བདུད་ལུ་གདོང་ལེན་འབད། རྟག་བརྟན་གྱི་ཤུལ་བཞག་ཉམས་སྲུང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.welcomeDesc",
+      "source": "Memorize Scripture, grow at your own pace and pass on what matters, together.",
+      "translation": "དམ་པའི་གསུང་རབ་བློ་ལུ་བཟུང་། རང་གི་མགྱོགས་ཚད་ཐོག་ཡར་རྒྱས་འགྱོ་ཞིན་མ་གལ་ཆེ་མི་ཚུ་མཉམ་གཅིག་བརྒྱུད་སྤྲོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.signInDesc",
+      "source": "Sign in to return to your space.",
+      "translation": "ཁྱོད་རའི་ས་ཁོངས་ནང་ལོག་འགྱོ་ནི་ལུ་ནང་བསྐྱོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.signUpDesc",
+      "source": "Create an account to prepare your personal space.",
+      "translation": "ཁྱོད་རའི་སྒེར་གྱི་ས་ཁོངས་གྲ་སྒྲིག་འབད་ནི་ལུ་རྩིས་ཐོ་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.alreadyAccount",
+      "source": "Already have an account? Sign in",
+      "translation": "ཧེ་མ་ལས་རྩིས་ཐོ་ཡོད་ག? ནང་བསྐྱོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.confirmEmail",
+      "source": "Check your email to confirm your account, then sign in.",
+      "translation": "ཁྱོད་ཀྱི་རྩིས་ཐོ་ངེས་གཏན་བཟོ་ནི་ལུ་གློག་འཕྲིན་ཞིབ་དཔྱད་འབད་ཞིནམ་ལས་ནང་བསྐྱོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.introTitle",
+      "source": "A journey that begins with you",
+      "translation": "ཁྱོད་ལས་འགོ་བཙུགས་མི་འགྲུལ་ལམ་ཅིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.introDesc",
+      "source": "Discover how VersyFlow supports you, then create a space that feels like yours.",
+      "translation": "VersyFlow གིས་ཁྱོད་ལུ་རྒྱབ་སྐྱོར་ག་དེ་སྦེ་འབདཝ་ཨིན་ན་བལྟ་ཞིནམ་ལས་ཁྱོད་རའི་བཟུམ་ཚོར་བའི་ས་ཁོངས་ཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.visualCaption",
+      "source": "The Word accompanies you every day.",
+      "translation": "གསུང་རབ་འདི་ཉིན་བསྟར་བཞིན་ཁྱོད་དང་མཉམ་དུ་འགྲོགསཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.bibleTitle",
+      "source": "The Bible, close at hand",
+      "translation": "དམ་པའི་གསུང་རབ་ལག་ཐོག་ལུ་ཉེ་བར་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.bibleDesc",
+      "source": "Explore the books and find the passages that accompany you.",
+      "translation": "དཔེ་དེབ་ཚུ་བལྟ་སྟེ་ཁྱོད་དང་འགྲོགས་མི་གསུང་ཚན་ཚུ་འཚོལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.memorizeTitle",
+      "source": "Keep the Word in your heart",
+      "translation": "གསུང་རབ་འདི་ཁྱོད་རའི་སྙིང་ཁར་བཞག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.memorizeDesc",
+      "source": "Choose your verses and move at your own pace, one session at a time.",
+      "translation": "ཁྱོད་རའི་ཚིག་བཅད་ཚུ་གདམ་སྟེ་ལས་རིམ་རེ་རེ་བཞིན་རང་གི་མགྱོགས་ཚད་ཐོག་མདུན་སྐྱོད་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.reviewTitle",
+      "source": "Review at the right time",
+      "translation": "དུས་ཚོད་འོས་འབབ་ཅན་ལུ་བསྐྱར་སྦྱོང་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.reviewDesc",
+      "source": "Spaced repetition and FSRS adapt reviews to your progress.",
+      "translation": "བར་མཚམས་བསྐྱར་ཟློས་དང་ FSRS གིས་ཁྱོད་ཀྱི་ཡར་རྒྱས་དང་བསྟུན་ཏེ་བསྐྱར་སྦྱོང་སྒྲིག་འཇུག་འབདཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.familyDesc",
+      "source": "Explore the Family demo and imagine memorizing with loved ones. Real invitations are still being finalized.",
+      "translation": "བཟའ་ཚང་གི་དཔེ་སྟོན་བལྟ་སྟེ་གཉེན་ཉེ་ཚུ་དང་མཉམ་གཅིག་བློ་འཛིན་འབད་ནི་མནོ་བསམ་གཏང་། མགྲོན་བརྡ་ངོ་མ་ཚུ་ད་རུང་མཇུག་བསྡུ་བཞིན་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.progressTitle",
+      "source": "Every step matters",
+      "translation": "གོམ་པ་རེ་རེ་གལ་ཆེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.progressDesc",
+      "source": "Follow your progress and see how far you have come.",
+      "translation": "ཁྱོད་ཀྱི་ཡར་རྒྱས་ཀྱི་རྗེས་སུ་འབྲངས་ཏེ་ག་དེམ་ཅིག་ལྷོད་ཡོདཔ་ཨིན་ན་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.personalizeTitle",
+      "source": "A space that feels like you",
+      "translation": "ཁྱོད་ར་དང་འདྲ་བའི་ས་ཁོངས་ཅིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.personalizeDesc",
+      "source": "Personalize your profile and the colors of your space.",
+      "translation": "ཁྱོད་ཀྱི་གསལ་བཤད་དང་ས་ཁོངས་ཀྱི་ཚོས་གཞི་ཚུ་སྒེར་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.profileDesc",
+      "source": "Choose a name and your illustration appears automatically.",
+      "translation": "མིང་ཅིག་གདམ་པ་ཅིན་ཁྱོད་ཀྱི་རི་མོ་རང་བཞིན་གྱིས་འཐོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.colorsDesc",
+      "source": "Your choice appears immediately. You can change it later.",
+      "translation": "ཁྱོད་ཀྱི་གདམ་ཁ་འཕྲལ་ཁམས་ཅིག་འཐོནམ་ཨིན། ཤུལ་ལས་སོར་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.successTitle",
+      "source": "Congratulations, you have taken a big step!",
+      "translation": "བཀྲ་ཤིས་བདེ་ལེགས། ཁྱོད་ཀྱིས་གོམ་པ་སྦོམ་ཅིག་སྤོ་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "onboardingJourney.successDesc",
+      "source": "Your space is ready. The next part of your journey starts now.",
+      "translation": "ཁྱོད་ཀྱི་ས་ཁོངས་གྲ་སྒྲིག་ཚར་ཡོད། ཁྱོད་ཀྱི་འགྲུལ་ལམ་གྱི་ཆ་ཤས་ཤུལ་མམ་ད་ལྟོ་འགོ་བཙུགསཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "errorBoundary.message",
+      "source": "This page could not be displayed. Please try again.",
+      "translation": "ཤོག་ལེབ་འདི་སྟོན་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reminders.notificationBody",
+      "source": "Time to review! Open VersyFlow to continue.",
+      "translation": "བསྐྱར་སྦྱོང་གི་དུས་ཚོད་རནམ་ཨིན། འཕྲོ་མཐུད་ནི་ལུ་ VersyFlow ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reminders.weeklySavedWeb",
+      "source": "On Web browsers, your schedule is saved locally; background notifications require the mobile app.",
+      "translation": "ཝེབ་བརྡ་འཚོལ་ནང་ཁྱོད་ཀྱི་དུས་ཚོད་འཆར་གཞི་ཉེ་གནས་སུ་བསྲུངས་ཡོད། རྒྱབ་ལྗོངས་བརྡ་བསྐུལ་གྱི་དོན་ལུ་འགྲུལ་འཕྲིན་གློག་རིམ་དགོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryDisclaimer",
+      "source": "Recall probability estimated by FSRS, not a measured result. Recorded reviews reset the curve using their calculated stability; a lapse may reduce stability.",
+      "translation": "FSRS གིས་ཚོད་དཔག་འབད་བའི་དྲན་གསོའི་སྲིད་ཕྱོད་ཨིནམ་ལས་འཇལ་ཚད་གྲུབ་འབྲས་མེན། ཐོ་བཀོད་འབད་བའི་བསྐྱར་སྦྱོང་ཚུ་གིས་རྩིས་བཏོན་པའི་བརྟན་ཚད་ལག་ལེན་འཐབ་སྟེ་གུག་ཐིག་ལོག་སྒྲིག་འབདཝ་ཨིན། བརྗེད་འཛོལ་བྱུང་བ་ཅིན་བརྟན་ཚད་མར་ཕབ་འགྱོ་སྲིད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryEmpty",
+      "source": "Your curve will appear after the first saved review. No fictional curve is added.",
+      "translation": "བསྲུངས་ཡོད་པའི་བསྐྱར་སྦྱོང་དང་པའི་ཤུལ་ལས་ཁྱོད་ཀྱི་གུག་ཐིག་འཐོན་འོང་། བཅོས་མའི་གུག་ཐིག་ཁ་སྐོང་མི་རྐྱབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryNow",
+      "source": "Estimated recall today",
+      "translation": "ད་རིས་ཀྱི་ཚོད་དཔག་དྲན་ཤེས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryFuture",
+      "source": "In 14 days, without another review",
+      "translation": "བསྐྱར་སྦྱོང་གཞན་མེད་པར་ཉིནམ་ ༡༤ ནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryPlot",
+      "source": "Estimated recall from 0 to 100%, with recorded reviews and a 14-day projection.",
+      "translation": "ཐོ་བཀོད་འབད་བའི་བསྐྱར་སྦྱོང་དང་ཉིནམ་ ༡༤ གི་སྔོན་དཔག་དང་བཅས་ ༠ ལས་ ༡༠༠% ཚུན་ཚོད་དཔག་དྲན་ཤེས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryHistory",
+      "source": "Estimate based on your reviews",
+      "translation": "ཁྱོད་ཀྱི་བསྐྱར་སྦྱོང་ལུ་གཞི་བཞག་པའི་ཚོད་དཔག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryProjection",
+      "source": "Projection without another review",
+      "translation": "བསྐྱར་སྦྱོང་གཞན་མེད་པའི་སྔོན་དཔག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryBaseline",
+      "source": "No review since the first known point",
+      "translation": "ཤེས་རྟོགས་བྱུང་བའི་ས་ཚིགས་དང་པ་ལས་ཚུར་བསྐྱར་སྦྱོང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.memoryScope",
+      "source": "Visible history: up to 30 days. The dotted reference preserves the stability of the first known point; it is neither a measurement nor a guaranteed gain. Without logs, only the latest saved state is projected.",
+      "translation": "མཐོང་ཚུགས་པའི་ལོ་རྒྱུས་: ཉིནམ་ ༣༠ ཚུན། ཚེག་ཐིག་གིས་ས་ཚིགས་དང་པའི་བརྟན་ཚད་སྟོནམ་ཨིན། འདི་འཇལ་ཚད་དང་ངེས་གཏན་གྱི་ཁེ་ཕན་གཉིས་ཆ་ར་མེན། དྲན་ཐོ་མེད་པ་ཅིན་མཐའ་མའི་བསྲུངས་ཡོད་པའི་གནས་ལུགས་རྐྱངམ་གཅིག་སྔོན་དཔག་འབདཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.activeDaysHint",
+      "source": "{{active}} days out of {{days}}",
+      "translation": "ཉིནམ་ {{days}} ལས་ {{active}}",
+      "placeholders": [
+        "active",
+        "days"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.areaSummary",
+      "source": "Peak of {{peak}} reviews in a day.",
+      "translation": "ཉིནམ་གཅིག་ནང་མཐོ་ཤོས་བསྐྱར་སྦྱོང་ {{peak}}།",
+      "placeholders": [
+        "peak"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.booksSubtitle",
+      "source": "Your top six books",
+      "translation": "ཁྱོད་ཀྱི་དཔེ་དེབ་གཙོ་བོ་དྲུག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.booksSummary",
+      "source": "Books ranked by number of memorised verses.",
+      "translation": "བློ་ལུ་བཟུང་བའི་ཚིག་བཅད་ཀྱི་གྱངས་ཁ་བཞིན་ཨང་རིམ་བསྒྲིགས་པའི་དཔེ་དེབ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.booksTitle",
+      "source": "Most practised books",
+      "translation": "སྦྱོང་བརྡར་མང་ཤོས་འབད་བའི་དཔེ་དེབ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardConsistencyHint",
+      "source": "{{active}} active days out of {{days}}",
+      "translation": "ཉིནམ་ {{days}} ལས་ལཱ་འབད་བའི་ཉིནམ་ {{active}}",
+      "placeholders": [
+        "active",
+        "days"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardEaseHint",
+      "source": "Reviews rated “good” or “easy”",
+      "translation": "“ལེགས་ཤོམ་” མམ་ “འཇམ་ཏོང་ཏོ་” གནས་ཚད་བྱིན་པའི་བསྐྱར་སྦྱོང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardLessThanYesterday",
+      "source": "−{{count}} vs yesterday",
+      "translation": "ཁ་ཙ་ལས་ −{{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardMasteryHint",
+      "source": "{{mastered}} / {{total}} verses",
+      "translation": "ཚིག་བཅད་ {{mastered}} / {{total}}",
+      "placeholders": [
+        "mastered",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardMoreThanYesterday",
+      "source": "+{{count}} vs yesterday",
+      "translation": "ཁ་ཙ་ལས་ +{{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardWeekDown",
+      "source": "−{{count}} % vs last week",
+      "translation": "བདུན་ཕྲག་ཧེ་མམ་ལས་ −{{count}} %",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.cardWeekUp",
+      "source": "+{{count}} % vs last week",
+      "translation": "བདུན་ཕྲག་ཧེ་མམ་ལས་ +{{count}} %",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.gaugeSubtitle",
+      "source": "Share of days with at least one review",
+      "translation": "ཉུང་ཤོས་བསྐྱར་སྦྱོང་གཅིག་ཡོད་པའི་ཉིན་གྲངས་ཀྱི་བགོ་བཤའ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.gaugeSummary",
+      "source": "{{pct}} % active days.",
+      "translation": "ལཱ་འབད་བའི་ཉིནམ་ {{pct}} %།",
+      "placeholders": [
+        "pct"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.gaugeTitle",
+      "source": "Consistency over 30 days",
+      "translation": "ཉིནམ་ ༣༠ གི་རྒྱུན་མཐུད་བརྟན་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.heatmapSubtitle",
+      "source": "{{count}} reviews over the last 26 weeks",
+      "translation": "འདས་པའི་བདུན་ཕྲག་ ༢༦ ནང་བསྐྱར་སྦྱོང་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.heatmapSummary",
+      "source": "{{total}} reviews in total, densest cell at {{max}}.",
+      "translation": "བསྡོམས་བསྐྱར་སྦྱོང་ {{total}} དང་མང་ཤོས་ {{max}}།",
+      "placeholders": [
+        "total",
+        "max"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.heatmapTitle",
+      "source": "Review consistency",
+      "translation": "བསྐྱར་སྦྱོང་གི་རྒྱུན་མཐུད་བརྟན་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.mixSubtitle",
+      "source": "Split of the four FSRS ratings",
+      "translation": "FSRS གནས་ཚད་བཞིའི་དབྱེ་བགོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.mixSummary",
+      "source": "{{easy}} easy, {{good}} good, {{hard}} hard, {{again}} again.",
+      "translation": "འཇམ་ཏོང་ཏོ་ {{easy}} དང་ལེགས་ཤོམ་ {{good}} ལཱ་ཁག་ {{hard}} ལོག་འབད་ {{again}}།",
+      "placeholders": [
+        "easy",
+        "good",
+        "hard",
+        "again"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.mixTitle",
+      "source": "Review ease",
+      "translation": "བསྐྱར་སྦྱོང་གི་འཇམ་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.noReviewsHint",
+      "source": "Your cells will fill from the first session.",
+      "translation": "ལས་རིམ་དང་པ་ལས་ཁྱོད་ཀྱི་དྲ་མིག་ཚུ་གང་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.noVerses",
+      "source": "No verses memorised",
+      "translation": "བློ་ལུ་བཟུང་བའི་ཚིག་བཅད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.peakDay",
+      "source": "single-day record",
+      "translation": "ཉིན་གཅིག་གི་མཐོ་ཤོས་ཐོ་ཡིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.radarSubtitle",
+      "source": "Six dimensions, normalised",
+      "translation": "ཚད་སྙོམས་བཟོ་བའི་ཆ་ཕྱོགས་དྲུག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.radarSummary",
+      "source": "Balance profile across consistency, volume, mastery, streak, ease and breadth.",
+      "translation": "རྒྱུན་མཐུད་དང་གྱངས་ཚད་ བྱང་ཆུབ་ ཉིན་རྒྱུན་ འཇམ་ཚད་ དེ་ལས་རྒྱ་ཁྱོན་བཅས་ཀྱི་ཆ་སྙོམས་གསལ་བཤད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.radarTitle",
+      "source": "Learning balance",
+      "translation": "ལྷབ་སྦྱོང་གི་ཆ་སྙོམས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.stabilityTitle",
+      "source": "Average stability per period",
+      "translation": "དུས་ཡུན་རེའི་ཆ་སྙོམས་བརྟན་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.statusSubtitle",
+      "source": "{{count}} verses in library",
+      "translation": "དཔེ་མཛོད་ནང་ཚིག་བཅད་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.statusSummary",
+      "source": "{{mastered}} mastered, {{learning}} in progress, {{fresh}} new.",
+      "translation": "བྱང་ཆུབ་ {{mastered}} དང་སྦྱོང་བཞིན་པ་ {{learning}} གསརཔ་ {{fresh}}།",
+      "placeholders": [
+        "mastered",
+        "learning",
+        "fresh"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.streakSummary",
+      "source": "Matrix of active days across the analysed window.",
+      "translation": "དབྱེ་ཞིབ་འབད་བའི་དུས་ཡུན་ནང་ལཱ་འབད་བའི་ཉིན་གྲངས་ཀྱི་དྲ་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.streakTitle",
+      "source": "Streak consistency",
+      "translation": "ཉིན་རྒྱུན་གྱི་བརྟན་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.weekdaySubtitle",
+      "source": "Where your practice concentrates",
+      "translation": "ཁྱོད་ཀྱི་སྦྱོང་བརྡར་གཙོ་བོར་འབད་ས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "stats.weekdaySummary",
+      "source": "Review distribution across the seven days of the week.",
+      "translation": "བདུན་ཕྲག་གི་ཉིནམ་བདུན་ནང་བསྐྱར་སྦྱོང་གི་བགོ་བཀྲམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyName",
+      "source": "Horizon family",
+      "translation": "མཐའ་ཡས་བཟའ་ཚང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyNotice",
+      "source": "Fictional data, kept in memory only. Changes disappear when you leave this screen and do not affect your real family.",
+      "translation": "དྲན་ཤེས་ནང་རྐྱངམ་གཅིག་བཞག་པའི་བཅོས་མའི་གནས་སྡུད། གསལ་གཞི་འདི་ལས་ཐོན་པའི་སྐབས་བསྒྱུར་བཅོས་ཚུ་ཡལ་འགྱོཝ་ཨིནམ་ལས་ཁྱོད་ཀྱི་བཟའ་ཚང་ངོ་མ་ལུ་གནོད་པ་མི་བྱེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyReal",
+      "source": "Open real family space",
+      "translation": "བཟའ་ཚང་ངོ་མའི་ས་ཁོངས་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyMembers",
+      "source": "Fictional members",
+      "translation": "བཅོས་མའི་འཐུས་མི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyReviews",
+      "source": "{{count}} simulated reviews",
+      "translation": "དཔེ་སྟོན་བློ་འཛིན་སྦྱོང་བརྡར་ལས་རིམ་: {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Simulated memory practice sessions: {{count}}"
+    },
+    {
+      "key": "demo.familyReviews_one",
+      "source": "{{count}} simulated review",
+      "translation": "དཔེ་སྟོན་བློ་འཛིན་སྦྱོང་བརྡར་ལས་རིམ་: {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Simulated memory practice sessions: {{count}}"
+    },
+    {
+      "key": "demo.familyReviews_other",
+      "source": "{{count}} simulated reviews",
+      "translation": "དཔེ་སྟོན་བློ་འཛིན་སྦྱོང་བརྡར་ལས་རིམ་: {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Simulated memory practice sessions: {{count}}"
+    },
+    {
+      "key": "demo.familyAddReview",
+      "source": "Simulate a review",
+      "translation": "བསྐྱར་སྦྱོང་ཅིག་དཔེ་སྟོན་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyChallengeStarted",
+      "source": "Fictional challenge in progress",
+      "translation": "བཅོས་མའི་གདོང་ལེན་འཕྲོ་མཐུད་བཞིན་པ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyChallengeReady",
+      "source": "Ready to memorize together?",
+      "translation": "མཉམ་གཅིག་བློ་ལུ་བཟུང་ནི་ལུ་གྲ་སྒྲིག་ཡོད་ག?",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.familyStartChallenge",
+      "source": "Start fictional challenge",
+      "translation": "བཅོས་མའི་གདོང་ལེན་འགོ་བཙུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.exitLongPreview",
+      "source": "Back to demo session",
+      "translation": "དཔེ་སྟོན་ལས་རིམ་ལུ་ལོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.notice",
+      "source": "Sample data for this screen only. Your real data is not changed.",
+      "translation": "གསལ་གཞི་འདི་རྐྱངམ་གཅིག་གི་དཔེ་ཚད་གནས་སྡུད། ཁྱོད་ཀྱི་གནས་སྡུད་ངོ་མ་མི་སོར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.isolationUnavailable",
+      "source": "Storage isolation is unavailable; the demo must not start.",
+      "translation": "གསོག་མཛོད་ཟུར་བཞག་འཐོབ་མི་ཚུགས། དཔེ་སྟོན་འགོ་བཙུགས་མི་བཏུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.badgeAria",
+      "source": "Demo mode: fictional data, isolated from your real data. Open the demo panel.",
+      "translation": "དཔེ་སྟོན་ཐབས་ལམ་: ཁྱོད་ཀྱི་གནས་སྡུད་ངོ་མ་ལས་ཟུར་དུ་བཞག་པའི་བཅོས་མའི་གནས་སྡུད། དཔེ་སྟོན་སྒྲོམ་ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.activeTitle",
+      "source": "You are in demo mode",
+      "translation": "ཁྱོད་དཔེ་སྟོན་ཐབས་ལམ་ནང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.inactiveTitle",
+      "source": "You are on your real data",
+      "translation": "ཁྱོད་རའི་གནས་སྡུད་ངོ་མའི་གུ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.activeBody",
+      "source": "Demo in progress: some data is fictional and stored separately. Full isolation across all journeys remains unverified; avoid using personal data while testing.",
+      "translation": "དཔེ་སྟོན་འཕྲོ་མཐུད་བཞིན་པ་: གནས་སྡུད་ལ་ལུ་བཅོས་མ་ཨིནམ་ལས་སོ་སོར་བསྲུངས་ཡོད། འགྲུལ་ལམ་ཆ་མཉམ་གྱི་ཟུར་བཞག་ཆ་ཚང་ད་རུང་བདེན་དཔྱད་མ་འབདཝ་ལས་བརྟག་དཔྱད་སྐབས་སྒེར་གྱི་གནས་སྡུད་ལག་ལེན་མ་འཐབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.inactiveBody",
+      "source": "The demo is off. Returning to live mode activates configured real services and data.",
+      "translation": "དཔེ་སྟོན་བཀག་ཡོད། དངོས་མཐོང་ཐབས་ལམ་ལུ་ལོག་མི་གིས་སྒྲིག་བཀོད་འབད་བའི་ཞབས་ཏོག་དང་གནས་སྡུད་ངོ་མ་ཚུ་ཤུགས་ལྡན་བཟོཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.statVerses",
+      "source": "Fictional verses",
+      "translation": "བཅོས་མའི་ཚིག་བཅད་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.statReviews",
+      "source": "Fictional reviews",
+      "translation": "བཅོས་མའི་བསྐྱར་སྦྱོང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.statFamilies",
+      "source": "Fictional families",
+      "translation": "བཅོས་མའི་བཟའ་ཚང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.lifetime",
+      "source": "Demo data stays in this browser until “Reset demo” or until you clear storage.",
+      "translation": "“དཔེ་སྟོན་ལོག་སྒྲིག་” མ་འབད་བའམ་གསོག་མཛོད་མ་བསལ་ཚུན་དཔེ་སྟོན་གནས་སྡུད་འདི་བརྡ་འཚོལ་འདི་ནང་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.limits",
+      "source": "Notifications are not scheduled in demo mode and the test collector is disabled; sync is inactive. Isolation of other journeys has not yet been fully verified.",
+      "translation": "དཔེ་སྟོན་ཐབས་ལམ་ནང་བརྡ་བསྐུལ་དུས་ཚོད་མི་བཀོད་པའི་ཁར་བརྟག་དཔྱད་བསྡུ་ལེན་པ་བཀག་ཡོད། མཉམ་འབྱུང་ཤུགས་མེད་ཨིན། འགྲུལ་ལམ་གཞན་ཚུའི་ཟུར་བཞག་ད་རུང་ཆ་ཚང་བདེན་དཔྱད་མ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.exitHint",
+      "source": "Leaving the demo reloads the app on your real data. To come back: open /settings/data and choose “View demo”, or add ?data=mock to the address.",
+      "translation": "དཔེ་སྟོན་ལས་ཐོན་མི་གིས་ཁྱོད་ཀྱི་གནས་སྡུད་ངོ་མའི་གུ་གློག་རིམ་ལོག་མངོན་གསལ་འབདཝ་ཨིན། ལོག་འོང་ནི་ལུ་ /settings/data ཁ་ཕྱེ་སྟེ་ “དཔེ་སྟོན་བལྟ་” གདམ། ཡང་ན་ཁ་བྱང་ལུ་ ?data=mock ཁ་སྐོང་རྐྱབས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "demo.cleared_one",
+      "source": "{{count}} demo key cleared, database re-seeded.",
+      "translation": "བཏོན་གཏང་བའི་དཔེ་སྟོན་ལྡེ་མིག་: {{count}}། གནས་སྡུད་གཞི་རྟེན་དཔེ་སྟོན་གནས་སྡུད་ཀྱིས་ལོག་བཀང་ཡོད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Demo keys removed: {{count}}. Database reset with demo data."
+    },
+    {
+      "key": "demo.cleared_other",
+      "source": "{{count}} demo keys cleared, database re-seeded.",
+      "translation": "བཏོན་གཏང་བའི་དཔེ་སྟོན་ལྡེ་མིག་: {{count}}། གནས་སྡུད་གཞི་རྟེན་དཔེ་སྟོན་གནས་སྡུད་ཀྱིས་ལོག་བཀང་ཡོད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored",
+      "pluralStrategy": "count-neutral-label",
+      "translationInput": "Demo keys removed: {{count}}. Database reset with demo data."
+    },
+    {
+      "key": "weeklyReminders.intro",
+      "source": "Choose days and times for each activity. This schedule is separate from the daily reminders above.",
+      "translation": "བྱ་བ་རེ་རེའི་དོན་ལུ་ཉིནམ་དང་ཆུ་ཚོད་གདམ། འཆར་གཞི་འདི་གོང་གི་ཉིན་བསྟར་དྲན་བསྐུལ་ཚུ་ལས་སོ་སོ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.review",
+      "source": "Active recall",
+      "translation": "རང་སྟོབས་དྲན་གསོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.native",
+      "source": "Schedule saved and sent to your device.",
+      "translation": "འཆར་གཞི་བསྲུངས་ཏེ་ཁྱོད་ཀྱི་ཐབས་འཕྲུལ་ལུ་བཏང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.web",
+      "source": "Schedule saved. Background notifications are not scheduled in the browser.",
+      "translation": "འཆར་གཞི་བསྲུངས་ཡོད། བརྡ་འཚོལ་ནང་རྒྱབ་ལྗོངས་བརྡ་བསྐུལ་ཚུ་དུས་ཚོད་མི་བཀོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.demo",
+      "source": "Demo: fictional schedule saved; no notifications scheduled or cancelled.",
+      "translation": "དཔེ་སྟོན་: བཅོས་མའི་འཆར་གཞི་བསྲུངས་ཡོད། བརྡ་བསྐུལ་དུས་ཚོད་བཀོད་ནི་དང་ཆ་མེད་བཏང་ནི་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.error",
+      "source": "Could not schedule reminders. Check permissions and try again.",
+      "translation": "དྲན་བསྐུལ་དུས་ཚོད་བཀོད་མ་ཚུགས། གནང་བ་ཚུ་ཞིབ་དཔྱད་འབད་དེ་ལོག་འབད་རྩོལ་བསྐྱེད་གནང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.reviewBody",
+      "source": "Take a moment to review the verses you are learning.",
+      "translation": "ཁྱོད་ཀྱིས་ལྷབ་བཞིན་པའི་ཚིག་བཅད་ཚུ་བསྐྱར་སྦྱོང་འབད་ནི་ལུ་དུས་ཚོད་དུམ་གྲ་ཅིག་བཏོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "weeklyReminders.memorizationBody",
+      "source": "Take a moment to memorize a Bible passage.",
+      "translation": "དམ་པའི་གསུང་རབ་ཀྱི་གསུང་ཚན་ཅིག་བློ་ལུ་བཟུང་ནི་ལུ་དུས་ཚོད་དུམ་གྲ་ཅིག་བཏོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.empty",
+      "source": "No activity recorded on this day.",
+      "translation": "ཉིནམ་འདི་ལུ་བྱ་བ་ཐོ་བཀོད་འབད་ཡོདཔ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "reviewCalendar.legacyReview",
+      "source": "Last known review ({{count}} total)",
+      "translation": "མཐའ་མའི་ཤེས་རྟོགས་བསྐྱར་སྦྱོང་ (བསྡོམས་ {{count}})",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassHint",
+      "source": "Adjust blur, transparency and the veil. The preview uses the home screen surfaces. On a photo, cards keep at least 80% opacity: that is the measured threshold for secondary text to stay readable (AA 4.5:1).",
+      "translation": "མི་གསལ་ཚད་དང་དྭངས་གསལ་ དེ་ལས་སྒྲིབ་ཡོལ་བདེ་སྒྲིག་འབད། སྔོན་ལྟ་གིས་གདོང་ཤོག་གི་ངོས་གཞི་ཚུ་ལག་ལེན་འཐབ་ཨིན། པར་གྱི་གུ་ཤོག་བྱང་ཚུ་གིས་ཉུང་ཤོས་ 80% མཐུག་ཚད་བཞགཔ་ཨིན་: འདི་ཡན་ལག་ཡིག་ཚིག་ལྷག་བདེ་བར་སྡོད་ནིའི་ཚད་གཞི་ (AA 4.5:1) ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassNeedsImage",
+      "source": "These settings are saved and will apply when you choose a background image.",
+      "translation": "སྒྲིག་སྟངས་འདི་ཚུ་བསྲུངས་ཡོདཔ་ལས་ཁྱོད་ཀྱིས་རྒྱབ་གཟུགས་པར་ཅིག་གདམ་པའི་སྐབས་ལག་ལེན་འཐབ་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPresets",
+      "source": "Glass presets",
+      "translation": "ཤེལ་གྱི་སྔོན་སྒྲིག་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassAccessible",
+      "source": "Accessibility preferences make surfaces opaque. Your settings remain saved.",
+      "translation": "འཇུག་བདེའི་གདམ་ཁ་ཚུ་གིས་ངོས་གཞི་ཚུ་དྭངས་གསལ་མེདཔ་བཟོཝ་ཨིན། ཁྱོད་ཀྱི་སྒྲིག་སྟངས་ཚུ་བསྲུངས་ཏེ་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassBlur",
+      "source": "Glass blur",
+      "translation": "ཤེལ་གྱི་མི་གསལ་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassField_glassAlpha",
+      "source": "Glass opacity",
+      "translation": "ཤེལ་གྱི་མཐུག་ཚད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPreview",
+      "source": "Reading surface preview",
+      "translation": "ལྷག་སའི་ངོས་གཞི་སྔོན་ལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewText",
+      "source": "The text stays in the foreground.",
+      "translation": "ཡིག་ཚིག་འདི་མདུན་ངོས་ལུ་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.glassPreviewBackground",
+      "source": "The background shows through the card.",
+      "translation": "རྒྱབ་གཞི་འདི་ཤོག་བྱང་བརྒྱུད་དེ་མཐོངམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.resetGlass",
+      "source": "Reset glass",
+      "translation": "ཤེལ་ལོག་སྒྲིག་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.uiFontHint",
+      "source": "Choose the font for interface elements.",
+      "translation": "ངོས་འདྲ་བའི་ཆ་ཤས་ཚུའི་དོན་ལུ་ཡིག་གཟུགས་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.readingFontHint",
+      "source": "Choose the font for Bible passages.",
+      "translation": "དམ་པའི་གསུང་རབ་གསུང་ཚན་ཚུའི་དོན་ལུ་ཡིག་གཟུགས་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.psalmText",
+      "source": "The Lord is my shepherd; I shall not want.",
+      "translation": "གཙོ་བོ་དཀོན་མཆོག་ངེའི་རྫིཔོ་ཨིན། ང་ལུ་མ་ཚངམ་མི་འབྱུང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.psalmRef",
+      "source": "Psalm 23:1 · King James Version",
+      "translation": "གསུང་མགུར་ ༢༣:༡ · King James Version",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.fontLoadError",
+      "source": "Some fonts are unavailable; a fallback font is shown.",
+      "translation": "ཡིག་གཟུགས་ལ་ལུ་འཐོབ་མི་ཚུགས། རྒྱབ་རྟེན་ཡིག་གཟུགས་ཅིག་སྟོན་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.legacySize",
+      "source": "Your saved size is preserved; the slider offers 14 to 22 px.",
+      "translation": "ཁྱོད་ཀྱིས་བསྲུངས་ཡོད་པའི་ཚད་ཉམས་སྲུང་འབད་ཡོད། འདྲུད་བྱེད་ཀྱིས་ 14 ལས་ 22 px ཚུན་བྱིནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.accent",
+      "source": "Accent",
+      "translation": "གཙོ་མདོག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.accentHint",
+      "source": "One accent for buttons, active items, progress, switches and the veil.",
+      "translation": "ཨེབ་རྟ་དང་ཤུགས་ལྡན་རྣམ་གྲངས་ ཡར་རྒྱས་ གློག་སྒོ་ དེ་ལས་སྒྲིབ་ཡོལ་གྱི་དོན་ལུ་གཙོ་མདོག་གཅིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.imageAccentHint",
+      "source": "Choose an image to extract its accent; otherwise the theme accent remains active.",
+      "translation": "པར་གྱི་གཙོ་མདོག་བཏོན་ནི་ལུ་པར་ཅིག་གདམ། དེ་མེན་པ་ཅིན་བརྗོད་དོན་གྱི་གཙོ་མདོག་ཤུགས་ལྡན་སྦེ་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.accentPreview",
+      "source": "Accent preview",
+      "translation": "གཙོ་མདོག་སྔོན་ལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.calmImages",
+      "source": "Calm images give better results",
+      "translation": "ཞི་འཇམ་ཅན་གྱི་པར་ཚུ་གིས་གྲུབ་འབྲས་ལེགས་ཤོམ་བྱིནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.currentGradient",
+      "source": "Current gradient",
+      "translation": "ད་ལྟོའི་མདོག་རིམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-victoire-croix",
+      "source": "Victory at the Cross",
+      "translation": "རྒྱ་གྲམ་གུའི་རྒྱལ་ཁ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-tombeau-ouvert",
+      "source": "Empty Tomb at Dawn",
+      "translation": "སྐྱ་རེངས་ཀྱི་བང་སོ་སྟོངམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-bon-berger",
+      "source": "The Good Shepherd",
+      "translation": "རྫིཔོ་བཟང་པོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-gethsemane",
+      "source": "Garden of Gethsemane",
+      "translation": "གེཏ་སེ་མ་ནེའི་ལྡུམ་ར།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_chr-mer-galilee",
+      "source": "Peace on Galilee",
+      "translation": "ག་ལི་ལེའི་ཞི་བདེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cathedrale-lumiere",
+      "source": "Nave of Light",
+      "translation": "འོད་ཀྱི་མཆོད་ཁང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-vitrail-grace",
+      "source": "Rose Window & Stained Glass",
+      "translation": "མེ་ཏོག་སྒོ་སྒྲིག་དང་ཚོན་ཤེལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-colline",
+      "source": "Hillside Chapel",
+      "translation": "རི་ངོས་ཀྱི་ལྷ་ཁང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-cloitre-olivier",
+      "source": "Cloister & Arches",
+      "translation": "ཁྱམས་ར་དང་གཞུ་སྒོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-chapelle-cotiere",
+      "source": "Chapel by the Sea",
+      "translation": "མཚོ་འགྲམ་གྱི་ལྷ་ཁང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-maison-paisible",
+      "source": "Peaceful Dwelling",
+      "translation": "ཞི་བདེའི་གནས་ཁང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-sanctuaire-bois",
+      "source": "Quiet Sanctuary",
+      "translation": "དབེན་གནས་མཆོད་ཁང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "appearanceEditor.theme_arc-arche-jerusalem",
+      "source": "Stones of Jerusalem",
+      "translation": "ཡེ་རུ་ཤ་ལེམ་གྱི་རྡོ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.analyticsHint",
+      "source": "Charts and retention",
+      "translation": "དཔེ་རིས་དང་བློ་འཛིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.progressHint",
+      "source": "In progress and due for review",
+      "translation": "སྦྱོང་བཞིན་པ་དང་བསྐྱར་སྦྱོང་རན་པ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "settingsHub.privacyHint",
+      "source": "Telemetry and data",
+      "translation": "བརྡ་འཇལ་དང་གནས་སྡུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localTieNote",
+      "source": "Same score: ties are sorted by completed challenges, started challenges, then name. {{name}} appears first.",
+      "translation": "སྐུགས་འདྲ་མཉམ་: མཇུག་བསྡུ་བའི་གདོང་ལེན་དང་འགོ་བཙུགས་པའི་གདོང་ལེན་ དེ་ལས་མིང་བཞིན་གོ་རིམ་སྒྲིགཔ་ཨིན། {{name}} དང་པ་འཐོནམ་ཨིན།",
+      "placeholders": [
+        "name"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsPartial",
+      "source": "Partial total: only challenges are available. Memorization records are loading or could not be read.",
+      "translation": "ཆ་ཤས་བསྡོམས་: གདོང་ལེན་ཚུ་རྐྱངམ་གཅིག་འཐོབ་ཚུགས། བློ་འཛིན་དྲན་ཐོ་ཚུ་མངོན་གསལ་འབད་དོ་ཡང་ན་ལྷག་མ་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.calculatedScale",
+      "source": "Local calculation scale",
+      "translation": "ཉེ་གནས་རྩིས་སྐོར་གྱི་ཚད་གཞི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeContributions",
+      "source": "Challenge contributions",
+      "translation": "གདོང་ལེན་གྱི་ཞལ་འདེབས་སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsCalculationScope",
+      "source": "This total adds local records for the active profile (10 points per verse in progress, or 30 if mastered) and challenge scores for the selected family. Reviews and streak days are not counted here; no daily cap is applied to this total.",
+      "translation": "བསྡོམས་འདི་གིས་ཤུགས་ལྡན་གསལ་བཤད་ཀྱི་ཉེ་གནས་དྲན་ཐོ་ (སྦྱོང་བཞིན་པའི་ཚིག་བཅད་རེ་ལུ་སྐུགས་ ༡༠ ཡང་ན་བྱང་ཆུབ་པ་ཅིན་ ༣༠) དང་གདམ་པའི་བཟའ་ཚང་གི་གདོང་ལེན་སྐུགས་ཚུ་བསྡོམ་ཨིན། བསྐྱར་སྦྱོང་དང་ཉིན་རྒྱུན་ཚུ་ན་ལུ་མི་རྩི། བསྡོམས་འདི་ལུ་ཉིན་བསྟར་ཚད་བཀག་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsScopeUnavailable",
+      "source": "Calculation unavailable: sign in and select a profile and family. Loading or a read error can also make data temporarily unavailable.",
+      "translation": "རྩིས་སྐོར་འཐོབ་མི་ཚུགས་: ནང་བསྐྱོད་འབད་དེ་གསལ་བཤད་དང་བཟའ་ཚང་གདམ། མངོན་གསལ་འབད་བའམ་ལྷག་འཛོལ་གྱིས་ཀྱང་གནས་སྐབས་གནས་སྡུད་འཐོབ་མི་ཚུགསཔ་བཟོ་སྲིད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localChallengeScores",
+      "source": "Local ranking · calculated points",
+      "translation": "ཉེ་གནས་ཨང་རིམ་ · རྩིས་བཏོན་པའི་སྐུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeScoreExplanation",
+      "source": "These points are calculated on this device from saved progress. No badge or remote points credit is awarded here.",
+      "translation": "སྐུགས་འདི་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད་པའི་ཡར་རྒྱས་ལས་རྩིས་བཏོནམ་ཨིན། ན་ལུ་རྟགས་མ་དང་ཐག་རིང་སྐུགས་མི་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.formRequirements",
+      "source": "Choose a title, a positive whole-number target and at least one loaded participant. Missing profiles or identical names cannot be selected. This challenge stays local; no remote badge is awarded.",
+      "translation": "མགོ་མིང་ཅིག་དང་ཧྲིལ་གྲངས་དམིགས་གཏད་ཅིག་ དེ་ལས་ཉུང་ཤོས་མངོན་གསལ་འབད་བའི་བཅའ་མར་གཏོགས་མི་གཅིག་གདམ། མ་ཚང་བའི་གསལ་བཤད་དང་མིང་གཅིག་པ་ཚུ་གདམ་མི་ཚུགས། གདོང་ལེན་འདི་ཉེ་གནས་སུ་སྡོདཔ་ཨིནམ་ལས་ཐག་རིང་རྟགས་མ་མི་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionFormRequirements",
+      "source": "Choose a passage and at least one loaded participant. Missing profiles or identical names cannot be selected. The mode is a label for a local self-reported session, not a remote exercise.",
+      "translation": "གསུང་ཚན་ཅིག་དང་ཉུང་ཤོས་མངོན་གསལ་འབད་བའི་བཅའ་མར་གཏོགས་མི་གཅིག་གདམ། མ་ཚང་བའི་གསལ་བཤད་དང་མིང་གཅིག་པ་ཚུ་གདམ་མི་ཚུགས། ཐབས་ལམ་འདི་ཐག་རིང་སྦྱོང་ལཱ་མེན་པར་ཉེ་གནས་རང་བཤད་ལས་རིམ་གྱི་ཁ་བྱང་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localParticipantState",
+      "source": "Participant recorded locally",
+      "translation": "ཉེ་གནས་སུ་ཐོ་བཀོད་འབད་བའི་བཅའ་མར་གཏོགས་མི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localSessionPrivacy",
+      "source": "These counters stay on this device. No results or free-text answers are sent to a server.",
+      "translation": "གྲངས་བྱེད་འདི་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་སྡོདཔ་ཨིན། གྲུབ་འབྲས་དང་ཡིག་ཐོག་ལན་ག་ནི་ཡང་སར་བར་ལུ་མི་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.summaryLocalScoring",
+      "source": "These answers are reported locally. They do not award FSRS points, team bonuses or badges.",
+      "translation": "ལན་འདི་ཚུ་ཉེ་གནས་སུ་ཐོ་བཀོད་འབདཝ་ཨིན། དེ་ཚུ་གིས་ FSRS སྐུགས་དང་སྡེ་ཚན་གསོལ་རས་ ཡང་ན་རྟགས་མ་མི་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localSessionActions",
+      "source": "Local self-report: each answer adds one card seen. Only an active participant can answer; a finished session cannot be changed.",
+      "translation": "ཉེ་གནས་རང་བཤད་: ལན་རེ་གིས་མཐོང་བའི་ཤོག་བྱང་གཅིག་ཁ་སྐོང་རྐྱབ་ཨིན། ཤུགས་ལྡན་བཅའ་མར་གཏོགས་མི་རྐྱངམ་གཅིག་གིས་ལན་བྱིན་ཚུགས། མཇུག་བསྡུ་བའི་ལས་རིམ་སོར་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeActionHint",
+      "source": "Only participants can advance. The challenge can be completed once every participant reaches the target.",
+      "translation": "བཅའ་མར་གཏོགས་མི་ཚུ་རྐྱངམ་གཅིག་མདུན་སྐྱོད་འབད་ཚུགས། བཅའ་མར་གཏོགས་མི་ཆ་མཉམ་དམིགས་གཏད་ལུ་ལྷོདཔ་ད་གདོང་ལེན་མཇུག་བསྡུ་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalCount",
+      "source": "{{count}} answers on this device",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་ལན་ {{count}}",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionLiveLocalHint",
+      "source": "Local mode · answers stay on this device, like the family sessions.",
+      "translation": "ཉེ་གནས་ཐབས་ལམ་ · བཟའ་ཚང་ལས་རིམ་བཟུམ་སྦེ་ལན་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionLivePendingHint",
+      "source": "They are saved on this device.",
+      "translation": "དེ་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activityFeed",
+      "source": "Family feed",
+      "translation": "བཟའ་ཚང་གི་གནས་ཚུལ་རྒྱུན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengesDone",
+      "source": "{{count}} challenge(s) completed",
+      "translation": "གདོང་ལེན་ {{count}} མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [
+        "count"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.emptyHistoryTitle",
+      "source": "No scored challenge yet",
+      "translation": "ད་ལྟོ་སྐུགས་ཐོབ་པའི་གདོང་ལེན་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsProgress",
+      "source": "Progress to the next tier",
+      "translation": "གནས་རིམ་ཤུལ་མམ་གྱི་ཡར་རྒྱས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsToNext",
+      "source": "{{points}} points to the next tier.",
+      "translation": "གནས་རིམ་ཤུལ་མམ་ཚུན་སྐུགས་ {{points}}།",
+      "placeholders": [
+        "points"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsUnavailableShort",
+      "source": "Points cannot be computed without an active profile.",
+      "translation": "ཤུགས་ལྡན་གསལ་བཤད་མེད་པར་སྐུགས་རྩིས་བཏོན་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noParticipantsHint",
+      "source": "This session’s points appear as soon as a member finishes their part.",
+      "translation": "འཐུས་མི་ཅིག་གིས་རང་གི་ཆ་ཤས་མཇུག་བསྡུ་མ་ཚར་ལས་རིམ་འདིའི་སྐུགས་འཐོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.youMemorizeAs",
+      "source": "You are memorising as",
+      "translation": "ཁྱོད་ཀྱིས་བློ་ལུ་བཟུང་བའི་ངོ་ཚབ་:",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.familyStreak",
+      "source": "Family streak",
+      "translation": "བཟའ་ཚང་གི་ཉིན་རྒྱུན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.todayRatio",
+      "source": "{{done}} of {{total}} members reviewed today",
+      "translation": "ད་རིས་འཐུས་མི་ {{total}} ལས་ {{done}} བསྐྱར་སྦྱོང་འབད་ཡོད།",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.weeklyLeaderboard",
+      "source": "This week’s leaderboard",
+      "translation": "བདུན་ཕྲག་འདིའི་ཨང་རིམ་ཐོ་ཡིག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.hubMeasured",
+      "source": "Streak, today’s participation and the leaderboard are computed on this device from the activity feed and local challenges. Anything not measured yet shows a dash.",
+      "translation": "ཉིན་རྒྱུན་དང་ད་རིས་ཀྱི་བཅའ་མར་གཏོགས་ཚད་ དེ་ལས་ཨང་རིམ་ཐོ་ཡིག་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་བྱ་བའི་རྒྱུན་དང་ཉེ་གནས་གདོང་ལེན་ལས་རྩིས་བཏོནམ་ཨིན། ད་རུང་མ་འཇལ་མི་ཚུ་བར་ཐིག་སྟོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.semanticTree",
+      "source": "Semantic tree",
+      "translation": "དོན་སྤྱིའི་ལྗོན་ཤིང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noLocalProfileDesc",
+      "source": "Create a profile to memorise: it stays on this device and can join the family.",
+      "translation": "བློ་ལུ་བཟུང་ནི་ལུ་གསལ་བཤད་ཅིག་བཟོ་: འདི་ཐབས་འཕྲུལ་འདི་ནང་སྡོད་དེ་བཟའ་ཚང་ནང་འཛུལ་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.selectorHint",
+      "source": "A profile can only be switched if it exists on this device: each person’s memorisation stays local. Other members open read-only.",
+      "translation": "གསལ་བཤད་འདི་ཐབས་འཕྲུལ་འདི་ནང་ཡོད་པ་ཅིན་རྐྱངམ་གཅིག་སོར་ཚུགས་: མི་རེ་རེའི་བློ་འཛིན་ཉེ་གནས་སུ་སྡོདཔ་ཨིན། འཐུས་མི་གཞན་ཚུ་ལྷག་ཙམ་གྱི་ཐོག་ལས་ཁ་ཕྱེཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.aliasHint",
+      "source": "Write whatever role you want: it shows under your first name.",
+      "translation": "ཁྱོད་ར་ལུ་དགོ་པའི་ལས་འགན་ག་ཅི་ཨིན་རུང་བྲིས་: འདི་ཁྱོད་ཀྱི་མིང་གི་འོག་ལུ་སྟོནམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.aliasPlaceholder",
+      "source": "Keeper of Psalm 23",
+      "translation": "གསུང་མགུར་ ༢༣ འཛིན་མི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.bonusEach",
+      "source": "Bonus for everyone: +{{points}} pts",
+      "translation": "ཆ་མཉམ་ལུ་གསོལ་རས་: +{{points}} སྐུགས།",
+      "placeholders": [
+        "points"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeNotFoundDesc",
+      "source": "It may have been removed along with this device’s family data.",
+      "translation": "འདི་ཐབས་འཕྲུལ་འདིའི་བཟའ་ཚང་གནས་སྡུད་དང་མཉམ་དུ་བཏོན་བཏང་ཡོདཔ་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeProgressHint",
+      "source": "Each person’s progress is stored on their own device. Here you only see what was entered on this one.",
+      "translation": "མི་རེ་རེའི་ཡར་རྒྱས་ཁོང་རའི་ཐབས་འཕྲུལ་ནང་བསྲུངས་ཡོད། ན་ལུ་ཐབས་འཕྲུལ་འདི་ནང་བཙུགས་མི་རྐྱངམ་གཅིག་མཐོང་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengeTitlePlaceholder",
+      "source": "Psalm 23 in 14 days",
+      "translation": "ཉིནམ་ ༡༤ ནང་གསུང་མགུར་ ༢༣",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.challengesHint",
+      "source": "Challenge progress is saved on this device; it is not synchronized with other devices.",
+      "translation": "གདོང་ལེན་གྱི་ཡར་རྒྱས་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད། ཐབས་འཕྲུལ་གཞན་དང་མཉམ་འབྱུང་མི་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.connectedCount",
+      "source": "{{connected}} of {{total}} online",
+      "translation": "{{total}} ལས་ {{connected}} ཡོངས་འབྲེལ་ཐོག",
+      "placeholders": [
+        "connected",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.dailyCap",
+      "source": "Daily cap of {{cap}} points keeps it fair for everyone.",
+      "translation": "ཉིན་བསྟར་སྐུགས་ཚད་ {{cap}} གིས་ཆ་མཉམ་ལུ་འདྲ་མཉམ་བཞགཔ་ཨིན།",
+      "placeholders": [
+        "cap"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.devicesHonest",
+      "source": "Only one device is known today. Other devices will appear once multi-device sync is wired: it is not simulated here.",
+      "translation": "ད་རིས་ཐབས་འཕྲུལ་གཅིག་རྐྱངམ་གཅིག་ངོ་ཤེསཔ་ཨིན། ཐབས་འཕྲུལ་སྣ་མང་མཉམ་འབྱུང་མཐུད་པའི་ཤུལ་ལས་ཐབས་འཕྲུལ་གཞན་ཚུ་འཐོན་འོང་: ན་ལུ་བཅོས་མ་མི་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.emptyHistory",
+      "source": "No challenge points yet. Verse points add up from your very first memorisation.",
+      "translation": "ད་ལྟོ་གདོང་ལེན་སྐུགས་མེད། ཁྱོད་ཀྱི་བློ་འཛིན་དང་པ་ལས་ཚིག་བཅད་སྐུགས་བསྡོམ་འགྱོཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.kindPassageDesc",
+      "source": "Everyone memorises the same passage",
+      "translation": "ཆ་མཉམ་གྱིས་གསུང་ཚན་གཅིག་པ་བློ་ལུ་བཟུངམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.leaderNote",
+      "source": "{{name}} leads over this period.",
+      "translation": "དུས་ཡུན་འདི་ནང་ {{name}} ཨང་དང་པ་ཨིན།",
+      "placeholders": [
+        "name"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.leaderSource",
+      "source": "Local leaderboard: it adds up challenge points for this family on this device. Members’ reviews are not yet compared across devices.",
+      "translation": "ཉེ་གནས་ཨང་རིམ་ཐོ་ཡིག་: འདི་གིས་ཐབས་འཕྲུལ་འདི་ནང་བཟའ་ཚང་འདིའི་གདོང་ལེན་སྐུགས་བསྡོམ་ཨིན། འཐུས་མིའི་བསྐྱར་སྦྱོང་ཚུ་ད་རུང་ཐབས་འཕྲུལ་ཕན་ཚུན་ག་བསྡུར་མི་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.leaveFamilyHint",
+      "source": "Leaving removes your membership on this device. Other members and their data are not deleted.",
+      "translation": "ཐོན་འགྱོ་མི་གིས་ཐབས་འཕྲུལ་འདི་ནང་ཁྱོད་ཀྱི་འཐུས་མིའི་གནས་བབ་བཏོནམ་ཨིན། འཐུས་མི་གཞན་དང་ཁོང་གི་གནས་སྡུད་མི་བསུབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.liveHint",
+      "source": "Snapshot shared · your answers are in the last upload to the local collector.",
+      "translation": "པར་བཤུས་མཉམ་སྤྱོད་འབད་ཡོད་ · ཁྱོད་ཀྱི་ལན་ཚུ་ཉེ་གནས་བསྡུ་ལེན་པའི་མཐའ་མའི་སྐྱེལ་བཙུགས་ནང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.memberNotFound",
+      "source": "This member is no longer part of the active family (or their profile is no longer readable).",
+      "translation": "འཐུས་མི་འདི་ད་ལྟོ་ཤུགས་ལྡན་བཟའ་ཚང་གི་ཆ་ཤས་མེན་ (ཡང་ན་ཁོང་གི་གསལ་བཤད་ལྷག་མི་བཏུབ)།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.membersDone",
+      "source": "{{done}} of {{total}} finished",
+      "translation": "{{total}} ལས་ {{done}} མཇུག་བསྡུ་ཡོད།",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.nameRequired",
+      "source": "Give your family a name to continue.",
+      "translation": "འཕྲོ་མཐུད་ནི་ལུ་ཁྱོད་ཀྱི་བཟའ་ཚང་ལུ་མིང་ཅིག་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noActivityDesc",
+      "source": "Start a challenge or a session: what each member does will show up here.",
+      "translation": "གདོང་ལེན་ནམ་ལས་རིམ་ཅིག་འགོ་བཙུགས་: འཐུས་མི་རེ་རེས་འབད་མི་ཚུ་ན་ལུ་འཐོན་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noChallengeForMember",
+      "source": "This member is not taking part in any running challenge.",
+      "translation": "འཐུས་མི་འདི་ད་ལྟོ་འགྲོ་བཞིན་པའི་གདོང་ལེན་ག་ནི་ནང་ཡང་བཅའ་མར་མི་གཏོགས་པས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noChallengesDesc",
+      "source": "Create a challenge and track the progress saved on this device.",
+      "translation": "གདོང་ལེན་ཅིག་བཟོ་སྟེ་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད་པའི་ཡར་རྒྱས་བལྟ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noCognitiveData",
+      "source": "Detailed review data is only shown to the owner and admins, and only once review sync is active. A dash means “not measured yet”, not “zero”.",
+      "translation": "རྒྱས་བཤད་བསྐྱར་སྦྱོང་གནས་སྡུད་འདི་བསྐྱར་སྦྱོང་མཉམ་འབྱུང་ཤུགས་ལྡན་ཨིན་པའི་སྐབས་ཇོ་བདག་དང་འཛིན་སྐྱོང་པ་ཚུ་ལུ་རྐྱངམ་གཅིག་སྟོནམ་ཨིན། བར་ཐིག་གི་དོན་དག་ “ད་རུང་མ་འཇལ་” ཟེར་ཨིནམ་ལས་ “ཀླད་ཀོར་” མེན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noFamilySelected",
+      "source": "No active family: pick one or create one.",
+      "translation": "ཤུགས་ལྡན་བཟའ་ཚང་མེད་: གཅིག་གདམ་ཡང་ན་གཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noFamilySelectedBody",
+      "source": "Create a family or join one to set its reminders, points and privacy.",
+      "translation": "དྲན་བསྐུལ་དང་སྐུགས་ དེ་ལས་སྒེར་གསང་གཞི་སྒྲིག་འབད་ནི་ལུ་བཟའ་ཚང་བཟོ་ཡང་ན་གཅིག་ནང་འཛུལ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noFamilyYet",
+      "source": "No active family: your profile already exists and will attach to the next family you create or join.",
+      "translation": "ཤུགས་ལྡན་བཟའ་ཚང་མེད་: ཁྱོད་ཀྱི་གསལ་བཤད་ཧེ་མ་ལས་ཡོདཔ་ལས་ཁྱོད་ཀྱིས་བཟོ་མི་འམ་འཛུལ་མི་བཟའ་ཚང་ཤུལ་མམ་དང་མཐུད་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noMembersDesc",
+      "source": "Invite a member to see family participants. This ranking uses only challenges saved on this device.",
+      "translation": "བཟའ་ཚང་གི་བཅའ་མར་གཏོགས་མི་ཚུ་མཐོང་ནི་ལུ་འཐུས་མི་ཅིག་མགྲོན་བརྡ་འབད། ཨང་རིམ་འདི་གིས་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད་པའི་གདོང་ལེན་རྐྱངམ་གཅིག་ལག་ལེན་འཐབ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noMembersYet",
+      "source": "No members loaded: invite the family first.",
+      "translation": "འཐུས་མི་མངོན་གསལ་མ་འབད་: དང་པ་བཟའ་ཚང་མགྲོན་བརྡ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.noParticipants",
+      "source": "No participant recorded for this session.",
+      "translation": "ལས་རིམ་འདིའི་དོན་ལུ་བཅའ་མར་གཏོགས་མི་ཐོ་བཀོད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.passagePlaceholder",
+      "source": "Psalms 23:1-6",
+      "translation": "གསུང་མགུར་ ༢༣:༡-༦",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.localOnlyHint",
+      "source": "Challenges, sessions and the activity feed are saved on this device. In local mode there is no remote server to send them to: they stay here, and a backup can be exported from Settings › Data.",
+      "translation": "གདོང་ལེན་དང་ལས་རིམ་ དེ་ལས་བྱ་བའི་རྒྱུན་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་བསྲུངས་ཡོད། ཉེ་གནས་ཐབས་ལམ་ནང་གཏང་སའི་ཐག་རིང་སར་བར་མེདཔ་ལས་ན་ལུ་སྡོདཔ་ཨིན། སྒྲིག་སྟངས་ › གནས་སྡུད་ལས་རྒྱབ་ཐག་ཕྱིར་འདྲེན་འབད་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.pointsUnavailable",
+      "source": "No active memorisation profile: points cannot be calculated on this device yet.",
+      "translation": "ཤུགས་ལྡན་བློ་འཛིན་གསལ་བཤད་མེད་: ཐབས་འཕྲུལ་འདི་ནང་ད་ལྟོ་སྐུགས་རྩིས་བཏོན་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.presentationSub",
+      "source": "Everyone keeps their own pace, the family keeps the course.",
+      "translation": "རེ་རེ་གིས་རང་གི་མགྱོགས་ཚད་བཞགཔ་ཨིན། བཟའ་ཚང་གིས་ལམ་ཕྱོགས་བཟུངམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.previewHint",
+      "source": "This is how your family will appear.",
+      "translation": "ཁྱོད་ཀྱི་བཟའ་ཚང་འདི་བཟུམ་སྦེ་འཐོན་འོང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.privacyNote",
+      "source": "Only memorisation results are shared (cards known). Free-text answers never leave the device.",
+      "translation": "བློ་འཛིན་གྲུབ་འབྲས་ (ཤེས་པའི་ཤོག་བྱང་) རྐྱངམ་གཅིག་མཉམ་སྤྱོད་འབདཝ་ཨིན། ཡིག་ཐོག་ལན་ཚུ་ཐབས་འཕྲུལ་ལས་ཕྱི་ཁར་ནམ་ཡང་མི་འགྱོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.reactionsNote",
+      "source": "Preset reactions only, no free text: nobody can write something hurtful in the feed.",
+      "translation": "སྔོན་སྒྲིག་ལན་འདེབས་རྐྱངམ་གཅིག་མ་གཏོགས་རང་དབང་ཡི་གུ་མེད་: གནས་ཚུལ་རྒྱུན་ནང་སེམས་ཕོག་པའི་ཚིག་ག་གིས་ཡང་བྲི་མི་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.resultsProvisional",
+      "source": "Challenge in progress: the score is 50 × progress / target, rounded and capped at 25 points. Once the challenge is closed, each participant counts for 50 points in this local ranking.",
+      "translation": "གདོང་ལེན་འཕྲོ་མཐུད་བཞིན་པ་: སྐུགས་འདི་ 50 × ཡར་རྒྱས་ / དམིགས་གཏད་ ཧྲིལ་བསྒྲིལ་འབད་དེ་མཐོ་ཤོས་སྐུགས་ ༢༥ ཨིན། གདོང་ལེན་མཇུག་བསྡུ་བའི་ཤུལ་ལས་ཉེ་གནས་ཨང་རིམ་འདི་ནང་བཅའ་མར་གཏོགས་མི་རེ་ལུ་སྐུགས་ ༥༠ རྩིཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionHint",
+      "source": "Everyone memorises on their own device. Answers stay here: there is no remote server to send them to.",
+      "translation": "ཆ་མཉམ་གྱིས་རང་རའི་ཐབས་འཕྲུལ་གུ་བློ་ལུ་བཟུངམ་ཨིན། ལན་ཚུ་ན་ལུ་སྡོདཔ་ཨིན་: གཏང་སའི་ཐག་རིང་སར་བར་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.sessionNotFoundDesc",
+      "source": "Prepare a session to find it here. Sessions are kept on this device.",
+      "translation": "ན་ལུ་འཚོལ་ཐོབ་ནི་ལུ་ལས་རིམ་ཅིག་གྲ་སྒྲིག་འབད། ལས་རིམ་ཚུ་ཐབས་འཕྲུལ་འདི་ནང་བཞག་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.showScoresHint",
+      "source": "Otherwise only the rank is visible (not the points).",
+      "translation": "དེ་མེན་པ་ཅིན་ཨང་རིམ་རྐྱངམ་གཅིག་མཐོང་ཚུགས་ (སྐུགས་མི་མཐོང་)།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.summaryScoring",
+      "source": "Each card you knew is worth 5 points; the team bonus (+{{bonus}}) goes to everyone once the session ends together.",
+      "translation": "ཁྱོད་ཀྱིས་ཤེས་པའི་ཤོག་བྱང་རེ་ལུ་སྐུགས་ ༥ ཐོབ་ཨིན། ལས་རིམ་མཉམ་གཅིག་མཇུག་བསྡུཝ་ད་སྡེ་ཚན་གསོལ་རས་ (+{{bonus}}) ཆ་མཉམ་ལུ་ཐོབ་ཨིན།",
+      "placeholders": [
+        "bonus"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.teamBadgeEarned",
+      "source": "Team badge unlocked for this session.",
+      "translation": "ལས་རིམ་འདིའི་དོན་ལུ་སྡེ་ཚན་རྟགས་མ་ཁ་ཕྱེ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.tieNote",
+      "source": "Tie broken by consistency: {{name}} leads.",
+      "translation": "རྒྱུན་མཐུད་བརྟན་ཚད་ཀྱིས་དབྱེ་བ་ཕྱེ་སྟེ་ {{name}} ཨང་དང་པ་ཨིན།",
+      "placeholders": [
+        "name"
+      ],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activityStarted",
+      "source": "started the challenge",
+      "translation": "གདོང་ལེན་འགོ་བཙུགས་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activityLevelUp",
+      "source": "reached a new level",
+      "translation": "གནས་རིམ་གསརཔ་ལུ་ལྷོད་ཡི།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "familyPlus.activityMissed",
+      "source": "has not reviewed recently",
+      "translation": "ཉེ་ཆར་བསྐྱར་སྦྱོང་མ་འབད་བས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.attachUnavailable",
+      "source": "Attaching two concepts to each other is not possible yet: the repository exposes no concept → concept relation write. The button is therefore not shown, rather than shown with no effect.",
+      "translation": "དོན་སྤྱི་གཉིས་ཕན་ཚུན་མཐུད་ནི་ད་ལྟོ་མི་ཚུགས་: མཛོད་གནས་ཀྱིས་དོན་སྤྱི་ལས་དོན་སྤྱིའི་འབྲེལ་བ་འབྲི་ས་མི་སྟོན། དེ་འབདཝ་ལས་ནུས་མེད་ཨེབ་རྟ་སྟོན་ནི་ལས་ཨེབ་རྟ་མ་སྟོན་པར་བཞག་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.baseConceptsTitle",
+      "source": "Concepts from the base",
+      "translation": "གཞི་རྟེན་ནང་གི་དོན་སྤྱི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.baseEmpty",
+      "source": "The semantic base is not installed on this device: there is nothing to match against for now.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་དོན་སྤྱིའི་གཞི་རྟེན་གཞི་བཙུགས་མ་འབད་: ད་ལྟོ་མཐུན་སྒྲིག་འབད་ས་ག་ནི་ཡང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.conceptLanguages",
+      "source": "Concept languages",
+      "translation": "དོན་སྤྱིའི་སྐད་ཡིག་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.conceptNotFound",
+      "source": "Concept not found",
+      "translation": "དོན་སྤྱི་མ་ཐོབ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.conceptNotFoundDesc",
+      "source": "This concept no longer exists in the local semantic base, or the base is not installed yet.",
+      "translation": "དོན་སྤྱི་འདི་ཉེ་གནས་དོན་སྤྱིའི་གཞི་རྟེན་ནང་ད་ལྟོ་མེད་ ཡང་ན་གཞི་རྟེན་ད་རུང་གཞི་བཙུགས་མ་འབད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.concepts",
+      "source": "Concepts",
+      "translation": "དོན་སྤྱི་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.dataEmpty",
+      "source": "No semantic data installed on this device: the tree is empty, and the screen does not pretend otherwise.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་དོན་སྤྱིའི་གནས་སྡུད་གཞི་བཙུགས་མ་འབད་: ལྗོན་ཤིང་སྟོངམ་ཨིནམ་ལས་གསལ་གཞི་གིས་བཅོས་མ་མི་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.dataMeasured",
+      "source": "These figures are read from the local SQLite base when the screen opens. No version number is shown: the base does not expose one.",
+      "translation": "གསལ་གཞི་ཁ་ཕྱེ་བའི་སྐབས་ཨང་གྲངས་འདི་ཚུ་ཉེ་གནས་ SQLite གཞི་རྟེན་ལས་ལྷགཔ་ཨིན། གཞི་རྟེན་གྱིས་ཐོན་རིམ་ཨང་མི་སྟོནམ་ལས་ཐོན་རིམ་ཨང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.dataTitle",
+      "source": "Semantic data",
+      "translation": "དོན་སྤྱིའི་གནས་སྡུད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.downloadHint",
+      "source": "Downloading an extra language is not offered here: no language dataset is wired to this screen.",
+      "translation": "ན་ལུ་སྐད་ཡིག་ཧེང་བཀལ་ཕབ་ལེན་འབད་ནི་མེད་: གསལ་གཞི་འདི་ལུ་སྐད་ཡིག་གནས་སྡུད་མཐུད་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.keepAsPersonal",
+      "source": "Keep as a personal concept",
+      "translation": "སྒེར་གྱི་དོན་སྤྱི་སྦེ་བཞག",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.multiTagHint",
+      "source": "A verse can have several tags. Base concepts (Love, Forgiveness…) ship with the app; your personal tags add to them.",
+      "translation": "ཚིག་བཅད་གཅིག་ལུ་ངོ་རྟགས་ལེ་ཤ་བཀལ་ཚུགས། གཞི་རྟེན་དོན་སྤྱི་ཚུ་ (བྱམས་པ། བཟོད་བསྲན་…) གློག་རིམ་དང་མཉམ་དུ་འོངམ་ཨིན། ཁྱོད་རའི་སྒེར་གྱི་ངོ་རྟགས་ཚུ་དེ་གུ་ཁ་སྐོང་འགྱོཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noAutoMerge",
+      "source": "No automatic matching: you choose.",
+      "translation": "རང་བཞིན་མཐུན་སྒྲིག་མེད་: ཁྱོད་རས་གདམ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noBaseConcepts",
+      "source": "The semantic base is not installed on this device yet: type a concept name to create your own.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་དོན་སྤྱིའི་གཞི་རྟེན་ད་རུང་གཞི་བཙུགས་མ་འབད་: ཁྱོད་རའི་དོན་སྤྱི་བཟོ་ནི་ལུ་མིང་ཅིག་བྲིས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noLanguages",
+      "source": "No multilingual labels in the installed data.",
+      "translation": "གཞི་བཙུགས་འབད་བའི་གནས་སྡུད་ནང་སྐད་ཡིག་སྣ་མང་གི་ཁ་བྱང་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noProvenance",
+      "source": "The base provides no provenance for this node.",
+      "translation": "གཞི་རྟེན་གྱིས་མདུད་ཚིགས་འདིའི་འབྱུང་ཁུངས་མི་བྱིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noRelations",
+      "source": "This tag has no branch yet: add other concepts to the same verse to link it.",
+      "translation": "ངོ་རྟགས་འདི་ལུ་ད་ལྟོ་ཡལ་ག་མེད་: མཐུད་ནི་ལུ་ཚིག་བཅད་གཅིག་པ་ལུ་དོན་སྤྱི་གཞན་ཁ་སྐོང་རྐྱབས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noSuggestionsDesc",
+      "source": "Suggestions come from the local semantic base. Until it is installed, your own tags remain the only source.",
+      "translation": "བསམ་འཆར་ཚུ་ཉེ་གནས་དོན་སྤྱིའི་གཞི་རྟེན་ལས་འོངམ་ཨིན། འདི་གཞི་བཙུགས་མ་འབད་ཚུན་ཁྱོད་རའི་ངོ་རྟགས་ཚུ་འབྱུང་ཁུངས་གཅིག་པོ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noTagsDesc",
+      "source": "A tag links a verse to a concept: “Love”, “Prayer”, whatever you want to remember. It becomes a branch of your tree.",
+      "translation": "ངོ་རྟགས་ཅིག་གིས་ཚིག་བཅད་དང་དོན་སྤྱི་མཐུདཔ་ཨིན་: “བྱམས་པ་” དང་ “སྨོན་ལམ་” ཁྱོད་ཀྱིས་དྲན་དགོ་མནོ་མི་ག་ཅི་ཨིན་རུང་། འདི་ཁྱོད་ཀྱི་ལྗོན་ཤིང་གི་ཡལ་ག་ལུ་འགྱུརཝ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noTagsShort",
+      "source": "No personal tag: create one first.",
+      "translation": "སྒེར་གྱི་ངོ་རྟགས་མེད་: དང་པ་གཅིག་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.noVersesInBranch",
+      "source": "No verse attached to this tag yet.",
+      "translation": "ངོ་རྟགས་འདི་ལུ་ད་ལྟོ་ཚིག་བཅད་མཐུད་ཡོདཔ་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.offlineNote",
+      "source": "The semantic base is local: it works offline and makes no network call when it opens.",
+      "translation": "དོན་སྤྱིའི་གཞི་རྟེན་འདི་ཉེ་གནས་ཨིན་: ཡོངས་འབྲེལ་མེད་པར་ལཱ་འབདཝ་ཨིནམ་ལས་ཁ་ཕྱེ་བའི་སྐབས་དྲ་རྒྱའི་འབོད་བརྡ་མི་གཏང་།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.orderWeakestFirst",
+      "source": "Order: weakest first. A verse that is not memorised comes before all others.",
+      "translation": "གོ་རིམ་: ཉམས་ཆུང་ཤོས་དང་པ། བློ་ལུ་མ་བཟུང་བའི་ཚིག་བཅད་འདི་གཞན་ཆ་མཉམ་གྱི་སྔོན་མར་འོངམ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.pickTagDesc",
+      "source": "A tree is read from a tag: open “My tags”.",
+      "translation": "ལྗོན་ཤིང་འདི་ངོ་རྟགས་ཅིག་ལས་ལྷགཔ་ཨིན་: “ངེའི་ངོ་རྟགས་ཚུ་” ཁ་ཕྱེ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.searchConcept",
+      "source": "Search or create a concept",
+      "translation": "དོན་སྤྱི་འཚོལ་ཡང་ན་བཟོ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.sourcesNote",
+      "source": "These are the sources the domain can trace (per-concept provenance). Detailed credits (licences, URLs) live in the provenance manifest shipped with the datasets.",
+      "translation": "འདི་ཚུ་ཁྱབ་ཁོངས་ཀྱིས་རྗེས་འཚོལ་འབད་ཚུགས་པའི་འབྱུང་ཁུངས་ (དོན་སྤྱི་རེའི་འབྱུང་ཁུངས་) ཨིན། རྒྱས་བཤད་ངོ་སྤྲོད་ (ཆོག་ཐམ་དང་ URLs) གནས་སྡུད་དང་མཉམ་དུ་ཡོད་པའི་འབྱུང་ཁུངས་ཐོ་ཡིག་ནང་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.sourcesTitle",
+      "source": "Sources declared by the domain",
+      "translation": "ཁྱབ་ཁོངས་ཀྱིས་གསལ་བསྒྲགས་འབད་བའི་འབྱུང་ཁུངས་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.subtitle",
+      "source": "Semantic trees",
+      "translation": "དོན་སྤྱིའི་ལྗོན་ཤིང་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.suggestionsSource",
+      "source": "Suggestions computed from the base and your tags — no hand-written list.",
+      "translation": "གཞི་རྟེན་དང་ཁྱོད་ཀྱི་ངོ་རྟགས་ཚུ་ལས་རྩིས་བཏོན་པའི་བསམ་འཆར་ — ལག་བྲིས་ཐོ་ཡིག་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.suggestionsSub",
+      "source": "Next branches to explore",
+      "translation": "ཞིབ་འཚོལ་འབད་ནིའི་ཡལ་ག་ཤུལ་མམ་ཚུ།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.treeNotGraph",
+      "source": "Rendered as readable branches rather than a free canvas: the repository does not embed React Flow, and a hierarchy is easier to read with a keyboard and a screen reader.",
+      "translation": "རང་དབང་རི་མོའི་ཚབ་ལུ་ལྷག་བདེ་བའི་ཡལ་ག་སྦེ་སྟོན་ཡོད་: མཛོད་གནས་ནང་ React Flow མེདཔ་མ་ཚད་གོ་རིམ་འདི་ལྡེ་སྒྲོམ་དང་གསལ་གཞི་ལྷག་བྱེད་ཐོག་ལས་ལྷག་ནི་འཇམ་ཏོང་ཏོ་ཡོད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.verseRefHint",
+      "source": "Format book:chapter:verse, identical across translations (joh:3:16 = John 3:16).",
+      "translation": "རྩ་སྒྲིག་ དཔེ་དེབ་:ལེའུ་:ཚིག་བཅད་ སྐད་བསྒྱུར་ཆ་མཉམ་ནང་གཅིག་པ་ཨིན་ (joh:3:16 = ཡོ་ཧ་ནན་ ༣:༡༦)།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "tree.masteryUnavailable",
+      "source": "Mastery levels could not be read for this passage.",
+      "translation": "གསུང་ཚན་འདིའི་བྱང་ཆུབ་གནས་རིམ་ལྷག་མ་ཚུགས།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.emptyDesc",
+      "source": "A note is added from the verse reader: it stays private on this device.",
+      "translation": "དྲན་ཐོ་འདི་ཚིག་བཅད་ལྷག་བྱེད་ལས་ཁ་སྐོང་རྐྱབ་ཨིན་: འདི་ཐབས་འཕྲུལ་འདི་ནང་སྒེར་གསང་སྦེ་སྡོདཔ་ཨིན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.noDates",
+      "source": "The creation date is not stored in the current format: it will appear once notes have their own entity. No date is shown meanwhile.",
+      "translation": "ད་ལྟོའི་རྩ་སྒྲིག་ནང་བཟོ་བའི་ཚེས་གྲངས་མ་བསྲུངས་: དྲན་ཐོ་ལུ་རང་དབང་ངོ་བོ་ཡོདཔ་ད་འཐོན་འོང་། དེ་ཚུན་ཚེས་གྲངས་མི་སྟོན།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    },
+    {
+      "key": "notes.unavailableDesc",
+      "source": "The notebook could not be read on this device. Your notes are not deleted.",
+      "translation": "ཐབས་འཕྲུལ་འདི་ནང་འབྲི་དེབ་ལྷག་མ་ཚུགས། ཁྱོད་ཀྱི་དྲན་ཐོ་ཚུ་བསུབས་མེད།",
+      "placeholders": [],
+      "review": "assistant-authored"
+    }
+  ]
+}

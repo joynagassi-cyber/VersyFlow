@@ -106,7 +106,7 @@ Lecture : la collection couvre volontairement du très sombre au très clair
 (`photos-nature/pho-feuilles` à `p50` 0,085 ; `saisons/sai-dawn` à 1,000).
 **C'est pourquoi la couleur du texte n'est jamais fixée par l'image** : elle est
 choisie par le résolveur de thème à partir du contraste réel (voir
-`docs/design/design-system.md` §4 et `src/theme/`), et l'attribut
+`docs/design/design-tokens.md` §4 et `src/theme/`), et l'attribut
 `data-bg="image"` bascule les jetons. Une image claire ne rend donc pas le texte
 blanc illisible ; elle change le jeu de jetons.
 

@@ -1,9 +1,9 @@
 /**
- * Catégories chrétiennes & d'architecture sacrée injectées en tête du
- * catalogue de thèmes.
+ * Catégories d'architecture sacrée & de lumière contemplative injectées en
+ * tête du catalogue de thèmes.
  *
- * Dérivées des fichiers réellement importés dans
- * `public/themes/{foi-victoire,architecture-sacree}` via
+ * Dérivées exclusivement de photographies haute résolution réelles importées
+ * dans `public/themes/{architecture-sacree,lumieres}` via
  * `scripts/themes/import-sacred-themes.mjs`.
  */
 import { SACRED_THEMES } from './sacred-themes.generated';
@@ -11,11 +11,11 @@ import type { PhotoThemeFormat } from './photo-themes-types';
 import type { ThemeCategory } from './theme-catalog';
 
 const SACRED_CATEGORY_NAMES: Record<string, string> = {
-  'foi-victoire': 'Foi & Victoire',
   'architecture-sacree': 'Architecture & Sanctuaires',
+  lumieres: 'Lumières',
 };
 
-const SACRED_CATEGORY_ORDER = ['foi-victoire', 'architecture-sacree'];
+const SACRED_CATEGORY_ORDER = ['architecture-sacree', 'lumieres'];
 
 export function buildSacredCategories(): ThemeCategory[] {
   return SACRED_CATEGORY_ORDER.map((category) => {
