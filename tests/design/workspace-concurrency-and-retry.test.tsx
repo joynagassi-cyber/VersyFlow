@@ -909,6 +909,8 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
 
     getByIdSpy.mockRestore();
 
+    upsertSpy.mockRestore();
+
     // La fiche existante est demeurée intacte
     const intact = await service.getMemorizedRecord(
       'joh',

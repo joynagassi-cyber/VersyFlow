@@ -9,6 +9,7 @@
  */
 
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import {
   RefreshIcon,
@@ -26,7 +27,7 @@ import { useFamilyRoomStore } from '@/store/family-room-store';
 import { useSyncStatus } from '@/hooks/useSyncStatus';
 import { fireAndForget } from '@/lib/fire-and-forget';
 
-function formatAgo(ms: number | null, t: (k: string, f: string, o?: Record<string, unknown>) => string): string {
+function formatAgo(ms: number | null, t: TFunction<'translation', undefined>): string {
   if (ms == null) return t('familyPlus.neverSynced', 'Jamais synchronisé');
   const minutes = Math.round(ms / 60000);
   if (minutes < 1) return t('familyPlus.justNow', 'à l’instant');
