@@ -645,9 +645,7 @@ export async function performNativeSchedule(
 ): Promise<void> {
   if (notifications.length === 0) return;
   await LocalNotifications.schedule({
-    notifications: notifications as unknown as Parameters<
-      LocalNotificationsPlugin['schedule']
-    >[0]['notifications'],
+    notifications: notifications,
   });
   completedNativeWriteSeq += 1;
 }
@@ -1145,7 +1143,7 @@ export function planWeeklyNotifications(
         body: bodies[slot.kind],
         schedule: {
           on: {
-            weekday: slot.day as Weekday,
+            weekday: slot.day,
             hour: slot.hour,
             minute: slot.minute,
           },
@@ -1398,7 +1396,7 @@ export async function reconcileNativeNotifications(): Promise<void> {
               .slice(0, remainingBudget)
               .map((n) => ({
                 ...n,
-                schedule: n.schedule as unknown as Record<string, unknown>,
+                schedule: n.schedule,
               }));
           }
         }
@@ -1574,7 +1572,7 @@ async function runReconvergeDeferredWeeklyReminders(
           LocalNotifications,
           notificationsToSchedule.map((n) => ({
             ...n,
-            schedule: n.schedule as unknown as Record<string, unknown>,
+            schedule: n.schedule,
           })),
         );
         ownWrites += 1;
@@ -1845,7 +1843,7 @@ export async function applyWeeklyPlan(
       LocalNotifications,
       notificationsToSchedule.map((n) => ({
         ...n,
-        schedule: n.schedule as unknown as Record<string, unknown>,
+        schedule: n.schedule,
       })),
     );
     ownWrites += 1;

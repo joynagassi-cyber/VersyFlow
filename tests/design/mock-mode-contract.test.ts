@@ -48,7 +48,7 @@ describe('garde-fou réseau du mode mock', () => {
   it('laisse passer les requêtes de même origine et les URL relatives', async () => {
     const { installNetworkGuard } = await loadGuard();
     const passthrough = vi.fn(async () => new Response('ok'));
-    globalThis.fetch = passthrough as unknown as typeof fetch;
+    globalThis.fetch = passthrough;
 
     installNetworkGuard();
     await globalThis.fetch('/api/health');
@@ -61,7 +61,7 @@ describe('garde-fou réseau du mode mock', () => {
   it('bloque toute requête vers un hôte externe et la journalise', async () => {
     const { installNetworkGuard, blockedRequests } = await loadGuard();
     const passthrough = vi.fn(async () => new Response('ok'));
-    globalThis.fetch = passthrough as unknown as typeof fetch;
+    globalThis.fetch = passthrough;
     const errors: string[] = [];
     vi.spyOn(console, 'error').mockImplementation((...args) => {
       errors.push(String(args[0]));
@@ -125,7 +125,7 @@ describe('garde-fou réseau du mode mock', () => {
     vi.doMock('@/dev/mode', () => ({ isMockMode: () => false, getDataMode: () => 'live' }));
     const { installNetworkGuard } = await import('@/dev/network-guard');
     const passthrough = vi.fn(async () => new Response('ok'));
-    globalThis.fetch = passthrough as unknown as typeof fetch;
+    globalThis.fetch = passthrough;
 
     installNetworkGuard();
     await globalThis.fetch('https://example.com/anything');

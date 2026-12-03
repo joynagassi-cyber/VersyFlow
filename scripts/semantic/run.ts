@@ -430,7 +430,7 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
     rows,
     verseUniverse: stageA.universeVerses,
     concepts: Object.values(normalized.concepts) as unknown as Array<Record<string, unknown>>,
-    conceptEdges: normalized.edges as unknown as Array<Record<string, unknown>>,
+    conceptEdges: normalized.edges,
     conceptIds: seeded.concepts.map((c) => c.id),
     verseConcepts: seeded.verseConcepts as unknown as Array<Record<string, unknown>>,
   });

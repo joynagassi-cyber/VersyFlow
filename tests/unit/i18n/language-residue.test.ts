@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { auditRepository } = require('../../../scripts/i18n/audit-language-residue.cjs') as {
   auditRepository: (rootDir?: string) => {
     status: string;

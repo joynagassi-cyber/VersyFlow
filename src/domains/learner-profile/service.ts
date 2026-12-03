@@ -27,7 +27,7 @@ export class LearnerProfileDomainService {
       displayName,
       avatar,
       slogan,
-      status: 'active' as ProfileStatus,
+      status: 'active',
     };
 
     const created = await this.repository.create(profile);

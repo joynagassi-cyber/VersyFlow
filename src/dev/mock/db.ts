@@ -294,7 +294,7 @@ export class MockDb {
     const rows = this.state.collections[name] as T[];
     const index = rows.findIndex((r) => r.id === id);
     if (index < 0) return null;
-    const next = { ...rows[index], ...updates } as T;
+    const next = { ...rows[index], ...updates };
     rows[index] = next;
     this.touch();
     return clone(next);

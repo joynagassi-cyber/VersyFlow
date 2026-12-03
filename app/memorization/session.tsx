@@ -268,7 +268,7 @@ export default function MemorizationSession() {
               {
                 attemptId: attempt.attemptId,
                 commitToken: attempt.commitToken,
-                rating: attempt.rating as Rating,
+                rating: attempt.rating,
                 answeredAt: attempt.answeredAt,
                 sessionId: attempt.sessionId,
                 startedAt: attempt.startedAt,

@@ -2,12 +2,23 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 
-const mocks = vi.hoisted(() => ({
+const mocks = vi.hoisted((): {
+  navigate: ReturnType<typeof vi.fn>;
+  getChapter: ReturnType<typeof vi.fn>;
+  reload: ReturnType<typeof vi.fn>;
+  queue: ReturnType<typeof vi.fn>;
+  review: ReturnType<typeof vi.fn>;
+  update: ReturnType<typeof vi.fn>;
+  incrementStreak: ReturnType<typeof vi.fn>;
+  notifyCompleted: ReturnType<typeof vi.fn>;
+  params: URLSearchParams;
+  state: { reference?: string } | null;
+} => ({
   navigate: vi.fn(), getChapter: vi.fn(), reload: vi.fn(),
   queue: vi.fn(), review: vi.fn(), update: vi.fn(),
   incrementStreak: vi.fn().mockResolvedValue(undefined),
   notifyCompleted: vi.fn(),
-  params: new URLSearchParams(), state: null as unknown,
+  params: new URLSearchParams(), state: null,
 }));
 vi.mock('react-router-dom', () => ({
   useNavigate: () => mocks.navigate, useSearchParams: () => [mocks.params],

@@ -951,7 +951,7 @@ export class LocalMemorizationService extends MemorizationService {
               : await this.localFsrsEngine.newState(0, effectiveAnsweredAt);
             const rawReview = await this.localFsrsEngine.review(
               priorState,
-              origin.rating as FsrsRating,
+              origin.rating,
               effectiveAnsweredAt,
             );
 
@@ -962,7 +962,7 @@ export class LocalMemorizationService extends MemorizationService {
                 previousState: existing?.fsrsState ?? null,
                 rawReview,
                 modality: origin.modality as LearningModality,
-                rating: origin.rating as FsrsRating,
+                rating: origin.rating,
                 maskRatio: origin.maskRatio,
                 now: effectiveAnsweredAt,
               });
@@ -979,7 +979,7 @@ export class LocalMemorizationService extends MemorizationService {
 
             const nextStatus = deriveNextStatus(
               existing?.status,
-              origin.rating as FsrsRating,
+              origin.rating,
               nextState,
             );
             const nextWords = origin.wordObservations?.length
@@ -1177,7 +1177,7 @@ export class LocalMemorizationService extends MemorizationService {
           }
           emitReviewEvents(
             lockedRecord.id,
-            persistedAttempt.rating as FsrsRating,
+            persistedAttempt.rating,
             persistedAttempt.nextState,
             persistedAttempt.logEntry,
             persistedAttempt.durationMs,
@@ -1424,7 +1424,7 @@ export class LocalMemorizationService extends MemorizationService {
           }
           emitReviewEvents(
             existing.id,
-            persistedAttempt.rating as FsrsRating,
+            persistedAttempt.rating,
             persistedAttempt.nextState,
             persistedAttempt.logEntry,
             persistedAttempt.durationMs,

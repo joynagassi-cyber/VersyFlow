@@ -52,7 +52,7 @@ export type StyleProp<T extends BaseStyle = BaseStyle> =
 export function mergeStyles(...styles: Array<Partial<CSSProperties> | undefined | null>): CSSProperties {
   const out: Record<string, unknown> = {};
   for (const s of styles) if (s) Object.assign(out, s);
-  return out as CSSProperties;
+  return out;
 }
 
 export interface BaseStyle {
@@ -568,8 +568,8 @@ export const ActivityIndicator = ({
     >
       <IonSpinner
         name="circles"
-        color={resolvedColor as any}
-        style={{ width: spinSize, height: spinSize } as React.CSSProperties}
+        color={resolvedColor}
+        style={{ width: spinSize, height: spinSize }}
         aria-label={i18next.t('common.loading', { defaultValue: 'Loading' })}
       />
     </div>
@@ -640,11 +640,13 @@ export const ScrollView = forwardRef<HTMLIonContentElement, IonicScrollViewProps
         ref={ref}
         className={className}
         data-testid={testID}
-        style={resolvedStyle as any}
+        style={resolvedStyle}
         contentClassName={resolvedContentStyle as any}
         scrollEvents={!!onScroll}
         onIonScroll={onScroll}
         overflowHidden={!showsVerticalScrollIndicator}
+        // Ionic's JSX types reject our forwarded props (contentClassName); interop requires any.
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
         {...(rest as any)}
       >
         {refreshControl}
@@ -772,7 +774,7 @@ export const Section = ({ title, header, children, style, className, testID, ...
     : convertStyle(style as BaseStyle);
 
   return (
-    <IonList className={className} data-testid={testID} style={resolvedStyle as any} {...rest}>
+    <IonList className={className} data-testid={testID} style={resolvedStyle} {...rest}>
       {title && <IonItem><IonLabel slot="header">{title}</IonLabel></IonItem>}
       {header}
       {children}
@@ -838,8 +840,10 @@ export const Modal = ({
       animation={animationType === 'slide' ? 'ion-slide' : animationType === 'fade' ? 'ion-fade' : undefined}
       onDidDismiss={onRequestClose}
       onDidPresent={onShow}
-      style={resolvedStyle as any}
+      style={resolvedStyle}
       data-testid={testID}
+      // IonModal's typed props do not declare `animation`; interop requires any.
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
       {...(rest as any)}
     >
       {children}
@@ -1478,7 +1482,9 @@ export const Switch = React.forwardRef<HTMLButtonElement, {
         cursor: 'pointer',
         transition: 'background-color 0.2s',
       })}
-      {...rest as any}
+      // Arbitrary forwarded attributes ([key: string]: unknown) cannot be typed per-attribute.
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+      {...(rest as any)}
     >
       <span style={{
         position: 'absolute',

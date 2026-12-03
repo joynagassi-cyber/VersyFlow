@@ -224,16 +224,16 @@ export function installStorageIsolation(): boolean {
   };
 
   const wrapped: Record<StorageMethod, (...args: never[]) => unknown> = {
-    getItem: wrapGetItem as unknown as (...args: never[]) => unknown,
-    setItem: wrapSetItem as unknown as (...args: never[]) => unknown,
-    removeItem: wrapRemoveItem as unknown as (...args: never[]) => unknown,
-    clear: wrapClear as unknown as (...args: never[]) => unknown,
+    getItem: wrapGetItem,
+    setItem: wrapSetItem,
+    removeItem: wrapRemoveItem,
+    clear: wrapClear,
   };
 
   const applied: StorageMethod[] = [];
   try {
     for (const method of STORAGE_METHODS) {
-      const original = proto[method] as unknown as (...args: never[]) => unknown;
+      const original = proto[method];
       saved[method] = original;
       const wrappedMethod = wrapped[method];
       (proto as unknown as Record<string, unknown>)[method] = function (

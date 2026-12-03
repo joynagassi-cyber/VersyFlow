@@ -37,7 +37,7 @@ function nodeSource(): SplitBibleTextSource {
  */
 beforeAll(() => {
   vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
-    const url = String(input);
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     try {
       const body = readFileSync(resolve(process.cwd(), `public${url}`), 'utf8');
       return new Response(body, { status: 200 });

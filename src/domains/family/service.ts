@@ -18,8 +18,8 @@ export class FamilyService {
     // Auto-add owner as member (repository assigns id/createdAt/joinedAt).
     await this.repository.addMember(family.id, {
       accountId: ownerId,
-      role: 'owner' as FamilyRole,
-      status: 'active' as MembershipStatus,
+      role: 'owner',
+      status: 'active',
     });
 
     eventBus.emit({
@@ -48,7 +48,7 @@ export class FamilyService {
     const membership = await this.repository.addMember(familyId, {
       accountId,
       role,
-      status: 'pending' as MembershipStatus,
+      status: 'pending',
     });
 
     eventBus.emit({

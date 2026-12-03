@@ -96,7 +96,7 @@ describe('TranslationComparisonEngine', () => {
             ],
           },
         ],
-      } as unknown as Record<string, unknown>,
+      },
     });
 
     const registry = new BibleTranslationRegistry([

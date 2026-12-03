@@ -137,7 +137,7 @@ describe('MemorizationRecord Extension', () => {
       wordPerformance: [],
       // New optional fields
       targetId: 'target-1',
-      targetType: 'single-verse' as MemorizationTargetType,
+      targetType: 'single-verse',
       endVerse: undefined,
       verseTexts: undefined,
     };
@@ -182,7 +182,7 @@ describe('MemorizationRecord Extension', () => {
       totalReviewMinutes: 5,
       wordPerformance: [],
       targetId: 'target-passage-1',
-      targetType: 'passage' as MemorizationTargetType,
+      targetType: 'passage',
     };
 
     expect(record.targetType).toBe('passage');

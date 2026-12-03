@@ -42,11 +42,11 @@ function makeMockFsrsEngine(opts?: {
           stability: state.stability + (opts?.reviewStabilityDelta ?? 2.0),
           scheduledDays: 1,
           recurring: true,
-        } as FsrsReview;
+        };
       }),
       explain: vi.fn(() => ({})),
       getDueItems: vi.fn(() => []),
-    } as unknown as IFsrsEngine,
+    },
     calls,
   };
 }
@@ -63,7 +63,7 @@ function makeBibleRepo(dataset: Record<string, BibleVerseData[]>): ILocalBibleRe
     }),
     getChapterVerses: vi.fn(async (translationId: string) => dataset[translationId] ?? []),
     getVerseCount: vi.fn(async () => 0),
-  } as unknown as ILocalBibleRepository;
+  };
 }
 
 const JOH3_LSG: BibleVerseData[] = [

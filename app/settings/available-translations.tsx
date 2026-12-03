@@ -117,7 +117,7 @@ export default function AvailableTranslationsScreen() {
       if (cancelled) return;
       setStates(
         Object.fromEntries(
-          results.map((r) => [r.id, { state: { status: 'idle' } as DownloadState, available: r.available }]),
+          results.map((r) => [r.id, { state: { status: 'idle' }, available: r.available }]),
         ),
       );
       setProbing(false);
@@ -265,7 +265,7 @@ export default function AvailableTranslationsScreen() {
   );
 
   const renderRow = (entry: BibleDatasetCatalogEntry) => {
-    const st = states[entry.id] ?? { state: { status: 'idle' } as DownloadState, available: false };
+    const st = states[entry.id] ?? { state: { status: 'idle' }, available: false };
     const isActive = bibleTranslation === entry.id;
     const state = st.state;
     const info = getTranslationDisplayInfo(entry.id);
