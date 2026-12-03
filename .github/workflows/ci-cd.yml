@@ -120,7 +120,10 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Quality gates never run Cypress, node-gyp or wasm-pack: skip install
+        # scripts so the gates do not depend on third-party postinstall
+        # downloads/builds (cypress/wasm-pack binaries, node headers).
+        run: npm ci --ignore-scripts
 
       - name: TypeScript typecheck
         if: matrix.check == 'typecheck'
