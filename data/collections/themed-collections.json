@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "id": "versyflow-themed-collections",
+  "locale": "fr",
+  "translationId": "lsg",
+  "title": "Collections thématiques VersyFlow",
+  "principle": "Aucun verset n'est inutile, car toute Écriture est inspirée de Dieu (2 Timothée 3:16). L'ordre « fondamental / prioritaire » ne décrit que la séquence pédagogique et l'ordre d'apprentissage proposés à VersyFlow ; il ne déclare aucun passage inutile, inférieur ou à écarter.",
+  "usage": "Catalogue éditorial destiné à être adapté aux collections locales de l'application (clé de stockage « versyflow:collections », références uniquement). Le texte des versets est résolu à l'exécution depuis la traduction embarquée (LSG, domaine public). Les références ont été vérifiées contre data/bible/lsg.json.",
+  "priorityLevels": {
+    "1": "Commencer ici — fondations de la foi et vie de disciple. Ordre d'étude recommandé, pas un jugement de valeur.",
+    "2": "Croissance — prière, Parole, partage, maison et famille.",
+    "3": "Consolidation — espérance, louange, sagesse quotidienne.",
+    "4": "Approfondissement — à construire à partir de besoins réels des utilisateurs, sans jamais retirer les niveaux 1 à 3."
+  },
+  "collections": [
+    {
+      "id": "fondations-foi",
+      "title": "Fondations de la foi",
+      "description": "Le cœur de l'Évangile : péché, grâce, salut reçu par la foi, assurance. Point d'entrée recommandé pour un nouvel utilisateur.",
+      "icon": "heart",
+      "priority": 1,
+      "order": 1,
+      "estimatedWeeks": 6,
+      "learningOutcome": "Être capable d'énoncer, sans texte sous les yeux, le chemin péché → grâce → foi → assurance et de relier chaque étape à sa référence.",
+      "sourceNote": "Sélection VersyFlow inspirée par la structure « Proclaiming Christ » du Topical Memory System (Navigators) et par les listes de versets fondateurs les plus citées (openbible.info, listes francophones). Texte et formulation adaptés ; aucune liste n'a été copiée mot pour mot.",
+      "verses": [
+        "Romains 3:23",
+        "Romains 6:23",
+        "Romains 5:8",
+        "Ésaïe 53:6",
+        "Éphésiens 2:8-9",
+        "Tite 3:5",
+        "Jean 1:12",
+        "Jean 5:24",
+        "Romains 1:16",
+        "Romains 10:9",
+        "Apocalypse 3:20",
+        "1 Jean 5:13"
+      ]
+    },
+    {
+      "id": "la-vie-nouvelle",
+      "title": "La vie nouvelle en Christ",
+      "description": "Nouvelle créature, crucifié avec Christ, fruit de l'Esprit, culte raisonnable, esprit renouvelé.",
+      "icon": "bulb",
+      "priority": 1,
+      "order": 2,
+      "estimatedWeeks": 5,
+      "learningOutcome": "Décrire ce que signifie la conversion comme rupture et recréation, et relier le fruit de l'Esprit aux pratiques de Romains 12.",
+      "sourceNote": "Sélection VersyFlow inspirée par « Living the New Life » du Topical Memory System, reformulée et étendue (Romains 12:2, Jean 14:21).",
+      "verses": [
+        "2 Corinthiens 5:17",
+        "Galates 2:20",
+        "Romains 12:1",
+        "Romains 12:2",
+        "Galates 5:22-23",
+        "Colossiens 3:23",
+        "Éphésiens 4:32",
+        "Jean 14:21"
+      ]
+    },
+    {
+      "id": "maison-transmission",
+      "title": "Famille et transmission",
+      "description": "Pour les foyers et les parents : la Parole dans la maison, l'éducation des enfants, la maison comme lieu de culte. Collection pensée pour le mode Famille de VersyFlow.",
+      "icon": "book",
+      "priority": 1,
+      "order": 3,
+      "estimatedWeeks": 4,
+      "learningOutcome": "Construire une règle de maison (table, coucher, départ) intégrant la Parole, conformément à Deutéronome 6:6-9.",
+      "sourceNote": "Sélection VersyFlow pour le mode Famille, fondée sur le mandat de transmission (Deutéronome 6:6-9 ; Josué 24:15). Non issue du Topical Memory System.",
+      "verses": [
+        "Deutéronome 6:6-9",
+        "Éphésiens 6:4",
+        "Psaumes 127:3",
+        "Psaumes 128:3-4",
+        "Proverbes 22:6",
+        "Josué 24:15"
+      ]
+    },
+    {
+      "id": "priere-paix",
+      "title": "Prière, paix et confiance",
+      "description": "Apprendre à porter l'anxiété devant Dieu, recevoir sa paix, et prier selon la promesse de Jean 15:7.",
+      "icon": "musicalNotes",
+      "priority": 2,
+      "order": 4,
+      "estimatedWeeks": 5,
+      "learningOutcome": "Remplacer un réflexe d'inquiétude par une séquence concrète : demande, action de grâce, paix (Philippiens 4:6-7), référencée et mémorisée.",
+      "sourceNote": "Sélection VersyFlow inspirée par « Reliance on God's Resources » du Topical Memory System et par la popularité communautaire (openbible.info, thèmes « anxiety / peace »).",
+      "verses": [
+        "Philippiens 4:6-7",
+        "Philippiens 4:19",
+        "Ésaïe 26:3",
+        "1 Pierre 5:7",
+        "Psaumes 23:1",
+        "Psaumes 46:1",
+        "Psaumes 56:3",
+        "Jean 15:7"
+      ]
+    },
+    {
+      "id": "force-courage",
+      "title": "Force et courage dans l'épreuve",
+      "description": "Pour les saisons d'opposition, de peur ou de faiblesse : la fidélité immuable de Dieu et la présence réelle du Christ.",
+      "icon": "heart",
+      "priority": 2,
+      "order": 5,
+      "estimatedWeeks": 5,
+      "learningOutcome": "Ancrer dans la mémoire des promesses exactes (Dieu est avec toi, Dieu ne change pas) à opposer à la peur, avec références.",
+      "sourceNote": "Sélection VersyFlow inspirée par « Reliance on God's Resources » et les listes francophones de versets pour l'épreuve ; vérification des références contre le corpus LSG.",
+      "verses": [
+        "Ésaïe 41:10",
+        "Josué 1:9",
+        "Philippiens 4:13",
+        "Nombres 23:19",
+        "Hébreux 2:18",
+        "Romains 8:31",
+        "2 Timothée 1:7",
+        "Ésaïe 40:31"
+      ]
+    },
+    {
+      "id": "parole-de-dieu",
+      "title": "La Parole de Dieu",
+      "description": "Méditer, garder et vivre la Parole : inspiration, autorité, méditation, prospérité spirituelle.",
+      "icon": "book",
+      "priority": 2,
+      "order": 6,
+      "estimatedWeeks": 5,
+      "learningOutcome": "Expliquer pourquoi VersyFlow mémorise la Parole (puissance, sainteté, guidance) et fixer un rythme quotidien de méditation.",
+      "sourceNote": "Sélection VersyFlow inspirée par « Reliance on God's Resources » (Psaume 119) et la tradition de mémorisation de la Parole.",
+      "verses": [
+        "2 Timothée 3:16",
+        "Josué 1:8",
+        "Hébreux 4:12",
+        "Psaumes 119:9",
+        "Psaumes 119:11",
+        "Psaumes 119:105",
+        "Matthieu 4:4"
+      ]
+    },
+    {
+      "id": "partage-de-la-foi",
+      "title": "Partager la foi",
+      "description": "Grande commission, pêcheurs d'hommes, service et proclamation du règne. Pour les utilisateurs qui veulent parler de leur foi.",
+      "icon": "bulb",
+      "priority": 2,
+      "order": 7,
+      "estimatedWeeks": 5,
+      "learningOutcome": "Pouvoir raconter l'Évangile en cinq versets enchaînés, sans notes, en moins de deux minutes.",
+      "sourceNote": "Sélection VersyFlow inspirée par « Proclaiming Christ » du Topical Memory System, adaptée au contexte francophone et au partage personnel.",
+      "verses": [
+        "Matthieu 28:19-20",
+        "Actes 1:8",
+        "Matthieu 4:19",
+        "Marc 10:45",
+        "2 Corinthiens 4:5",
+        "Matthieu 5:16",
+        "Luc 6:31"
+      ]
+    },
+    {
+      "id": "amour-commandements",
+      "title": "L'amour, commandement nouveau",
+      "description": "Le double commandement d'aimer Dieu et son prochain, accompli en actes.",
+      "icon": "heart",
+      "priority": 2,
+      "order": 8,
+      "estimatedWeeks": 4,
+      "learningOutcome": "Relier la doctrine du salut à la pratique quotidienne de l'amour concret, avec références mémorisées.",
+      "sourceNote": "Sélection VersyFlow inspirée par « Growth in Christlikeness » du Topical Memory System (amour fraternel) et par le double commandement.",
+      "verses": [
+        "Jean 13:34-35",
+        "Lévitique 19:18",
+        "1 Jean 3:18",
+        "1 Jean 4:19",
+        "Luc 6:31",
+        "1 Jean 2:15-16",
+        "1 Pierre 2:11"
+      ]
+    },
+    {
+      "id": "esperance",
+      "title": "Espérance et vie éternelle",
+      "description": "La résurrection, le retour du Christ, la bonté souveraine de Dieu dans toutes choses.",
+      "icon": "musicalNotes",
+      "priority": 3,
+      "order": 9,
+      "estimatedWeeks": 6,
+      "learningOutcome": "Tenir ensemble la tension du présent (souffrance) et de l'avenir (gloire), avec références précises.",
+      "sourceNote": "Sélection VersyFlow inspirée par les listes francophones d'espérance eschatologique et par la consolidation après « Foundations ».",
+      "verses": [
+        "Jean 14:6",
+        "Jérémie 29:11",
+        "Romains 8:28",
+        "Romains 8:32",
+        "Romains 8:38-39",
+        "Lamentations 3:22-23",
+        "Hébreux 13:8",
+        "1 Corinthiens 15:58"
+      ]
+    },
+    {
+      "id": "louange-gratitude",
+      "title": "Louange et action de grâce",
+      "description": "Une vie rythmée par la reconnaissance : entrer avec actions de grâce, en tout temps se réjouir.",
+      "icon": "musicalNotes",
+      "priority": 3,
+      "order": 10,
+      "estimatedWeeks": 4,
+      "learningOutcome": "Intégrer la louange comme discipline quotidienne, pas seulement comme émotion de weekend.",
+      "sourceNote": "Sélection VersyFlow constituée à partir des psaumes et exhortations pauliniennes à la joie et à la reconnaissance ; recoupe des listes communautaires de gratitude.",
+      "verses": [
+        "1 Thessaloniciens 5:16-18",
+        "Psaumes 100:2",
+        "Psaumes 100:4",
+        "Hébreux 13:15",
+        "Philippiens 4:4",
+        "Éphésiens 5:20",
+        "Psaumes 107:1"
+      ]
+    },
+    {
+      "id": "sagesse",
+      "title": "Sagesse et vie quotidienne",
+      "description": "Proverbes et épîtres : confiance, intégrité, persévérance, foi qui agit.",
+      "icon": "book",
+      "priority": 3,
+      "order": 11,
+      "estimatedWeeks": 6,
+      "learningOutcome": "Appliquer la sagesse biblique aux décisions ordinaires (travail, finances, relations) avec références mémorisées.",
+      "sourceNote": "Sélection VersyFlow fondée sur Proverbes et l'épître aux Hébreux ; le doute et l'incrédulité de Romains 4:20-21 comme contrepoint pédagogique.",
+      "verses": [
+        "Proverbes 3:5-6",
+        "Proverbes 3:9-10",
+        "Galates 6:9-10",
+        "Philippiens 2:3-4",
+        "1 Pierre 5:5-6",
+        "Hébreux 11:1",
+        "Hébreux 11:6",
+        "Romains 4:20-21",
+        "1 Jean 3:18",
+        "Lévitique 19:18"
+      ]
+    }
+  ],
+  "overlapNote": "Certains versets apparaissent dans plusieurs collections (par exemple Luc 6:31). C'est volontaire : un même texte sert plusieurs apprentissages. Le chevauchement est un choix pédagogique, pas une erreur de curation.",
+  "sources": [
+    { "label": "Topical Memory System (The Navigators) — structure officielle A–E, 5 séries, 6 thèmes, 2 versets par thème", "url": "https://www.navigators.org/resource/topical-memory-system/", "use": "Backbone thématique et rythme de révision, adapté (pas copié) au français" },
+    { "label": "Bible Memory — deux versets par semaine, réciter la référence avant et après le texte, répétition espacée", "url": "https://biblememory.com/topical-memory-system", "use": "Méthode de travail proposée à l'utilisateur" },
+    { "label": "OpenBible.info — versets les plus cités par thème (fear, faith_over_fear, love_greater_than_fear)", "url": "https://www.openbible.info/topics/faith_over_fear", "use": "Arbitrage communautaire, jamais une autorité ; utilisé uniquement pour départager des versets comparables" },
+    { "label": "Listes thématiques francophones (FLT Efbi / EMCTV) — leads à vérifier, non copiés", "url": "https://emcitv.com/page/texte/versets-importants-83130.html", "use": "Rappel de pratiques francophones ; chaque référence a été vérifiée localement" },
+    { "label": "ebible.org — fraLSG (Louis Segond 1910), domaine public", "url": "https://ebible.org/fraLSG/copyright.htm", "use": "Traduction utilisée pour le texte des versets" }
+  ],
+  "verification": {
+    "corpus": "data/bible/lsg.json",
+    "rule": "Chaque référence est parsée par parseReference (src/domains/bible/parser.ts) et chaque verset cité existe dans le corpus LSG embarqué.",
+    "test": "tests/unit/data/themed-collections.test.ts"
+  }
+}
