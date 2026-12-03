@@ -1,7 +1,7 @@
 # Audit UX/UI Playbook 2026 — application à VersyFlow
 
 Généré par `node scripts/audit-playbook.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-12-01 14:50 (UTC).
+Exécuté le 2026-12-03 14:29 (UTC).
 
 **Bilan : 43 vérifiés · 9 partiels · 0 en échec · 25 non vérifiables ici** (77 règles).
 
@@ -10,7 +10,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | ID | § | Niveau | Verdict | Règle | Mesure |
 | --- | --- | --- | --- | --- | --- |
 | A01 | A | BLOCKING | **PASS** | Un seul titre de niveau 1 par écran, sans niveau sauté | 92 écrans analysés, 0 h1 en double |
-| A02 | A | BLOCKING | **PASS** | Chaque région de navigation est un repère nommé | main nommé, 12/12 nav nommés, 5 repères main |
+| A02 | A | BLOCKING | **PASS** | Chaque région de navigation est un repère nommé | main nommé, 13/13 nav nommés, 5 repères main |
 | A03 | A | MAJOR | **PASS** | L'état actif se voit autrement qu'en gras | 17 `aria-current`, 21 style(s) actif dédié(s) |
 | A04 | A | MAJOR | **PASS** | Cinq entrées au plus dans une barre principale | 4 onglets déclarés |
 | A05 | A | MAJOR | **PASS** | Retour = écran précédent, pas l'accueil | 23 retours utilisent l'historique |
@@ -18,7 +18,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | B01 | B | BLOCKING | **UNVERIFIABLE** | Texte courant ≥ 4,5:1 sur son fond réel | aucun couple de couleurs résolu statiquement |
 | B02 | B | BLOCKING | **UNVERIFIABLE** | Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1 | aucun couple de couleurs résolu statiquement |
 | B03 | B | BLOCKING | **PASS** | Icônes porteuses de sens, bordures et focus ≥ 3:1 | 34 contours de focus, icônes colorées par jeton |
-| B04 | B | BLOCKING | **PASS** | L'information n'est jamais portée par la couleur seule | 80 états exposés en ARIA, 193 libellés textuels |
+| B04 | B | BLOCKING | **PASS** | L'information n'est jamais portée par la couleur seule | 80 états exposés en ARIA, 194 libellés textuels |
 | B05 | B | MAJOR | **PASS** | Le mode sombre est un second jeu de jetons, pas un filtre | bloc `[data-theme="dark"]` dédié, aucun filtre inverseur |
 | B06 | B | MAJOR | **PASS** | Rien ne disparaît en contraste élevé ni en niveaux de gris | 18 règles de contraste élevé |
 | C01 | C | BLOCKING | **PASS** | Rien d'utile sous 12 px à l'échelle par défaut | plancher mesuré : 12px (échelle), aucune taille arbitraire sous 12px |
@@ -37,7 +37,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | E02 | E | BLOCKING | **PASS** | L'état vide propose une action | `EmptyState` accepte une action |
 | E03 | E | MAJOR | **PASS** | L'erreur dit quoi faire, pas seulement ce qui a échoué | 27 messages d'erreur orientés action |
 | E04 | E | MAJOR | **PASS** | Le chargement réserve la place du contenu, sans saut | 26 formes d’écran, 5 familles au repli de route (place réservée par écran) |
-| E05 | E | MAJOR | **PASS** | Un état désactivé explique pourquoi et comment l’activer | 25 élément(s) désactivé(s) relié(s) à une explication (147 attributs disabled) |
+| E05 | E | MAJOR | **PASS** | Un état désactivé explique pourquoi et comment l’activer | 25 élément(s) désactivé(s) relié(s) à une explication (148 attributs disabled) |
 | F01 | F | BLOCKING | **PASS** | Chaque champ a un libellé visible relié au programme | tous les champs portent un nom accessible (`aria-label`, `aria-labelledby` ou `<label>` englobant) |
 | F02 | F | BLOCKING | **UNVERIFIABLE** | Le message d'erreur est sous son champ et nomme la règle | position du message non mesurable sans rendu |
 | F03 | F | BLOCKING | **PASS** | Le champ fautif porte `aria-invalid` et l’erreur est annoncée | 4 `aria-invalid`, 60 zone(s) live |
@@ -80,7 +80,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | K01 | K | BLOCKING | **PARTIAL** | Aucune case pré-cochée, refuser aussi simple qu’accepter | aucun contrôle de consentement dans cette version locale ; notice affichée, audit juridique et des éventuelles collectes hors de ce contrôle statique |
 | K02 | K | BLOCKING | **PASS** | Aucune promesse inventée, aucun chiffre sans source ni date | mode démo signalé à l’écran, sources bibliques documentées et datées |
 | K03 | K | MAJOR | **UNVERIFIABLE** | Le total, frais inclus, est visible avant engagement | aucun parcours payant dans l’application aujourd’hui |
-| K04 | K | MAJOR | **PASS** | On peut quitter un parcours sans perdre son travail | 40 mécanismes de persistance/brouillon |
+| K04 | K | MAJOR | **PASS** | On peut quitter un parcours sans perdre son travail | 53 mécanismes de persistance/brouillon |
 | L01 | L | BLOCKING | **PASS** | Des jetons partout, aucune couleur codée en dur dans un écran | aucune couleur hexadécimale dans les écrans |
 | L02 | L | BLOCKING | **PASS** | Le résultat sépare vérifié / estimé / non fait | ce rapport sépare PASS, PARTIAL (mesuré en partie), FAIL, UNVERIFIABLE (non fait) et n’accorde aucune réussite par défaut |
 | L03 | L | MAJOR | **PASS** | Chaque case cochée repose sur une preuve reproductible | chaque règle est recalculée par `node scripts/audit-playbook.mjs` sur l’état du dépôt |

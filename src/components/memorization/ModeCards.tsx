@@ -143,6 +143,7 @@ function RecallCard({
     try {
       await onRate(value as FsrsRating, {
         modality: 'flashcard',
+        startedAt: mountedAtRef.current,
         durationMs: Math.max(500, Date.now() - mountedAtRef.current),
       });
       setSaved(true);

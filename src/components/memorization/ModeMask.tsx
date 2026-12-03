@@ -143,6 +143,7 @@ export function ModeMask({
   const [manualMasked, setManualMasked] = useState<Set<number>>(new Set());
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [checks, setChecks] = useState<WordCheck[] | null>(null);
+  const [priorFeedbackViews, setPriorFeedbackViews] = useState(0);
   const [saving, setSaving] = useState(false);
   const [savedRating, setSavedRating] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -306,6 +307,7 @@ export function ModeMask({
   };
 
   const handleRetry = () => {
+    setPriorFeedbackViews((count) => count + 1);
     setChecks(null);
     setAnswers({});
     setSavedRating(false);
@@ -329,6 +331,9 @@ export function ModeMask({
         modality: 'cloze',
         maskRatio: effectiveMaskRatio,
         wordObservations: observations,
+        startedAt: startedAtRef.current,
+        objectiveScore: score,
+        priorFeedbackViews,
         durationMs: Math.max(1000, Date.now() - startedAtRef.current),
       });
       setSavedRating(true);

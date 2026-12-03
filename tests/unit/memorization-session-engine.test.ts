@@ -143,6 +143,45 @@ describe('MemorizationSessionEngine', () => {
     expect(engine.getCurrentVerseIndex()).toBe(1);
   });
 
+  // PAS-ENG-003B: direct jumps are bounded and preserve rated status
+  it('goToVerse should jump within bounds and restore rated phase when returning', async () => {
+    await engine.startPassage(params);
+
+    expect(engine.goToVerse(-1)).toBe(false);
+    expect(engine.goToVerse(3)).toBe(false);
+    expect(engine.goToVerse(1)).toBe(true);
+    expect(engine.getCurrentVerseIndex()).toBe(1);
+    expect(engine.getPhase()).toBe('preview');
+
+    await engine.rateCurrentVerse(Rating.HARD);
+    expect(engine.isVerseRated(1)).toBe(true);
+
+    expect(engine.goToVerse(0)).toBe(true);
+    expect(engine.getPhase()).toBe('preview');
+    expect(engine.isVerseRated(0)).toBe(false);
+
+    expect(engine.goToVerse(1)).toBe(true);
+    expect(engine.getPhase()).toBe('rated');
+    expect(engine.isVerseRated()).toBe(true);
+    expect(engine.getProgress()).toBeCloseTo(1 / 3, 4);
+  });
+
+  // PAS-ENG-003C: mounted-rated indices can be restored without touching FSRS records
+  it('restoreRatedVerseIndices restores local rated state, progress and phase', async () => {
+    await engine.startPassage(params);
+
+    engine.restoreRatedVerseIndices([0, 1, 99, -1, 1]);
+
+    expect(engine.getRatedVerseIndices()).toEqual([0, 1]);
+    expect(engine.isVerseRated(0)).toBe(true);
+    expect(engine.isVerseRated(1)).toBe(true);
+    expect(engine.isVerseRated(2)).toBe(false);
+    expect(engine.getProgress()).toBeCloseTo(2 / 3, 4);
+    expect(engine.goToVerse(1)).toBe(true);
+    expect(engine.getPhase()).toBe('rated');
+    expect(engine.getRecords()).toEqual([]);
+  });
+
   // PAS-ENG-004: boundary guards prevent over-navigation
   it('nextVerse at end should return false', async () => {
     await engine.startPassage(params);

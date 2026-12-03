@@ -71,6 +71,7 @@ export function ModeWrite({
     useState<WordOccurrenceDiagnostic | null>(null);
   const [givenReference, setGivenReference] = useState('');
   const [referenceCheck, setReferenceCheck] = useState<boolean | null>(null);
+  const [priorFeedbackViews, setPriorFeedbackViews] = useState(0);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -93,6 +94,7 @@ export function ModeWrite({
   };
 
   const handleRetry = () => {
+    setPriorFeedbackViews((count) => count + 1);
     setVerified(null);
     setOccurrenceDiag(null);
     setReferenceCheck(null);
@@ -150,6 +152,10 @@ export function ModeWrite({
       await onRate(value as FsrsRating, {
         modality: 'write',
         wordObservations,
+        startedAt: startedAtRef.current,
+        objectiveScore: verified?.matchScore,
+        priorFeedbackViews,
+        referenceCorrect: givenReference.trim() ? (referenceCheck ?? undefined) : undefined,
         durationMs: Math.max(1500, Date.now() - startedAtRef.current),
       });
       setSaved(true);

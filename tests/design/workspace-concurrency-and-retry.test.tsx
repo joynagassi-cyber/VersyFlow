@@ -157,6 +157,81 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     vi.restoreAllMocks();
   });
 
+  it('regroupe deux tentatives de l’atelier sans les confondre', async () => {
+    const { result } = renderHook(() => useMemorizationWorkspace(coords));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    await act(async () => { await result.current.rate(Rating.GOOD, { modality: 'flashcard' }); });
+    await act(async () => { await result.current.rate(Rating.HARD, { modality: 'write', objectiveScore: 0.5 }); });
+    const saved = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const logs = await logRepo.listByRecord(saved!.id, USER_ID);
+    expect(logs).toHaveLength(2);
+    expect(logs[0].id).not.toBe(logs[1].id);
+    expect(logs[0].attemptEvidence?.sessionId).toEqual(expect.any(String));
+    expect(logs[1].attemptEvidence?.sessionId).toBe(logs[0].attemptEvidence?.sessionId);
+    expect(logs.find(log => log.attemptEvidence?.activity === 'flashcard')?.attemptEvidence?.answerReveal).toBe('manual');
+    expect(logs.find(log => log.attemptEvidence?.activity === 'write')?.attemptEvidence?.answerReveal).toBeNull();
+  });
+
+  it('conserve les observations objectives séparément du ressenti après échec du journal et reprise', async () => {
+    const { result } = renderHook(() => useMemorizationWorkspace(coords));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const originalAppend = logRepo.append.bind(logRepo);
+    let fail = true;
+    vi.spyOn(logRepo, 'append').mockImplementation(async (uid, entry) => {
+      if (fail) { fail = false; throw new Error('journal indisponible'); }
+      await originalAppend(uid, entry);
+    });
+    const context = {
+      modality: 'write' as const,
+      startedAt: Date.now() - 5000,
+      objectiveScore: 0.9,
+      referenceCorrect: false,
+      durationMs: 5000,
+    };
+    await act(async () => {
+      await expect(result.current.rate(Rating.HARD, context)).rejects.toThrow('journal indisponible');
+    });
+    await act(async () => { await result.current.rate(Rating.HARD); });
+    const saved = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    expect(saved?.reviewCount).toBe(1);
+    const logs = await logRepo.listByRecord(saved!.id, USER_ID);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].attemptEvidence).toMatchObject({
+      version: 1, activity: 'write', family: 'verify', translationId: 'lsg',
+      profileId: PROFILE_ID, startedAt: context.startedAt, hintsUsed: null,
+      objective: { score: 0.9, scoreKind: 'written-lcs', referenceCorrect: false },
+      subjectiveRating: Rating.HARD, fsrsRating: Rating.HARD,
+    });
+    expect(saved?.appliedAttempts?.[0].logEntry.attemptEvidence).toEqual(logs[0].attemptEvidence);
+  });
+
+  it('enregistre le score du texte à trous avec son niveau de masquage', async () => {
+    const { result } = renderHook(() => useMemorizationWorkspace(coords));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    await act(async () => {
+      await result.current.rate(Rating.GOOD, { modality: 'cloze', maskRatio: 1 / 3, objectiveScore: 1, priorFeedbackViews: 1 });
+    });
+    const saved = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const [log] = await logRepo.listByRecord(saved!.id, USER_ID);
+    expect(log.attemptEvidence).toMatchObject({
+      activity: 'cloze', family: 'reconstruct', maskRatio: 1 / 3, priorFeedbackViews: 1,
+      hintsUsed: null, objective: { score: 1, scoreKind: 'cloze-accuracy', referenceCorrect: null },
+    });
+  });
+
+  it('une découverte ne prétend pas être une auto-évaluation ou une mesure objective', async () => {
+    const { result } = renderHook(() => useMemorizationWorkspace(coords));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    await act(async () => { await result.current.rate(Rating.GOOD, { modality: 'discover' }); });
+    const saved = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const [log] = await logRepo.listByRecord(saved!.id, USER_ID);
+    expect(log.attemptEvidence).toMatchObject({
+      family: 'anchor', subjectiveRating: null, hintsUsed: null,
+      objective: { score: null, scoreKind: null, referenceCorrect: null },
+      fsrsRating: Rating.GOOD,
+    });
+  });
+
   it('1. Préserve les deux progressions, les métadonnées et les tokens idempotents lorsqu’un recordLearningAttempt concurrent s’exécute avant rate()', async () => {
     const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
 

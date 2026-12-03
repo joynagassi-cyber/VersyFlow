@@ -91,6 +91,7 @@ function RevealPassage({
     try {
       await onRate(FsrsRating.GOOD, {
         modality: 'discover',
+        startedAt: startedAtRef.current,
         durationMs: Math.max(1000, Date.now() - startedAtRef.current),
       });
       hapticSuccess();

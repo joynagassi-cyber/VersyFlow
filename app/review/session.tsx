@@ -76,6 +76,9 @@ export default function ReviewSessionScreen() {
   const savingRef = useRef(false);
   const sessionStartRef = useRef<number>(Date.now());
   const cardAttemptSeedRef = useRef<string>(crypto.randomUUID());
+  const reviewSessionIdRef = useRef<string | null>(null);
+  const cardStartedAtRef = useRef<number | null>(null);
+  const answerRevealRef = useRef<'manual' | 'automatic' | null>(null);
   const lastAttemptedRatingRef = useRef<Rating | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [missingRecordFailed, setMissingRecordFailed] = useState(false);
@@ -109,6 +112,7 @@ export default function ReviewSessionScreen() {
       setAutoRevealLeft(remaining);
       if (remaining <= 0) {
         autoRevealTimer.current = null;
+        answerRevealRef.current = 'automatic';
         setRevealed(true);
         return;
       }
@@ -132,6 +136,9 @@ export default function ReviewSessionScreen() {
       setRevealed(false);
       setShowRating(false);
       setFeedback(null);
+      reviewSessionIdRef.current = crypto.randomUUID();
+      cardStartedAtRef.current = null;
+      answerRevealRef.current = null;
       sessionStartRef.current = Date.now();
       try {
         const service = getMemorizationService(profileId);
@@ -183,6 +190,7 @@ export default function ReviewSessionScreen() {
           const pos = list.findIndex((i) => i.record.id === startId);
           if (pos > 0) list = [...list.slice(pos), ...list.slice(0, pos)];
         }
+        cardStartedAtRef.current = list.length > 0 ? Date.now() : null;
         setItems(list);
         const overdue = list.filter(
           (i) => i.record.nextReviewAt && i.record.nextReviewAt <= Date.now(),
@@ -215,6 +223,8 @@ export default function ReviewSessionScreen() {
 
   const resetCard = () => {
     cardAttemptSeedRef.current = crypto.randomUUID();
+    cardStartedAtRef.current = Date.now();
+    answerRevealRef.current = null;
     lastAttemptedRatingRef.current = null;
     setRevealed(false);
     setShowRating(false);
@@ -281,6 +291,11 @@ export default function ReviewSessionScreen() {
         profileId,
         nowMs,
         attemptId,
+        {
+          sessionId: reviewSessionIdRef.current,
+          startedAt: cardStartedAtRef.current,
+          answerReveal: answerRevealRef.current,
+        },
       );
       if (updated === false) {
         setFeedback(null);
@@ -460,6 +475,7 @@ export default function ReviewSessionScreen() {
           <button
             onClick={() => {
               cancelAutoReveal();
+              answerRevealRef.current = 'manual';
               setRevealed(true);
             }}
             className="flex w-full flex-col items-center gap-4 rounded-xl py-8"

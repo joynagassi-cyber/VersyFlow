@@ -5,6 +5,7 @@
 
 import type { FsrsState} from '@/domains/fsrs';
 import { Rating } from '@/domains/fsrs';
+import type { AttemptEvidenceV1 } from './attempt-contract';
 
 /**
  * Map FSRS Rating enum to string representation for logging/storage
@@ -618,6 +619,9 @@ export interface ReviewLogEntry {
 
   /** Word-level performance during this review */
   wordPerformance: WordPerformanceSnapshot[];
+
+  /** Present only for attempts that captured the versioned pedagogical evidence. */
+  attemptEvidence?: AttemptEvidenceV1;
 }
 
 export interface WordPerformanceSnapshot {

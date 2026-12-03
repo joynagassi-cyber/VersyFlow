@@ -31,6 +31,7 @@ import {
   isMemorizationRecordCasConflictError,
   mergeAppliedAttempts,
 } from '@/domains/memorization/entities';
+import { activityFamily } from '@/domains/memorization/attempt-contract';
 export { MemorizationRecordCasConflictError };
 import type {
   MemorizationRecord,
@@ -1140,8 +1141,12 @@ export class LocalMemorizationService extends MemorizationService {
     profileId?: string,
     now?: Date | number,
     attemptId?: string,
+    evidence?: {
+      sessionId: string | null;
+      startedAt: number | null;
+      answerReveal: 'manual' | 'automatic' | null;
+    },
   ): Promise<boolean> {
-    void profileId;
     const nowMs = resolveFsrsClock(now).getTime();
     const userId = await this.ownerOrThrow();
     const trimmedAttemptId =
@@ -1247,6 +1252,25 @@ export class LocalMemorizationService extends MemorizationService {
         difficultyBefore: priorDifficulty,
         difficultyAfter: newFsrsState.difficulty,
         wordPerformance: snapshots,
+        ...(evidence ? {
+          attemptEvidence: {
+            version: 1 as const,
+            activity: 'review' as const,
+            family: 'recall' as const,
+            translationId: lockedRecord.translationId,
+            profileId: profileId ?? this.myProfileId,
+            sessionId: evidence.sessionId,
+            startedAt: evidence.startedAt,
+            completedAt: nowMs,
+            hintsUsed: null,
+            answerReveal: evidence.answerReveal,
+            priorFeedbackViews: null,
+            maskRatio: null,
+            objective: { score: null, scoreKind: null, referenceCorrect: null },
+            subjectiveRating: rating,
+            fsrsRating: rating,
+          },
+        } : {}),
       };
 
       const commitToken = crypto.randomUUID();
@@ -1496,6 +1520,24 @@ export class LocalMemorizationService extends MemorizationService {
         difficultyBefore,
         difficultyAfter: nextState.difficulty,
         wordPerformance: mergedWords.map(toWordPerformanceSnapshot),
+        attemptEvidence: {
+          version: 1,
+          activity: params.modality,
+          family: activityFamily(params.modality),
+          translationId: params.translationId,
+          profileId: params.profileId ?? existing?.learnerProfileId ?? this.myProfileId,
+          sessionId: null,
+          startedAt: null,
+          completedAt: nowMs,
+          hintsUsed: null,
+          answerReveal: null,
+          priorFeedbackViews: null,
+          maskRatio: params.modality === 'cloze' ? (params.maskRatio ?? null) : null,
+          objective: { score: null, scoreKind: null, referenceCorrect: null },
+          // This low-level API does not establish whether the rating was chosen by a person.
+          subjectiveRating: null,
+          fsrsRating: params.rating,
+        },
       };
 
       const commitToken = crypto.randomUUID();

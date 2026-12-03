@@ -72,6 +72,42 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     );
   });
 
+  it('conserve les données de révision et ne recompte pas un rejeu du même identifiant', async () => {
+    const now = 1760000000000;
+    const seeded = await service.recordLearningAttempt({
+      bookId: 'joh', chapterNumber: 3, verseNumber: 16, translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16', bibleVerseText: 'Texte',
+      rating: Rating.GOOD, modality: 'discover', profileId: PROFILE_ID, now,
+      attemptId: 'review-evidence-seed',
+    });
+    const reviewed = await fsrs.review(seeded.record.fsrsState, Rating.HARD, now + DAY_MS);
+    const evidence = { sessionId: 'session-review-test', startedAt: now + DAY_MS - 5000, answerReveal: 'automatic' as const };
+    const apply = () => service.updateRecordAfterReview(
+      seeded.record.id, Rating.HARD, reviewed.state, reviewed.due.getTime(),
+      [], undefined, undefined, reviewed.scheduledDays, 1, PROFILE_ID,
+      now + DAY_MS, 'review-evidence-attempt', evidence,
+    );
+    expect(await apply()).toBe(true);
+    expect(await apply()).toBe(true);
+    const saved = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    expect(saved?.reviewCount).toBe(2);
+    const logs = await logRepo.listByRecord(seeded.record.id, USER_ID);
+    expect(logs).toHaveLength(2);
+    expect(logs.find(log => log.id === 'review-evidence-seed')?.attemptEvidence).toMatchObject({
+      activity: 'discover', family: 'anchor', translationId: 'lsg', profileId: PROFILE_ID,
+      sessionId: null, startedAt: null, subjectiveRating: null, fsrsRating: Rating.GOOD,
+    });
+    const reviewLog = logs.find(log => log.id === 'review-evidence-attempt');
+    expect(reviewLog?.attemptEvidence).toMatchObject({
+      activity: 'review', family: 'recall', translationId: 'lsg', profileId: PROFILE_ID,
+      sessionId: evidence.sessionId, startedAt: evidence.startedAt,
+      completedAt: now + DAY_MS, answerReveal: 'automatic', hintsUsed: null,
+      objective: { score: null, scoreKind: null, referenceCorrect: null },
+      subjectiveRating: Rating.HARD, fsrsRating: Rating.HARD,
+    });
+    expect(saved?.appliedAttempts?.find(attempt => attempt.attemptId === 'review-evidence-attempt')?.logEntry.attemptEvidence).toEqual(reviewLog?.attemptEvidence);
+  });
+
   it('1. Unifies Jean 3:16 identity across session (single & passage), workspace, flashcard, and review modes with zero duplication', async () => {
     const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime();
     const bibleRepo = makeBibleRepo();
