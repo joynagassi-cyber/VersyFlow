@@ -10,6 +10,7 @@ import { FamilyAccessNotice } from '@/components/family/FamilyAccessNotice';
 
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Time04Icon as Time04 } from '@/components/ui/solar-icons';
 import {
   ActivityRow,
@@ -36,7 +37,7 @@ const REACTIONS: { key: string; label: string }[] = [
 
 function relativeTime(
   at: number,
-  t: (k: string, f: string, o?: Record<string, unknown>) => string,
+  t: TFunction<'translation', undefined>,
 ): string {
   const minutes = Math.round((Date.now() - at) / 60000);
   if (minutes < 1) return t('familyPlus.justNow', 'à l’instant');

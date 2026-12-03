@@ -8,11 +8,11 @@ import { eventBus, DomainEventTypes } from '@/domains/events';
 import { ProgressService } from '@/services/progress-service';
 
 describe('streak-wiring', () => {
-  let mockIncrementStreak: ReturnType<typeof vi.fn>;
+  let mockIncrementStreak: () => Promise<boolean>;
   let mockStartCoordinator: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
-    mockIncrementStreak = vi.fn().mockResolvedValue(true);
+    mockIncrementStreak = vi.fn().mockResolvedValue(true) as unknown as () => Promise<boolean>;
     mockStartCoordinator = vi.fn(() => () => {});
 
     // Mock ProgressService constructor

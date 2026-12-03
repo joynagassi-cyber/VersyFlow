@@ -66,7 +66,7 @@ export type BibleChapterData = z.infer<typeof BibleChapterDataSchema>;
 
 export const BibleBookDataSchema = z.object({
   id: z.string().min(2).max(12),
-  name: z.record(z.string()),
+  name: z.record(z.string(), z.string()),
   testament: z.enum(['old', 'new']),
   // Zero is tolerated: some editions carry commentary-only book slots.
   chapterCount: z.number().int().nonnegative(),

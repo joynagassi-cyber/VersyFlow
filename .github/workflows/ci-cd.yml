@@ -33,7 +33,7 @@ name: CI/CD — Web + Android + iOS
 #   APPLE_PROVISION_PROFILE_BASE64, APPLE_TEAM_ID                  (.ipa signing)
 #
 # Android path per job:
-#   npm ci
+#   npm ci --ignore-scripts
 #   -> download-artifact web-build-www -> ./www
 #   -> npx cap sync android (copies www into android/assets/www)
 #   -> cd android && ./gradlew ...
@@ -120,7 +120,10 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Quality gates never run Cypress, node-gyp or wasm-pack: skip install
+        # scripts so the gates do not depend on third-party postinstall
+        # downloads/builds (cypress/wasm-pack binaries, node headers).
+        run: npm ci --ignore-scripts
 
       - name: TypeScript typecheck
         if: matrix.check == 'typecheck'
@@ -181,7 +184,9 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Native/web build jobs never run Cypress, node-gyp or wasm-pack: skip install
+        # scripts so install works on cache-cold runners (see quality-gate note).
+        run: npm ci --ignore-scripts
 
       - name: Vite production build (outputs to www/)
         run: npm run build
@@ -221,7 +226,9 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install dependencies
-        run: npm ci
+        # Native/web build jobs never run Cypress, node-gyp or wasm-pack: skip install
+        # scripts so install works on cache-cold runners (see quality-gate note).
+        run: npm ci --ignore-scripts
 
       - name: Restore web build (www/)
         uses: actions/download-artifact@v4
@@ -289,7 +296,9 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install dependencies
-        run: npm ci
+        # Native/web build jobs never run Cypress, node-gyp or wasm-pack: skip install
+        # scripts so install works on cache-cold runners (see quality-gate note).
+        run: npm ci --ignore-scripts
 
       - name: Restore web build (www/)
         uses: actions/download-artifact@v4
@@ -400,7 +409,9 @@ jobs:
 
       - name: Install dependencies
         if: steps.check.outputs.IPA_ENABLED != 'false'
-        run: npm ci
+        # Native/web build jobs never run Cypress, node-gyp or wasm-pack: skip install
+        # scripts so install works on cache-cold runners (see quality-gate note).
+        run: npm ci --ignore-scripts
 
       - name: Restore web build (www/)
         if: steps.check.outputs.IPA_ENABLED != 'false'
