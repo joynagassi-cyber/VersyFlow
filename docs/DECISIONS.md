@@ -338,3 +338,56 @@ ASCII** sous `public/themes/` — une URL accentuée est valide mais fragile
 132 portraits, 132 vignettes) ; `theme-provenance`, `check-theme-assets` et la
 suite de tests passent sans avertissement d'orphelin.
 
+
+### D19. Rappel par référence : la référence devient le maillon objectif de la boucle
+
+**Contexte.** L'échelle pédagogique Révéler → Masquer → Cartes → Écrire était
+durable, mais elle ne mesurait jamais la récupération depuis la **référence
+seule** — l'artefact que l'apprenant possède réellement en mémoire pour un
+verset, et le geste cible (« à quelle référence répond ce verset ? »). Le mode
+Écrire comptait pour l'évidence objective, mais sans indice de référence ; la
+boucle pouvait recommander la suite sans preuve que le verset est ancré depuis
+son adresse. Le mode « Rappel par référence » (P-005, Horizon 1 #1) manquait
+alors qu'il avait été noté comme maillon manquant.
+
+**Décision.**
+1. Nouvelle modalité FSRS `reference-recall` (famille `recall`, comme flashcard
+   et review), évaluée par le moteur objectif déjà en place
+   (`evaluateLearningAttempt`, score LCS `reference-lcs` via
+   `attempt-contract.ts`). EASY/GOOD/HARD/AGAIN, avec le même plafond que les
+   autres modalités objectives : une occurrence de mot répétée manquée bloque
+   le créneau EASY, et `AGAIN` reste honoré (aucun cap « nouvelle carte » —
+   ce n'est pas une découverte passive).
+2. La référence est la **consigne**, jamais une réponse notée : le contexte de
+   sauvegarde n'envoie jamais `referenceCorrect` (reste `null` côté service,
+   comme flashcard/cards), et aucun chemin ne le fabrique.
+3. `mode-loop.ts` centralise l'ordre canonique de la boucle et les seuils de
+   recommandation (Révéler ≥ .9, Masquer ≥ .8, Cartes ≥ .9 — signal gradué
+   « renversé en ≤ 2 tentatives » plutôt que binaire ≥ GOOD, Référence ≥ .85,
+   Écrire → aucune recommandation) : la recommandation reste honnête — l'app
+   ne « recommande » la suite qu'avec de l'évidence, jamais pour accélérer la
+   progression.
+4. Sortie de boucle explicite après Écrire : un appel à l'espacement FSRS
+   (`navigate('/review/queue')`) au lieu d'une impasse — le rappel libre
+   vérifié est la preuve, FSRS décide de la date.
+5. Aucun nouveau contrat de données pour la fragilité des mots (« heat
+   words », M-006) : la fonction s'appuie sur `wordPerformance` existant, avec
+   `fragileWordsAck?: number[]` comme préférence d'affichage **réversible**
+   (jamais lue par FSRS ni par `wordPerformance`). Masquer ces mots est un
+   confort d'entraînement, pas une modification du modèle mémoire.
+6. i18n : aucune clé de ressource ajoutée (la porte des 45 locales ne peut
+   pas être satisfaite honnêtement sans relecture humaine) ; copies fr/en via
+   `getMemorizationModeCopy` (module pur), et `npm run i18n:release-check`
+   reste rouge, comme documenté.
+
+**Conséquence.** `tests/unit/domains/memorization/mode-loop.test.ts` verrouille
+la chaîne complète et les frontières de seuil ;
+`tests/unit/domains/memorization/attempt-contract.test.ts` verrouille la famille
+recall ; `tests/design/reference-recall.test.tsx` verrouille la promesse
+« référence jamais rendue avant vérification », l'impossibilité de noter avant
+vérification et le contrat de sauvegarde (`modality: 'reference-recall'`,
+`objectiveScore`, `durationMs`). Pas de migration : l'absence de
+`fragileWordsAck` sur un enregistrement existant signifie « rien de masqué »,
+pas un échec; la préférence est modifiable à tout moment depuis le panneau.
+Les seuils et l'ordre sont révisables (ROADMAP §6) — ils vivent dans un seul
+module testé précisément pour être contestés.

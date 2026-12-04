@@ -1,16 +1,17 @@
 # Dependency security advisories — registre VersyFlow
 
-> Date : 2026-12-03 · Branche : `arena/201053c9-versyflow` (PR #26) · Corpus : npm (`package-lock.json`).
+> Date : 2026-11-30 · Branche : `arena/201053c9-versyflow` (PR #27 fusionnée) · Corpus : npm (`package-lock.json`).
 > Ce registre est la source de vérité locale pour l'état des advisories. Il ne remplace pas l'examen
 > humain d'une alerte, et il ne prétend pas résoudre ce qui n'est pas corrigeable sans rupture.
 
 ## 1. Deux « inventaires » coexistent — ne pas les confondre
 
-| Source | Résultat au 2026-12-03 | Notes |
+| Source | Résultat (2026-11-30) | Notes |
 |---|---|---|
 | `npm audit --package-lock-only` sur `origin/main` | **20** (3 critical, 4 high, 13 moderate) | Proxy local fiable, reproductible en CI |
 | `npm audit` sur cette branche | **2** (1 high, 1 moderate) | Voir tableau §3 |
-| Bannière GitHub au `git push` (dependency graph, branche par défaut) | **31** (3 critical, 18 high, 10 moderate) | Comptabilise plus d'occurrences (majors/transitifs) et/ou des bases advisory plus larges |
+| Bannière GitHub au `git push` du 2026-11-30 (dependency graph, branche par défaut) | **4** (1 high, 3 moderate) | Observation post-merge PR #27 : le chiffre affiché a baissé (31 → 4). Non énumérable depuis cette intégration — même limite de scope qu'avant, voir ci-dessous |
+| Bannière GitHub au `git push` (dependency graph, branche par défaut) | **31** (3 critical, 18 high, 10 moderate) | Relevé lors de la création du registre. Comptabilise plus d'occurrences (majors/transitifs) et/ou des bases advisory plus larges |
 | REST `dependabot/alerts` | **403 Resource not accessible by integration** | Le jeton GitHub de cette intégration n'a pas le scope security |
 | GraphQL `vulnerabilityAlerts` (filtre `OPEN`, puis `DISMISSED`, `FIXED`) | **0 / 0 / 0** | Soit les alertes Dependabot ne sont pas activées sur le dépôt, soit le scope est masqué — non énumérable ici |
 
@@ -72,7 +73,7 @@ n'est acceptée dans `navigate()` — à préserver en revue de code. **Ne pas i
 - **Cargo** (`rust/fsrs-wasm/Cargo.lock`) : audit non effectué ici (hors npm ; `cargo audit` à lancer
   dans l'environnement Rust).
 - **Actions GitHub** : avertissement Node 20→24 sur `actions/*@v4` (dépréciation, pas une CVE).
-- **Bannière « 31 »** : à traiter côté dépôt (activation des alertes + triage web), cf. §1.
+- **Bannière « 31 » (création du registre) puis « 4 » (post-merge PR #27)** : à traiter côté dépôt (activation des alertes + triage web), cf. §1 ; le chiffre réel courant n’est pas énumérable depuis cette intégration.
 
 ## 5. Règles de maintenance
 

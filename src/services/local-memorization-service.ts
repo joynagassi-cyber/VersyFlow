@@ -346,6 +346,7 @@ function cloneRecordSnapshot(record: MemorizationRecord): MemorizationRecord {
     fsrsState: { ...record.fsrsState },
     verseTexts: record.verseTexts ? [...record.verseTexts] : undefined,
     tags: Array.isArray(record.tags) ? [...record.tags] : [],
+    fragileWordsAck: record.fragileWordsAck ? [...record.fragileWordsAck] : undefined,
     wordPerformance: Array.isArray(record.wordPerformance)
       ? record.wordPerformance.map((wp) => ({ ...wp }))
       : [],
@@ -664,6 +665,9 @@ export class LocalMemorizationService extends MemorizationService {
       targetType: normalizedEnd ? 'passage' : 'single-verse',
       ...(record.appliedAttempts && record.appliedAttempts.length > 0
         ? { appliedAttempts: record.appliedAttempts }
+        : {}),
+      ...(record.fragileWordsAck && record.fragileWordsAck.length > 0
+        ? { fragileWordsAck: record.fragileWordsAck }
         : {}),
     } as Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>;
   }
@@ -1008,6 +1012,7 @@ export class LocalMemorizationService extends MemorizationService {
               fsrsState: nextState,
               favorite: nextFavorite,
               tags: nextTags,
+              fragileWordsAck: existing ? existing.fragileWordsAck : record.fragileWordsAck,
               createdAt: nextCreatedAt,
               lastReviewedAt: effectiveAnsweredAt,
               nextReviewAt,
@@ -1125,6 +1130,66 @@ export class LocalMemorizationService extends MemorizationService {
         );
       }
       return executeToggle(existing);
+    });
+  }
+
+  /**
+   * Set or clear a learner's acknowledgement of fragile words in the
+   * « Mots à risque » panel. A reversible UI preference only: it never touches
+   * FSRS scheduling, review counts, or the `wordPerformance` history — it just
+   * hides/shows the rows the learner has already reviewed.
+   */
+  async setFragileWordAck(
+    recordId: string,
+    wordIndices: number[],
+    acked: boolean,
+  ): Promise<boolean> {
+    const userId = await this.ownerOrThrow();
+    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(
+      userId,
+      recordId,
+    );
+    const indices = Array.from(
+      new Set(
+        (wordIndices ?? []).filter(
+          (index) => Number.isInteger(index) && index >= 0,
+        ),
+      ),
+    );
+    return withRecordMutationLock(lockKey, async () => {
+      const existing = await this.resolveExistingByIdOrKey(userId, recordId);
+      if (!existing) return false;
+      const canonicalExistingId = this.computeCanonicalId(userId, existing);
+      const execute = async (target: MemorizationRecord) => {
+        const current = new Set(
+          Array.isArray(target.fragileWordsAck) ? target.fragileWordsAck : [],
+        );
+        for (const index of indices) {
+          if (acked) current.add(index);
+          else current.delete(index);
+        }
+        const nextAck = [...current].sort((a, b) => a - b);
+        const next: MemorizationRecord = {
+          ...target,
+          fragileWordsAck: nextAck.length > 0 ? nextAck : undefined,
+        };
+        await this.repo.upsert(userId, this.toRepoRecord(next));
+        return true;
+      };
+      if (canonicalExistingId !== targetId) {
+        return withRecordMutationLock(
+          `${userId}:${canonicalExistingId}`,
+          async () => {
+            const refreshed = await this.resolveExistingByIdOrKey(
+              userId,
+              recordId,
+            );
+            if (!refreshed) return false;
+            return execute(refreshed);
+          },
+        );
+      }
+      return execute(existing);
     });
   }
 
@@ -1574,6 +1639,7 @@ export class LocalMemorizationService extends MemorizationService {
         fsrsState: nextState,
         favorite: existing?.favorite ?? false,
         tags: existing?.tags ?? [],
+        fragileWordsAck: existing?.fragileWordsAck ? [...existing.fragileWordsAck] : undefined,
         createdAt: existing?.createdAt ?? nowMs,
         lastReviewedAt: nowMs,
         nextReviewAt: dueMs,

@@ -1,4 +1,8 @@
 import { parsePracticeSelection } from '@/domains/memorization/practice-passage';
+import {
+  nextModeInLoop,
+  recommendedNextMode,
+} from '@/domains/memorization/mode-loop';
 import { Button } from '@/components/ui/button';
 import { LocalReadError } from '@/components/ui/LocalReadError';
 import { goBackSafely } from '@/lib/navigation';
@@ -48,6 +52,9 @@ import { ModeReveal } from '@/components/memorization/ModeReveal';
 import { ModeMask } from '@/components/memorization/ModeMask';
 import { ModeCards } from '@/components/memorization/ModeCards';
 import { ModeWrite } from '@/components/memorization/ModeWrite';
+import { ModeReferenceRecall } from '@/components/memorization/ModeReferenceRecall';
+import { HeatWordsPanel } from '@/components/memorization/HeatWordsPanel';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { TranslationMenu } from '@/components/memorization/TranslationMenu';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { WorkspaceSkeleton } from '@/components/ui/ScreenSkeletons';
@@ -94,7 +101,8 @@ function formatDue(
 export default function MemorizationWorkspace() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const modeCopy = getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language);
   const setBibleTranslation = useSettingsStore((s) => s.setBibleTranslation);
 
   const coords = useMemo(() => {
@@ -139,7 +147,7 @@ export default function MemorizationWorkspace() {
     });
   }, []);
 
-  // §5.4 / D8 : Raccourcis clavier 1–4 sur bureau (ignorés dans un champ texte).
+  // §5.4 / D8 : Raccourcis clavier 1–5 sur bureau (ignorés dans un champ texte).
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -157,7 +165,8 @@ export default function MemorizationWorkspace() {
         '1': 'reveal',
         '2': 'mask',
         '3': 'cards',
-        '4': 'write',
+        '4': 'reference',
+        '5': 'write',
       };
       const next = map[event.key];
       if (next && next !== mode) {
@@ -170,28 +179,19 @@ export default function MemorizationWorkspace() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mode, switchMode]);
 
-  const recommendedNext: ModeId | null = useMemo(() => {
-    // After "Révéler" is revealed fully, recommend "Masquer"; after
-    // "Masquer" verified ≥ 0.9, recommend "Cartes"; after "Cartes"
-    // rated with Bon/Facile, recommend "Écrire".
-    if (mode === 'reveal')
-      return lastScore !== null && lastScore >= 0.9 ? 'mask' : null;
-    if (mode === 'mask')
-      return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
-    if (mode === 'cards')
-      return lastScore !== null && lastScore >= 0.9 ? 'write' : null;
-    return null;
-  }, [mode, lastScore]);
+  const recommendedNext: ModeId | null = useMemo(
+    () => recommendedNextMode(mode, lastScore),
+    [mode, lastScore],
+  );
 
   const recommendNext = (score: number) => {
     setLastScore(score);
   };
 
   const passToNext = () => {
-    // Jump to the recommended mode (default: next in the D/E/F/G order).
-    const order: ModeId[] = ['reveal', 'mask', 'cards', 'write'];
-    const idx = order.indexOf(mode);
-    switchMode(order[Math.min(idx + 1, order.length - 1)]);
+    // Jump to the recommended mode (default: next in the reveal -> mask →
+    // cards → reference → write order).
+    switchMode(nextModeInLoop(mode));
   };
 
   const changeTranslation = (id: string) => {
@@ -322,10 +322,35 @@ export default function MemorizationWorkspace() {
                 {mode === 'cards' && (
                   <ModeCards key={referenceLabel} {...modeProps} />
                 )}
+                {mode === 'reference' && (
+                  <ModeReferenceRecall
+                    key={referenceLabel}
+                    {...modeProps}
+                    onNextMode={passToNext}
+                  />
+                )}
                 {mode === 'write' && (
                   <ModeWrite key={referenceLabel} {...modeProps} />
                 )}
               </div>
+
+              {/* Sortie de boucle : après une vérification (Écrire), renvoyer
+                  explicitement le verset vers l'espacement FSRS plutôt qu'une
+                  impasse. lastScore est le score LCS de la dernière vérification. */}
+              {mode === 'write' && lastScore !== null && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface-tint px-4 py-3">
+                  <p className="flex-1 text-xs text-text-secondary">
+                    {modeCopy.loopComplete}
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="min-h-12"
+                    onClick={() => navigate('/review/queue')}
+                  >
+                    {modeCopy.sendToReview}
+                  </Button>
+                </div>
+              )}
 
               {mode !== 'reveal' && workspace.verses.length > 1 && (
                 <nav
@@ -371,6 +396,10 @@ export default function MemorizationWorkspace() {
                   </div>
                 </nav>
               )}
+
+              {/* Mots à risque — signal visible et réversible (Horizon 1 #2).
+                  Affiché seulement si la tentative a révélé des échecs. */}
+              <HeatWordsPanel record={record} />
             </div>
           )}
         </div>

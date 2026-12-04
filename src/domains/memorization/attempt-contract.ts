@@ -2,7 +2,6 @@ import type { LearningModality, Rating } from '@/domains/fsrs';
 
 /** A pedagogical classification, not a mandatory sequence of activities. */
 export type ActivityFamily = 'recall' | 'reconstruct' | 'verify' | 'anchor';
-
 /**
  * Optional, versioned observations attached to a review log. Missing values are
  * unknown, not zero or success. This is not an authorization or sync model.
@@ -25,9 +24,10 @@ export interface AttemptEvidenceV1 {
   /** Portion masked in a cloze exercise; not a count of hints. */
   maskRatio: number | null;
   objective: {
-    /** LCS / expected words for writing, correct blanks / blanks for cloze. */
+    /** LCS / expected words for writing and reference-recall, correct blanks / blanks for cloze. */
     score: number | null;
-    scoreKind: 'written-lcs' | 'cloze-accuracy' | null;
+    scoreKind: 'written-lcs' | 'cloze-accuracy' | 'reference-lcs' | null;
+    /** Null when not applicable — e.g. the reference is the cue, not a recall item. */
     referenceCorrect: boolean | null;
   };
   /** Null when no difficulty choice was made, e.g. initial discovery. */
@@ -40,7 +40,9 @@ export function activityFamily(modality?: LearningModality): ActivityFamily | nu
     case 'discover': return 'anchor';
     case 'cloze': return 'reconstruct';
     case 'flashcard':
-    case 'review': return 'recall';
+    case 'reference-recall':
+    case 'review':
+      return 'recall';
     case 'write': return 'verify';
     default: return null;
   }

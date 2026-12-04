@@ -6,21 +6,24 @@ import {
   EyeOffIcon as EyeOff,
   Layers01Icon as Layers,
   PenLineIcon as PenLine,
+  Link01Icon as Link,
 } from '@/components/ui/solar-icons';
 import { cn } from '@/lib/utils';
 import { hapticSelection } from '@/lib/haptics';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 
-export type ModeId = 'reveal' | 'mask' | 'cards' | 'write';
+export type ModeId = 'reveal' | 'mask' | 'cards' | 'reference' | 'write';
 export const MODES: Array<{
   id: ModeId;
   label: string;
-  shortcut: '1' | '2' | '3' | '4';
+  shortcut: '1' | '2' | '3' | '4' | '5';
   icon: typeof Eye;
 }> = [
   { id: 'reveal', label: 'Révéler', shortcut: '1', icon: Eye },
   { id: 'mask', label: 'Masquer', shortcut: '2', icon: EyeOff },
   { id: 'cards', label: 'Cartes', shortcut: '3', icon: Layers },
-  { id: 'write', label: 'Écrire', shortcut: '4', icon: PenLine },
+  { id: 'reference', label: 'Référence', shortcut: '4', icon: Link },
+  { id: 'write', label: 'Écrire', shortcut: '5', icon: PenLine },
 ];
 export interface ModeSwitcherProps {
   active: ModeId;
@@ -29,9 +32,9 @@ export interface ModeSwitcherProps {
 }
 
 /**
- * Quatre modes à largeur égale, alignés sur la colonne de lecture (§5.4 / D8) :
+ * Cinq modes à largeur égale, alignés sur la colonne de lecture (§5.4 / D8) :
  *  - libellé du mode actif toujours visible, cibles >= 44 px (`min-h-14`),
- *  - raccourcis clavier `1–4` sur ordinateur,
+ *  - raccourcis clavier `1–5` sur ordinateur,
  *  - repli discret sur mobile lorsque le clavier virtuel est ouvert.
  */
 export function ModeSwitcher({
@@ -39,7 +42,8 @@ export function ModeSwitcher({
   onChange,
   recommendedNext,
 }: ModeSwitcherProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const copy = getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
 
   useEffect(() => {
@@ -75,10 +79,10 @@ export function ModeSwitcher({
       data-keyboard-open={keyboardOpen ? 'true' : 'false'}
       className={cn(
         'mx-auto w-full max-w-prose px-4 pt-3 transition-opacity duration-[var(--dur-tap,221ms)] sm:px-6',
-        keyboardOpen && 'max-md:hidden',
+        keyboardOpen && 'max-md:invisible',
       )}
     >
-      <div className="grid grid-cols-4 border-b border-border">
+      <div className="grid grid-cols-5 border-b border-border">
         {MODES.map((mode) => {
           const isActive = active === mode.id;
           const isRecommended = recommendedNext === mode.id && !isActive;
@@ -101,7 +105,7 @@ export function ModeSwitcher({
               )}
             >
               <DuoIcon icon={mode.icon} size={20} />
-              <span>{t(`journey.mode_${mode.id}`)}</span>
+              <span>{mode.id === 'reference' ? copy.referenceModeLabel : t(`journey.mode_${mode.id}`)}</span>
               <kbd
                 aria-hidden="true"
                 className="hidden rounded border border-border/70 px-1 py-0.5 font-sans text-2xs text-text-muted md:inline-block"

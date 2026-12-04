@@ -17,6 +17,23 @@ export function getMemorizationModeCopy(lang?: string | null) {
   if (locale === 'fr') {
     return {
       recommendedTag: 'Conseillé',
+      referenceModeLabel: 'Référence',
+      referenceRecallTitle: 'Rappel par référence',
+      referenceRecallPrompt: 'Retrouvez le verset depuis sa seule référence',
+      referenceRecallSubtitle: 'La référence est votre indice — le texte vient de mémoire',
+      referenceRecallSaved: 'Restitution enregistrée dans votre suivi espacé.',
+      heatWordsTitle: 'Mots à risque',
+      heatWordsEmpty:
+        'Tous les mots affichés ont été masqués par vous.',
+      heatWordsSource:
+        'Ces mots proviennent de vos vérifications ; ils sont prioritaires dans le masquage automatique.',
+      heatWordsAck: 'Marquer comme maîtrisé',
+      heatWordsRestore: 'Réafficher',
+      heatWordsHiddenCount: (count: number) =>
+        count === 1 ? '1 mot masqué par vous' : `${count} mots masqués par vous`,
+      passNextMode: 'Passer au mode suivant',
+      sendToReview: 'Renvoyer aux révisions espacées',
+      loopComplete: 'Vérification faite — FSRS planifie la prochaine relecture.',
       anchorInitialCta: 'Enregistrer ce premier contact (FSRS)',
       anchorInitialSaved: 'Premier ancrage enregistré dans votre suivi espacé.',
       maskRatePrompt: 'Ancrer cet exercice dans votre révision espacée',
@@ -74,6 +91,23 @@ export function getMemorizationModeCopy(lang?: string | null) {
 
   return {
     recommendedTag: 'Suggested',
+    referenceModeLabel: 'Reference',
+    referenceRecallTitle: 'Reference recall',
+    referenceRecallPrompt: 'Recall the verse from the reference alone',
+    referenceRecallSubtitle: 'The reference is your cue — the text comes from memory',
+    referenceRecallSaved: 'Recall saved to your spaced schedule.',
+    heatWordsTitle: 'At-risk words',
+    heatWordsEmpty:
+      'You have hidden all the words in this list.',
+    heatWordsSource:
+      'Based on your checks; these words are prioritized in automatic masking.',
+    heatWordsAck: 'Mark as mastered',
+    heatWordsRestore: 'Show again',
+    heatWordsHiddenCount: (count: number) =>
+      count === 1 ? '1 word hidden by you' : `${count} words hidden by you`,
+    passNextMode: 'Move to the next mode',
+    sendToReview: 'Send to spaced review',
+    loopComplete: 'Verification done — FSRS plans the next revisit.',
     anchorInitialCta: 'Log this initial reading (FSRS)',
     anchorInitialSaved: 'Initial anchor saved to your spaced schedule.',
     maskRatePrompt: 'Save this recall to your spaced schedule',
