@@ -146,7 +146,7 @@ export function HeatWordsPanel({ record }: HeatWordsPanelProps) {
         onClick={() => setOpen((value) => !value)}
         className="flex min-h-12 w-full items-center gap-2 text-start"
       >
-        <DuoIcon icon={Flame} size={18} className="text-warning" />
+        <DuoIcon icon={Flame} size={20} className="text-warning" />
         <span className="flex-1 text-xs font-semibold text-text-primary">
           {copy.heatWordsTitle}
           {visible.length > 0 && (
@@ -212,7 +212,7 @@ export function HeatWordsPanel({ record }: HeatWordsPanelProps) {
                 }
                 className="flex min-h-9 items-center gap-1.5 rounded-full px-2 text-2xs font-semibold text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <DuoIcon icon={Undo} size={12} />
+                <DuoIcon icon={Undo} size={16} />
                 {copy.heatWordsRestore} ({copy.heatWordsHiddenCount(hiddenCount)})
               </button>
             )}
