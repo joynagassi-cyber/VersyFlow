@@ -285,6 +285,10 @@ export function areRecordsEquivalentForCas(
     current.fsrsState?.nextInterval ===
       expectedWritten.fsrsState?.nextInterval &&
     sameStringList(current.tags, expectedWritten.tags) &&
+    (current.fragileWordsAck ?? []).length === (expectedWritten.fragileWordsAck ?? []).length &&
+    (current.fragileWordsAck ?? []).every(
+      (index, position) => index === expectedWritten.fragileWordsAck?.[position],
+    ) &&
     sameWordPerformanceList(
       current.wordPerformance,
       expectedWritten.wordPerformance,

@@ -20,6 +20,19 @@ Les compteurs de l’accueil dans les 43 langues cibles emploient des formulatio
 
 L’exporteur ne répertorie que les clés absentes. **Les traductions existantes, y compris les chaînes nouvellement rédigées, doivent elles aussi être relues.** Exporter zéro manque n’est pas une preuve de qualité.
 
+### Exporter aussi les traductions existantes pour relecture
+
+```sh
+# Fichier neuf, sans écraser un travail déjà commencé ; les 45 locales, dont en, sont acceptées.
+node scripts/i18n/export-full-review.cjs --locale ar --output ar-relecture.json
+# Filtre facultatif pour répartir le travail par espace de noms.
+node scripts/i18n/export-full-review.cjs --locale ar --namespace shell --output ar-shell-relecture.json
+```
+
+Cet export en lecture seule réunit les clés source, leurs valeurs cibles existantes, les formes plurielles attendues et les clés propres à la langue. Chaque entrée reste `pending` : il ne crée aucune approbation et n’est pas un bundle d’import. `null` indique une source ou une traduction absente. Pour les catégories plurielles sans équivalent anglais direct, `sourceKind: "plural-other-reference"` signale que la forme anglaise `other` est un repère, pas une traduction validée ; `target-only` indique une clé sans source correspondante. Certaines clés affichées sont des alias calculés par l’aplatissement runtime : les corrections doivent être faites dans la ressource d’origine appropriée.
+
+Les deux empreintes correspondent aux **dictionnaires runtime complets**, même lorsque l’export est filtré par namespace ; elles ne prouvent pas que tous les espaces ont été examinés. Après correction des ressources, régénérer l’export et les empreintes avant toute approbation humaine. Les autres textes hors de ces dictionnaires, notamment `ui-copy.ts`, ainsi que la QA en contexte, nécessitent aussi une revue distincte : le contrôle de publication ne les couvre pas.
+
 ## 2. Relire et importer
 
 Pour chaque entrée effectivement relue : fournir `translation`, `review: "approved"` et `reviewer` avec une véritable identité de relecteur. Les noms propres légitimement identiques à la source exigent `identicalSourceApproved: true`.

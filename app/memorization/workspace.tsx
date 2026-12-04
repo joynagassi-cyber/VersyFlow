@@ -147,7 +147,7 @@ export default function MemorizationWorkspace() {
     });
   }, []);
 
-  // §5.4 / D8 : Raccourcis clavier 1–4 sur bureau (ignorés dans un champ texte).
+  // §5.4 / D8 : Raccourcis clavier 1–5 sur bureau (ignorés dans un champ texte).
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -165,7 +165,8 @@ export default function MemorizationWorkspace() {
         '1': 'reveal',
         '2': 'mask',
         '3': 'cards',
-        '4': 'write',
+        '4': 'reference',
+        '5': 'write',
       };
       const next = map[event.key];
       if (next && next !== mode) {

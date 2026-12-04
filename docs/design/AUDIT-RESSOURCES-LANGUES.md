@@ -50,4 +50,4 @@ Généré par `node scripts/design/audit-locale-resources.cjs`. Même filtre de 
 | dz | 1974 | 0 | 0 | 0 | 13 |
 | st | 1974 | 0 | 0 | 0 | 13 |
 
-1330 clés littérales repérées dans les appels source ; 0 absentes du dictionnaire anglais de référence. La liste complète (fichiers concernés et variables) est dans `validation/locale-resources/results.json`. Les valeurs de repli données dans le code peuvent masquer ces absences ; elles ne constituent pas une traduction dans chaque langue.
+1318 clés littérales repérées dans les appels source ; 0 absentes du dictionnaire anglais de référence. La liste complète (fichiers concernés et variables) est dans `validation/locale-resources/results.json`. Les valeurs de repli données dans le code peuvent masquer ces absences ; elles ne constituent pas une traduction dans chaque langue.

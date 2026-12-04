@@ -346,6 +346,7 @@ function cloneRecordSnapshot(record: MemorizationRecord): MemorizationRecord {
     fsrsState: { ...record.fsrsState },
     verseTexts: record.verseTexts ? [...record.verseTexts] : undefined,
     tags: Array.isArray(record.tags) ? [...record.tags] : [],
+    fragileWordsAck: record.fragileWordsAck ? [...record.fragileWordsAck] : undefined,
     wordPerformance: Array.isArray(record.wordPerformance)
       ? record.wordPerformance.map((wp) => ({ ...wp }))
       : [],
@@ -1011,6 +1012,7 @@ export class LocalMemorizationService extends MemorizationService {
               fsrsState: nextState,
               favorite: nextFavorite,
               tags: nextTags,
+              fragileWordsAck: existing ? existing.fragileWordsAck : record.fragileWordsAck,
               createdAt: nextCreatedAt,
               lastReviewedAt: effectiveAnsweredAt,
               nextReviewAt,
@@ -1637,6 +1639,7 @@ export class LocalMemorizationService extends MemorizationService {
         fsrsState: nextState,
         favorite: existing?.favorite ?? false,
         tags: existing?.tags ?? [],
+        fragileWordsAck: existing?.fragileWordsAck ? [...existing.fragileWordsAck] : undefined,
         createdAt: existing?.createdAt ?? nowMs,
         lastReviewedAt: nowMs,
         nextReviewAt: dueMs,

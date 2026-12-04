@@ -39,6 +39,17 @@ vi.mock('@/hooks/useMemorizationWorkspace', () => ({
 import Workspace from '../../app/memorization/workspace';
 afterEach(cleanup);
 describe('écriture de mémoire sans réponse offerte dans l’interface', () => {
+  it('ouvre Référence avec 4 et Écrire avec 5, sauf dans un champ texte', () => {
+    render(<Workspace />);
+    fireEvent.keyDown(window, { key: '4' });
+    expect(screen.getByRole('button', { name: 'Référence' })).toHaveAttribute('aria-pressed', 'true');
+    const input = screen.getByRole('textbox');
+    fireEvent.keyDown(input, { key: '5' });
+    expect(screen.getByRole('button', { name: 'Référence' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.keyDown(window, { key: '5' });
+    expect(screen.getByRole('button', { name: 'journey.mode_write' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('cache la référence, le vrai numéro et la comparaison, y compris sur une sélection multiple', () => {
     render(<Workspace />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(

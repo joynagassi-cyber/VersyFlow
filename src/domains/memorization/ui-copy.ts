@@ -17,15 +17,16 @@ export function getMemorizationModeCopy(lang?: string | null) {
   if (locale === 'fr') {
     return {
       recommendedTag: 'Conseillé',
+      referenceModeLabel: 'Référence',
       referenceRecallTitle: 'Rappel par référence',
       referenceRecallPrompt: 'Retrouvez le verset depuis sa seule référence',
       referenceRecallSubtitle: 'La référence est votre indice — le texte vient de mémoire',
       referenceRecallSaved: 'Restitution enregistrée dans votre suivi espacé.',
       heatWordsTitle: 'Mots à risque',
       heatWordsEmpty:
-        'Aucun mot à risque détecté pour l’instant — ils apparaissent après quelques vérifications.',
+        'Tous les mots affichés ont été masqués par vous.',
       heatWordsSource:
-        'Basé sur vos écritures et vérifications récentes ; masquage prioritaire dans Masquer.',
+        'Ces mots proviennent de vos vérifications ; ils sont prioritaires dans le masquage automatique.',
       heatWordsAck: 'Marquer comme maîtrisé',
       heatWordsRestore: 'Réafficher',
       heatWordsHiddenCount: (count: number) =>
@@ -90,15 +91,16 @@ export function getMemorizationModeCopy(lang?: string | null) {
 
   return {
     recommendedTag: 'Suggested',
+    referenceModeLabel: 'Reference',
     referenceRecallTitle: 'Reference recall',
     referenceRecallPrompt: 'Recall the verse from the reference alone',
     referenceRecallSubtitle: 'The reference is your cue — the text comes from memory',
     referenceRecallSaved: 'Recall saved to your spaced schedule.',
     heatWordsTitle: 'At-risk words',
     heatWordsEmpty:
-      'No at-risk words detected yet — they appear after a few verifications.',
+      'You have hidden all the words in this list.',
     heatWordsSource:
-      'Based on your recent writings and checks ; masked in priority in Mask mode.',
+      'Based on your checks; these words are prioritized in automatic masking.',
     heatWordsAck: 'Mark as mastered',
     heatWordsRestore: 'Show again',
     heatWordsHiddenCount: (count: number) =>

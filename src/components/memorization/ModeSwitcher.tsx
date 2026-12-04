@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/solar-icons';
 import { cn } from '@/lib/utils';
 import { hapticSelection } from '@/lib/haptics';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 
 export type ModeId = 'reveal' | 'mask' | 'cards' | 'reference' | 'write';
 export const MODES: Array<{
@@ -41,7 +42,8 @@ export function ModeSwitcher({
   onChange,
   recommendedNext,
 }: ModeSwitcherProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const copy = getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
 
   useEffect(() => {
@@ -77,7 +79,7 @@ export function ModeSwitcher({
       data-keyboard-open={keyboardOpen ? 'true' : 'false'}
       className={cn(
         'mx-auto w-full max-w-prose px-4 pt-3 transition-opacity duration-[var(--dur-tap,221ms)] sm:px-6',
-        keyboardOpen && 'max-md:hidden',
+        keyboardOpen && 'max-md:invisible',
       )}
     >
       <div className="grid grid-cols-5 border-b border-border">
@@ -103,7 +105,7 @@ export function ModeSwitcher({
               )}
             >
               <DuoIcon icon={mode.icon} size={20} />
-              <span>{t(`journey.mode_${mode.id}`)}</span>
+              <span>{mode.id === 'reference' ? copy.referenceModeLabel : t(`journey.mode_${mode.id}`)}</span>
               <kbd
                 aria-hidden="true"
                 className="hidden rounded border border-border/70 px-1 py-0.5 font-sans text-2xs text-text-muted md:inline-block"

@@ -147,6 +147,7 @@ export class MemorizationService {
           fsrsState: review.state,
           favorite: existing ? existing.favorite : record.favorite,
           tags: existing ? [...existing.tags] : record.tags,
+          fragileWordsAck: existing ? existing.fragileWordsAck : record.fragileWordsAck,
           createdAt: existing?.createdAt ?? record.createdAt,
           lastReviewedAt: effectiveAnsweredAt,
           nextReviewAt: review.due.getTime(),
