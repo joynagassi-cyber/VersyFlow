@@ -374,6 +374,11 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
       reviewCount: existingRecord ? existingRecord.reviewCount + 1 : 1,
       totalReviewMinutes: existingRecord?.totalReviewMinutes ?? 0,
       wordPerformance: existingRecord?.wordPerformance ?? [],
+      // « Mots à risque » : préférence d'affichage réversible — jamais lue par
+      // FSRS, mais perdue si on reconstruit l'enregistrement champ par champ.
+      ...(existingRecord?.fragileWordsAck
+        ? { fragileWordsAck: [...existingRecord.fragileWordsAck] }
+        : {}),
       targetId: existingRecord?.targetId ?? recordKey,
       targetType: 'single-verse',
       ...(existingRecord?.appliedAttempts &&

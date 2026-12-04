@@ -155,7 +155,10 @@ function RecallCard({
         // §7.1 : Oubli (« À revoir ») -> impact léger unique, jamais punitif
         hapticTap();
       }
-      onRecommendNext?.(isValidated ? 1 : 0);
+      // Graduated signal, not a raw self-note: confident recall (single or
+      // double flip) recommends the next objective rung; hesitant recall
+      // stays in this mode and does not auto-advance the loop.
+      onRecommendNext?.(isValidated ? (flipCount <= 2 ? 1 : 0.5) : 0);
     } catch {
       setFailed(true);
     } finally {

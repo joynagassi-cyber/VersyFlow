@@ -363,4 +363,50 @@ describe('MemorizationSessionEngine', () => {
     expect(retriedThird?.reviewCount).toBe(3);
     expect(retriedThird?.fsrsState.repetitions).toBe(3);
   });
+
+  // PAS-ENG-011: la préférence « Mots à risque » survit à une notation
+  it('rateCurrentVerse preserves fragileWordsAck from the synced record', async () => {
+    await engine.startPassage(params);
+
+    const verse = engine.getCurrentVerseData()!;
+    const existing = {
+      id: 'joh:3:16:lsg',
+      learnerProfileId: 'profile-1',
+      bookId: verse.bookId,
+      chapterNumber: verse.chapter,
+      verseNumber: verse.verse,
+      translationId: 'lsg',
+      bibleVerseReference: 'Jean 3:16',
+      bibleVerseText: verse.text,
+      verseTexts: [verse.text],
+      status: 'in-progress',
+      fsrsState: {
+        stability: 4,
+        difficulty: 5,
+        recallProbability: 0.8,
+        lastInterval: 2,
+        nextInterval: 4,
+        elapsedDays: 2,
+        repetitions: 2,
+        requestedRetention: 0.9,
+      },
+      favorite: false,
+      tags: [],
+      createdAt: Date.now() - 86_400_000,
+      lastReviewedAt: Date.now() - 86_400_000,
+      nextReviewAt: Date.now(),
+      reviewCount: 2,
+      totalReviewMinutes: 1,
+      wordPerformance: [],
+      targetId: 'joh:3:16:lsg',
+      targetType: 'single-verse' as const,
+      fragileWordsAck: [2, 5],
+    };
+
+    engine.syncCurrentVerseRecord(existing as never);
+    const rated = await engine.rateCurrentVerse(Rating.GOOD);
+
+    expect(rated?.fragileWordsAck).toEqual([2, 5]);
+    expect(engine.getRecords()[0]?.fragileWordsAck).toEqual([2, 5]);
+  });
 });

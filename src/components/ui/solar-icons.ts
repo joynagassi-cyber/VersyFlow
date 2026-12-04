@@ -4,7 +4,8 @@ export { DangerCircleIcon as AlertCircleIcon } from '@solar-icons/react/linear/d
 export { Chart2Icon as Analytics01Icon } from '@solar-icons/react/linear/chart-2';
 export { ArrowLeftIcon as ArrowLeft01Icon } from '@solar-icons/react/linear/arrow-left';
 export { TransferHorizontalIcon as ArrowLeftRightIcon } from '@solar-icons/react/linear/transfer-horizontal';
-export { ArrowRightIcon as ArrowRight01Icon } from '@solar-icons/react/linear/arrow-right';
+export { UndoLeftIcon as UndoIcon } from '@solar-icons/react/linear/undo-left';
+export { ArrowRightIcon as ArrowRight01Icon, ArrowRightIcon as ArrowRightIcon } from '@solar-icons/react/linear/arrow-right';
 export { ChartIcon as BarChartIcon } from '@solar-icons/react/linear/chart';
 export { TestTubeIcon as BeakerIcon } from '@solar-icons/react/linear/test-tube';
 export { BellIcon as BellIcon } from '@solar-icons/react/linear/bell';

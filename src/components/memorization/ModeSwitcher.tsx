@@ -6,21 +6,23 @@ import {
   EyeOffIcon as EyeOff,
   Layers01Icon as Layers,
   PenLineIcon as PenLine,
+  Link01Icon as Link,
 } from '@/components/ui/solar-icons';
 import { cn } from '@/lib/utils';
 import { hapticSelection } from '@/lib/haptics';
 
-export type ModeId = 'reveal' | 'mask' | 'cards' | 'write';
+export type ModeId = 'reveal' | 'mask' | 'cards' | 'reference' | 'write';
 export const MODES: Array<{
   id: ModeId;
   label: string;
-  shortcut: '1' | '2' | '3' | '4';
+  shortcut: '1' | '2' | '3' | '4' | '5';
   icon: typeof Eye;
 }> = [
   { id: 'reveal', label: 'Révéler', shortcut: '1', icon: Eye },
   { id: 'mask', label: 'Masquer', shortcut: '2', icon: EyeOff },
   { id: 'cards', label: 'Cartes', shortcut: '3', icon: Layers },
-  { id: 'write', label: 'Écrire', shortcut: '4', icon: PenLine },
+  { id: 'reference', label: 'Référence', shortcut: '4', icon: Link },
+  { id: 'write', label: 'Écrire', shortcut: '5', icon: PenLine },
 ];
 export interface ModeSwitcherProps {
   active: ModeId;
@@ -29,9 +31,9 @@ export interface ModeSwitcherProps {
 }
 
 /**
- * Quatre modes à largeur égale, alignés sur la colonne de lecture (§5.4 / D8) :
+ * Cinq modes à largeur égale, alignés sur la colonne de lecture (§5.4 / D8) :
  *  - libellé du mode actif toujours visible, cibles >= 44 px (`min-h-14`),
- *  - raccourcis clavier `1–4` sur ordinateur,
+ *  - raccourcis clavier `1–5` sur ordinateur,
  *  - repli discret sur mobile lorsque le clavier virtuel est ouvert.
  */
 export function ModeSwitcher({
@@ -78,7 +80,7 @@ export function ModeSwitcher({
         keyboardOpen && 'max-md:hidden',
       )}
     >
-      <div className="grid grid-cols-4 border-b border-border">
+      <div className="grid grid-cols-5 border-b border-border">
         {MODES.map((mode) => {
           const isActive = active === mode.id;
           const isRecommended = recommendedNext === mode.id && !isActive;

@@ -535,8 +535,15 @@ export function useMemorizationWorkspace(
                     ? 'written-lcs'
                     : activeContext.modality === 'cloze'
                       ? 'cloze-accuracy'
-                      : null,
-                referenceCorrect: activeContext?.referenceCorrect ?? null,
+                      : activeContext.modality === 'reference-recall'
+                        ? 'reference-lcs'
+                        : null,
+                // reference-recall shows the citation as the cue; there is no
+                // separate reference to grade — null, never "false".
+                referenceCorrect:
+                  activeContext?.modality === 'reference-recall'
+                    ? null
+                    : activeContext?.referenceCorrect ?? null,
               },
               subjectiveRating: activeContext?.modality && activeContext.modality !== 'discover'
                 ? state.rating

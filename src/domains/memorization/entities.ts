@@ -115,6 +115,13 @@ export interface MemorizationRecord {
   /** Word-by-word engagement data */
   wordPerformance: WordPerformance[];
 
+  /**
+   * Word indices the learner dismissed in the « Mots à risque » panel —
+   * a reversible UI preference, not a deletion of the underlying
+   * `wordPerformance` history and not an FSRS signal.
+   */
+  fragileWordsAck?: number[];
+
   /** Target ID (new field, for backward compat: same as id) */
   targetId?: string;
 
