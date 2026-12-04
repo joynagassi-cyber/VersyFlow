@@ -34,7 +34,7 @@ describe('TelemetryService.flush() with upload port', () => {
       getAllKeys: vi.fn().mockResolvedValue([]),
       clear: vi.fn().mockResolvedValue(undefined),
     };
-    service = new TelemetryService(mockStorage as never, {
+    service = new TelemetryService(mockStorage, {
       upload: uploadPortUploadSpy,
     } as never);
   });
@@ -64,7 +64,7 @@ describe('TelemetryService.flush() with upload port', () => {
   });
 
   it('flush with no upload port falls back to local-only (no crash)', async () => {
-    const localOnlyService = new TelemetryService(mockStorage as never);
+    const localOnlyService = new TelemetryService(mockStorage);
     localOnlyService.record('streak.incremented', { streakDelta: 1 });
 
     await localOnlyService.flush();

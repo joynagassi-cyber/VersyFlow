@@ -37,7 +37,7 @@ describe('MilestoneService', () => {
 
   beforeEach(() => {
     mockTelemetry = makeMockTelemetry();
-    emitSpy = vi.spyOn(eventBus, 'emit') as unknown as ReturnType<typeof vi.fn>;
+    emitSpy = vi.spyOn(eventBus, 'emit');
   });
 
   afterEach(() => {

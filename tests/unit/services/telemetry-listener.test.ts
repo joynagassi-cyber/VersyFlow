@@ -166,7 +166,7 @@ describe('TelemetryListener', () => {
     for (const ev of fakeEvents) {
       recordSpy.mockClear();
       eventBus.emit({ id: 'u_' + ev.type, ...ev, timestamp: Date.now() });
-      expect(recordSpy).not.toHaveBeenCalled(), `should not track ${ev.type}`;
+      expect(recordSpy, `should not track ${ev.type}`).not.toHaveBeenCalled();
     }
 
     listener.stop();

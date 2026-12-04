@@ -40,7 +40,7 @@ describe('twi legacy Chichewa/Swahili/Zulu replacement provenance', () => {
     expect(manifest.entries).toHaveLength(555);
 
     const namespaces = Object.keys(tw);
-    const flatTw = flattenNamespaces(tw as Record<string, unknown>, namespaces);
+    const flatTw = flattenNamespaces(tw, namespaces);
     for (const entry of manifest.entries) {
       expect(entry.nativeReviewed).toBe(false);
       expect(entry.after).not.toBe(entry.before);

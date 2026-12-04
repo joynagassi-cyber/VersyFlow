@@ -15,7 +15,7 @@ vi.mock('react-i18next', () => ({
       const template = typeof first === 'string' ? first : key;
       const values = typeof first === 'string' ? second : first;
       return String(template).replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_, name: string) =>
-        String(values?.[name.trim()] ?? ''),
+        (typeof values?.[name.trim()] === 'string' || typeof values?.[name.trim()] === 'number' || typeof values?.[name.trim()] === 'boolean' ? String(values[name.trim()]) : ''),
       );
     },
     i18n: { language: 'fr', resolvedLanguage: 'fr' },

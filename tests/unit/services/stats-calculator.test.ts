@@ -45,7 +45,7 @@ function makeRecord(overrides: Partial<MemorizationRecord> = {}): MemorizationRe
     favorite: false,
     tags: [],
     ...overrides,
-  } as MemorizationRecord;
+  };
 }
 
 describe('StatsCalculator', () => {

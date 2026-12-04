@@ -1,12 +1,12 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-const { profile, read } = vi.hoisted(() => ({
-  profile: {
-    activeProfile: { id: 'a' } as { id: string } | null,
+const { profile, read } = vi.hoisted(() => {
+  const profile: { activeProfile: { id: string } | null; isAuthenticated: boolean } = {
+    activeProfile: { id: 'a' },
     isAuthenticated: true,
-  },
-  read: vi.fn(),
-}));
+  };
+  return { profile, read: vi.fn() };
+});
 vi.mock('@/hooks/useActiveProfile', () => ({
   useActiveProfile: () => profile,
 }));

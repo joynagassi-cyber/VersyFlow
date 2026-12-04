@@ -12,7 +12,7 @@ describe('streak-wiring', () => {
   let mockStartCoordinator: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
-    mockIncrementStreak = vi.fn().mockResolvedValue(true) as unknown as () => Promise<boolean>;
+    mockIncrementStreak = vi.fn().mockResolvedValue(true);
     mockStartCoordinator = vi.fn(() => () => {});
 
     // Mock ProgressService constructor

@@ -699,7 +699,7 @@ export function useMemorizationWorkspace(
 
                   if (!step.skipWrite) {
                     await service.saveMemorizedRecord(
-                      step.nextRecord as MemorizationRecord,
+                      step.nextRecord,
                       profileId,
                     );
                   }

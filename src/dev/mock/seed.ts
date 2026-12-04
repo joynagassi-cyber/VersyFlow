@@ -545,7 +545,7 @@ export function reassignMockOwner(fromUserId: string, toUserId: string): number 
     const next = rows.map((row) => {
       if (row[field] !== fromUserId) return row;
       touched = true;
-      return { ...row, [field]: toUserId } as T;
+      return { ...row, [field]: toUserId };
     });
     if (touched) {
       mockDb.replace(collection, next);

@@ -23,7 +23,7 @@ function makeMockStorage(overrides: Partial<IStorage> = {}): IStorage {
       store.clear();
     }),
     ...overrides,
-  } as unknown as IStorage;
+  };
 }
 
 function makeMockUploadPort(overrides: Partial<ITelemetryUploadPort> = {}): ITelemetryUploadPort & { upload: ReturnType<typeof vi.fn> } {

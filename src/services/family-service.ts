@@ -67,7 +67,7 @@ export class FamilyService {
     // The creator is always the owner with an active membership.
     await this.familyRepository.addMember(family.id, {
       accountId: ownerId,
-      role: 'owner' as FamilyRole,
+      role: 'owner',
       status: 'active',
     });
 
@@ -120,7 +120,7 @@ export class FamilyService {
     // Add membership (repository stamps id/createdAt/joinedAt + familyId).
     const membership = await this.familyRepository.addMember(inv.familyId, {
       accountId,
-      role: 'member' as FamilyRole,
+      role: 'member',
       status: 'active',
     });
 

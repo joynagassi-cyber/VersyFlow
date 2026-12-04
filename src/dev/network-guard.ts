@@ -122,7 +122,7 @@ export function installNetworkGuard(): void {
         new TypeError(`[mock-net-guard] Requête externe bloquée en mode mock : ${url}`),
       );
     }
-    return originalFetch(input as RequestInfo, init);
+    return originalFetch(input, init);
   };
 
   // 2. XMLHttpRequest (les SDK passent par là)

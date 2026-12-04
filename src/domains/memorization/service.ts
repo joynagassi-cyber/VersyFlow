@@ -131,7 +131,7 @@ export class MemorizationService {
           : await this.fsrsEngine.newState(0, effectiveAnsweredAt);
         const review = await this.fsrsEngine.review(
           priorState,
-          origin.rating as FsrsRating,
+          origin.rating,
           effectiveAnsweredAt,
         );
         const nextStatus =
