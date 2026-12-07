@@ -39,7 +39,6 @@ import {
   HistoryIcon,
   GitCompareIcon,
   UserGroupIcon,
-  UserCircleIcon,
 } from '@/components/ui/solar-icons';
 import {
   ALL_MENU_ITEMS,
@@ -365,9 +364,6 @@ export function DesktopRail() {
             <span className="truncate text-xs text-text-secondary">
               {profileDetail}
             </span>
-          </span>
-          <span className="rail-label" aria-hidden="true">
-            <DuoIcon icon={UserCircleIcon} size={20} />
           </span>
         </button>
       </div>

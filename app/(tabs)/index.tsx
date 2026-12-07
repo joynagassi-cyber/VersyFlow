@@ -157,7 +157,7 @@ export default function HomeScreen() {
                                 `/memorization/workspace?bookId=${encodeURIComponent(record.bookId)}&chapter=${record.chapterNumber}&verse=${record.verseNumber}&translationId=${encodeURIComponent(record.translationId || 'lsg')}`,
                               )
                             }
-                            className="touch-target flex w-full items-center justify-between gap-3 py-5 text-start"
+                            className="touch-target flex w-full items-center justify-between gap-4 px-5 py-4 text-start"
                           >
                             <span className="min-w-0">
                               <span className="block text-base font-semibold text-text-primary">

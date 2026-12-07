@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { RatingBar } from '@/components/ui/RatingBar';
+import { Tilt3DCard } from '@/components/ui/shader-card';
 import { useLocalSearchParams } from '@/hooks/useIonicNavigation';
 import { useMemoryCapability } from '@/capabilities/memory/store';
 import { Rating as FsrsRating, buildRatingPreviews } from '@/domains/fsrs';
@@ -143,7 +144,7 @@ export default function FlashcardScreen() {
       backPath={versePreviewBackPath(bookId, chapter)}
     >
       <div className="screen-column space-y-5">
-        <div className="g2 p-6">
+        <Tilt3DCard tiltStrength={6.5} parallax={0.9} className="p-6">
           {/* Le verset n'est pas écrit en clair ici : les puces ci-dessous sont
               le seul chemin vers le texte, une révélation à la fois. */}
           <p className="text-sm text-text-muted">
@@ -164,7 +165,7 @@ export default function FlashcardScreen() {
               </span>
             ))}
           </div>
-        </div>
+        </Tilt3DCard>
 
         <div className="h-1.5 overflow-hidden rounded-full bg-[color:var(--color-divider)]">
           <div

@@ -121,4 +121,44 @@ describe('langues sans défilement de catalogue', () => {
     fireEvent.click(screen.getByRole('button', { name: 'common.clear' }));
     expect(screen.getAllByRole('radio').length).toBeGreaterThan(0);
   });
+  it('déploie le diptyque éditorial avec carrousel à 3 cartes, les 4 cercles du HTML uniquement, mots espacés et bascule mot de passe sur Connexion et Inscription', () => {
+    const { unmount } = render(<MemoryRouter><Login /></MemoryRouter>);
+    expect(document.querySelectorAll('.auth-card')).toHaveLength(3);
+    const motifs = document.querySelector('svg.auth-motifs');
+    expect(motifs).not.toBeNull();
+    expect(motifs?.getAttribute('viewBox')).toBe('0 0 600 800');
+    expect(motifs?.querySelectorAll('circle')).toHaveLength(4);
+    expect(motifs?.querySelectorAll('path, ellipse, rect, radialGradient, pattern')).toHaveLength(0);
+
+    const wave = document.querySelector('svg.auth-wave');
+    expect(wave).not.toBeNull();
+    expect(wave?.getAttribute('viewBox')).toBe('0 0 100 100');
+    expect(screen.getAllByRole('tab')).toHaveLength(3);
+
+    const frontVerse = document.querySelector('.auth-card[data-p="0"] .auth-card-verse');
+    const wordSpans = [...document.querySelectorAll('.auth-card[data-p="0"] .auth-verse-word')];
+    expect(wordSpans.length).toBeGreaterThan(0);
+    for (const span of wordSpans) {
+      expect(span.textContent).toBe(span.textContent?.trim());
+    }
+    if (wordSpans.length > 1) {
+      const nextNode = wordSpans[0].nextSibling;
+      expect(nextNode?.nodeType).toBe(Node.TEXT_NODE);
+      expect(nextNode?.textContent).toBe(' ');
+      expect(frontVerse?.textContent).toContain(`${wordSpans[0].textContent} ${wordSpans[1].textContent}`);
+    }
+
+    const pwInput = screen.getByLabelText<HTMLInputElement>('onboardingJourney.password');
+    expect(pwInput.type).toBe('password');
+    fireEvent.click(screen.getByRole('button', { name: 'onboardingJourney.showPassword' }));
+    expect(pwInput.type).toBe('text');
+    unmount();
+
+    render(<MemoryRouter><Signup /></MemoryRouter>);
+    expect(document.querySelectorAll('.auth-card')).toHaveLength(3);
+    const signupMotifs = document.querySelector('svg.auth-motifs');
+    expect(signupMotifs?.querySelectorAll('circle')).toHaveLength(4);
+    expect(signupMotifs?.querySelectorAll('path, ellipse, rect, radialGradient, pattern')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'onboardingJourney.createAccount' })).toBeTruthy();
+  });
 });

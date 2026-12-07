@@ -1,4 +1,3 @@
-import { BackgroundPanel } from '@/components/ui/BackgroundPanel';
 import { DemoModeBadge } from '@/components/dev/DemoModeBadge';
 /**
  * DesktopHeader — l'en-tête de bureau (et de tablette) de VersyFlow.
@@ -23,12 +22,7 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  Search01Icon as Search,
-  Notification01Icon as Bell,
-  UserCircleIcon as UserCircle,
-} from '@/components/ui/solar-icons';
-import SyncStatusIndicator from '@/components/common/SyncStatusIndicator';
+import { UserCircleIcon as UserCircle } from '@/components/ui/solar-icons';
 import { useIsDesktop } from '@/hooks/useIsDesktop';
 
 /**
@@ -99,44 +93,23 @@ export function DesktopHeader() {
         )}
       </div>
 
-      {/* Trois commandes, pas sept.
-          Le header portait un badge, un panneau de fond, une barre de
-          recherche dépliée, un état de synchronisation en toutes lettres, une
-          cloche et un avatar. Un chrétien qui ouvre son application le matin
-          n'a pas besoin de savoir que la synchronisation est passée : elle
-          reste visible comme un POINT, sans phrase. La recherche garde son
-          raccourci (⌘K), qui est ce qui compte. */}
-      <div className="ms-auto flex items-center gap-1">
+      {/* Une seule commande, une seule icône.
+          L'en-tête portait un badge, un panneau de fond, une barre de
+          recherche dépliée, un état de synchronisation, une cloche et un
+          avatar. La recherche garde son raccourci (⌘K) et son entrée dans le
+          rail ; les notifications aussi. Ici ne reste que la destination
+          humaine : le profil. La pastille DÉMO n'est pas une commande : elle
+          nomme l'état de l'espace et reste lisible sans icône. */}
+      <div className="ms-auto flex items-center gap-2">
         <DemoModeBadge />
-        <BackgroundPanel />
-        <button
-          type="button"
-          onClick={() => navigate('/search')}
-          aria-label={t('shell.search', 'Recherche')}
-          title={t('shell.search', 'Recherche')}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface-tint hover:text-text-primary"
-        >
-          <DuoIcon icon={Search} size={20} />
-        </button>
-
-        <SyncStatusIndicator compact />
-
-        <button
-          type="button"
-          onClick={() => navigate('/notifications')}
-          aria-label={t('shell.notifications', 'Notifications')}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface-tint hover:text-text-primary"
-        >
-          <DuoIcon icon={Bell} size={20} />
-        </button>
-
         <button
           type="button"
           onClick={() => navigate('/profile')}
           aria-label={t('shell.profile', 'Profil')}
+          title={t('shell.profile', 'Profil')}
           className="flex h-10 w-10 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface-tint hover:text-text-primary"
         >
-          <DuoIcon icon={UserCircle} size={20} />
+          <DuoIcon icon={UserCircle} size={24} />
         </button>
       </div>
     </header>

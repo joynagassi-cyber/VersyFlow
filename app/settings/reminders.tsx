@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { DuoIcon } from '@/components/ui/DuoIcon';
+import { Switch } from '@/components/ui/Switch';
 import {
   ArrowLeft01Icon as ArrowLeft,
   BellIcon as Bell,
@@ -19,9 +20,7 @@ import {
   Clock01Icon as Clock,
   CheckIcon as Check,
   RefreshIcon as RefreshCw,
-  SparklesIcon as Sparkles,
 } from '@/components/ui/solar-icons';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useAppearanceStore } from '@/store/appearance-store';
 import {
@@ -220,7 +219,7 @@ export default function SettingsRemindersScreen() {
 
   return (
     <div className="screen-column-narrow reminders-page flex h-full flex-col overflow-y-auto p-6 pb-24">
-      <header className="mb-6 flex items-center gap-3">
+      <header className="mb-5 flex items-center gap-3">
         <button
           type="button"
           onClick={() => goBackSafely(navigate, '/tabs/settings')}
@@ -232,316 +231,257 @@ export default function SettingsRemindersScreen() {
         <h1 className="page-title">{t('settings.reminders', 'Rappels')}</h1>
       </header>
 
-      {isMockMode() ? (
-        <p role="note" className="mb-5 rounded-2xl border border-border bg-surface-tint px-4 py-3 text-xs text-text-secondary">
-          {t('settings.remindersDemoNote', 'Mode démo : les rappels sont enregistrés sur cet appareil uniquement, aucune notification n’est réellement programmée.')}
-        </p>
-      ) : null}
-
-      <div className="flex flex-1 flex-col gap-6">
-        <button
-          onClick={() => {
-            if (reminderEnabled) void cancelPush();
-            toggleReminders();
-          }}
-          aria-pressed={reminderEnabled}
-          className={cn(
-            'flex items-center gap-4 rounded-2xl border-2 p-4 text-start transition-colors',
-            reminderEnabled
-              ? 'border-primary bg-surface-tint'
-              : 'border-transparent bg-surface shadow-sm',
-          )}
-        >
-          <div
-            className={cn(
-              'flex h-12 w-12 shrink-0 items-center justify-center rounded-full',
-              reminderEnabled ? 'bg-primary text-on-primary' : 'bg-surface-tint text-primary',
+      <div className="reminders-stack">
+        {isMockMode() ? (
+          <p role="note" className="reminders-note">
+            {t(
+              'settings.remindersDemoNote',
+              'Mode démo : les rappels sont enregistrés sur cet appareil uniquement, aucune notification n’est réellement programmée.',
             )}
-          >
-            {reminderEnabled ? <DuoIcon icon={BellRing} size={24} /> : <DuoIcon icon={Bell} size={24} />}
-          </div>
-          <div className="flex-1">
-            <p className="text-base font-semibold text-text-primary">
-              {t('onboarding.reminderEnabled')}
-            </p>
-            <p className="mt-1 text-sm text-text-secondary">
-              {reminderEnabled ? t('common.on') : t('common.off')}
-            </p>
-          </div>
-
-          <div
-            className={cn(
-              'flex h-6 w-6 items-center justify-center rounded-full border-2',
-              reminderEnabled ? 'border-primary bg-primary' : 'border-text-muted',
-            )}
-          >
-            {reminderEnabled && <DuoIcon icon={Check} size={16} className="text-on-primary" />}
-          </div>
-        </button>
-
-        {/* Intelligent & Spaced Accompaniment Status Card */}
-        <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <DuoIcon icon={Sparkles} size={20} className="text-primary" />
-              <h2 className="text-sm font-bold text-text-primary">
-                {copy.adaptiveSectionTitle}
-              </h2>
-            </div>
-            {snapshot && (
-              <span className="rounded-full bg-surface-tint px-3 py-1 text-xs font-semibold text-primary">
-                {snapshot.stageBadge}
-              </span>
-            )}
-          </div>
-          <p className="text-xs leading-relaxed text-text-secondary">
-            {copy.adaptiveSectionSubtitle}
           </p>
+        ) : null}
 
-          {snapshot && (
-            <div className="rounded-xl bg-surface-tint p-3">
-              <p className="text-sm font-semibold text-text-primary">{snapshot.headline}</p>
-              <p className="mt-1 text-xs leading-relaxed text-text-secondary">{snapshot.body}</p>
-              <p className="mt-2 text-xs text-text-muted">{snapshot.reassurance}</p>
-              <p className="mt-2 border-t border-border pt-2 text-xs font-medium text-text-secondary">
-                {reminderEnabled && formattedNextReminder
-                  ? `${isNativePlatform() ? copy.adaptiveNextLabel : copy.adaptiveNextWebLabel} : ${formattedNextReminder}`
-                  : copy.adaptivePausedLabel}
+        {/* 1 — L'interrupteur et le prochain rendez-vous, en une ligne. */}
+        <section className="g2 reminders-hero">
+          <div className="reminders-hero-copy">
+            <span className="reminders-hero-icon" aria-hidden="true">
+              <DuoIcon icon={reminderEnabled ? BellRing : Bell} size={24} />
+            </span>
+            <div className="min-w-0">
+              <p className="reminders-hero-title">
+                {t('settings.reminders', 'Rappels')}
+              </p>
+              <p className="reminders-hero-sub">
+                {reminderEnabled
+                  ? formattedNextReminder
+                    ? `${
+                        isNativePlatform()
+                          ? copy.adaptiveNextLabel
+                          : copy.adaptiveNextWebLabel
+                     } · ${formattedNextReminder}`
+                    : copy.adaptivePausedLabel
+                  : t(
+                      'settings.remindersOffHint',
+                      'Les rappels restent désactivés : aucune notification ne sera envoyée sur cet appareil.',
+                    )}
               </p>
             </div>
-          )}
-
-          <p className="text-xs text-text-muted">{copy.adaptiveQuietHoursNote}</p>
-          {reminderEnabled && snapshot?.capacityDiagnostics?.degraded && (
-            <p
-              role="alert"
-              className="rounded-xl border border-border bg-surface-tint px-3 py-2 text-xs font-medium leading-relaxed text-text-primary"
-            >
-              {snapshot.capacityDiagnostics.status === 'horizon-reduced'
-                ? copy.weeklyCapacityHorizonReduced(
-                    snapshot.capacityDiagnostics.minDeferredHorizonWeeks ?? 1,
-                  )
-                : copy.adaptiveCapacityWarning(
-                    snapshot.capacityDiagnostics.scheduledAdaptiveCount +
-                      snapshot.capacityDiagnostics.scheduledWeeklySlots,
-                    snapshot.capacityDiagnostics.requestedAdaptiveCount +
-                      snapshot.capacityDiagnostics.requestedWeeklySlots,
-                  )}
-            </p>
-          )}
-          {!isNativePlatform() && (
-            <p role="note" className="rounded-xl border border-border bg-surface-tint px-3 py-2 text-xs leading-relaxed text-text-secondary">
-              {copy.adaptiveWebLimitationNote}
-            </p>
-          )}
-
-          <Button
-            variant="secondary"
-            className="min-h-11 w-full"
-            onClick={() => void handleTestGentleReminder()}
-          >
-            <DuoIcon icon={BellRing} size={16} />
-            {copy.adaptiveTestCta}
-          </Button>
-
-          {previewToast && (
-            <div role="status" className="rounded-xl border border-primary/30 bg-surface-tint p-3">
-              <p className="text-xs font-semibold text-primary">
-                {previewToast.channel === 'native'
-                  ? copy.adaptiveTestSentNative
-                  : previewToast.channel === 'web'
-                    ? copy.adaptiveTestSentWeb
-                    : copy.adaptiveTestSentPreview}
-              </p>
-              <p className="mt-1 text-xs font-bold text-text-primary">{previewToast.title}</p>
-              <p className="mt-0.5 text-xs text-text-secondary">{previewToast.body}</p>
-            </div>
-          )}
+          </div>
+          <Switch
+            checked={reminderEnabled}
+            onCheckedChange={() => {
+              if (reminderEnabled) void cancelPush();
+              toggleReminders();
+            }}
+            label={t('onboarding.reminderEnabled', 'Rappels activés')}
+            className="reminders-switch"
+          />
         </section>
 
-        {!reminderEnabled && (
-          <p className="mt-2 text-sm text-text-muted" id="reminder-off-hint">
-            {t(
-              'settings.remindersOffHint',
-              'Activez le rappel ci-dessus pour régler la fréquence et l’heure.',
-            )}
-          </p>
-        )}
-        <div
-          className={cn(!reminderEnabled && 'opacity-40')}
-          aria-describedby={!reminderEnabled ? 'reminder-off-hint' : undefined}
-        >
-          <div className="mb-3 flex items-center gap-2">
-            <DuoIcon icon={Bell} size={20} className="text-primary" />
-            <span className="text-base font-semibold text-text-primary">
-              {copy.cadenceLabel}
-            </span>
-          </div>
-          <div className="mb-5 flex flex-wrap gap-2">
-            {(['adaptive', 'weekly'] as const).map((mode) => {
-              const selected = cadence === mode;
-              return (
-                <button
-                  key={mode}
-                  type="button"
-                  disabled={!reminderEnabled}
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setCadence(mode);
-                    setPushStatus('idle');
-                  }}
-                  className={cn(
-                    'flex h-11 items-center justify-center rounded-2xl border-2 px-4 text-sm font-semibold transition-colors disabled:opacity-40',
-                    selected
-                      ? 'border-primary bg-surface-tint text-primary'
-                      : 'border-transparent bg-surface text-text-secondary shadow-sm',
-                  )}
-                >
-                  {mode === 'adaptive' ? copy.cadenceAdaptiveLabel : copy.cadenceWeeklyLabel}
-                  {selected && <DuoIcon icon={Check} className="ms-1.5" size={16} />}
-                </button>
-              );
-            })}
+        {/* 2 — Quand : fréquence, heure, rythme. Trois réglages, une carte. */}
+        <section className="g2 reminders-card">
+          <h2>{t('onboarding.reminderFrequency', 'Fréquence des rappels')}</h2>
+          <div
+            className="reminders-segment"
+            role="group"
+            aria-label={t('onboarding.reminderFrequency', 'Fréquence des rappels')}
+          >
+            {FREQUENCIES.map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={safeFreq === f}
+                onClick={() => {
+                  setReminderFrequency(f);
+                  setPushStatus('idle');
+                }}
+                className="reminders-segment-btn"
+              >
+                {f}
+              </button>
+            ))}
           </div>
 
-          <div className="mb-3 flex items-center gap-2">
-            <DuoIcon icon={Bell} size={20} className="text-primary" />
-            <span className="text-base font-semibold text-text-primary">
-              {t('onboarding.reminderFrequency')}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {FREQUENCIES.map((f) => {
-              const selected = safeFreq === f;
-              return (
-                <button
-                  key={f}
-                  disabled={!reminderEnabled}
-                  onClick={() => {
-                    setReminderFrequency(f);
-                    setPushStatus('idle');
-                  }}
-                  className={cn(
-                    'flex h-14 min-w-14 items-center justify-center rounded-2xl border-2 px-4 text-lg font-semibold transition-colors disabled:opacity-40',
-                    selected
-                      ? 'border-primary bg-surface-tint text-primary'
-                      : 'border-transparent bg-surface text-text-secondary shadow-sm',
-                  )}
-                >
-                  {f}
-                  {selected && <DuoIcon icon={Check} className="ms-1" size={16} />}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className={cn('flex items-center gap-4', !reminderEnabled && 'opacity-40')}>
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-tint">
-            <DuoIcon icon={Clock} size={24} className="text-primary" />
-          </div>
-          <div className="flex-1">
-            <p className="text-base font-semibold text-text-primary">
-              {t('onboarding.reminderTime')}
-            </p>
+          <div className="reminders-time">
+            <label htmlFor="reminder-time">
+              <DuoIcon icon={Clock} size={16} aria-hidden="true" />
+              {t('onboarding.reminderTime', 'Heure du rappel')}
+            </label>
             <input
-              aria-label={t('onboarding.reminderTime')}
+              id="reminder-time"
               type="time"
+              aria-label={t('onboarding.reminderTime', 'Heure du rappel')}
               value={reminderTime}
-              disabled={!reminderEnabled}
               onChange={(e) => {
                 if (e.target.value) {
                   setReminderTime(e.target.value);
                   setPushStatus('idle');
                 }
               }}
-              className="mt-1 h-11 rounded-lg border border-border bg-surface px-3 text-base text-text-primary disabled:opacity-40"
             />
           </div>
-        </div>
 
-        <div className="glass rounded-2xl p-4">
-          <div className="mb-3 flex items-center gap-2">
-            <DuoIcon icon={BellRing} size={20} className="text-primary" />
-            <span className="text-base font-semibold text-text-primary">
-              {t('settings.notificationPush', 'Notifications locales')}
-            </span>
+          <div className="reminders-cadence">
+            <h3>{copy.cadenceLabel}</h3>
+            <div className="reminders-segment" role="group" aria-label={copy.cadenceLabel}>
+              {(['adaptive', 'weekly'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={cadence === mode}
+                  onClick={() => {
+                    setCadence(mode);
+                    setPushStatus('idle');
+                  }}
+                  className="reminders-segment-btn"
+                >
+                  {mode === 'adaptive'
+                    ? copy.cadenceAdaptiveLabel
+                    : copy.cadenceWeeklyLabel}
+                </button>
+              ))}
+            </div>
           </div>
-          <p className="mb-3 text-xs text-text-muted">
+        </section>
+
+        {/* 3 — Le planning de la semaine, organisé jour par jour. */}
+        <WeeklyReminderPlanner />
+
+        {/* 4 — Le fonctionnement et les commandes techniques, repliés. */}
+        <details className="g2 reminders-card reminders-advanced">
+          <summary>{t('settings.notificationPush', 'Notifications locales')}</summary>
+          <div className="reminders-advanced-body">
+            <h3 className="reminders-advanced-title">
+              {copy.adaptiveSectionTitle}
+            </h3>
+            <p>{copy.adaptiveSectionSubtitle}</p>
+            {snapshot && (
+              <div className="reminders-snapshot">
+                <p className="reminders-snapshot-headline">{snapshot.headline}</p>
+                <p>{snapshot.body}</p>
+                <p className="reminders-snapshot-note">{snapshot.reassurance}</p>
+              </div>
+            )}
+            <p className="reminders-advanced-note">{copy.adaptiveQuietHoursNote}</p>
+            {!isNativePlatform() && (
+              <p role="note" className="reminders-advanced-note">
+                {copy.adaptiveWebLimitationNote}
+              </p>
+            )}
+            {reminderEnabled && snapshot?.capacityDiagnostics?.degraded && (
+              <p role="alert" className="reminders-advanced-alert">
+                {snapshot.capacityDiagnostics.status === 'horizon-reduced'
+                  ? copy.weeklyCapacityHorizonReduced(
+                      snapshot.capacityDiagnostics.minDeferredHorizonWeeks ?? 1,
+                    )
+                  : copy.adaptiveCapacityWarning(
+                      snapshot.capacityDiagnostics.scheduledAdaptiveCount +
+                        snapshot.capacityDiagnostics.scheduledWeeklySlots,
+                      snapshot.capacityDiagnostics.requestedAdaptiveCount +
+                        snapshot.capacityDiagnostics.requestedWeeklySlots,
+                    )}
+              </p>
+            )}
+            <Button
+              variant="secondary"
+              className="min-h-11 w-full"
+              onClick={() => void handleTestGentleReminder()}
+            >
+              <DuoIcon icon={BellRing} size={16} />
+              {copy.adaptiveTestCta}
+            </Button>
+            {previewToast && (
+              <div role="status" className="reminders-preview">
+                <p className="reminders-preview-channel">
+                  {previewToast.channel === 'native'
+                    ? copy.adaptiveTestSentNative
+                    : previewToast.channel === 'web'
+                      ? copy.adaptiveTestSentWeb
+                      : copy.adaptiveTestSentPreview}
+                </p>
+                <p className="reminders-preview-title">{previewToast.title}</p>
+                <p>{previewToast.body}</p>
+              </div>
+            )}
+            <div className="reminders-advanced-actions">
+              <Button
+                variant="default"
+                className="w-full"
+                onClick={() => void schedulePush()}
+                disabled={
+                  !reminderEnabled ||
+                  pushStatus === 'scheduled' ||
+                  pushStatus === 'demo'
+                }
+              >
+                <DuoIcon icon={Check} size={16} />
+                {t('settings.notificationSchedule', 'Planifier les rappels')}
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => void cancelPush()}
+              >
+                <DuoIcon icon={RefreshCw} size={16} />
+                {t('settings.notificationCancel', 'Annuler les rappels planifiés')}
+              </Button>
+            </div>
+          </div>
+        </details>
+
+        {pushStatus === 'scheduled' && (
+          <p role="status" className="reminders-status">
+            {t('weeklyReminders.native', 'Planning enregistré et transmis à l’appareil.')}
+          </p>
+        )}
+        {pushStatus === 'degraded' && (
+          <p role="alert" className="reminders-status">
+            {weeklyCapacity?.status === 'unscheduled'
+              ? copy.weeklyCapacityUnscheduled(weeklyCapacity.requestedSlots)
+              : weeklyCapacity?.status === 'partial'
+                ? copy.weeklyCapacityPartial(
+                    weeklyCapacity.scheduledSlots,
+                    weeklyCapacity.requestedSlots,
+                  )
+                : weeklyCapacity?.status === 'horizon-reduced'
+                  ? copy.weeklyCapacityHorizonReduced(
+                      weeklyCapacity.minDeferredHorizonWeeks ?? 1,
+                    )
+                  : copy.adaptiveCapacityWarning(
+                      (snapshot?.capacityDiagnostics?.scheduledAdaptiveCount ?? 0) +
+                        (snapshot?.capacityDiagnostics?.scheduledWeeklySlots ?? 0),
+                      (snapshot?.capacityDiagnostics?.requestedAdaptiveCount ?? 0) +
+                        (snapshot?.capacityDiagnostics?.requestedWeeklySlots ?? 0),
+                    )}
+          </p>
+        )}
+        {pushStatus === 'web' && (
+          <p role="status" className="reminders-status">
             {t(
-              'settings.notificationPushHint',
-              'Active des rappels de push sur cet appareil (sans serveur) en fonction des horaires ci-dessus.',
+              'weeklyReminders.web',
+              'Planning enregistré. Sur le navigateur, les notifications en arrière-plan ne sont pas programmées.',
             )}
           </p>
-          <div className="flex flex-col gap-2">
-            <Button
-              variant="default"
-              className="w-full"
-              onClick={() => void schedulePush()}
-              disabled={!reminderEnabled || pushStatus === 'scheduled' || pushStatus === 'demo'}
-            >
-              <DuoIcon icon={Check} size={16} />
-              {t('settings.notificationSchedule', 'Planifier les rappels')}
-            </Button>
-            <Button variant="outline" className="w-full" onClick={() => void cancelPush()}>
-              <DuoIcon icon={RefreshCw} size={16} />
-              {t('settings.notificationCancel', 'Annuler les rappels planifiés')}
-            </Button>
-          </div>
+        )}
+        {pushStatus === 'error' && (
+          <p role="status" className="reminders-status">
+            {t(
+              'weeklyReminders.error',
+              'Impossible de programmer les rappels. Vérifiez les autorisations et réessayez.',
+            )}
+          </p>
+        )}
+
+        <div className="mt-2">
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => goBackSafely(navigate, '/tabs/settings')}
+          >
+            <DuoIcon icon={ArrowLeft} size={16} className="directional" />
+            {t('common.back')}
+          </Button>
         </div>
-      </div>
-      {pushStatus === 'scheduled' && (
-        <p role="status" className="weekly-planner-hint">
-          {t('weeklyReminders.native', 'Planning enregistré et transmis à l’appareil.')}
-        </p>
-      )}
-      {pushStatus === 'degraded' && (
-        <p role="alert" className="weekly-planner-hint">
-          {weeklyCapacity?.status === 'unscheduled'
-            ? copy.weeklyCapacityUnscheduled(weeklyCapacity.requestedSlots)
-            : weeklyCapacity?.status === 'partial'
-              ? copy.weeklyCapacityPartial(
-                  weeklyCapacity.scheduledSlots,
-                  weeklyCapacity.requestedSlots,
-                )
-              : weeklyCapacity?.status === 'horizon-reduced'
-                ? copy.weeklyCapacityHorizonReduced(
-                    weeklyCapacity.minDeferredHorizonWeeks ?? 1,
-                  )
-                : copy.adaptiveCapacityWarning(
-                    (snapshot?.capacityDiagnostics?.scheduledAdaptiveCount ?? 0) +
-                      (snapshot?.capacityDiagnostics?.scheduledWeeklySlots ?? 0),
-                    (snapshot?.capacityDiagnostics?.requestedAdaptiveCount ?? 0) +
-                      (snapshot?.capacityDiagnostics?.requestedWeeklySlots ?? 0),
-                  )}
-        </p>
-      )}
-      {pushStatus === 'web' && (
-        <p role="status" className="weekly-planner-hint">
-          {t(
-            'weeklyReminders.web',
-            'Planning enregistré. Sur le navigateur, les notifications en arrière-plan ne sont pas programmées.',
-          )}
-        </p>
-      )}
-      {pushStatus === 'error' && (
-        <p role="status" className="weekly-planner-hint">
-          {t(
-            'weeklyReminders.error',
-            'Impossible de programmer les rappels. Vérifiez les autorisations et réessayez.',
-          )}
-        </p>
-      )}
-      <WeeklyReminderPlanner />
-      <div className="mt-6 flex gap-4">
-        <Button
-          variant="outline"
-          className="flex-1"
-          onClick={() => goBackSafely(navigate, '/tabs/settings')}
-        >
-          <DuoIcon icon={ArrowLeft} size={16} className="directional" />
-          {t('common.back')}
-        </Button>
       </div>
     </div>
   );

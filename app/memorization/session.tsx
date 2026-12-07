@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
+import { Tilt3DCard } from '@/components/ui/shader-card';
 import { bibleBookName } from '@/lib/bible-book-name';
 import { cn } from '@/lib/utils';
 import { resolveBibleTextSource } from '@/services/bible-text-service';
@@ -697,27 +698,29 @@ export default function MemorizationSession() {
         </p>
       </div>
 
-      <section className="mx-auto max-w-prose border-y border-border py-8">
-        <p className="mb-6 text-base leading-relaxed text-text-secondary">
-          {t('journey.recallBeforeReveal')}
-        </p>
-        {revealed && (
-          <blockquote
-            id="session-answer"
-            className="mb-6 font-serif text-2xl leading-relaxed text-text-primary"
+      <section className="mx-auto max-w-prose">
+        <Tilt3DCard tiltStrength={6.5} parallax={0.9} className="p-6">
+          <p className="mb-6 text-base leading-relaxed text-text-secondary">
+            {t('journey.recallBeforeReveal')}
+          </p>
+          {revealed && (
+            <blockquote
+              id="session-answer"
+              className="mb-6 font-serif text-2xl leading-relaxed text-text-primary"
+            >
+              {verseData?.text}
+            </blockquote>
+          )}
+          <Button
+            variant={revealed ? 'outline' : 'default'}
+            className="min-h-12"
+            aria-expanded={revealed}
+            aria-controls="session-answer"
+            onClick={() => setRevealed((value) => !value)}
           >
-            {verseData?.text}
-          </blockquote>
-        )}
-        <Button
-          variant={revealed ? 'outline' : 'default'}
-          className="min-h-12"
-          aria-expanded={revealed}
-          aria-controls="session-answer"
-          onClick={() => setRevealed((value) => !value)}
-        >
-          {t(revealed ? 'journey.hideText' : 'journey.showText')}
-        </Button>
+            {t(revealed ? 'journey.hideText' : 'journey.showText')}
+          </Button>
+        </Tilt3DCard>
       </section>
       {saveError && (
         <p role="alert" className="mx-auto mt-6 max-w-prose text-base text-error">

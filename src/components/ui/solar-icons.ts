@@ -64,6 +64,7 @@ export { DiplomaIcon as GraduationCapIcon } from '@solar-icons/react/linear/dipl
 export { HandStarsIcon as HandIcon } from '@solar-icons/react/linear/hand-stars';
 export { HandHeartIcon as HeartHandshakeIcon } from '@solar-icons/react/linear/hand-heart';
 export { HeartIcon as HeartIcon } from '@solar-icons/react/linear/heart';
+export { HeartIcon as HeartFilledIcon } from '@solar-icons/react/bold/heart';
 export { QuestionCircleIcon as HelpCircleIcon } from '@solar-icons/react/linear/question-circle';
 export { BranchingPathsDownIcon as HierarchyIcon } from '@solar-icons/react/linear/branching-paths-down';
 export { HighlighterIcon } from './HighlighterIcon';
@@ -147,3 +148,5 @@ export { PaintRollerIcon } from '@solar-icons/react/linear/paint-roller';
 
 export { MenuDotsIcon as MoreHorizontalIcon } from '@solar-icons/react/linear/menu-dots';
 export { SortVerticalIcon as DragHandleIcon } from '@solar-icons/react/linear/sort-vertical';
+export { GalleryIcon as Image01Icon } from '@solar-icons/react/linear/gallery';
+export { UndoLeftIcon as UndoLeft01Icon } from '@solar-icons/react/linear/undo-left';

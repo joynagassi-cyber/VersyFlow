@@ -173,9 +173,143 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
     useHighlightStore.setState({ marks: {}, keys: [] });
   });
 
-  it('place Mémoriser et Fermer dans .verse-bar-head-actions et aligne 6 outils secondaires symétriques dans .verse-bar-row', () => {
+  it('garantit un contraste WCAG AA (>= 4,5:1) des 34 lavis rgba transparents sur les 78 modes des 39 presets', () => {
+    const lightRoot = globalsCss.match(/:root\s*\{\s*--hl-apricot:[\s\S]*?--hl-mix:\s*\d+%;\s*\}/)?.[0] ?? '';
+    const darkRoot =
+      globalsCss.match(
+        /\.appearance-preview:is\(\[data-theme='dark'\],\s*\[data-preset='neon-pink-black'\],\s*\[data-preset='dark-green'\]\)\s*\{\s*--hl-wash-apricot:[\s\S]*?--reader-highlight-alpha:\s*\d+%;\s*\}/,
+      )?.[0] ?? '';
+
+    const parseRgba = (block: string, id: string): [number, number, number, number] => {
+      const m = block.match(
+        new RegExp(`--hl-wash-${id}:\\s*rgba\\(\\s*(\\d+),\\s*(\\d+),\\s*(\\d+),\\s*([\\d.]+)\\s*\\)`),
+      );
+      expect(m, `missing --hl-wash-${id}`).not.toBeNull();
+      return [Number(m![1]), Number(m![2]), Number(m![3]), Number(m![4])];
+    };
+
+    const parseRgb = (hex: string): [number, number, number] => {
+      const c = hex.replace('#', '').trim();
+      const f = c.length === 3 ? c.split('').map((x) => x + x).join('') : c.slice(0, 6);
+      return [
+        parseInt(f.slice(0, 2), 16),
+        parseInt(f.slice(2, 4), 16),
+        parseInt(f.slice(4, 6), 16),
+      ];
+    };
+
+    const rgbLum = ([r, g, b]: [number, number, number]): number => {
+      const lin = (v: number) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    };
+
+    const rgbContrast = (a: [number, number, number], b: [number, number, number]) => {
+      const l1 = rgbLum(a);
+      const l2 = rgbLum(b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+
+    const ids = [
+      'apricot', 'azure', 'black', 'blue', 'blush', 'brown', 'champagne', 'cyan', 'emerald',
+      'gold', 'gray', 'green', 'honey', 'lavender', 'lime', 'magenta', 'maroon', 'mint', 'navy',
+      'olive', 'orange', 'orchid', 'peach', 'periwinkle', 'pink', 'purple', 'red', 'sage',
+      'silver', 'slate', 'teal', 'terracotta', 'white', 'yellow',
+    ];
+    const washes = ids.map((id) => ({
+      id,
+      light: parseRgba(lightRoot, id),
+      dark: parseRgba(darkRoot, id),
+    }));
+
+    const presetMap = new Map<string, Record<string, string>>();
+    const blockRe = /([^{]+)\{([^}]+)\}/g;
+    let m: RegExpExecArray | null;
+    while ((m = blockRe.exec(presetsCss)) !== null) {
+      const sel = m[1].trim();
+      const pm = sel.match(/data-preset='([^']+)'/);
+      if (!pm) continue;
+      const modeKey = `${pm[1]}:${sel.includes("data-theme='dark'") ? 'dark' : 'light'}`;
+      const cur = presetMap.get(modeKey) ?? {};
+      for (const v of ['background', 'card', 'foreground', 'card-foreground']) {
+        const vm = m[2].match(new RegExp(`--${v}:\\s*(#[0-9a-fA-F]{3,8})\\s*;`));
+        if (vm) cur[v] = vm[1];
+      }
+      presetMap.set(modeKey, cur);
+    }
+
+    let checked = 0;
+    for (const [modeKey, vars] of presetMap.entries()) {
+      const cardHex = vars.card ?? vars.background;
+      const fgHex = vars.foreground ?? vars['card-foreground'];
+      if (!cardHex || !fgHex) continue;
+      const bg = parseRgb(cardHex);
+      const rawFg = parseRgb(fgHex);
+      const isDarkSurface =
+        modeKey.endsWith(':dark') ||
+        modeKey.startsWith('neon-pink-black:') ||
+        modeKey.startsWith('dark-green:') ||
+        rgbLum(bg) < 0.2;
+      const effectiveFg: [number, number, number] = isDarkSurface
+        ? [rawFg[0] * 0.84 + 255 * 0.16, rawFg[1] * 0.84 + 255 * 0.16, rawFg[2] * 0.84 + 255 * 0.16]
+        : [rawFg[0] * 0.84, rawFg[1] * 0.84, rawFg[2] * 0.84];
+
+      for (const w of washes) {
+        const [r, g, b, a] = isDarkSurface ? w.dark : w.light;
+        expect(a).toBeGreaterThanOrEqual(0.18);
+        expect(a).toBeLessThanOrEqual(0.55);
+        const composited: [number, number, number] = [
+          r * a + bg[0] * (1 - a),
+          g * a + bg[1] * (1 - a),
+          b * a + bg[2] * (1 - a),
+        ];
+        expect(
+          rgbContrast(composited, effectiveFg),
+          `${modeKey} + ${w.id}`,
+        ).toBeGreaterThanOrEqual(4.5);
+        checked++;
+      }
+    }
+    expect(checked).toBe(78 * ids.length);
+  });
+
+  it('déploie une capsule à bordure capillaire 0.5px, 20 pastilles rondes et isole la molette du défilement biblique parent', () => {
+    const barBlock = globalsCss.match(/(?:^|\n)\.verse-bar\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(barBlock).toContain('border-radius: 999px');
+    expect(barBlock).toContain('border: 0.5px solid color-mix(in srgb, var(--tx) 6.5%, transparent)');
+    expect(barBlock).toContain('overscroll-behavior: contain');
+    expect(barBlock).toContain('backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.5)');
+
+    const swBlock = globalsCss.match(/(?:^|\n)\.verse-bar-sw\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(swBlock).toContain('border: 0.5px solid color-mix(in srgb, var(--tx) 6.5%, transparent)');
+    expect(swBlock).toContain('overscroll-behavior: contain');
+
+    const ctaBlock =
+      globalsCss.match(
+        /\.verse-action-btn\.verse-bar-cta\s*\{([^}]*)\}/,
+      )?.[1] ?? '';
+    expect(ctaBlock).toContain('border-radius: 999px');
+
+    const primaryIconBlock =
+      globalsCss.match(
+        /\.verse-action-btn\.is-primary\s+\.verse-action-icon\s*\{([^}]*)\}/,
+      )?.[1] ?? '';
+    expect(primaryIconBlock).toContain('color: currentColor');
+
+    const actionBtnBlock =
+      globalsCss.match(/\.verse-action-btn\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(actionBtnBlock).toContain('width: 40px');
+    expect(actionBtnBlock).toContain('height: 40px');
+    expect(actionBtnBlock).toContain('border-radius: 999px');
+
+    const parentReader = document.createElement('div');
+    const parentWheelSpy = vi.fn();
+    parentReader.addEventListener('wheel', parentWheelSpy);
     const host = document.createElement('div');
-    document.body.appendChild(host);
+    parentReader.appendChild(host);
+    document.body.appendChild(parentReader);
     const root = createRoot(host);
     const onClearSelection = vi.fn();
 
@@ -194,33 +328,74 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
       );
     });
 
-    const headCta = host.querySelector('.verse-bar-head-actions .verse-action-btn.is-primary.verse-bar-cta');
-    const headClose = host.querySelector('.verse-bar-head-actions .verse-action-btn.is-muted.verse-bar-close');
-    const rowButtons = host.querySelectorAll('.verse-bar-row > .verse-action-btn');
+    const toolbar = host.querySelector('.verse-bar[role="toolbar"]');
+    const refEl = host.querySelector('.verse-bar > .verse-bar-reference');
+    const ctaBtn = host.querySelector('.verse-bar > .verse-action-btn.is-primary.verse-bar-cta');
+    const rail = host.querySelector('.verse-bar-rail') as HTMLElement;
+    const railButtons = host.querySelectorAll('.verse-bar-rail > .verse-action-btn');
+    const closeBtn = host.querySelector('.verse-bar > .verse-action-btn.verse-bar-close');
 
-    expect(headCta).not.toBeNull();
-    expect(headCta?.textContent).toContain('Mémoriser');
-    expect(headClose).not.toBeNull();
-    expect(rowButtons).toHaveLength(6);
+    expect(toolbar).not.toBeNull();
+    expect(refEl?.textContent).toContain('40:31');
+    expect(ctaBtn).not.toBeNull();
+    expect(ctaBtn?.textContent).toContain('Mémoriser');
+    expect(railButtons).toHaveLength(8);
+    expect(closeBtn).not.toBeNull();
 
-    // Ouverture de la palette Surligner -> aria-expanded passe à true, puis clic pastille or
-    const highlightBtn = rowButtons[0] as HTMLButtonElement;
+    // Défilement molette vers la gauche en butée (scrollLeft = 0) : intercepté, jamais propagé au lecteur biblique parent
+    rail.scrollLeft = 0;
+    const wheelLeftOnRail = new WheelEvent('wheel', {
+      deltaY: -120,
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      railButtons[0].dispatchEvent(wheelLeftOnRail);
+    });
+    expect(wheelLeftOnRail.defaultPrevented).toBe(true);
+    expect(parentWheelSpy).not.toHaveBeenCalled();
+
+    // Ouverture de la palette flottante au-dessus de la barre : 20 pastilles rondes
+    const highlightBtn = railButtons[0] as HTMLButtonElement;
     expect(highlightBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(host.querySelector('.verse-bar-sw.is-open')).toBeNull();
+
     act(() => {
       highlightBtn.click();
     });
     expect(highlightBtn.getAttribute('aria-expanded')).toBe('true');
-    const goldSwatch = host.querySelector('.hl-swatch[data-hl="gold"]') as HTMLButtonElement;
-    expect(goldSwatch).not.toBeNull();
+    expect(host.querySelector('.verse-bar-sw.is-open')).not.toBeNull();
+
+    const swatches = host.querySelectorAll('.verse-bar-swatches > .hl-swatch');
+    expect(swatches).toHaveLength(34);
+
+    // Molette vers la gauche sur la palette de couleurs : interceptée sans faire défiler la Bible
+    const wheelLeftOnSwatches = new WheelEvent('wheel', {
+      deltaY: -120,
+      bubbles: true,
+      cancelable: true,
+    });
     act(() => {
-      goldSwatch.click();
+      swatches[0].dispatchEvent(wheelLeftOnSwatches);
+    });
+    expect(wheelLeftOnSwatches.defaultPrevented).toBe(true);
+    expect(parentWheelSpy).not.toHaveBeenCalled();
+
+    const tealSwatch = host.querySelector('.hl-swatch[data-hl="teal"]') as HTMLButtonElement;
+    expect(tealSwatch).not.toBeNull();
+    act(() => {
+      tealSwatch.click();
     });
 
-    // La pastille de couleur active s'affiche sur l'outil Surligner et dans l'indicateur d'en-tête
-    expect(host.querySelector('.verse-action-icon[data-hl="gold"] .verse-action-swatch-dot')).not.toBeNull();
-    expect(host.querySelector('.verse-bar-indicator[data-hl="gold"]')).not.toBeNull();
+    // La pastille de couleur active s'affiche en bas à droite de l'outil Surligner et dans l'indicateur de référence
+    expect(
+      host.querySelector(
+        '.verse-action-icon[data-hl="teal"] .verse-action-swatch-dot.is-visible',
+      ),
+    ).not.toBeNull();
+    expect(host.querySelector('.verse-bar-indicator[data-hl="teal"]')).not.toBeNull();
 
-    // La touche Escape referme proprement la barre lorsqu'aucun panneau n'est ouvert
+    // La touche Escape referme proprement la barre lorsqu'aucune palette n'est ouverte
     act(() => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     });
@@ -229,6 +404,6 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
     act(() => {
       root.unmount();
     });
-    host.remove();
+    parentReader.remove();
   });
 });

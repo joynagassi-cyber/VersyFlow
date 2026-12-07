@@ -45,7 +45,7 @@ export function BottomTabs() {
               <span
                 className={`tab-pill ${active(page.path) ? 'is-active' : ''}`}
               >
-                <PageIcon group={page.group} path={page.path} />
+                <PageIcon group={page.group} path={page.path} size={20} />
               </span>
               <span className="tab-label">{t(page.labelKey, page.label)}</span>
             </button>
@@ -57,8 +57,8 @@ export function BottomTabs() {
               aria-label={t('settingsPolish.more', 'Plus')}
               aria-expanded={open}
             >
-              <span className="tab-pill">
-                <DuoIcon icon={MoreHorizontalIcon} size={24} />
+              <span className={`tab-pill ${open ? 'is-active' : ''}`}>
+                <DuoIcon icon={MoreHorizontalIcon} size={20} />
               </span>
               <span className="tab-label">
                 {t('settingsPolish.more', 'Plus')}
@@ -75,14 +75,14 @@ export function BottomTabs() {
           <div className="nav-more-heading">
             <Dialog.Title>{t('settingsPolish.more', 'Plus')}</Dialog.Title>
             <Dialog.Close
-              className="nav-handle"
+              className="nav-more-close"
               aria-label={t('common.close', 'Fermer')}
             >
-              <DuoIcon icon={Cancel01Icon} size={24} />
+              <DuoIcon icon={Cancel01Icon} size={16} />
             </Dialog.Close>
           </div>
           <Dialog.Description
-            className="text-sm text-text-secondary"
+            className="sr-only"
           >
             {t(
               'settingsPolish.moreHint',
@@ -99,7 +99,7 @@ export function BottomTabs() {
                   navigate(page.path);
                 }}
               >
-                <PageIcon group={page.group} path={page.path} />
+                <PageIcon group={page.group} path={page.path} size={16} />
                 <span>{t(page.labelKey, page.label)}</span>
               </button>
             ))}

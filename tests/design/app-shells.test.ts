@@ -73,7 +73,10 @@ describe('scaffolding — un seul shell monté', () => {
   it('présente un vrai en-tête de bureau (actions globales, pas un libellé figé)', () => {
     const header = read('src', 'shells', 'DesktopHeader.tsx');
     expect(header).toMatch(/navigation|\/search/);
-    expect(header).toMatch(/SyncStatusIndicator/);
+    // Une seule commande visible : le profil. Les autres destinations vivent
+    // dans le rail, la recherche garde son raccourci clavier.
+    expect(header).toMatch(/shell\.profile/);
+    expect(header).not.toMatch(/SyncStatusIndicator|BackgroundPanel/);
     expect(header).toMatch(/aria-label=/);
     // Raccourci clavier : une commande globale doit être atteignable sans souris.
     expect(header).toMatch(/metaKey \|\| event\.ctrlKey/);
@@ -130,8 +133,8 @@ describe('scaffolding — pas de duplication métier', () => {
   });
 });
 
-describe('panneau secondaire — monté seulement où il sert', () => {
-  it('déclare une liste unique de routes de lecture', () => {
+describe('panneau secondaire — supprimé de la coquille pour éviter toute surcharge visuelle', () => {
+  it('conserve le registre des routes de lecture sans monter ReadingPanel dans DesktopShell', () => {
     expect(READING_PANEL_ROUTES.length).toBeGreaterThan(0);
     expect(isReadingRoute('/bible/chapter/joh/3')).toBe(true);
     expect(isReadingRoute('/memorization/session')).toBe(true);
@@ -139,16 +142,9 @@ describe('panneau secondaire — monté seulement où il sert', () => {
     expect(isReadingRoute('/family/home')).toBe(false);
   });
 
-  it('n’existe qu’au bureau', () => {
+  it('ne monte plus la barre latérale Confort de lecture dans DesktopShell', () => {
     const desktop = read('src', 'shells', 'DesktopShell.tsx');
-    expect(desktop).toMatch(/isDesktop && isReadingRoute/);
-  });
-
-  it('agit sur de vrais réglages de lecture', () => {
-    const panel = read('src', 'shells', 'ReadingPanel.tsx');
-    expect(panel).toMatch(/useAppearanceStore/);
-    expect(panel).toMatch(/setBibleFontSize/);
-    expect(panel).toMatch(/toggleVerseNumbers/);
+    expect(desktop).not.toContain('ReadingPanel');
   });
 });
 

@@ -123,6 +123,19 @@ export function ManuscriptView({
           {verses.map((verse, i) => {
             const isSelected = selectedSet.has(verse.number);
             const markColor = marks[`${bookId}:${chapter}:${verse.number}`];
+            const prevMarkColor =
+              i > 0
+                ? marks[`${bookId}:${chapter}:${verses[i - 1].number}`]
+                : undefined;
+            const nextMarkColor =
+              i < verses.length - 1
+                ? marks[`${bookId}:${chapter}:${verses[i + 1].number}`]
+                : undefined;
+            const sameAsPrev =
+              markColor != null && prevMarkColor === markColor;
+            const sameAsNext =
+              markColor != null && nextMarkColor === markColor;
+
             return (
               <span
                 key={verse.number}
@@ -132,11 +145,13 @@ export function ManuscriptView({
                     '!bg-primary/10 underline decoration-primary/40 decoration-2 underline-offset-4',
                   isSelected && 'is-selected',
                   markColor != null && 'is-highlighted',
-                  i > 0 && verseLayout === 'flow' && 'ms-1',
+                  i > 0 && verseLayout === 'flow' && !sameAsPrev && 'ms-1',
                 )}
                 // La couleur du lavis est lue par le CSS via cet attribut :
                 // aucune teinte n'est écrite en JavaScript.
                 data-hl={markColor ?? undefined}
+                data-hl-continued={sameAsPrev ? 'true' : undefined}
+                data-hl-continues={sameAsNext ? 'true' : undefined}
                 data-verse={verse.number}
                 data-arrival={
                   arrivalVerse === verse.number ? 'true' : undefined
@@ -156,7 +171,14 @@ export function ManuscriptView({
                 {verse.text ? (
                   <>
                     {showVerseNumbers && (
-                      <>
+                      <span
+                        className={cn(
+                          sameAsPrev &&
+                            verseLayout === 'flow' &&
+                            'verse-highlight-bridge',
+                        )}
+                      >
+                        {sameAsPrev && verseLayout === 'flow' ? ' ' : null}
                         <sup
                           className="verse-flow-number !font-sans !font-normal !text-text-secondary"
                           aria-hidden="true"
@@ -164,15 +186,21 @@ export function ManuscriptView({
                           {verse.number}
                         </sup>
                         {'\u00A0'}
-                      </>
+                      </span>
                     )}
-                    <span className="verse-highlight-text">{verse.text}</span>
+                    <span className="verse-highlight-text">
+                      {verse.text}
+                      {sameAsNext && verseLayout === 'flow' && !showVerseNumbers
+                        ? ' '
+                        : ''}
+                    </span>
                   </>
                 ) : (
                   <em className="text-sm text-text-muted not-italic">
                     {t('bible.emptyVerse', 'Verset vide dans cette traduction')}
                   </em>
-                )}{' '}
+                )}
+                {sameAsNext && verseLayout === 'flow' ? null : ' '}
               </span>
             );
           })}

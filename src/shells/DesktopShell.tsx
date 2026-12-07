@@ -9,8 +9,8 @@ import { RouteContent } from './RouteContent';
  *  - `DesktopHeader` porte les actions **globales** (recherche, sync,
  *    notifications, profil) une fois, en haut ;
  *  - la zone principale garde la mesure de lecture : les écrans portent
- *    `.screen-column` / `.screen-column-narrow`, on ne les étire pas ;
- *  - `ReadingPanel` n'est monté que là où il sert.
+ *    `.screen-column` / `.screen-column-narrow`, on ne les étire pas, sans
+ *    panneau latéral secondaire superflu.
  *
  * Ce que ce fichier ne fait pas : monter un écran. Le `Outlet` est le même que
  * celui de `MobileShell` — donc les mêmes composants, les mêmes hooks, les
@@ -19,29 +19,24 @@ import { RouteContent } from './RouteContent';
 
 import { InsetGroup } from '@/components/ui/InsetGroup';
 import { IonPage } from '@ionic/react';
-import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DesktopRail } from '@/components/navigation/DesktopRail';
 import { DesktopHeader } from '@/shells/DesktopHeader';
-import { ReadingPanel } from '@/shells/ReadingPanel';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { useIsDesktop } from '@/hooks/useIsDesktop';
-import { isReadingRoute } from '@/shells/panel-routes';
 
 export function DesktopShell() {
-  const location = useLocation();
   const { t } = useTranslation();
   const isDesktop = useIsDesktop();
-
-  // Le panneau n'apparaît qu'au bureau ET sur une route de lecture : sous
-  // 1024 px il volerait la largeur du texte (voir `panel-routes.ts`).
-  const hasPanel = isDesktop && isReadingRoute(location.pathname);
 
   return (
     <>
       <SkipLink />
       <DesktopRail />
-      <IonPage className="desktop-shell">
+      <IonPage
+        className="desktop-shell"
+        data-desktop={isDesktop ? 'true' : 'false'}
+      >
         <InsetGroup
           variant="panel"
           id="main-content"
@@ -56,7 +51,6 @@ export function DesktopShell() {
             >
               <RouteContent />
             </main>
-            {hasPanel && <ReadingPanel />}
           </div>
         </InsetGroup>
       </IonPage>

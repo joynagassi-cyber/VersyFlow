@@ -15,14 +15,12 @@ import {
   ChevronRightIcon as ChevronRight,
   SparklesIcon as Sparkles,
   BeakerIcon as Beaker,
-  LayoutGridIcon as LayoutGrid,
   Layers01Icon as Layers,
   StarIcon as Star,
   BookTextIcon as BookText,
   SlidersHorizontalIcon as SlidersHorizontal,
   ListChecksIcon as ListChecks,
 } from '@/components/ui/solar-icons';
-import { cn } from '@/lib/utils';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import {
@@ -82,24 +80,12 @@ export default function SettingsScreen() {
   // Settings reorganized into clearly divided vertical sections. Each group
   // is a distinct user concern: Bible, App, Appearance, Learning, Sync,
   // New features, and Bottom-nav page toggles.
-  const groups: { title: string; icon: IconSvgElement; items: Row[] }[] = [
-    {
-      title: t('settings.bibleSection', 'Bible'),
-      icon: BookText,
-      items: [
-        {
-          label: t('settings.bibleTranslation', 'Traduction biblique'),
-          icon: BookText,
-          to: '/settings/available-translations',
-        },
-      ],
-    },
+  const groups: { title: string; items: Row[] }[] = [
     {
       title: t(
         'settings.activitiesSection',
         'Activités & Données personnelles',
       ),
-      icon: ListChecks,
       items: [
         {
           label: t('settings.dataRow', 'Mes activités, tags & highlights'),
@@ -110,7 +96,6 @@ export default function SettingsScreen() {
     },
     {
       title: t('settings.appSection', 'Application'),
-      icon: LayoutGrid,
       items: [
         {
           label: t('settings.uiLanguage', 'Langue de l’interface'),
@@ -131,7 +116,6 @@ export default function SettingsScreen() {
     },
     {
       title: t('settings.appearanceSection', 'Apparence & Lecture'),
-      icon: Palette,
       items: [
         {
           label: t('settings.theme', 'Thème, couleurs & Lecture'),
@@ -147,7 +131,6 @@ export default function SettingsScreen() {
     },
     {
       title: t('settings.learningSection', 'Apprentissage sémantique'),
-      icon: Star,
       items: [
         {
           label: t('settings.semanticTree', 'Arbre sémantique & modes'),
@@ -158,7 +141,6 @@ export default function SettingsScreen() {
     },
     {
       title: t('settings.navigationSection', 'Navigation & Pages'),
-      icon: LayoutGrid,
       // La page de réglages de navigation n'est pas recopiée ici : elle contient
       // déjà les deux listes complètes (onglets + menu), et y renvoyer évite deux
       // formulaires pour un même réglage.
@@ -172,7 +154,6 @@ export default function SettingsScreen() {
     },
     {
       title: t('settings.aboutSection', 'À propos'),
-      icon: Sparkles,
       items: [
         {
           label: t('settings.about', 'À propos de VersyFlow'),
@@ -183,7 +164,6 @@ export default function SettingsScreen() {
     },
     {
       title: t('settings.dataSection', 'Données & Synchronisation'),
-      icon: Cloud,
       items: [
         {
           label: t('settings.backup', 'Sauvegarde & export'),
@@ -199,7 +179,6 @@ export default function SettingsScreen() {
     },
     {
       title: t('settings.newFeaturesSection', 'Nouveautés'),
-      icon: Sparkles,
       items: [
         {
           label: t('settings.versions', 'Versions de la Bible'),
@@ -213,7 +192,6 @@ export default function SettingsScreen() {
       ? [
           {
             title: t('settings.devSection', 'Test & Développement'),
-            icon: Beaker,
             items: [
               {
                 label: t(
@@ -255,60 +233,61 @@ export default function SettingsScreen() {
           />
         </button>
 
-        {/* Active translation pill (abbreviation + full name, subtitle). */}
-        <div className="g2 flex items-center gap-3 p-4">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-tint text-primary">
-            <DuoIcon icon={BookText} size={20} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-text-primary">
-              {translationInfo.abbreviation}
-              {translationInfo.abbreviation !== translationInfo.name && (
-                <span className="ms-2 font-medium text-text-muted">
-                  · {translationInfo.name}
-                </span>
-              )}
-            </p>
-            <p className="text-xs text-text-muted">
-              {translationInfo.language ? (
-                <>
-                  {translationInfo.abbreviation} — {translationInfo.language}
-                </>
-              ) : (
-                translationInfo.abbreviation
-              )}
-            </p>
-            {/* Compact version-type switch — writes bibleVersionType, which
-                filters the onboarding translation picker. */}
-            <div className="mt-2 flex items-center gap-1.5">
-              <span className="text-3xs font-semibold uppercase tracking-wide text-text-muted">
-                {t('settings.versionTypeBadge', 'Type de version')}
+        {/* Carte Bible — une seule surface large : traduction active,
+            type de version et accès au catalogue. Aucun doublon avec une
+            section « Bible » plus bas. */}
+        <section className="g2 settings-bible-card">
+          <button
+            type="button"
+            onClick={() => navigate('/settings/available-translations')}
+            className="settings-bible-head"
+            aria-label={t('settings.bibleTranslation', 'Traduction biblique')}
+          >
+            <span className="settings-bible-mark" aria-hidden="true">
+              <DuoIcon icon={BookText} size={24} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="settings-bible-kicker">
+                {t('settings.bibleSection', 'Bible')}
               </span>
-              <div className="flex gap-1">
-                {VERSION_TYPES.map((v) => (
-                  <button
-                    key={v.id}
-                    onClick={() => setBibleVersionType(v.id)}
-                    className={cn(
-                      'rounded-full px-2 py-0.5 text-2xs font-semibold transition',
-                      bibleVersionType === v.id
-                        ? 'bg-primary text-on-primary'
-                        : 'bg-surface-tint text-text-secondary',
-                    )}
-                  >
-                    {t(v.i18nKey, v.label)}
-                  </button>
-                ))}
-              </div>
+              <span className="settings-bible-name">
+                {translationInfo.abbreviation}
+                {translationInfo.abbreviation !== translationInfo.name && (
+                  <span className="settings-bible-alias">
+                    {' '}· {translationInfo.name}
+                  </span>
+                )}
+              </span>
+              <span className="settings-bible-meta">
+                {translationInfo.language ?? translationInfo.name}
+              </span>
+            </span>
+            <span className="settings-bible-open" aria-hidden="true">
+              <DuoIcon icon={ChevronRight} size={20} className="directional" />
+            </span>
+          </button>
+          <div className="settings-bible-types">
+            <span className="settings-bible-types-label">
+              {t('settings.versionTypeBadge', 'Type de version')}
+            </span>
+            <div
+              className="settings-bible-segment"
+              role="group"
+              aria-label={t('settings.versionTypeBadge', 'Type de version')}
+            >
+              {VERSION_TYPES.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  aria-pressed={bibleVersionType === v.id}
+                  onClick={() => setBibleVersionType(v.id)}
+                >
+                  {t(v.i18nKey, v.label)}
+                </button>
+              ))}
             </div>
           </div>
-          <DuoIcon
-            icon={ChevronRight}
-            size={20}
-            className="directional cursor-pointer text-text-muted"
-            onClick={() => navigate('/settings/available-translations')}
-          />
-        </div>
+        </section>
 
         {/* Divided vertical sections */}
         {groups
@@ -319,10 +298,7 @@ export default function SettingsScreen() {
           )
           .map((group, gi) => (
             <div key={gi}>
-              <p className="mb-2 flex items-center gap-2 px-1 section-label">
-                <DuoIcon icon={group.icon} size={16} className="text-primary" />
-                {group.title}
-              </p>
+              <p className="mb-2 px-1 section-label">{group.title}</p>
               <div className="g2 overflow-hidden">
                 {group.items.map((item, i) => (
                   <button

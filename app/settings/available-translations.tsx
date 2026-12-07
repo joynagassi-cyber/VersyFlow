@@ -492,7 +492,7 @@ export default function AvailableTranslationsScreen() {
           </h1>
           <p className="text-xs text-text-muted">
             {t('settings.langCount', { count: languageGroups.length })} ·{' '}
-            {localCount} {t('settings.localCount', { count: localCount })}
+            {t('settings.localCount', { count: localCount })}
           </p>
         </div>
       </div>

@@ -20,6 +20,7 @@ import {
 import { EmptyState } from '@/components/ui/EmptyState';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
+import { Tilt3DCard } from '@/components/ui/shader-card';
 import { cn } from '@/lib/utils';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
@@ -445,7 +446,7 @@ export default function ReviewSessionScreen() {
       </div>
 
       {/* Card */}
-      <div className="g2 p-6">
+      <Tilt3DCard tiltStrength={7} parallax={1} className="p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-tint px-3 py-1.5 text-xs font-semibold text-primary">
             <DuoIcon icon={Bookmark} size={16} />
@@ -495,7 +496,7 @@ export default function ReviewSessionScreen() {
             </span>
           </div>
         )}
-      </div>
+      </Tilt3DCard>
 
       {/* Rating */}
       {revealed && !showRating && (
@@ -551,10 +552,15 @@ export default function ReviewSessionScreen() {
           </div>
           <div className="flex items-center justify-between border-b border-divider pb-3">
             <span className="text-sm text-text-tertiary">
-              {t('session.nextReview', 'Prochain rappel')}
+              {t('practice.nextReviewLabel', 'Prochain rappel')}
             </span>
             <span className="text-sm font-semibold text-text-primary">
-              {t('practice.reviewInDays', { count: feedback.scheduledDays, days: feedback.scheduledDays })}
+              {feedback.scheduledDays === 1
+                ? t('workspace.dueTomorrow', 'Demain')
+                : t('practice.reviewInDays', {
+                    count: feedback.scheduledDays,
+                    days: feedback.scheduledDays,
+                  })}
             </span>
           </div>
           <Button className="mt-4 w-full" onClick={goNext}>
