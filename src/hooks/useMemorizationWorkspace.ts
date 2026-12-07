@@ -38,6 +38,7 @@ import {
   resolveBookIdFromText,
 } from '@/services/memorization-session-service';
 import { bibleBookName } from '@/lib/bible-book-name';
+import { activityFamily } from '@/domains/memorization/attempt-contract';
 import {
   parsePracticeSelection,
   type PracticeVerse,
@@ -63,6 +64,10 @@ export interface WorkspaceRateContext {
   maskRatio?: number;
   wordObservations?: WordAttemptObservation[];
   durationMs?: number;
+  startedAt?: number;
+  objectiveScore?: number;
+  referenceCorrect?: boolean;
+  priorFeedbackViews?: number;
 }
 
 interface Entry extends PracticeVerse {
@@ -99,8 +104,10 @@ type WorkspaceLogEntry = Omit<ReviewLogEntry, 'id'> & { id?: string };
 interface PendingWorkspaceRating {
   attemptId: string;
   commitToken: string;
+  sessionId: string | null;
   rating: FsrsRating;
   answeredAt: number;
+  completedAt: number;
   context?: WorkspaceRateContext;
   hasComputed: boolean;
   computedBase: MemorizationRecord | null;
@@ -174,6 +181,7 @@ export function useMemorizationWorkspace(
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(0);
   const pending = useRef(new Map<number, PendingWorkspaceRating>());
+  const sessionId = useRef<string | null>(null);
   const saving = useRef(false);
   const generation = useRef(0);
   const selectionKey =
@@ -186,6 +194,7 @@ export function useMemorizationWorkspace(
     let cancelled = false;
     generation.current++;
     pending.current.clear();
+    sessionId.current = crypto.randomUUID();
     setStatus('loading');
     setStatusMessage(null);
     setEntries([]);
@@ -331,8 +340,10 @@ export function useMemorizationWorkspace(
           pendingState = {
             attemptId: crypto.randomUUID(),
             commitToken: crypto.randomUUID(),
+            sessionId: sessionId.current,
             rating,
             answeredAt: Date.now(),
+            completedAt: Date.now(),
             context,
             hasComputed: false,
             computedBase: null,
@@ -503,6 +514,42 @@ export function useMemorizationWorkspace(
             stabilityAfter: nextFsrsState?.stability ?? 0,
             difficultyBefore: priorState?.difficulty ?? 0,
             difficultyAfter: nextFsrsState?.difficulty ?? 0,
+            attemptEvidence: {
+              version: 1,
+              activity: activeContext?.modality ?? null,
+              family: activityFamily(activeContext?.modality),
+              translationId: coords.translationId,
+              profileId,
+              sessionId: state.sessionId,
+              startedAt: activeContext?.startedAt ?? null,
+              completedAt: state.completedAt,
+              hintsUsed: null,
+              answerReveal: activeContext?.modality === 'flashcard' ? 'manual' : null,
+              priorFeedbackViews: activeContext?.priorFeedbackViews ?? null,
+              maskRatio: activeContext?.modality === 'cloze' ? (activeContext.maskRatio ?? null) : null,
+              objective: {
+                score: activeContext?.objectiveScore ?? null,
+                scoreKind: activeContext?.objectiveScore == null
+                  ? null
+                  : activeContext.modality === 'write'
+                    ? 'written-lcs'
+                    : activeContext.modality === 'cloze'
+                      ? 'cloze-accuracy'
+                      : activeContext.modality === 'reference-recall'
+                        ? 'reference-lcs'
+                        : null,
+                // reference-recall shows the citation as the cue; there is no
+                // separate reference to grade — null, never "false".
+                referenceCorrect:
+                  activeContext?.modality === 'reference-recall'
+                    ? null
+                    : activeContext?.referenceCorrect ?? null,
+              },
+              subjectiveRating: activeContext?.modality && activeContext.modality !== 'discover'
+                ? state.rating
+                : null,
+              fsrsRating: state.rating,
+            },
             wordPerformance: (mergedWords ?? []).map((w) => {
               const total =
                 (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
@@ -659,7 +706,7 @@ export function useMemorizationWorkspace(
 
                   if (!step.skipWrite) {
                     await service.saveMemorizedRecord(
-                      step.nextRecord as MemorizationRecord,
+                      step.nextRecord,
                       profileId,
                     );
                   }

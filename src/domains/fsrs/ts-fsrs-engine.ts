@@ -39,11 +39,11 @@ export function resolveFsrsClock(now?: Date | number): Date {
 }
 
 export function sanitizeRating(rating: Rating | number): Grade {
-  if (!Number.isFinite(rating)) return 3 as Grade;
+  if (!Number.isFinite(rating)) return 3;
   const rounded = Math.round(rating);
-  if (rounded <= 1) return 1 as Grade;
-  if (rounded >= 4) return 4 as Grade;
-  return rounded as Grade;
+  if (rounded <= 1) return 1;
+  if (rounded >= 4) return 4;
+  return rounded;
 }
 
 export interface SanitizedFsrsState extends FsrsState {
@@ -224,7 +224,7 @@ export class TsFsrsEngine implements IFsrsEngine {
       elapsedDays: card.elapsed_days,
       repetitions: card.reps,
       requestedRetention,
-      cardState: (card.state as FsrsCardPhase) ?? 0,
+      cardState: (card.state) ?? 0,
       lapses: card.lapses,
       learningSteps: card.learning_steps,
       lastReviewedAt: card.last_review instanceof Date ? card.last_review.getTime() : reviewedAtMs,
