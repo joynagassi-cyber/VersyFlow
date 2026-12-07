@@ -26,6 +26,25 @@ export function getMemorizationModeCopy(lang?: string | null) {
           ? "1 occurrence d'un mot répété a glissé — elle sera ciblée en priorité au prochain masquage."
           : `${count} occurrences de mots répétés ont glissé — elles seront ciblées en priorité.`,
       writeSaved: 'Restitution et mémoire espacée mises à jour.',
+      referenceRecallTitle: 'Rappel par référence',
+      referenceRecallTab: 'Référence',
+      referenceRecallPrompt:
+        'La référence est affichée : restituez le verset de mémoire.',
+      referenceRecallSubtitle: 'Sans regarder le texte, écrivez ce que vous retrouvez.',
+      referenceRecallSaved: 'Rappel par référence enregistré dans votre suivi espacé.',
+      referenceRecallScoreWords:
+        'Texte (100 %) — chaque mot est comparé dans l’ordre, accents, casse et ponctuation tolérés.',
+      referenceRecallScoreFsrs:
+        'Planification FSRS — votre score suggère l’intervalle, vous gardez le choix final.',
+      heatWordsTitle: 'Mots à risque',
+      heatWordsSource:
+        'Signal tiré de vos essais sur ce passage : ni note, ni jugement.',
+      heatWordsEmpty: 'Tous les mots signalés sont marqués comme maîtrisés.',
+      heatWordsAck: 'Maîtrisé',
+      heatWordsRestore: 'Rétablir',
+      heatWordsNothingSaved: 'Impossible d’enregistrer pour l’instant — réessayez.',
+      heatWordsHiddenCount: (count: number) =>
+        count === 1 ? '1 mot masqué de la liste' : `${count} mots masqués de la liste`,
       standaloneSaved: 'Révision enregistrée dans votre courbe de mémoire.',
       gentleQueueBadge: 'Accompagnement bienveillant',
       fullQueueSecondary: (total: number) => `Ou parcourir toute la file (${total})`,
@@ -83,6 +102,23 @@ export function getMemorizationModeCopy(lang?: string | null) {
         ? '1 occurrence of a repeated word slipped — it will be prioritized next time.'
         : `${count} repeated-word occurrences slipped — they will be prioritized next time.`,
     writeSaved: 'Written recall and spaced schedule updated.',
+    referenceRecallTitle: 'Recall by reference',
+    referenceRecallTab: 'Reference',
+    referenceRecallPrompt: 'The reference is shown: recall the verse from memory.',
+    referenceRecallSubtitle: 'Without looking at the text, type what you remember.',
+    referenceRecallSaved: 'Reference recall saved to your spaced schedule.',
+    referenceRecallScoreWords:
+      'Text (100%) — every word is compared in order, ignoring accents, case and punctuation.',
+    referenceRecallScoreFsrs:
+      'FSRS scheduling — your score suggests the interval; the final choice stays yours.',
+    heatWordsTitle: 'Words at risk',
+    heatWordsSource: 'Signal from your own attempts on this passage: no grade, no judgement.',
+    heatWordsEmpty: 'Every flagged word is marked as mastered.',
+    heatWordsAck: 'Mastered',
+    heatWordsRestore: 'Restore',
+    heatWordsNothingSaved: 'Could not save right now — please try again.',
+    heatWordsHiddenCount: (count: number) =>
+      count === 1 ? '1 word hidden from the list' : `${count} words hidden from the list`,
     standaloneSaved: 'Review saved to your memory curve.',
     gentleQueueBadge: 'Gentle accompaniment',
     fullQueueSecondary: (total: number) => `Or review the full queue (${total})`,

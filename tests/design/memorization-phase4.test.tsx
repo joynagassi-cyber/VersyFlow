@@ -45,7 +45,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
     }
   });
 
-  it('§4.1 ModeSwitcher affiche 4 onglets égaux, raccourcis 1–4 et indicateur glissant unique', () => {
+  it('§4.1 ModeSwitcher affiche 5 onglets égaux, raccourcis 1–5 et indicateur glissant unique', () => {
     const onChange = vi.fn();
     const { container } = render(
       <ModeSwitcher active="cards" onChange={onChange} />,
@@ -54,7 +54,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
     expect(tabs.style.getPropertyValue('--m')).toBe('2');
     expect(container.querySelectorAll('.mem4-tab-bar')).toHaveLength(1);
     const buttons = container.querySelectorAll('.mem4-tabs button');
-    expect(buttons).toHaveLength(4);
+    expect(buttons).toHaveLength(5);
     expect(buttons[2]).toHaveAttribute('aria-pressed', 'true');
   });
 
