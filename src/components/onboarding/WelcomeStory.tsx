@@ -307,16 +307,20 @@ function StoryDevice({
 }) {
   const { t } = useTranslation();
   const workspace = stage >= 1;
+  // Fenêtre courte : deux versets de moins pour que le passage reste entier.
+  const [shortViewport, setShortViewport] = useState(false);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia('(max-height: 720px)');
+    const sync = () => setShortViewport(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
 
   if (variant === 'desktop') {
     return (
       <div className="wf-desktop" aria-hidden="true">
-        <div className="wf-desktop-chrome">
-          <i />
-          <i />
-          <i />
-          <span>{t('welcomeStory.demo.domain', 'versyflow.app')}</span>
-        </div>
         <div className="wf-desktop-body">
           <aside className="wf-rail">
             <div className="wf-rail-brand">
@@ -363,7 +367,7 @@ function StoryDevice({
               </span>
             </header>
             <div className="wf-desktop-view">
-              {workspace ? <WorkspacePane stage={stage} /> : <BiblePane full />}
+              {workspace ? <WorkspacePane stage={stage} /> : <BiblePane full={!shortViewport} />}
             </div>
           </div>
         </div>
