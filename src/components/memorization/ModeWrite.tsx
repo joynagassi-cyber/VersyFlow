@@ -1,24 +1,18 @@
 /**
- * ModeWrite — write-the-verse-from-memory drill (D).
- *
- * Connecté de bout en bout au moteur FSRS-5 et à l'analyse d'occurrences LCS :
- *  - Diff mot à mot déterministe (`compareWrittenRecall`) + évaluation par
- *    occurrence exacte (`evaluateWordOccurrences`) quand un même mot revient
- *    plusieurs fois dans le verset.
- *  - Vérification séparée de la référence de mémoire (`referenceCheck`).
- *  - Recommandation FSRS réaliste + aperçu des intervalles réels sur les 4 boutons
- *    + sauvegarde de `wordPerformance` pour guider les prochains masquages.
+ * ModeWrite — Phase 4 rappel par écriture (§4.5), connecté au moteur d'alignement LCS
+ * (`compareWrittenRecall` + `evaluateWordOccurrences`), à la vérification explicite
+ * de la référence biblique et à FSRS-5.
  */
 
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
+  BookOpen01Icon as BookOpen,
+  Cancel01Icon as CancelIcon,
   CheckIcon as Check,
-  PenLineIcon as PenLine,
-  RefreshIcon as Refresh,
+  RotateCcwIcon as RotateCcw,
 } from '@/components/ui/solar-icons';
-import { cn } from '@/lib/utils';
 import { getComparisonEngine } from '@/services/recall-comparison-service';
 import type {
   WordOccurrenceDiagnostic,
@@ -30,10 +24,12 @@ import {
   buildRatingPreviews,
   evaluateLearningAttempt,
 } from '@/domains/fsrs';
-import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
+import {
+  parseWorkspaceReference,
+  type WorkspaceRateContext,
+} from '@/hooks/useMemorizationWorkspace';
 import type { WordAttemptObservation } from '@/services/local-memorization-service';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
-import { RatingBar } from '@/components/ui/RatingBar';
 import { hapticSuccess, hapticTap } from '@/lib/haptics';
 
 export interface ModeWriteProps {
@@ -44,14 +40,54 @@ export interface ModeWriteProps {
   onRecommendNext?: (score: number) => void;
 }
 
-type RatingKeyDef = { value: FsrsRating; labelKey: string; label: string; className: string };
+type RatingKeyDef = {
+  value: FsrsRating;
+  labelKey: string;
+  label: string;
+};
 
 const RATING_KEYS: RatingKeyDef[] = [
-  { value: FsrsRating.AGAIN, labelKey: 'session.ratingAgain', label: 'À revoir', className: 'bg-error-light text-error' },
-  { value: FsrsRating.HARD, labelKey: 'session.ratingHard', label: 'Difficile', className: 'bg-warning-light text-warning' },
-  { value: FsrsRating.GOOD, labelKey: 'session.ratingGood', label: 'Bon', className: 'bg-primary text-on-primary' },
-  { value: FsrsRating.EASY, labelKey: 'session.ratingEasy', label: 'Facile', className: 'bg-success-light text-success' },
+  { value: FsrsRating.AGAIN, labelKey: 'session.ratingAgain', label: 'À revoir' },
+  { value: FsrsRating.HARD, labelKey: 'session.ratingHard', label: 'Difficile' },
+  { value: FsrsRating.GOOD, labelKey: 'session.ratingGood', label: 'Bon' },
+  { value: FsrsRating.EASY, labelKey: 'session.ratingEasy', label: 'Facile' },
 ];
+
+function stripDiacritics(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function foldReference(value: string): string {
+  return stripDiacritics(value)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function normalizeVerseSeparator(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/(\d+)\s*(?:[:.,vV])\s*(\d[\d.,-]*)$/, '$1:$2')
+    .replace(/(\p{L})\s+(\d+)\s+(\d+)$/u, '$1 $2:$3');
+}
+
+function matchesCanonicalReference(given: string, expected: string): boolean {
+  const normalizedGiven = normalizeVerseSeparator(given);
+  const normalizedExpected = normalizeVerseSeparator(expected);
+  if (!/:\d/.test(normalizedGiven) && /:\d/.test(normalizedExpected)) {
+    return false;
+  }
+  const parsedGiven = parseWorkspaceReference(normalizedGiven);
+  const parsedExpected = parseWorkspaceReference(normalizedExpected);
+  if (!parsedGiven || !parsedExpected) return false;
+  const givenVerses = (parsedGiven.verseNumbers ?? [parsedGiven.verse]).join(',');
+  const expectedVerses = (parsedExpected.verseNumbers ?? [parsedExpected.verse]).join(',');
+  return (
+    parsedGiven.bookId === parsedExpected.bookId &&
+    parsedGiven.chapter === parsedExpected.chapter &&
+    givenVerses === expectedVerses
+  );
+}
 
 export function ModeWrite({
   text,
@@ -71,33 +107,58 @@ export function ModeWrite({
     useState<WordOccurrenceDiagnostic | null>(null);
   const [givenReference, setGivenReference] = useState('');
   const [referenceCheck, setReferenceCheck] = useState<boolean | null>(null);
-  const [priorFeedbackViews, setPriorFeedbackViews] = useState(0);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState(false);
-  const [validatedPeak, setValidatedPeak] = useState(false);
+
+  const typedWordCount = useMemo(() => {
+    const trimmed = written.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }, [written]);
 
   const handleVerify = () => {
     if (!written.trim()) return;
     const engine = getComparisonEngine();
-    const result = engine.compareWrittenRecall(written, text);
-    const occ = engine.evaluateWordOccurrences(text, written);
+    const exactResult = engine.compareWrittenRecall(written, text);
+    const foldedResult = engine.compareWrittenRecall(
+      stripDiacritics(written),
+      stripDiacritics(text),
+    );
+    const result =
+      foldedResult.matchScore >= exactResult.matchScore
+        ? foldedResult
+        : exactResult;
+    const surfaceTokens = text.trim().split(/\s+/).filter(Boolean);
+    const rawOcc = engine.evaluateWordOccurrences(
+      stripDiacritics(text),
+      stripDiacritics(written),
+    );
+    const occ: WordOccurrenceDiagnostic = {
+      ...rawOcc,
+      outcomes: rawOcc.outcomes.map((o) => ({
+        ...o,
+        surfaceWord: surfaceTokens[o.wordIndex] ?? o.surfaceWord,
+      })),
+    };
     setVerified(result);
     setOccurrenceDiag(occ);
     setSaved(false);
     setSaveError(false);
-    setReferenceCheck(
+    const exactRef = engine.normalize(givenReference) === engine.normalize(referenceLabel);
+    const refOk =
       givenReference.trim().length > 0 &&
-        engine.normalize(givenReference) === engine.normalize(referenceLabel),
-    );
-    onRecommendNext?.(result.matchScore);
+      (exactRef ||
+        foldReference(givenReference) === foldReference(referenceLabel) ||
+        matchesCanonicalReference(givenReference, referenceLabel));
+    setReferenceCheck(refOk);
+    onRecommendNext?.(refOk ? result.matchScore : result.matchScore * 0.85);
   };
 
   const handleRetry = () => {
-    setPriorFeedbackViews((count) => count + 1);
     setVerified(null);
     setOccurrenceDiag(null);
     setReferenceCheck(null);
+    setWritten('');
     setGivenReference('');
     setSaved(false);
     setSaveError(false);
@@ -111,11 +172,17 @@ export function ModeWrite({
           modality: 'write',
           accuracy: verified?.matchScore ?? 0,
           referenceExact: Boolean(referenceCheck),
-          repeatedOccurrenceMisses: occurrenceDiag?.repeatedOccurrenceMisses ?? 0,
+          repeatedOccurrenceMisses:
+            occurrenceDiag?.repeatedOccurrenceMisses ?? 0,
         },
         lang,
       ),
-    [verified?.matchScore, referenceCheck, occurrenceDiag?.repeatedOccurrenceMisses, lang],
+    [
+      verified?.matchScore,
+      referenceCheck,
+      occurrenceDiag?.repeatedOccurrenceMisses,
+      lang,
+    ],
   );
 
   const previews = useMemo(
@@ -133,12 +200,13 @@ export function ModeWrite({
         ...option,
         label: t(option.labelKey, option.label),
         hint: previews[option.value].intervalText,
-        recommended: verified != null && pedagogy.recommendedRating === option.value,
+        recommended:
+          verified != null && pedagogy.recommendedRating === option.value,
       })),
     [t, previews, verified, pedagogy.recommendedRating],
   );
 
-  const handleRate = async (value: number | string) => {
+  const handleRate = async (value: FsrsRating) => {
     if (saving || saved) return;
     setSaving(true);
     setSaveError(false);
@@ -149,19 +217,14 @@ export function ModeWrite({
         recalled: o.matched,
       }));
     try {
-      await onRate(value as FsrsRating, {
+      await onRate(value, {
         modality: 'write',
         wordObservations,
-        startedAt: startedAtRef.current,
-        objectiveScore: verified?.matchScore,
-        priorFeedbackViews,
-        referenceCorrect: givenReference.trim() ? (referenceCheck ?? undefined) : undefined,
         durationMs: Math.max(1500, Date.now() - startedAtRef.current),
       });
       setSaved(true);
       if (Number(value) >= Number(FsrsRating.GOOD)) {
         hapticSuccess();
-        setValidatedPeak(true);
       } else {
         hapticTap();
       }
@@ -172,50 +235,159 @@ export function ModeWrite({
     }
   };
 
-  const originalWords = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
+  const expectedWordCount = useMemo(
+    () => occurrenceDiag?.outcomes.length ?? verified?.wordCount ?? 0,
+    [occurrenceDiag?.outcomes.length, verified?.wordCount],
+  );
+  const matchedWordCount = useMemo(
+    () =>
+      occurrenceDiag
+        ? occurrenceDiag.outcomes.filter((o) => o.matched).length
+        : Math.round((verified?.matchScore ?? 0) * expectedWordCount),
+    [occurrenceDiag, verified?.matchScore, expectedWordCount],
+  );
+
+  const wordPercent = verified != null ? Math.round(verified.matchScore * 100) : 0;
+  const globalPercent =
+    verified != null
+      ? Math.round(verified.matchScore * 85 + (referenceCheck ? 15 : 0))
+      : 0;
+
+  const typedWordsHeader =
+    typedWordCount === 1
+      ? t('workspace.wordsTypedOne', '{{count}} mot', { count: 1 })
+      : t('workspace.wordsTypedMany', '{{count}} mots', {
+          count: typedWordCount,
+        });
+
+  const trimmedRef = givenReference.trim();
 
   return (
-    <div
-      data-validated-peak={validatedPeak ? 'true' : undefined}
-      className={cn(
-        'space-y-3 rounded-2xl py-4 transition-shadow duration-[var(--dur-standard,331ms)]',
-        validatedPeak && 'px-4 ring-1 ring-primary/50',
-      )}
-    >
-      {/* Aucune référence affichée ici : elle se retrouve de mémoire dans la
-          case du bas, sinon la question contient sa réponse. */}
-
-      {/* The write area */}
-      <div className="mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none before:!hidden after:!hidden">
-        <div className="mb-3 flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-tint text-primary">
-            <DuoIcon icon={PenLine} size={16} />
+    <div>
+      {/* Aucune référence affichée avant vérification : elle se retrouve de mémoire */}
+      <div className="mem4-card">
+        <div className="mem4-meta">
+          <span>{t('workspace.writingRecall', 'Rappel par écriture')}</span>
+          <span className="tabular-nums">
+            {verified != null
+              ? referenceCheck
+                ? t('workspace.referenceRight', 'Référence exacte')
+                : t('workspace.referenceWrong', 'Référence à revoir')
+              : typedWordsHeader}
           </span>
-          <div>
-            <p className="text-sm font-extrabold text-text-primary">
-              {t('workspace.writingRecall', 'Rappel par écriture')}
-            </p>
-            <p className="text-xs text-text-muted">
-              {t('workspace.writeFromMemory', 'Écrivez le verset de mémoire')}
-            </p>
-          </div>
         </div>
-        <label htmlFor="mem-write-text" className="mb-2 block text-sm text-text-secondary">{t('workspace.writePlaceholder')}</label>
-        <textarea
-          id="mem-write-text"
-          value={written}
-          onChange={(e) => setWritten(e.target.value)}
-          rows={4}
-          placeholder={t('workspace.writePlaceholder', 'Écrivez le verset...')}
-          className={cn(
-            'min-h-[120px] w-full resize-y rounded-2xl p-4 text-base outline-none transition',
-            verified && verified.matchScore < 0.7 && 'border-2 border-error/40 bg-error/5',
-            verified && verified.matchScore >= 0.7 && 'border-2 border-success/40 bg-success/5',
-            !verified && 'bg-surface-tint focus:ring-2 focus:ring-primary',
-          )}
-        />
-        <label className="mem-reference-box" htmlFor="mem-write-reference">
-          <span className="mem-label">
+
+        {verified == null ? (
+          <>
+            <label htmlFor="mem-write-text" className="sr-only">
+              {t('workspace.writePlaceholder', 'Écrivez le verset de mémoire…')}
+            </label>
+            <textarea
+              id="mem-write-text"
+              value={written}
+              onChange={(e) => setWritten(e.target.value)}
+              placeholder={t(
+                'workspace.writePlaceholder',
+                'Écrivez le verset de mémoire…',
+              )}
+              spellCheck={false}
+              className="mem4-ta"
+            />
+          </>
+        ) : (
+          <div>
+            <p className="mem4-score">
+              {globalPercent} %
+              <small>
+                {t('workspace.wordsScoreSub', '{{correct}} / {{total}} mots', {
+                  correct: matchedWordCount,
+                  total: expectedWordCount,
+                })}
+                {' · '}
+                {referenceCheck
+                  ? t('workspace.referenceScoreOk', 'référence exacte')
+                  : t(
+                      'workspace.referenceScoreMiss',
+                      'texte {{pct}} % · référence à corriger',
+                      { pct: wordPercent },
+                    )}
+              </small>
+            </p>
+            <p className="mem4-ver !mb-0 !mt-2.5">
+              {occurrenceDiag
+                ? occurrenceDiag.outcomes.map((outcome) =>
+                    outcome.matched ? (
+                      <span key={outcome.wordIndex}>
+                        <span className="mem4-ok">{outcome.surfaceWord}</span>{' '}
+                      </span>
+                    ) : (
+                      <span key={outcome.wordIndex}>
+                        <span className="mem4-ko">
+                          <b>{outcome.surfaceWord}</b>
+                        </span>{' '}
+                      </span>
+                    ),
+                  )
+                : verified.wordDiffs
+                    .filter((d) => d.type !== 'extra')
+                    .map((d, i) =>
+                      d.type === 'correct' ? (
+                        <span key={i}>
+                          <span className="mem4-ok">{d.word}</span>{' '}
+                        </span>
+                      ) : (
+                        <span key={i}>
+                          <span className="mem4-ko">
+                            <b>{d.word}</b>
+                          </span>{' '}
+                        </span>
+                      ),
+                    )}
+            </p>
+
+            {/* Verdict explicite de vérification de la référence biblique */}
+            <div
+              className={`mem4-ref-verdict ${referenceCheck ? 'is-exact' : 'is-miss'}`}
+              data-reference-exact={referenceCheck ? 'true' : 'false'}
+            >
+              <span className="mem4-ref-verdict-icon" aria-hidden="true">
+                <DuoIcon icon={referenceCheck ? Check : CancelIcon} size={16} />
+              </span>
+              <div className="mem4-ref-verdict-body">
+                <span className="mem4-ref-verdict-title">
+                  {referenceCheck
+                    ? t('workspace.referenceVerifiedExact', 'Référence vérifiée')
+                    : trimmedRef.length === 0
+                      ? t('workspace.referenceMissing', 'Référence non renseignée')
+                      : t('workspace.referenceMismatch', 'Référence incorrecte')}
+                </span>
+                <span className="mem4-ref-verdict-detail">
+                  {referenceCheck ? (
+                    <strong>{referenceLabel}</strong>
+                  ) : trimmedRef.length === 0 ? (
+                    <>
+                      {t('workspace.referenceExpectedPrefix', 'Attendu')} :{' '}
+                      <strong>{referenceLabel}</strong>
+                    </>
+                  ) : (
+                    <>
+                      <s>{trimmedRef}</s>
+                      {' → '}
+                      <strong>{referenceLabel}</strong>
+                    </>
+                  )}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Champ de référence en pilule (masqué après vérification) */}
+      {verified == null && (
+        <label className="mem4-rf" htmlFor="mem-write-reference">
+          <DuoIcon icon={BookOpen} size={20} />
+          <span className="sr-only">
             {t('workspace.referenceFromMemory', 'La référence, de mémoire')}
           </span>
           <input
@@ -223,137 +395,112 @@ export function ModeWrite({
             type="text"
             value={givenReference}
             onChange={(event) => setGivenReference(event.target.value)}
-            readOnly={verified != null}
-            placeholder={t('workspace.referencePlaceholder', 'Livre chapitre:verset')}
+            placeholder={t(
+              'workspace.referencePlaceholder',
+              'Livre chapitre:verset',
+            )}
             autoComplete="off"
             autoCapitalize="words"
             spellCheck={false}
             enterKeyHint="done"
-            aria-invalid={referenceCheck === false || undefined}
-            aria-describedby={referenceCheck === false ? 'mem-write-reference-hint' : undefined}
-            className={cn(
-              'mem-reference-input',
-              referenceCheck === true && 'is-correct',
-              referenceCheck === false && 'is-wrong',
-            )}
           />
         </label>
-        {referenceCheck === false && (
-          <p id="mem-write-reference-hint" className="mt-1 text-xs font-semibold text-warning">
-            {t('workspace.referenceExpected', 'Référence attendue : {{reference}}', {
-              reference: referenceLabel,
-            })}
-          </p>
-        )}
+      )}
 
+      {/* Dock principal */}
+      <div className="mem4-dk">
         {verified == null ? (
           <button
             type="button"
             onClick={handleVerify}
-            disabled={!written.trim()}
-            className="mem-pill mt-3"
+            disabled={typedWordCount === 0}
+            className="mem4-pri"
           >
-            <DuoIcon icon={Check} size={16} />
-            {t('workspace.verify', 'Vérifier')}
+            <DuoIcon icon={Check} size={20} />
+            <span>{t('workspace.verify', 'Vérifier')}</span>
           </button>
         ) : (
-          <button type="button" onClick={handleRetry} className="mem-pill-ghost mt-3">
-            <DuoIcon icon={Refresh} size={16} />
-            {t('workspace.retry', 'Nouvel essai')}
+          <button type="button" onClick={handleRetry} className="mem4-pri">
+            <DuoIcon icon={RotateCcw} size={20} />
+            <span>{t('workspace.retry', 'Réessayer')}</span>
           </button>
         )}
       </div>
 
-      {/* Diff result — original on the left, written on the right */}
-      {verified && (
-        <div className={cn('mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none relative', verified.matchScore >= 0.9 && 'overflow-hidden')} style={verified.matchScore >= 0.9 ? { background: 'color-mix(in srgb, var(--color-success) 8%, var(--color-surface))' } : undefined}>
-          <div className="mb-3 flex items-center justify-between">
-            <span className="mem-label">{t('workspace.result', 'RÉSULTAT')} · {t('workspace.diffWord', 'diff mot à mot')}</span>
-            <span
-              className={cn(
-                'rounded-full px-2.5 py-1 text-2xs font-bold',
-                referenceCheck
-                  ? 'bg-success/15 text-success'
-                  : 'bg-warning/15 text-warning',
-              )}
-            >
-              {referenceCheck
-                ? t('workspace.referenceRight', 'Référence juste')
-                : t('workspace.referenceWrong', 'Référence erronée')}
-            </span>
-            <span
-              className={cn(
-                'stat-value text-2xl',
-                verified.matchScore >= 0.9
-                  ? 'text-success'
-                  : verified.matchScore >= 0.7
-                    ? 'text-warning'
-                    : 'text-error',
-              )}
-            >
-              {Math.round(verified.matchScore * 100)}%
-            </span>
-          </div>
-
-          <div className="mem-diff-grid">
-            <div className="mem-diff-col original">
-              <span className="col-label">{referenceLabel}</span>
-              <p className="verse">{originalWords.join(' ')}</p>
-            </div>
-
-            <div className="mem-diff-col written">
-              <span className="col-label">{t('workspace.youWrote', 'Vous avez écrit')}</span>
-              <p className="verse">
-                {verified.wordDiffs.map((d, i) => {
-                  if (d.type === 'extra') {
-                    return (
-                      <span key={`${i}-extra`} className="word-extra">
-                        {d.word}{' '}
-                      </span>
-                    );
-                  }
-                  if (d.type === 'missing') {
-                    return (
-                      <span key={`${i}-missing`} className="word-missing">
-                        {d.word}{' '}
-                      </span>
-                    );
-                  }
-                  if (d.type === 'wrong') {
-                    return (
-                      <span key={`${i}-wrong`} className="word-wrong">
-                        {d.word}{' '}
-                      </span>
-                    );
-                  }
-                  return <span key={`${i}`}>{d.word} </span>;
-                })}
-              </p>
-            </div>
-          </div>
-
+      {/* Alimentation FSRS après vérification (non-régression FSRS-5) */}
+      {verified != null && (
+        <div className="mem4-fsrs-panel space-y-2.5">
           {(occurrenceDiag?.repeatedOccurrenceMisses ?? 0) > 0 && (
-            <p className="mt-3 rounded-xl bg-surface-tint px-3 py-2 text-xs text-text-secondary">
+            <p className="text-xs text-text-secondary">
               {copy.repeatedWordNotice(occurrenceDiag!.repeatedOccurrenceMisses)}
             </p>
           )}
-
-          <div className="mt-3 rounded-2xl bg-surface-tint px-3 py-2.5">
-            <p className="text-xs font-semibold text-text-primary">
-              {pedagogy.headline}
-            </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">
-              {pedagogy.guidance}
-            </p>
+          <div className="mem4-rt is-on is-instant">
+            {options.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-label={option.label}
+                data-recommended={option.recommended ? 'true' : undefined}
+                disabled={saving || saved}
+                onClick={() => void handleRate(option.value)}
+              >
+                <span>{option.label}</span>
+                <small aria-hidden="true">{option.hint}</small>
+              </button>
+            ))}
           </div>
-
-          {/* 4 FSRS buttons at the bottom of the mode */}
-          <p className="mem-label mt-4">{t('workspace.commentWasIt', 'COMMENT C\'ÉTAIT ?')}</p>
-          <RatingBar disabled={saving || saved} options={options} onSelect={(v) => void handleRate(v)} />
-          {saveError && <p role="alert" className="mt-3 text-sm text-error">{t('practice.ratingSaveError')}</p>}
-          {saved && <p role="status" className="mt-3 text-xs font-semibold text-success">{copy.writeSaved}</p>}
+          {saveError && (
+            <p role="alert" className="text-center text-xs text-error">
+              {t('practice.ratingSaveError')}
+            </p>
+          )}
+          {saved && (
+            <p
+              role="status"
+              className="text-center text-xs font-semibold text-success"
+            >
+              {copy.writeSaved}
+            </p>
+          )}
         </div>
       )}
+
+      {/* Pédagogie courte sur l'évaluation et la notation de la performance */}
+      <aside
+        className="mem4-pedagogy"
+        aria-label={t('workspace.scoringGuideTitle', 'Comment votre rappel est évalué')}
+      >
+        <p className="mem4-pedagogy-title">
+          {t('workspace.scoringGuideTitle', 'Comment votre rappel est évalué')}
+        </p>
+        <ul className="mem4-pedagogy-list">
+          <li>
+            <strong>{t('workspace.scoringWordsLabel', 'Texte (85 %)')}</strong>
+            {' — '}
+            {t(
+              'workspace.scoringWordsDesc',
+              'chaque mot est comparé dans l’ordre (accents, casse et ponctuation tolérés), y compris les mots répétés.',
+            )}
+          </li>
+          <li>
+            <strong>{t('workspace.scoringRefLabel', 'Référence (15 %)')}</strong>
+            {' — '}
+            {t(
+              'workspace.scoringRefDesc',
+              'livre, chapitre et verset sont vérifiés de mémoire ; l’évaluation « Facile » requiert texte et référence exacts.',
+            )}
+          </li>
+          <li>
+            <strong>{t('workspace.scoringFsrsLabel', 'Planification FSRS')}</strong>
+            {' — '}
+            {t(
+              'workspace.scoringFsrsDesc',
+              'votre score suggère le prochain intervalle, mais vous gardez toujours le choix final.',
+            )}
+          </li>
+        </ul>
+      </aside>
     </div>
   );
 }

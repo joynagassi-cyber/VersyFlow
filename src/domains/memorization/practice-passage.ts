@@ -8,63 +8,9 @@ export interface RevealStep {
   text: string;
 }
 
-const PHRASE_BOUNDARY =
-  /(?:[，。！？；：、।॥។៕؟؛،۔]\s*|[,;:.!?…]\s+)/gu;
-
-type Segment = { segment: string };
-type SegmenterConstructor = new (
-  locale: string,
-  options: { granularity: 'word' | 'grapheme' },
-) => { segment(input: string): Iterable<Segment> };
-
-function getSegmenter(): SegmenterConstructor | null {
-  const intlWithSegmenter = Intl as unknown as {
-    Segmenter?: SegmenterConstructor;
-  };
-  return intlWithSegmenter.Segmenter ?? null;
-}
-
-function segment(
-  text: string,
-  granularity: 'word' | 'grapheme',
-): string[] | null {
-  const Segmenter = getSegmenter();
-  if (!Segmenter) return null;
-  try {
-    return [...new Segmenter('und', { granularity }).segment(text)].map(
-      (entry) => entry.segment,
-    );
-  } catch {
-    return null;
-  }
-}
-
-function splitWordLikeUnits(text: string): string[] {
-  const whitespaceSeparated = text.match(/\s*\S+\s*/gu);
-  if (whitespaceSeparated && whitespaceSeparated.length > 1) {
-    return whitespaceSeparated;
-  }
-  return (
-    segment(text, 'word') ??
-    segment(text, 'grapheme') ??
-    Array.from(text)
-  );
-}
-
-function groupIntoContiguousChunks(
-  units: readonly string[],
-  maxChunks: number,
-): string[] {
-  if (units.length === 0) return [];
-  const size = Math.max(1, Math.ceil(units.length / maxChunks));
-  return Array.from({ length: Math.ceil(units.length / size) }, (_, i) =>
-    units.slice(i * size, (i + 1) * size).join(''),
-  );
-}
-
 export function splitVerseInOrder(text: string): string[] {
   if (!text.trim()) return [];
-  const boundaries = [...text.matchAll(PHRASE_BOUNDARY)].map(
+  const boundaries = [...text.matchAll(/[,;:.!?…]\s+/gu)].map(
     (match) => match.index + match[0].length,
   );
   const phrases: string[] = [];
@@ -74,9 +20,18 @@ export function splitVerseInOrder(text: string): string[] {
     start = end;
   }
   if (start < text.length) phrases.push(text.slice(start));
-  if (phrases.length > 1) return groupIntoContiguousChunks(phrases, 4);
-  // No phrase punctuation: divide contiguous word units, never round-robin.
-  return groupIntoContiguousChunks(splitWordLikeUnits(text), 3);
+  if (phrases.length > 1) {
+    const size = Math.ceil(phrases.length / 4);
+    return Array.from({ length: Math.ceil(phrases.length / size) }, (_, i) =>
+      phrases.slice(i * size, (i + 1) * size).join(''),
+    );
+  }
+  // No punctuation: contiguous groups, never round-robin distribution.
+  const words = text.match(/\s*\S+\s*/gu) ?? [];
+  const size = Math.max(1, Math.ceil(words.length / 3));
+  return Array.from({ length: Math.ceil(words.length / size) }, (_, i) =>
+    words.slice(i * size, (i + 1) * size).join(''),
+  );
 }
 
 export type RevealLevel = 'word' | 'phrase' | 'verse';
@@ -91,7 +46,7 @@ export function buildRevealSteps(
           ? [verse.text]
           : []
         : level === 'word'
-          ? splitWordLikeUnits(verse.text)
+          ? (verse.text.match(/\s*\S+\s*/gu) ?? [])
           : splitVerseInOrder(verse.text);
     return parts.map((text) => ({ verseNumber: verse.number, text }));
   });

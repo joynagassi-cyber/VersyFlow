@@ -77,7 +77,7 @@ describe('normalizeDocument', () => {
       year: 1910,
       author: 'Test',
     });
-    const parsed = parseTranslationData(data, {
+    const parsed = parseTranslationData(data as unknown as Record<string, unknown>, {
       canonicalOnly: false,
     });
     expect(parsed.books).toHaveLength(2);

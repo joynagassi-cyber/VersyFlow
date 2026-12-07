@@ -46,7 +46,7 @@ describe('révélation et carte physique', () => {
     );
     expect(container.querySelector('[data-revealed-text]')).not.toBeNull();
     fireEvent.click(
-      screen.getByRole('button', { name: 'practicePolish.level_verse' }),
+      screen.getByRole('radio', { name: 'practicePolish.level_verse' }),
     );
     expect(container.querySelector('[data-revealed-text]')).toBeNull();
     expect(recommend).toHaveBeenLastCalledWith(0);

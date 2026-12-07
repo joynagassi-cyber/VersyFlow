@@ -146,30 +146,6 @@ describe('FSRS non-mechanical pedagogy & intelligent spaced reminders UI', () =>
     expect((meta?.wordObservations ?? []).length).toBe(inputs.length);
   });
 
-  it('ModeWrite signale une correction consultée avant un nouvel essai', async () => {
-    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(() => Promise.resolve());
-    render(<ModeWrite text="Dieu est amour" referenceLabel="Jean 4:8" onRate={onRate} />);
-    fireEvent.change(screen.getByLabelText('workspace.writePlaceholder'), { target: { value: 'Dieu est' } });
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.verify' }));
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.retry' }));
-    fireEvent.change(screen.getByLabelText('workspace.writePlaceholder'), { target: { value: 'Dieu est amour' } });
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.verify' }));
-    fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
-    await waitFor(() => expect(onRate).toHaveBeenCalledTimes(1));
-    expect(onRate.mock.calls[0][1]).toMatchObject({ objectiveScore: 1, priorFeedbackViews: 1 });
-  });
-
-  it('ModeMask conserve le nombre de retours vus avant nouvel essai', async () => {
-    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(() => Promise.resolve());
-    render(<ModeMask text="Dieu est amour" referenceLabel="Jean 4:8" onRate={onRate} />);
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.verify' }));
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.retry' }));
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.verify' }));
-    fireEvent.click(screen.getByRole('button', { name: 'session.ratingHard' }));
-    await waitFor(() => expect(onRate).toHaveBeenCalledTimes(1));
-    expect(onRate.mock.calls[0][1]?.priorFeedbackViews).toBe(1);
-  });
-
   it('ReviewQueueScreen offers compassionate Reprise douce triage when backlog >= 6 verses', async () => {
     render(
       <MemoryRouter>

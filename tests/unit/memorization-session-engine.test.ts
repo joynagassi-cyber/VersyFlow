@@ -42,11 +42,11 @@ function makeMockFsrsEngine(opts?: {
           stability: state.stability + (opts?.reviewStabilityDelta ?? 2.0),
           scheduledDays: 1,
           recurring: true,
-        };
+        } as FsrsReview;
       }),
       explain: vi.fn(() => ({})),
       getDueItems: vi.fn(() => []),
-    },
+    } as unknown as IFsrsEngine,
     calls,
   };
 }
@@ -63,7 +63,7 @@ function makeBibleRepo(dataset: Record<string, BibleVerseData[]>): ILocalBibleRe
     }),
     getChapterVerses: vi.fn(async (translationId: string) => dataset[translationId] ?? []),
     getVerseCount: vi.fn(async () => 0),
-  };
+  } as unknown as ILocalBibleRepository;
 }
 
 const JOH3_LSG: BibleVerseData[] = [
@@ -141,45 +141,6 @@ describe('MemorizationSessionEngine', () => {
     const moved = engine.prevVerse();
     expect(moved).toBe(true);
     expect(engine.getCurrentVerseIndex()).toBe(1);
-  });
-
-  // PAS-ENG-003B: direct jumps are bounded and preserve rated status
-  it('goToVerse should jump within bounds and restore rated phase when returning', async () => {
-    await engine.startPassage(params);
-
-    expect(engine.goToVerse(-1)).toBe(false);
-    expect(engine.goToVerse(3)).toBe(false);
-    expect(engine.goToVerse(1)).toBe(true);
-    expect(engine.getCurrentVerseIndex()).toBe(1);
-    expect(engine.getPhase()).toBe('preview');
-
-    await engine.rateCurrentVerse(Rating.HARD);
-    expect(engine.isVerseRated(1)).toBe(true);
-
-    expect(engine.goToVerse(0)).toBe(true);
-    expect(engine.getPhase()).toBe('preview');
-    expect(engine.isVerseRated(0)).toBe(false);
-
-    expect(engine.goToVerse(1)).toBe(true);
-    expect(engine.getPhase()).toBe('rated');
-    expect(engine.isVerseRated()).toBe(true);
-    expect(engine.getProgress()).toBeCloseTo(1 / 3, 4);
-  });
-
-  // PAS-ENG-003C: mounted-rated indices can be restored without touching FSRS records
-  it('restoreRatedVerseIndices restores local rated state, progress and phase', async () => {
-    await engine.startPassage(params);
-
-    engine.restoreRatedVerseIndices([0, 1, 99, -1, 1]);
-
-    expect(engine.getRatedVerseIndices()).toEqual([0, 1]);
-    expect(engine.isVerseRated(0)).toBe(true);
-    expect(engine.isVerseRated(1)).toBe(true);
-    expect(engine.isVerseRated(2)).toBe(false);
-    expect(engine.getProgress()).toBeCloseTo(2 / 3, 4);
-    expect(engine.goToVerse(1)).toBe(true);
-    expect(engine.getPhase()).toBe('rated');
-    expect(engine.getRecords()).toEqual([]);
   });
 
   // PAS-ENG-004: boundary guards prevent over-navigation
@@ -362,51 +323,5 @@ describe('MemorizationSessionEngine', () => {
     const retriedThird = await engine.rateCurrentVerse(Rating.GOOD, 1_765_200_000_000);
     expect(retriedThird?.reviewCount).toBe(3);
     expect(retriedThird?.fsrsState.repetitions).toBe(3);
-  });
-
-  // PAS-ENG-011: la préférence « Mots à risque » survit à une notation
-  it('rateCurrentVerse preserves fragileWordsAck from the synced record', async () => {
-    await engine.startPassage(params);
-
-    const verse = engine.getCurrentVerseData()!;
-    const existing = {
-      id: 'joh:3:16:lsg',
-      learnerProfileId: 'profile-1',
-      bookId: verse.bookId,
-      chapterNumber: verse.chapter,
-      verseNumber: verse.verse,
-      translationId: 'lsg',
-      bibleVerseReference: 'Jean 3:16',
-      bibleVerseText: verse.text,
-      verseTexts: [verse.text],
-      status: 'in-progress',
-      fsrsState: {
-        stability: 4,
-        difficulty: 5,
-        recallProbability: 0.8,
-        lastInterval: 2,
-        nextInterval: 4,
-        elapsedDays: 2,
-        repetitions: 2,
-        requestedRetention: 0.9,
-      },
-      favorite: false,
-      tags: [],
-      createdAt: Date.now() - 86_400_000,
-      lastReviewedAt: Date.now() - 86_400_000,
-      nextReviewAt: Date.now(),
-      reviewCount: 2,
-      totalReviewMinutes: 1,
-      wordPerformance: [],
-      targetId: 'joh:3:16:lsg',
-      targetType: 'single-verse' as const,
-      fragileWordsAck: [2, 5],
-    };
-
-    engine.syncCurrentVerseRecord(existing as never);
-    const rated = await engine.rateCurrentVerse(Rating.GOOD);
-
-    expect(rated?.fragileWordsAck).toEqual([2, 5]);
-    expect(engine.getRecords()[0]?.fragileWordsAck).toEqual([2, 5]);
   });
 });

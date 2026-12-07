@@ -111,24 +111,12 @@ describe('L6 — manifeste de provenance photographique et studio Grida', () => 
   });
 
   it('les visuels de thèmes sont VERSIONNÉS (ils partent sur main avec le code)', () => {
-    const listed = execFileSync(
-      'git',
-      ['ls-files', '--cached', '--others', '--exclude-standard', '--deduplicate', 'public/themes'],
-      { cwd: root, encoding: 'utf8' },
-    )
+    const tracked = execFileSync('git', ['ls-files', 'public/themes'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
       .split('\n')
-      .filter(Boolean);
-    const deleted = new Set(
-      execFileSync('git', ['ls-files', '--deleted', 'public/themes'], {
-        cwd: root,
-        encoding: 'utf8',
-      })
-        .split('\n')
-        .filter(Boolean),
-    );
-    const tracked = listed.filter(
-      (f) => !deleted.has(f) && f.endsWith('.webp') && !f.includes('-thumb.'),
-    );
+      .filter((f) => f.endsWith('.webp') && !f.includes('-thumb.'));
     const totalThemes = GRIDA_THEME_COUNT + SACRED_THEME_COUNT + PHOTO_THEME_COUNT;
     const expectedTotal = totalThemes * 2;
     expect(tracked.length).toBe(expectedTotal);

@@ -1,32 +1,18 @@
 import { parsePracticeSelection } from '@/domains/memorization/practice-passage';
-import {
-  nextModeInLoop,
-  recommendedNextMode,
-} from '@/domains/memorization/mode-loop';
 import { Button } from '@/components/ui/button';
 import { LocalReadError } from '@/components/ui/LocalReadError';
 import { goBackSafely } from '@/lib/navigation';
 /**
- * Memorization Workspace — unified verse practice screen (unified croquis D/E/F/G).
+ * Memorization Workspace — Phase 4 editorial workspace (§4.1–§4.5).
  *
- * One page, every feature of the memory engine, driven by the croquis
- * layout:
- *   - Header: back · "Jean 3:16" · LSG ▾ (TranslationMenu) · statut (Nouveau/
- *     À revoir/Consolidation) · J+[X] · comparer (→)
- *   - 4 modes (Segmented, collapsed by default):
- *       G · Révéler (par défaut) — incremental block reveal
- *       E · Masquer — manual or auto mask + Vérifier
- *       F · Cartes — flashcard flip + 4 FSRS buttons
- *       D · Écrire — write the verse, diff card (original left, written
- *         right, errors in red) + 4 FSRS buttons
- *   - After each mode, a "Passer au mode suivant" recommendation when the
- *     user's score was ≥ threshold.
- *
- * Reachable from the verse action bar ("Mémoriser") via
- * `/memorization/workspace?reference=...` or explicit coordinates.
+ *   - Header (§4.1): 40px ghost back · serif title "2 Corinthiens 10:5" with
+ *     "LSG ⌄" chip & status underneath · 40px ghost Compare.
+ *   - 4 equal-column mode tabs with sliding 2px accent indicator + 1–4 shortcuts:
+ *       1 · Révéler (par défaut)
+ *       2 · Masquer
+ *       3 · Cartes
+ *       4 · Écrire
  */
-
-// Fixed: Structure — memorization workspace now wrapped in FullScreenPage shell (showBack=false keeps its custom ShellHeader)
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -52,9 +38,6 @@ import { ModeReveal } from '@/components/memorization/ModeReveal';
 import { ModeMask } from '@/components/memorization/ModeMask';
 import { ModeCards } from '@/components/memorization/ModeCards';
 import { ModeWrite } from '@/components/memorization/ModeWrite';
-import { ModeReferenceRecall } from '@/components/memorization/ModeReferenceRecall';
-import { HeatWordsPanel } from '@/components/memorization/HeatWordsPanel';
-import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { TranslationMenu } from '@/components/memorization/TranslationMenu';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { WorkspaceSkeleton } from '@/components/ui/ScreenSkeletons';
@@ -65,7 +48,6 @@ import {
 
 type StatusTone = WorkspaceStatusTone;
 
-/** La règle vit dans le domaine : l'écran ne fait que l'appeler. */
 function statusTone(
   record: ReturnType<typeof useMemorizationWorkspace>['record'],
   nextReviewAt: Date | null,
@@ -101,8 +83,7 @@ function formatDue(
 export default function MemorizationWorkspace() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { t, i18n } = useTranslation();
-  const modeCopy = getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language);
+  const { t } = useTranslation();
   const setBibleTranslation = useSettingsStore((s) => s.setBibleTranslation);
 
   const coords = useMemo(() => {
@@ -137,8 +118,17 @@ export default function MemorizationWorkspace() {
     coords ?? { bookId: '', chapter: 0, verse: 0, translationId: 'lsg' },
   );
 
-  const [mode, setMode] = useState<ModeId>('reveal');
+  const initialMode = useMemo<ModeId>(() => {
+    const m = params.get('mode');
+    return m === 'mask' || m === 'cards' || m === 'write' ? m : 'reveal';
+  }, [params]);
+
+  const [mode, setMode] = useState<ModeId>(initialMode);
   const [lastScore, setLastScore] = useState<number | null>(null);
+
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
 
   const switchMode = useCallback((next: ModeId) => {
     runViewTransition(() => {
@@ -147,13 +137,13 @@ export default function MemorizationWorkspace() {
     });
   }, []);
 
-  // §5.4 / D8 : Raccourcis clavier 1–5 sur bureau (ignorés dans un champ texte).
+  // §4.1 : Raccourcis clavier 1–4 changent de mode (ignorés dans un champ texte).
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
+      const target = event.target;
       if (
-        target &&
+        target instanceof HTMLElement &&
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
@@ -165,8 +155,7 @@ export default function MemorizationWorkspace() {
         '1': 'reveal',
         '2': 'mask',
         '3': 'cards',
-        '4': 'reference',
-        '5': 'write',
+        '4': 'write',
       };
       const next = map[event.key];
       if (next && next !== mode) {
@@ -179,28 +168,30 @@ export default function MemorizationWorkspace() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mode, switchMode]);
 
-  const recommendedNext: ModeId | null = useMemo(
-    () => recommendedNextMode(mode, lastScore),
-    [mode, lastScore],
-  );
+  const recommendedNext: ModeId | null = useMemo(() => {
+    if (mode === 'reveal')
+      return lastScore !== null && lastScore >= 0.9 ? 'mask' : null;
+    if (mode === 'mask')
+      return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
+    if (mode === 'cards')
+      return lastScore !== null && lastScore >= 0.9 ? 'write' : null;
+    return null;
+  }, [mode, lastScore]);
 
   const recommendNext = (score: number) => {
     setLastScore(score);
   };
 
   const passToNext = () => {
-    // Jump to the recommended mode (default: next in the reveal -> mask →
-    // cards → reference → write order).
-    switchMode(nextModeInLoop(mode));
+    const order: ModeId[] = ['reveal', 'mask', 'cards', 'write'];
+    const idx = order.indexOf(mode);
+    switchMode(order[Math.min(idx + 1, order.length - 1)]);
   };
 
   const changeTranslation = (id: string) => {
     setBibleTranslation(id);
-    // Rebuild the coordinates with the new translation; the workspace
-    // hook reloads via its effect when coords.translationId changes.
     if (coords) {
       const next = { ...coords, translationId: id };
-      // Force a re-run by mutating the URL search params.
       navigate(
         `/memorization/workspace?bookId=${next.bookId}&chapter=${next.chapter}&verses=${next.verseNumbers?.join(',') || next.verse}&translationId=${id}`,
         { replace: true },
@@ -245,174 +236,149 @@ export default function MemorizationWorkspace() {
     onNextMode: passToNext,
   };
 
+  const subtitleText = `${statusLabel(tone, t)}${dueLabel ? ` · ${dueLabel}` : ''}`;
+
   return (
     <FullScreenPage showBack={false} className="p-0">
-      <div className="flex min-h-full flex-col">
-        {/* Top app bar (mirrors the croquis D/E/F) */}
-        <ShellHeader
-          title={
-            mode === 'write'
-              ? t('workspace.writingRecall', 'Rappel par écriture')
-              : workspace.passageReference
-          }
-          subtitle={`${statusLabel(tone, t)}${dueLabel ? ` · ${dueLabel}` : ''}`}
-          onBack={() => goBackSafely(navigate)}
-          right={
-            mode !== 'write' && (
-              <button
-                onClick={() =>
-                  navigate(
-                    `/comparison/translation?bookId=${coords.bookId}&chapter=${coords.chapter}&verse=${workspace.verses[workspace.activeVerseIndex]?.number ?? coords.verse}`,
-                  )
-                }
-                className="touch-target flex min-h-12 min-w-12 items-center justify-center rounded-sm text-text-secondary"
-                aria-label={t('workspace.compare', 'Comparer')}
-              >
-                <DuoIcon icon={ArrowLeftRight} size={20} />
-              </button>
-            )
-          }
-          subtitleExtra={
-            <TranslationMenu
-              translationId={coords.translationId}
-              onSelect={changeTranslation}
-            />
-          }
-        />
-
-        {/* Stable method navigation, before the exercise on every viewport. */}
-        <ModeSwitcher
-          active={mode}
-          onChange={switchMode}
-          recommendedNext={recommendedNext}
-        />
-
-        {/* Body */}
-        <div
-          className="mx-auto w-full max-w-prose flex-1 px-4 pb-12 sm:px-6"
-          aria-busy={status === 'loading'}
-        >
-          {status === 'loading' && (
-            <div className="py-4">
-              <WorkspaceSkeleton
-                label={t('workspace.loading', 'Chargement du verset...')}
+      <div className="mem4-page">
+        <div className="mem4-shell">
+          <ShellHeader
+            title={
+              mode === 'write'
+                ? t('workspace.writingRecall', 'Rappel par écriture')
+                : workspace.passageReference
+            }
+            subtitle={subtitleText}
+            onBack={() => goBackSafely(navigate)}
+            right={
+              mode !== 'write' ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate(
+                      `/comparison/translation?bookId=${coords.bookId}&chapter=${coords.chapter}&verse=${workspace.verses[workspace.activeVerseIndex]?.number ?? coords.verse}`,
+                    )
+                  }
+                  className="mem4-ghost"
+                  aria-label={t('workspace.compare', 'Comparer')}
+                >
+                  <DuoIcon icon={ArrowLeftRight} size={20} />
+                </button>
+              ) : (
+                <span aria-hidden="true" />
+              )
+            }
+            subtitleExtra={
+              <TranslationMenu
+                translationId={coords.translationId}
+                onSelect={changeTranslation}
               />
-            </div>
-          )}
+            }
+          />
 
-          {status === 'error' && <LocalReadError onRetry={workspace.retry} />}
+          <ModeSwitcher
+            active={mode}
+            onChange={switchMode}
+            recommendedNext={recommendedNext}
+          />
 
-          {status === 'ready' && (
-            <div className="space-y-4 pt-3">
-              {/* §5.4 / D8 : ancre persistante [data-workspace-verse] à position fixe (±0 px) entre les 4 modes */}
-              <div
-                data-workspace-verse=""
-                style={{ viewTransitionName: 'workspace-verse' }}
-              >
-                {mode === 'reveal' && (
-                  <ModeReveal
-                    {...modeProps}
-                    referenceLabel={workspace.passageReference}
-                    verses={workspace.verses}
-                  />
-                )}
-                {mode === 'mask' && (
-                  <ModeMask key={referenceLabel} {...modeProps} />
-                )}
-                {mode === 'cards' && (
-                  <ModeCards key={referenceLabel} {...modeProps} />
-                )}
-                {mode === 'reference' && (
-                  <ModeReferenceRecall
-                    key={referenceLabel}
-                    {...modeProps}
-                    onNextMode={passToNext}
-                  />
-                )}
-                {mode === 'write' && (
-                  <ModeWrite key={referenceLabel} {...modeProps} />
+          <div aria-busy={status === 'loading'}>
+            {status === 'loading' && (
+              <div className="py-4">
+                <WorkspaceSkeleton
+                  label={t('workspace.loading', 'Chargement du verset…')}
+                />
+              </div>
+            )}
+
+            {status === 'error' && <LocalReadError onRetry={workspace.retry} />}
+
+            {status === 'ready' && (
+              <div>
+                <div
+                  key={mode}
+                  className="mem4-view"
+                  data-workspace-verse=""
+                  style={{ viewTransitionName: 'workspace-verse' }}
+                >
+                  {mode === 'reveal' && (
+                    <ModeReveal
+                      {...modeProps}
+                      referenceLabel={workspace.passageReference}
+                      verses={workspace.verses}
+                    />
+                  )}
+                  {mode === 'mask' && (
+                    <ModeMask key={referenceLabel} {...modeProps} />
+                  )}
+                  {mode === 'cards' && (
+                    <ModeCards
+                      key={referenceLabel}
+                      {...modeProps}
+                      translationId={coords.translationId}
+                      nextReviewAt={nextReviewAt}
+                      emptyQueue={params.get('emptyQueue') === '1'}
+                    />
+                  )}
+                  {mode === 'write' && (
+                    <ModeWrite key={referenceLabel} {...modeProps} />
+                  )}
+                </div>
+
+                {mode !== 'reveal' && workspace.verses.length > 1 && (
+                  <nav
+                    aria-label={t('rehearsal.passageNavigation')}
+                    className="mt-6 space-y-4 border-t border-border pt-6"
+                  >
+                    <p role="status" className="text-sm text-text-secondary">
+                      {t(
+                        mode === 'write'
+                          ? 'practicePolish.passagePosition'
+                          : 'rehearsal.currentVerse',
+                        {
+                          current: workspace.activeVerseIndex + 1,
+                          total: workspace.verses.length,
+                          reference: referenceLabel,
+                        },
+                      )}
+                    </p>
+                    <p className="text-sm text-text-secondary">
+                      {t('rehearsal.individualRating')}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {workspace.verses.map((verse, index) => (
+                        <Button
+                          key={verse.number}
+                          variant={
+                            workspace.activeVerseIndex === index
+                              ? 'secondary'
+                              : 'ghost'
+                          }
+                          className="min-h-12"
+                          aria-pressed={workspace.activeVerseIndex === index}
+                          onClick={() => {
+                            workspace.selectVerse(index);
+                            setLastScore(null);
+                          }}
+                        >
+                          {t('rehearsal.verseNumber', {
+                            number:
+                              mode === 'write' ? index + 1 : verse.number,
+                          })}
+                        </Button>
+                      ))}
+                    </div>
+                  </nav>
                 )}
               </div>
-
-              {/* Sortie de boucle : après une vérification (Écrire), renvoyer
-                  explicitement le verset vers l'espacement FSRS plutôt qu'une
-                  impasse. lastScore est le score LCS de la dernière vérification. */}
-              {mode === 'write' && lastScore !== null && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface-tint px-4 py-3">
-                  <p className="flex-1 text-xs text-text-secondary">
-                    {modeCopy.loopComplete}
-                  </p>
-                  <Button
-                    variant="outline"
-                    className="min-h-12"
-                    onClick={() => navigate('/review/queue')}
-                  >
-                    {modeCopy.sendToReview}
-                  </Button>
-                </div>
-              )}
-
-              {mode !== 'reveal' && workspace.verses.length > 1 && (
-                <nav
-                  aria-label={t('rehearsal.passageNavigation')}
-                  className="space-y-4 border-t border-border py-6"
-                >
-                  <p role="status" className="text-sm text-text-secondary">
-                    {t(
-                      mode === 'write'
-                        ? 'practicePolish.passagePosition'
-                        : 'rehearsal.currentVerse',
-                      {
-                        current: workspace.activeVerseIndex + 1,
-                        total: workspace.verses.length,
-                        reference: referenceLabel,
-                      },
-                    )}
-                  </p>
-                  <p className="text-sm text-text-secondary">
-                    {t('rehearsal.individualRating')}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {workspace.verses.map((verse, index) => (
-                      <Button
-                        key={verse.number}
-                        variant={
-                          workspace.activeVerseIndex === index
-                            ? 'secondary'
-                            : 'ghost'
-                        }
-                        className="min-h-12"
-                        aria-pressed={workspace.activeVerseIndex === index}
-                        onClick={() => {
-                          workspace.selectVerse(index);
-                          setLastScore(null);
-                        }}
-                      >
-                        {t('rehearsal.verseNumber', {
-                          number: mode === 'write' ? index + 1 : verse.number,
-                        })}
-                      </Button>
-                    ))}
-                  </div>
-                </nav>
-              )}
-
-              {/* Mots à risque — signal visible et réversible (Horizon 1 #2).
-                  Affiché seulement si la tentative a révélé des échecs. */}
-              <HeatWordsPanel record={record} />
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </FullScreenPage>
   );
 }
 
-/**
- * The top app bar that matches the croquis (D/E/F) — back on the left,
- * a bold title "Jean 3:16" centered, and the "LSG ▾ · état · J+[X]"
- * subtitle under it. A right button is optional (compare / fullscreen, etc.).
- */
 function ShellHeader({
   title,
   subtitle,
@@ -428,31 +394,23 @@ function ShellHeader({
 }) {
   const { t } = useTranslation();
   return (
-    <header className="border-b border-border bg-background">
-      <div className="flex items-center justify-between gap-2 px-4 pb-2 pt-4">
-        <button
-          onClick={onBack}
-          className="touch-target flex min-h-12 min-w-12 items-center justify-center rounded-sm text-text-secondary"
-          aria-label={t('common.back')}
-        >
-          <DuoIcon icon={ArrowLeft} size={20} className="directional" />
-        </button>
-        <div className="flex min-w-0 flex-1 flex-col items-center">
-          <h1 className="page-title break-words !font-normal text-text-primary">
-            {title}
-          </h1>
-          {subtitle && (
-            <div className="mt-0.5 flex items-center gap-1 text-xs text-text-muted">
-              {subtitleExtra}
-              <span>·</span>
-              <span className="max-w-[40vw] truncate">{subtitle}</span>
-            </div>
-          )}
-        </div>
-        <div className="flex min-h-12 min-w-12 items-center justify-center">
-          {right}
+    <header className="mem4-hd">
+      <button
+        type="button"
+        onClick={onBack}
+        className="mem4-ghost"
+        aria-label={t('common.back')}
+      >
+        <DuoIcon icon={ArrowLeft} size={20} className="directional" />
+      </button>
+      <div className="min-w-0">
+        <h1 className="page-title">{title}</h1>
+        <div className="mem4-sub">
+          {subtitleExtra}
+          {subtitle && <span className="truncate">{subtitle}</span>}
         </div>
       </div>
+      {right ?? <span aria-hidden="true" />}
     </header>
   );
 }

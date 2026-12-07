@@ -72,9 +72,12 @@ describe('magasin de surlignage', () => {
     expect(parseStoredHighlights('pas du json')).toEqual({});
   });
 
-  it('relit le format versionné et rabat une couleur inconnue sur l’accent', () => {
+  it('relit le format versionné, migre les anciens identifiants et rabat une couleur inconnue sur la couleur par défaut', () => {
     expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"gold"}}')).toEqual(
       { 'gen:1:1': 'gold' },
+    );
+    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"lagoon","gen:1:2":"leaf"}}')).toEqual(
+      { 'gen:1:1': 'teal', 'gen:1:2': 'green' },
     );
     expect(
       parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"turquoise"}}'),
@@ -85,22 +88,22 @@ describe('magasin de surlignage', () => {
 
   it('applique une couleur à plusieurs versets d’un coup', () => {
     const { mark } = useHighlightStore.getState();
-    mark(['gen:1:1', 'gen:1:2', 'gen:1:3'], 'leaf');
+    mark(['gen:1:1', 'gen:1:2', 'gen:1:3'], 'green');
     const state = useHighlightStore.getState();
     expect(state.keys).toHaveLength(3);
-    expect(state.marks['gen:1:2']).toBe('leaf');
-    expect(state.colorOf('gen:1:3')).toBe('leaf');
+    expect(state.marks['gen:1:2']).toBe('green');
+    expect(state.colorOf('gen:1:3')).toBe('green');
   });
 
-  it('la couleur par défaut est celle de l’accent, et l’ordre des pastilles la met en tête', () => {
-    expect(HIGHLIGHT_COLOR_IDS[0]).toBe('accent');
-    expect(DEFAULT_HIGHLIGHT_COLOR).toBe('accent');
+  it('la couleur par défaut est Gold, et l’ordre des 20 pastilles la met en tête', () => {
+    expect(HIGHLIGHT_COLOR_IDS[0]).toBe('gold');
+    expect(DEFAULT_HIGHLIGHT_COLOR).toBe('gold');
     useHighlightStore.getState().toggle('gen:1:9');
-    expect(useHighlightStore.getState().marks['gen:1:9']).toBe('accent');
+    expect(useHighlightStore.getState().marks['gen:1:9']).toBe('gold');
   });
 
   it('retire le surlignage de plusieurs versets', () => {
-    useHighlightStore.getState().mark(['gen:1:1', 'gen:1:2'], 'sky');
+    useHighlightStore.getState().mark(['gen:1:1', 'gen:1:2'], 'blue');
     useHighlightStore.getState().clear(['gen:1:1', 'gen:1:2']);
     expect(useHighlightStore.getState().keys).toEqual([]);
   });
@@ -231,23 +234,45 @@ describe('contrat visuel — ce que le CSS doit garantir', () => {
     expect(body).not.toMatch(/background(-color)?\s*:/);
   });
 
-  it('le surlignage suit la couleur choisie via data-hl, jamais une constante', () => {
+  it('le surlignage suit le lavis transparent via data-hl, couvre l’interstice entre lignes et jamais une constante opaque', () => {
     const body = rule('.manuscript-verse[data-hl] .verse-highlight-text {');
+    expect(body).toContain('var(--hl-wash');
     expect(body).toContain('var(--hl)');
     expect(body).not.toMatch(/--color-primary|#e6067a/);
-    // Full-height glyph wash, not the old stripe crossing the lower letters.
-    expect(body).toContain('background-color: color-mix');
     expect(body).not.toContain('linear-gradient');
     expect(body).toContain('box-decoration-break: clone');
+    expect(body).toContain('var(--reading-line-height');
+    expect(body).not.toContain('padding-block: 0.08em');
+    expect(body).toContain('border-radius: 0');
   });
 
-  it('les cinq pastilles sont déclarées une seule fois, l’accent en tête', () => {
-    expect(css).toContain("[data-hl='accent'] { --hl: var(--acc); }");
-    for (const id of ['gold', 'leaf', 'sky', 'violet']) {
+  it('relie sans vide deux versets consécutifs surlignés de la même couleur', async () => {
+    useHighlightStore.setState({
+      marks: { 'gen:3:1': 'yellow', 'gen:3:2': 'yellow', 'gen:3:4': 'cyan' },
+      keys: ['gen:3:1', 'gen:3:2', 'gen:3:4'],
+    });
+    const { host, root } = await renderReader();
+    const verses = [...host.querySelectorAll<HTMLElement>('.manuscript-verse')];
+    expect(verses[0].getAttribute('data-hl-continues')).toBe('true');
+    expect(verses[1].getAttribute('data-hl-continued')).toBe('true');
+    expect(verses[1].querySelector('.verse-highlight-bridge')).not.toBeNull();
+    expect(verses[1].classList.contains('ms-1')).toBe(false);
+    expect(verses[3].getAttribute('data-hl-continued')).toBeNull();
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  it('les trente-quatre couleurs de surlignage pastel lumineuses sont déclarées avec leurs lavis clairs et sombres', () => {
+    expect(HIGHLIGHT_COLOR_IDS).toHaveLength(34);
+    for (const id of HIGHLIGHT_COLOR_IDS) {
       expect(css, `pastille manquante : ${id}`).toContain(
-        `[data-hl='${id}'] { --hl: var(--hl-${id}); }`,
+        `[data-hl='${id}'] { --hl: var(--hl-${id}); --hl-wash: var(--hl-wash-${id});`,
       );
     }
+    const swatches = rule('.verse-bar-swatches {');
+    expect(swatches).toContain('overflow-x: auto');
+    expect(swatches).toContain('flex-wrap: nowrap');
+    expect(swatches).toContain('overscroll-behavior: contain');
   });
 
   it('le numéro de verset est plus grand et prend la couleur de l’accent', () => {
@@ -258,14 +283,16 @@ describe('contrat visuel — ce que le CSS doit garantir', () => {
     expect(body).toContain('color: var(--acc-text');
   });
 
-  it('la barre d’actions ne peut pas déborder : boutons à parts égales', () => {
-    const row = rule('.verse-action-btn {');
-    // `flex: 1 1 0` répartit la largeur disponible au lieu de la dépasser.
-    expect(row).toContain('flex: 1 1 0');
+  it('la barre d’actions flottante tient dans une capsule unique à rail horizontal masqué aux bords', () => {
     const bar = rule('.verse-bar {');
-    expect(bar).toContain('max-width');
-    // L'ancienne barre défilait horizontalement : c'est ce qui la rendait
-    // « trop longue » et non compacte.
-    expect(css).not.toMatch(/\.verse-bar-row \{[^}]*overflow-x:\s*auto/);
+    expect(bar).toContain('border-radius: 999px');
+    expect(bar).toContain('backdrop-filter: blur(var(--glass-blur, 20px))');
+    expect(bar).toContain('max-width: 100%');
+    const rail = rule('.verse-bar-rail {');
+    expect(rail).toContain('overflow-x: auto');
+    expect(rail).toContain('mask-image: linear-gradient');
+    const btn = rule('.verse-action-btn {');
+    expect(btn).toContain('width: 40px');
+    expect(btn).toContain('border-radius: 999px');
   });
 });

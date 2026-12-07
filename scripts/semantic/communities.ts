@@ -190,12 +190,8 @@ export function buildClusters(input: CommunityInput): Cluster[] {
   const labels = clusterConcepts(input);
   const groups = new Map<string, string[]>();
   for (const [node, lbl] of labels.entries()) {
-    const existing = groups.get(lbl);
-    if (existing) {
-      existing.push(node);
-      continue;
-    }
-    groups.set(lbl, [node]);
+    const arr = groups.get(lbl) ?? (groups.set(lbl, []).get(lbl) as string[]);
+    arr.push(node);
   }
 
   const clusters: Cluster[] = [];

@@ -24,7 +24,7 @@ declare module 'node-fetch' {
     redirect?: 'follow' | 'error' | 'manual';
   }
   export type BodyInit = string | ArrayBuffer | ReadableStream | FormData;
-  export type FetchOptions = RequestInit;
+  export interface FetchOptions extends RequestInit {}
   export type FetchRequest = string | Request;
   export class Request {
     constructor(input: FetchRequest, init?: RequestInit);

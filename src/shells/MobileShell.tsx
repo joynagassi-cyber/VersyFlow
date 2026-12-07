@@ -1,5 +1,4 @@
 import { RouteContent } from './RouteContent';
-import { BackgroundPanel } from '@/components/ui/BackgroundPanel';
 /**
  * MobileShell — la structure mobile, extraite telle quelle de
  * `app/(tabs)/_layout.tsx` (aucun changement de comportement).
@@ -65,7 +64,6 @@ export function MobileShell() {
             </div>
             <div className="flex items-center justify-end gap-1.5">
               <DemoModeBadge />
-              <BackgroundPanel />
             </div>
           </div>
 

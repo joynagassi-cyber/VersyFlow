@@ -25,12 +25,18 @@ export function formatLegacyInterpolation(
         if (typeof value === 'string' || typeof value === 'boolean')
           return String(value);
       }
-      if (name === 'plural' && typeof options.count === 'number') {
+      const pluralCount =
+        typeof options.count === 'number'
+          ? options.count
+          : typeof options.days === 'number'
+            ? options.days
+            : undefined;
+      if (name === 'plural' && typeof pluralCount === 'number') {
         // Compatibility only: do not append a Latin s to Arabic, Persian, etc.
         // New count-neutral/CLDR families never need this legacy suffix.
         const plural =
           new Intl.PluralRules(locale === 'tw' ? 'ak' : locale).select(
-            options.count,
+            pluralCount,
           ) !== 'one';
         return plural && ['en', 'fr', 'es', 'pt'].includes(locale) ? 's' : '';
       }

@@ -118,7 +118,9 @@ export default function BibleExplorerScreen() {
       ? t('bible.explorer', 'Explorer la Bible')
       : viewMode === 'chapters' && selectedBook
         ? selectedBook.displayName
-        : t('nav.bible', 'Bible');
+        : viewMode === 'verses' && selectedBook && selectedChapter
+          ? `${selectedBook.displayName} ${selectedChapter}`
+          : t('nav.bible', 'Bible');
 
   return (
     <FullScreenPage

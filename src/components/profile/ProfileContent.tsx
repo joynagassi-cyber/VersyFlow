@@ -354,7 +354,11 @@ export function ProfileContent() {
                   stats.masteredVerses,
                   i18n.resolvedLanguage || i18n.language,
                 )
-              : t('progress.mastered', 'Maîtrisés')
+              : formatProgressLabel(
+                  t('progress.mastered', 'Maîtrisés'),
+                  2,
+                  i18n.resolvedLanguage || i18n.language,
+                )
           }
         />
         <StatTile
@@ -366,7 +370,11 @@ export function ProfileContent() {
                   stats.totalVerses,
                   i18n.resolvedLanguage || i18n.language,
                 )
-              : t('progress.versesMemorized', 'Versets mémorisés')
+              : formatProgressLabel(
+                  t('progress.versesMemorized', 'Versets mémorisés'),
+                  2,
+                  i18n.resolvedLanguage || i18n.language,
+                )
           }
         />
         <StatTile

@@ -40,14 +40,14 @@ function makeMockRepository(overrides: Partial<IStreakRepository> = {}): IStreak
     insert: vi.fn(async () => {}),
     getForDate: vi.fn(async () => null),
     ...overrides,
-  };
+  } as unknown as IStreakRepository;
 }
 
 describe('StreakService', () => {
   let service: StreakService;
   let mockMemService: MemorizationService;
   let mockRepo: IStreakRepository;
-  let mockUserIdResolver: () => Promise<string | null>;
+  let mockUserIdResolver: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     mockMemService = makeMockMemorizationService();

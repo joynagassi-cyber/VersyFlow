@@ -35,8 +35,10 @@ import {
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/button';
+import { Tilt3DCard } from '@/components/ui/shader-card';
 import { BibleReaderSkeleton } from '@/components/ui/ScreenSkeletons';
 import { useBibleData } from '@/hooks/useBibleData';
+import { cn } from '@/lib/utils';
 import type { ExerciseStrategy } from '@/domains/memorization/entities';
 
 /**
@@ -190,22 +192,43 @@ export default function MemorizationStartScreen() {
           <p className="max-w-prose text-base leading-relaxed text-text-secondary">{t('memory.noVerseChosenHint', 'Choisissez un verset dans la Bible : la méthode s’appliquera à son texte.')}</p>
         )}
 
-        <fieldset className="space-y-2">
+        <fieldset>
           <legend className="mb-4 font-serif text-xl">{t('memory.chooseMethod', 'Choisir une méthode')}</legend>
-          {STRATEGIES.map((s) => {
-            const active = selected === s.id;
-            const Icon = ICONS[s.id] ?? Eye;
-            return (
-              <label key={s.id} className="flex min-h-12 cursor-pointer items-center gap-4 border-b border-border py-4 text-start">
-                <input type="radio" name="memory-method" value={s.id} checked={active} onChange={() => setSelected(s.id)} className="h-5 w-5 shrink-0 accent-primary" />
-                <DuoIcon icon={Icon} size={20} className="shrink-0 text-text-secondary" />
-                <span className="min-w-0 flex-1">
-                  <span className="card-title block">{t(s.key, s.id)}</span>
-                  <span className="text-sm text-text-muted">{t(s.detail, s.id)}</span>
-                </span>
-              </label>
-            );
-          })}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {STRATEGIES.map((s) => {
+              const active = selected === s.id;
+              const Icon = ICONS[s.id] ?? Eye;
+              return (
+                <Tilt3DCard
+                  key={s.id}
+                  tiltStrength={6.5}
+                  parallax={0.9}
+                  className={cn(
+                    'transition-colors',
+                    active && 'border-primary ring-1 ring-primary/40',
+                  )}
+                >
+                  <label className="flex min-h-20 cursor-pointer items-start gap-4 p-4 text-start">
+                    <input
+                      type="radio"
+                      name="memory-method"
+                      value={s.id}
+                      checked={active}
+                      onChange={() => setSelected(s.id)}
+                      className="mt-1 h-5 w-5 shrink-0 accent-primary"
+                    />
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-tint text-primary">
+                      <DuoIcon icon={Icon} size={20} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="card-title block">{t(s.key, s.id)}</span>
+                      <span className="mt-1 block text-sm text-text-muted">{t(s.detail, s.id)}</span>
+                    </span>
+                  </label>
+                </Tilt3DCard>
+              );
+            })}
+          </div>
         </fieldset>
 
         {hasCoordinates && (loading || failed) && <p id="method-blocked" className="text-sm text-text-secondary">{t('practice.startBlocked')}</p>}

@@ -1,42 +1,55 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FullScreenPage } from '@/components/layout/FullScreenPage';
+import AuthEditorialScreen from '@/components/auth/AuthEditorialScreen';
 import { useAuthStore } from '@/store/auth-store';
 import { completeOnboardingForAccount } from '@/onboarding/completion';
-import { FullScreenPage } from '@/components/layout/FullScreenPage';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { isDemoMode } from '@/dev/demo-mode';
 
+/**
+ * Login screen — architecture éditoriale en diptyque avec carrousel de
+ * versets inclinés, motifs d'enluminure et connexion directe ou mode démo.
+ */
 export default function LoginScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const signIn = useAuthStore((s) => s.signIn);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault(); setBusy(true); setError('');
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (email: string, password: string) => {
+    setError(null);
+    setBusy(true);
     try {
-      await signIn(email.trim(), password);
+      await signIn(email, password);
       const accountId = useAuthStore.getState().user?.userId;
-      if (!accountId) throw new Error(t('auth.loginError', 'Connexion impossible'));
+      if (!accountId) {
+        throw new Error(t('auth.loginError', 'Connexion impossible'));
+      }
       await completeOnboardingForAccount(accountId);
       navigate('/tabs/home', { replace: true });
-    } catch (err) { setError(err instanceof Error ? err.message : t('auth.loginError', 'Connexion impossible')); }
-    finally { setBusy(false); }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : t('auth.loginError', 'Connexion impossible'),
+      );
+    } finally {
+      setBusy(false);
+    }
   };
-  return <FullScreenPage><div className="onboard-auth">
-    <Link to="/onboarding/welcome" className="onboard-back">← {t('common.back', 'Retour')}</Link>
-    <p className="onboard-eyebrow">VERSYFLOW</p><h1>{t('onboardingJourney.signInTitle', 'Heureux de vous revoir')}</h1>
-    <p>{t('onboardingJourney.signInDesc', 'Connectez-vous pour retrouver votre espace.')}</p>
-    <form onSubmit={(event) => { void submit(event); }} className="onboard-form">
-      {isDemoMode && <p>{t('onboardingJourney.demoNotice', 'Démo locale : utilisez des identifiants fictifs, sans mot de passe personnel. Ce compte ne sera pas synchronisé.')}</p>}
-      <label>{t('auth.email', 'Adresse e-mail')}<Input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-      <label>{t('onboardingJourney.password', 'Mot de passe')}<Input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-      {error && <p role="alert" className="text-error">{error}</p>}
-      <Button type="submit" disabled={busy}>{busy ? t('common.loading', 'Chargement…') : t('onboardingJourney.signIn', 'Se connecter')}</Button>
-    </form><Link to="/auth/signup">{t('onboardingJourney.createAccount', 'Créer mon compte')}</Link>
-  </div></FullScreenPage>;
+
+  return (
+    <FullScreenPage column={false} className="!p-0">
+      <AuthEditorialScreen
+        mode="login"
+        heading={<h1>{t('onboardingJourney.signInTitle')}</h1>}
+        subtitle={t('onboardingJourney.signInDesc')}
+        submitLabel={t('onboardingJourney.signIn')}
+        busy={busy}
+        error={error}
+        onSubmitCredentials={handleSubmit}
+      />
+    </FullScreenPage>
+  );
 }

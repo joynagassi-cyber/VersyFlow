@@ -84,15 +84,6 @@ export interface IMemorizationSessionEngine {
   nextVerse(): boolean;
   /** Move to previous verse; returns false if already at first verse */
   prevVerse(): boolean;
-  /** Jump to a verse by zero-based index; returns false when out of range */
-  goToVerse(index: number): boolean;
-  /** Whether the verse at the given zero-based index was rated in this mounted session */
-  isVerseRated(index?: number): boolean;
-  /** Snapshot of zero-based indices rated in this mounted passage session. */
-  getRatedVerseIndices(): number[];
-  /** Restore ratings known in this mounted session without touching records or FSRS. */
-  restoreRatedVerseIndices(indices: readonly number[]): void;
-
   /** Rate the current verse with FSRS. Returns the built MemorizationRecord (null on guard). */
   rateCurrentVerse(rating: Rating, now?: Date | number): Promise<MemorizationRecord | null>;
   /** Get data for the currently displayed verse */
@@ -183,42 +174,15 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
   nextVerse(): boolean {
     if (this.verses.length <= 1 || this.currentIndex >= this.verses.length - 1) return false;
     this.currentIndex++;
-    this.phase = this.isVerseRated(this.currentIndex) ? 'rated' : 'preview';
+    this.phase = 'preview';
     return true;
   }
 
   prevVerse(): boolean {
     if (this.currentIndex <= 0) return false;
     this.currentIndex--;
-    this.phase = this.isVerseRated(this.currentIndex) ? 'rated' : 'preview';
+    this.phase = 'preview';
     return true;
-  }
-
-  /** Jump directly to a verse in the active passage, preserving rated state. */
-  goToVerse(index: number): boolean {
-    if (!Number.isInteger(index) || index < 0 || index >= this.verses.length) return false;
-    this.currentIndex = index;
-    this.phase = this.isVerseRated(index) ? 'rated' : 'preview';
-    return true;
-  }
-
-  isVerseRated(index: number = this.currentIndex): boolean {
-    return this.ratedVerseIndices.has(index);
-  }
-
-  getRatedVerseIndices(): number[] {
-    return [...this.ratedVerseIndices].sort((a, b) => a - b);
-  }
-
-  restoreRatedVerseIndices(indices: readonly number[]): void {
-    this.ratedVerseIndices.clear();
-    for (const index of indices) {
-      if (Number.isSafeInteger(index) && index >= 0 && index < this.verses.length) {
-        this.ratedVerseIndices.add(index);
-      }
-    }
-    this.completedCount = this.ratedVerseIndices.size;
-    this.phase = this.isVerseRated(this.currentIndex) ? 'rated' : 'preview';
   }
 
   // ---- rating / scoring ----
@@ -374,11 +338,6 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
       reviewCount: existingRecord ? existingRecord.reviewCount + 1 : 1,
       totalReviewMinutes: existingRecord?.totalReviewMinutes ?? 0,
       wordPerformance: existingRecord?.wordPerformance ?? [],
-      // « Mots à risque » : préférence d'affichage réversible — jamais lue par
-      // FSRS, mais perdue si on reconstruit l'enregistrement champ par champ.
-      ...(existingRecord?.fragileWordsAck
-        ? { fragileWordsAck: [...existingRecord.fragileWordsAck] }
-        : {}),
       targetId: existingRecord?.targetId ?? recordKey,
       targetType: 'single-verse',
       ...(existingRecord?.appliedAttempts &&

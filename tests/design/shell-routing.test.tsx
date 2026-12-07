@@ -67,8 +67,8 @@ function setViewportWidth(width: number) {
       addListener: () => undefined,
       removeListener: () => undefined,
       dispatchEvent: () => false,
-    };
-  });
+    } as unknown as MediaQueryList;
+  }) as typeof window.matchMedia;
 }
 
 let container: HTMLDivElement | null = null;

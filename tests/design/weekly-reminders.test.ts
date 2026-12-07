@@ -424,7 +424,7 @@ describe('planning hebdomadaire', () => {
     let pendingQueue: SimNotif[] = [];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -515,7 +515,7 @@ describe('planning hebdomadaire', () => {
     ];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -632,7 +632,7 @@ describe('planning hebdomadaire', () => {
     }));
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -751,7 +751,7 @@ describe('planning hebdomadaire', () => {
     }));
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -855,7 +855,7 @@ describe('planning hebdomadaire', () => {
     }));
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -963,7 +963,7 @@ describe('planning hebdomadaire', () => {
     let pendingQueue: SimNotif[] = [];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -1165,7 +1165,7 @@ describe('planning hebdomadaire', () => {
             await gate.promise;
           }
           return {
-            notifications: pendingQueue.map((n) => ({ ...n })),
+            notifications: pendingQueue.map((n) => ({ ...n })) as never[],
           };
         });
         mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -1313,7 +1313,7 @@ describe('planning hebdomadaire', () => {
           await stageGate;
         }
         return {
-          notifications: pendingQueue.map((n) => ({ ...n })),
+          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
         };
       });
       mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -1457,7 +1457,7 @@ describe('planning hebdomadaire', () => {
           await stageGate;
         }
         return {
-          notifications: pendingQueue.map((n) => ({ ...n })),
+          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
         };
       });
       mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -1574,7 +1574,7 @@ describe('planning hebdomadaire', () => {
     });
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: weeklyOnlyQueue.map((n) => ({ ...n })),
+      notifications: weeklyOnlyQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -1644,7 +1644,7 @@ describe('planning hebdomadaire', () => {
     // 1. Préemption synchrone immédiate (pendant `import(...)` / `reconvergenceChain`, avant tout appel natif)
     let pendingQueue: SimNotif[] = [{ id: 999, title: 'Foreign', body: 'keep' }];
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -1722,7 +1722,7 @@ describe('planning hebdomadaire', () => {
           await stageGate;
         }
         return {
-          notifications: pendingQueue.map((n) => ({ ...n })),
+          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
         };
       });
       mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -2104,7 +2104,7 @@ describe('planning hebdomadaire', () => {
     let pendingQueue: SimNotif[] = [];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
+      notifications: pendingQueue.map((n) => ({ ...n })) as never,
     }));
     mocks.cancel.mockImplementation(
       async (opts?: { notifications: Array<{ id: number }> }) => {

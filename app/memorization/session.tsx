@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
+import { Tilt3DCard } from '@/components/ui/shader-card';
 import { bibleBookName } from '@/lib/bible-book-name';
 import { cn } from '@/lib/utils';
 import { resolveBibleTextSource } from '@/services/bible-text-service';
@@ -45,17 +46,8 @@ import {
   fsrsRatingToString,
   mergeAppliedAttempts,
   type MemorizationRecord,
-  type PersistedAttemptRecord,
   type ReviewLogEntry,
 } from '@/domains/memorization/entities';
-import {
-  clearMemorizationSessionDraft,
-  memorizationDraftKey,
-  readMemorizationSessionDraft,
-  writeMemorizationSessionDraft,
-  type MemorizationSessionDraftV1,
-  type PendingSessionDraftV1,
-} from '@/domains/memorization/session-draft';
 import { eventBus, DomainEventTypes } from '@/services/events-service';
 import { MemorizationSessionSkeleton } from '@/components/ui/ScreenSkeletons';
 
@@ -98,17 +90,13 @@ function areOptionalRecordsEquivalent(
 }
 
 interface PendingSessionRating {
-  attemptId: string;
-  commitToken: string;
   rating: Rating;
   answeredAt: number;
-  sessionId: string | null;
-  startedAt: number | null;
   hasComputed: boolean;
   computedBase: MemorizationRecord | null;
   computedRecord: MemorizationRecord | null;
   persistedRecord: MemorizationRecord | null;
-  logEntry: (Omit<ReviewLogEntry, 'id'> & { id?: string }) | null;
+  logEntry: Omit<ReviewLogEntry, 'id'> | null;
   recordSaved: boolean;
   logSaved: boolean;
 }
@@ -147,10 +135,6 @@ export default function MemorizationSession() {
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const pendingRatingRef = useRef(new Map<number, PendingSessionRating>());
-  const sessionIdRef = useRef<string | null>(null);
-  const verseStartedAtRef = useRef<number | null>(null);
-  const draftKeyRef = useRef<string | null>(null);
-  const draftSuppressedRef = useRef(false);
 
   const bookIdParam = params.get('bookId') ?? '';
   const chapterParam = parseInt(params.get('chapter') ?? '0', 10);
@@ -175,10 +159,6 @@ export default function MemorizationSession() {
     setRevealed(false);
     setRated(false);
     setLastScheduledDays(null);
-    sessionIdRef.current = null;
-    verseStartedAtRef.current = null;
-    draftKeyRef.current = null;
-    draftSuppressedRef.current = false;
 
     let resolvedBook = bookIdParam;
     let resolvedChapter = chapterParam;
@@ -192,22 +172,6 @@ export default function MemorizationSession() {
         resolvedStart = parsed.verseStart;
         resolvedEnd = parsed.verseEnd;
       }
-    }
-
-    const finalResolvedEnd = resolvedEnd || resolvedStart;
-    const draftParams = {
-      profileId: learnerProfileId,
-      translationId,
-      bookId: resolvedBook,
-      chapter: resolvedChapter,
-      verseStart: resolvedStart,
-      verseEnd: finalResolvedEnd,
-    };
-    const restoredDraft = resolvedBook && resolvedChapter && resolvedStart
-      ? readMemorizationSessionDraft(memorizationDraftKey(draftParams), draftParams)
-      : null;
-    if (resolvedBook && resolvedChapter && resolvedStart) {
-      draftKeyRef.current = memorizationDraftKey(draftParams);
     }
 
     if (!resolvedBook || !resolvedChapter || !resolvedStart) {
@@ -227,7 +191,7 @@ export default function MemorizationSession() {
 
         // Hydrate existing records so prior FSRS stability, favorites, and createdAt are preserved
         const initialRecords: MemorizationRecord[] = [];
-        const finalEnd = finalResolvedEnd;
+        const finalEnd = resolvedEnd || resolvedStart;
         for (let v = resolvedStart; v <= finalEnd; v++) {
           const existing = await service.getMemorizedRecord(
             resolvedBook,
@@ -254,47 +218,7 @@ export default function MemorizationSession() {
         );
         if (cancelled) return;
 
-        if (restoredDraft) {
-          memorizationEngine.restoreRatedVerseIndices(restoredDraft.ratedIndices);
-          memorizationEngine.goToVerse(restoredDraft.currentIndex);
-          sessionIdRef.current = restoredDraft.sessionId ?? crypto.randomUUID();
-          verseStartedAtRef.current = restoredDraft.verseStartedAt ?? Date.now();
-          const retryablePendingAttempts = restoredDraft.pendingAttempts.filter(
-            (attempt) => !attempt.recordSaved || !attempt.logSaved,
-          );
-          pendingRatingRef.current = new Map(
-            retryablePendingAttempts.map((attempt) => [
-              attempt.index,
-              {
-                attemptId: attempt.attemptId,
-                commitToken: attempt.commitToken,
-                rating: attempt.rating,
-                answeredAt: attempt.answeredAt,
-                sessionId: attempt.sessionId,
-                startedAt: attempt.startedAt,
-                hasComputed: false,
-                computedBase: null,
-                computedRecord: null,
-                persistedRecord: null,
-                logEntry: null,
-                recordSaved: attempt.recordSaved,
-                logSaved: attempt.logSaved,
-              },
-            ]),
-          );
-          setRevealed(restoredDraft.revealed);
-          setLastScheduledDays(restoredDraft.lastScheduledDays);
-        } else {
-          sessionIdRef.current = crypto.randomUUID();
-          verseStartedAtRef.current = Date.now();
-          pendingRatingRef.current = new Map();
-          setRevealed(false);
-          setLastScheduledDays(null);
-        }
-        const initialPending = pendingRatingRef.current.get(restoredDraft?.currentIndex ?? 0);
-        const canRetryInitial = initialPending != null && (!initialPending.recordSaved || !initialPending.logSaved);
         setEngine(memorizationEngine);
-        setRated(memorizationEngine.isVerseRated() && !canRetryInitial);
         setReference(
           refParam ||
             `${bibleBookName(resolvedBook, lang)} ${resolvedChapter}:${resolvedStart}${
@@ -340,62 +264,11 @@ export default function MemorizationSession() {
     lang,
   ]);
 
-  const isRetryablePending = useCallback((index: number) => {
-    const pending = pendingRatingRef.current.get(index);
-    return pending != null && (!pending.recordSaved || !pending.logSaved);
-  }, []);
-
   const refresh = useCallback(() => {
     if (!engine) return;
-    const currentIndex = engine.getCurrentVerseIndex();
     setProgress(engine.getProgress());
     setComplete(engine.isComplete());
-    // `rated` means the attempt is durably saved, not merely computed in the engine.
-    setRated(engine.isVerseRated(currentIndex) && !isRetryablePending(currentIndex));
-  }, [engine, isRetryablePending]);
-
-  const saveDraft = useCallback((overrides: Partial<MemorizationSessionDraftV1> = {}) => {
-    if (!engine || !draftKeyRef.current || draftSuppressedRef.current) return false;
-    const currentIndex = engine.getCurrentVerseIndex();
-    const total = engine.getTotalVerses();
-    const verseEnd = verseStart + total - 1;
-    const pendingAttempts: PendingSessionDraftV1[] = [...pendingRatingRef.current.entries()].map(
-      ([index, state]) => ({
-        index,
-        attemptId: state.attemptId,
-        commitToken: state.commitToken,
-        rating: state.rating,
-        answeredAt: state.answeredAt,
-        sessionId: state.sessionId,
-        startedAt: state.startedAt,
-        recordSaved: state.recordSaved,
-        logSaved: state.logSaved,
-      }),
-    );
-    const draft: MemorizationSessionDraftV1 = {
-      version: 1,
-      profileId: learnerProfileId,
-      translationId,
-      bookId,
-      chapter,
-      verseStart,
-      verseEnd,
-      sessionId: sessionIdRef.current,
-      verseStartedAt: verseStartedAtRef.current,
-      currentIndex,
-      revealed,
-      ratedIndices: engine.getRatedVerseIndices(),
-      pendingAttempts,
-      lastScheduledDays,
-      updatedAt: Date.now(),
-      ...overrides,
-    };
-    return writeMemorizationSessionDraft(draftKeyRef.current, draft);
-  }, [bookId, chapter, engine, lastScheduledDays, learnerProfileId, revealed, translationId, verseStart]);
-
-  useEffect(() => {
-    saveDraft();
-  }, [saveDraft]);
+  }, [engine]);
 
   const persistPendingRating = useCallback(
     async (state: PendingSessionRating) => {
@@ -462,38 +335,6 @@ export default function MemorizationSession() {
                         r.translationId === verse.translationId,
                     ) ?? null);
             let effectivePrior = liveExisting ?? enginePrior;
-
-            // A crash may have happened after the record write but before the UI
-            // observed it. `appliedAttempts` is the durable marker for that write;
-            // recover it rather than applying FSRS a second time.
-            const recoveredAttempt = effectivePrior?.appliedAttempts?.find(
-              (attempt) => attempt.attemptId === state.attemptId,
-            );
-            if (recoveredAttempt && effectivePrior) {
-              const recoveredRecord: MemorizationRecord = {
-                ...effectivePrior,
-                id: canonicalId,
-              };
-              if (
-                typeof (engine as { commitVerseRecord?: unknown })
-                  .commitVerseRecord === 'function'
-              ) {
-                engine.commitVerseRecord(recoveredRecord);
-              } else if (
-                typeof (engine as { syncRecord?: unknown }).syncRecord ===
-                  'function'
-              ) {
-                engine.syncRecord(recoveredRecord);
-              }
-              state.persistedRecord = recoveredRecord;
-              state.logEntry = {
-                ...recoveredAttempt.logEntry,
-                memorizationRecordId: canonicalId,
-              };
-              state.recordSaved = true;
-              saveDraft();
-              return;
-            }
 
             let computed: MemorizationRecord | null = null;
             if (
@@ -578,60 +419,12 @@ export default function MemorizationSession() {
                   ? computed.bibleVerseReference
                   : `${bibleBookName(computed.bookId, lang)} ${computed.chapterNumber}:${computed.verseNumber}`;
 
+            const mergedAttempts = mergeAppliedAttempts(
+              effectivePrior?.appliedAttempts,
+              computed.appliedAttempts,
+            );
             const priorStability = effectivePrior?.fsrsState?.stability ?? 0;
             const priorDifficulty = effectivePrior?.fsrsState?.difficulty ?? 0;
-            const logEntry = {
-              id: state.attemptId,
-              memorizationRecordId: canonicalId,
-              answeredAt: state.answeredAt,
-              rating: fsrsRatingToString(state.rating),
-              actualInterval: computed.fsrsState.elapsedDays ?? null,
-              predictedInterval: computed.fsrsState.nextInterval ?? 0,
-              stabilityBefore: priorStability,
-              stabilityAfter: computed.fsrsState.stability,
-              difficultyBefore: priorDifficulty,
-              difficultyAfter: computed.fsrsState.difficulty,
-              wordPerformance: [],
-              attemptEvidence: {
-                version: 1 as const,
-                activity: 'review' as const,
-                family: 'recall' as const,
-                translationId: verse.translationId,
-                profileId: learnerProfileId,
-                sessionId: state.sessionId,
-                startedAt: state.startedAt,
-                completedAt: state.answeredAt,
-                hintsUsed: null,
-                answerReveal: 'manual' as const,
-                priorFeedbackViews: null,
-                maskRatio: null,
-                objective: { score: null, scoreKind: null, referenceCorrect: null },
-                subjectiveRating: state.rating,
-                fsrsRating: state.rating,
-              },
-            };
-            const attemptRecord: PersistedAttemptRecord = {
-              attemptId: state.attemptId,
-              commitToken: state.commitToken,
-              kind: 'review',
-              scheduledDays: computed.fsrsState.nextInterval ?? 0,
-              dueMs: computed.nextReviewAt ?? state.answeredAt,
-              answeredAt: state.answeredAt,
-              rating: state.rating,
-              nextState: computed.fsrsState,
-              durationMs: state.startedAt == null
-                ? 0
-                : Math.max(0, state.answeredAt - state.startedAt),
-              logEntry,
-            };
-            const mergedAttempts = mergeAppliedAttempts(
-              mergeAppliedAttempts(
-                effectivePrior?.appliedAttempts,
-                computed.appliedAttempts,
-              ),
-              [attemptRecord],
-            );
-
             const persistedFavorite =
               effectivePrior !== null ? effectivePrior.favorite : computed.favorite;
             const persistedTags =
@@ -695,7 +488,18 @@ export default function MemorizationSession() {
             }
 
             state.persistedRecord = finalPersisted;
-            state.logEntry = logEntry;
+            state.logEntry = {
+              memorizationRecordId: canonicalId,
+              answeredAt: state.answeredAt,
+              rating: fsrsRatingToString(state.rating),
+              actualInterval: computed.fsrsState.elapsedDays ?? null,
+              predictedInterval: computed.fsrsState.nextInterval ?? 0,
+              stabilityBefore: priorStability,
+              stabilityAfter: computed.fsrsState.stability,
+              difficultyBefore: priorDifficulty,
+              difficultyAfter: computed.fsrsState.difficulty,
+              wordPerformance: [],
+            };
             state.recordSaved = true;
           } catch (err) {
             if (
@@ -710,49 +514,6 @@ export default function MemorizationSession() {
         });
       }
 
-      if (state.recordSaved && !state.logEntry) {
-        // A record write may have completed before the page was interrupted. Reconstruct the
-        // journal payload from the applied-attempt ledger rather than asking FSRS to run again.
-        const repoCandidate = typeof repo.getById === 'function'
-          ? await repo.getById(userId, canonicalId)
-          : null;
-        const serviceCandidate = typeof service.getMemorizedRecord === 'function'
-          ? await service.getMemorizedRecord(
-              verse.bookId,
-              verse.chapter,
-              verse.verse,
-              verse.translationId,
-              learnerProfileId,
-            )
-          : null;
-        const engineCandidate = engine.getRecords().find(
-          (record) =>
-            record.bookId === verse.bookId &&
-            record.chapterNumber === verse.chapter &&
-            record.verseNumber === verse.verse &&
-            record.translationId === verse.translationId,
-        ) ?? null;
-        const durableRecord =
-          pickFreshestRecord(repoCandidate, serviceCandidate) ?? engineCandidate;
-        const recoveredAttempt = durableRecord?.appliedAttempts?.find(
-          (attempt) => attempt.attemptId === state.attemptId,
-        );
-        if (!durableRecord || !recoveredAttempt) {
-          throw new Error('[MemorizationSession] written attempt is missing its durable ledger entry');
-        }
-        state.persistedRecord = {
-          ...durableRecord,
-          id: canonicalId,
-        };
-        state.logEntry = {
-          ...recoveredAttempt.logEntry,
-          memorizationRecordId: canonicalId,
-        };
-        saveDraft();
-      }
-
-      saveDraft();
-
       if (
         typeof (service as { saveReviewLog?: unknown }).saveReviewLog ===
         'function'
@@ -761,11 +522,9 @@ export default function MemorizationSession() {
           // Never swallow review_log write failures: surface `saveError` and allow idempotent retry
           await service.saveReviewLog(state.logEntry, learnerProfileId);
           state.logSaved = true;
-          saveDraft();
         }
       } else {
         state.logSaved = true;
-        saveDraft();
       }
 
       if (streakService && typeof streakService.incrementStreak === 'function') {
@@ -773,7 +532,7 @@ export default function MemorizationSession() {
       }
       notifyPracticeCompleted(lang);
     },
-    [engine, lang, learnerProfileId, saveDraft],
+    [engine, lang, learnerProfileId],
   );
 
   const verseData = engine ? engine.getCurrentVerseData() : null;
@@ -831,20 +590,6 @@ export default function MemorizationSession() {
   const totalVerses = engine.getTotalVerses();
   const currentIndex = engine.getCurrentVerseIndex();
 
-  const navigateToVerse = (index: number) => {
-    setSaveError(false);
-    setRevealed(false);
-    if (engine.goToVerse(index)) {
-      verseStartedAtRef.current = Date.now();
-      refresh();
-      saveDraft({
-        revealed: false,
-        currentIndex: index,
-        verseStartedAt: verseStartedAtRef.current,
-      });
-    }
-  };
-
   const closeSession = () => {
     eventBus.emit({
       id: crypto.randomUUID(),
@@ -861,35 +606,19 @@ export default function MemorizationSession() {
         abandonedByClose: true,
       },
     });
-    draftSuppressedRef.current = true;
-    if (draftKeyRef.current) clearMemorizationSessionDraft(draftKeyRef.current);
     engine.abandon();
     goBackSafely(navigate);
   };
 
   const rateVerse = async (rating: Rating) => {
-    const pendingForVerse = pendingRatingRef.current.get(currentIndex);
-    const canRetryPending =
-      pendingForVerse != null &&
-      (!pendingForVerse.recordSaved || !pendingForVerse.logSaved);
-    if (!canRetryPending && engine.isVerseRated(currentIndex)) {
-      // Navigation may have reset the local banner; durable rated state still
-      // protects a verse that has already committed FSRS in this session.
-      setRated(true);
-      return;
-    }
-    let pendingState = pendingForVerse;
+    let pendingState = pendingRatingRef.current.get(currentIndex);
     if (
       !pendingState ||
       (!pendingState.recordSaved && pendingState.rating !== rating)
     ) {
       pendingState = {
-        attemptId: crypto.randomUUID(),
-        commitToken: crypto.randomUUID(),
         rating,
         answeredAt: Date.now(),
-        sessionId: sessionIdRef.current,
-        startedAt: verseStartedAtRef.current,
         hasComputed: false,
         computedBase: null,
         computedRecord: null,
@@ -899,7 +628,6 @@ export default function MemorizationSession() {
         logSaved: false,
       };
       pendingRatingRef.current.set(currentIndex, pendingState);
-      saveDraft();
     }
 
     await persistPendingRating(pendingState);
@@ -909,30 +637,21 @@ export default function MemorizationSession() {
     );
     setRated(true);
     refresh();
-    saveDraft();
   };
 
   const proceedSession = () => {
     setSaveError(false);
     setRevealed(false);
+    setRated(false);
     engine.nextVerse();
-    verseStartedAtRef.current = Date.now();
     refresh();
     if (engine.isComplete()) {
-      draftSuppressedRef.current = true;
-      if (draftKeyRef.current) clearMemorizationSessionDraft(draftKeyRef.current);
       navigate('/memorization/confirm', {
         state: {
           reference,
           strategy: strategyParam,
           scheduledDays: lastScheduledDays ?? undefined,
         },
-      });
-    } else {
-      saveDraft({
-        revealed: false,
-        currentIndex: engine.getCurrentVerseIndex(),
-        verseStartedAt: verseStartedAtRef.current,
       });
     }
   };
@@ -979,48 +698,29 @@ export default function MemorizationSession() {
         </p>
       </div>
 
-      {totalVerses > 1 && (
-        <nav aria-label={t('rehearsal.passageNavigation', 'Versets du passage à travailler')} className="mx-auto mb-4 flex max-w-prose items-center gap-3">
-          <label htmlFor="session-verse-jump" className="shrink-0 text-sm font-medium text-text-secondary">
-            {t('rehearsal.passageNavigation', 'Versets du passage à travailler')}
-          </label>
-          <select
-            id="session-verse-jump"
-            value={currentIndex}
-            disabled={busy}
-            onChange={(event) => navigateToVerse(Number(event.target.value))}
-            className="min-h-12 w-full rounded-sm border border-border bg-transparent px-3 py-2 text-base text-text-primary"
+      <section className="mx-auto max-w-prose">
+        <Tilt3DCard tiltStrength={6.5} parallax={0.9} className="p-6">
+          <p className="mb-6 text-base leading-relaxed text-text-secondary">
+            {t('journey.recallBeforeReveal')}
+          </p>
+          {revealed && (
+            <blockquote
+              id="session-answer"
+              className="mb-6 font-serif text-2xl leading-relaxed text-text-primary"
+            >
+              {verseData?.text}
+            </blockquote>
+          )}
+          <Button
+            variant={revealed ? 'outline' : 'default'}
+            className="min-h-12"
+            aria-expanded={revealed}
+            aria-controls="session-answer"
+            onClick={() => setRevealed((value) => !value)}
           >
-            {Array.from({ length: totalVerses }, (_, index) => verseStart + index).map((number, index) => (
-              <option key={`${number}-${index}`} value={index}>
-                {t('rehearsal.verseNumber', 'Verset {{number}}', { number })}
-              </option>
-            ))}
-          </select>
-        </nav>
-      )}
-
-      <section className="mx-auto max-w-prose border-y border-border py-8">
-        <p className="mb-6 text-base leading-relaxed text-text-secondary">
-          {t('journey.recallBeforeReveal')}
-        </p>
-        {revealed && (
-          <blockquote
-            id="session-answer"
-            className="mb-6 font-serif text-2xl leading-relaxed text-text-primary"
-          >
-            {verseData?.text}
-          </blockquote>
-        )}
-        <Button
-          variant={revealed ? 'outline' : 'default'}
-          className="min-h-12"
-          aria-expanded={revealed}
-          aria-controls="session-answer"
-          onClick={() => setRevealed((value) => !value)}
-        >
-          {t(revealed ? 'journey.hideText' : 'journey.showText')}
-        </Button>
+            {t(revealed ? 'journey.hideText' : 'journey.showText')}
+          </Button>
+        </Tilt3DCard>
       </section>
       {saveError && (
         <p role="alert" className="mx-auto mt-6 max-w-prose text-base text-error">
@@ -1090,17 +790,11 @@ export default function MemorizationSession() {
           className="flex-1"
           disabled={currentIndex === 0 || busy}
           onClick={() => {
-            verseStartedAtRef.current = Date.now();
-            if (engine.prevVerse()) {
-              setSaveError(false);
-              setRevealed(false);
-              refresh();
-              saveDraft({
-                revealed: false,
-                currentIndex: engine.getCurrentVerseIndex(),
-                verseStartedAt: verseStartedAtRef.current,
-              });
-            }
+            setSaveError(false);
+            setRevealed(false);
+            setRated(false);
+            engine.prevVerse();
+            refresh();
           }}
         >
           <DuoIcon icon={ArrowLeft} size={16} className="directional" />

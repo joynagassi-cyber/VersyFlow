@@ -18,12 +18,10 @@ vi.mock('@/services/telemetry-service-factory', () => ({
 }));
 
 vi.mock('@/services/telemetry-listener', () => ({
-  TelemetryListener: vi.fn(function (this: unknown) {
-    return {
-      start: vi.fn(),
-      stop: vi.fn(),
-    };
-  }),
+  TelemetryListener: vi.fn().mockImplementation(() => ({
+    start: vi.fn(),
+    stop: vi.fn(),
+  })),
 }));
 
 describe('app-telemetry-wiring', () => {

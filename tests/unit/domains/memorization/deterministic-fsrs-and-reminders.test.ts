@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, beforeEach } from 'vitest';
 import {
   Rating,
   TsFsrsEngine,
@@ -535,71 +535,5 @@ describe('Intelligent Local Push & Humane Spaced Follow-Ups', () => {
       locale: 'fr',
     });
     expect(emptyPlanSnap.plannedNotifications).toEqual([]);
-  });
-});
-
-describe('Reference-recall pedagogy (P-005)', () => {
-  const engine = new TsFsrsEngine();
-
-  it('recommends realistic ratings per objective accuracy', () => {
-    expect(
-      evaluateLearningAttempt({ modality: 'reference-recall', accuracy: 1 }, 'fr')
-        .recommendedRating,
-    ).toBe(Rating.EASY);
-    expect(
-      evaluateLearningAttempt({ modality: 'reference-recall', accuracy: 0.9 }, 'fr')
-        .recommendedRating,
-    ).toBe(Rating.GOOD);
-    expect(
-      evaluateLearningAttempt({ modality: 'reference-recall', accuracy: 0.7 }, 'fr')
-        .recommendedRating,
-    ).toBe(Rating.HARD);
-    expect(
-      evaluateLearningAttempt({ modality: 'reference-recall', accuracy: 0.3 }, 'fr')
-        .recommendedRating,
-    ).toBe(Rating.AGAIN);
-    // A perfect text with a repeated-word occurrence still blocks the EASY slot.
-    expect(
-      evaluateLearningAttempt(
-        { modality: 'reference-recall', accuracy: 1, repeatedOccurrenceMisses: 1 },
-        'fr',
-      ).recommendedRating,
-    ).toBe(Rating.GOOD);
-  });
-
-  it('does NOT apply the passive-discovery new-card cap; AGAIN still honored', async () => {
-    const fresh = await engine.newState(0, T0);
-    const rawEasy = await engine.review(fresh, Rating.EASY, T0);
-    const reconciled = reconcileModalityReview({
-      previousState: fresh,
-      rawReview: rawEasy,
-      modality: 'reference-recall',
-      rating: Rating.EASY,
-      now: T0,
-    });
-    // Unlike discover (capped to ≤ 1 day on a new card), an objective
-    // reference-recall EASY is a real active-recall signal and schedules normally.
-    expect(reconciled.scheduledDays).toBe(rawEasy.scheduledDays);
-
-    const thirtyMinLater = T0 + 30 * 60_000;
-    const rawLapse = await engine.review(rawEasy.state, Rating.AGAIN, thirtyMinLater);
-    const lapse = reconcileModalityReview({
-      previousState: rawEasy.state,
-      rawReview: rawLapse,
-      modality: 'reference-recall',
-      rating: Rating.AGAIN,
-      now: thirtyMinLater,
-    });
-    expect(lapse.stability).toBeLessThan(rawEasy.state.stability);
-  });
-
-  it('builds interval previews for the reference-recall modality', () => {
-    const previews = buildRatingPreviews(undefined, {
-      now: T0,
-      locale: 'fr',
-      modality: 'reference-recall',
-    });
-    expect(previews[Rating.GOOD].dueAt).toBeGreaterThan(previews[Rating.AGAIN].dueAt);
-    expect(previews[Rating.EASY].dueAt).toBeGreaterThan(previews[Rating.GOOD].dueAt);
   });
 });

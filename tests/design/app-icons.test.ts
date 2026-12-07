@@ -167,7 +167,7 @@ describe("catalogue d'icônes d'application (33 variantes) — mobile, navigateu
       'src/shells/MobileShell.tsx',
       'src/components/navigation/HamburgerMenu.tsx',
       'src/components/onboarding/OnboardingShell.tsx',
-      'app/onboarding/welcome.tsx',
+      'src/components/onboarding/WelcomeStory.tsx',
       'app/settings/about.tsx',
       'app/splash.tsx',
     ]) {

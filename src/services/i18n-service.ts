@@ -9,7 +9,6 @@
  */
 
 import i18next from 'i18next';
-import type { TOptions } from 'i18next';
 import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, FALLBACK_LANGUAGE, isRTL, normalizeLocaleCode } from '@/domains/i18n/config';
 import type { Language } from '@/domains/i18n/config';
 
@@ -31,7 +30,7 @@ export class I18nService {
           return normalizeLocaleCode(i18next.language ?? DEFAULT_LANGUAGE);
         },
         t: (key: string, params?: Record<string, unknown>) => {
-          return i18next.t(key, params as TOptions);
+          return i18next.t(key, params);
         },
         isRTL: () => {
           const lng = normalizeLocaleCode(i18next.language ?? DEFAULT_LANGUAGE);

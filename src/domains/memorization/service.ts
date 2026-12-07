@@ -131,7 +131,7 @@ export class MemorizationService {
           : await this.fsrsEngine.newState(0, effectiveAnsweredAt);
         const review = await this.fsrsEngine.review(
           priorState,
-          origin.rating,
+          origin.rating as FsrsRating,
           effectiveAnsweredAt,
         );
         const nextStatus =
@@ -147,7 +147,6 @@ export class MemorizationService {
           fsrsState: review.state,
           favorite: existing ? existing.favorite : record.favorite,
           tags: existing ? [...existing.tags] : record.tags,
-          fragileWordsAck: existing ? existing.fragileWordsAck : record.fragileWordsAck,
           createdAt: existing?.createdAt ?? record.createdAt,
           lastReviewedAt: effectiveAnsweredAt,
           nextReviewAt: review.due.getTime(),

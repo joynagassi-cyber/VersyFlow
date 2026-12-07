@@ -26,7 +26,7 @@ const requested: string[] = [];
 
 beforeAll(() => {
   vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
-    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    const url = String(input);
     requested.push(url);
     try {
       return new Response(readFileSync(resolve(process.cwd(), `public${url}`), 'utf8'), { status: 200 });

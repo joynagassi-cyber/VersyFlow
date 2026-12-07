@@ -2,8 +2,7 @@
  * FSRS Realistic Pedagogical Accompaniment Layer
  *
  * Bridges raw mathematical FSRS-5 scheduling with real human cognition across
- * every learning mode in VersyFlow
- * (`discover`, `cloze`, `flashcard`, `write`, `reference-recall`, `review`):
+ * every learning mode in VersyFlow (`discover`, `cloze`, `flashcard`, `write`, `review`):
  * - Prevents mechanical interval inflation from passive / low-masking modes or
  *   rapid same-hour repetitions of the same verse.
  * - Recommends realistic ratings with clear, encouraging human explanations
@@ -17,13 +16,7 @@ import { Rating, type FsrsReview, type FsrsState, type IFsrsEngine } from './eng
 import { TsFsrsEngine, resolveFsrsClock, sanitizeFsrsState } from './ts-fsrs-engine';
 import { estimateRecall } from './retention';
 
-export type LearningModality =
-  | 'discover'
-  | 'cloze'
-  | 'flashcard'
-  | 'write'
-  | 'reference-recall'
-  | 'review';
+export type LearningModality = 'discover' | 'cloze' | 'flashcard' | 'write' | 'review';
 export type PedagogyLocale = 'fr' | 'en';
 export type MemoryPhaseKind =
   | 'discovery'
@@ -349,73 +342,6 @@ export function evaluateLearningAttempt(
           : 'A few hesitations remain: keeping a gentle interval protects your progress.',
       suggestDeeperMode: false,
     };
-  }
-
-  if (signals.modality === 'reference-recall') {
-    // The reference itself is the retrieval cue; the produced text is compared
-    // objectively (LCS / expected words). Effort sits between the flashcard
-    // (self-rated recognition) and the write mode (fully unaided recall).
-    if (accuracy >= 0.97 && repeatedMisses === 0 && hintsUsed === 0) {
-      return {
-        recommendedRating: Rating.EASY,
-        headline:
-          locale === 'fr'
-            ? 'Verset restitué sans hésitation'
-            : 'Verse recalled without hesitation',
-        guidance:
-          locale === 'fr'
-            ? 'Depuis la seule référence, le texte est venu naturellement : un grand pas espacé est mérité.'
-            : 'From the reference alone, the text came naturally: a wide, confident step.',
-        suggestDeeperMode: false,
-      };
-    }
-
-    if (accuracy >= 0.85) {
-      return {
-        recommendedRating: Rating.GOOD,
-        headline:
-          locale === 'fr'
-            ? 'Rappel solide depuis la référence'
-            : 'Solid recall from the reference',
-        guidance:
-          repeatedMisses > 0
-            ? locale === 'fr'
-              ? 'Attention à un mot répété dans le verset : rythme Bon recommandé.'
-              : 'Watch out for a repeated word occurrence in this verse: Good pace recommended.'
-            : locale === 'fr'
-              ? 'Le texte est bien ancré : rythme Bon idéal pour consolider.'
-              : 'The text is well anchored: Good pace fits best to consolidate.',
-        suggestDeeperMode: false,
-      };
-    }
-
-    if (accuracy >= 0.65) {
-      return {
-        recommendedRating: Rating.HARD,
-        headline:
-          locale === 'fr'
-            ? 'Restitution partielle depuis la référence'
-            : 'Partial recall from the reference',
-        guidance:
-          locale === 'fr'
-            ? 'La référence guide bien, mais des passages manquent : Difficile maintient un accompagnement rapproché.'
-            : 'The reference guides you, but some phrases are missing: Hard keeps supportive short spacing.',
-        suggestDeeperMode: false,
-      };
-    }
-
-    return {
-      recommendedRating: Rating.AGAIN,
-      headline:
-        locale === 'fr'
-          ? 'La référence parle, le texte résiste encore'
-          : 'The reference speaks, the text resists for now',
-        guidance:
-          locale === 'fr'
-            ? 'C’est le mode charnière : revoir brièvement le Masquer ou les Cartes va débloquer la suite.'
-            : 'This is the hinge mode: a brief Mask or Cards pass will unlock it.',
-        suggestDeeperMode: false,
-      };
   }
 
   if (signals.modality === 'write') {

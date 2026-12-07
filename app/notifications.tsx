@@ -209,20 +209,18 @@ export default function NotificationsScreen() {
       };
       setNotifications((prev) => [item, ...prev].slice(0, 30));
     };
-    const textOf = (v: unknown): string =>
-      typeof v === 'string' ? v : typeof v === 'number' || typeof v === 'boolean' ? String(v) : '';
     const payloadOf = (ev: DomainEvent): Record<string, unknown> => ev.payload;
     const onMemorized = (ev: DomainEvent) =>
       toLive(
         'reminder',
         tRef.current('notifications.memorizedTitle', 'Verset memorise'),
-        textOf(payloadOf(ev).reference),
+        String(payloadOf(ev).reference ?? ''),
       );
     const onReview = (ev: DomainEvent) =>
       toLive(
         'system',
         tRef.current('notifications.reviewDoneTitle', 'Revision terminee'),
-        textOf(payloadOf(ev).reference),
+        String(payloadOf(ev).reference ?? ''),
       );
     const onMilestone = () =>
       toLive(
@@ -234,7 +232,7 @@ export default function NotificationsScreen() {
       toLive(
         'system',
         tRef.current('notifications.streakLive', 'Serie prolongee'),
-        textOf(payloadOf(ev).streak),
+        String(payloadOf(ev).streak ?? ''),
       );
     eventBus.on(DomainEventTypes.VERSE_MEMORIZED, onMemorized);
     eventBus.on(DomainEventTypes.REVIEW_COMPLETED, onReview);

@@ -931,7 +931,7 @@ export class NotificationService {
         nowDate,
         notifications: adaptiveNotifications.map((n) => ({
           ...n,
-          schedule: n.schedule,
+          schedule: n.schedule as unknown as Record<string, unknown>,
         })),
         recompute: async (liveNow: Date) => {
           const liveSettings = loadAdaptiveReminderSettings();
@@ -975,7 +975,7 @@ export class NotificationService {
             id: item.id,
             title: item.title,
             body: item.body,
-            schedule: { at: item.at },
+            schedule: { at: item.at } as unknown as Record<string, unknown>,
           }));
         },
       });
@@ -1003,7 +1003,7 @@ export class NotificationService {
           LocalNotifications,
           allToSchedule.map((n) => ({
             ...n,
-            schedule: n.schedule,
+            schedule: n.schedule as unknown as Record<string, unknown>,
           })),
         );
         ownWrites += 1;

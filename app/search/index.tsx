@@ -361,7 +361,11 @@ export default function SearchScreen() {
         {results.length > 0 ? (
           <div className="mt-5 space-y-3 pb-6">
             <p className="text-sm text-text-muted">
-              {results.length} {t('search.results', 'resultat(s)')}
+              {results.length}{' '}
+              {t('search.results', {
+                count: results.length,
+                defaultValue: 'résultat(s)',
+              })}
             </p>
             {results.map((result) => (
               <div key={result.id} className="glass bible-card rounded-2xl p-4">

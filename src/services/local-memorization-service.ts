@@ -31,7 +31,6 @@ import {
   isMemorizationRecordCasConflictError,
   mergeAppliedAttempts,
 } from '@/domains/memorization/entities';
-import { activityFamily } from '@/domains/memorization/attempt-contract';
 export { MemorizationRecordCasConflictError };
 import type {
   MemorizationRecord,
@@ -346,7 +345,6 @@ function cloneRecordSnapshot(record: MemorizationRecord): MemorizationRecord {
     fsrsState: { ...record.fsrsState },
     verseTexts: record.verseTexts ? [...record.verseTexts] : undefined,
     tags: Array.isArray(record.tags) ? [...record.tags] : [],
-    fragileWordsAck: record.fragileWordsAck ? [...record.fragileWordsAck] : undefined,
     wordPerformance: Array.isArray(record.wordPerformance)
       ? record.wordPerformance.map((wp) => ({ ...wp }))
       : [],
@@ -666,9 +664,6 @@ export class LocalMemorizationService extends MemorizationService {
       ...(record.appliedAttempts && record.appliedAttempts.length > 0
         ? { appliedAttempts: record.appliedAttempts }
         : {}),
-      ...(record.fragileWordsAck && record.fragileWordsAck.length > 0
-        ? { fragileWordsAck: record.fragileWordsAck }
-        : {}),
     } as Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>;
   }
 
@@ -955,7 +950,7 @@ export class LocalMemorizationService extends MemorizationService {
               : await this.localFsrsEngine.newState(0, effectiveAnsweredAt);
             const rawReview = await this.localFsrsEngine.review(
               priorState,
-              origin.rating,
+              origin.rating as FsrsRating,
               effectiveAnsweredAt,
             );
 
@@ -966,7 +961,7 @@ export class LocalMemorizationService extends MemorizationService {
                 previousState: existing?.fsrsState ?? null,
                 rawReview,
                 modality: origin.modality as LearningModality,
-                rating: origin.rating,
+                rating: origin.rating as FsrsRating,
                 maskRatio: origin.maskRatio,
                 now: effectiveAnsweredAt,
               });
@@ -983,7 +978,7 @@ export class LocalMemorizationService extends MemorizationService {
 
             const nextStatus = deriveNextStatus(
               existing?.status,
-              origin.rating,
+              origin.rating as FsrsRating,
               nextState,
             );
             const nextWords = origin.wordObservations?.length
@@ -1012,7 +1007,6 @@ export class LocalMemorizationService extends MemorizationService {
               fsrsState: nextState,
               favorite: nextFavorite,
               tags: nextTags,
-              fragileWordsAck: existing ? existing.fragileWordsAck : record.fragileWordsAck,
               createdAt: nextCreatedAt,
               lastReviewedAt: effectiveAnsweredAt,
               nextReviewAt,
@@ -1133,66 +1127,6 @@ export class LocalMemorizationService extends MemorizationService {
     });
   }
 
-  /**
-   * Set or clear a learner's acknowledgement of fragile words in the
-   * « Mots à risque » panel. A reversible UI preference only: it never touches
-   * FSRS scheduling, review counts, or the `wordPerformance` history — it just
-   * hides/shows the rows the learner has already reviewed.
-   */
-  async setFragileWordAck(
-    recordId: string,
-    wordIndices: number[],
-    acked: boolean,
-  ): Promise<boolean> {
-    const userId = await this.ownerOrThrow();
-    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(
-      userId,
-      recordId,
-    );
-    const indices = Array.from(
-      new Set(
-        (wordIndices ?? []).filter(
-          (index) => Number.isInteger(index) && index >= 0,
-        ),
-      ),
-    );
-    return withRecordMutationLock(lockKey, async () => {
-      const existing = await this.resolveExistingByIdOrKey(userId, recordId);
-      if (!existing) return false;
-      const canonicalExistingId = this.computeCanonicalId(userId, existing);
-      const execute = async (target: MemorizationRecord) => {
-        const current = new Set(
-          Array.isArray(target.fragileWordsAck) ? target.fragileWordsAck : [],
-        );
-        for (const index of indices) {
-          if (acked) current.add(index);
-          else current.delete(index);
-        }
-        const nextAck = [...current].sort((a, b) => a - b);
-        const next: MemorizationRecord = {
-          ...target,
-          fragileWordsAck: nextAck.length > 0 ? nextAck : undefined,
-        };
-        await this.repo.upsert(userId, this.toRepoRecord(next));
-        return true;
-      };
-      if (canonicalExistingId !== targetId) {
-        return withRecordMutationLock(
-          `${userId}:${canonicalExistingId}`,
-          async () => {
-            const refreshed = await this.resolveExistingByIdOrKey(
-              userId,
-              recordId,
-            );
-            if (!refreshed) return false;
-            return execute(refreshed);
-          },
-        );
-      }
-      return execute(existing);
-    });
-  }
-
   async updateRecordAfterReview(
     recordId: string,
     rating: FsrsRating,
@@ -1206,12 +1140,8 @@ export class LocalMemorizationService extends MemorizationService {
     profileId?: string,
     now?: Date | number,
     attemptId?: string,
-    evidence?: {
-      sessionId: string | null;
-      startedAt: number | null;
-      answerReveal: 'manual' | 'automatic' | null;
-    },
   ): Promise<boolean> {
+    void profileId;
     const nowMs = resolveFsrsClock(now).getTime();
     const userId = await this.ownerOrThrow();
     const trimmedAttemptId =
@@ -1242,7 +1172,7 @@ export class LocalMemorizationService extends MemorizationService {
           }
           emitReviewEvents(
             lockedRecord.id,
-            persistedAttempt.rating,
+            persistedAttempt.rating as FsrsRating,
             persistedAttempt.nextState,
             persistedAttempt.logEntry,
             persistedAttempt.durationMs,
@@ -1317,25 +1247,6 @@ export class LocalMemorizationService extends MemorizationService {
         difficultyBefore: priorDifficulty,
         difficultyAfter: newFsrsState.difficulty,
         wordPerformance: snapshots,
-        ...(evidence ? {
-          attemptEvidence: {
-            version: 1 as const,
-            activity: 'review' as const,
-            family: 'recall' as const,
-            translationId: lockedRecord.translationId,
-            profileId: profileId ?? this.myProfileId,
-            sessionId: evidence.sessionId,
-            startedAt: evidence.startedAt,
-            completedAt: nowMs,
-            hintsUsed: null,
-            answerReveal: evidence.answerReveal,
-            priorFeedbackViews: null,
-            maskRatio: null,
-            objective: { score: null, scoreKind: null, referenceCorrect: null },
-            subjectiveRating: rating,
-            fsrsRating: rating,
-          },
-        } : {}),
       };
 
       const commitToken = crypto.randomUUID();
@@ -1489,7 +1400,7 @@ export class LocalMemorizationService extends MemorizationService {
           }
           emitReviewEvents(
             existing.id,
-            persistedAttempt.rating,
+            persistedAttempt.rating as FsrsRating,
             persistedAttempt.nextState,
             persistedAttempt.logEntry,
             persistedAttempt.durationMs,
@@ -1585,24 +1496,6 @@ export class LocalMemorizationService extends MemorizationService {
         difficultyBefore,
         difficultyAfter: nextState.difficulty,
         wordPerformance: mergedWords.map(toWordPerformanceSnapshot),
-        attemptEvidence: {
-          version: 1,
-          activity: params.modality,
-          family: activityFamily(params.modality),
-          translationId: params.translationId,
-          profileId: params.profileId ?? existing?.learnerProfileId ?? this.myProfileId,
-          sessionId: null,
-          startedAt: null,
-          completedAt: nowMs,
-          hintsUsed: null,
-          answerReveal: null,
-          priorFeedbackViews: null,
-          maskRatio: params.modality === 'cloze' ? (params.maskRatio ?? null) : null,
-          objective: { score: null, scoreKind: null, referenceCorrect: null },
-          // This low-level API does not establish whether the rating was chosen by a person.
-          subjectiveRating: null,
-          fsrsRating: params.rating,
-        },
       };
 
       const commitToken = crypto.randomUUID();
@@ -1639,7 +1532,6 @@ export class LocalMemorizationService extends MemorizationService {
         fsrsState: nextState,
         favorite: existing?.favorite ?? false,
         tags: existing?.tags ?? [],
-        fragileWordsAck: existing?.fragileWordsAck ? [...existing.fragileWordsAck] : undefined,
         createdAt: existing?.createdAt ?? nowMs,
         lastReviewedAt: nowMs,
         nextReviewAt: dueMs,

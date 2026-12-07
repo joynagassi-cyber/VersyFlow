@@ -87,7 +87,7 @@ function makeFakeStreakRepository(db: ReturnType<typeof makeMockDb>): IStreakRep
   return {
     insert: insertSpy,
     getForDate: async () => null,
-  };
+  } as unknown as IStreakRepository;
 }
 
 // ---------------------------------------------------------------------------

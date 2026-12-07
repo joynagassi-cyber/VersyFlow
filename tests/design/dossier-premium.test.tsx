@@ -113,7 +113,7 @@ describe('Dossier « Premium » v0.8 — Contrats D1 à D15', () => {
     expect(useAppearanceStore.getState().sessionMotionDegraded).toBe(false);
   });
 
-  it('D8 : ViewTransition avec repli sûr et ModeSwitcher accessible (raccourcis 1–5, masquage clavier mobile)', () => {
+  it('D8 : ViewTransition avec repli sûr et ModeSwitcher accessible (raccourcis 1–4, masquage clavier mobile)', () => {
     let executed = false;
     runViewTransition(() => {
       executed = true;
@@ -125,10 +125,10 @@ describe('Dossier « Premium » v0.8 — Contrats D1 à D15', () => {
       <ModeSwitcher active="reveal" onChange={onChange} recommendedNext="mask" />,
     );
     const buttons = container.querySelectorAll('button[aria-keyshortcuts]');
-    expect(buttons).toHaveLength(5);
+    expect(buttons).toHaveLength(4);
     expect(
       Array.from(buttons).map((b) => b.getAttribute('aria-keyshortcuts')),
-    ).toEqual(['1', '2', '3', '4', '5']);
+    ).toEqual(['1', '2', '3', '4']);
     fireEvent.click(buttons[1]);
     expect(onChange).toHaveBeenCalledWith('mask');
   });

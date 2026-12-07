@@ -3,10 +3,10 @@
  * Run this script to audit and fix all hardcoded color values
  */
 /* Legacy one-off script (déjà exécuté 2026-08) — conservé pour référence. */
-/* eslint-disable no-dupe-keys */
+/* eslint-disable @typescript-eslint/no-var-requires, no-dupe-keys */
 
-import fs from 'node:fs';
-import path from 'node:path';
+const fs = require('fs');
+const path = require('path');
 
 // Hardcoded color mappings from the design system
 const COLOR_REPLACEMENTS = {

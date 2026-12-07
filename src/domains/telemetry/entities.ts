@@ -359,7 +359,7 @@ export function redact(event: TelemetryEvent): TelemetryEvent {
   // each branch preserves `eventType` (which is not in SENSITIVE_FIELDS).
   return {
     ...event,
-    payload: redactPayload(event.payload),
+    payload: redactPayload(event.payload as unknown as Record<string, unknown>),
   } as TelemetryEvent;
 }
 

@@ -44,16 +44,18 @@ const ROUTE_ICONS: Record<string, typeof Home01Icon> = {
 export function PageIcon({
   group,
   path = '',
+  size = 24,
 }: {
   group: string;
   path?: string;
+  size?: number;
 }) {
   return (
     <DuoIcon
       icon={
         ROUTE_ICONS[path] ?? ICONS[group as keyof typeof ICONS] ?? Layers01Icon
       }
-      size={24}
+      size={size}
     />
   );
 }

@@ -4,7 +4,7 @@ const { state, read, t } = vi.hoisted(() => ({
   state: {
     family: { id: 'a', name: 'Family A' },
     user: { userId: 'owner' },
-    profile: null,
+    profile: null as unknown,
   },
   read: vi.fn(),
   t: (key: string, fallback?: string) => fallback || key,

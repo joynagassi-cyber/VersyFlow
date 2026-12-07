@@ -5,7 +5,6 @@
 
 import type { FsrsState} from '@/domains/fsrs';
 import { Rating } from '@/domains/fsrs';
-import type { AttemptEvidenceV1 } from './attempt-contract';
 
 /**
  * Map FSRS Rating enum to string representation for logging/storage
@@ -114,13 +113,6 @@ export interface MemorizationRecord {
 
   /** Word-by-word engagement data */
   wordPerformance: WordPerformance[];
-
-  /**
-   * Word indices the learner dismissed in the « Mots à risque » panel —
-   * a reversible UI preference, not a deletion of the underlying
-   * `wordPerformance` history and not an FSRS signal.
-   */
-  fragileWordsAck?: number[];
 
   /** Target ID (new field, for backward compat: same as id) */
   targetId?: string;
@@ -285,10 +277,6 @@ export function areRecordsEquivalentForCas(
     current.fsrsState?.nextInterval ===
       expectedWritten.fsrsState?.nextInterval &&
     sameStringList(current.tags, expectedWritten.tags) &&
-    (current.fragileWordsAck ?? []).length === (expectedWritten.fragileWordsAck ?? []).length &&
-    (current.fragileWordsAck ?? []).every(
-      (index, position) => index === expectedWritten.fragileWordsAck?.[position],
-    ) &&
     sameWordPerformanceList(
       current.wordPerformance,
       expectedWritten.wordPerformance,
@@ -630,9 +618,6 @@ export interface ReviewLogEntry {
 
   /** Word-level performance during this review */
   wordPerformance: WordPerformanceSnapshot[];
-
-  /** Present only for attempts that captured the versioned pedagogical evidence. */
-  attemptEvidence?: AttemptEvidenceV1;
 }
 
 export interface WordPerformanceSnapshot {

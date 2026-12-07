@@ -13,15 +13,6 @@
  * (Interface/Adapter rule) and there is no I/O of its own.
  */
 
-const textOf = (v: unknown): string =>
-  typeof v === 'string'
-    ? v
-    : typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean'
-      ? String(v)
-      : v == null
-        ? ''
-        : JSON.stringify(v);
-
 export interface QueryDriver {
   /** Run `sql` with positional params; returns rows as plain objects. */
   all(sql: string, ...params: unknown[]): Record<string, unknown>[];
@@ -246,7 +237,7 @@ export function runExtendedChecks(opts: {
     violations.push({
       check,
       detail: `${bad.length} row(s) — ${detail}`,
-      rows: bad.slice(0, 25).map((r) => textOf(r.id ?? r)),
+      rows: bad.slice(0, 25).map((r) => String(r.id ?? JSON.stringify(r))),
     });
   };
 
@@ -277,7 +268,7 @@ export function runExtendedChecks(opts: {
   }
   for (const r of rows.verse_relations) {
     const cid = r.conceptId;
-    if (cid != null && !validConceptIds.has(textOf(cid)))
+    if (cid != null && !validConceptIds.has(String(cid)))
       badConcepts.push({ id: String(r.id), conceptId: cid });
   }
   for (const r of rows.concept_relations) {
@@ -357,7 +348,7 @@ export function runExtendedChecks(opts: {
   // no_empty_communities
   add(
     'no_empty_communities',
-    rows.communities.filter((r) => Number(r.size ?? 0) < 1 || !textOf(r.name).trim()),
+    rows.communities.filter((r) => Number(r.size ?? 0) < 1 || !String(r.name ?? '').trim()),
     'a community row has size < 1 or no name'
   );
 
@@ -385,9 +376,9 @@ export function runExtendedChecks(opts: {
   // source:<label>) — two concepts folding to the same canonical key are
   // duplicates that Stage D was supposed to merge.
   const normKeyOf = (r: Record<string, unknown>): string => {
-    const k = textOf(r.key ?? r.canonical_key);
+    const k = String(r.key ?? r.canonical_key ?? '');
     if (k.length > 0) return k;
-    const label = textOf(r.canonicalLabel ?? r.canonical_label ?? r.label);
+    const label = String(r.canonicalLabel ?? r.canonical_label ?? r.label ?? '');
     return label
       .normalize('NFC')
       .toLowerCase()
@@ -448,7 +439,7 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
     violations.push({
       check,
       detail: `${bad.length} row(s) — ${detail}`,
-      rows: bad.slice(0, 25).map((r) => textOf(r.id ?? r)),
+      rows: bad.slice(0, 25).map((r) => String(r.id ?? JSON.stringify(r))),
     });
   };
 
@@ -469,7 +460,7 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
   );
   add(
     'orphan_fk_communities',
-    rows.communities.filter((r) => r.sourceConceptId != null && !conceptIds.has(textOf(r.sourceConceptId))),
+    rows.communities.filter((r) => r.sourceConceptId != null && !conceptIds.has(String(r.sourceConceptId))),
     'community anchor has no concept row'
   );
 
@@ -531,7 +522,7 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
   // 5. Community provenance.
   add(
     'community_provenance',
-    rows.communities.filter((r) => !r.source || textOf(r.source).length === 0),
+    rows.communities.filter((r) => !r.source || String(r.source).length === 0),
     'a community row has no structural-partition provenance'
   );
 
@@ -543,7 +534,7 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
     linkedSet.add(String(r.fromConceptId));
     linkedSet.add(String(r.toConceptId));
   }
-  for (const r of rows.communities) if (r.sourceConceptId != null) linkedSet.add(textOf(r.sourceConceptId));
+  for (const r of rows.communities) if (r.sourceConceptId != null) linkedSet.add(String(r.sourceConceptId));
   const linked = Array.from(linkedSet).filter((id) => conceptIds.has(id)).length;
   const orphanRatio = total === 0 ? 0 : (total - linked) / total;
   const orphanOk = orphanRatio <= orphanThreshold;

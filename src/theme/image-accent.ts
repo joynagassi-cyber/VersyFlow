@@ -71,7 +71,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => img.decode().then(() => done(() => resolve(img))).catch((error) => done(() => reject(error instanceof Error ? error : new Error(String(error)))));
+    img.onload = () => img.decode().then(() => done(() => resolve(img))).catch((error) => done(() => reject(error)));
     img.onerror = () => done(() => reject(new Error('image-accent: chargement impossible')));
     img.src = src;
   });

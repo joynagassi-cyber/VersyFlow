@@ -1,22 +1,16 @@
 /**
- * Highlight store — surlignages de versets, avec couleur.
+ * Highlight store — surlignages de versets, avec palette chromatique de 20 teintes.
  *
- * CE QUI A CHANGÉ, ET POURQUOI
- * ----------------------------
- * Le magasin ne retenait qu'un `Set` de clés : un verset était surligné, ou il
- * ne l'était pas, toujours dans la même teinte déduite de l'accent. Impossible
- * de distinguer « ce que je veux mémoriser » de « ce que je veux relire ».
+ * Chaque identifiant (`gold`, `yellow`, `blue`, `white`, `black`…) correspond
+ * dans `src/styles/globals.css` à :
+ *   - une pastille ronde franche (`--hl-<id>`) pour l'indicateur et le sélecteur,
+ *   - un lavis translucide calibré séparément pour les surfaces claires et
+ *     sombres (`--hl-wash-<id>`) afin que la texture du papier, du dégradé ou
+ *     du thème image traverse le surlignage tout en préservant la lisibilité.
  *
- * Il retient maintenant une COULEUR par verset. Cinq teintes, dont la première
- * est l'accent actif — c'est celle qui s'applique par défaut, comme demandé.
- *
- * Migration : l'ancien format était un tableau de clés (`string[]`). Un tableau
- * est relu comme « tout en accent » plutôt que comme « rien » : un surlignage
- * existant ne doit pas disparaître parce que la forme des données a changé.
- *
- * La couleur n'est PAS stockée en valeur CSS mais en identifiant (`gold`,
- * `leaf`…). Le CSS décide de la teinte réelle, donc les cinq pastilles suivent
- * le thème, le mode sombre et les 39 presets sans qu'on y retouche.
+ * Migration : l'ancien format tableau (`string[]`) et les anciens identifiants
+ * (`accent`, `leaf`, `lagoon`, `sky`, `indigo`, `violet`, `coral`, `rose`,
+ * `amber`, `sand`) sont convertis sans perte vers leur équivalent direct.
  */
 
 import { create } from 'zustand';
@@ -25,13 +19,105 @@ import { MmkvStorage } from '@/infrastructure/storage';
 const storage = new MmkvStorage();
 const STORAGE_KEY = 'versyflow:highlights';
 
-/** Les cinq pastilles. L'ordre est celui de l'affichage dans la barre. */
-export const HIGHLIGHT_COLOR_IDS = ['accent', 'gold', 'leaf', 'sky', 'violet'] as const;
+/**
+ * Les trente-quatre couleurs de surlignage : la palette lumineuse de référence
+ * en tête de rail, suivie de nuances éditoriales pastel et minérales harmonisées.
+ */
+export const HIGHLIGHT_COLOR_IDS = [
+  'gold',
+  'yellow',
+  'orange',
+  'green',
+  'teal',
+  'blue',
+  'purple',
+  'pink',
+  'red',
+  'champagne',
+  'honey',
+  'peach',
+  'apricot',
+  'maroon',
+  'blush',
+  'magenta',
+  'orchid',
+  'lavender',
+  'periwinkle',
+  'navy',
+  'azure',
+  'cyan',
+  'mint',
+  'emerald',
+  'sage',
+  'lime',
+  'olive',
+  'terracotta',
+  'brown',
+  'white',
+  'silver',
+  'gray',
+  'slate',
+  'black',
+] as const;
+
 export type HighlightColorId = (typeof HIGHLIGHT_COLOR_IDS)[number];
-export const DEFAULT_HIGHLIGHT_COLOR: HighlightColorId = 'accent';
+export const DEFAULT_HIGHLIGHT_COLOR: HighlightColorId = 'gold';
+
+export const HIGHLIGHT_THEMES = [
+  { id: 'gold', labelKey: 'bible.highlightColors.gold' },
+  { id: 'yellow', labelKey: 'bible.highlightColors.yellow' },
+  { id: 'orange', labelKey: 'bible.highlightColors.orange' },
+  { id: 'green', labelKey: 'bible.highlightColors.green' },
+  { id: 'teal', labelKey: 'bible.highlightColors.teal' },
+  { id: 'blue', labelKey: 'bible.highlightColors.blue' },
+  { id: 'purple', labelKey: 'bible.highlightColors.purple' },
+  { id: 'pink', labelKey: 'bible.highlightColors.pink' },
+  { id: 'red', labelKey: 'bible.highlightColors.red' },
+  { id: 'champagne', labelKey: 'bible.highlightColors.champagne' },
+  { id: 'honey', labelKey: 'bible.highlightColors.honey' },
+  { id: 'peach', labelKey: 'bible.highlightColors.peach' },
+  { id: 'apricot', labelKey: 'bible.highlightColors.apricot' },
+  { id: 'maroon', labelKey: 'bible.highlightColors.maroon' },
+  { id: 'blush', labelKey: 'bible.highlightColors.blush' },
+  { id: 'magenta', labelKey: 'bible.highlightColors.magenta' },
+  { id: 'orchid', labelKey: 'bible.highlightColors.orchid' },
+  { id: 'lavender', labelKey: 'bible.highlightColors.lavender' },
+  { id: 'periwinkle', labelKey: 'bible.highlightColors.periwinkle' },
+  { id: 'navy', labelKey: 'bible.highlightColors.navy' },
+  { id: 'azure', labelKey: 'bible.highlightColors.azure' },
+  { id: 'cyan', labelKey: 'bible.highlightColors.cyan' },
+  { id: 'mint', labelKey: 'bible.highlightColors.mint' },
+  { id: 'emerald', labelKey: 'bible.highlightColors.emerald' },
+  { id: 'sage', labelKey: 'bible.highlightColors.sage' },
+  { id: 'lime', labelKey: 'bible.highlightColors.lime' },
+  { id: 'olive', labelKey: 'bible.highlightColors.olive' },
+  { id: 'terracotta', labelKey: 'bible.highlightColors.terracotta' },
+  { id: 'brown', labelKey: 'bible.highlightColors.brown' },
+  { id: 'white', labelKey: 'bible.highlightColors.white' },
+  { id: 'silver', labelKey: 'bible.highlightColors.silver' },
+  { id: 'gray', labelKey: 'bible.highlightColors.gray' },
+  { id: 'slate', labelKey: 'bible.highlightColors.slate' },
+  { id: 'black', labelKey: 'bible.highlightColors.black' },
+] as const satisfies ReadonlyArray<{ id: HighlightColorId; labelKey: string }>;
+
+const LEGACY_COLOR_MAP: Readonly<Record<string, HighlightColorId>> = {
+  accent: 'gold',
+  amber: 'orange',
+  coral: 'red',
+  rose: 'magenta',
+  leaf: 'green',
+  lagoon: 'teal',
+  sky: 'blue',
+  indigo: 'navy',
+  violet: 'purple',
+  sand: 'brown',
+};
 
 export function isHighlightColor(value: unknown): value is HighlightColorId {
-  return typeof value === 'string' && (HIGHLIGHT_COLOR_IDS as readonly string[]).includes(value);
+  return (
+    typeof value === 'string' &&
+    (HIGHLIGHT_COLOR_IDS as readonly string[]).includes(value)
+  );
 }
 
 export interface HighlightState {
@@ -39,8 +125,12 @@ export interface HighlightState {
   keys: string[];
   /** Clé → couleur. C'est la source de vérité. */
   marks: Record<string, HighlightColorId>;
+  /** Dernière teinte choisie par l'utilisateur comme couleur préférée. */
+  preferredColor: HighlightColorId;
   /** Applique une couleur à plusieurs versets d'un coup. */
   mark: (keys: string[], color?: HighlightColorId) => void;
+  /** Mémorise la couleur préférée de l'utilisateur. */
+  setPreferredColor: (color: HighlightColorId) => void;
   /** Retire le surlignage de plusieurs versets. */
   clear: (keys: string[]) => void;
   /** Bascule un verset (compatibilité : un seul verset à la fois). */
@@ -52,10 +142,13 @@ export interface HighlightState {
 interface PersistedV2 {
   v: 2;
   marks: Record<string, HighlightColorId>;
+  preferredColor?: HighlightColorId;
 }
 
 /** Relit l'ancien format (tableau) comme le nouveau (objet versionné). */
-export function parseStoredHighlights(raw: string | null): Record<string, HighlightColorId> {
+export function parseStoredHighlights(
+  raw: string | null,
+): Record<string, HighlightColorId> {
   if (!raw) return {};
   let parsed: unknown;
   try {
@@ -64,10 +157,11 @@ export function parseStoredHighlights(raw: string | null): Record<string, Highli
     return {};
   }
 
-  // v1 : `["gen:1:1", …]` — tout était de la couleur de l'accent.
   if (Array.isArray(parsed)) {
     const out: Record<string, HighlightColorId> = {};
-    for (const key of parsed) if (typeof key === 'string') out[key] = DEFAULT_HIGHLIGHT_COLOR;
+    for (const key of parsed) {
+      if (typeof key === 'string') out[key] = DEFAULT_HIGHLIGHT_COLOR;
+    }
     return out;
   }
 
@@ -76,15 +170,41 @@ export function parseStoredHighlights(raw: string | null): Record<string, Highli
     const out: Record<string, HighlightColorId> = {};
     if (source && typeof source === 'object') {
       for (const [key, value] of Object.entries(source)) {
-        // Une couleur inconnue (version future, donnée corrompue) retombe sur
-        // l'accent au lieu de perdre le surlignage.
-        out[key] = isHighlightColor(value) ? value : DEFAULT_HIGHLIGHT_COLOR;
+        if (isHighlightColor(value)) {
+          out[key] = value;
+        } else if (typeof value === 'string' && value in LEGACY_COLOR_MAP) {
+          out[key] = LEGACY_COLOR_MAP[value];
+        } else {
+          out[key] = DEFAULT_HIGHLIGHT_COLOR;
+        }
       }
     }
     return out;
   }
 
   return {};
+}
+
+function loadInitialPreferredColor(): HighlightColorId {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) ?? null;
+    if (!raw) return DEFAULT_HIGHLIGHT_COLOR;
+    const parsed: unknown = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      'preferredColor' in parsed
+    ) {
+      const candidate = (parsed as PersistedV2).preferredColor;
+      if (isHighlightColor(candidate)) return candidate;
+      if (typeof candidate === 'string' && candidate in LEGACY_COLOR_MAP) {
+        return LEGACY_COLOR_MAP[candidate];
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return DEFAULT_HIGHLIGHT_COLOR;
 }
 
 function loadInitial(): Record<string, HighlightColorId> {
@@ -96,8 +216,15 @@ function loadInitial(): Record<string, HighlightColorId> {
   }
 }
 
-function persist(marks: Record<string, HighlightColorId>): void {
-  const payload = JSON.stringify({ v: 2, marks } satisfies PersistedV2);
+function persist(
+  marks: Record<string, HighlightColorId>,
+  preferredColor: HighlightColorId,
+): void {
+  const payload = JSON.stringify({
+    v: 2,
+    marks,
+    preferredColor,
+  } satisfies PersistedV2);
   try {
     localStorage.setItem(STORAGE_KEY, payload);
   } catch {
@@ -107,22 +234,32 @@ function persist(marks: Record<string, HighlightColorId>): void {
 }
 
 const initial = loadInitial();
+const initialPreferredColor = loadInitialPreferredColor();
 
 export const useHighlightStore = create<HighlightState>((set, get) => {
-  const write = (marks: Record<string, HighlightColorId>) => {
-    set({ marks, keys: Object.keys(marks) });
-    persist(marks);
+  const write = (
+    marks: Record<string, HighlightColorId>,
+    preferredColor: HighlightColorId = get().preferredColor,
+  ) => {
+    set({ marks, keys: Object.keys(marks), preferredColor });
+    persist(marks, preferredColor);
   };
 
   return {
     marks: initial,
     keys: Object.keys(initial),
+    preferredColor: initialPreferredColor,
 
     mark: (verseKeys, color = DEFAULT_HIGHLIGHT_COLOR) => {
       if (verseKeys.length === 0) return;
       const next = { ...get().marks };
       for (const key of verseKeys) next[key] = color;
-      write(next);
+      write(next, color);
+    },
+
+    setPreferredColor: (color) => {
+      set({ preferredColor: color });
+      persist(get().marks, color);
     },
 
     clear: (verseKeys) => {

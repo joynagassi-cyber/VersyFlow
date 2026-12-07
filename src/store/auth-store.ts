@@ -44,7 +44,7 @@ interface AuthUserExtras {
   default_translation?: string;
 }
 function extrasOf(user: unknown): AuthUserExtras {
-  return (user ?? {});
+  return (user ?? {}) as AuthUserExtras;
 }
 
 export const useAuthStore = create<AuthState>()(

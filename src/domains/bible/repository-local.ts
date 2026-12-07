@@ -66,7 +66,7 @@ export type BibleChapterData = z.infer<typeof BibleChapterDataSchema>;
 
 export const BibleBookDataSchema = z.object({
   id: z.string().min(2).max(12),
-  name: z.record(z.string(), z.string()),
+  name: z.record(z.string()),
   testament: z.enum(['old', 'new']),
   // Zero is tolerated: some editions carry commentary-only book slots.
   chapterCount: z.number().int().nonnegative(),
@@ -143,7 +143,7 @@ export function parseTranslationData(
     year: result.data.year,
     author: result.data.author,
     books: finalBooks,
-  };
+  } as BibleTranslationData;
 }
 
 // =====================================================================
@@ -238,7 +238,7 @@ export class LocalBibleRepository implements ILocalBibleRepository {
     // (hand-rolled `IBibleTextSource` implementations, raw JSON).
     const data = await this.source.load(translationId);
     const normalized: BibleTranslationData = this.canonicalOnly
-      ? { ...data, books: filterCanonicalBooks(data.books) }
+      ? { ...data, books: filterCanonicalBooks(data.books) } as BibleTranslationData
       : data;
     this.cache.set(translationId, normalized);
     return normalized;

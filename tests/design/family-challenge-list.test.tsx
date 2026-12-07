@@ -1,18 +1,13 @@
 import type * as FamilyKit from '@/components/family/FamilyKit';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-const { room, navigate } = vi.hoisted(() => {
-  const room: {
-    family: { id: string; name: string } | null;
-    familyId: string | null;
-    signedOut: boolean;
-    members: Array<{ accountId: string; name: string; hasProfile: boolean; role: string }>;
-    loading: boolean;
-    error: string | null;
-    reload: ReturnType<typeof vi.fn>;
-  } = {
-    family: { id: 'a', name: 'Family A' },
-    familyId: 'a',
+const { room, navigate } = vi.hoisted(() => ({
+  room: {
+    family: { id: 'a', name: 'Family A' } as {
+      id: string;
+      name: string;
+    } | null,
+    familyId: 'a' as string | null,
     signedOut: false,
     members: [
       { accountId: 'alice', name: 'Alice', hasProfile: true, role: 'member' },
@@ -20,9 +15,9 @@ const { room, navigate } = vi.hoisted(() => {
     loading: false,
     error: null,
     reload: vi.fn(),
-  };
-  return { room, navigate: vi.fn() };
-});
+  },
+  navigate: vi.fn(),
+}));
 vi.mock('@/hooks/useFamilyRoom', () => ({ useFamilyRoom: () => room }));
 vi.mock('react-router-dom', () => ({ useNavigate: () => navigate }));
 vi.mock('react-i18next', () => ({
@@ -30,7 +25,7 @@ vi.mock('react-i18next', () => ({
     t: (key: string, fallback?: unknown, vars?: Record<string, unknown>) =>
       typeof fallback === 'string'
         ? fallback.replace(/{{(\w+)}}/g, (_, name: string) =>
-            (typeof vars?.[name] === 'string' || typeof vars?.[name] === 'number' || typeof vars?.[name] === 'boolean' ? String(vars[name]) : ''),
+            String(vars?.[name] ?? ''),
           )
         : key,
   }),

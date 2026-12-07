@@ -143,7 +143,7 @@ export class SplitBibleTextSource implements IBibleTextSource {
         testament: bookMeta.testament,
         chapterCount: chapters.length,
         chapters,
-      });
+      } as BibleTranslationData['books'][number]);
     }
     // Le même contrat que le fichier monolithique : validation + canon.
     return parseTranslationData({
@@ -151,7 +151,7 @@ export class SplitBibleTextSource implements IBibleTextSource {
       language: index.language,
       name: index.name,
       year: index.year,
-      books: filterCanonicalBooks(books),
+      books: filterCanonicalBooks(books as never),
     });
   }
 

@@ -1,24 +1,13 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 
-const mocks = vi.hoisted((): {
-  navigate: ReturnType<typeof vi.fn>;
-  getChapter: ReturnType<typeof vi.fn>;
-  reload: ReturnType<typeof vi.fn>;
-  queue: ReturnType<typeof vi.fn>;
-  review: ReturnType<typeof vi.fn>;
-  update: ReturnType<typeof vi.fn>;
-  incrementStreak: ReturnType<typeof vi.fn>;
-  notifyCompleted: ReturnType<typeof vi.fn>;
-  params: URLSearchParams;
-  state: { reference?: string } | null;
-} => ({
+const mocks = vi.hoisted(() => ({
   navigate: vi.fn(), getChapter: vi.fn(), reload: vi.fn(),
   queue: vi.fn(), review: vi.fn(), update: vi.fn(),
   incrementStreak: vi.fn().mockResolvedValue(undefined),
   notifyCompleted: vi.fn(),
-  params: new URLSearchParams(), state: null,
+  params: new URLSearchParams(), state: null as unknown,
 }));
 vi.mock('react-router-dom', () => ({
   useNavigate: () => mocks.navigate, useSearchParams: () => [mocks.params],
@@ -111,34 +100,8 @@ describe('séance de révision — erreurs récupérables', () => {
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
     expect(await screen.findByText('practice.reviewInDays')).toBeTruthy();
     expect(mocks.update).toHaveBeenCalledTimes(2);
-    const first = mocks.update.mock.calls[0];
-    const retry = mocks.update.mock.calls[1];
-    expect(first[11]).toBe(retry[11]);
-    expect(first[12]).toEqual(retry[12]);
-    expect(first[12]).toEqual({
-      sessionId: expect.any(String),
-      startedAt: expect.any(Number),
-      answerReveal: 'manual',
-    });
     expect(mocks.incrementStreak).toHaveBeenCalledTimes(1);
     expect(mocks.notifyCompleted).toHaveBeenCalledTimes(1);
-  });
-  it('distingue la révélation automatique dans les données transmises', async () => {
-    mocks.queue.mockResolvedValue([{ id: 'v_auto', bibleVerseReference: 'Jean 3:16', bibleVerseText: 'Texte', fsrsState: {}, nextReviewAt: null }]);
-    mocks.review.mockResolvedValue({ state: {}, due: new Date(), scheduledDays: 4 });
-    mocks.update.mockResolvedValue(true);
-    vi.useFakeTimers();
-    try {
-      await act(async () => { render(<Review />); });
-      expect(screen.getByRole('button', { name: 'session.tapToReveal' })).toBeTruthy();
-      await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
-      fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
-      await act(async () => { await Promise.resolve(); });
-      expect(mocks.update).toHaveBeenCalledTimes(1);
-      expect(mocks.update.mock.calls[0][12]).toMatchObject({ answerReveal: 'automatic' });
-    } finally {
-      vi.useRealTimers();
-    }
   });
   it('traite updateRecordAfterReview retournant false (fiche introuvable) comme un échec sans streak ni notification et permet de recharger la file', async () => {
     mocks.queue

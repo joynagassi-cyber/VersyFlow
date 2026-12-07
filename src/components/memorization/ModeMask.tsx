@@ -1,29 +1,15 @@
 /**
- * ModeMask — le rappel par mots masqués, en saisie réelle (E).
- *
- * Connecté de bout en bout au moteur FSRS-5 et au suivi des occurrences de mots :
- *  1. Chaque mot masqué est une vraie case à remplir (`.mem-mask-input`).
- *  2. Trois paliers progressifs (`1/3`, `2/3`, `1`), avec priorité aux indices
- *     les plus oubliés (`forgottenFirst` alimenté par `wordPerformance`).
- *  3. Ignore proprement les jetons de pure ponctuation isolée (« , » , —) lors
- *     du masquage automatique afin de ne jamais piéger l'apprenant.
- *  4. Distingue chaque occurrence d'un mot répété par son indice exact `index`,
- *     propose une recommandation FSRS réaliste selon la densité de masquage,
- *     affiche les prochains intervalles réels et enregistre la performance mot à mot.
+ * ModeMask — Phase 4 rappel par mots masqués (§4.3), connecté de bout en bout à FSRS-5.
  */
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
   ArrowRight01Icon as ArrowRight,
   CheckIcon as Check,
-  MinusSignIcon as Minus,
-  PlusSignIcon as Plus,
-  RefreshIcon as Refresh,
-  SparklesIcon as Sparkles,
+  RotateCcwIcon as RotateCcw,
 } from '@/components/ui/solar-icons';
-import { RatingBar } from '@/components/ui/RatingBar';
 import { cn } from '@/lib/utils';
 import { hapticSuccess, hapticTap } from '@/lib/haptics';
 import { getComparisonEngine } from '@/services/recall-comparison-service';
@@ -40,8 +26,6 @@ import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 export interface ModeMaskProps {
   text: string;
   referenceLabel: string;
-  /** Existing record (used to seed the "auto" mask with the
-   *  most-forgotten words of this verse, when available). */
   record?: MemorizationRecord | null;
   onRate?: (rating: FsrsRating, context?: WorkspaceRateContext) => Promise<void>;
   onRecommendNext?: (score: number) => void;
@@ -103,23 +87,41 @@ export function spreadMaskedIndices(
   return picked.sort((a, b) => a - b);
 }
 
-/** Indices des mots les plus souvent oubliés, du plus oublié au moins oublié. */
 function forgottenFirst(record: MemorizationRecord | null | undefined): number[] {
   if (!record?.wordPerformance?.length) return [];
   return [...record.wordPerformance]
     .filter((entry) => entry.failedRecalls > 0)
     .sort(
       (a, b) =>
-        b.failedRecalls / Math.max(1, (b.correctRecalls ?? 0) + b.failedRecalls) -
-          a.failedRecalls / Math.max(1, (a.correctRecalls ?? 0) + a.failedRecalls) ||
+        b.failedRecalls /
+          Math.max(1, (b.correctRecalls ?? 0) + b.failedRecalls) -
+          a.failedRecalls /
+            Math.max(1, (a.correctRecalls ?? 0) + a.failedRecalls) ||
         b.failedRecalls - a.failedRecalls,
     )
     .map((entry) => entry.wordIndex);
 }
 
+function splitAttachedPunctuation(token: string): [string, string, string] {
+  const match = /^([«“"([\s]*)(.*?)([,.;:!?…»”")\]]*)$/u.exec(token);
+  if (!match) return ['', token, ''];
+  return [match[1], match[2], match[3]];
+}
+
+function foldForMaskComparison(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
+    .replace(/[^\p{L}\p{N}]/gu, '');
+}
+
 interface WordCheck {
   index: number;
   expected: string;
+  core: string;
   normalizedKey: string;
   given: string;
   correct: boolean;
@@ -137,13 +139,13 @@ export function ModeMask({
   const lang = i18n?.resolvedLanguage || i18n?.language;
   const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
   const startedAtRef = useRef<number>(Date.now());
+  const inputRefs = useRef<Record<number, HTMLInputElement | null>>({});
 
   const [maskMode, setMaskMode] = useState<MaskMode>('auto');
   const [level, setLevel] = useState<MaskLevel>(1);
   const [manualMasked, setManualMasked] = useState<Set<number>>(new Set());
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [checks, setChecks] = useState<WordCheck[] | null>(null);
-  const [priorFeedbackViews, setPriorFeedbackViews] = useState(0);
   const [saving, setSaving] = useState(false);
   const [savedRating, setSavedRating] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -151,7 +153,6 @@ export function ModeMask({
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
   const comparisonEngine = useMemo(() => getComparisonEngine(), []);
 
-  // Indices contenant de vrais caractères lexicaux (exclut « , » ou — isolés)
   const lexicalIndices = useMemo(() => {
     const valid: number[] = [];
     words.forEach((w, idx) => {
@@ -169,20 +170,38 @@ export function ModeMask({
     return map;
   }, [words, comparisonEngine]);
 
+  // §4.3 : Niveaux imbriqués (niveau 3 ⊃ niveau 2 ⊃ niveau 1)
   const autoMasked = useMemo(() => {
-    if (lexicalIndices.length === 0) return new Set<number>();
-    const count = maskedCountFor(level, lexicalIndices.length);
+    const total = lexicalIndices.length;
+    if (total === 0) return new Set<number>();
     const lexicalPosByWordIdx = new Map<number, number>();
-    lexicalIndices.forEach((wordIdx, pos) => lexicalPosByWordIdx.set(wordIdx, pos));
+    lexicalIndices.forEach((wordIdx, pos) =>
+      lexicalPosByWordIdx.set(wordIdx, pos),
+    );
     const mappedPriority = forgottenFirst(record)
       .map((wordIdx) => lexicalPosByWordIdx.get(wordIdx))
       .filter((pos): pos is number => pos !== undefined);
-    const chosenLexicalPositions = spreadMaskedIndices(
-      count,
-      lexicalIndices.length,
+
+    const lvl1 = spreadMaskedIndices(
+      maskedCountFor(1, total),
+      total,
       mappedPriority,
     );
-    return new Set(chosenLexicalPositions.map((pos) => lexicalIndices[pos]));
+    if (level === 1) {
+      return new Set(lvl1.map((pos) => lexicalIndices[pos]));
+    }
+    const lvl2 = spreadMaskedIndices(maskedCountFor(2, total), total, [
+      ...mappedPriority,
+      ...lvl1,
+    ]);
+    if (level === 2) {
+      return new Set(lvl2.map((pos) => lexicalIndices[pos]));
+    }
+    const lvl3 = spreadMaskedIndices(maskedCountFor(3, total), total, [
+      ...mappedPriority,
+      ...lvl2,
+    ]);
+    return new Set(lvl3.map((pos) => lexicalIndices[pos]));
   }, [level, record, lexicalIndices]);
 
   const masked = maskMode === 'auto' ? autoMasked : manualMasked;
@@ -192,20 +211,31 @@ export function ModeMask({
   );
 
   const locked = checks !== null;
+  const okCount = useMemo(
+    () => (checks ? checks.filter((check) => check.correct).length : 0),
+    [checks],
+  );
   const score = useMemo(() => {
     if (!checks || checks.length === 0) return 0;
-    return checks.filter((check) => check.correct).length / checks.length;
-  }, [checks]);
+    return okCount / checks.length;
+  }, [checks, okCount]);
+  const allCorrect = Boolean(checks && checks.length > 0 && okCount === checks.length);
 
   const effectiveMaskRatio = useMemo(() => {
     if (lexicalIndices.length === 0) return MASK_LEVELS[level - 1];
-    return Math.min(1, Math.max(0.15, maskedIndices.length / lexicalIndices.length));
+    return Math.min(
+      1,
+      Math.max(0.15, maskedIndices.length / lexicalIndices.length),
+    );
   }, [lexicalIndices.length, maskedIndices.length, level]);
 
   const repeatedOccurrenceMisses = useMemo(() => {
     if (!checks) return 0;
     return checks.filter(
-      (c) => !c.correct && c.normalizedKey && (occurrenceCounts.get(c.normalizedKey) ?? 1) > 1,
+      (c) =>
+        !c.correct &&
+        c.normalizedKey &&
+        (occurrenceCounts.get(c.normalizedKey) ?? 1) > 1,
     ).length;
   }, [checks, occurrenceCounts]);
 
@@ -240,32 +270,46 @@ export function ModeMask({
         label: t('session.ratingAgain', 'À revoir'),
         hint: ratingPreviews[FsrsRating.AGAIN].intervalText,
         recommended: pedagogy.recommendedRating === FsrsRating.AGAIN,
-        className: 'bg-error-light text-error',
       },
       {
         value: FsrsRating.HARD,
         label: t('session.ratingHard', 'Difficile'),
         hint: ratingPreviews[FsrsRating.HARD].intervalText,
         recommended: pedagogy.recommendedRating === FsrsRating.HARD,
-        className: 'bg-warning-light text-warning',
       },
       {
         value: FsrsRating.GOOD,
         label: t('session.ratingGood', 'Bon'),
         hint: ratingPreviews[FsrsRating.GOOD].intervalText,
         recommended: pedagogy.recommendedRating === FsrsRating.GOOD,
-        className: 'bg-primary text-on-primary',
       },
       {
         value: FsrsRating.EASY,
         label: t('session.ratingEasy', 'Facile'),
         hint: ratingPreviews[FsrsRating.EASY].intervalText,
         recommended: pedagogy.recommendedRating === FsrsRating.EASY,
-        className: 'bg-success-light text-success',
       },
     ],
     [t, ratingPreviews, pedagogy.recommendedRating],
   );
+
+  const selectMaskMode = (nextMode: MaskMode) => {
+    setMaskMode(nextMode);
+    setChecks(null);
+    setAnswers({});
+    setSavedRating(false);
+    setSaveError(false);
+  };
+
+  const selectLevel = (nextLevel: MaskLevel) => {
+    if (locked) return;
+    setMaskMode('auto');
+    setLevel(nextLevel);
+    setChecks(null);
+    setAnswers({});
+    setSavedRating(false);
+    setSaveError(false);
+  };
 
   const toggleWord = (index: number) => {
     if (locked) return;
@@ -278,36 +322,39 @@ export function ModeMask({
     });
   };
 
-  const changeLevel = (delta: 1 | -1) => {
-    if (locked) return;
-    setMaskMode('auto');
-    setLevel((previous) => {
-      const next = Math.min(3, Math.max(1, previous + delta)) as MaskLevel;
-      return next;
-    });
-  };
-
   const handleVerify = () => {
     if (maskedIndices.length === 0) return;
     const result: WordCheck[] = maskedIndices.map((index) => {
       const expected = words[index] ?? '';
-      const normalizedKey = comparisonEngine.normalize(expected);
+      const [, core] = splitAttachedPunctuation(expected);
+      const normalizedKey = comparisonEngine.normalize(core || expected);
+      const foldedExpected = foldForMaskComparison(core || expected);
       const given = (answers[index] ?? '').trim();
+      const foldedGiven = foldForMaskComparison(given);
       const correct =
-        normalizedKey.length === 0
+        foldedExpected.length === 0
           ? true
-          : given.length > 0 && comparisonEngine.normalize(given) === normalizedKey;
-      return { index, expected, normalizedKey, given, correct };
+          : given.length > 0 &&
+            (comparisonEngine.normalize(given) === normalizedKey ||
+              foldedGiven === foldedExpected);
+      return {
+        index,
+        expected,
+        core: core || expected,
+        normalizedKey,
+        given,
+        correct,
+      };
     });
     setChecks(result);
     setSavedRating(false);
     setSaveError(false);
-    const ratio = result.filter((check) => check.correct).length / result.length;
+    const ratio =
+      result.filter((check) => check.correct).length / result.length;
     onRecommendNext?.(ratio);
   };
 
   const handleRetry = () => {
-    setPriorFeedbackViews((count) => count + 1);
     setChecks(null);
     setAnswers({});
     setSavedRating(false);
@@ -315,7 +362,7 @@ export function ModeMask({
     startedAtRef.current = Date.now();
   };
 
-  const handleRate = async (value: number | string) => {
+  const handleRate = async (value: FsrsRating) => {
     if (!onRate || !checks || saving || savedRating) return;
     setSaving(true);
     setSaveError(false);
@@ -327,13 +374,10 @@ export function ModeMask({
         recalled: c.correct,
       }));
     try {
-      await onRate(value as FsrsRating, {
+      await onRate(value, {
         modality: 'cloze',
         maskRatio: effectiveMaskRatio,
         wordObservations: observations,
-        startedAt: startedAtRef.current,
-        objectiveScore: score,
-        priorFeedbackViews,
         durationMs: Math.max(1000, Date.now() - startedAtRef.current),
       });
       setSavedRating(true);
@@ -349,250 +393,280 @@ export function ModeMask({
     }
   };
 
-  const checkFor = (index: number) => checks?.find((check) => check.index === index);
-  const canGoDown = level > 1 && !locked;
-  const canGoUp = level < 3 && !locked;
+  const checkFor = (index: number) =>
+    checks?.find((check) => check.index === index);
+
+  const maskedHeaderCount =
+    maskedIndices.length === 1
+      ? t('workspace.wordsMaskedOne', '1 mot masqué')
+      : t('workspace.wordsMaskedMany', '{{count}} mots masqués', {
+          count: maskedIndices.length,
+        });
 
   return (
-    <div className="space-y-3">
-      <div className="mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none before:!hidden after:!hidden">
-        <div className="mb-4 flex items-center justify-between gap-2">
-          <span className="mem-case">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/></svg>
-            {referenceLabel}
-          </span>
-          <div className="inline-flex rounded-full bg-surface-tint p-0.5" role="group" aria-label={t('workspace.maskMode', 'Mode de masquage')}>
-            <button
-              type="button"
-              onClick={() => setMaskMode('auto')}
-              aria-pressed={maskMode === 'auto'}
-              className={cn(
-                'flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-bold transition',
-                maskMode === 'auto'
-                  ? 'bg-text-primary text-background shadow-sm'
-                  : 'text-text-secondary',
-              )}
-            >
-              <DuoIcon icon={Sparkles} size={16} />
-              {t('workspace.autoProgressive', 'Progressif')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMaskMode('manual')}
-              aria-pressed={maskMode === 'manual'}
-              className={cn(
-                'rounded-full px-3.5 py-1.5 text-xs font-bold transition',
-                maskMode === 'manual'
-                  ? 'bg-text-primary text-background shadow-sm'
-                  : 'text-text-secondary',
-              )}
-            >
-              {t('workspace.manualPick', 'Je choisis')}
-            </button>
-          </div>
+    <section aria-label={referenceLabel}>
+      {/* Rangée de contrôle au-dessus de la carte */}
+      <div className="mem4-bar2">
+        <div
+          className="mem4-seg is-two"
+          style={{ '--i': maskMode === 'auto' ? 0 : 1 } as CSSProperties}
+          role="radiogroup"
+          aria-label={t('workspace.maskMode', 'Choix des mots')}
+        >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={maskMode === 'auto'}
+            onClick={() => selectMaskMode('auto')}
+          >
+            {t('workspace.autoProgressive', 'Auto')}
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={maskMode === 'manual'}
+            onClick={() => selectMaskMode('manual')}
+          >
+            {t('workspace.manualPick', 'Je choisis')}
+          </button>
         </div>
 
-        {/* Niveau de masquage — deux boutons, une valeur, une explication. */}
-        <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl bg-surface-tint px-3 py-2">
-          <div className="min-w-0">
-            <p className="text-xs font-extrabold text-text-primary">
-              {t('workspace.maskLevel', 'Niveau de masquage')} ·{' '}
-              <span className="tabular-nums">{t('workspace.levelValue', 'Niveau {{level}} / 3', { level })}</span>
-            </p>
-            <p id="mem-mask-level-hint" className="text-2xs leading-tight text-text-muted">
-              {maskMode === 'manual'
-                ? t('workspace.manualMaskHint', 'Touchez un mot pour le masquer ou le démasquer.')
-                : t('workspace.maskLevelHint', 'Plus le niveau monte, plus il y a de mots à retrouver.')}
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => changeLevel(-1)}
-              disabled={!canGoDown}
-              aria-label={t('workspace.decreaseMask', 'Masquer moins de mots')}
+        {maskMode === 'auto' && (
+          <div className="mem4-lv">
+            <span className="tabular-nums">
+              {t('workspace.levelValue', 'Niveau {{level}} / 3', { level })}
+            </span>
+            <div
+              className="mem4-lv-bars"
+              role="group"
               aria-describedby="mem-mask-level-hint"
-              className="mem-level-btn"
+              aria-label={`${t('workspace.decreaseMask', 'Masquer moins de mots')} / ${t('workspace.increaseMask', 'Masquer plus de mots')}`}
             >
-              <DuoIcon icon={Minus} size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={() => changeLevel(1)}
-              disabled={!canGoUp}
-              aria-label={t('workspace.increaseMask', 'Masquer plus de mots')}
-              aria-describedby="mem-mask-level-hint"
-              className="mem-level-btn"
-            >
-              <DuoIcon icon={Plus} size={16} />
-            </button>
-          </div>
-        </div>
-
-        {/* Le verset : mots lisibles, cases vides là où il faut écrire. */}
-        <div className="mem-mask-flow">
-          {words.map((word, index) => {
-            const check = checkFor(index);
-            if (!masked.has(index)) {
-              return (
+              {([1, 2, 3] as const).map((lvl) => (
                 <button
-                  key={`${index}-${word}`}
+                  key={lvl}
                   type="button"
-                  onClick={() => toggleWord(index)}
                   disabled={locked}
-                  title={t('workspace.maskThisWord', 'Masquer ce mot')}
-                  className={cn('mem-mask-word', maskMode === 'manual' && !locked && 'is-tappable')}
-                >
-                  {word}
-                </button>
+                  aria-pressed={level === lvl}
+                  aria-describedby="mem-mask-level-hint"
+                  aria-label={t('workspace.levelBarAria', 'Niveau {{level}}', {
+                    level: lvl,
+                  })}
+                  className={cn(lvl <= level && 'is-on')}
+                  onClick={() => selectLevel(lvl)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Carte du verset */}
+      <div className="mem4-card">
+        <div className="mem4-meta">
+          <span>{referenceLabel}</span>
+          <span className="tabular-nums">{maskedHeaderCount}</span>
+        </div>
+
+        <p className="mem4-ver !mb-0">
+          {words.map((word, index) => {
+            if (!masked.has(index)) {
+              if (maskMode === 'manual' && !locked) {
+                return (
+                  <span key={`${index}-${word}`}>
+                    <button
+                      type="button"
+                      onClick={() => toggleWord(index)}
+                      title={t('workspace.maskThisWord', 'Masquer ce mot')}
+                      className="mem4-pk"
+                    >
+                      {word}
+                    </button>{' '}
+                  </span>
+                );
+              }
+              return <span key={`${index}-${word}`}>{word} </span>;
+            }
+
+            const [leading, core, trailing] = splitAttachedPunctuation(word);
+            const displayCore = core || word;
+            const check = checkFor(index);
+            const isInvalid = Boolean(check && !check.correct);
+
+            if (check) {
+              if (check.correct) {
+                return (
+                  <span key={`${index}-${word}`}>
+                    {leading}
+                    <span className="mem4-ok">{displayCore}</span>
+                    {trailing}{' '}
+                  </span>
+                );
+              }
+              return (
+                <span key={`${index}-${word}`}>
+                  {leading}
+                  <span className="mem4-ko">
+                    <s>{check.given || '…'}</s>
+                    <b>{displayCore}</b>
+                  </span>
+                  {trailing}{' '}
+                </span>
               );
             }
+
             return (
-              <span key={`${index}-${word}`} className="inline-flex flex-col items-center">
+              <span key={`${index}-${word}`}>
+                {leading}
                 <input
+                  ref={(el) => {
+                    inputRefs.current[index] = el;
+                  }}
                   type="text"
                   value={answers[index] ?? ''}
                   onChange={(event) =>
-                    setAnswers((previous) => ({ ...previous, [index]: event.target.value }))
+                    setAnswers((previous) => ({
+                      ...previous,
+                      [index]: event.target.value,
+                    }))
                   }
-                  onFocus={() => {
-                    /* Une case se remplit au clavier : rien à masquer ici. */
+                  onDoubleClick={() => {
+                    if (maskMode === 'manual' && !(answers[index] ?? '')) {
+                      toggleWord(index);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      event.preventDefault();
+                      const pos = maskedIndices.indexOf(index);
+                      const nextIndex = maskedIndices[pos + 1];
+                      if (nextIndex !== undefined) {
+                        inputRefs.current[nextIndex]?.focus();
+                      } else {
+                        handleVerify();
+                      }
+                    }
                   }}
                   readOnly={locked}
-                  aria-label={t('workspace.maskedWordInput', 'Mot masqué {{index}}', {
+                  aria-label={t('workspace.maskedWordInput', 'Mot {{index}}', {
                     index: index + 1,
                   })}
-                  aria-invalid={check ? !check.correct : undefined}
-                  aria-describedby={check && !check.correct ? `mem-mask-answer-${index}` : undefined}
+                  aria-invalid={isInvalid || undefined}
+                  aria-describedby="mem-mask-level-hint"
                   autoComplete="off"
-                  autoCapitalize="none"
+                  autoCapitalize="off"
                   spellCheck={false}
                   enterKeyHint="next"
-                  className={cn(
-                    'mem-mask-input',
-                    check?.correct && 'is-correct',
-                    check && !check.correct && 'is-wrong',
-                  )}
-                  style={{ width: `${Math.min(14, Math.max(3, word.length + 1))}ch` }}
+                  className={cn('mem-mask-input mem4-bl')}
+                  style={{
+                    width: `${Math.max(displayCore.length, 3) + 1}ch`,
+                  }}
                 />
-                {check && !check.correct && (
-                  <span
-                    id={`mem-mask-answer-${index}`}
-                    className="mt-0.5 text-2xs font-bold text-warning"
-                  >
-                    {t('workspace.expectedWord', 'Attendu : {{word}}', { word: check.expected })}
-                  </span>
-                )}
+                {trailing}{' '}
               </span>
             );
           })}
-        </div>
-
-        <p className="mt-3 text-xs italic text-text-muted">
-          {maskMode === 'manual'
-            ? t('workspace.manualHint', 'Touchez un mot lisible pour le masquer.')
-            : t('workspace.typeHint', 'Écrivez dans les cases : c’est la mémoire qui parle, pas le texte.')}
-          {' · '}
-          {maskedIndices.length} {t('workspace.wordsMasked', 'mots masqués')}
         </p>
+      </div>
 
+      {/* Texte d'aide unique ou ligne de bilan */}
+      <p
+        id="mem-mask-level-hint"
+        role={checks ? 'status' : undefined}
+        aria-live={checks ? 'polite' : undefined}
+        className="mem4-note"
+      >
+        {checks
+          ? t(
+              'workspace.wordsFoundSummary',
+              '{{correct}} / {{total}} mots retrouvés',
+              { correct: okCount, total: checks.length },
+            )
+          : maskMode === 'auto'
+            ? t(
+                'workspace.typeHint',
+                'Écrivez dans les cases : c’est la mémoire qui parle, pas le texte.',
+              )
+            : t(
+                'workspace.manualMaskHint',
+                'Touchez les mots que vous voulez masquer.',
+              )}
+      </p>
+
+      {/* Dock d'action principal */}
+      <div className="mem4-dk">
         {!locked ? (
           <button
             type="button"
-            onClick={handleVerify}
             disabled={maskedIndices.length === 0}
-            className="mem-pill mt-3"
+            onClick={handleVerify}
+            className="mem4-pri"
           >
-            <DuoIcon icon={Check} size={16} />
-            {t('workspace.verify', 'Vérifier')}
+            <DuoIcon icon={Check} size={20} />
+            <span>{t('workspace.verify', 'Vérifier')}</span>
           </button>
+        ) : allCorrect && onNextMode ? (
+          <>
+            <button
+              type="button"
+              onClick={handleRetry}
+              aria-label={t('workspace.retry', 'Réessayer')}
+              className="mem4-ic"
+            >
+              <DuoIcon icon={RotateCcw} size={20} />
+            </button>
+            <button type="button" onClick={onNextMode} className="mem4-pri">
+              <span>{t('workspace.passToCards', 'Passer aux Cartes')}</span>
+              <DuoIcon icon={ArrowRight} size={20} className="directional" />
+            </button>
+          </>
         ) : (
-          <button type="button" onClick={handleRetry} className="mem-pill-ghost mt-3">
-            <DuoIcon icon={Refresh} size={16} />
-            {t('workspace.retry', 'Nouvel essai')}
+          <button type="button" onClick={handleRetry} className="mem4-pri">
+            <DuoIcon icon={RotateCcw} size={20} />
+            <span>{t('workspace.retry', 'Réessayer')}</span>
           </button>
         )}
       </div>
 
-      {checks && (
-        <div
-          className={cn('mem-card !rounded-none !border-0 !border-b !border-border !bg-transparent !bg-none !px-0 !shadow-none relative', score >= 0.9 && 'overflow-hidden')}
-          style={
-            score >= 0.9
-              ? { background: 'color-mix(in srgb, var(--color-success) 8%, var(--color-surface))' }
-              : undefined
-          }
-        >
-          <div className="mb-3 flex items-center justify-between">
-            <span className="mem-label">
-              {t('workspace.result', 'RÉSULTAT')} · {t('workspace.wordsFound', 'mots retrouvés')}
-            </span>
-            <span
-              className={cn(
-                'stat-value text-2xl',
-                score >= 0.9 ? 'text-success' : score >= 0.7 ? 'text-warning' : 'text-error',
-              )}
-            >
-              {checks.filter((check) => check.correct).length}/{checks.length}
-            </span>
-          </div>
-
-          <div className="mb-3 flex flex-wrap gap-1.5" aria-live="polite">
-            <span className="rounded-full bg-success/15 px-2.5 py-1 text-xs font-bold text-success">
-              {t('workspace.correctCount', 'justes')} {checks.filter((check) => check.correct).length}
-            </span>
-            {checks.some((check) => !check.correct) && (
-              <span className="rounded-full bg-warning/15 px-2.5 py-1 text-xs font-bold text-warning">
-                {t('workspace.wrongCount', 'à revoir')}{' '}
-                {checks.filter((check) => !check.correct).length}
-              </span>
-            )}
-          </div>
-
+      {/* Alimentation FSRS après vérification (non-régression FSRS-5) */}
+      {checks && onRate && (
+        <div className="mem4-fsrs-panel space-y-2.5">
           {repeatedOccurrenceMisses > 0 && (
-            <p className="mb-3 rounded-xl bg-surface-tint px-3 py-2 text-xs text-text-secondary">
+            <p className="text-xs text-text-secondary">
               {copy.repeatedWordNotice(repeatedOccurrenceMisses)}
             </p>
           )}
-
-          {onRate && (
-            <div className="mb-4 space-y-2 rounded-2xl bg-surface-tint p-3">
-              <p className="text-xs font-semibold text-text-primary">
-                {pedagogy.headline}
-              </p>
-              <p className="text-xs leading-relaxed text-text-secondary">
-                {pedagogy.guidance}
-              </p>
-              <p className="pt-1 text-xs font-medium text-text-muted">
-                {copy.maskRatePrompt}
-              </p>
-              <RatingBar
-                options={ratingOptions}
+          <div className="mem4-rt is-on is-instant">
+            {ratingOptions.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-label={option.label}
+                data-recommended={option.recommended ? 'true' : undefined}
                 disabled={saving || savedRating}
-                onSelect={(v) => void handleRate(v)}
-              />
-              {saveError && (
-                <p role="alert" className="text-xs text-error">
-                  {t('practice.ratingSaveError')}
-                </p>
-              )}
-              {savedRating && (
-                <p role="status" className="text-xs font-semibold text-success">
-                  {copy.maskSaved}
-                </p>
-              )}
-            </div>
+                onClick={() => void handleRate(option.value)}
+              >
+                <span>{option.label}</span>
+                <small aria-hidden="true">{option.hint}</small>
+              </button>
+            ))}
+          </div>
+          {saveError && (
+            <p role="alert" className="text-center text-xs text-error">
+              {t('practice.ratingSaveError')}
+            </p>
           )}
-
-          {score >= 0.9 && (
-            <button type="button" onClick={onNextMode} className="mem-cta-success">
-              <DuoIcon icon={ArrowRight} size={16} className="directional" />
-              {t('workspace.passNextMode', 'Passer au mode suivant')}
-            </button>
+          {savedRating && (
+            <p
+              role="status"
+              className="text-center text-xs font-semibold text-success"
+            >
+              {copy.maskSaved}
+            </p>
           )}
         </div>
       )}
-    </div>
+    </section>
   );
 }
 

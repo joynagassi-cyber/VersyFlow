@@ -1,10 +1,16 @@
 /**
- * Progress Tab — dashboard with real progress statistics
- * Connects to ProgressService for live data.
- * Tailwind + i18n + Lucide.
+ * Progress Tab — l'essentiel, puis les détails sur demande.
+ *
+ * La page avait accumulé six graphiques, deux échelles de gris et quatre
+ * couleurs d'accent : on ne savait plus ce qui comptait. Elle garde ici une
+ * seule famille de cartes (même surface, même rayon, même padding), quatre
+ * chiffres, une comparaison honnête et un seul appel à l'action. Les courbes
+ * profondes existent toujours, mais derrière « Statistiques détaillées ».
+ *
+ * Tailwind + i18n + tokens : aucune couleur littérale.
  */
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ProgressSkeleton } from '@/components/ui/ScreenSkeletons';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -12,6 +18,7 @@ import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
   TrendingUpIcon as TrendingUp,
   TrendingDownIcon as TrendingDown,
+  ArrowRight01Icon as ArrowRight,
 } from '@/components/ui/solar-icons';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { StatsDashboard } from '@/components/charts/StatsDashboard';
@@ -22,9 +29,17 @@ import type { ProgressStats } from '@/services/stats-calculator';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import { formatProgressLabel } from '@/lib/progress-label';
 
-
 // Exemples de présentation : jamais écrits dans les dépôts ou services FSRS.
-const DEMO_STATS: ProgressStats = { totalVerses: 42, masteredVerses: 18, inProgressVerses: 24, dueForReview: 5, streakCount: 7, longestStreak: 12, weeklyTrend: { thisWeek: 6, lastWeek: 4, changePercentage: 50 }, avgSessionDurationMin: 4.5 };
+const DEMO_STATS: ProgressStats = {
+  totalVerses: 42,
+  masteredVerses: 18,
+  inProgressVerses: 24,
+  dueForReview: 5,
+  streakCount: 7,
+  longestStreak: 12,
+  weeklyTrend: { thisWeek: 6, lastWeek: 4, changePercentage: 50 },
+  avgSessionDurationMin: 4.5,
+};
 
 export default function ProgressScreen() {
   const { t, i18n } = useTranslation();
@@ -68,70 +83,200 @@ export default function ProgressScreen() {
 
   const change = stats?.weeklyTrend.changePercentage ?? 0;
   const hasComparison = (stats?.weeklyTrend.lastWeek ?? 0) > 0;
-  const statCards = stats ? [
-    { label: t('progress.totalVerses', 'Versets'), value: stats.totalVerses },
-    { label: formatProgressLabel(t('progress.mastered', 'Maîtrisés'), stats.masteredVerses, i18n.resolvedLanguage || i18n.language), value: stats.masteredVerses },
-    { label: t('progress.streak', 'Série'), value: stats.streakCount },
-    { label: t('progress.toReview', 'À réviser'), value: stats.dueForReview },
-  ] : [];
-  const mastery = stats && stats.totalVerses > 0 ? Math.round((stats.masteredVerses / stats.totalVerses) * 100) : null;
+  const statCards = stats
+    ? [
+        {
+          label: t('progress.totalVerses', 'Versets'),
+          value: stats.totalVerses,
+        },
+        {
+          label: formatProgressLabel(
+            t('progress.mastered', 'Maîtrisés'),
+            stats.masteredVerses,
+            i18n.resolvedLanguage || i18n.language,
+          ),
+          value: stats.masteredVerses,
+        },
+        {
+          label: t('progress.toReview', 'À réviser'),
+          value: stats.dueForReview,
+        },
+        {
+          label: t('progress.streak', 'Série'),
+          value: stats.streakCount,
+        },
+      ]
+    : [];
+  const mastery =
+    stats && stats.totalVerses > 0
+      ? Math.round((stats.masteredVerses / stats.totalVerses) * 100)
+      : null;
 
   return (
     <div className="screen-column progress-premium h-full overflow-y-auto">
       <div className="progress-content">
         <header className="g1 tab-heading progress-heading">
           <p className="section-label">{t('nav.progress', 'Progression')}</p>
-          <h1 className="page-title mt-2">{t('progress.yourProgress', 'Votre progression')}</h1>
-          <button type="button" className="progress-demo-toggle" aria-pressed={demo} onClick={() => setDemo((value) => !value)}>
-            {demo
-              ? isMockMode()
-                ? t('demo.exitLongPreview', 'Revenir à la session démo')
-                : t('demo.exit', 'Quitter la démo')
-              : isMockMode()
-                ? t('demo.enterLongPreview', 'Simuler 6 mois')
-                : t('demo.enter', 'Voir la démo')}
-          </button>
-          {demo && <p className="progress-demo-notice" role="status">{t('demo.notice', 'Données fictives pour cet écran uniquement. Vos données réelles ne sont pas modifiées.')}</p>}
+          <div className="progress-head-row">
+            <h1 className="page-title">
+              {t('progress.yourProgress', 'Votre progression')}
+            </h1>
+            <button
+              type="button"
+              className="progress-demo-toggle"
+              aria-pressed={demo}
+              onClick={() => setDemo((value) => !value)}
+            >
+              {demo
+                ? isMockMode()
+                  ? t('demo.exitLongPreview', 'Revenir à la session démo')
+                  : t('demo.exit', 'Quitter la démo')
+                : isMockMode()
+                  ? t('demo.enterLongPreview', 'Simuler 6 mois')
+                  : t('demo.enter', 'Voir la démo')}
+            </button>
+          </div>
+          {demo && (
+            <p className="progress-demo-notice" role="status">
+              {t(
+                'demo.notice',
+                'Données fictives pour cet écran uniquement. Vos données réelles ne sont pas modifiées.',
+              )}
+            </p>
+          )}
         </header>
-        <p className="mb-8 max-w-prose text-base leading-relaxed text-text-secondary">{t('editorial.progressIntro')}</p>
+
         {loading && !demo ? (
-          <ProgressSkeleton label={t('progress.loading', 'Chargement des statistiques…')} />
+          <ProgressSkeleton
+            label={t('progress.loading', 'Chargement des statistiques…')}
+          />
         ) : !stats ? (
-          <section className="g3 progress-message" role="status">
+          <section className="g2 progress-card progress-message" role="status">
             <h2>{t('progress.unavailable', 'Statistiques indisponibles')}</h2>
-            <p>{t('progress.unavailableHint', 'Réessayez plus tard pour afficher votre progression.')}</p>
-            <button type="button" className="home-secondary" onClick={() => setAttempt((value) => value + 1)}>{t('common.retry')}</button>
+            <p>
+              {t(
+                'progress.unavailableHint',
+                'Réessayez plus tard pour afficher votre progression.',
+              )}
+            </p>
+            <button
+              type="button"
+              className="progress-secondary"
+              onClick={() => setAttempt((value) => value + 1)}
+            >
+              {t('common.retry')}
+            </button>
           </section>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border py-6">
-              {statCards.map(({ label, value }) => <article className="progress-stat !border-0 !bg-transparent !shadow-none" key={label}><p className="progress-label">{label}</p><strong>{value}</strong></article>)}
-            </div>
+            {/* Quatre chiffres, une seule tuile : même surface, même hauteur. */}
+            <section
+              className="progress-stat-grid"
+              aria-label={t('progress.yourProgress', 'Votre progression')}
+            >
+              {statCards.map(({ label, value }) => (
+                <article className="g2 progress-stat" key={label}>
+                  <span className="progress-stat-label section-label">
+                    {label}
+                  </span>
+                  <strong>{value}</strong>
+                </article>
+              ))}
+            </section>
+
             <div className="progress-detail-grid">
               <section className="g2 progress-card">
                 <h2>{t('progress.trend', 'Tendance hebdomadaire')}</h2>
-                <div className="progress-trend-values">
-                  <div><span>{t('progress.thisWeek', 'Cette semaine')}</span><strong>{stats.weeklyTrend.thisWeek}</strong></div>
-                  <div><span>{t('progress.lastWeek', 'Semaine dernière')}</span><strong>{stats.weeklyTrend.lastWeek}</strong></div>
-                </div>
-                <p className="progress-trend-change">{hasComparison ? <><DuoIcon icon={change < 0 ? TrendingDown : TrendingUp} size={20} /> {change > 0 ? '+' : ''}{change}% {t('progress.vsLastWeek', 'vs semaine précédente')}</> : t('progress.noComparison', 'Pas de comparaison disponible')}</p>
+                <p className="progress-week-value">
+                  <strong>{stats.weeklyTrend.thisWeek}</strong>
+                  <span>{t('progress.thisWeek', 'Cette semaine')}</span>
+                </p>
+                <p className="progress-trend-change">
+                  {hasComparison ? (
+                    <>
+                      <DuoIcon
+                        icon={change < 0 ? TrendingDown : TrendingUp}
+                        size={16}
+                      />
+                      {change > 0 ? '+' : ''}
+                      {change}% {t('progress.vsLastWeek', 'vs semaine précédente')}
+                      <span className="progress-trend-baseline">
+                        {t('progress.lastWeek', 'Semaine dernière')} ·{' '}
+                        {stats.weeklyTrend.lastWeek}
+                      </span>
+                    </>
+                  ) : (
+                    t('progress.noComparison', 'Pas de comparaison disponible')
+                  )}
+                </p>
               </section>
+
               <section className="g2 progress-card">
                 <h2>{t('progress.masteryTitle', 'Maîtrise')}</h2>
-                <div className="progress-mastery">
+                <p className="progress-mastery">
                   <strong>{mastery === null ? '—' : `${mastery}%`}</strong>
-                  <p>{t('progress.masteryExplanation', 'Versets maîtrisés sur le total mémorisé')}</p>
-                </div>
-                {mastery !== null && <div className="progress-track" role="progressbar" aria-label={t('progress.masteryTitle', 'Maîtrise')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={mastery}><span style={{ width: `${mastery}%` }} /></div>}
+                  <span>
+                    {t(
+                      'progress.masteryExplanation',
+                      'Versets maîtrisés sur le total mémorisé',
+                    )}
+                  </span>
+                </p>
+                {mastery !== null && (
+                  <div
+                    className="progress-track"
+                    role="progressbar"
+                    aria-label={t('progress.masteryTitle', 'Maîtrise')}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={mastery}
+                  >
+                    <span style={{ width: `${mastery}%` }} />
+                  </div>
+                )}
               </section>
             </div>
-            <button type="button" onClick={() => navigate('/review/calendar')} className="touch-target my-6 text-start text-primary underline underline-offset-4">
-              {t('editorial.openCalendar')}
-            </button>
-            {!demo && <StatsDashboard key={profileId} profileId={profileId} compact />}
-            <details className="border-t border-border py-6">
-              <summary className="touch-target cursor-pointer font-serif text-xl">{t('editorial.detailedStats')}</summary>
-            <p className="mt-3 text-sm text-text-secondary">{t('stats.memoryDisclaimer', 'Probabilité de rappel estimée par FSRS, et non résultat mesuré.')}</p>
+
+            {/* Un seul appel à l'action, pleine largeur, même matériau. */}
+            <section className="g2 progress-card progress-cta-card">
+              <div className="min-w-0">
+                <h2>{t('progress.due', 'À réviser')}</h2>
+                <p className="progress-cta-hint">
+                  {t('home.reviewDue', { count: stats.dueForReview })}
+                </p>
+              </div>
+              <div className="progress-cta-actions">
+                <button
+                  type="button"
+                  className="progress-primary"
+                  onClick={() => navigate('/review/queue')}
+                >
+                  {t('review.startReview', 'Commencer la révision')}
+                  <DuoIcon icon={ArrowRight} size={20} className="directional" />
+                </button>
+                <button
+                  type="button"
+                  className="progress-secondary"
+                  onClick={() => navigate('/review/calendar')}
+                >
+                  {t('editorial.openCalendar')}
+                </button>
+              </div>
+            </section>
+
+            <details className="g2 progress-card progress-details">
+              <summary className="touch-target">
+                {t('editorial.detailedStats')}
+              </summary>
+              <p className="progress-details-note">
+                {t(
+                  'stats.memoryDisclaimer',
+                  'Probabilité de rappel estimée par FSRS, et non résultat mesuré.',
+                )}
+              </p>
+              {!demo && (
+                <StatsDashboard key={profileId} profileId={profileId} compact />
+              )}
             </details>
           </>
         )}

@@ -34,7 +34,7 @@ export class FamilyInvitationService {
       familyId,
       createdBy,
       token,
-      status: 'active',
+      status: 'active' as InvitationStatus,
       expiresInDays,
     });
 
