@@ -5477,7 +5477,7 @@ html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(he), :lang(
 .mem4-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-bottom: 1px solid var(--mem-bd);
 }
 
@@ -5509,6 +5509,7 @@ html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(he), :lang(
 }
 
 .mem4-tabs kbd {
+  display: none;
   font-family: var(--mem-sans);
   font-weight: 600;
   font-size: 12px;
@@ -5524,7 +5525,7 @@ html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(he), :lang(
   position: absolute;
   bottom: -1px;
   left: 0;
-  width: 25%;
+  width: 20%;
   height: 2px;
   background: var(--mem-ac);
   border-radius: calc(2px * var(--radius-scale, 1));
@@ -6348,6 +6349,16 @@ textarea.mem4-ta#mem-write-text {
 }
 
 @media (max-width: 520px) {
+  /* Cinq modes : icône au-dessus du libellé pour que chaque nom reste lisible. */
+  .mem4-tabs button {
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 2px;
+    min-height: 56px;
+    font-size: 11.5px;
+    line-height: 1.15;
+  }
+  .mem4-tabs button span { max-width: 100%; }
   .mem4-page {
     padding-top: 0;
   }
@@ -6355,10 +6366,8 @@ textarea.mem4-ta#mem-write-text {
     margin: 0;
     border-radius: 0;
     border-width: 1px 0;
-    padding: 16px 16px 26px;
-  }
-  .mem4-tabs kbd {
-    display: none;
+    /* Laisse respirer le bas de page au-dessus de la barre d'onglets fixe. */
+    padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
   }
   .mem4-tabs button {
     font-size: 12.5px;
@@ -7095,4 +7104,114 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
   .wf-flip.is-flipped .wf-flip-front { visibility: hidden; }
   .wf-flip.is-flipped .wf-flip-back { transform: none; }
   .wf-progress i.is-live { width: 100%; animation: none; }
+}
+
+/* ── Rappel par référence : la référence est la question ───────────────── */
+.mem4-ref-prompt {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 4px 0 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--mem-bd);
+  border-radius: calc(14px * var(--radius-scale, 1));
+  background: color-mix(in srgb, var(--mem-ac, var(--acc)) 6%, var(--gc));
+  text-align: center;
+}
+.mem4-ref-prompt :is(svg, [aria-hidden='true']) { color: var(--mem-ac, var(--acc)); }
+.mem4-ref-value {
+  font-family: var(--font-serif, Georgia), serif;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.15;
+  color: var(--tx);
+}
+.mem4-ref-hint { color: var(--mut); font-size: 13px; line-height: 1.45; }
+
+/* ── Mots à risque : signal interne, réversible ────────────────────────── */
+.mem4-heat {
+  margin-top: 16px;
+  border: 1px solid var(--mem-bd);
+  border-radius: calc(14px * var(--radius-scale, 1));
+  background: color-mix(in srgb, var(--tx) 4%, var(--gc));
+}
+.mem4-heat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  color: var(--tx);
+  text-align: start;
+}
+.mem4-heat-head :is(svg, [aria-hidden='true']) { color: var(--acc-text, var(--acc)); flex: none; }
+.mem4-heat-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--tx);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.mem4-heat-chevron {
+  flex: none;
+  color: var(--mut);
+  transition: transform 220ms var(--ease-standard, ease);
+}
+.mem4-heat-chevron.is-open { transform: rotate(90deg); }
+.mem4-heat-body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 16px 14px;
+  border-top: 1px solid var(--mem-bd);
+}
+.mem4-heat-source,
+.mem4-heat-empty {
+  margin: 8px 0 0;
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.mem4-heat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mem4-heat-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid var(--mem-bd);
+  border-radius: 999px;
+  background: var(--gc);
+}
+.mem4-heat-word-label { color: var(--tx); font-size: 14px; font-weight: 500; }
+.mem4-heat-rate { color: var(--mut); font-size: 12px; }
+.mem4-heat-ack {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  color: var(--acc-text, var(--acc));
+  font-size: 12px;
+  font-weight: 600;
+}
+.mem4-heat-ack:hover { background: color-mix(in srgb, var(--acc) 20%, transparent); }
+.mem4-heat-restore {
+  justify-self: start;
+  min-height: 40px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .mem4-heat-head { padding-inline: 14px; }
+  .mem4-heat-body { padding-inline: 14px; }
 }

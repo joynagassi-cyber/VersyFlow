@@ -34,10 +34,13 @@ import {
   ModeSwitcher,
   type ModeId,
 } from '@/components/memorization/ModeSwitcher';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { ModeReveal } from '@/components/memorization/ModeReveal';
 import { ModeMask } from '@/components/memorization/ModeMask';
 import { ModeCards } from '@/components/memorization/ModeCards';
 import { ModeWrite } from '@/components/memorization/ModeWrite';
+import { ModeReferenceRecall } from '@/components/memorization/ModeReferenceRecall';
+import { HeatWordsPanel } from '@/components/memorization/HeatWordsPanel';
 import { TranslationMenu } from '@/components/memorization/TranslationMenu';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { WorkspaceSkeleton } from '@/components/ui/ScreenSkeletons';
@@ -83,7 +86,7 @@ function formatDue(
 export default function MemorizationWorkspace() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const setBibleTranslation = useSettingsStore((s) => s.setBibleTranslation);
 
   const coords = useMemo(() => {
@@ -120,7 +123,9 @@ export default function MemorizationWorkspace() {
 
   const initialMode = useMemo<ModeId>(() => {
     const m = params.get('mode');
-    return m === 'mask' || m === 'cards' || m === 'write' ? m : 'reveal';
+    return m === 'mask' || m === 'cards' || m === 'reference' || m === 'write'
+      ? m
+      : 'reveal';
   }, [params]);
 
   const [mode, setMode] = useState<ModeId>(initialMode);
@@ -155,7 +160,8 @@ export default function MemorizationWorkspace() {
         '1': 'reveal',
         '2': 'mask',
         '3': 'cards',
-        '4': 'write',
+        '4': 'reference',
+        '5': 'write',
       };
       const next = map[event.key];
       if (next && next !== mode) {
@@ -174,7 +180,9 @@ export default function MemorizationWorkspace() {
     if (mode === 'mask')
       return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
     if (mode === 'cards')
-      return lastScore !== null && lastScore >= 0.9 ? 'write' : null;
+      return lastScore !== null && lastScore >= 0.9 ? 'reference' : null;
+    if (mode === 'reference')
+      return lastScore !== null && lastScore >= 0.85 ? 'write' : null;
     return null;
   }, [mode, lastScore]);
 
@@ -183,7 +191,7 @@ export default function MemorizationWorkspace() {
   };
 
   const passToNext = () => {
-    const order: ModeId[] = ['reveal', 'mask', 'cards', 'write'];
+    const order: ModeId[] = ['reveal', 'mask', 'cards', 'reference', 'write'];
     const idx = order.indexOf(mode);
     switchMode(order[Math.min(idx + 1, order.length - 1)]);
   };
@@ -246,7 +254,10 @@ export default function MemorizationWorkspace() {
             title={
               mode === 'write'
                 ? t('workspace.writingRecall', 'Rappel par écriture')
-                : workspace.passageReference
+                : mode === 'reference'
+                  ? getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language)
+                      .referenceRecallTitle
+                  : workspace.passageReference
             }
             subtitle={subtitleText}
             onBack={() => goBackSafely(navigate)}
@@ -320,10 +331,18 @@ export default function MemorizationWorkspace() {
                       emptyQueue={params.get('emptyQueue') === '1'}
                     />
                   )}
+                  {mode === 'reference' && (
+                    <ModeReferenceRecall
+                      key={referenceLabel}
+                      {...modeProps}
+                    />
+                  )}
                   {mode === 'write' && (
                     <ModeWrite key={referenceLabel} {...modeProps} />
                   )}
                 </div>
+
+                <HeatWordsPanel record={record} />
 
                 {mode !== 'reveal' && workspace.verses.length > 1 && (
                   <nav
