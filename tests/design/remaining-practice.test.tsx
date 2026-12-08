@@ -40,9 +40,11 @@ describe('entraînement sans faux progrès ni précipitation',()=>{
  it('Révéler conserve toutes les phrases d’un passage de deux versets',()=>{
   const text='Un. Deux. Trois. Quatre. Cinq. Six. Sept. Huit.\nNeuf. Dix. Onze. Douze. Treize. Quatorze. Quinze. Seize.';
   const {container}=render(<ModeReveal text={text} referenceLabel="Passage"/>);
-  for(let n=0;n<10;n++) {
+  // Une phrase = un groupe : on révèle jusqu’au bout, pas un nombre fixe de clics.
+  for(let n=0;n<200;n++) {
     const next=screen.queryByRole('button',{name:'workspace.revealNext'});
-    if(next) fireEvent.click(next);
+    if(!next) break;
+    fireEvent.click(next);
   }
   const shown=Array.from(container.querySelectorAll('.done')).map(node=>node.textContent).join(' ');
   for(const word of ['Huit.','Neuf.','Seize.']) expect(shown).toContain(word);

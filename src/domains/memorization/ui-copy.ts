@@ -36,6 +36,8 @@ export function getMemorizationModeCopy(lang?: string | null) {
         'Texte (100 %) — chaque mot est comparé dans l’ordre, accents, casse et ponctuation tolérés.',
       referenceRecallScoreFsrs:
         'Planification FSRS — votre score suggère l’intervalle, vous gardez le choix final.',
+      cardsSessionLabel: (count: number) =>
+        count === 1 ? 'Carte du passage · 1 mot' : `Carte du passage · ${count} mots`,
       heatWordsTitle: 'Mots à risque',
       heatWordsSource:
         'Signal tiré de vos essais sur ce passage : ni note, ni jugement.',
@@ -111,6 +113,8 @@ export function getMemorizationModeCopy(lang?: string | null) {
       'Text (100%) — every word is compared in order, ignoring accents, case and punctuation.',
     referenceRecallScoreFsrs:
       'FSRS scheduling — your score suggests the interval; the final choice stays yours.',
+    cardsSessionLabel: (count: number) =>
+      count === 1 ? 'Passage card · 1 word' : `Passage card · ${count} words`,
     heatWordsTitle: 'Words at risk',
     heatWordsSource: 'Signal from your own attempts on this passage: no grade, no judgement.',
     heatWordsEmpty: 'Every flagged word is marked as mastered.',
