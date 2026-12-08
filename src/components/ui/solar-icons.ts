@@ -150,3 +150,5 @@ export { MenuDotsIcon as MoreHorizontalIcon } from '@solar-icons/react/linear/me
 export { SortVerticalIcon as DragHandleIcon } from '@solar-icons/react/linear/sort-vertical';
 export { GalleryIcon as Image01Icon } from '@solar-icons/react/linear/gallery';
 export { UndoLeftIcon as UndoLeft01Icon } from '@solar-icons/react/linear/undo-left';
+export { TextFormatIcon } from '@solar-icons/react/linear/text-format';
+export { CropIcon as ImageCroppedIcon } from '@solar-icons/react/linear/crop';

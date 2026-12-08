@@ -32,6 +32,7 @@ import { DEFAULT_BIBLE_TRANSLATIONS } from '@/domains/bible/registry';
 import { getTranslationDisplayInfo } from '@/services/bible-translation-names';
 import { fireAndForget } from '@/lib/fire-and-forget';
 import { ProfileCover } from '@/components/profile/ProfileCover';
+import { ImageCropperDialog } from '@/components/profile/ImageCropperDialog';
 import { formatProgressLabel } from '@/lib/progress-label';
 
 function StatTile({ value, label }: { value: number | null; label: string }) {
@@ -79,19 +80,50 @@ export function ProfileContent() {
   const [photo, setPhoto] = useState(
     () => localStorage.getItem('versyflow:profile:avatar') || '',
   );
+  const [photoCrop, setPhotoCrop] = useState<string | null>(null);
+  const [photoError, setPhotoError] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
   const pickPhoto = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
+    if (
+      !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
+      file.size > 8 * 1024 * 1024
+    ) {
+      setPhotoError(
+        t(
+          'profile.photoFileError',
+          'Choisissez une image JPEG, PNG ou WebP de moins de 8 Mo.',
+        ),
+      );
+      return;
+    }
+    setPhotoError('');
     const reader = new FileReader();
     reader.onload = () => {
       const url = typeof reader.result === 'string' ? reader.result : '';
-      if (!url) return;
-      localStorage.setItem('versyflow:profile:avatar', url);
-      setPhoto(url);
+      if (url) setPhotoCrop(url);
     };
     reader.readAsDataURL(file);
+  };
+
+  const saveCroppedPhoto = (dataUrl: string) => {
+    try {
+      localStorage.setItem('versyflow:profile:avatar', dataUrl);
+      setPhoto(dataUrl);
+      setPhotoCrop(null);
+      setPhotoError('');
+    } catch {
+      setPhotoError(
+        t(
+          'profile.photoSaveError',
+          'Stockage plein : l’ancienne photo est conservée.',
+        ),
+      );
+      setPhotoCrop(null);
+    }
   };
 
   const saveName = () => {
@@ -204,118 +236,116 @@ export function ProfileContent() {
         confirmLabel={t('nav.signOut', 'Se déconnecter')}
         onConfirm={handleSignOut}
       />
-      <ProfileCover owner={user?.userId ?? 'local'} />
-      <section
-        className="profile-hero"
-        aria-label={t('common.profil', 'Profil')}
-      >
-        <div className="profile-hero-content">
-          {/* Grand portrait avec nom intégré directement à la photo */}
-          <div className="profile-portrait-card">
-            <div className="profile-portrait-media">
-              {hasPhoto ? (
-                <img
-                  src={photo}
-                  alt={displayName || t('common.profil', 'Profil')}
-                  className="profile-portrait-img"
-                />
-              ) : (
-                <div className="profile-portrait-placeholder">
-                  <ProfileAvatar
-                    photo={null}
-                    name={displayName}
-                    size={112}
-                    className="profile-avatar"
-                  />
-                </div>
-              )}
-            </div>
+      <section className="pf-card" aria-label={t('common.profil', 'Profil')}>
+        <ProfileCover owner={user?.userId ?? 'local'} />
 
+        <div className="pf-main">
+          <div className="pf-avatar">
+            {hasPhoto ? (
+              <img
+                src={photo}
+                alt={displayName || t('common.profil', 'Profil')}
+                className="pf-avatar-img"
+              />
+            ) : (
+              <ProfileAvatar
+                photo={null}
+                name={displayName}
+                size={88}
+                className="pf-avatar-fallback"
+              />
+            )}
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="profile-avatar-edit"
-              aria-label={t(
-                'profile.changePhoto',
-                'Changer la photo de profil',
-              )}
+              className="pf-avatar-edit"
+              aria-label={t('profile.changePhoto', 'Changer la photo de profil')}
             >
-              <DuoIcon icon={Camera} size={20} />
+              <DuoIcon icon={Camera} size={16} />
             </button>
             <input
               ref={fileRef}
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               onChange={pickPhoto}
               className="hidden"
-              aria-label={t(
-                'profile.changePhoto',
-                'Changer la photo de profil',
-              )}
+              aria-label={t('profile.changePhoto', 'Changer la photo de profil')}
             />
-
-            <div className="profile-portrait-overlay">
-              <p className="profile-portrait-eyebrow">
-                {isAuthenticated
-                  ? t('profile.connected', 'Connecté')
-                  : t('profile.localMode', 'Mode local')}
-              </p>
-              <div className="profile-portrait-name-row">
-                {editing ? (
-                  <input
-                    value={name}
-                    autoFocus
-                    onChange={(e) => setName(e.target.value)}
-                    onBlur={saveName}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') saveName();
-                      if (e.key === 'Escape') setEditing(false);
-                    }}
-                    aria-label={t('profile.setName', 'Définir un nom')}
-                    className="profile-name-input"
-                  />
-                ) : (
-                  <h2 className="display-title">
-                    {displayName || t('profile.setName', 'Définir un nom')}
-                  </h2>
-                )}
-                <button
-                  type="button"
-                  onClick={() => (editing ? saveName() : setEditing(true))}
-                  className="profile-name-edit"
-                  aria-label={
-                    editing
-                      ? t('common.save', 'Enregistrer')
-                      : t('common.edit', 'Modifier')
-                  }
-                >
-                  <DuoIcon icon={editing ? Check : Pencil} size={16} />
-                </button>
-              </div>
-            </div>
           </div>
 
-          {/* Détails harmonisés sur la couverture extraite localement */}
-          <div className="profile-hero-text">
-            <p className="profile-eyebrow">
+          <div className="pf-id">
+            <p className="pf-eyebrow">
+              {isAuthenticated
+                ? t('profile.connected', 'Connecté')
+                : t('profile.localMode', 'Mode local')}
+              {' · '}
               {t('profile.activeProfile', 'Profil actif')}
             </p>
-            <p className="profile-slogan">
+            <div className="pf-name-row">
+              {editing ? (
+                <input
+                  value={name}
+                  autoFocus
+                  onChange={(e) => setName(e.target.value)}
+                  onBlur={saveName}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') saveName();
+                    if (e.key === 'Escape') setEditing(false);
+                  }}
+                  aria-label={t('profile.setName', 'Définir un nom')}
+                  className="pf-name-input"
+                />
+              ) : (
+                <h2 className="display-title pf-name">
+                  {displayName || t('profile.setName', 'Définir un nom')}
+                </h2>
+              )}
+              <button
+                type="button"
+                onClick={() => (editing ? saveName() : setEditing(true))}
+                className="pf-name-edit"
+                aria-label={
+                  editing ? t('common.save', 'Enregistrer') : t('common.edit', 'Modifier')
+                }
+              >
+                <DuoIcon icon={editing ? Check : Pencil} size={16} />
+              </button>
+            </div>
+            <p className="pf-slogan">
               {slogan ||
                 t(
                   'profile.defaultSlogan',
                   'Un verset médité chaque jour prend racine durablement.',
                 )}
             </p>
-            <p className="profile-local-note">
+            <p className="pf-note">
               {t(
                 'profile.localPrivacyNote',
                 'Votre photo de profil est conservée sur cet appareil.',
               )}
             </p>
+            {photoError ? (
+              <p role="alert" className="pf-error">
+                {photoError}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
+
+      <ImageCropperDialog
+        open={Boolean(photoCrop)}
+        src={photoCrop}
+        aspect={1}
+        title={t('profile.cropPhotoTitle', 'Recadrer la photo de profil')}
+        description={t(
+          'profile.cropPhotoHint',
+          'Déplacez et zoomez : le cadre montre exactement ce qui sera enregistré.',
+        )}
+        maxWidth={512}
+        onCancel={() => setPhotoCrop(null)}
+        onConfirm={saveCroppedPhoto}
+      />
 
       {/* ── Stats band ── */}
       {statsFailed && (

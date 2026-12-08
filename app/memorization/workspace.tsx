@@ -39,7 +39,7 @@ import { ModeReveal } from '@/components/memorization/ModeReveal';
 import { ModeMask } from '@/components/memorization/ModeMask';
 import { ModeCards } from '@/components/memorization/ModeCards';
 import { ModeWrite } from '@/components/memorization/ModeWrite';
-import { ModeReferenceRecall } from '@/components/memorization/ModeReferenceRecall';
+import { ModeInitials } from '@/components/memorization/ModeInitials';
 import { HeatWordsPanel } from '@/components/memorization/HeatWordsPanel';
 import { TranslationMenu } from '@/components/memorization/TranslationMenu';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
@@ -123,7 +123,7 @@ export default function MemorizationWorkspace() {
 
   const initialMode = useMemo<ModeId>(() => {
     const m = params.get('mode');
-    return m === 'mask' || m === 'cards' || m === 'reference' || m === 'write'
+    return m === 'mask' || m === 'cards' || m === 'initials' || m === 'write'
       ? m
       : 'reveal';
   }, [params]);
@@ -160,7 +160,7 @@ export default function MemorizationWorkspace() {
         '1': 'reveal',
         '2': 'mask',
         '3': 'cards',
-        '4': 'reference',
+        '4': 'initials',
         '5': 'write',
       };
       const next = map[event.key];
@@ -180,8 +180,8 @@ export default function MemorizationWorkspace() {
     if (mode === 'mask')
       return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
     if (mode === 'cards')
-      return lastScore !== null && lastScore >= 0.9 ? 'reference' : null;
-    if (mode === 'reference')
+      return lastScore !== null && lastScore >= 0.9 ? 'initials' : null;
+    if (mode === 'initials')
       return lastScore !== null && lastScore >= 0.85 ? 'write' : null;
     return null;
   }, [mode, lastScore]);
@@ -191,7 +191,7 @@ export default function MemorizationWorkspace() {
   };
 
   const passToNext = () => {
-    const order: ModeId[] = ['reveal', 'mask', 'cards', 'reference', 'write'];
+    const order: ModeId[] = ['reveal', 'mask', 'cards', 'initials', 'write'];
     const idx = order.indexOf(mode);
     switchMode(order[Math.min(idx + 1, order.length - 1)]);
   };
@@ -254,9 +254,9 @@ export default function MemorizationWorkspace() {
             title={
               mode === 'write'
                 ? t('workspace.writingRecall', 'Rappel par écriture')
-                : mode === 'reference'
+                : mode === 'initials'
                   ? getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language)
-                      .referenceRecallTitle
+                      .initialsTitle
                   : workspace.passageReference
             }
             subtitle={subtitleText}
@@ -331,11 +331,8 @@ export default function MemorizationWorkspace() {
                       emptyQueue={params.get('emptyQueue') === '1'}
                     />
                   )}
-                  {mode === 'reference' && (
-                    <ModeReferenceRecall
-                      key={referenceLabel}
-                      {...modeProps}
-                    />
+                  {mode === 'initials' && (
+                    <ModeInitials key={referenceLabel} {...modeProps} />
                   )}
                   {mode === 'write' && (
                     <ModeWrite key={referenceLabel} {...modeProps} />
