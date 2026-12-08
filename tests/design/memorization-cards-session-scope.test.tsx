@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ModeCards } from '@/components/memorization/ModeCards';
 import { Rating } from '@/domains/fsrs';
 
-const getMemorizationService = vi.fn(() => {
+const getMemorizationService = vi.fn<(...args: unknown[]) => never>(() => {
   throw new Error('Une carte de session ne doit pas interroger la file de révisions');
 });
 
