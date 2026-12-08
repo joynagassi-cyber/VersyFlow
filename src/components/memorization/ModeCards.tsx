@@ -11,8 +11,8 @@ import {
 } from '@/domains/fsrs';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
-import { getMemorizationService } from '@/services/memorization-service-factory';
 import { bibleTranslationDisplayName } from '@/services/bible-translation-names';
+import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { prefersReducedMotion } from '@/lib/motion';
 import { hapticSuccess, hapticTap } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
@@ -27,14 +27,6 @@ export interface ModeCardsProps {
   onRate: (rating: FsrsRating, context?: WorkspaceRateContext) => Promise<void>;
   onRecommendNext?: (score: number) => void;
   onNextMode?: () => void;
-}
-
-interface ExtraDueCard {
-  id: string;
-  reference: string;
-  text: string;
-  translationId: string;
-  record: MemorizationRecord;
 }
 
 function formatNextDueDate(
@@ -77,8 +69,14 @@ function formatNextDueDate(
   });
 }
 
-/** One explicitly selected verse first; never substitute historical record.verseTexts
- * for the actual current passage, and never advance another verse's scheduler silently. */
+/**
+ * Une carte = le verset de la session en cours, et rien d'autre.
+ *
+ * Les autres versets dus ne sont plus injectés ici : ils appartiennent au
+ * parcours Révisions (file dédiée), qui les planifie et les présente un par un.
+ * Une session de mémorisation ne réécrit donc jamais le calendrier d'un
+ * passage que l'apprenant n'a pas ouvert.
+ */
 export function ModeCards(props: ModeCardsProps) {
   return (
     <RecallCard
@@ -102,8 +100,6 @@ function RecallCard({
   const { t, i18n } = useTranslation();
   const lang = i18n?.resolvedLanguage || i18n?.language;
 
-  const [extraDue, setExtraDue] = useState<ExtraDueCard[]>([]);
-  const [cardIndex, setCardIndex] = useState(emptyQueue ? 1 : 0);
   const [flipped, setFlipped] = useState(false);
   const [flipCount, setFlipCount] = useState(0);
   const [firstRecallMs, setFirstRecallMs] = useState<number>(0);
@@ -118,48 +114,6 @@ function RecallCard({
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Hydrate real due count from scheduler (excluding current verse to prevent duplicates)
-  useEffect(() => {
-    if (emptyQueue) return;
-    let cancelled = false;
-    void (async () => {
-      try {
-        const profileId = record?.learnerProfileId || 'default';
-        const svc = getMemorizationService(profileId) as {
-          getDueRecords?: (
-            now?: number,
-            learnerProfileId?: string,
-          ) => Promise<MemorizationRecord[]>;
-        };
-        if (typeof svc?.getDueRecords !== 'function') return;
-        const due = await svc.getDueRecords(Date.now(), profileId);
-        if (cancelled || !Array.isArray(due)) return;
-        const currentId = record?.id;
-        const others: ExtraDueCard[] = due
-          .filter(
-            (r) =>
-              r &&
-              r.id !== currentId &&
-              r.bibleVerseReference !== referenceLabel &&
-              Boolean(r.bibleVerseText?.trim()),
-          )
-          .map((r) => ({
-            id: r.id,
-            reference: r.bibleVerseReference,
-            text: r.bibleVerseText,
-            translationId: r.translationId || translationId,
-            record: r,
-          }));
-        setExtraDue(others);
-      } catch {
-        /* Safe fallback to current workspace card */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [emptyQueue, record?.id, record?.learnerProfileId, referenceLabel, translationId]);
-
   useEffect(
     () => () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -168,20 +122,18 @@ function RecallCard({
     [],
   );
 
-  const totalCards = emptyQueue ? 0 : 1 + extraDue.length;
-  const remaining = Math.max(0, totalCards - cardIndex);
-  const isQueueDone = remaining === 0;
-
-  const activeExtra = cardIndex > 0 ? extraDue[cardIndex - 1] : null;
-  const activeReference = activeExtra ? activeExtra.reference : referenceLabel;
-  const activeText = activeExtra ? activeExtra.text : text;
-  const activeRecord = activeExtra ? activeExtra.record : record;
+  // Une seule carte : celle du passage ouvert. « File vide » = journée soldée.
+  const isQueueDone = emptyQueue;
+  const copy = useMemo(
+    () => getMemorizationModeCopy(lang),
+    [lang],
+  );
+  const activeReference = referenceLabel;
+  const activeText = text;
+  const activeRecord = record;
   const activeTranslationLabel = useMemo(
-    () =>
-      bibleTranslationDisplayName(
-        activeExtra ? activeExtra.translationId : translationId,
-      ),
-    [activeExtra, translationId],
+    () => bibleTranslationDisplayName(translationId),
+    [translationId],
   );
 
   const wordCount = useMemo(
@@ -300,44 +252,10 @@ function RecallCard({
     setFailed(false);
     try {
       const durationMs = Math.max(500, Date.now() - mountedAtRef.current);
-      if (!activeExtra) {
-        await onRate(value, {
-          modality: 'flashcard',
-          durationMs,
-        });
-      } else {
-        const profileId = activeExtra.record.learnerProfileId || 'default';
-        const svc = getMemorizationService(profileId) as {
-          recordLearningAttempt?: (args: {
-            bookId: string;
-            chapterNumber: number;
-            verseNumber: number;
-            endVerse?: number;
-            translationId: string;
-            bibleVerseReference: string;
-            bibleVerseText: string;
-            rating: FsrsRating;
-            modality: 'flashcard';
-            durationMs: number;
-            profileId: string;
-          }) => Promise<unknown>;
-        };
-        if (typeof svc?.recordLearningAttempt === 'function') {
-          await svc.recordLearningAttempt({
-            bookId: activeExtra.record.bookId,
-            chapterNumber: activeExtra.record.chapterNumber,
-            verseNumber: activeExtra.record.verseNumber,
-            endVerse: activeExtra.record.endVerse,
-            translationId: activeExtra.translationId,
-            bibleVerseReference: activeExtra.reference,
-            bibleVerseText: activeExtra.text,
-            rating: value,
-            modality: 'flashcard',
-            durationMs,
-            profileId,
-          });
-        }
-      }
+      await onRate(value, {
+        modality: 'flashcard',
+        durationMs,
+      });
 
       const isValidated = Number(value) >= Number(FsrsRating.GOOD);
       if (isValidated) {
@@ -345,9 +263,7 @@ function RecallCard({
       } else {
         hapticTap();
       }
-      if (!activeExtra) {
-        onRecommendNext?.(isValidated ? 1 : 0);
-      }
+      onRecommendNext?.(isValidated ? 1 : 0);
 
       const interval = previews[value].intervalText;
       setLastIntervalText(interval);
@@ -368,7 +284,6 @@ function RecallCard({
         setFlipCount(0);
         setFirstRecallMs(0);
         mountedAtRef.current = Date.now();
-        setCardIndex((idx) => idx + 1);
       } else {
         setLeaving(true);
         exitTimerRef.current = setTimeout(() => {
@@ -377,7 +292,6 @@ function RecallCard({
           setFlipCount(0);
           setFirstRecallMs(0);
           mountedAtRef.current = Date.now();
-          setCardIndex((idx) => idx + 1);
         }, 360);
       }
     } catch {
@@ -388,14 +302,7 @@ function RecallCard({
     }
   };
 
-  const remainingLabel =
-    remaining === 1
-      ? t('workspace.cardsDailyRemainingOne', 'Cartes du jour · 1 restante')
-      : t(
-          'workspace.cardsDailyRemainingMany',
-          'Cartes du jour · {{count}} restantes',
-          { count: remaining },
-        );
+  const sessionLabel = copy.cardsSessionLabel(wordCount);
 
   return (
     <section aria-label={activeReference}>
@@ -403,7 +310,7 @@ function RecallCard({
         <>
           {/* Rangée du haut : compteur planificateur + palier neutre non rogné */}
           <div className="mem4-top3">
-            <span className="min-w-0 truncate tabular-nums">{remainingLabel}</span>
+            <span className="min-w-0 truncate tabular-nums">{sessionLabel}</span>
             <span className="mem4-tag">{phaseSummary.badge}</span>
           </div>
 

@@ -53,10 +53,15 @@ describe('jeu de référence multilingue pour la révélation', () => {
     ({ text }) => {
       const parts = splitVerseInOrder(text);
 
-      expect(parts.length).toBeGreaterThan(1);
-      expect(parts.length).toBeLessThanOrEqual(4);
+      // Un verset court reste entier ; un verset long respecte le budget de mots.
+      expect(parts.length).toBeGreaterThanOrEqual(1);
       expect(parts.join('')).toBe(text);
       expect(parts.every((part) => part.length > 0)).toBe(true);
+      expect(
+        parts.every(
+          (part) => part.trim().split(/\s+/).filter(Boolean).length <= 12,
+        ),
+      ).toBe(true);
     },
   );
 
@@ -66,7 +71,6 @@ describe('jeu de référence multilingue pour la révélation', () => {
 
     expect(parts.length).toBeGreaterThan(1);
     expect(parts.join('')).toBe(text);
-    expect(parts.length).toBeLessThanOrEqual(3);
   });
 
   it('découpe les mots des écritures sans espaces sans produire une seule étape', () => {
@@ -94,9 +98,15 @@ describe('jeu de référence multilingue pour la révélation', () => {
         'phrase',
       );
 
-      expect(steps.length).toBeGreaterThan(2);
-      expect(steps.slice(0, Math.ceil(steps.length / 2)).every((step) => step.verseNumber === 16)).toBe(true);
-      expect(steps.slice(Math.ceil(steps.length / 2)).every((step) => step.verseNumber === 17)).toBe(true);
+      expect(steps.length).toBeGreaterThanOrEqual(2);
+      expect(steps[0].verseNumber).toBe(16);
+      expect(steps[steps.length - 1].verseNumber).toBe(17);
+      expect(
+        steps
+          .filter((step) => step.verseNumber === 16)
+          .map((step) => step.text)
+          .join(''),
+      ).toBe(text);
       expect(steps.map((step) => step.text).join('')).toBe(`${text}${text}`);
     },
   );

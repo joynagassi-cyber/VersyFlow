@@ -225,7 +225,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
     expect(container.querySelector('[data-3d-card="true"]')).toBeNull();
     expect(container.querySelectorAll('.mem4-bk')).toHaveLength(2);
     await waitFor(() => {
-      expect(screen.getByText(/Cartes du jour · \d+ restante/)).toBeTruthy();
+      expect(screen.getByText(/Carte du passage · \d+ mots/)).toBeTruthy();
     });
 
     // Le verset le plus long (444 car.) active le palier typographique contrôlé sans scroll interne
