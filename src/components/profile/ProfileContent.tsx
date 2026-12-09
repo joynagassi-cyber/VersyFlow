@@ -33,6 +33,10 @@ import { getTranslationDisplayInfo } from '@/services/bible-translation-names';
 import { fireAndForget } from '@/lib/fire-and-forget';
 import { ProfileCover } from '@/components/profile/ProfileCover';
 import { ImageCropperDialog } from '@/components/profile/ImageCropperDialog';
+import {
+  readProfileMedia,
+  writeProfileMedia,
+} from '@/services/profile-media';
 import { formatProgressLabel } from '@/lib/progress-label';
 
 function StatTile({ value, label }: { value: number | null; label: string }) {
@@ -76,13 +80,28 @@ export function ProfileContent() {
   }, [activeProfile?.displayName, editing]);
 
   // Photo et couverture vivent exclusivement dans le stockage local de
-  // l'appareil (en mode démo : préfixe isolé). Aucune donnée ne quitte l'appareil.
-  const [photo, setPhoto] = useState(
-    () => localStorage.getItem('versyflow:profile:avatar') || '',
-  );
+  // l'appareil (en mode démo : préfixe isolé). Aucune donnée ne quitte
+  // l'appareil. Les images sont lues dans IndexedDB (voir profile-media) :
+  // la photo apparaît dès que la lecture est faite, sans bloquer l'écran.
+  const [photo, setPhoto] = useState('');
   const [photoCrop, setPhotoCrop] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+  const mediaOwner = user?.userId ?? 'local';
+
+  useEffect(() => {
+    let cancelled = false;
+    readProfileMedia<string>('avatar', mediaOwner)
+      .then((stored) => {
+        if (!cancelled) setPhoto(stored ?? '');
+      })
+      .catch(() => {
+        if (!cancelled) setPhoto('');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mediaOwner]);
 
   const pickPhoto = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -109,9 +128,9 @@ export function ProfileContent() {
     reader.readAsDataURL(file);
   };
 
-  const saveCroppedPhoto = (dataUrl: string) => {
+  const saveCroppedPhoto = async (dataUrl: string) => {
     try {
-      localStorage.setItem('versyflow:profile:avatar', dataUrl);
+      await writeProfileMedia('avatar', mediaOwner, dataUrl);
       setPhoto(dataUrl);
       setPhotoCrop(null);
       setPhotoError('');
@@ -234,7 +253,7 @@ export function ProfileContent() {
         onConfirm={handleSignOut}
       />
       <section className="pf-card" aria-label={t('common.profil', 'Profil')}>
-        <ProfileCover owner={user?.userId ?? 'local'} />
+        <ProfileCover owner={mediaOwner} />
 
         <div className="pf-main">
           <div className="pf-avatar">
@@ -337,7 +356,7 @@ export function ProfileContent() {
         title={t('profile.changePhoto', 'Changer la photo de profil')}
         maxWidth={512}
         onCancel={() => setPhotoCrop(null)}
-        onConfirm={saveCroppedPhoto}
+        onConfirm={(dataUrl) => void saveCroppedPhoto(dataUrl)}
       />
 
       {/* ── Stats band ── */}

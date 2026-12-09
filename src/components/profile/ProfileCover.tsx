@@ -13,23 +13,18 @@ import {
   type CoverImage,
 } from '@/services/cover-images';
 import { ImageCropperDialog } from '@/components/profile/ImageCropperDialog';
+import {
+  readProfileMedia,
+  writeProfileMedia,
+} from '@/services/profile-media';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Camera01Icon as Camera, ImageCroppedIcon as Crop } from '@/components/ui/solar-icons';
 
 export function ProfileCover({ owner }: { owner: string }) {
   const { t } = useTranslation();
-  const key = `versyflow:profile:cover:${owner}`;
-  const initial = () => {
-    try {
-      const value: unknown = JSON.parse(localStorage.getItem(key) || 'null');
-      return validCover(value) ? value : LOCAL_COVERS[0];
-    } catch {
-      return LOCAL_COVERS[0];
-    }
-  };
   const [request, retry] = useState(0);
   const [cropSrc, setCropSrc] = useState<string | null>(null);
-  const [cover, setCover] = useState<CoverImage>(initial),
+  const [cover, setCover] = useState<CoverImage | null>(null),
     [open, setOpen] = useState(false),
     [query, setQuery] = useState(''),
     [term, search] = useState('mountain landscape'),
@@ -37,12 +32,26 @@ export function ProfileCover({ owner }: { owner: string }) {
     [status, setStatus] = useState('idle'),
     [error, setError] = useState(''),
     [failed, fail] = useState(false);
+  const shown = cover ?? LOCAL_COVERS[0];
   const file = useRef<HTMLInputElement>(null);
+  // Couverture lue dans IndexedDB (voir profile-media) : l'image par défaut
+  // n'apparaît qu'en attendant la lecture, jamais à la place d'un choix perdu.
   useEffect(() => {
-    setCover(initial());
+    let cancelled = false;
     fail(false);
     setError('');
-  }, [key]); // owner-scoped; never copy another profile's selection.
+    readProfileMedia<unknown>('cover', owner)
+      .then((stored) => {
+        if (cancelled) return;
+        setCover(validCover(stored) ? stored : LOCAL_COVERS[0]);
+      })
+      .catch(() => {
+        if (!cancelled) setCover(LOCAL_COVERS[0]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [owner]); // owner-scoped; never copy another profile's selection.
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
@@ -60,9 +69,9 @@ export function ProfileCover({ owner }: { owner: string }) {
       });
     return () => controller.abort();
   }, [open, term, request]);
-  const choose = (next: CoverImage) => {
+  const choose = async (next: CoverImage) => {
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      await writeProfileMedia('cover', owner, next);
       setCover(next);
       fail(false);
       setError('');
@@ -100,7 +109,7 @@ export function ProfileCover({ owner }: { owner: string }) {
 
   const saveCroppedCover = (dataUrl: string) => {
     setCropSrc(null);
-    choose({
+    void choose({
       url: dataUrl,
       title: t('settingsPolish.personalCover', 'Couverture personnelle'),
       artist: '',
@@ -113,17 +122,17 @@ export function ProfileCover({ owner }: { owner: string }) {
       <div className="pf-cover">
         <img
           className="pf-cover-img"
-          src={failed ? LOCAL_COVERS[0].url : cover.url}
+          src={failed ? LOCAL_COVERS[0].url : shown.url}
           alt=""
           referrerPolicy="no-referrer"
           onError={() => fail(true)}
         />
         <div className="pf-cover-actions">
-          {cover.url.startsWith('data:') && (
+          {shown.url.startsWith('data:') && (
             <button
               type="button"
               className="pf-cover-btn"
-              onClick={() => setCropSrc(cover.url)}
+              onClick={() => setCropSrc(shown.url)}
               aria-label={t(
                 'settingsPolish.editCover',
                 'Changer la couverture',
@@ -150,12 +159,12 @@ export function ProfileCover({ owner }: { owner: string }) {
           <p className="pf-cover-note is-alert" role="alert">
             {error}
           </p>
-        ) : cover.source ? (
+        ) : shown.source ? (
           <p className="pf-cover-note">
-            <a href={cover.source} target="_blank" rel="noopener noreferrer">
-              {cover.artist || cover.title}
+            <a href={shown.source} target="_blank" rel="noopener noreferrer">
+              {shown.artist || shown.title}
             </a>
-            {cover.license ? ` · ${cover.license}` : ''}
+            {shown.license ? ` · ${shown.license}` : ''}
             {' · '}
             {t('settingsPolish.coverCropped', 'Image recadrée')}
           </p>
@@ -194,7 +203,7 @@ export function ProfileCover({ owner }: { owner: string }) {
               <button
                 type="button"
                 key={image.url}
-                onClick={() => choose(image)}
+                onClick={() => void choose(image)}
                 aria-label={image.title}
               >
                 <img src={image.url} alt="" />
@@ -278,7 +287,7 @@ export function ProfileCover({ owner }: { owner: string }) {
               <button
                 type="button"
                 key={image.url}
-                onClick={() => choose(image)}
+                onClick={() => void choose(image)}
                 aria-label={image.title}
               >
                 <img

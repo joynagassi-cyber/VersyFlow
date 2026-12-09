@@ -1,7 +1,7 @@
 # Audit UX/UI Playbook 2026 — application à VersyFlow
 
 Généré par `node scripts/audit-playbook.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-12-09 13:29 (UTC).
+Exécuté le 2026-12-09 23:04 (UTC).
 
 **Bilan : 42 vérifiés · 10 partiels · 0 en échec · 25 non vérifiables ici** (77 règles).
 
@@ -80,7 +80,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | K01 | K | BLOCKING | **PARTIAL** | Aucune case pré-cochée, refuser aussi simple qu’accepter | aucun contrôle de consentement dans cette version locale ; notice affichée, audit juridique et des éventuelles collectes hors de ce contrôle statique |
 | K02 | K | BLOCKING | **PASS** | Aucune promesse inventée, aucun chiffre sans source ni date | mode démo signalé à l’écran, sources bibliques documentées et datées |
 | K03 | K | MAJOR | **UNVERIFIABLE** | Le total, frais inclus, est visible avant engagement | aucun parcours payant dans l’application aujourd’hui |
-| K04 | K | MAJOR | **PASS** | On peut quitter un parcours sans perdre son travail | 56 mécanismes de persistance/brouillon |
+| K04 | K | MAJOR | **PASS** | On peut quitter un parcours sans perdre son travail | 52 mécanismes de persistance/brouillon |
 | L01 | L | BLOCKING | **PASS** | Des jetons partout, aucune couleur codée en dur dans un écran | aucune couleur hexadécimale dans les écrans |
 | L02 | L | BLOCKING | **PASS** | Le résultat sépare vérifié / estimé / non fait | ce rapport sépare PASS, PARTIAL (mesuré en partie), FAIL, UNVERIFIABLE (non fait) et n’accorde aucune réussite par défaut |
 | L03 | L | MAJOR | **PASS** | Chaque case cochée repose sur une preuve reproductible | chaque règle est recalculée par `node scripts/audit-playbook.mjs` sur l’état du dépôt |
