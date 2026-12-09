@@ -1,7 +1,7 @@
 # Audit UX/UI Playbook 2026 — application à VersyFlow
 
 Généré par `node scripts/audit-playbook.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-12-08 14:26 (UTC).
+Exécuté le 2026-12-09 13:29 (UTC).
 
 **Bilan : 42 vérifiés · 10 partiels · 0 en échec · 25 non vérifiables ici** (77 règles).
 
@@ -35,7 +35,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | D07 | D | MAJOR | **UNVERIFIABLE** | Gestes système préservés | nécessite iOS/Android |
 | E01 | E | BLOCKING | **PASS** | Les cinq états existent : vide, chargement, erreur, succès, limite | vide (`EmptyState`), chargement (`ScreenSkeleton` + 25 formes d’écran), erreur (`ErrorBoundary`), succès, limite : présents |
 | E02 | E | BLOCKING | **PASS** | L'état vide propose une action | `EmptyState` accepte une action |
-| E03 | E | MAJOR | **PASS** | L'erreur dit quoi faire, pas seulement ce qui a échoué | 30 messages d'erreur orientés action |
+| E03 | E | MAJOR | **PASS** | L'erreur dit quoi faire, pas seulement ce qui a échoué | 31 messages d'erreur orientés action |
 | E04 | E | MAJOR | **PASS** | Le chargement réserve la place du contenu, sans saut | 26 formes d’écran, 5 familles au repli de route (place réservée par écran) |
 | E05 | E | MAJOR | **PASS** | Un état désactivé explique pourquoi et comment l’activer | 25 élément(s) désactivé(s) relié(s) à une explication (155 attributs disabled) |
 | F01 | F | BLOCKING | **PASS** | Chaque champ a un libellé visible relié au programme | tous les champs portent un nom accessible (`aria-label`, `aria-labelledby` ou `<label>` englobant) |

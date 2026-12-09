@@ -81,7 +81,7 @@ describe('recadreur de photo', () => {
 
   it('exporte le cadrage confirmé en JPEG plafonné', async () => {
     const { onConfirm } = setup(512);
-    fireEvent.click(screen.getByText('Valider le cadrage'));
+    fireEvent.click(screen.getByText('Confirmer'));
 
     await waitFor(() => expect(onConfirm).toHaveBeenCalledTimes(1));
     expect(onConfirm.mock.calls[0][0]).toBe('data:image/jpeg;base64,ZmFrZQ==');

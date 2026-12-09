@@ -94,7 +94,7 @@ export function ProfileContent() {
     ) {
       setPhotoError(
         t(
-          'profile.photoFileError',
+          'settingsPolish.coverFileError',
           'Choisissez une image JPEG, PNG ou WebP de moins de 8 Mo.',
         ),
       );
@@ -117,10 +117,7 @@ export function ProfileContent() {
       setPhotoError('');
     } catch {
       setPhotoError(
-        t(
-          'profile.photoSaveError',
-          'Stockage plein : l’ancienne photo est conservée.',
-        ),
+        t('common.actionFailed', 'L’action a échoué. Réessayez.'),
       );
       setPhotoCrop(null);
     }
@@ -337,11 +334,7 @@ export function ProfileContent() {
         open={Boolean(photoCrop)}
         src={photoCrop}
         aspect={1}
-        title={t('profile.cropPhotoTitle', 'Recadrer la photo de profil')}
-        description={t(
-          'profile.cropPhotoHint',
-          'Déplacez et zoomez : le cadre montre exactement ce qui sera enregistré.',
-        )}
+        title={t('profile.changePhoto', 'Changer la photo de profil')}
         maxWidth={512}
         onCancel={() => setPhotoCrop(null)}
         onConfirm={saveCroppedPhoto}

@@ -125,10 +125,10 @@ export function ProfileCover({ owner }: { owner: string }) {
               className="pf-cover-btn"
               onClick={() => setCropSrc(cover.url)}
               aria-label={t(
-                'settingsPolish.recropCover',
-                'Recadrer la couverture',
+                'settingsPolish.editCover',
+                'Changer la couverture',
               )}
-              title={t('settingsPolish.recropCover', 'Recadrer la couverture')}
+              title={t('settingsPolish.editCover', 'Changer la couverture')}
             >
               <DuoIcon icon={Crop} size={16} />
             </button>
@@ -166,11 +166,7 @@ export function ProfileCover({ owner }: { owner: string }) {
         src={cropSrc}
         aspect={2.6}
         maxWidth={1600}
-        title={t('settingsPolish.cropCoverTitle', 'Recadrer la couverture')}
-        description={t(
-          'settingsPolish.cropCoverHint',
-          'Déplacez et zoomez : le cadre montre exactement ce qui sera enregistré.',
-        )}
+        title={t('settingsPolish.editCover', 'Changer la couverture')}
         onCancel={() => setCropSrc(null)}
         onConfirm={saveCroppedCover}
       />

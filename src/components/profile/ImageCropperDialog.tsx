@@ -240,8 +240,8 @@ export function ImageCropperDialog({
             event.preventDefault();
           }}
           tabIndex={0}
-          role="application"
-          aria-label={t('profile.cropGesture', 'Déplacez l’image pour cadrer')}
+          role="group"
+          aria-label={title}
           data-dragging={dragging ? 'true' : undefined}
         >
           {src ? (
@@ -272,7 +272,7 @@ export function ImageCropperDialog({
             type="button"
             className="pf-crop-step"
             onClick={() => setZoom((value) => clamp(value - 0.2, 1, MAX_ZOOM))}
-            aria-label={t('profile.zoomOut', 'Réduire le zoom')}
+            aria-label={t('profile.zoomOut', 'Réduire')}
           >
             <DuoIcon icon={MinusSignIcon} size={20} />
           </button>
@@ -282,14 +282,14 @@ export function ImageCropperDialog({
             max={MAX_ZOOM}
             step={0.01}
             value={zoom}
-            aria-label={t('profile.zoom', 'Zoom')}
+            aria-label={t('profile.zoom', 'Niveau de zoom')}
             onChange={(event) => setZoom(Number(event.target.value))}
           />
           <button
             type="button"
             className="pf-crop-step"
             onClick={() => setZoom((value) => clamp(value + 0.2, 1, MAX_ZOOM))}
-            aria-label={t('profile.zoomIn', 'Agrandir le zoom')}
+            aria-label={t('profile.zoomIn', 'Agrandir')}
           >
             <DuoIcon icon={PlusSignIcon} size={20} />
           </button>
@@ -306,7 +306,7 @@ export function ImageCropperDialog({
             onClick={exportCrop}
             disabled={exporting}
           >
-            {t('profile.cropConfirm', 'Valider le cadrage')}
+            {t('common.confirm', 'Confirmer')}
           </button>
         </div>
       </DialogContent>
