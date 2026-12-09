@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ModeReferenceRecall } from '@/components/memorization/ModeReferenceRecall';
+import { ModeInitials } from '@/components/memorization/ModeInitials';
 import { HeatWordsPanel } from '@/components/memorization/HeatWordsPanel';
 import { Rating } from '@/domains/fsrs';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
@@ -62,62 +62,68 @@ beforeEach(() => {
   setFragileWordAck.mockClear();
 });
 
-describe('ModeReferenceRecall', () => {
-  it('la référence est la question : le texte du verset ne fuit pas dans le DOM', () => {
+describe('ModeInitials', () => {
+  it('ne montre que la charpente : référence et initiales, jamais le texte', () => {
     const { container } = render(
-      <ModeReferenceRecall text={VERSE} referenceLabel="Jean 1:1" onRate={vi.fn()} />,
+      <ModeInitials text={VERSE} referenceLabel="Jean 1:1" onRate={vi.fn()} />,
     );
 
-    expect(container.querySelector('.mem4-ref-value')?.textContent).toBe('Jean 1:1');
+    expect(container.textContent).toContain('Jean 1:1');
+    expect(container.textContent).toContain(copy.initialsTitle);
     expect(container.textContent).not.toContain('Au commencement était la Parole');
-    // Aucun champ « référence à retrouver » : elle est affichée.
+    expect(container.querySelectorAll('.mem4-init-word').length).toBe(
+      VERSE.split(/\s+/).filter(Boolean).length,
+    );
+    // La première lettre de chaque mot sert de repère.
+    const cues = Array.from(container.querySelectorAll('.mem4-init-cue')).map(
+      (node) => node.textContent,
+    );
+    expect(cues).toContain('A');
+    expect(cues).toContain('P');
+    // Aucun champ « référence » à retrouver.
     expect(screen.queryByLabelText('workspace.referenceFromMemory')).toBeNull();
   });
 
-  it('vérifie la restitution, affiche le score et note via la modalité reference-recall', async () => {
+  it('affiche le texte pour se comparer, puis note en modalité flashcard', async () => {
     const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(
       () => Promise.resolve(),
     );
+    const onRecommendNext = vi.fn();
 
     const { container } = render(
-      <ModeReferenceRecall text={VERSE} referenceLabel="Jean 1:1" onRate={onRate} />,
+      <ModeInitials
+        text={VERSE}
+        referenceLabel="Jean 1:1"
+        onRate={onRate}
+        onRecommendNext={onRecommendNext}
+      />,
     );
 
-    fireEvent.change(screen.getByLabelText('workspace.writePlaceholder'), {
-      target: { value: 'Au commencement était la Parole, et la Parole était avec Dieu' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.verify' }));
-
-    expect(container.querySelector('.mem4-score')).not.toBeNull();
-    expect(container.querySelector('.mem4-ver')).not.toBeNull();
-    expect(container.querySelectorAll('.mem4-ok').length).toBeGreaterThan(0);
-    expect(container.querySelector('.mem4-fsrs-panel')).not.toBeNull();
+    expect(container.querySelector('.mem4-init-text')).toBeNull();
+    fireEvent.click(
+      screen.getByRole('button', { name: copy.initialsReveal }),
+    );
+    expect(container.querySelector('.mem4-init-text')?.textContent).toBe(VERSE);
+    expect(onRecommendNext).toHaveBeenCalledWith(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
     await waitFor(() => expect(onRate).toHaveBeenCalledTimes(1));
 
     const [rating, meta] = onRate.mock.calls[0];
     expect(rating).toBe(Rating.GOOD);
-    expect(meta?.modality).toBe('reference-recall');
-    expect(meta?.objectiveScore).toBeGreaterThan(0);
-    expect(meta?.objectiveScore).toBeLessThanOrEqual(1);
-    expect((meta?.wordObservations ?? []).length).toBeGreaterThan(0);
+    expect(meta?.modality).toBe('flashcard');
+    expect(meta?.durationMs).toBeGreaterThan(0);
+    expect(container.querySelector('.mem4-init-saved')).not.toBeNull();
   });
 
-  it('« Réessayer » remet la saisie à zéro et incrémente les vues de feedback', () => {
+  it('peut masquer de nouveau le texte avant de noter', () => {
     const { container } = render(
-      <ModeReferenceRecall text={VERSE} referenceLabel="Jean 1:1" onRate={vi.fn()} />,
+      <ModeInitials text={VERSE} referenceLabel="Jean 1:1" onRate={vi.fn()} />,
     );
 
-    fireEvent.change(screen.getByLabelText('workspace.writePlaceholder'), {
-      target: { value: 'Au commencement' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.verify' }));
-    fireEvent.click(screen.getByRole('button', { name: 'workspace.retry' }));
-
-    expect(container.querySelector('.mem4-score')).toBeNull();
-    const textarea = screen.getByLabelText('workspace.writePlaceholder');
-    expect((textarea as unknown as HTMLTextAreaElement).value).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: copy.initialsReveal }));
+    fireEvent.click(screen.getByRole('button', { name: copy.initialsHide }));
+    expect(container.querySelector('.mem4-init-text')).toBeNull();
   });
 });
 

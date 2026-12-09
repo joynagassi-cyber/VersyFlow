@@ -5,14 +5,14 @@ import {
   EyeIcon as Eye,
   EyeOffIcon as EyeOff,
   Layers01Icon as Layers,
-  Link01Icon as Link,
   PenLineIcon as PenLine,
+  TextFormatIcon as TextFormat,
 } from '@/components/ui/solar-icons';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { cn } from '@/lib/utils';
 import { hapticSelection } from '@/lib/haptics';
 
-export type ModeId = 'reveal' | 'mask' | 'cards' | 'reference' | 'write';
+export type ModeId = 'reveal' | 'mask' | 'cards' | 'initials' | 'write';
 export const MODES: Array<{
   id: ModeId;
   label: string;
@@ -22,7 +22,7 @@ export const MODES: Array<{
   { id: 'reveal', label: 'Révéler', shortcut: '1', icon: Eye },
   { id: 'mask', label: 'Masquer', shortcut: '2', icon: EyeOff },
   { id: 'cards', label: 'Cartes', shortcut: '3', icon: Layers },
-  { id: 'reference', label: 'Référence', shortcut: '4', icon: Link },
+  { id: 'initials', label: 'Initiales', shortcut: '4', icon: TextFormat },
   { id: 'write', label: 'Écrire', shortcut: '5', icon: PenLine },
 ];
 
@@ -104,8 +104,8 @@ export function ModeSwitcher({
             >
               <DuoIcon icon={mode.icon} size={16} />
               <span className="truncate">
-                {mode.id === 'reference'
-                  ? modeCopy.referenceRecallTab
+                {mode.id === 'initials'
+                  ? modeCopy.initialsTab
                   : t(`journey.mode_${mode.id}`)}
               </span>
               <kbd aria-hidden="true">{mode.shortcut}</kbd>

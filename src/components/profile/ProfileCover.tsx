@@ -12,6 +12,9 @@ import {
   validCover,
   type CoverImage,
 } from '@/services/cover-images';
+import { ImageCropperDialog } from '@/components/profile/ImageCropperDialog';
+import { DuoIcon } from '@/components/ui/DuoIcon';
+import { Camera01Icon as Camera, ImageCroppedIcon as Crop } from '@/components/ui/solar-icons';
 
 export function ProfileCover({ owner }: { owner: string }) {
   const { t } = useTranslation();
@@ -25,6 +28,7 @@ export function ProfileCover({ owner }: { owner: string }) {
     }
   };
   const [request, retry] = useState(0);
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
   const [cover, setCover] = useState<CoverImage>(initial),
     [open, setOpen] = useState(false),
     [query, setQuery] = useState(''),
@@ -72,7 +76,7 @@ export function ProfileCover({ owner }: { owner: string }) {
       );
     }
   };
-  const upload = async (selected: File | undefined) => {
+  const upload = (selected: File | undefined) => {
     if (!selected) return;
     if (
       !['image/jpeg', 'image/png', 'image/webp'].includes(selected.type) ||
@@ -86,79 +90,86 @@ export function ProfileCover({ owner }: { owner: string }) {
       );
       return;
     }
-    const url = URL.createObjectURL(selected);
-    try {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      const ratio = Math.min(1, 1600 / image.width, 1600 / image.height);
-      canvas.width = Math.round(image.width * ratio);
-      canvas.height = Math.round(image.height * ratio);
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('canvas');
-      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-      choose({
-        url: canvas.toDataURL('image/jpeg', 0.82),
-        title: t('settingsPolish.personalCover', 'Couverture personnelle'),
-        artist: '',
-        license: '',
-        source: '',
-      });
-    } catch {
-      setError(
-        t(
-          'settingsPolish.coverFileError',
-          'Choisissez une image JPEG, PNG ou WebP de moins de 8 Mo.',
-        ),
-      );
-    } finally {
-      URL.revokeObjectURL(url);
-    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const url = typeof reader.result === 'string' ? reader.result : '';
+      if (url) setCropSrc(url);
+    };
+    reader.readAsDataURL(selected);
+  };
+
+  const saveCroppedCover = (dataUrl: string) => {
+    setCropSrc(null);
+    choose({
+      url: dataUrl,
+      title: t('settingsPolish.personalCover', 'Couverture personnelle'),
+      artist: '',
+      license: '',
+      source: '',
+    });
   };
   return (
     <>
-      <div className="profile-cover">
+      <div className="pf-cover">
         <img
+          className="pf-cover-img"
           src={failed ? LOCAL_COVERS[0].url : cover.url}
           alt=""
           referrerPolicy="no-referrer"
           onError={() => fail(true)}
         />
-        <button type="button" onClick={() => setOpen(true)}>
-          {t('settingsPolish.editCover', 'Changer la couverture')}
-        </button>
-      </div>
-      {cover.source && (
-        <p className="profile-cover-credit">
-          <a href={cover.source} target="_blank" rel="noopener noreferrer">
-            {cover.artist || cover.title} · Wikimedia Commons
-          </a>
-          {' · '}
-          <a
-            href={cover.licenseUrl || cover.source}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {cover.license}
-          </a>
-          {' · '}
-          {t('settingsPolish.coverCropped', 'Image recadrée')}
-        </p>
-      )}
-      {failed && (
-        <p role="status" className="text-sm text-text-secondary">
-          {t(
-            'settingsPolish.coverUnavailable',
-            'Image distante indisponible : couverture locale affichée.',
+        <div className="pf-cover-actions">
+          {cover.url.startsWith('data:') && (
+            <button
+              type="button"
+              className="pf-cover-btn"
+              onClick={() => setCropSrc(cover.url)}
+              aria-label={t(
+                'settingsPolish.editCover',
+                'Changer la couverture',
+              )}
+              title={t('settingsPolish.editCover', 'Changer la couverture')}
+            >
+              <DuoIcon icon={Crop} size={16} />
+            </button>
           )}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="text-sm text-error">
-          {error}
-        </p>
-      )}
+          <button
+            type="button"
+            className="pf-cover-btn"
+            onClick={() => setOpen(true)}
+            aria-label={t(
+              'settingsPolish.editCover',
+              'Changer la couverture',
+            )}
+            title={t('settingsPolish.editCover', 'Changer la couverture')}
+          >
+            <DuoIcon icon={Camera} size={16} />
+          </button>
+        </div>
+        {error ? (
+          <p className="pf-cover-note is-alert" role="alert">
+            {error}
+          </p>
+        ) : cover.source ? (
+          <p className="pf-cover-note">
+            <a href={cover.source} target="_blank" rel="noopener noreferrer">
+              {cover.artist || cover.title}
+            </a>
+            {cover.license ? ` · ${cover.license}` : ''}
+            {' · '}
+            {t('settingsPolish.coverCropped', 'Image recadrée')}
+          </p>
+        ) : null}
+      </div>
+      <ImageCropperDialog
+        open={Boolean(cropSrc)}
+        src={cropSrc}
+        aspect={2.6}
+        maxWidth={1600}
+        title={t('settingsPolish.editCover', 'Changer la couverture')}
+        onCancel={() => setCropSrc(null)}
+        onConfirm={saveCroppedCover}
+      />
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="cover-dialog">
           <DialogTitle>
@@ -208,7 +219,7 @@ export function ProfileCover({ owner }: { owner: string }) {
             accept="image/jpeg,image/png,image/webp"
             hidden
             onChange={(e) => {
-              void upload(e.target.files?.[0]);
+              upload(e.target.files?.[0]);
               e.target.value = '';
             }}
           />

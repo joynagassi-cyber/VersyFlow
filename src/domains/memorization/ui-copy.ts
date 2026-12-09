@@ -26,16 +26,18 @@ export function getMemorizationModeCopy(lang?: string | null) {
           ? "1 occurrence d'un mot répété a glissé — elle sera ciblée en priorité au prochain masquage."
           : `${count} occurrences de mots répétés ont glissé — elles seront ciblées en priorité.`,
       writeSaved: 'Restitution et mémoire espacée mises à jour.',
-      referenceRecallTitle: 'Rappel par référence',
-      referenceRecallTab: 'Référence',
-      referenceRecallPrompt:
-        'La référence est affichée : restituez le verset de mémoire.',
-      referenceRecallSubtitle: 'Sans regarder le texte, écrivez ce que vous retrouvez.',
-      referenceRecallSaved: 'Rappel par référence enregistré dans votre suivi espacé.',
-      referenceRecallScoreWords:
-        'Texte (100 %) — chaque mot est comparé dans l’ordre, accents, casse et ponctuation tolérés.',
-      referenceRecallScoreFsrs:
-        'Planification FSRS — votre score suggère l’intervalle, vous gardez le choix final.',
+      initialsTitle: 'Rappel par initiales',
+      initialsTab: 'Initiales',
+      initialsPrompt:
+        'Récitez à voix haute, puis affichez le texte pour vous comparer.',
+      initialsHint: 'La charpente du verset : première lettre de chaque mot.',
+      initialsReveal: 'Afficher le texte',
+      initialsHide: 'Masquer le texte',
+      initialsWords: (count: number) => (count === 1 ? '1 mot' : `${count} mots`),
+      initialsSaved: 'Rappel guidé enregistré dans votre suivi espacé.',
+      initialsPedagogy: 'Repères du mode Initiales',
+      initialsScoreFsrs:
+        'Planification FSRS — votre auto-évaluation fixe l’intervalle, vous gardez la main.',
       cardsSessionLabel: (count: number) =>
         count === 1 ? 'Carte du passage · 1 mot' : `Carte du passage · ${count} mots`,
       heatWordsTitle: 'Mots à risque',
@@ -104,15 +106,17 @@ export function getMemorizationModeCopy(lang?: string | null) {
         ? '1 occurrence of a repeated word slipped — it will be prioritized next time.'
         : `${count} repeated-word occurrences slipped — they will be prioritized next time.`,
     writeSaved: 'Written recall and spaced schedule updated.',
-    referenceRecallTitle: 'Recall by reference',
-    referenceRecallTab: 'Reference',
-    referenceRecallPrompt: 'The reference is shown: recall the verse from memory.',
-    referenceRecallSubtitle: 'Without looking at the text, type what you remember.',
-    referenceRecallSaved: 'Reference recall saved to your spaced schedule.',
-    referenceRecallScoreWords:
-      'Text (100%) — every word is compared in order, ignoring accents, case and punctuation.',
-    referenceRecallScoreFsrs:
-      'FSRS scheduling — your score suggests the interval; the final choice stays yours.',
+    initialsTitle: 'Recall from initials',
+    initialsTab: 'Initials',
+    initialsPrompt: 'Recite out loud, then reveal the text to compare.',
+    initialsHint: 'The verse’s scaffolding: the first letter of every word.',
+    initialsReveal: 'Reveal the text',
+    initialsHide: 'Hide the text',
+    initialsWords: (count: number) => (count === 1 ? '1 word' : `${count} words`),
+    initialsSaved: 'Guided recall saved to your spaced schedule.',
+    initialsPedagogy: 'Initials mode cues',
+    initialsScoreFsrs:
+      'FSRS scheduling — your self-rating sets the interval, you stay in control.',
     cardsSessionLabel: (count: number) =>
       count === 1 ? 'Passage card · 1 word' : `Passage card · ${count} words`,
     heatWordsTitle: 'Words at risk',
