@@ -7081,11 +7081,18 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
 .welcome-screen { max-width: none; }
 
 .wfs {
-  --wfs-bg: var(--color-background, #000);
-  --wfs-text: var(--tx, #f5f5f5);
-  --wfs-mut: var(--mut, #a3a3a3);
+  /* La séquence est une CINÉMATIQUE, dessinée sur fond sombre dans les
+     maquettes : elle garde donc sa propre surface, même en thème clair. Suivre
+     `--color-background` rendait les segments de progression et les bordures de
+     l'appareil blancs sur blanc. L'accent reste celui de l'utilisateur, et le
+     texte posé dessus vient de `--color-on-primary`, donc aucun contraste ne
+     casse quand le thème change. */
+  color-scheme: dark;
+  --wfs-bg: #0a0a0a;
+  --wfs-text: #fafafa;
+  --wfs-mut: #a3a3a3;
   --wfs-faint: color-mix(in srgb, var(--wfs-mut) 62%, transparent);
-  --wfs-line: var(--bd, rgba(255, 255, 255, 0.12));
+  --wfs-line: rgba(255, 255, 255, 0.14);
   --wfs-ac: var(--acc, #ff2056);
   --wfs-on-ac: var(--color-on-primary, #fff);
   --wfs-soft: color-mix(in srgb, var(--wfs-ac) 16%, transparent);

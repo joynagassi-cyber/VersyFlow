@@ -11,10 +11,13 @@
  *   4. l'entrée : préparer son espace ou se connecter.
  *
  * Contraintes tenues :
- *   - `prefers-reduced-motion` : la séquence se termine tout de suite ;
+ *   - `prefers-reduced-motion` : les scènes gardent leur durée, mais aucune
+ *     animation ne joue (feuille de style) — le récit reste lisible au lieu
+ *     d'être sauté ;
  *   - les actions d'entrée sont disponibles dès la première seconde ;
  *   - le décor est `aria-hidden` : la légende porte le sens ;
- *   - aucune couleur littérale : tout vient des jetons du thème actif.
+ *   - la surface est celle des maquettes (sombre) ; l'accent, lui, suit le
+ *     thème de l'utilisateur.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -62,19 +65,6 @@ function useWideStage() {
     return () => query.removeEventListener?.('change', sync);
   }, []);
   return wide;
-}
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return;
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReduced(query.matches);
-    sync();
-    query.addEventListener?.('change', sync);
-    return () => query.removeEventListener?.('change', sync);
-  }, []);
-  return reduced;
 }
 
 /** Met l'appareil à l'échelle de la scène, sans jamais dépasser sa taille réelle. */
@@ -581,19 +571,13 @@ function StageDevice({
 export function WelcomeStory() {
   const { t } = useTranslation();
   const wide = useWideStage();
-  const reducedMotion = useReducedMotion();
   const [scene, setScene] = useState(0);
   const [demoStage, setDemoStage] = useState(0);
   const [run, setRun] = useState(0);
 
-  // Le premier rendu respecte le réglage système : pas de cinématique.
-  useEffect(() => {
-    if (reducedMotion) setScene(4);
-  }, [reducedMotion]);
-
   const reachedFinale = scene >= 4;
   useEffect(() => {
-    if (reachedFinale || reducedMotion) return;
+    if (reachedFinale) return;
     let elapsed = 0;
     const chained = SCENE_DURATIONS.map((ms, index) => {
       elapsed += ms;
@@ -601,7 +585,7 @@ export function WelcomeStory() {
     });
     return () => chained.forEach((timer) => window.clearTimeout(timer));
     // `run` rejoue exactement la même séquence.
-  }, [run, reachedFinale, reducedMotion]);
+  }, [run, reachedFinale]);
 
   // Les modes de la démonstration s'enchaînent dans la scène 3.
   useEffect(() => {
@@ -609,16 +593,12 @@ export function WelcomeStory() {
       setDemoStage(0);
       return;
     }
-    if (reducedMotion) {
-      setDemoStage(4);
-      return;
-    }
     const id = window.setInterval(
       () => setDemoStage((value) => (value < 4 ? value + 1 : value)),
       DEMO_STEP,
     );
     return () => window.clearInterval(id);
-  }, [scene, reducedMotion]);
+  }, [scene]);
 
   const replay = () => {
     setScene(0);
