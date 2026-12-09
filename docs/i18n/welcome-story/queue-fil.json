@@ -1,0 +1,578 @@
+{
+  "locale": "fil",
+  "nativeName": "Filipino",
+  "direction": "ltr",
+  "sourceLocale": "en",
+  "namespace": "welcomeStory",
+  "instructions": "Traduisez le sens et l’action, pas les mots. Le récit est lu à voix haute dans une séquence animée : gardez des phrases courtes, sans jargon. Une traduction vide reste en attente ; ne recopiez jamais l’anglais. La relecture native et le contrôle en contexte sont requis avant approbation. Ce fichier ne modifie aucune ressource de l’application.",
+  "count": 81,
+  "entries": [
+    {
+      "key": "axisMemory",
+      "source": "Memory",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "axisToday",
+      "source": "Today",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "axisMonth",
+      "source": "In a month",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "forget",
+      "source": "What we read fades.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "whyTitle",
+      "source": "A path of faith, one verse at a time.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "why1",
+      "source": "Resist the devil with the Word.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "why2",
+      "source": "Keep an eternal inheritance.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "why3",
+      "source": "Pass on what matters, together.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demoTitle",
+      "source": "Your first passage",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demoSub",
+      "source": "Choose a passage of the Bible to begin, at your own pace.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "revealTitle",
+      "source": "Reveal the passage",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "revealSub",
+      "source": "Recall the passage in the order of the text.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "maskTitle",
+      "source": "Mask the words",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "maskSub",
+      "source": "Write in the blanks: memory speaks, not the text.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "cardsTitle",
+      "source": "Recall the verse",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "cardsSub",
+      "source": "Take a moment, then show the text and compare.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "writeTitle",
+      "source": "Write from memory",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "writeSub",
+      "source": "Write the verse from memory, at your own pace.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "finale",
+      "source": "The Word, close to your heart.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "curveTitle",
+      "source": "Without review, even the Word fades.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "curveSub",
+      "source": "VersyFlow brings each verse back just before it slips away.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "initialsTitle",
+      "source": "Recall by initials",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "initialsSub",
+      "source": "Recite it aloud, then show the text to compare.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "replay",
+      "source": "Watch again",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.psalms",
+      "source": "Psalms",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.chapter",
+      "source": "Chapter 119",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verse103",
+      "source": "How sweet are your words to my taste, sweeter than honey to my mouth!",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verse104",
+      "source": "Through your precepts I get understanding; therefore I hate every false way.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verse106",
+      "source": "I have sworn an oath and confirmed it, to observe your righteous ordinances.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.reference",
+      "source": "Psalms 119:105",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.memorize",
+      "source": "Memorize",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.translation",
+      "source": "LSG · New",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.modeReveal",
+      "source": "Reveal",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.modeMask",
+      "source": "Mask",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.modeCards",
+      "source": "Cards",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.modeWrite",
+      "source": "Write",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.revealBlock",
+      "source": "Reveal block",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.check",
+      "source": "Check",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.recto",
+      "source": "Front · Recall the text",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verso",
+      "source": "Back · Check your recall",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.gradeAgain",
+      "source": "Again",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.gradeHard",
+      "source": "Hard",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.gradeGood",
+      "source": "Good",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.gradeEasy",
+      "source": "Easy",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.result",
+      "source": "14 correct · 0 to review",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.domain",
+      "source": "versyflow.app",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.workspace",
+      "source": "Workspace",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.newSession",
+      "source": "New session",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railBible",
+      "source": "Bible",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railMemorization",
+      "source": "Memorization",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railRevisions",
+      "source": "Reviews",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railProgress",
+      "source": "Progress",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railHome",
+      "source": "Home",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railStats",
+      "source": "Stats",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railPractice",
+      "source": "Practice",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railLibrary",
+      "source": "Library & study",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railSemantic",
+      "source": "Semantic memory",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railCollections",
+      "source": "Collections",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railSearch",
+      "source": "Search",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.railFamily",
+      "source": "Family",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.chapterShort",
+      "source": "Chapter",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.corinthians",
+      "source": "2 Corinthians",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.reference52",
+      "source": "2 Corinthians 10:5",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verse3",
+      "source": "For though we live in the flesh, we do not wage war according to the flesh.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verse4",
+      "source": "The weapons we fight with are not the weapons of the world; they have divine power to demolish strongholds.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verse5",
+      "source": "We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verse6",
+      "source": "And we will be ready to punish every act of disobedience, once your obedience is complete.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.highlight",
+      "source": "Highlight",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.copy",
+      "source": "Copy",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.note",
+      "source": "Note",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.tag",
+      "source": "Tag",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.newBadge",
+      "source": "New",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.modeInitials",
+      "source": "Initials",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.revealText",
+      "source": "Show text",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.localMode",
+      "source": "Local mode",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.onDevice",
+      "source": "On this device",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.comfort",
+      "source": "Reading comfort",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.comfortBody",
+      "source": "These settings apply to the Bible text and to sessions.",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.textSize",
+      "source": "Text size",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.lineHeight",
+      "source": "Line spacing",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    },
+    {
+      "key": "demo.verseNumbers",
+      "source": "Verse numbers",
+      "translation": "",
+      "placeholders": [],
+      "review": "untranslated"
+    }
+  ]
+}
