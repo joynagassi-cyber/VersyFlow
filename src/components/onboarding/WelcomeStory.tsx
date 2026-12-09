@@ -17,12 +17,17 @@
  *   - les actions d'entrée sont disponibles dès la première seconde ;
  *   - le décor est `aria-hidden` : la légende porte le sens ;
  *   - la surface est celle des maquettes (sombre) ; l'accent, lui, suit le
- *     thème de l'utilisateur.
+ *     thème de l'utilisateur ;
+ *   - la copie vient des dictionnaires `fr`/`en` (voir `welcome-copy.ts`) :
+ *     les 43 autres langues lisent l'anglais plutôt qu'un repli français ;
+ *   - les textes latins dans une interface RTL portent `dir="auto"` pour que
+ *     leur ponctuation reste du bon côté.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useWelcomeCopy } from '@/components/onboarding/welcome-copy';
 import { AppIcon } from '@/components/brand/AppIcon';
 import {
   EyeIcon,
@@ -102,7 +107,7 @@ function useFit(
 /* ────────────────────────────── La courbe ────────────────────────────── */
 
 function MemoryCurve({ reviewed }: { reviewed: boolean }) {
-  const { t } = useTranslation();
+  const wc = useWelcomeCopy();
   return (
     <svg
       className="wfs-curve"
@@ -128,13 +133,13 @@ function MemoryCurve({ reviewed }: { reviewed: boolean }) {
         />
       ))}
       <text x="14" y="14">
-        {t('welcomeStory.axisMemory', 'Mémoire')}
+        {wc('welcomeStory.axisMemory')}
       </text>
       <text x="10" y="149">
-        {t('welcomeStory.axisToday', 'Aujourd’hui')}
+        {wc('welcomeStory.axisToday')}
       </text>
       <text x="292" y="149" textAnchor="end">
-        {t('welcomeStory.axisMonth', 'Dans un mois')}
+        {wc('welcomeStory.axisMonth')}
       </text>
     </svg>
   );
@@ -143,50 +148,38 @@ function MemoryCurve({ reviewed }: { reviewed: boolean }) {
 /* ─────────────────────── Contenu des écrans simulés ──────────────────── */
 
 function BibleScreen({ compact = false }: { compact?: boolean }) {
-  const { t } = useTranslation();
+  const wc = useWelcomeCopy();
   return (
     <div className="wfs-bible">
       <div className="wfs-bible-col">
         <p className="wfs-bible-translation">LSG</p>
         <h2 className="wfs-bible-book">
-          {t('welcomeStory.demo.corinthians', '2 Corinthiens')}
+          {wc('welcomeStory.demo.corinthians')}
         </h2>
         <p className="wfs-bible-chapter">
-          {t('welcomeStory.demo.chapterShort', 'Chapitre')} <span>10</span>
+          {wc('welcomeStory.demo.chapterShort')} <span>10</span>
         </p>
         <p className="wfs-bible-flow">
           {!compact && (
             <>
               <span className="wfs-vs">
                 <sup>3</sup>
-                {t(
-                  'welcomeStory.demo.verse3',
-                  'Si nous marchons dans la chair, nous ne combattons pas selon la chair.',
-                )}
+                {wc('welcomeStory.demo.verse3')}
               </span>{' '}
               <span className="wfs-vs">
                 <sup>4</sup>
-                {t(
-                  'welcomeStory.demo.verse4',
-                  'Car les armes avec lesquelles nous combattons ne sont pas charnelles; mais elles sont puissantes, par la vertu de Dieu, pour renverser des forteresses.',
-                )}
+                {wc('welcomeStory.demo.verse4')}
               </span>{' '}
             </>
           )}
           <span className="wfs-vs is-selected">
             <sup>5</sup>
-            {t(
-              'welcomeStory.demo.verse5',
-              'Nous renversons les raisonnements et toute hauteur qui s’élève contre la connaissance de Dieu, et nous amenons toute pensée captive à l’obéissance de Christ.',
-            )}
+            {wc('welcomeStory.demo.verse5')}
           </span>{' '}
           {!compact && (
             <span className="wfs-vs">
               <sup>6</sup>
-              {t(
-                'welcomeStory.demo.verse6',
-                'Nous sommes prêts aussi à punir toute désobéissance, lorsque votre obéissance sera complète.',
-              )}
+              {wc('welcomeStory.demo.verse6')}
             </span>
           )}
         </p>
@@ -195,17 +188,17 @@ function BibleScreen({ compact = false }: { compact?: boolean }) {
         <div className="wfs-vbar-head">
           <span className="wfs-vbar-ref">
             <i aria-hidden="true" />
-            {t('welcomeStory.demo.reference52', '2 Corinthiens 10:5')}
+            {wc('welcomeStory.demo.reference52')}
           </span>
           <span className="wfs-vbar-cta">
-            {t('welcomeStory.demo.memorize', 'Mémoriser')}
+            {wc('welcomeStory.demo.memorize')}
           </span>
         </div>
         <div className="wfs-vbar-row">
-          <span>{t('welcomeStory.demo.highlight', 'Surligner')}</span>
-          <span>{t('welcomeStory.demo.copy', 'Copier')}</span>
-          <span>{t('welcomeStory.demo.note', 'Note')}</span>
-          <span>{t('welcomeStory.demo.tag', 'Taguer')}</span>
+          <span>{wc('welcomeStory.demo.highlight')}</span>
+          <span>{wc('welcomeStory.demo.copy')}</span>
+          <span>{wc('welcomeStory.demo.note')}</span>
+          <span>{wc('welcomeStory.demo.tag')}</span>
         </div>
       </div>
     </div>
@@ -213,7 +206,7 @@ function BibleScreen({ compact = false }: { compact?: boolean }) {
 }
 
 function WorkspaceScreen({ stage }: { stage: number }) {
-  const { t } = useTranslation();
+  const wc = useWelcomeCopy();
   const activeMode = Math.max(0, Math.min(4, stage - 1));
   const initials = useMemo(
     () =>
@@ -232,12 +225,12 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         <div className="wfs-ws-title">
           <strong>
             {activeMode === 4
-              ? t('welcomeStory.writeTitle', 'Rappel par écriture')
-              : t('welcomeStory.demo.reference', 'Psaumes 119:105')}
+              ? wc('welcomeStory.writeTitle')
+              : wc('welcomeStory.demo.reference')}
           </strong>
           <span className="wfs-ws-sub">
             <span className="wfs-chip">LSG</span>
-            <span>{t('welcomeStory.demo.newBadge', 'Nouveau')}</span>
+            <span>{wc('welcomeStory.demo.newBadge')}</span>
           </span>
         </div>
         <span className="wfs-ws-compare" aria-hidden="true">
@@ -251,11 +244,11 @@ function WorkspaceScreen({ stage }: { stage: number }) {
             <mode.icon aria-hidden="true" />
             <em>
               {[
-                t('welcomeStory.demo.modeReveal', 'Révéler'),
-                t('welcomeStory.demo.modeMask', 'Masquer'),
-                t('welcomeStory.demo.modeCards', 'Cartes'),
-                t('welcomeStory.demo.modeInitials', 'Initiales'),
-                t('welcomeStory.demo.modeWrite', 'Écrire'),
+                wc('welcomeStory.demo.modeReveal'),
+                wc('welcomeStory.demo.modeMask'),
+                wc('welcomeStory.demo.modeCards'),
+                wc('welcomeStory.demo.modeInitials'),
+                wc('welcomeStory.demo.modeWrite'),
               ][index]}
             </em>
           </span>
@@ -267,13 +260,10 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         {activeMode === 0 && (
           <>
             <p className="wfs-mode-title">
-              {t('welcomeStory.revealTitle', 'Révéler le passage')}
+              {wc('welcomeStory.revealTitle')}
             </p>
             <p className="wfs-mode-hint">
-              {t(
-                'welcomeStory.revealSub',
-                'Retrouvez le passage de mémoire, dans l’ordre du texte.',
-              )}
+              {wc('welcomeStory.revealSub')}
             </p>
             <p className="wfs-mode-verse">
               {VERSE_PARTS.map((part, index) => (
@@ -283,7 +273,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
               ))}
             </p>
             <span className="wfs-mode-btn">
-              {t('welcomeStory.demo.revealBlock', 'Révéler le bloc')}
+              {wc('welcomeStory.demo.revealBlock')}
             </span>
           </>
         )}
@@ -291,13 +281,10 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         {activeMode === 1 && (
           <>
             <p className="wfs-mode-title">
-              {t('welcomeStory.maskTitle', 'Masquer les mots')}
+              {wc('welcomeStory.maskTitle')}
             </p>
             <p className="wfs-mode-hint">
-              {t(
-                'welcomeStory.maskSub',
-                'Écrivez dans les cases : c’est la mémoire qui parle, pas le texte.',
-              )}
+              {wc('welcomeStory.maskSub')}
             </p>
             <p className="wfs-mode-verse">
               {VERSE_WORDS.map((word, index) =>
@@ -311,7 +298,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
               )}
             </p>
             <span className="wfs-mode-btn">
-              {t('welcomeStory.demo.check', 'Vérifier')}
+              {wc('welcomeStory.demo.check')}
             </span>
           </>
         )}
@@ -319,20 +306,17 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         {activeMode === 2 && (
           <>
             <p className="wfs-mode-title">
-              {t('welcomeStory.cardsTitle', 'Retrouver le verset')}
+              {wc('welcomeStory.cardsTitle')}
             </p>
             <p className="wfs-mode-hint">
-              {t(
-                'welcomeStory.cardsSub',
-                'Prenez un moment, puis affichez le texte pour vous comparer.',
-              )}
+              {wc('welcomeStory.cardsSub')}
             </p>
             <div className="wfs-mini-card">
-              <small>{t('welcomeStory.demo.reference', 'Psaumes 119:105')}</small>
+              <small>{wc('welcomeStory.demo.reference')}</small>
               <span>{VERSE}</span>
             </div>
             <div className="wfs-rating">
-              <span>{t('welcomeStory.demo.gradeGood', 'Bon')}</span>
+              <span>{wc('welcomeStory.demo.gradeGood')}</span>
             </div>
           </>
         )}
@@ -340,13 +324,10 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         {activeMode === 3 && (
           <>
             <p className="wfs-mode-title">
-              {t('welcomeStory.initialsTitle', 'Rappel par initiales')}
+              {wc('welcomeStory.initialsTitle')}
             </p>
             <p className="wfs-mode-hint">
-              {t(
-                'welcomeStory.initialsSub',
-                'Récitez à voix haute, puis affichez le texte pour vous comparer.',
-              )}
+              {wc('welcomeStory.initialsSub')}
             </p>
             <p className="wfs-initials">
               {initials.map((word, index) => (
@@ -354,7 +335,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
               ))}
             </p>
             <span className="wfs-mode-btn">
-              {t('welcomeStory.demo.revealText', 'Afficher le texte')}
+              {wc('welcomeStory.demo.revealText')}
             </span>
           </>
         )}
@@ -362,17 +343,17 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         {activeMode === 4 && (
           <>
             <p className="wfs-mode-title">
-              {t('welcomeStory.writeTitle', 'Rappel par écriture')}
+              {wc('welcomeStory.writeTitle')}
             </p>
             <p className="wfs-mode-hint">
-              {t('welcomeStory.writeSub', 'Écrivez le verset de mémoire.')}
+              {wc('welcomeStory.writeSub')}
             </p>
             <div className="wfs-write">
               <span>{VERSE.slice(0, 42)}</span>
               <i aria-hidden="true" />
             </div>
             <p className="wfs-result">
-              {t('welcomeStory.demo.result', '14 justes · 0 à revoir')}
+              {wc('welcomeStory.demo.result')}
             </p>
           </>
         )}
@@ -426,7 +407,7 @@ function PhoneDevice({ stage }: { stage: number }) {
 }
 
 function DesktopDevice({ stage }: { stage: number }) {
-  const { t } = useTranslation();
+  const wc = useWelcomeCopy();
   const inWorkspace = stage >= 1;
   return (
     <div className="wfs-desktop" aria-hidden="true">
@@ -437,38 +418,38 @@ function DesktopDevice({ stage }: { stage: number }) {
               <span className="wfs-rail-mark">V</span>
               <span className="wfs-rail-text">
                 <b>VersyFlow</b>
-                <small>{t('welcomeStory.demo.workspace', 'Espace de travail')}</small>
+                <small>{wc('welcomeStory.demo.workspace')}</small>
               </span>
             </div>
             <div className="wfs-rail-new">
               <b>+</b>
-              <span>{t('welcomeStory.demo.newSession', 'Nouvelle session de mémorisation')}</span>
+              <span>{wc('welcomeStory.demo.newSession')}</span>
             </div>
             <div className="wfs-rail-nav">
               <p className="wfs-rail-group">
-                {t('welcomeStory.demo.workspace', 'Espace de travail')}
+                {wc('welcomeStory.demo.workspace')}
               </p>
-              <span>{t('welcomeStory.demo.railHome', 'Accueil')}</span>
-              <span>{t('welcomeStory.demo.railMemorization', 'Mémorisation')}</span>
+              <span>{wc('welcomeStory.demo.railHome')}</span>
+              <span>{wc('welcomeStory.demo.railMemorization')}</span>
               <span className={inWorkspace ? '' : 'is-on'}>
-                {t('welcomeStory.demo.railBible', 'Bible')}
+                {wc('welcomeStory.demo.railBible')}
               </span>
-              <span>{t('welcomeStory.demo.railStats', 'Stats')}</span>
-              <p className="wfs-rail-group">{t('welcomeStory.demo.railPractice', 'Pratiquer')}</p>
-              <span>{t('welcomeStory.demo.railRevisions', 'Révisions')}</span>
-              <span>{t('welcomeStory.demo.railFamily', 'Famille')}</span>
+              <span>{wc('welcomeStory.demo.railStats')}</span>
+              <p className="wfs-rail-group">{wc('welcomeStory.demo.railPractice')}</p>
+              <span>{wc('welcomeStory.demo.railRevisions')}</span>
+              <span>{wc('welcomeStory.demo.railFamily')}</span>
               <p className="wfs-rail-group">
-                {t('welcomeStory.demo.railLibrary', 'Bibliothèque & étude')}
+                {wc('welcomeStory.demo.railLibrary')}
               </p>
-              <span>{t('welcomeStory.demo.railSemantic', 'Mémoire sémantique')}</span>
-              <span>{t('welcomeStory.demo.railCollections', 'Collections')}</span>
-              <span>{t('welcomeStory.demo.railSearch', 'Recherche')}</span>
+              <span>{wc('welcomeStory.demo.railSemantic')}</span>
+              <span>{wc('welcomeStory.demo.railCollections')}</span>
+              <span>{wc('welcomeStory.demo.railSearch')}</span>
             </div>
             <div className="wfs-rail-account">
               <span className="wfs-rail-avatar">ML</span>
               <span className="wfs-rail-text">
-                <b>{t('welcomeStory.demo.localMode', 'Mode local')}</b>
-                <small>{t('welcomeStory.demo.onDevice', 'Sur cet appareil')}</small>
+                <b>{wc('welcomeStory.demo.localMode')}</b>
+                <small>{wc('welcomeStory.demo.onDevice')}</small>
               </span>
             </div>
           </aside>
@@ -477,8 +458,8 @@ function DesktopDevice({ stage }: { stage: number }) {
             <header className="wfs-desk-head">
               <b>
                 {inWorkspace
-                  ? t('welcomeStory.demo.railMemorization', 'Mémorisation')
-                  : t('welcomeStory.demo.railBible', 'Bible')}
+                  ? wc('welcomeStory.demo.railMemorization')
+                  : wc('welcomeStory.demo.railBible')}
               </b>
               <span className="wfs-desk-dots">
                 <i />
@@ -495,25 +476,22 @@ function DesktopDevice({ stage }: { stage: number }) {
                 )}
               </main>
               <aside className="wfs-desk-panel">
-                <h4>{t('welcomeStory.demo.comfort', 'Confort de lecture')}</h4>
+                <h4>{wc('welcomeStory.demo.comfort')}</h4>
                 <p>
-                  {t(
-                    'welcomeStory.demo.comfortBody',
-                    'Ces réglages s’appliquent au texte biblique et aux sessions.',
-                  )}
+                  {wc('welcomeStory.demo.comfortBody')}
                 </p>
                 <div className="wfs-panel-row">
-                  <span>{t('welcomeStory.demo.textSize', 'Taille du texte')}</span>
+                  <span>{wc('welcomeStory.demo.textSize')}</span>
                   <i>−</i>
                   <i>+</i>
                 </div>
                 <div className="wfs-panel-row">
-                  <span>{t('welcomeStory.demo.lineHeight', 'Interligne')}</span>
+                  <span>{wc('welcomeStory.demo.lineHeight')}</span>
                   <i>−</i>
                   <i>+</i>
                 </div>
                 <div className="wfs-panel-row">
-                  <span>{t('welcomeStory.demo.verseNumbers', 'Numéros de versets')}</span>
+                  <span>{wc('welcomeStory.demo.verseNumbers')}</span>
                   <i className="is-toggle" />
                 </div>
               </aside>
@@ -570,6 +548,7 @@ function StageDevice({
 
 export function WelcomeStory() {
   const { t } = useTranslation();
+  const wc = useWelcomeCopy();
   const wide = useWideStage();
   const [scene, setScene] = useState(0);
   const [demoStage, setDemoStage] = useState(0);
@@ -611,68 +590,41 @@ export function WelcomeStory() {
   const caption: { title: string; sub: string } =
     scene === 0
       ? {
-          title: t(
-            'welcomeStory.curveTitle',
-            'Sans révision, même la Parole s’efface.',
-          ),
-          sub: t(
-            'welcomeStory.curveSub',
-            'VersyFlow replace chaque verset juste avant l’oubli.',
-          ),
+          title: wc('welcomeStory.curveTitle'),
+          sub: wc('welcomeStory.curveSub'),
         }
       : scene === 1
-      ? { title: t('welcomeStory.forget', 'Ce qu’on lit s’efface.'), sub: '' }
+      ? { title: wc('welcomeStory.forget'), sub: '' }
       : scene === 2
         ? {
-            title: t(
-              'welcomeStory.whyTitle',
-              'Un chemin de foi, un verset à la fois.',
-            ),
+            title: wc('welcomeStory.whyTitle'),
             sub: '',
           }
         : scene === 3
           ? [
               {
-                title: t('welcomeStory.demoTitle', 'Votre premier passage'),
-                sub: t(
-                  'welcomeStory.demoSub',
-                  'Choisissez un passage de la Bible pour commencer, à votre rythme.',
-                ),
+                title: wc('welcomeStory.demoTitle'),
+                sub: wc('welcomeStory.demoSub'),
               },
               {
-                title: t('welcomeStory.revealTitle', 'Révéler le passage'),
-                sub: t(
-                  'welcomeStory.revealSub',
-                  'Retrouvez le passage de mémoire, dans l’ordre du texte.',
-                ),
+                title: wc('welcomeStory.revealTitle'),
+                sub: wc('welcomeStory.revealSub'),
               },
               {
-                title: t('welcomeStory.maskTitle', 'Masquer les mots'),
-                sub: t(
-                  'welcomeStory.maskSub',
-                  'Écrivez dans les cases : c’est la mémoire qui parle, pas le texte.',
-                ),
+                title: wc('welcomeStory.maskTitle'),
+                sub: wc('welcomeStory.maskSub'),
               },
               {
-                title: t('welcomeStory.cardsTitle', 'Retrouver le verset'),
-                sub: t(
-                  'welcomeStory.cardsSub',
-                  'Prenez un moment, puis affichez le texte pour vous comparer.',
-                ),
+                title: wc('welcomeStory.cardsTitle'),
+                sub: wc('welcomeStory.cardsSub'),
               },
               {
-                title: t('welcomeStory.initialsTitle', 'Rappel par initiales'),
-                sub: t(
-                  'welcomeStory.initialsSub',
-                  'Récitez à voix haute, puis affichez le texte pour vous comparer.',
-                ),
+                title: wc('welcomeStory.initialsTitle'),
+                sub: wc('welcomeStory.initialsSub'),
               },
               {
-                title: t('welcomeStory.writeTitle', 'Rappel par écriture'),
-                sub: t(
-                  'welcomeStory.writeSub',
-                  'Écrivez le verset de mémoire, à votre rythme.',
-                ),
+                title: wc('welcomeStory.writeTitle'),
+                sub: wc('welcomeStory.writeSub'),
               },
             ][demoStage] ?? { title: '', sub: '' }
           : { title: '', sub: '' };
@@ -696,11 +648,15 @@ export function WelcomeStory() {
         {scene === 2 && (
           <div className="wfs-why">
             {[
-              t('welcomeStory.why1', 'Résister au diable par la Parole.'),
-              t('welcomeStory.why2', 'Conserver un héritage éternel.'),
-              t('welcomeStory.why3', 'Transmettre ce qui compte, ensemble.'),
+              wc('welcomeStory.why1'),
+              wc('welcomeStory.why2'),
+              wc('welcomeStory.why3'),
             ].map((line, index) => (
-              <p key={line} style={{ animationDelay: `${0.4 + index * 1.9}s` }}>
+              <p
+                key={line}
+                dir="auto"
+                style={{ animationDelay: `${0.4 + index * 1.9}s` }}
+              >
                 {line}
               </p>
             ))}
@@ -716,15 +672,21 @@ export function WelcomeStory() {
         <div className="wfs-caption" aria-live="polite">
           {finale ? (
             <div className="wfs-finale" key={`finale-${run}`}>
-              <p className="wfs-cap">
-                {t('welcomeStory.finale', 'La Parole, près de votre cœur.')}
+              <p className="wfs-cap" dir="auto">
+                {wc('welcomeStory.finale')}
               </p>
               <p className="wfs-capsub">{t('setup.welcomeDescription')}</p>
             </div>
           ) : (
             <div className="wfs-caption-text" key={`${scene}-${demoStage}`}>
-              <p className="wfs-cap">{caption.title}</p>
-              {caption.sub ? <p className="wfs-capsub">{caption.sub}</p> : null}
+              <p className="wfs-cap" dir="auto">
+                {caption.title}
+              </p>
+              {caption.sub ? (
+                <p className="wfs-capsub" dir="auto">
+                  {caption.sub}
+                </p>
+              ) : null}
             </div>
           )}
 
@@ -760,7 +722,7 @@ export function WelcomeStory() {
             </Link>
             {finale ? (
               <button type="button" className="wfs-ghost" onClick={replay}>
-                {t('welcomeStory.replay', 'Revoir')}
+                {wc('welcomeStory.replay')}
               </button>
             ) : (
               <button type="button" className="wfs-ghost" onClick={skip}>
