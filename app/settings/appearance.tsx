@@ -44,7 +44,11 @@ import {
   type GradientMode,
 } from '@/theme/gradients';
 import { useTheme } from '@/theme/useTheme';
-import { DEFAULT_PRESET, PRESET_CATALOG } from '@/theme/preset-catalog';
+import {
+  DEFAULT_PRESET,
+  PRESET_CATALOG,
+  presetDisplayName,
+} from '@/theme/preset-catalog';
 import { FIXED_ACCENTS } from '@/theme/fixed-accents';
 import {
   APPEARANCE_READING_FONTS,
@@ -178,10 +182,14 @@ export default function AppearanceScreen() {
   }, [isDark]);
   const [themeQuery, setThemeQuery] = useState('');
   const [allThemes, setAllThemes] = useState(false);
+  // Le nom affiché a changé (« Azur » au lieu de « Blue Enterprise ») : la
+  // recherche accepte les deux, sinon un habitué ne retrouve plus sa palette.
+  const themeQueryFold = themeQuery.trim().toLocaleLowerCase();
   const filteredThemes = PRESET_CATALOG.filter((preset) =>
-    preset.label
+    [presetDisplayName(preset, i18n.language), preset.label]
+      .join(' ')
       .toLocaleLowerCase()
-      .includes(themeQuery.trim().toLocaleLowerCase()),
+      .includes(themeQueryFold),
   );
   const [previewExpanded, setPreviewExpanded] = useState(false);
   const [category, setCategory] = useState(THEME_CATEGORIES[0].id);
@@ -450,7 +458,7 @@ export default function AppearanceScreen() {
                         type="search"
                         value={themeQuery}
                         onChange={(event) => setThemeQuery(event.target.value)}
-                        className="min-h-12 w-full rounded-sm border border-border bg-background px-3 text-text-primary"
+                        className="min-h-12 w-full rounded-sm border border-border bg-transparent px-3 text-text-primary"
                       />
                     </label>
                     <div className="grid grid-cols-2 gap-3">
@@ -479,7 +487,9 @@ export default function AppearanceScreen() {
                                 ),
                               )}
                             </span>
-                            <span>{preset.label}</span>
+                            <span>
+                              {presetDisplayName(preset, i18n.language)}
+                            </span>
                             {preset.hybrid && (
                               <small>{t('settings.hybrid', 'Fusion')}</small>
                             )}

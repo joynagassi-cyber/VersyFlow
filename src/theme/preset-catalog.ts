@@ -19,6 +19,7 @@ import {
   type VendoredPresetMeta,
 } from './vendored-themes';
 import { TWEAKCN_PRESETS, type TweakcnPresetMeta } from './tweakcn-presets';
+import { pickLocalizedName, PRESET_NAMES } from './display-names';
 
 /** Forme minimale dont l'écran Apparence a besoin pour dessiner un aperçu. */
 export type PresetMeta = TweakcnPresetMeta & {
@@ -42,4 +43,16 @@ export const DEFAULT_PRESET = DEFAULT_VENDORED_PRESET_ID;
 export function findPreset(id: string | null | undefined): PresetMeta | null {
   if (!id) return null;
   return PRESET_CATALOG.find((p) => p.id === id) ?? null;
+}
+
+/**
+ * Nom affiché du preset. Les catalogues importés gardent leur libellé d'origine
+ * (« Blue Enterprise », « Neon Pink Black »…) ; l'écran Apparence affiche le nom
+ * court de `display-names.ts`.
+ */
+export function presetDisplayName(
+  preset: Pick<PresetMeta, 'id' | 'label'>,
+  language?: string,
+): string {
+  return pickLocalizedName(PRESET_NAMES[preset.id], language) ?? preset.label;
 }

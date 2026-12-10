@@ -19,6 +19,12 @@
 
 import { buildGridaCategories, gridaThemeExt } from './grida-themes';
 import { buildPhotoCategories, photoThemeExt } from './photo-themes';
+import {
+  CATEGORY_NAMES,
+  type LocalizedName,
+  pickLocalizedName,
+  THEME_NAMES,
+} from './display-names';
 import { buildSacredCategories, sacredThemeExt } from './sacred-themes';
 
 export interface ThemeCatalogEntry {
@@ -37,67 +43,18 @@ export interface ThemeCategory {
   themes: Omit<ThemeCatalogEntry, 'category'>[];
 }
 
-const CATEGORY_EN_NAMES: Record<string, string> = {
-  'grida-studio': 'Grida · Studio',
-  'grida-matieres': 'Grida · Glass & Materials',
-  'architecture-sacree': 'Sacred Architecture',
-  lumieres: 'Light',
-  'photos-nature': 'Photos · Nature',
-  chemins: 'Paths',
-};
-
-const THEME_EN_NAMES: Record<string, string> = {
-  // Grida · Studio
-  'gri-onde-soie': 'Silk Wave',
-  'gri-bleu-crepuscule': 'Twilight Blue',
-  'gri-halo-solaire': 'Solar Halo',
-  'gri-brume-iris': 'Pensive Iris',
-  'gri-interstella': 'Interstella',
-  'gri-nuit-indigo': 'Nightly Indigo',
-  'gri-spirale-poudree': 'Blush Spiral',
-  'gri-lueur-emeraude': 'Emerald Glow',
-  'gri-brume-lavande': 'Lavender Mist',
-  'gri-aqua-noir': 'Aqua Noir',
-  // Grida · Verre & Matières
-  'gri-tahoe-azur': 'Tahoe Crystal Cove',
-  'gri-rubans-albatre': 'Alabaster Ribbons',
-  'gri-cristal-rosee': 'Crystal Dew',
-  'gri-anneau-emeraude': 'Emerald Glass Ring',
-  'gri-quartz-rose': 'Rose Quartz Ribbon',
-  'gri-arc-nocturne': 'Midnight Sapphire Arc',
-  'gri-soie-poudree': 'Blush Satin Silk',
-  'gri-nacre-fluide': 'Pearlescent Swirl',
-  'gri-prisme-opalin': 'Opaline Prism',
-  'gri-velin-or': 'Gilded Vellum',
-  // Architecture & Lumières
-  'arc-cathedrale-lumiere': 'Nave of Light',
-  'arc-sanctuaire-bois': 'Quiet Sanctuary',
-  'arc-vitrail-grace': 'Rose Window & Stained Glass',
-  'arc-cloitre-olivier': 'Cloister & Arches',
-  'arc-chapelle-colline': 'Vault of Light',
-  'arc-chapelle-cotiere': 'Chapel by the Sea',
-  'arc-maison-paisible': 'Carved Cloister',
-  'arc-arche-jerusalem': 'Stones of Jerusalem',
-  'lum-pages-aube': 'Sunlit Pages',
-  'lum-veillee-parole': 'Candlelit Study',
-  'lum-olivier-or': 'Golden Hour Olive Tree',
-  'lum-feuillage-soleil': 'Sunlit Olive Branches',
-  'lum-voute-pierre': 'Golden Stone Vault',
-  'lum-ciel-etoile': 'Starry Heavens',
-  // Photos · Nature & Chemins
-  'pho-lac': 'Dolomites Mirror Lake',
-  'pho-aube-alpine': 'Alpine Dawn',
-  'pho-cervin': 'Matterhorn Reflection',
-  'pho-foret-brume': 'Misty Pine Forest',
-  'pho-canopee-brume': 'Foggy Boreal Pines',
-  'pho-dunes': 'Golden Sand Dunes',
-  'pho-sentier-oliviers': 'Olive Grove Path',
-  'pho-moisson-or': 'Golden Wheat Path',
-  'pho-passage-ancien': 'Ancient Stone Archway',
-  'pho-vague': 'Emerald Shoreline',
-  'pho-falaise': 'Misty Sea Cliffs',
-  'pho-horizon-desert': 'Desert Twilight',
-};
+/**
+ * Noms affichés : les catalogues importés gardent leur libellé d'origine, la
+ * carte et le sélecteur lisent `display-names.ts` (un ou deux mots, FR/EN).
+ */
+function catalogueName(
+  map: Record<string, LocalizedName>,
+  id: string,
+  fallback: string,
+  language?: string,
+) {
+  return pickLocalizedName(map[id], language) ?? fallback;
+}
 
 /**
  * Catalogue effectif = collections Grida (`gridaco/grida`) en tête, suivies des
@@ -123,20 +80,14 @@ export function categoryDisplayName(
   cat: Pick<ThemeCategory, 'id' | 'name'>,
   language?: string,
 ): string {
-  if (language?.toLowerCase().startsWith('en')) {
-    return CATEGORY_EN_NAMES[cat.id] ?? cat.name;
-  }
-  return cat.name;
+  return catalogueName(CATEGORY_NAMES, cat.id, cat.name, language);
 }
 
 export function themeDisplayName(
   entry: Pick<ThemeCatalogEntry, 'id' | 'name'>,
   language?: string,
 ): string {
-  if (language?.toLowerCase().startsWith('en')) {
-    return THEME_EN_NAMES[entry.id] ?? entry.name;
-  }
-  return entry.name;
+  return catalogueName(THEME_NAMES, entry.id, entry.name, language);
 }
 
 /**

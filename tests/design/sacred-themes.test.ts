@@ -71,8 +71,8 @@ describe('collections photographiques Architecture & Lumières', () => {
   it('traduit chaque catégorie et chaque photographie en français et en anglais', () => {
     const frEditor = fr.appearanceEditor as Record<string, string>;
     const enEditor = en.appearanceEditor as Record<string, string>;
-    expect(frEditor['cat_architecture-sacree']).toBe('Architecture & Sanctuaires');
-    expect(enEditor['cat_architecture-sacree']).toBe('Sacred Architecture');
+    expect(frEditor['cat_architecture-sacree']).toBe('Sanctuaires');
+    expect(enEditor['cat_architecture-sacree']).toBe('Sanctuaries');
     expect(frEditor.cat_lumieres).toBe('Lumières');
     expect(enEditor.cat_lumieres).toBe('Light');
     for (const scene of SACRED_SCENES) {

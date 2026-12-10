@@ -208,7 +208,10 @@ export default function SettingsScreen() {
   ];
 
   return (
-    <FullScreenPage title={t('nav.settings', 'Parametres')} showBack>
+    <FullScreenPage
+      title={t('settings.allSettings', 'Tous les réglages')}
+      showBack
+    >
       <div className="screen-column space-y-5">
         {/* Profile card — premium avatar (photo → vector illustration fallback) */}
         <button

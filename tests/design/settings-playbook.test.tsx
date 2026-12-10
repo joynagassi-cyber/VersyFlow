@@ -75,7 +75,7 @@ describe('réglages — application du playbook', () => {
     expect(screen.getByRole('status').textContent).toContain(
       'settingsPolish.liveAppearance',
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Emerald' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Émeraude' }));
     expect(useAppearanceStore.getState().presetId).toBe('emerald');
     expect(useAppearanceStore.getState().backgroundType).toBe('none');
   });
@@ -85,17 +85,17 @@ describe('réglages — application du playbook', () => {
       name: 'practicePolish.searchThemes',
     });
     fireEvent.change(query, { target: { value: 'Quartz' } });
-    fireEvent.click(screen.getByRole('button', { name: /Quartz Deco/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Quartz/ }));
     expect(useAppearanceStore.getState().presetId).toBe('quartz-deco');
     fireEvent.change(query, { target: { value: '' } });
-    expect(screen.getByRole('button', { name: /Quartz Deco/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Quartz/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
     fireEvent.click(
       screen.getByRole('button', { name: 'practicePolish.allThemes' }),
     );
-    expect(screen.getByRole('button', { name: /Pastel Reverie/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Rêverie/ })).toBeTruthy();
   });
   it('les fonds sobres choisissent vraiment le mode et retirent les images', () => {
     useAppearanceStore.setState({
