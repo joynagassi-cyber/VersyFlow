@@ -1,6 +1,6 @@
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 /**
- * Settings Tab — 3 sub-tabs: Données / Paramètres / Profil.
+ * Settings Tab — 3 sub-tabs: Données / Préférences / Profil.
  * Tailwind + i18n + Lucide + Shadcn Dialog.
  */
 // Fixed: Structure — tab body scroll div mirrors TabLayout #main-content (accepted pattern, see 02-detect #5)
@@ -41,7 +41,7 @@ type SettingsTab = 'data' | 'params' | 'profile';
 
 const TAB_DEFS: { id: SettingsTab; key: string; label: string }[] = [
   { id: 'data', key: 'settingsTab.data', label: 'Données' },
-  { id: 'params', key: 'settingsTab.params', label: 'Paramètres' },
+  { id: 'params', key: 'settingsTab.params', label: 'Préférences' },
   { id: 'profile', key: 'settingsTab.profile', label: 'Profil' },
 ];
 

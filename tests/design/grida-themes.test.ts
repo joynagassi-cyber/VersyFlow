@@ -56,13 +56,13 @@ describe('collections officielles Grida (gridaco/grida, Apache-2.0)', () => {
     expect(ids.every((id) => /^gri-[a-z0-9-]+$/.test(id))).toBe(true);
   });
 
-  it('place Grida · Studio et Grida · Verre & Matières en tête du catalogue et les localise FR/EN', () => {
+  it('place Studio et Matières en tête du catalogue et les localise FR/EN', () => {
     const grida = buildGridaCategories();
     expect(grida).toHaveLength(2);
     expect(THEME_CATEGORIES[0].id).toBe('grida-studio');
     expect(THEME_CATEGORIES[1].id).toBe('grida-matieres');
-    expect(categoryDisplayName(grida[0], 'fr')).toBe('Grida · Studio');
-    expect(categoryDisplayName(grida[1], 'en')).toBe('Grida · Glass & Materials');
+    expect(categoryDisplayName(grida[0], 'fr')).toBe('Studio');
+    expect(categoryDisplayName(grida[1], 'en')).toBe('Materials');
     for (const scene of GRIDA_SCENES) {
       expect(themeDisplayName(scene, 'fr')).toBeTruthy();
       expect(themeDisplayName(scene, 'en')).toBeTruthy();

@@ -1,4 +1,5 @@
 import { GRADIENTS as LEGACY_GRADIENTS, type GradientMeta } from './tweakcn-presets';
+import { GRADIENT_NAMES, pickLocalizedName } from './display-names';
 
 export type GradientMode = 'light' | 'dark';
 
@@ -308,6 +309,8 @@ export function gradientDisplayName(
   gradient: GradientMeta,
   language?: string,
 ): string {
+  const curatedName = pickLocalizedName(GRADIENT_NAMES[gradient.id], language);
+  if (curatedName) return curatedName;
   if ('labelFr' in gradient && 'labelEn' in gradient) {
     const curated = gradient as CuratedGradient;
     return language?.toLowerCase().startsWith('en')

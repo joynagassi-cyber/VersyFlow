@@ -2937,7 +2937,10 @@ ion-tab-button::part(native):focus-visible {
   line-height: 1.22;
   letter-spacing: -0.01em;
   color: var(--tx, var(--color-text-primary));
-  margin: 0;
+  /* Le rythme vertical appartient à l'écran (`mt-2 mb-5`, `space-y-*`) :
+     poser `margin: 0` ici annulait silencieusement ces utilitaires, et le
+     titre se collait au contrôle placé dessous. La remise à zéro générique
+     est déjà celle de Tailwind. */
 }
 .page-title-lg {
   font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
@@ -2946,7 +2949,6 @@ ion-tab-button::part(native):focus-visible {
   line-height: 1.12;
   letter-spacing: -0.015em;
   color: var(--tx, var(--color-text-primary));
-  margin: 0;
 }
 /* Titre de carte — la même famille que les titres d'écran, à l'échelle d'une
    carte. Il a deux porteurs, et c'est la structure qui décide : `<h2 class=
@@ -5083,6 +5085,17 @@ html[data-app-bg='gradient'] .auth-submit-btn {
 }
 html:is([data-bg='image'],[data-app-bg='gradient']) {
   --panel-bg: rgba(var(--bg-rgb), calc(.88 + var(--ga, .42) * .12));
+  /* Verre du fond choisi : la coque est transparente, le rail et le panneau
+     de contenu sont des verres teintés par le fond, jamais des aplats.
+     Plus l'utilisateur baisse le voile (preset « net »), plus la photo arrive
+     claire derrière les textes : le plancher d'opacité remonte donc quand le
+     voile descend, et reste à .72 au-delà. Même raisonnement que
+     `--glass-alpha-min` pour les cartes. */
+  --panel-glass: color-mix(
+    in srgb,
+    var(--acc, var(--color-primary)) 7%,
+    rgba(var(--bg-rgb), max(.72, calc(.88 - var(--veil-alpha, .62) * .26)))
+  );
 }
 html:is([data-transparency='reduced'],[data-contrast='high']) { --panel-bg: var(--bg); }
 @media (prefers-reduced-transparency: reduce) { :root { --panel-bg: var(--bg); } }
@@ -5092,6 +5105,37 @@ html:is([data-transparency='reduced'],[data-contrast='high']) { --panel-bg: var(
 .inset-surface--group > * + * { border-block-start: var(--inset-line) solid var(--inset-rule); }
 .desktop-shell, .mobile-shell { overflow: hidden; background: var(--shell-bg); }
 .desktop-shell { background-image: var(--app-bg-image, none); background-size: cover; }
+/* Fond image : il est peint une seule fois sur `html::before`. La coque
+   reprenait `--shell-bg` par-dessus, donc la photo ne se voyait que dans les
+   quelques pixels de gouttière du rail et le reste de l'application restait un
+   aplat sombre. Ici la coque s'efface et le rail comme le panneau deviennent
+   des verres teintés : le fond traverse toute la fenêtre. */
+html[data-bg='image'] .desktop-shell,
+html[data-bg='image'] .mobile-shell {
+  background: transparent;
+  background-image: none;
+}
+html[data-bg='image']
+  :is(
+    .desktop-rail,
+    .desktop-shell .desktop-inset,
+    .mobile-shell .app-main,
+    .mobile-tabs,
+    .mobile-shell .mobile-tabs
+  ) {
+  background: var(--panel-glass);
+  backdrop-filter: blur(calc(var(--gb, 0px) + 10px));
+}
+/* Un dégradé reste peint par la coque sous son voile calibré (contraste des
+   textes), mais le panneau intérieur laisse passer la même teinte. */
+html[data-app-bg='gradient'] .desktop-shell .desktop-inset,
+html[data-app-bg='gradient'] .mobile-shell .app-main {
+  background: var(--panel-glass);
+}
+html:is([data-transparency='reduced'],[data-contrast='high'])
+  :is(.desktop-rail, .desktop-shell .desktop-inset, .mobile-shell .app-main) {
+  background: var(--panel-bg);
+}
 .desktop-shell .desktop-inset {
   height: calc(100% - var(--panel-gap) * 2 - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   margin-block-start: calc(var(--panel-gap) + env(safe-area-inset-top, 0px));
@@ -5252,12 +5296,14 @@ html[data-app-bg='gradient'][data-theme='dark'] { --shell-wash: color-mix(in srg
 :root .home-passage-editorial :is(h2,p) { opacity:1; color:var(--inset-secondary); }
 :root .mobile-tabs-row .tab-item[aria-current='page'] .tab-label { color:var(--tx); }
 :root .mobile-tabs-row .tab-label { transition:none; }
-/* Registered --app-bg-image defaults to `none`, so var()'s fallback cannot
-   select --theme-image. Bind image mode explicitly rather than hiding photos
-   behind the otherwise opaque inset shell. Text-bearing cards stay opaque. */
+/* `--app-bg-image` est enregistrée avec `none` pour valeur initiale : le
+   repli de `var()` ne peut donc jamais désigner `--theme-image`, et la coque
+   repeignait la photo sous un voile de 92 % — l'application paraissait noire.
+   Le mode image alimente désormais la MÊME variable que le dégradé : un seul
+   fond, peint une fois sur `html::before`, visible par toute la coque. */
+html[data-bg='image'] { --app-bg-image: var(--theme-image, none); }
 html[data-bg='image'] :is(.desktop-shell,.mobile-shell .app-main) {
-  background-image: linear-gradient(var(--shell-wash),var(--shell-wash)), var(--theme-image,none);
-  background-size:cover; background-position:center;
+  background-image: none;
 }
 html:is([data-transparency='reduced'],[data-contrast='high']) :is(.desktop-shell,.mobile-shell .app-main) { background-image:none; }
 /* Labels on the image-backed rail and settings selectors must not fall back

@@ -36,7 +36,7 @@ const SECTION_LABELS: { prefix: string; key: string; fallback: string }[] = [
   { prefix: '/tabs/explore', key: 'nav.explore', fallback: 'Explorer' },
   { prefix: '/tabs/progress', key: 'nav.progress', fallback: 'Progrès' },
   { prefix: '/tabs/settings', key: 'nav.settings', fallback: 'Réglages' },
-  { prefix: '/settings', key: 'nav.settings', fallback: 'Réglages' },
+  { prefix: '/settings', key: 'settings.allSettings', fallback: 'Tous les réglages' },
   { prefix: '/bible', key: 'nav.bible', fallback: 'Bible' },
   { prefix: '/memorization', key: 'shell.memorization', fallback: 'Mémorisation' },
   { prefix: '/memory', key: 'shell.memorization', fallback: 'Mémorisation' },
