@@ -21,6 +21,7 @@ import { buildGridaCategories, gridaThemeExt } from './grida-themes';
 import { buildPhotoCategories, photoThemeExt } from './photo-themes';
 import {
   CATEGORY_NAMES,
+  type LocalizedName,
   pickLocalizedName,
   THEME_NAMES,
 } from './display-names';
@@ -47,7 +48,7 @@ export interface ThemeCategory {
  * carte et le sélecteur lisent `display-names.ts` (un ou deux mots, FR/EN).
  */
 function catalogueName(
-  map: Record<string, { fr: string; en: string }>,
+  map: Record<string, LocalizedName>,
   id: string,
   fallback: string,
   language?: string,

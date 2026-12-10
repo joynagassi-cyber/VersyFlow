@@ -182,10 +182,14 @@ export default function AppearanceScreen() {
   }, [isDark]);
   const [themeQuery, setThemeQuery] = useState('');
   const [allThemes, setAllThemes] = useState(false);
+  // Le nom affiché a changé (« Azur » au lieu de « Blue Enterprise ») : la
+  // recherche accepte les deux, sinon un habitué ne retrouve plus sa palette.
+  const themeQueryFold = themeQuery.trim().toLocaleLowerCase();
   const filteredThemes = PRESET_CATALOG.filter((preset) =>
-    presetDisplayName(preset, i18n.language)
+    [presetDisplayName(preset, i18n.language), preset.label]
+      .join(' ')
       .toLocaleLowerCase()
-      .includes(themeQuery.trim().toLocaleLowerCase()),
+      .includes(themeQueryFold),
   );
   const [previewExpanded, setPreviewExpanded] = useState(false);
   const [category, setCategory] = useState(THEME_CATEGORIES[0].id);
