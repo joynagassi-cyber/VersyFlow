@@ -12,7 +12,10 @@ import { ProfileContent } from '@/components/profile/ProfileContent';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
-  SlidersHorizontalIcon,
+  Settings01Icon as Settings,
+  LanguagesIcon as Languages,
+  Timer01Icon as Timer,
+  Notification01Icon as Notification,
   ChevronRightIcon as ChevronRight,
   CloudUploadIcon as CloudUpload,
   Delete02Icon as Trash2,
@@ -229,7 +232,7 @@ function ParamsTab() {
       title: t('settings.navigationSection', 'Navigation & Pages'),
       rows: [
         {
-          icon: <DuoIcon icon={SlidersHorizontalIcon} size={20} />,
+          icon: <DuoIcon icon={Languages} size={20} />,
           label: t('settings.uiLanguage', 'Choisir la langue'),
           sub: currentLanguage,
           onClick: () => setLanguageModalOpen(true),
@@ -249,13 +252,13 @@ function ParamsTab() {
       title: t('settings.sessionReminders', 'Session & Rappels'),
       rows: [
         {
-          icon: <DuoIcon icon={LayoutGrid} size={20} />,
+          icon: <DuoIcon icon={Timer} size={20} />,
           label: t('settings.session', 'Session'),
           sub: t('settingsHub.sessionHint', 'Objectif et durée'),
           onClick: () => navigate('/settings/session'),
         },
         {
-          icon: <DuoIcon icon={CloudUpload} size={20} />,
+          icon: <DuoIcon icon={Notification} size={20} />,
           label: t('settings.reminders', 'Rappels'),
           sub: t('settingsHub.remindersHint', 'Heures et fréquence'),
           onClick: () => navigate('/settings/reminders'),
@@ -266,7 +269,7 @@ function ParamsTab() {
       title: t('settings.allSettings', 'Tous les réglages'),
       rows: [
         {
-          icon: <DuoIcon icon={SlidersHorizontalIcon} size={20} />,
+          icon: <DuoIcon icon={Settings} size={20} />,
           label: t('settings.openHub', 'Ouvrir les réglages complets'),
           sub: t(
             'settings.openHubHint',

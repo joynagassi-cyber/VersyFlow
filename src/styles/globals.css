@@ -1860,6 +1860,15 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .settings-data-card > span:nth-child(2) { min-width: 0; }
 .settings-data-card:hover,.settings-data-card:focus-visible { transform: translateY(-2px); }
 .settings-data-card:hover .icon-chip,.settings-data-card:focus-visible .icon-chip { background: color-mix(in srgb,var(--acc) 18%,transparent); }
+/* Citation surlignée — « Mes highlights » se relit, un compteur ne se relit pas.
+   `data-hl="<teinte>"` (posé sur le bloc) fournit `--hl` et `--hl-wash` : la
+   barre prend la couleur franche du surlignage, le fond en garde un lavis très
+   dilué pour que la photo ou le dégradé du thème traverse la citation. La
+   teinte ne porte jamais l'information seule — la référence et le nom de la
+   couleur sont écrits sous la phrase. */
+.hl-quote { position: relative; padding: 14px 16px 12px; border: 1px solid color-mix(in srgb,var(--hl,var(--acc)) 26%,transparent); border-inline-start: 4px solid var(--hl,var(--acc)); background: color-mix(in srgb,var(--hl-wash,transparent) 62%,transparent); border-start-start-radius: 4px; border-end-start-radius: 4px; border-start-end-radius: calc(16px * var(--radius-scale, 1)); border-end-end-radius: calc(16px * var(--radius-scale, 1)); }
+.hl-quote-text { margin: 0; text-wrap: pretty; }
+.hl-quote-swatch { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--hl,var(--acc)); box-shadow: 0 0 0 1px color-mix(in srgb,var(--tx) 24%,transparent); }
 /* Carte Bible — la surface la plus large du hub, une seule icône. */
 .settings-bible-card { display: grid; gap: 18px; padding: 22px 24px; }
 .settings-bible-head { display: flex; width: 100%; align-items: center; gap: 16px; text-align: start; }
