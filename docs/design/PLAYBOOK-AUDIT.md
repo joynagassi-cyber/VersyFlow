@@ -1,7 +1,7 @@
 # Audit UX/UI Playbook 2026 — application à VersyFlow
 
 Généré par `node scripts/audit-playbook.mjs`. **Ne pas éditer à la main.**
-Exécuté le 2026-12-10 13:54 (UTC).
+Exécuté le 2026-12-10 15:49 (UTC).
 
 **Bilan : 42 vérifiés · 10 partiels · 0 en échec · 25 non vérifiables ici** (77 règles).
 
@@ -18,7 +18,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | B01 | B | BLOCKING | **UNVERIFIABLE** | Texte courant ≥ 4,5:1 sur son fond réel | aucun couple de couleurs résolu statiquement |
 | B02 | B | BLOCKING | **UNVERIFIABLE** | Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1 | aucun couple de couleurs résolu statiquement |
 | B03 | B | BLOCKING | **PASS** | Icônes porteuses de sens, bordures et focus ≥ 3:1 | 39 contours de focus, icônes colorées par jeton |
-| B04 | B | BLOCKING | **PASS** | L'information n'est jamais portée par la couleur seule | 90 états exposés en ARIA, 233 libellés textuels |
+| B04 | B | BLOCKING | **PASS** | L'information n'est jamais portée par la couleur seule | 90 états exposés en ARIA, 234 libellés textuels |
 | B05 | B | MAJOR | **PASS** | Le mode sombre est un second jeu de jetons, pas un filtre | bloc `[data-theme="dark"]` dédié, aucun filtre inverseur |
 | B06 | B | MAJOR | **PASS** | Rien ne disparaît en contraste élevé ni en niveaux de gris | 22 règles de contraste élevé |
 | C01 | C | BLOCKING | **PASS** | Rien d'utile sous 12 px à l'échelle par défaut | plancher mesuré : 12px (échelle), aucune taille arbitraire sous 12px |
@@ -48,7 +48,7 @@ Lecture : *vérifié* = une mesure reproductible dans le dépôt le confirme ; *
 | G02 | G | BLOCKING | **PASS** | Aucune largeur de texte figée : la chaîne la plus longue tient | aucune largeur fixe > 320 px ; retours à la ligne assurés |
 | G03 | G | MAJOR | **PASS** | Un seul format de nombre par écran, celui de la langue | 18 formats locaux via `Intl` |
 | G04 | G | MAJOR | **PASS** | Pas de texte de remplissage, pas de promesse invérifiable | aucun lorem ipsum, aucun « bientôt disponible » |
-| G05 | G | MAJOR | **PASS** | En RTL la mise en page se retourne sans casser les icônes directionnelles | tout est logique (120 classes `ps/pe/ms/me/start/end`), 59 icônes directionnelles miroirées en RTL |
+| G05 | G | MAJOR | **PASS** | En RTL la mise en page se retourne sans casser les icônes directionnelles | tout est logique (122 classes `ps/pe/ms/me/start/end`), 61 icônes directionnelles miroirées en RTL |
 | G06 | G | MINOR | **PASS** | Dates et heures relatives ou localisées | 21 format(s) relatif(s)/localisé(s) |
 | H01 | H | BLOCKING | **PARTIAL** | Tout est utilisable au clavier, focus visible, sans piège | lien d’évitement, 61 règles focus et dialogues gérés ; menu mobile testé au clavier, campagne de toutes les pages restante |
 | H02 | H | BLOCKING | **PASS** | Chaque image a un texte alternatif ou est décorative | toutes les balises `<img>` portent `alt` ou `aria-hidden` |

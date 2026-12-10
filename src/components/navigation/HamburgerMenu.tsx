@@ -20,7 +20,7 @@ import {
   DashboardSquare01Icon,
   HistoryIcon,
   Notification01Icon,
-  SlidersHorizontalIcon,
+  Settings01Icon,
   PaletteIcon,
   UserCircleIcon,
   LogOutIcon,
@@ -341,7 +341,7 @@ export function HamburgerMenu() {
               className="touch-target flex min-h-12 items-center justify-center gap-2 rounded-xl bg-surface-tint px-2 py-3 text-sm font-medium"
               aria-label={t('nav.settings', 'Réglages')}
             >
-              <DuoIcon icon={SlidersHorizontalIcon} size={20} />
+              <DuoIcon icon={Settings01Icon} size={20} />
               <span>{t('nav.settings', 'Réglages')}</span>
             </button>
           </footer>

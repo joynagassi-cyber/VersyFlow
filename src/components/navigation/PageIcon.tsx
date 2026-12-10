@@ -15,7 +15,7 @@ import {
   BrainCircuitIcon,
   ChartBarLineIcon,
   Layers01Icon,
-  SlidersHorizontalIcon,
+  Settings01Icon,
   UserGroupIcon,
   UserCircleIcon,
 } from '@/components/ui/solar-icons';
@@ -25,7 +25,7 @@ const ICONS = {
   memory: BrainCircuitIcon,
   progress: ChartBarLineIcon,
   library: Layers01Icon,
-  settings: SlidersHorizontalIcon,
+  settings: Settings01Icon,
   family: UserGroupIcon,
   profile: UserCircleIcon,
 };

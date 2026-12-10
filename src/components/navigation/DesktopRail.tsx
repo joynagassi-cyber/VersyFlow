@@ -24,7 +24,6 @@ import {
   BrainCircuitIcon,
   BookOpen01Icon,
   ChartBarLineIcon,
-  SlidersHorizontalIcon,
   PlusSignIcon,
   SidebarLeft01Icon,
   Cards01Icon,
@@ -36,6 +35,7 @@ import {
   Search01Icon,
   DashboardSquare01Icon,
   Notification01Icon,
+  Settings01Icon,
   HistoryIcon,
   GitCompareIcon,
   UserGroupIcon,
@@ -57,7 +57,7 @@ const TAB_ICONS: Record<TabId, IconType> = {
   memorization: BrainCircuitIcon,
   explore: BookOpen01Icon,
   progress: ChartBarLineIcon,
-  settings: SlidersHorizontalIcon,
+  settings: Settings01Icon,
 };
 
 /** Une icône par destination — aucun doublon de signe. */
@@ -331,7 +331,7 @@ export function DesktopRail() {
             )}
           >
             <span className={iconColumn}>
-              <DuoIcon icon={SlidersHorizontalIcon} size={20} />
+              <DuoIcon icon={Settings01Icon} size={20} />
             </span>
             <span className="rail-label truncate">
               {t('nav.settings', 'Réglages')}

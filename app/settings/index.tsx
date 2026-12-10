@@ -8,17 +8,17 @@ import {
   CloudIcon as Cloud,
   PaletteIcon as Palette,
   LanguagesIcon as Languages,
-  Calendar01Icon as Calendar,
   BellIcon as Bell,
   Shield01Icon as Shield,
   LogOutIcon as LogOut,
   ChevronRightIcon as ChevronRight,
   SparklesIcon as Sparkles,
   BeakerIcon as Beaker,
-  Layers01Icon as Layers,
   StarIcon as Star,
   BookTextIcon as BookText,
-  SlidersHorizontalIcon as SlidersHorizontal,
+  LayoutGridIcon as LayoutGrid,
+  Timer01Icon as Timer,
+  Image01Icon as Image,
   ListChecksIcon as ListChecks,
 } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
@@ -104,7 +104,7 @@ export default function SettingsScreen() {
         },
         {
           label: t('settings.session', 'Session de mémorisation'),
-          icon: Calendar,
+          icon: Timer,
           to: '/settings/session',
         },
         {
@@ -124,7 +124,7 @@ export default function SettingsScreen() {
         },
         {
           label: t('settings.themeImage', "Thèmes d'image"),
-          icon: Layers,
+          icon: Image,
           to: '/settings/theme-picker',
         },
       ],
@@ -147,7 +147,7 @@ export default function SettingsScreen() {
       items: [
         {
           label: t('settings.navigationSettings', 'Pages visibles & menu'),
-          icon: SlidersHorizontal,
+          icon: LayoutGrid,
           to: '/settings/navigation',
         },
       ],
