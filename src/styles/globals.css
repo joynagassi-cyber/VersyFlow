@@ -1844,9 +1844,17 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 /* Réglages : verre doux sans surfaces floutées imbriquées. */
 .settings-premium.screen-column { max-width: none; padding: 24px 16px 144px; color: var(--tx); font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-sans, Inter),sans-serif; }
 .settings-content { max-width: 1180px; margin: auto; display: grid; gap: 24px; }
-.settings-tabs { display: flex; gap: 4px; max-width: 500px; padding: 4px; border-radius: calc(20px * var(--radius-scale, 1)); background: color-mix(in srgb,var(--tx) 8%,transparent); }
+/* Sélecteur de section : une commande, pas un second titre. La pastille
+   active prenait `--gc` (plus sombre que la piste) et se lisait comme un trou ;
+   elle est maintenant la même surface que la piste, éclaircie de 10 % d'encre
+   et cerclée — un galet posé dans son rail, opaque pour rester lisible sur une
+   photo de thème. */
+.settings-tabs { display: flex; gap: 4px; max-width: 460px; padding: 4px; border-radius: calc(20px * var(--radius-scale, 1)); background: color-mix(in srgb,var(--tx) 6%,transparent); }
 .settings-tabs button { flex: 1; padding: 10px 8px; border-radius: calc(16px * var(--radius-scale, 1)); color: var(--mut); font-size: 14px; font-weight: 600; transition: background 200ms,color 200ms; }
-.settings-tabs button[aria-pressed='true'] { background: var(--gc); color: var(--acc-text); box-shadow: inset 0 1px 0 var(--hi); }
+.settings-tabs button[aria-pressed='true'] { background: color-mix(in srgb,var(--tx) 10%,var(--gc)); color: var(--tx); box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--tx) 12%,transparent); }
+/* Le titre d'écran doit dominer le sélecteur placé dessous, et le sur-titre
+   rester un repère : à 22 px en serif fine, « Réglages » pesait moins que les
+   pastilles de 14 px gras. */
 .settings-data-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .settings-data-card { display: flex; width: 100%; align-items: center; gap: 16px; padding: 20px; text-align: start; transition: background 200ms,transform 200ms; }
 .settings-data-card > span:nth-child(2) { min-width: 0; }
@@ -2950,6 +2958,13 @@ ion-tab-button::part(native):focus-visible {
   letter-spacing: -0.015em;
   color: var(--tx, var(--color-text-primary));
 }
+/* Réglages — le bloc d'en-tête porte trois niveaux : sur-titre, titre, puis
+   sélecteur de section. À 22 px en serif fine, « Réglages » pesait moins que
+   les pastilles de 14 px gras placées dessous, et le sur-titre sortait presque
+   à l'encre du titre. Rien de global : les autres écrans gardent l'échelle
+   `.page-title` ; seule la page qui porte un sélecteur remonte d'un cran. */
+.settings-heading .section-label { color: color-mix(in srgb, var(--tx) 55%, transparent); font-size: 12px; letter-spacing: .1em; }
+.settings-heading .page-title { font-size: clamp(26px, 2.8vw, 30px); letter-spacing: -0.015em; }
 /* Titre de carte — la même famille que les titres d'écran, à l'échelle d'une
    carte. Il a deux porteurs, et c'est la structure qui décide : `<h2 class=
    "card-title">` quand la carte est un contenu ; `<span class="card-title">`
@@ -5309,7 +5324,7 @@ html:is([data-transparency='reduced'],[data-contrast='high']) :is(.desktop-shell
 /* Labels on the image-backed rail and settings selectors must not fall back
    to the legacy low-contrast muted/accent ink from an arbitrary palette. */
 :root .desktop-rail :is(.rail-group-title,.text-text-secondary,.text-text-muted),
-:root .settings-tabs button { color:var(--inset-secondary); }
+:root .settings-tabs button { color:color-mix(in srgb, var(--tx) 78%, transparent); }
 :root .settings-tabs button[aria-pressed='true'] { color:var(--tx); }
 /* Genuine mark, mechanically traced from the supplied brand PNG. */
 .versyflow-vector-logo { display:inline-block; flex-shrink:0; background-color:var(--acc-text); mask-repeat:no-repeat; mask-position:center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain; }
