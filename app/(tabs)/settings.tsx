@@ -68,7 +68,7 @@ export default function SettingsScreen() {
       <div className="settings-content">
         <header className="g1 tab-heading settings-heading">
           <p className="section-label">VersyFlow</p>
-          <h1 className="page-title mt-2 mb-5">
+          <h1 className="page-title mt-3 mb-7">
             {t('nav.settings', 'Réglages')}
           </h1>
           <div

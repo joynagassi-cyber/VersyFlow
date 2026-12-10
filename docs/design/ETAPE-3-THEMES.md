@@ -82,3 +82,30 @@ la table courte, et un test vérifie l'égalité pour interdire la dérive.
 | `tests/design/theme-background-application.test.ts` (nouveau, 7 tests) | 7/7 |
 | `npx vitest run` | **289 fichiers / 2456 tests**, tous verts |
 | Captures | `artifacts/visuel/phase6/qa2{5,6,7}-*.png` (bureau sombre/clair, mobile, dégradé) |
+
+## 6. Hiérarchie du bloc d'en-tête (suite du même écran)
+
+Capture à `914×587`, mode sombre, avant correction : sur-titre « VERSYFLOW » à
+`231, 229, 228` (presque l'encre du titre), `h1` à 22 px serif fine, sélecteur de
+49 px avec pastille plus sombre que sa piste. Trois niveaux dans le désordre, et
+un écart titre → sélecteur réduit à 8 px.
+
+| Élément | Avant | Après |
+| --- | --- | --- |
+| `h1` (`.settings-heading .page-title`) | 22 px, `clamp(22px, 2.4vw, 26px)` | `clamp(26px, 2.8vw, 30px)` (26 px à 914, 30 px à 1280), règle posée après l'échelle canonique |
+| Écart sur-titre → titre | 8 px | 12 px (`mt-3`) |
+| Écart titre → sélecteur | 8 px | **28 px** (`mb-7`) |
+| Sur-titre | `var(--mut)` ≈ 91 % d'encre, 12,5 px | 55 % d'encre, 11 px, interlettrage .1em |
+| Piste du sélecteur | `tx 8 %`, largeur max 500 px | `tx 6 %`, largeur max 460 px |
+| Pastille active | `--gc` (plus sombre que la piste → effet de puits) | `color-mix(tx 10 %, gc)` + liseré 1 px (galet posé, opaque sur photo) |
+| Libellés inactifs | `--inset-secondary` (97 %) | `tx 78 %` |
+
+Mesures après correction : `h1` 126→163, sélecteur 191→240, premier bloc 296 ;
+aucun débordement horizontal à 390 px (`documentElement.scrollWidth` = viewport).
+Le retrait sous le sélecteur (56 px = 32 px de `.tab-heading` + 24 px de grille)
+n'est pas touché : c'est le matériau d'en-tête partagé par les quatre onglets, et
+il groupe « titre + sélecteur » face au contenu.
+
+Contrat verrouillé par `tests/design/settings-heading-hierarchy.test.ts` (6 tests) :
+échelle du titre vs 14 px du sélecteur, retrait du sur-titre, écart de 28 px,
+pastille jamais posée sur `--gc`, libellés inactifs en retrait.
