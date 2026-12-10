@@ -118,9 +118,8 @@ describe('cohérence avec les traductions', () => {
    * renommer un thème dans `display-names.ts` laisserait l'ancien nom dans
    * l'interface française.
    */
-  const editor = (locale: typeof fr) =>
-    (locale as unknown as { appearanceEditor: Record<string, string> })
-      .appearanceEditor;
+  const editor = (locale: unknown) =>
+    (locale as { appearanceEditor: Record<string, string> }).appearanceEditor;
 
   it('les noms FR/EN du sélecteur correspondent aux noms courts', () => {
     for (const [language, locale] of [
