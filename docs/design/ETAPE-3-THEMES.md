@@ -95,7 +95,7 @@ un écart titre → sélecteur réduit à 8 px.
 | `h1` (`.settings-heading .page-title`) | 22 px, `clamp(22px, 2.4vw, 26px)` | `clamp(26px, 2.8vw, 30px)` (26 px à 914, 30 px à 1280), règle posée après l'échelle canonique |
 | Écart sur-titre → titre | 8 px | 12 px (`mt-3`) |
 | Écart titre → sélecteur | 8 px | **28 px** (`mb-7`) |
-| Sur-titre | `var(--mut)` ≈ 91 % d'encre, 12,5 px | 55 % d'encre, 11 px, interlettrage .1em |
+| Sur-titre | `var(--mut)` ≈ 91 % d'encre, 12,5 px | 55 % d'encre, 12 px, interlettrage .1em |
 | Piste du sélecteur | `tx 8 %`, largeur max 500 px | `tx 6 %`, largeur max 460 px |
 | Pastille active | `--gc` (plus sombre que la piste → effet de puits) | `color-mix(tx 10 %, gc)` + liseré 1 px (galet posé, opaque sur photo) |
 | Libellés inactifs | `--inset-secondary` (97 %) | `tx 78 %` |

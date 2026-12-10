@@ -2963,7 +2963,7 @@ ion-tab-button::part(native):focus-visible {
    les pastilles de 14 px gras placées dessous, et le sur-titre sortait presque
    à l'encre du titre. Rien de global : les autres écrans gardent l'échelle
    `.page-title` ; seule la page qui porte un sélecteur remonte d'un cran. */
-.settings-heading .section-label { color: color-mix(in srgb, var(--tx) 55%, transparent); font-size: 11px; letter-spacing: .1em; }
+.settings-heading .section-label { color: color-mix(in srgb, var(--tx) 55%, transparent); font-size: 12px; letter-spacing: .1em; }
 .settings-heading .page-title { font-size: clamp(26px, 2.8vw, 30px); letter-spacing: -0.015em; }
 /* Titre de carte — la même famille que les titres d'écran, à l'échelle d'une
    carte. Il a deux porteurs, et c'est la structure qui décide : `<h2 class=

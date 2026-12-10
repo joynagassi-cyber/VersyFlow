@@ -41,7 +41,7 @@ describe('en-tête Réglages', () => {
   it('garde le sur-titre en retrait du titre', () => {
     const eyebrow = block('.settings-heading .section-label');
     expect(eyebrow).toContain('color: color-mix(in srgb, var(--tx) 55%, transparent)');
-    expect(eyebrow).toContain('font-size: 11px');
+    expect(eyebrow).toContain('font-size: 12px');
   });
 
   it('sépare le titre du sélecteur de 28 px, pas de 8', () => {
