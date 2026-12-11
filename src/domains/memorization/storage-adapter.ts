@@ -20,15 +20,9 @@ const MAX_RETRY_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 100;
 const storageRecordKeyLocks = new Map<string, Promise<void>>();
 
-async function withStorageRecordKeyLock<T>(
-  storageKey: string,
-  fn: () => Promise<T>,
-): Promise<T> {
+async function withStorageRecordKeyLock<T>(storageKey: string, fn: () => Promise<T>): Promise<T> {
   const previous = storageRecordKeyLocks.get(storageKey) ?? Promise.resolve();
-  let release!: () => void;
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
+  const { promise: gate, resolve: release } = Promise.withResolvers<void>();
   const queued = previous.catch(() => {}).then(() => gate);
   storageRecordKeyLocks.set(storageKey, queued);
   await previous.catch(() => {});
@@ -58,7 +52,7 @@ async function saveReviewLogWithRetry(
     try {
       const existingStr = await storage.get(arrayKey);
       const existing: ReviewLogEntry[] = existingStr ? JSON.parse(existingStr) : [];
-      if (!existing.some(l => l.id === logEntry.id)) {
+      if (!existing.some((l) => l.id === logEntry.id)) {
         existing.push(logEntry);
       }
       await storage.set(arrayKey, JSON.stringify(existing));
@@ -66,7 +60,7 @@ async function saveReviewLogWithRetry(
     } catch (error) {
       retries++;
       if (retries >= MAX_RETRY_ATTEMPTS) throw error;
-      await new Promise(r => setTimeout(r, RETRY_DELAY_MS * retries));
+      await new Promise((r) => setTimeout(r, RETRY_DELAY_MS * retries));
     }
   }
 }
@@ -74,7 +68,11 @@ async function saveReviewLogWithRetry(
 /**
  * Helper: deserialize and parse review logs from storage
  */
-async function loadReviewLogs(storage: IStorage, keyPrefix: string, recordId: string): Promise<ReviewLogEntry[]> {
+async function loadReviewLogs(
+  storage: IStorage,
+  keyPrefix: string,
+  recordId: string,
+): Promise<ReviewLogEntry[]> {
   const arrayKey = keyPrefix + 'reviewlogs:' + recordId;
   const str = await storage.get(arrayKey);
   return str ? (JSON.parse(str) as ReviewLogEntry[]) : [];
@@ -86,7 +84,7 @@ async function loadReviewLogs(storage: IStorage, keyPrefix: string, recordId: st
 async function loadAllReviewLogs(storage: IStorage, keyPrefix: string): Promise<ReviewLogEntry[]> {
   const allKeys = await storage.getAllKeys();
   const logPrefix = keyPrefix + 'reviewlog:';
-  const logKeys = allKeys.filter(k => k.startsWith(logPrefix));
+  const logKeys = allKeys.filter((k) => k.startsWith(logPrefix));
 
   const logs: ReviewLogEntry[] = [];
   for (const key of logKeys) {
@@ -102,7 +100,7 @@ async function loadAllReviewLogs(storage: IStorage, keyPrefix: string): Promise<
 async function loadAllRecords(storage: IStorage, keyPrefix: string): Promise<MemorizationRecord[]> {
   const allKeys = await storage.getAllKeys();
   const recordPrefix = keyPrefix + 'record:';
-  const recordKeys = allKeys.filter(k => k.startsWith(recordPrefix));
+  const recordKeys = allKeys.filter((k) => k.startsWith(recordPrefix));
 
   const records: MemorizationRecord[] = [];
   for (const key of recordKeys) {
@@ -145,13 +143,14 @@ export class MemorizationStorageAdapter {
 
   async saveReviewLog(logEntry: ReviewLogEntry): Promise<void> {
     const arrayKey = this.keyPrefix + 'reviewlogs:' + logEntry.memorizationRecordId;
-    const recordKey = this.keyPrefix + 'reviewlog:' + logEntry.memorizationRecordId + ':' + logEntry.answeredAt;
+    const recordKey =
+      this.keyPrefix + 'reviewlog:' + logEntry.memorizationRecordId + ':' + logEntry.answeredAt;
     await saveReviewLogWithRetry(this.storage, logEntry, arrayKey, recordKey);
   }
 
   async getRecord(recordId: string): Promise<MemorizationRecord | null> {
     const str = await this.storage.get(this.keyPrefix + 'record:' + recordId);
-    return str ? JSON.parse(str) as MemorizationRecord : null;
+    return str ? (JSON.parse(str) as MemorizationRecord) : null;
   }
 
   async getAllRecords(): Promise<MemorizationRecord[]> {
@@ -162,7 +161,7 @@ export class MemorizationStorageAdapter {
     try {
       const all = await this.getAllRecords();
       const now = Date.now();
-      return all.filter(r => r.nextReviewAt !== null && r.nextReviewAt <= now);
+      return all.filter((r) => r.nextReviewAt !== null && r.nextReviewAt <= now);
     } catch (error) {
       console.error('[MemorizationStorageAdapter] getDueRecords failed:', error);
       return [];

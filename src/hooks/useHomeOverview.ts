@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import type {
-  MemorizationRecord,
-  ReviewLogEntry,
-} from '@/domains/memorization/entities';
+import type { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
 
 /** Overview reads the active account's local records/logs; reloads on profile change. */
 export function useHomeOverview() {
@@ -30,18 +27,15 @@ export function useHomeOverview() {
         if (!cancelled)
           setState({
             status: 'ready',
-            records: [...records].sort(
-              (a, b) =>
-                (b.lastReviewedAt ?? b.createdAt) -
-                (a.lastReviewedAt ?? a.createdAt),
+            records: records.toSorted(
+              (a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt),
             ),
             due,
             logs,
           });
       })
       .catch(() => {
-        if (!cancelled)
-          setState({ status: 'error', records: [], due: [], logs: [] });
+        if (!cancelled) setState({ status: 'error', records: [], due: [], logs: [] });
       });
     return () => {
       cancelled = true;

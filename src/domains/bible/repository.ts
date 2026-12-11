@@ -11,7 +11,7 @@
 
 import { BibleTranslationSchema, validateBibleData } from './schema';
 import type { BibleBook } from './entities';
-import type { BibleChapter, BibleVerse} from './schema';
+import type { BibleChapter, BibleVerse } from './schema';
 
 // Static import of the bundled LSG dataset. The dataset lives in
 // `data/bible/lsg.json` at the project root; Vite bundles it into the app
@@ -42,10 +42,10 @@ class BibleRepository {
   }
 
   /**
- * Charge les données de la Bible à partir du fichier LSG.json.
- * Valide le contenu avec Zod.
- * Lance une erreur si le fichier est introuvable ou invalide.
- */
+   * Charge les données de la Bible à partir du fichier LSG.json.
+   * Valide le contenu avec Zod.
+   * Lance une erreur si le fichier est introuvable ou invalide.
+   */
   public load(): BibleRepository {
     try {
       const rawData = LSG_JSON as unknown;
@@ -53,7 +53,9 @@ class BibleRepository {
 
       // Vérifier que tous les livres sont présents (66 livres)
       if (validated.books.length !== 66) {
-        throw new Error(`Le fichier LSG.json contient ${validated.books.length} livres au lieu de 66`);
+        throw new Error(
+          `Le fichier LSG.json contient ${validated.books.length} livres au lieu de 66`,
+        );
       }
 
       this.books = validated.books;
@@ -63,35 +65,38 @@ class BibleRepository {
       console.log('Bible data loaded successfully:', validated.books.length, 'books');
     } catch (error) {
       console.error('Failed to load Bible data:', error);
-      throw new Error(`Impossible de charger les données de la Bible: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(
+        `Impossible de charger les données de la Bible: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error },
+      );
     }
 
     return this;
   }
 
   /**
- * Construit une carte de recherche rapide par ID de livre.
- */
+   * Construit une carte de recherche rapide par ID de livre.
+   */
   private buildBookMap(): void {
     this.bookMap = {};
-    (this.books)?.forEach((book: any) => {
+    this.books?.forEach((book: any) => {
       this.bookMap[book.id] = book;
     });
   }
 
   /**
- * Récupère tous les livres de la Bible.
- */
+   * Récupère tous les livres de la Bible.
+   */
   public getAllBooks(): BibleBook[] {
     if (!this.loaded) {
-      throw new Error('Bible non chargée. Appeler load() d\'abord.');
+      throw new Error("Bible non chargée. Appeler load() d'abord.");
     }
     return this.books?.slice() || [];
   }
 
   /**
- * Récupère un livre spécifique par son ID.
- */
+   * Récupère un livre spécifique par son ID.
+   */
   public getBookById(id: string): BibleBook | null {
     if (!this.loaded) {
       throw new Error('Bible non chargée.');
@@ -100,8 +105,8 @@ class BibleRepository {
   }
 
   /**
- * Récupère un chapitre spécifique d'un livre.
- */
+   * Récupère un chapitre spécifique d'un livre.
+   */
   public getChapter(bookId: string, chapterNumber: number): BibleChapter | null {
     if (!this.loaded) {
       throw new Error('Bible non chargée.');
@@ -117,36 +122,36 @@ class BibleRepository {
   }
 
   /**
- * Récupère un verset spécifique d'un chapitre.
- */
+   * Récupère un verset spécifique d'un chapitre.
+   */
   public getVerse(bookId: string, chapterNumber: number, verseNumber: number): BibleVerse | null {
     const chapter = this.getChapter(bookId, chapterNumber);
     if (!chapter) {
       return null;
     }
 
-    const verse = chapter.verses.find(v => v.number === verseNumber);
+    const verse = chapter.verses.find((v) => v.number === verseNumber);
     return verse || null;
   }
 
   /**
- * Récupère tous les versets d'un chapitre.
- */
+   * Récupère tous les versets d'un chapitre.
+   */
   public getChapterVerses(bookId: string, chapterNumber: number): BibleVerse[] {
     const chapter = this.getChapter(bookId, chapterNumber);
     return chapter ? [...(chapter as any).verses] : [];
   }
 
   /**
- * Vérifie si un livre existe.
- */
+   * Vérifie si un livre existe.
+   */
   public bookExists(bookId: string): boolean {
     return !!this.bookMap[bookId];
   }
 
   /**
- * Vérifie si un chapitre existe dans un livre.
- */
+   * Vérifie si un chapitre existe dans un livre.
+   */
   public chapterExists(bookId: string, chapterNumber: number): boolean {
     const book = this.bookMap[bookId];
     if (!book) return false;
@@ -154,8 +159,8 @@ class BibleRepository {
   }
 
   /**
- * Vérifie si un verset existe dans un chapitre.
- */
+   * Vérifie si un verset existe dans un chapitre.
+   */
   public verseExists(bookId: string, chapterNumber: number, verseNumber: number): boolean {
     const chapter = this.getChapter(bookId, chapterNumber);
     if (!chapter) return false;
@@ -163,47 +168,55 @@ class BibleRepository {
   }
 
   /**
- * Obtient le nombre total de livres.
- */
+   * Obtient le nombre total de livres.
+   */
   public getBookCount(): number {
     return this.books?.length || 0;
   }
 
   /**
- * Obtient le nombre total de chapitres dans la Bible.
- */
+   * Obtient le nombre total de chapitres dans la Bible.
+   */
   public getChapterCount(): number {
-    return (this.books)?.reduce((sum: number, book: any) => sum + book.chapters.length, 0) || 0;
+    return this.books?.reduce((sum: number, book: any) => sum + book.chapters.length, 0) || 0;
   }
 
   /**
- * Obtient le nombre total de versets dans la Bible.
- */
+   * Obtient le nombre total de versets dans la Bible.
+   */
   public getVerseCount(): number {
-    return (this.books)?.reduce((sum: number, book: any) =>
-      sum + (book).chapters.reduce((chapterSum: number, chapter: any) => chapterSum + chapter.verses.length, 0),
-    0) || 0;
+    return (
+      this.books?.reduce(
+        (sum: number, book: any) =>
+          sum +
+          book.chapters.reduce(
+            (chapterSum: number, chapter: any) => chapterSum + chapter.verses.length,
+            0,
+          ),
+        0,
+      ) || 0
+    );
   }
 
   /**
- * Récupère tous les livres du Vieil Testament.
- */
+   * Récupère tous les livres du Vieil Testament.
+   */
   getOldTestamentBooks(): BibleBook[] {
-    return (this.books)?.filter((b: any) => b.testament === 'old') || [];
+    return this.books?.filter((b: any) => b.testament === 'old') || [];
   }
 
   /**
- * Récupère tous les livres du Nouvel Testament.
- */
+   * Récupère tous les livres du Nouvel Testament.
+   */
   getNewTestamentBooks(): BibleBook[] {
-    return (this.books)?.filter((b: any) => b.testament === 'new') || [];
+    return this.books?.filter((b: any) => b.testament === 'new') || [];
   }
 
   /**
- * Récupère tous les livres d'un testament donné.
- */
+   * Récupère tous les livres d'un testament donné.
+   */
   getBooksByTestament(testament: 'old' | 'new'): BibleBook[] {
-    return (this.books)?.filter((b: any) => b.testament === testament) || [];
+    return this.books?.filter((b: any) => b.testament === testament) || [];
   }
 }
 

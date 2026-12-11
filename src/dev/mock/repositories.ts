@@ -118,11 +118,7 @@ function persistRecordAlias(uid: string, legacyId: string, canonicalId: string):
   }
 }
 
-function resolveUserRecordAlias(
-  uid: string,
-  rows: StoredRecord[],
-  candidateId: string,
-): string {
+function resolveUserRecordAlias(uid: string, rows: StoredRecord[], candidateId: string): string {
   if (!candidateId) return candidateId;
   if (rows.some((row) => row.userId === uid && row.id === candidateId)) {
     return candidateId;
@@ -131,10 +127,7 @@ function resolveUserRecordAlias(
   const storedAlias = mockDb
     .list<StoredRecordAlias>('memorization_record_aliases')
     .find((alias) => alias.id === `${uid}:${candidateId}`);
-  if (
-    storedAlias &&
-    rows.some((row) => row.userId === uid && row.id === storedAlias.canonicalId)
-  ) {
+  if (storedAlias && rows.some((row) => row.userId === uid && row.id === storedAlias.canonicalId)) {
     return storedAlias.canonicalId;
   }
 
@@ -156,7 +149,7 @@ function mergeDuplicateBucket(
   canonicalId: string,
   canonicalEnd: number | undefined,
 ): StoredRecord {
-  const sorted = [...bucket].sort((a, b) => {
+  const sorted = bucket.toSorted((a, b) => {
     const revDiff = (b.lastReviewedAt ?? 0) - (a.lastReviewedAt ?? 0);
     if (revDiff !== 0) return revDiff;
     const countDiff = (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
@@ -203,8 +196,7 @@ function mergeDuplicateBucket(
   // Multi-verse passages keep the richest `verseTexts`; single-verse records
   // (including migrated legacy per-verse passage segments) keep `[bibleVerseText]`.
   const richestVerseTexts = sorted.reduce<string[] | undefined>(
-    (best, row) =>
-      (row.verseTexts?.length ?? 0) > (best?.length ?? 0) ? row.verseTexts : best,
+    (best, row) => ((row.verseTexts?.length ?? 0) > (best?.length ?? 0) ? row.verseTexts : best),
     winner.verseTexts,
   );
   const resolvedVerseTexts =
@@ -216,9 +208,7 @@ function mergeDuplicateBucket(
 
   const singleVerseKey = `${winner.bookId}:${winner.chapterNumber}:${winner.verseNumber}:${winner.translationId}`;
   const resolvedTargetId =
-    canonicalEnd !== undefined &&
-    winner.targetId &&
-    winner.targetId !== singleVerseKey
+    canonicalEnd !== undefined && winner.targetId && winner.targetId !== singleVerseKey
       ? winner.targetId
       : canonicalId;
 
@@ -256,14 +246,10 @@ function mergeDuplicateBucket(
     totalReviewMinutes: Number(
       Math.max(...bucket.map((r) => r.totalReviewMinutes ?? 0)).toFixed(2),
     ),
-    wordPerformance: Array.from(wordsByIndex.values()).sort(
-      (a, b) => a.wordIndex - b.wordIndex,
-    ),
+    wordPerformance: Array.from(wordsByIndex.values()).sort((a, b) => a.wordIndex - b.wordIndex),
     appliedAttempts: mergedAppliedAttempts,
-    writeRevision:
-      Math.max(0, ...bucket.map((r) => r.writeRevision ?? 0)) + 1,
-    learnerProfileId:
-      bucket.find((r) => r.learnerProfileId)?.learnerProfileId ?? '',
+    writeRevision: Math.max(0, ...bucket.map((r) => r.writeRevision ?? 0)) + 1,
+    learnerProfileId: bucket.find((r) => r.learnerProfileId)?.learnerProfileId ?? '',
   };
 }
 
@@ -350,11 +336,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
             persistRecordAlias(uid, old.id, canonicalId);
           }
         }
-        if (
-          old.targetId &&
-          old.targetId !== canonicalId &&
-          old.targetId !== merged.targetId
-        ) {
+        if (old.targetId && old.targetId !== canonicalId && old.targetId !== merged.targetId) {
           const skipClaimingSharedSingleTarget =
             canonicalEnd !== undefined &&
             hasSingleVerseSiblingBucket &&
@@ -414,8 +396,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     const healedRows = this.deduplicateUserRecords(uid);
     const canonicalEnd = canonicalRecordEndVerse(record, healedRows);
     const normalizedRef =
-      canonicalEnd === undefined &&
-      /^\d+$/.test((record.bibleVerseReference ?? '').trim())
+      canonicalEnd === undefined && /^\d+$/.test((record.bibleVerseReference ?? '').trim())
         ? `${bibleBookName(record.bookId, 'fr')} ${record.chapterNumber}:${record.verseNumber}`
         : record.bibleVerseReference;
     const normalizedRecord = {
@@ -433,12 +414,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     const id = recordUuid(uid, normalizedRecord);
     const existing = healedRows.find((row) => row.id === id);
     if (options && 'expectedPrior' in options) {
-      if (
-        !areOptionalRecordsEquivalent(
-          existing ?? null,
-          options.expectedPrior ?? null,
-        )
-      ) {
+      if (!areOptionalRecordsEquivalent(existing ?? null, options.expectedPrior ?? null)) {
         throw new MemorizationRecordCasConflictError(existing ?? null);
       }
     }
@@ -490,10 +466,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     const cutoff = beforeMs ?? Date.now();
     return this.deduplicateUserRecords(uid)
       .filter(
-        (row) =>
-          row.userId === uid &&
-          row.nextReviewAt !== null &&
-          row.nextReviewAt <= cutoff,
+        (row) => row.userId === uid && row.nextReviewAt !== null && row.nextReviewAt <= cutoff,
       )
       .sort((a, b) => (a.nextReviewAt ?? 0) - (b.nextReviewAt ?? 0));
   }
@@ -519,8 +492,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     mockDb.removeWhere<StoredRecordAlias>(
       'memorization_record_aliases',
       (alias) =>
-        alias.userId === uid &&
-        (alias.canonicalId === resolvedId || alias.legacyId === recordId),
+        alias.userId === uid && (alias.canonicalId === resolvedId || alias.legacyId === recordId),
     );
     mockDb.flush();
     recordMockMutation('memorization_records', 'delete', { id: resolvedId });
@@ -530,16 +502,12 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     userId: string,
     persistedId: string,
     expectedWritten: MemorizationRecord,
-    previousRecord:
-      | Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>
-      | null,
+    previousRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'> | null,
   ): Promise<boolean> {
     const uid = owner(userId);
     const healedRows = this.deduplicateUserRecords(uid);
     const resolvedId = resolveUserRecordAlias(uid, healedRows, persistedId);
-    const current =
-      healedRows.find((row) => row.id === resolvedId && row.userId === uid) ??
-      null;
+    const current = healedRows.find((row) => row.id === resolvedId && row.userId === uid) ?? null;
 
     if (!current) {
       return previousRecord === null;
@@ -567,8 +535,7 @@ export class MockMemorizationRepository implements IMemorizationRepository {
 
     const canonicalEnd = canonicalRecordEndVerse(previousRecord, healedRows);
     const normalizedRef =
-      canonicalEnd === undefined &&
-      /^\d+$/.test((previousRecord.bibleVerseReference ?? '').trim())
+      canonicalEnd === undefined && /^\d+$/.test((previousRecord.bibleVerseReference ?? '').trim())
         ? `${bibleBookName(previousRecord.bookId, 'fr')} ${previousRecord.chapterNumber}:${previousRecord.verseNumber}`
         : previousRecord.bibleVerseReference;
     const resolvedAppliedAttempts =
@@ -653,11 +620,7 @@ export class MockReviewLogRepository implements IReviewLogRepository {
     mockDb.syncExternalStorage();
     const uid = owner(userId);
     const rows = new MockMemorizationRepository().deduplicateUserRecords(uid);
-    const canonicalRecordId = resolveUserRecordAlias(
-      uid,
-      rows,
-      entry.memorizationRecordId,
-    );
+    const canonicalRecordId = resolveUserRecordAlias(uid, rows, entry.memorizationRecordId);
     const id = entry.id || randomId('log_');
     mockDb.put<StoredReviewLog>('review_logs', {
       ...entry,
@@ -683,18 +646,10 @@ export class MockReviewLogRepository implements IReviewLogRepository {
       const userAliases = mockDb
         .list<StoredRecordAlias>('memorization_record_aliases')
         .filter((alias) => alias.userId === scopedUid);
-      const equivalentIds = buildOwnerEquivalentIds(
-        scopedUid,
-        recordId,
-        userRecords,
-        userAliases,
-      );
+      const equivalentIds = buildOwnerEquivalentIds(scopedUid, recordId, userRecords, userAliases);
       return mockDb
         .list<StoredReviewLog>('review_logs')
-        .filter(
-          (row) =>
-            row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId),
-        )
+        .filter((row) => row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId))
         .sort((a, b) => b.answeredAt - a.answeredAt);
     }
 
@@ -750,18 +705,10 @@ export class MockReviewLogRepository implements IReviewLogRepository {
 
     const userRecords = allRecords.filter((row) => row.userId === scopedUid);
     const userAliases = allAliases.filter((alias) => alias.userId === scopedUid);
-    const equivalentIds = buildOwnerEquivalentIds(
-      scopedUid,
-      recordId,
-      userRecords,
-      userAliases,
-    );
+    const equivalentIds = buildOwnerEquivalentIds(scopedUid, recordId, userRecords, userAliases);
 
     return allLogs
-      .filter(
-        (row) =>
-          row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId),
-      )
+      .filter((row) => row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId))
       .sort((a, b) => b.answeredAt - a.answeredAt);
   }
 
@@ -811,10 +758,7 @@ export class MockLearnerProfileRepository implements ILearnerProfileRepository {
     return created;
   }
 
-  async update(
-    id: string,
-    updates: Partial<LearnerProfile>,
-  ): Promise<LearnerProfile | null> {
+  async update(id: string, updates: Partial<LearnerProfile>): Promise<LearnerProfile | null> {
     const updated = mockDb.patch<LearnerProfile>('learner_profiles', id, {
       ...updates,
       updatedAt: Date.now(),
@@ -826,10 +770,7 @@ export class MockLearnerProfileRepository implements ILearnerProfileRepository {
   }
 
   async delete(id: string): Promise<boolean> {
-    const removed = mockDb.removeWhere<LearnerProfile>(
-      'learner_profiles',
-      (p) => p.id === id,
-    );
+    const removed = mockDb.removeWhere<LearnerProfile>('learner_profiles', (p) => p.id === id);
     if (removed > 0) recordMockMutation('learner_profiles', 'delete', { id });
     return removed > 0;
   }
@@ -912,16 +853,12 @@ export class MockFamilyRepository implements IFamilyRepository {
 
 export class MockFamilyInvitationRepository implements IFamilyInvitationRepository {
   async findById(id: string): Promise<FamilyInvitation | null> {
-    return (
-      mockDb.list<FamilyInvitation>('family_invitations').find((i) => i.id === id) ?? null
-    );
+    return mockDb.list<FamilyInvitation>('family_invitations').find((i) => i.id === id) ?? null;
   }
 
   async findByToken(token: string): Promise<FamilyInvitation | null> {
     return (
-      mockDb
-        .list<FamilyInvitation>('family_invitations')
-        .find((i) => i.token === token) ?? null
+      mockDb.list<FamilyInvitation>('family_invitations').find((i) => i.token === token) ?? null
     );
   }
 
@@ -1030,9 +967,7 @@ interface StoredPreference {
 
 const FALLBACK_CATALOG = DEFAULT_BIBLE_TRANSLATIONS.map((t) => t.id);
 
-export class MockTranslationPreferenceRepository
-  implements ITranslationPreferenceRepository
-{
+export class MockTranslationPreferenceRepository implements ITranslationPreferenceRepository {
   async get(): Promise<string | null> {
     const uid = owner(null);
     const row = mockDb

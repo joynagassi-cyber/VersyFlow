@@ -65,8 +65,7 @@ import {
 
 const MS_PER_DAY = 86_400_000;
 const MAX_APPLIED_ATTEMPTS_PER_RECORD = 64;
-const COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY =
-  'versyflow:memorization:committed-attempt-logs:v1';
+const COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY = 'versyflow:memorization:committed-attempt-logs:v1';
 const MAX_STORED_COMMITTED_TOKENS = 4096;
 
 /**
@@ -77,15 +76,9 @@ const MAX_STORED_COMMITTED_TOKENS = 4096;
  */
 const recordMutationQueues = new Map<string, Promise<void>>();
 
-export async function withRecordMutationLock<T>(
-  lockKey: string,
-  fn: () => Promise<T>,
-): Promise<T> {
+export async function withRecordMutationLock<T>(lockKey: string, fn: () => Promise<T>): Promise<T> {
   const previous = recordMutationQueues.get(lockKey) ?? Promise.resolve();
-  let release!: () => void;
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
+  const { promise: gate, resolve: release } = Promise.withResolvers<void>();
   const queued = previous.catch(() => {}).then(() => gate);
   recordMutationQueues.set(lockKey, queued);
   await previous.catch(() => {});
@@ -128,15 +121,10 @@ function markAttemptTokenCommitted(commitToken: string): void {
   committedAttemptTokensMemory.add(commitToken);
   try {
     if (typeof localStorage === 'undefined') return;
-    const existing = readPersistedCommittedTokens().filter(
-      (token) => token !== commitToken,
-    );
+    const existing = readPersistedCommittedTokens().filter((token) => token !== commitToken);
     existing.push(commitToken);
     const bounded = existing.slice(-MAX_STORED_COMMITTED_TOKENS);
-    localStorage.setItem(
-      COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY,
-      JSON.stringify(bounded),
-    );
+    localStorage.setItem(COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY, JSON.stringify(bounded));
   } catch {
     /* ignore storage quota errors; in-memory set remains active */
   }
@@ -146,9 +134,7 @@ function appendAppliedAttempt(
   previous: readonly PersistedAttemptRecord[] | undefined,
   entry: PersistedAttemptRecord,
 ): PersistedAttemptRecord[] {
-  const filtered = (previous ?? []).filter(
-    (item) => item.attemptId !== entry.attemptId,
-  );
+  const filtered = (previous ?? []).filter((item) => item.attemptId !== entry.attemptId);
   filtered.push(entry);
   return filtered.slice(-MAX_APPLIED_ATTEMPTS_PER_RECORD);
 }
@@ -190,7 +176,7 @@ export function mergeWordPerformance(
       Number.isFinite(obs.recallTimeMs) &&
       obs.recallTimeMs >= 0
         ? obs.recallTimeMs
-        : prev?.avgRecallTimeMs ?? 0;
+        : (prev?.avgRecallTimeMs ?? 0);
     const avgRecallTimeMs =
       prevTotal === 0
         ? Math.round(sampleMs)
@@ -210,9 +196,7 @@ export function mergeWordPerformance(
   return Array.from(byIndex.values()).sort((a, b) => a.wordIndex - b.wordIndex);
 }
 
-function toWordPerformanceSnapshot(
-  w: WordPerformance,
-): WordPerformanceSnapshot {
+function toWordPerformanceSnapshot(w: WordPerformance): WordPerformanceSnapshot {
   const total = (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
   const recalled = w.failedRecalls === 0 && total > 0;
   return {
@@ -237,10 +221,7 @@ function deriveNextStatus(
   if (rating === FsrsRatingValue.AGAIN) {
     return 'in-progress';
   }
-  if (
-    previousStatus === 'mastered' ||
-    (nextState.stability > 30 && nextState.repetitions >= 5)
-  ) {
+  if (previousStatus === 'mastered' || (nextState.stability > 30 && nextState.repetitions >= 5)) {
     return 'mastered';
   }
   return 'in-progress';
@@ -252,10 +233,7 @@ function deriveNextStatus(
  */
 export interface MemorizationRepoLike {
   getById(userId: string, recordId: string): Promise<MemorizationRecord | null>;
-  listDueByUser(
-    userId: string,
-    beforeMs?: number,
-  ): Promise<MemorizationRecord[]>;
+  listDueByUser(userId: string, beforeMs?: number): Promise<MemorizationRecord[]>;
   listByUser(userId: string): Promise<MemorizationRecord[]>;
   upsert(
     userId: string,
@@ -267,9 +245,7 @@ export interface MemorizationRepoLike {
     userId: string,
     persistedId: string,
     expectedWritten: MemorizationRecord,
-    previousRecord:
-      | Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>
-      | null,
+    previousRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'> | null,
   ): Promise<boolean>;
   computeId?(
     userId: string,
@@ -403,14 +379,8 @@ export class LocalMemorizationService extends MemorizationService {
   private readonly repo: MemorizationRepoLike;
   private readonly userIdProvider: () => Promise<string | null>;
   private readonly myProfileId: string;
-  private readonly reviewLogWriter: (
-    userId: string,
-    entry: ReviewLogWriteEntry,
-  ) => Promise<void>;
-  private readonly completedLearningAttempts = new Map<
-    string,
-    RecordLearningAttemptResult
-  >();
+  private readonly reviewLogWriter: (userId: string, entry: ReviewLogWriteEntry) => Promise<void>;
+  private readonly completedLearningAttempts = new Map<string, RecordLearningAttemptResult>();
   private readonly unrolledBackLearningAttempts = new Map<
     string,
     {
@@ -457,17 +427,12 @@ export class LocalMemorizationService extends MemorizationService {
   private async ownerOrThrow(): Promise<string> {
     const id = await this.userIdProvider();
     if (!id) {
-      throw new Error(
-        '[LocalMemorizationService] no authenticated user; cannot persist review',
-      );
+      throw new Error('[LocalMemorizationService] no authenticated user; cannot persist review');
     }
     return id;
   }
 
-  private computeCanonicalId(
-    userId: string,
-    tuple: CanonicalEndVerseCandidate,
-  ): string {
+  private computeCanonicalId(userId: string, tuple: CanonicalEndVerseCandidate): string {
     const normalizedEnd = canonicalizeRecordEndVerse(tuple);
     const normalizedTuple = {
       bookId: tuple.bookId,
@@ -512,9 +477,7 @@ export class LocalMemorizationService extends MemorizationService {
       return { lockKey: `${userId}:${canonicalId}`, targetId: canonicalId };
     }
     const existing = await this.resolveExistingByIdOrKey(userId, recordIdOrKey);
-    const targetId = existing
-      ? this.computeCanonicalId(userId, existing)
-      : recordIdOrKey;
+    const targetId = existing ? this.computeCanonicalId(userId, existing) : recordIdOrKey;
     return { lockKey: `${userId}:${targetId}`, targetId };
   }
 
@@ -587,9 +550,7 @@ export class LocalMemorizationService extends MemorizationService {
       }
 
       const all = await this.repo.listByUser(userId);
-      const byTuple = all.find((r) =>
-        this.matchesRequestedTuple(r, parsedTuple, all),
-      );
+      const byTuple = all.find((r) => this.matchesRequestedTuple(r, parsedTuple, all));
       if (byTuple) return byTuple;
     }
 
@@ -625,9 +586,7 @@ export class LocalMemorizationService extends MemorizationService {
       return direct;
     }
     const all = await this.repo.listByUser(userId);
-    const byTuple = all.find((r) =>
-      this.matchesRequestedTuple(r, expectedTuple, all),
-    );
+    const byTuple = all.find((r) => this.matchesRequestedTuple(r, expectedTuple, all));
     return byTuple ?? null;
   }
 
@@ -640,8 +599,7 @@ export class LocalMemorizationService extends MemorizationService {
           ? [record.bibleVerseText]
           : record.verseTexts;
     const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
-    const resolvedTargetId =
-      record.targetId === singleVerseKey ? undefined : record.targetId;
+    const resolvedTargetId = record.targetId === singleVerseKey ? undefined : record.targetId;
     return {
       bookId: record.bookId,
       chapterNumber: record.chapterNumber,
@@ -673,18 +631,13 @@ export class LocalMemorizationService extends MemorizationService {
   }
 
   private normalizeRecord(record: MemorizationRecord): MemorizationRecord {
-    if (
-      record.learnerProfileId !== undefined &&
-      record.learnerProfileId !== ''
-    ) {
+    if (record.learnerProfileId !== undefined && record.learnerProfileId !== '') {
       return record;
     }
     return { ...record, learnerProfileId: this.myProfileId };
   }
 
-  private normalizeRecords(
-    records: MemorizationRecord[],
-  ): MemorizationRecord[] {
+  private normalizeRecords(records: MemorizationRecord[]): MemorizationRecord[] {
     return records.map((r) => this.normalizeRecord(r));
   }
 
@@ -695,14 +648,10 @@ export class LocalMemorizationService extends MemorizationService {
     return this.normalizeRecords(await this.repo.listDueByUser(userId));
   }
 
-  async getAllMemorized(
-    profileId?: string,
-    expectedOwner?: string,
-  ): Promise<MemorizationRecord[]> {
+  async getAllMemorized(profileId?: string, expectedOwner?: string): Promise<MemorizationRecord[]> {
     void profileId;
     const userId = await this.userIdProvider();
-    if (expectedOwner && userId !== expectedOwner)
-      throw new Error('Backup account changed');
+    if (expectedOwner && userId !== expectedOwner) throw new Error('Backup account changed');
     if (!userId) return [];
     return this.normalizeRecords(await this.repo.listByUser(userId));
   }
@@ -713,10 +662,7 @@ export class LocalMemorizationService extends MemorizationService {
   ): Promise<void> {
     void profileId;
     const userId = await this.ownerOrThrow();
-    const existing = await this.resolveExistingByIdOrKey(
-      userId,
-      logEntry.memorizationRecordId,
-    );
+    const existing = await this.resolveExistingByIdOrKey(userId, logEntry.memorizationRecordId);
     const canonicalRecordId = existing?.id ?? logEntry.memorizationRecordId;
     await this.reviewLogWriter(userId, {
       ...logEntry,
@@ -724,9 +670,7 @@ export class LocalMemorizationService extends MemorizationService {
     });
   }
 
-  override async getAllReviewLogs(
-    profileId?: string,
-  ): Promise<ReviewLogEntry[]> {
+  override async getAllReviewLogs(profileId?: string): Promise<ReviewLogEntry[]> {
     void profileId;
     const userId = await this.userIdProvider();
     if (!userId) return [];
@@ -742,10 +686,7 @@ export class LocalMemorizationService extends MemorizationService {
     if (!userId) return [];
     const existing = await this.resolveExistingByIdOrKey(userId, recordId);
     const canonicalId = existing?.id ?? recordId;
-    const byCanonical = await getReviewLogRepository().listByRecord(
-      canonicalId,
-      userId,
-    );
+    const byCanonical = await getReviewLogRepository().listByRecord(canonicalId, userId);
     if (canonicalId === recordId) return byCanonical;
     const byRaw = await getReviewLogRepository().listByRecord(recordId, userId);
     const merged = new Map<string, ReviewLogEntry>();
@@ -795,9 +736,7 @@ export class LocalMemorizationService extends MemorizationService {
 
     // 3. Fallback tuple scan (normalizes single-verse endVerse while keeping genuine passages distinct)
     const all = await this.repo.listByUser(userId);
-    const match = all.find((r) =>
-      this.matchesRequestedTuple(r, expectedTuple, all),
-    );
+    const match = all.find((r) => this.matchesRequestedTuple(r, expectedTuple, all));
     return match ? this.normalizeRecord(match) : null;
   }
 
@@ -812,9 +751,7 @@ export class LocalMemorizationService extends MemorizationService {
    */
   async mutateMemorizedRecordAtomically<T>(
     coords: MutateMemorizedRecordCoords,
-    mutator: (
-      current: MemorizationRecord | null,
-    ) => Promise<AtomicRecordMutationStep<T>>,
+    mutator: (current: MemorizationRecord | null) => Promise<AtomicRecordMutationStep<T>>,
     profileId?: string,
     expectedOwner?: string,
   ): Promise<{ persistedRecord: MemorizationRecord; result: T }> {
@@ -832,25 +769,13 @@ export class LocalMemorizationService extends MemorizationService {
           throw new Error('Backup account changed');
         }
 
-        const rawBefore = await this.resolveExistingForTuple(
-          userId,
-          canonicalId,
-          coords,
-        );
-        const before = rawBefore
-          ? this.normalizeRecord(cloneRecordSnapshot(rawBefore))
-          : null;
+        const rawBefore = await this.resolveExistingForTuple(userId, canonicalId, coords);
+        const before = rawBefore ? this.normalizeRecord(cloneRecordSnapshot(rawBefore)) : null;
 
         const step = await mutator(before ? cloneRecordSnapshot(before) : null);
 
-        const rawAfter = await this.resolveExistingForTuple(
-          userId,
-          canonicalId,
-          coords,
-        );
-        const after = rawAfter
-          ? this.normalizeRecord(cloneRecordSnapshot(rawAfter))
-          : null;
+        const rawAfter = await this.resolveExistingForTuple(userId, canonicalId, coords);
+        const after = rawAfter ? this.normalizeRecord(cloneRecordSnapshot(rawAfter)) : null;
 
         if (!areOptionalRecordsEquivalent(before, after)) {
           if (attempt + 1 < MAX_CAS_ATTEMPTS) {
@@ -879,17 +804,12 @@ export class LocalMemorizationService extends MemorizationService {
             expectedPrior: after,
           });
         } catch (err) {
-          if (
-            isMemorizationRecordCasConflictError(err) &&
-            attempt + 1 < MAX_CAS_ATTEMPTS
-          ) {
+          if (isMemorizationRecordCasConflictError(err) && attempt + 1 < MAX_CAS_ATTEMPTS) {
             continue;
           }
           throw err;
         }
-        const stored =
-          (await this.repo.getById(userId, canonicalId).catch(() => null)) ??
-          full;
+        const stored = (await this.repo.getById(userId, canonicalId).catch(() => null)) ?? full;
         return {
           persistedRecord: this.normalizeRecord(stored),
           result: step.result,
@@ -907,13 +827,10 @@ export class LocalMemorizationService extends MemorizationService {
     options?: SaveMemorizedRecordOptions,
   ): Promise<void> {
     const userId = await this.ownerOrThrow();
-    if (expectedOwner && userId !== expectedOwner)
-      throw new Error('Backup account changed');
+    if (expectedOwner && userId !== expectedOwner) throw new Error('Backup account changed');
     const canonicalId = this.computeCanonicalId(userId, record);
     const origin = options?.ratingOrigin ?? getRatingOrigin(record);
-    const hasExplicitExpectedPrior = Boolean(
-      options && 'expectedPrior' in options,
-    );
+    const hasExplicitExpectedPrior = Boolean(options && 'expectedPrior' in options);
     const MAX_CAS_ATTEMPTS = 6;
 
     await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
@@ -921,11 +838,7 @@ export class LocalMemorizationService extends MemorizationService {
         const currentOwner = await this.ownerOrThrow();
         if (expectedOwner && currentOwner !== expectedOwner)
           throw new Error('Backup account changed');
-        const rawExisting = await this.resolveExistingForTuple(
-          userId,
-          canonicalId,
-          record,
-        );
+        const rawExisting = await this.resolveExistingForTuple(userId, canonicalId, record);
         const existing = rawExisting
           ? this.normalizeRecord(cloneRecordSnapshot(rawExisting))
           : null;
@@ -939,17 +852,13 @@ export class LocalMemorizationService extends MemorizationService {
           return;
         }
 
-        let candidateRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId'> =
-          record;
+        let candidateRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId'> = record;
         let recomputedFromLive = false;
 
         if (origin) {
           if (!areOptionalRecordsEquivalent(existing, origin.priorSnapshot)) {
             recomputedFromLive = true;
-            const effectiveAnsweredAt = Math.max(
-              origin.answeredAt,
-              existing?.lastReviewedAt ?? 0,
-            );
+            const effectiveAnsweredAt = Math.max(origin.answeredAt, existing?.lastReviewedAt ?? 0);
             const priorState: FsrsState = existing
               ? existing.fsrsState
               : await this.localFsrsEngine.newState(0, effectiveAnsweredAt);
@@ -981,27 +890,18 @@ export class LocalMemorizationService extends MemorizationService {
               nextReviewAt = rawReview.due.getTime();
             }
 
-            const nextStatus = deriveNextStatus(
-              existing?.status,
-              origin.rating,
-              nextState,
-            );
+            const nextStatus = deriveNextStatus(existing?.status, origin.rating, nextState);
             const nextWords = origin.wordObservations?.length
-              ? mergeWordPerformance(
-                  existing?.wordPerformance,
-                  origin.wordObservations,
-                )
+              ? mergeWordPerformance(existing?.wordPerformance, origin.wordObservations)
               : existing
                 ? existing.wordPerformance
                 : record.wordPerformance;
-            const nextMinutes =
-              (existing?.totalReviewMinutes ?? 0) + (origin.addedMinutes ?? 0);
+            const nextMinutes = (existing?.totalReviewMinutes ?? 0) + (origin.addedMinutes ?? 0);
             const nextFavorite = existing ? existing.favorite : record.favorite;
             const nextTags = existing ? [...existing.tags] : record.tags;
             const nextCreatedAt = existing?.createdAt ?? record.createdAt;
             const nextReference =
-              existing?.bibleVerseReference &&
-              existing.bibleVerseReference.includes(':')
+              existing?.bibleVerseReference && existing.bibleVerseReference.includes(':')
                 ? existing.bibleVerseReference
                 : record.bibleVerseReference;
 
@@ -1022,23 +922,15 @@ export class LocalMemorizationService extends MemorizationService {
             };
           }
         } else if (options && 'expectedPrior' in options) {
-          if (
-            !areOptionalRecordsEquivalent(existing, options.expectedPrior ?? null)
-          ) {
+          if (!areOptionalRecordsEquivalent(existing, options.expectedPrior ?? null)) {
             throw new MemorizationRecordCasConflictError(existing);
           }
         }
 
         let latestExisting = existing;
         if (recomputedFromLive) {
-          const rawPost = await this.resolveExistingForTuple(
-            userId,
-            canonicalId,
-            record,
-          );
-          const postExisting = rawPost
-            ? this.normalizeRecord(cloneRecordSnapshot(rawPost))
-            : null;
+          const rawPost = await this.resolveExistingForTuple(userId, canonicalId, record);
+          const postExisting = rawPost ? this.normalizeRecord(cloneRecordSnapshot(rawPost)) : null;
           if (!areOptionalRecordsEquivalent(existing, postExisting)) {
             if (attempt + 1 < MAX_CAS_ATTEMPTS) {
               continue;
@@ -1049,10 +941,7 @@ export class LocalMemorizationService extends MemorizationService {
         }
 
         const incomingAttempts = origin?.attemptRecord
-          ? appendAppliedAttempt(
-              candidateRecord.appliedAttempts,
-              origin.attemptRecord,
-            )
+          ? appendAppliedAttempt(candidateRecord.appliedAttempts, origin.attemptRecord)
           : candidateRecord.appliedAttempts;
         const mergedAttempts = mergeAppliedAttempts(
           latestExisting?.appliedAttempts,
@@ -1071,10 +960,7 @@ export class LocalMemorizationService extends MemorizationService {
               expectedPrior: latestExisting,
             });
           } catch (err) {
-            if (
-              isMemorizationRecordCasConflictError(err) &&
-              attempt + 1 < MAX_CAS_ATTEMPTS
-            ) {
+            if (isMemorizationRecordCasConflictError(err) && attempt + 1 < MAX_CAS_ATTEMPTS) {
               continue;
             }
             throw err;
@@ -1095,10 +981,7 @@ export class LocalMemorizationService extends MemorizationService {
 
   async toggleFavorite(recordId: string, favorite: boolean): Promise<boolean> {
     const userId = await this.ownerOrThrow();
-    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(
-      userId,
-      recordId,
-    );
+    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(userId, recordId);
     return withRecordMutationLock(lockKey, async () => {
       const existing = await this.resolveExistingByIdOrKey(userId, recordId);
       if (!existing) return false;
@@ -1117,17 +1000,11 @@ export class LocalMemorizationService extends MemorizationService {
         return true;
       };
       if (canonicalExistingId !== targetId) {
-        return withRecordMutationLock(
-          `${userId}:${canonicalExistingId}`,
-          async () => {
-            const refreshed = await this.resolveExistingByIdOrKey(
-              userId,
-              recordId,
-            );
-            if (!refreshed) return false;
-            return executeToggle(refreshed);
-          },
-        );
+        return withRecordMutationLock(`${userId}:${canonicalExistingId}`, async () => {
+          const refreshed = await this.resolveExistingByIdOrKey(userId, recordId);
+          if (!refreshed) return false;
+          return executeToggle(refreshed);
+        });
       }
       return executeToggle(existing);
     });
@@ -1145,16 +1022,9 @@ export class LocalMemorizationService extends MemorizationService {
     acked: boolean,
   ): Promise<boolean> {
     const userId = await this.ownerOrThrow();
-    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(
-      userId,
-      recordId,
-    );
+    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(userId, recordId);
     const indices = Array.from(
-      new Set(
-        (wordIndices ?? []).filter(
-          (index) => Number.isInteger(index) && index >= 0,
-        ),
-      ),
+      new Set((wordIndices ?? []).filter((index) => Number.isInteger(index) && index >= 0)),
     );
     return withRecordMutationLock(lockKey, async () => {
       const existing = await this.resolveExistingByIdOrKey(userId, recordId);
@@ -1177,17 +1047,11 @@ export class LocalMemorizationService extends MemorizationService {
         return true;
       };
       if (canonicalExistingId !== targetId) {
-        return withRecordMutationLock(
-          `${userId}:${canonicalExistingId}`,
-          async () => {
-            const refreshed = await this.resolveExistingByIdOrKey(
-              userId,
-              recordId,
-            );
-            if (!refreshed) return false;
-            return execute(refreshed);
-          },
-        );
+        return withRecordMutationLock(`${userId}:${canonicalExistingId}`, async () => {
+          const refreshed = await this.resolveExistingByIdOrKey(userId, recordId);
+          if (!refreshed) return false;
+          return execute(refreshed);
+        });
       }
       return execute(existing);
     });
@@ -1215,14 +1079,10 @@ export class LocalMemorizationService extends MemorizationService {
     const nowMs = resolveFsrsClock(now).getTime();
     const userId = await this.ownerOrThrow();
     const trimmedAttemptId =
-      typeof attemptId === 'string' && attemptId.trim().length > 0
-        ? attemptId.trim()
-        : null;
+      typeof attemptId === 'string' && attemptId.trim().length > 0 ? attemptId.trim() : null;
     const attemptKey = trimmedAttemptId ? `${userId}:${trimmedAttemptId}` : null;
 
-    const executeLocked = async (
-      lockedRecord: MemorizationRecord | null,
-    ): Promise<boolean> => {
+    const executeLocked = async (lockedRecord: MemorizationRecord | null): Promise<boolean> => {
       if (trimmedAttemptId && lockedRecord?.appliedAttempts) {
         const persistedAttempt = lockedRecord.appliedAttempts.find(
           (a) => a.attemptId === trimmedAttemptId,
@@ -1275,21 +1135,15 @@ export class LocalMemorizationService extends MemorizationService {
       if (!lockedRecord) return false;
       const previousSnapshot = cloneRecordSnapshot(lockedRecord);
 
-      const priorStability =
-        stabilityBefore ?? lockedRecord.fsrsState?.stability ?? 0;
-      const priorDifficulty =
-        difficultyBefore ?? lockedRecord.fsrsState?.difficulty ?? 0;
+      const priorStability = stabilityBefore ?? lockedRecord.fsrsState?.stability ?? 0;
+      const priorDifficulty = difficultyBefore ?? lockedRecord.fsrsState?.difficulty ?? 0;
       const computedActualInterval =
         actualInterval ??
         (lockedRecord.lastReviewedAt != null
-          ? Math.max(
-              0,
-              Math.round((nowMs - lockedRecord.lastReviewedAt) / MS_PER_DAY),
-            )
-          : lockedRecord.fsrsState?.lastInterval ?? null);
+          ? Math.max(0, Math.round((nowMs - lockedRecord.lastReviewedAt) / MS_PER_DAY))
+          : (lockedRecord.fsrsState?.lastInterval ?? null));
       const computedPredictedInterval =
-        predictedInterval ??
-        Math.max(0, Math.round((newNextReviewAt - nowMs) / MS_PER_DAY));
+        predictedInterval ?? Math.max(0, Math.round((newNextReviewAt - nowMs) / MS_PER_DAY));
 
       const nextFsrsState: FsrsState = {
         ...newFsrsState,
@@ -1301,9 +1155,7 @@ export class LocalMemorizationService extends MemorizationService {
         wordPerformance && wordPerformance.length > 0
           ? wordPerformance
           : lockedRecord.wordPerformance;
-      const snapshots = (wordPerformance ?? mergedWordPerf ?? []).map(
-        toWordPerformanceSnapshot,
-      );
+      const snapshots = (wordPerformance ?? mergedWordPerf ?? []).map(toWordPerformanceSnapshot);
 
       const logEntry: ReviewLogWriteEntry = {
         ...(trimmedAttemptId ? { id: trimmedAttemptId } : {}),
@@ -1317,25 +1169,27 @@ export class LocalMemorizationService extends MemorizationService {
         difficultyBefore: priorDifficulty,
         difficultyAfter: newFsrsState.difficulty,
         wordPerformance: snapshots,
-        ...(evidence ? {
-          attemptEvidence: {
-            version: 1 as const,
-            activity: 'review' as const,
-            family: 'recall' as const,
-            translationId: lockedRecord.translationId,
-            profileId: profileId ?? this.myProfileId,
-            sessionId: evidence.sessionId,
-            startedAt: evidence.startedAt,
-            completedAt: nowMs,
-            hintsUsed: null,
-            answerReveal: evidence.answerReveal,
-            priorFeedbackViews: null,
-            maskRatio: null,
-            objective: { score: null, scoreKind: null, referenceCorrect: null },
-            subjectiveRating: rating,
-            fsrsRating: rating,
-          },
-        } : {}),
+        ...(evidence
+          ? {
+              attemptEvidence: {
+                version: 1 as const,
+                activity: 'review' as const,
+                family: 'recall' as const,
+                translationId: lockedRecord.translationId,
+                profileId: profileId ?? this.myProfileId,
+                sessionId: evidence.sessionId,
+                startedAt: evidence.startedAt,
+                completedAt: nowMs,
+                hintsUsed: null,
+                answerReveal: evidence.answerReveal,
+                priorFeedbackViews: null,
+                maskRatio: null,
+                objective: { score: null, scoreKind: null, referenceCorrect: null },
+                subjectiveRating: rating,
+                fsrsRating: rating,
+              },
+            }
+          : {}),
       };
 
       const commitToken = crypto.randomUUID();
@@ -1366,8 +1220,7 @@ export class LocalMemorizationService extends MemorizationService {
       };
 
       await this.repo.upsert(userId, this.toRepoRecord(updated));
-      const storedAfterWrite =
-        (await this.repo.getById(userId, persistedId)) ?? updated;
+      const storedAfterWrite = (await this.repo.getById(userId, persistedId)) ?? updated;
 
       try {
         await this.reviewLogWriter(userId, logEntry);
@@ -1401,25 +1254,16 @@ export class LocalMemorizationService extends MemorizationService {
       return true;
     };
 
-    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(
-      userId,
-      recordId,
-    );
+    const { lockKey, targetId } = await this.resolveLockKeyForRecordId(userId, recordId);
     return withRecordMutationLock(lockKey, async () => {
       const existing = await this.resolveExistingByIdOrKey(userId, recordId);
       if (existing) {
         const canonicalExistingId = this.computeCanonicalId(userId, existing);
         if (canonicalExistingId !== targetId) {
-          return withRecordMutationLock(
-            `${userId}:${canonicalExistingId}`,
-            async () => {
-              const refreshed = await this.resolveExistingByIdOrKey(
-                userId,
-                recordId,
-              );
-              return executeLocked(refreshed);
-            },
-          );
+          return withRecordMutationLock(`${userId}:${canonicalExistingId}`, async () => {
+            const refreshed = await this.resolveExistingByIdOrKey(userId, recordId);
+            return executeLocked(refreshed);
+          });
         }
       }
       return executeLocked(existing);
@@ -1531,17 +1375,10 @@ export class LocalMemorizationService extends MemorizationService {
       const difficultyBefore = priorState.difficulty ?? 0;
       const actualInterval =
         existing?.lastReviewedAt != null
-          ? Math.max(
-              0,
-              Math.round((nowMs - existing.lastReviewedAt) / MS_PER_DAY),
-            )
+          ? Math.max(0, Math.round((nowMs - existing.lastReviewedAt) / MS_PER_DAY))
           : null;
 
-      const rawReview = await this.localFsrsEngine.review(
-        priorState,
-        params.rating,
-        nowDate,
-      );
+      const rawReview = await this.localFsrsEngine.review(priorState, params.rating, nowDate);
       const reconciled = reconcileModalityReview({
         previousState: priorState,
         rawReview,
@@ -1552,10 +1389,7 @@ export class LocalMemorizationService extends MemorizationService {
       });
 
       const dueMs = reconciled.due.getTime();
-      const mergedWords = mergeWordPerformance(
-        existing?.wordPerformance,
-        params.wordObservations,
-      );
+      const mergedWords = mergeWordPerformance(existing?.wordPerformance, params.wordObservations);
       const addedMinutes =
         typeof params.durationMs === 'number' && params.durationMs > 0
           ? Number((params.durationMs / 60_000).toFixed(2))
@@ -1566,11 +1400,7 @@ export class LocalMemorizationService extends MemorizationService {
         lastReviewedAt: nowMs,
         dueAt: dueMs,
       };
-      const nextStatus = deriveNextStatus(
-        existing?.status,
-        params.rating,
-        nextState,
-      );
+      const nextStatus = deriveNextStatus(existing?.status, params.rating, nextState);
       const targetRecordId = existing?.id ?? canonicalId;
 
       const logEntry: ReviewLogWriteEntry = {
@@ -1623,17 +1453,14 @@ export class LocalMemorizationService extends MemorizationService {
 
       const updatedRecord: MemorizationRecord = {
         id: targetRecordId,
-        learnerProfileId:
-          params.profileId ?? existing?.learnerProfileId ?? this.myProfileId,
+        learnerProfileId: params.profileId ?? existing?.learnerProfileId ?? this.myProfileId,
         bookId: params.bookId,
         chapterNumber: params.chapterNumber,
         verseNumber: params.verseNumber,
         endVerse: normalizedEnd,
         translationId: params.translationId,
-        bibleVerseReference:
-          params.bibleVerseReference || existing?.bibleVerseReference || '',
-        bibleVerseText:
-          params.bibleVerseText || existing?.bibleVerseText || '',
+        bibleVerseReference: params.bibleVerseReference || existing?.bibleVerseReference || '',
+        bibleVerseText: params.bibleVerseText || existing?.bibleVerseText || '',
         verseTexts: params.verseTexts ?? existing?.verseTexts,
         status: nextStatus,
         fsrsState: nextState,
@@ -1644,9 +1471,7 @@ export class LocalMemorizationService extends MemorizationService {
         lastReviewedAt: nowMs,
         nextReviewAt: dueMs,
         reviewCount: (existing?.reviewCount ?? 0) + 1,
-        totalReviewMinutes: Number(
-          ((existing?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
-        ),
+        totalReviewMinutes: Number(((existing?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2)),
         wordPerformance: mergedWords,
         targetId: existing?.targetId ?? canonicalId,
         targetType: normalizedEnd ? 'passage' : 'single-verse',
@@ -1656,8 +1481,7 @@ export class LocalMemorizationService extends MemorizationService {
       await this.repo.upsert(userId, this.toRepoRecord(updatedRecord));
 
       // Re-read canonical stored id if the repository mutated it
-      const stored =
-        (await this.repo.getById(userId, canonicalId)) ?? updatedRecord;
+      const stored = (await this.repo.getById(userId, canonicalId)) ?? updatedRecord;
       const finalRecord = this.normalizeRecord(stored);
       const effectiveLogEntry: ReviewLogWriteEntry =
         finalRecord.id !== logEntry.memorizationRecordId
@@ -1714,10 +1538,7 @@ export class LocalMemorizationService extends MemorizationService {
 
 // ---- Helpers ----
 
-async function getReviewLogBridge(
-  userId: string,
-  entry: ReviewLogWriteEntry,
-): Promise<void> {
+async function getReviewLogBridge(userId: string, entry: ReviewLogWriteEntry): Promise<void> {
   const full: ReviewLogEntry = {
     ...entry,
     id: entry.id || crypto.randomUUID(),

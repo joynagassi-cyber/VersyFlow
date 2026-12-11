@@ -144,17 +144,94 @@ function buildDefaultState(): MockSemanticState {
   ];
 
   const verseConcepts: VerseConcept[] = [
-    { verse_id: 'joh:3:16', concept_id: 'cpt-demo-amour', role: 'PRIMARY', confidence: 0.98, source: 'nave', created_at: iso },
-    { verse_id: 'psa:23:1', concept_id: 'cpt-demo-confiance', role: 'PRIMARY', confidence: 1, source: 'user', created_at: iso },
-    { verse_id: 'psa:23:1', concept_id: 'cpt-demo-repos', role: 'SECONDARY', confidence: 0.9, source: 'openbible', created_at: iso },
-    { verse_id: 'pro:3:5', concept_id: 'cpt-demo-confiance', role: 'PRIMARY', confidence: 1, source: 'user', created_at: iso },
-    { verse_id: 'pro:3:5', concept_id: 'cpt-demo-sagesse', role: 'SECONDARY', confidence: 0.92, source: 'nave', created_at: iso },
-    { verse_id: 'php:4:13', concept_id: 'cpt-demo-force', role: 'PRIMARY', confidence: 0.95, source: 'torrey', created_at: iso },
-    { verse_id: 'jos:1:9', concept_id: 'cpt-demo-force', role: 'PRIMARY', confidence: 0.94, source: 'torrey', created_at: iso },
-    { verse_id: 'isa:40:31', concept_id: 'cpt-demo-esperance', role: 'PRIMARY', confidence: 1, source: 'user', created_at: iso },
-    { verse_id: 'isa:40:31', concept_id: 'cpt-demo-force', role: 'SECONDARY', confidence: 0.91, source: 'torrey', created_at: iso },
-    { verse_id: 'rom:8:28', concept_id: 'cpt-demo-esperance', role: 'PRIMARY', confidence: 1, source: 'user', created_at: iso },
-    { verse_id: 'mat:11:28', concept_id: 'cpt-demo-repos', role: 'PRIMARY', confidence: 0.96, source: 'openbible', created_at: iso },
+    {
+      verse_id: 'joh:3:16',
+      concept_id: 'cpt-demo-amour',
+      role: 'PRIMARY',
+      confidence: 0.98,
+      source: 'nave',
+      created_at: iso,
+    },
+    {
+      verse_id: 'psa:23:1',
+      concept_id: 'cpt-demo-confiance',
+      role: 'PRIMARY',
+      confidence: 1,
+      source: 'user',
+      created_at: iso,
+    },
+    {
+      verse_id: 'psa:23:1',
+      concept_id: 'cpt-demo-repos',
+      role: 'SECONDARY',
+      confidence: 0.9,
+      source: 'openbible',
+      created_at: iso,
+    },
+    {
+      verse_id: 'pro:3:5',
+      concept_id: 'cpt-demo-confiance',
+      role: 'PRIMARY',
+      confidence: 1,
+      source: 'user',
+      created_at: iso,
+    },
+    {
+      verse_id: 'pro:3:5',
+      concept_id: 'cpt-demo-sagesse',
+      role: 'SECONDARY',
+      confidence: 0.92,
+      source: 'nave',
+      created_at: iso,
+    },
+    {
+      verse_id: 'php:4:13',
+      concept_id: 'cpt-demo-force',
+      role: 'PRIMARY',
+      confidence: 0.95,
+      source: 'torrey',
+      created_at: iso,
+    },
+    {
+      verse_id: 'jos:1:9',
+      concept_id: 'cpt-demo-force',
+      role: 'PRIMARY',
+      confidence: 0.94,
+      source: 'torrey',
+      created_at: iso,
+    },
+    {
+      verse_id: 'isa:40:31',
+      concept_id: 'cpt-demo-esperance',
+      role: 'PRIMARY',
+      confidence: 1,
+      source: 'user',
+      created_at: iso,
+    },
+    {
+      verse_id: 'isa:40:31',
+      concept_id: 'cpt-demo-force',
+      role: 'SECONDARY',
+      confidence: 0.91,
+      source: 'torrey',
+      created_at: iso,
+    },
+    {
+      verse_id: 'rom:8:28',
+      concept_id: 'cpt-demo-esperance',
+      role: 'PRIMARY',
+      confidence: 1,
+      source: 'user',
+      created_at: iso,
+    },
+    {
+      verse_id: 'mat:11:28',
+      concept_id: 'cpt-demo-repos',
+      role: 'PRIMARY',
+      confidence: 0.96,
+      source: 'openbible',
+      created_at: iso,
+    },
   ];
 
   const communities: Community[] = [
@@ -187,18 +264,91 @@ function buildDefaultState(): MockSemanticState {
   ];
 
   const conceptRelations: ConceptRelation[] = [
-    { from_concept_id: 'cpt-demo-confiance', to_concept_id: 'cpt-demo-repos', type: 'SUPPORTS', confidence: 0.91, source: 'derived', created_at: iso },
-    { from_concept_id: 'cpt-demo-confiance', to_concept_id: 'cpt-demo-sagesse', type: 'RELATED', confidence: 0.88, source: 'derived', created_at: iso },
-    { from_concept_id: 'cpt-demo-esperance', to_concept_id: 'cpt-demo-force', type: 'SUPPORTS', confidence: 0.93, source: 'derived', created_at: iso },
-    { from_concept_id: 'cpt-demo-amour', to_concept_id: 'cpt-demo-esperance', type: 'SUPPORTS', confidence: 0.9, source: 'derived', created_at: iso },
+    {
+      from_concept_id: 'cpt-demo-confiance',
+      to_concept_id: 'cpt-demo-repos',
+      type: 'SUPPORTS',
+      confidence: 0.91,
+      source: 'derived',
+      created_at: iso,
+    },
+    {
+      from_concept_id: 'cpt-demo-confiance',
+      to_concept_id: 'cpt-demo-sagesse',
+      type: 'RELATED',
+      confidence: 0.88,
+      source: 'derived',
+      created_at: iso,
+    },
+    {
+      from_concept_id: 'cpt-demo-esperance',
+      to_concept_id: 'cpt-demo-force',
+      type: 'SUPPORTS',
+      confidence: 0.93,
+      source: 'derived',
+      created_at: iso,
+    },
+    {
+      from_concept_id: 'cpt-demo-amour',
+      to_concept_id: 'cpt-demo-esperance',
+      type: 'SUPPORTS',
+      confidence: 0.9,
+      source: 'derived',
+      created_at: iso,
+    },
   ];
 
   const verseRelations: VerseRelation[] = [
-    { verse_a: 'psa:23:1', verse_b: 'pro:3:5', type: 'SHARED_CONCEPT', score: 0.92, source: 'derived', concept_id: 'cpt-demo-confiance', community_id: 'com-demo-confiance', created_at: iso },
-    { verse_a: 'mat:11:28', verse_b: 'psa:23:1', type: 'SAME_COMMUNITY', score: 0.89, source: 'derived', concept_id: 'cpt-demo-repos', community_id: 'com-demo-confiance', created_at: iso },
-    { verse_a: 'isa:40:31', verse_b: 'php:4:13', type: 'CROSS_REFERENCE', score: 0.94, source: 'openbible', concept_id: 'cpt-demo-force', community_id: 'com-demo-esperance', created_at: iso },
-    { verse_a: 'isa:40:31', verse_b: 'jos:1:9', type: 'SHARED_CONCEPT', score: 0.88, source: 'derived', concept_id: 'cpt-demo-force', community_id: 'com-demo-esperance', created_at: iso },
-    { verse_a: 'joh:3:16', verse_b: 'rom:8:28', type: 'CROSS_REFERENCE', score: 0.9, source: 'openbible', concept_id: 'cpt-demo-amour', community_id: 'com-demo-esperance', created_at: iso },
+    {
+      verse_a: 'psa:23:1',
+      verse_b: 'pro:3:5',
+      type: 'SHARED_CONCEPT',
+      score: 0.92,
+      source: 'derived',
+      concept_id: 'cpt-demo-confiance',
+      community_id: 'com-demo-confiance',
+      created_at: iso,
+    },
+    {
+      verse_a: 'mat:11:28',
+      verse_b: 'psa:23:1',
+      type: 'SAME_COMMUNITY',
+      score: 0.89,
+      source: 'derived',
+      concept_id: 'cpt-demo-repos',
+      community_id: 'com-demo-confiance',
+      created_at: iso,
+    },
+    {
+      verse_a: 'isa:40:31',
+      verse_b: 'php:4:13',
+      type: 'CROSS_REFERENCE',
+      score: 0.94,
+      source: 'openbible',
+      concept_id: 'cpt-demo-force',
+      community_id: 'com-demo-esperance',
+      created_at: iso,
+    },
+    {
+      verse_a: 'isa:40:31',
+      verse_b: 'jos:1:9',
+      type: 'SHARED_CONCEPT',
+      score: 0.88,
+      source: 'derived',
+      concept_id: 'cpt-demo-force',
+      community_id: 'com-demo-esperance',
+      created_at: iso,
+    },
+    {
+      verse_a: 'joh:3:16',
+      verse_b: 'rom:8:28',
+      type: 'CROSS_REFERENCE',
+      score: 0.9,
+      source: 'openbible',
+      concept_id: 'cpt-demo-amour',
+      community_id: 'com-demo-esperance',
+      created_at: iso,
+    },
   ];
 
   return { concepts, verseConcepts, communities, conceptRelations, verseRelations };
@@ -277,10 +427,7 @@ class MockConceptRepository implements IConceptRepository {
   async getConceptsForVerse(verseKey: string): Promise<VerseConcept[]> {
     return readState()
       .verseConcepts.filter((vc) => vc.verse_id === verseKey)
-      .sort(
-        (a, b) =>
-          ROLE_WEIGHT[b.role] - ROLE_WEIGHT[a.role] || b.confidence - a.confidence,
-      );
+      .sort((a, b) => ROLE_WEIGHT[b.role] - ROLE_WEIGHT[a.role] || b.confidence - a.confidence);
   }
 
   async getConceptRelations(conceptId: string): Promise<ConceptRelation[]> {
@@ -294,8 +441,10 @@ class MockConceptRepository implements IConceptRepository {
 
 class MockCommunityRepository implements ICommunityRepository {
   async getCommunities(): Promise<Community[]> {
-    return [...readState().communities].sort(
-      (a, b) => (b.size ?? b.concept_ids.length) - (a.size ?? a.concept_ids.length) || a.name.localeCompare(b.name),
+    return readState().communities.toSorted(
+      (a, b) =>
+        (b.size ?? b.concept_ids.length) - (a.size ?? a.concept_ids.length) ||
+        a.name.localeCompare(b.name),
     );
   }
 
@@ -320,8 +469,8 @@ class MockVerseRelationRepository implements IVerseRelationRepository {
 
   async getCrossRefs(limit = 100): Promise<VerseRelation[]> {
     const capped = Math.max(1, Math.min(500, limit));
-    return [...readState().verseRelations]
-      .sort((a, b) => b.score - a.score)
+    return readState()
+      .verseRelations.toSorted((a, b) => b.score - a.score)
       .slice(0, capped);
   }
 }
@@ -336,8 +485,7 @@ class MockConceptTagRepository implements IConceptTagRepository {
     let concept =
       state.concepts.find((c) => c.id === tag.concept_id) ??
       state.concepts.find(
-        (c) =>
-          c.canonical_name.toLowerCase() === normalized.toLowerCase() || c.slug === slug,
+        (c) => c.canonical_name.toLowerCase() === normalized.toLowerCase() || c.slug === slug,
       );
     let created = false;
     if (!concept) {

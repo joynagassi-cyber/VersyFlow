@@ -18,7 +18,7 @@ export function formatSelectionReference(
   verses: number[],
 ): string {
   if (verses.length === 0) return `${bookName} ${chapter}`;
-  const sorted = [...verses].sort((a, b) => a - b);
+  const sorted = verses.toSorted((a, b) => a - b);
   const first = sorted[0];
   const last = sorted[sorted.length - 1];
   const continuous = last - first === sorted.length - 1;

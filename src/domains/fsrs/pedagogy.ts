@@ -18,19 +18,9 @@ import { TsFsrsEngine, resolveFsrsClock, sanitizeFsrsState } from './ts-fsrs-eng
 import { estimateRecall } from './retention';
 
 export type LearningModality =
-  | 'discover'
-  | 'cloze'
-  | 'flashcard'
-  | 'write'
-  | 'reference-recall'
-  | 'review';
+  'discover' | 'cloze' | 'flashcard' | 'write' | 'reference-recall' | 'review';
 export type PedagogyLocale = 'fr' | 'en';
-export type MemoryPhaseKind =
-  | 'discovery'
-  | 'anchoring'
-  | 'consolidating'
-  | 'deep'
-  | 'reawakening';
+export type MemoryPhaseKind = 'discovery' | 'anchoring' | 'consolidating' | 'deep' | 'reawakening';
 
 const MS_PER_MINUTE = 60_000;
 const MS_PER_HOUR = 3_600_000;
@@ -271,8 +261,7 @@ export function evaluateLearningAttempt(
   if (signals.modality === 'discover') {
     return {
       recommendedRating: Rating.GOOD,
-      headline:
-        locale === 'fr' ? 'Lecture attentive terminée' : 'Attentive reading complete',
+      headline: locale === 'fr' ? 'Lecture attentive terminée' : 'Attentive reading complete',
       guidance:
         locale === 'fr'
           ? 'Première empreinte posée. Passez en Masquer ou Écrire quand vous vous sentez prêt.'
@@ -341,8 +330,7 @@ export function evaluateLearningAttempt(
 
     return {
       recommendedRating: Rating.HARD,
-      headline:
-        locale === 'fr' ? 'Retrouvé avec effort' : 'Recalled with effort',
+      headline: locale === 'fr' ? 'Retrouvé avec effort' : 'Recalled with effort',
       guidance:
         locale === 'fr'
           ? 'Quelques hésitations subsistent : garder un intervalle prudent protège votre effort.'
@@ -359,9 +347,7 @@ export function evaluateLearningAttempt(
       return {
         recommendedRating: Rating.EASY,
         headline:
-          locale === 'fr'
-            ? 'Verset restitué sans hésitation'
-            : 'Verse recalled without hesitation',
+          locale === 'fr' ? 'Verset restitué sans hésitation' : 'Verse recalled without hesitation',
         guidance:
           locale === 'fr'
             ? 'Depuis la seule référence, le texte est venu naturellement : un grand pas espacé est mérité.'
@@ -374,9 +360,7 @@ export function evaluateLearningAttempt(
       return {
         recommendedRating: Rating.GOOD,
         headline:
-          locale === 'fr'
-            ? 'Rappel solide depuis la référence'
-            : 'Solid recall from the reference',
+          locale === 'fr' ? 'Rappel solide depuis la référence' : 'Solid recall from the reference',
         guidance:
           repeatedMisses > 0
             ? locale === 'fr'
@@ -410,12 +394,12 @@ export function evaluateLearningAttempt(
         locale === 'fr'
           ? 'La référence parle, le texte résiste encore'
           : 'The reference speaks, the text resists for now',
-        guidance:
-          locale === 'fr'
-            ? 'C’est le mode charnière : revoir brièvement le Masquer ou les Cartes va débloquer la suite.'
-            : 'This is the hinge mode: a brief Mask or Cards pass will unlock it.',
-        suggestDeeperMode: false,
-      };
+      guidance:
+        locale === 'fr'
+          ? 'C’est le mode charnière : revoir brièvement le Masquer ou les Cartes va débloquer la suite.'
+          : 'This is the hinge mode: a brief Mask or Cards pass will unlock it.',
+      suggestDeeperMode: false,
+    };
   }
 
   if (signals.modality === 'write') {
@@ -424,8 +408,7 @@ export function evaluateLearningAttempt(
     if (accuracy >= 0.97 && refOk && repeatedMisses === 0 && hintsUsed === 0) {
       return {
         recommendedRating: Rating.EASY,
-        headline:
-          locale === 'fr' ? 'Restitution libre exemplaire' : 'Spotless free recall',
+        headline: locale === 'fr' ? 'Restitution libre exemplaire' : 'Spotless free recall',
         guidance:
           locale === 'fr'
             ? 'Texte intégral et référence exacts sans indice : mémoire prête pour un grand pas.'
@@ -456,8 +439,7 @@ export function evaluateLearningAttempt(
     if (accuracy >= 0.65) {
       return {
         recommendedRating: Rating.HARD,
-        headline:
-          locale === 'fr' ? 'Rappel partiel encourageant' : 'Encouraging partial recall',
+        headline: locale === 'fr' ? 'Rappel partiel encourageant' : 'Encouraging partial recall',
         guidance:
           locale === 'fr'
             ? 'La trame est présente mais certains passages hésitent : Difficile maintient un accompagnement rapproché.'
@@ -468,8 +450,7 @@ export function evaluateLearningAttempt(
 
     return {
       recommendedRating: Rating.AGAIN,
-      headline:
-        locale === 'fr' ? 'Étape normale d’apprentissage' : 'Natural learning step',
+      headline: locale === 'fr' ? 'Étape normale d’apprentissage' : 'Natural learning step',
       guidance:
         locale === 'fr'
           ? 'Écrire de mémoire est le mode le plus exigeant : revoir brièvement ce verset va débloquer les passages flous.'
@@ -512,8 +493,7 @@ export function evaluateLearningAttempt(
   if (durationMs > comfortableMs * 2.4) {
     return {
       recommendedRating: Rating.HARD,
-      headline:
-        locale === 'fr' ? 'Retrouvé après réflexion' : 'Retrieved after reflection',
+      headline: locale === 'fr' ? 'Retrouvé après réflexion' : 'Retrieved after reflection',
       guidance:
         locale === 'fr'
           ? "L'effort de recherche renforce la mémoire, mais un intervalle Difficile consolidera mieux."
@@ -524,8 +504,7 @@ export function evaluateLearningAttempt(
 
   return {
     recommendedRating: Rating.GOOD,
-    headline:
-      locale === 'fr' ? 'Comment s’est passé votre rappel ?' : 'How did your recall feel?',
+    headline: locale === 'fr' ? 'Comment s’est passé votre rappel ?' : 'How did your recall feel?',
     guidance:
       locale === 'fr'
         ? "Soyez simplement honnête avec vous-même : l'algorithme s'adapte sans jamais pénaliser."
@@ -592,8 +571,7 @@ export function reconcileModalityReview(params: ReconcileModalityParams): FsrsRe
     nowMs - prev.lastReviewedAt < SAME_SESSION_COOLDOWN_MS;
 
   const isLightMode =
-    modality === 'discover' ||
-    (modality === 'cloze' && (params.maskRatio ?? 0.4) < 0.6);
+    modality === 'discover' || (modality === 'cloze' && (params.maskRatio ?? 0.4) < 0.6);
 
   if (recentlyReviewedSameSession && isLightMode && prev.dueAt != null && prev.dueAt > nowMs) {
     return {
@@ -690,7 +668,7 @@ export function buildGentleBacklogPlan<T extends BacklogRecordLike>(
     return { record, stability: s.stability, recall, saveabilityDistance };
   });
 
-  const sortedByConfidence = [...enriched].sort(
+  const sortedByConfidence = enriched.toSorted(
     (a, b) => b.stability - a.stability || b.recall - a.recall,
   );
   const anchor = sortedByConfidence[0];

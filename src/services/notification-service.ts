@@ -74,11 +74,7 @@ export interface AdaptiveReminderSettings extends ReminderScheduleConfig {
 }
 
 export type ReminderDeliveryCapability =
-  | 'native-local-push'
-  | 'web-in-session'
-  | 'web-permission-needed'
-  | 'web-unsupported'
-  | 'demo';
+  'native-local-push' | 'web-in-session' | 'web-permission-needed' | 'web-unsupported' | 'demo';
 
 export const APPEARANCE_SETTINGS_KEY = 'versyflow:appearance:settings';
 
@@ -121,9 +117,7 @@ function normalizeFrequency(value: unknown): 1 | 2 | 3 {
 }
 
 function normalizeTimeString(value: unknown, fallback = DEFAULT_ADAPTIVE_SETTINGS.time): string {
-  return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
-    ? value
-    : fallback;
+  return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : fallback;
 }
 
 /**
@@ -201,9 +195,7 @@ export function saveAdaptiveReminderSettings(settings: AdaptiveReminderSettings)
   const normalizedTime = normalizeTimeString(settings.time);
   const normalizedEnabled = Boolean(settings.enabled);
   const normalizedCadence: ReminderCadence =
-    settings.cadence === 'weekly' || settings.cadence === 'daily'
-      ? settings.cadence
-      : 'adaptive';
+    settings.cadence === 'weekly' || settings.cadence === 'daily' ? settings.cadence : 'adaptive';
 
   if (!normalizedEnabled) {
     clearWebTimer();
@@ -267,7 +259,11 @@ function clearWebTimer(): void {
 
 function deliverWebNotification(item: PlannedLocalNotification): void {
   try {
-    if (typeof window !== 'undefined' && 'Notification' in window && window.Notification.permission === 'granted') {
+    if (
+      typeof window !== 'undefined' &&
+      'Notification' in window &&
+      window.Notification.permission === 'granted'
+    ) {
       new window.Notification(item.title, {
         body: item.body,
         tag: `versyflow-adaptive-${item.id}`,
@@ -340,7 +336,7 @@ function armWebSessionNotifications(planned: PlannedLocalNotification[]): void {
     return;
   }
 
-  pendingWebNotifications = [...planned].sort((a, b) => a.at.getTime() - b.at.getTime());
+  pendingWebNotifications = planned.toSorted((a, b) => a.at.getTime() - b.at.getTime());
   if (typeof document !== 'undefined' && !webVisibilityListenerAttached) {
     document.addEventListener('visibilitychange', onWebVisibilityChange);
     webVisibilityListenerAttached = true;
@@ -470,8 +466,7 @@ export class NotificationService {
       preserveWeekly: true,
     });
     const canContinue = () =>
-      isGlobalNotificationMutationCurrent(myGlobalEpoch) &&
-      !isGlobalNotificationDisabled();
+      isGlobalNotificationMutationCurrent(myGlobalEpoch) && !isGlobalNotificationDisabled();
 
     try {
       const { LocalNotifications } = await importLocalNotifications();
@@ -585,11 +580,9 @@ export class NotificationService {
     const myGlobalEpoch = mutationHandle.globalEpoch;
     const myWeeklyEpoch = mutationHandle.weeklyEpoch;
     const canContinueGlobal = () =>
-      isGlobalNotificationMutationCurrent(myGlobalEpoch) &&
-      !isGlobalNotificationDisabled();
+      isGlobalNotificationMutationCurrent(myGlobalEpoch) && !isGlobalNotificationDisabled();
     const canContinueWeekly = () =>
-      canContinueGlobal() &&
-      isWeeklyNotificationMutationCurrent(myWeeklyEpoch);
+      canContinueGlobal() && isWeeklyNotificationMutationCurrent(myWeeklyEpoch);
 
     const weeklyPlan = loadWeeklyPlan();
     const memService = getMemorizationService();
@@ -603,7 +596,10 @@ export class NotificationService {
       const rawCache = localStorage.getItem(ADAPTIVE_SNAPSHOT_CACHE_KEY);
       if (rawCache) {
         const parsedCache = JSON.parse(rawCache) as { scheduleAnchorMs?: unknown };
-        if (typeof parsedCache.scheduleAnchorMs === 'number' && Number.isFinite(parsedCache.scheduleAnchorMs)) {
+        if (
+          typeof parsedCache.scheduleAnchorMs === 'number' &&
+          Number.isFinite(parsedCache.scheduleAnchorMs)
+        ) {
           previousAnchorMs = parsedCache.scheduleAnchorMs;
         }
       }
@@ -726,8 +722,7 @@ export class NotificationService {
         return snapshot;
       }
       const includeWeeklyAfterPending = canContinueWeekly();
-      const effectiveHasSavedWeeklyPlan =
-        hasSavedWeeklyPlan && includeWeeklyAfterPending;
+      const effectiveHasSavedWeeklyPlan = hasSavedWeeklyPlan && includeWeeklyAfterPending;
       const unmanagedDeferredSpecs: Array<{
         primaryId: number;
         kindIndex: 0 | 1;
@@ -764,14 +759,9 @@ export class NotificationService {
             const onHour = notification.schedule?.on?.hour;
             const onMinute = notification.schedule?.on?.minute;
             const kindIndex: 0 | 1 = id === todayWeeklyMemId ? 1 : 0;
-            const rawHour =
-              typeof onHour === 'number' ? onHour : kindIndex === 0 ? 9 : 19;
+            const rawHour = typeof onHour === 'number' ? onHour : kindIndex === 0 ? 9 : 19;
             const rawMinute = typeof onMinute === 'number' ? onMinute : 0;
-            const { hour, minute } = clampWeeklyReminderTime(
-              rawHour,
-              rawMinute,
-              quietGuard,
-            );
+            const { hour, minute } = clampWeeklyReminderTime(rawHour, rawMinute, quietGuard);
             const todaySlotEnd = new Date(nowDate);
             todaySlotEnd.setHours(hour, minute, 59, 999);
             if (nowDate.getTime() <= todaySlotEnd.getTime()) {
@@ -782,9 +772,7 @@ export class NotificationService {
                 minute,
                 body:
                   notification.body ||
-                  (kindIndex === 0
-                    ? fallbackBodies.review
-                    : fallbackBodies.memorization),
+                  (kindIndex === 0 ? fallbackBodies.review : fallbackBodies.memorization),
               });
               return true;
             }
@@ -812,9 +800,7 @@ export class NotificationService {
       }));
 
       const cancelledIds = new Set(toCancel.map((c) => c.id));
-      const survivingPending = pending.notifications.filter(
-        (n) => !cancelledIds.has(n.id),
-      );
+      const survivingPending = pending.notifications.filter((n) => !cancelledIds.has(n.id));
       const survivingNonWeeklyCount = survivingPending.filter(
         (n) => !isWeeklyReminderId(n.id),
       ).length;
@@ -836,32 +822,27 @@ export class NotificationService {
               0,
               Math.max(0, maxAllowedToSchedule - requestedWeeklySlots),
             );
-      const reservedForWeeklyBudget =
-        survivingNonWeeklyCount + keptAdaptive.length;
+      const reservedForWeeklyBudget = survivingNonWeeklyCount + keptAdaptive.length;
 
       const sortedUnmanagedSpecs = includeWeeklyBeforePlan
-        ? [...unmanagedDeferredSpecs].sort(
+        ? unmanagedDeferredSpecs.toSorted(
             (a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute),
           )
         : [];
       const unmanagedHorizons = includeWeeklyBeforePlan
         ? allocateDeferredWeeklyHorizons({
-            perpetualWeeklySlots: Math.max(
-              0,
-              unmanagedWeeklyTotal - sortedUnmanagedSpecs.length,
-            ),
+            perpetualWeeklySlots: Math.max(0, unmanagedWeeklyTotal - sortedUnmanagedSpecs.length),
             deferredTodaySlots: sortedUnmanagedSpecs.length,
             reservedNotifications: reservedForWeeklyBudget,
           })
         : [];
-      const unmanagedDeferredToSchedule = sortedUnmanagedSpecs.flatMap(
-        (spec, idx) =>
-          buildDeferredWeeklyOccurrences({
-            ...spec,
-            day: todayWeekday,
-            nowDate,
-            horizonWeeks: unmanagedHorizons[idx] ?? 0,
-          }),
+      const unmanagedDeferredToSchedule = sortedUnmanagedSpecs.flatMap((spec, idx) =>
+        buildDeferredWeeklyOccurrences({
+          ...spec,
+          day: todayWeekday,
+          nowDate,
+          horizonWeeks: unmanagedHorizons[idx] ?? 0,
+        }),
       );
 
       const weeklyPlanned =
@@ -1032,10 +1013,7 @@ export class NotificationService {
         });
       }
 
-      if (
-        canContinueGlobal() &&
-        getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites
-      ) {
+      if (canContinueGlobal() && getCompletedNativeWriteSeq() !== seqBeforePending + ownWrites) {
         await reconcileNativeNotifications();
       }
     } catch {
@@ -1060,7 +1038,9 @@ export class NotificationService {
     const canContinueTest = () => isGlobalNotificationMutationCurrent(myTestEpoch);
     const title =
       snapshot.plannedNotifications[0]?.title ??
-      (locale?.startsWith('en') ? 'VersyFlow · Gentle companion' : 'VersyFlow · Rappel bienveillant');
+      (locale?.startsWith('en')
+        ? 'VersyFlow · Gentle companion'
+        : 'VersyFlow · Rappel bienveillant');
     const body = snapshot.body;
 
     if (isIsolatedDemo()) {
@@ -1091,9 +1071,7 @@ export class NotificationService {
             ]);
             if (!canContinueTest()) {
               if (isGlobalNotificationDisabled()) {
-                await performNativeCancel(LocalNotifications, [{ id: 299 }]).catch(
-                  () => {},
-                );
+                await performNativeCancel(LocalNotifications, [{ id: 299 }]).catch(() => {});
               }
               await reconcileNativeNotifications();
               return { deliveredChannel: 'in-app', title, body, stageBadge: snapshot.stageBadge };
@@ -1109,7 +1087,10 @@ export class NotificationService {
 
     if (typeof window !== 'undefined' && 'Notification' in window) {
       try {
-        if (window.Notification.permission !== 'granted' && window.Notification.permission !== 'denied') {
+        if (
+          window.Notification.permission !== 'granted' &&
+          window.Notification.permission !== 'denied'
+        ) {
           await window.Notification.requestPermission();
         }
         if (canContinueTest() && window.Notification.permission === 'granted') {

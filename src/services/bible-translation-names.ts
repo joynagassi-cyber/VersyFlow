@@ -26,7 +26,11 @@ export interface TranslationDisplayInfo {
 const INFO: Record<string, TranslationDisplayInfo> = {
   // ── Français ────────────────────────────────────────────────
   lsg: { name: 'Louis Segond', abbreviation: 'LSG', language: 'Français' },
-  'frlsg-eb': { name: 'Louis Segond (édition eBible)', abbreviation: 'LSG eBible', language: 'Français' },
+  'frlsg-eb': {
+    name: 'Louis Segond (édition eBible)',
+    abbreviation: 'LSG eBible',
+    language: 'Français',
+  },
   ostervald: { name: 'Ostervald', abbreviation: 'Ostervald', language: 'Français' },
   darby: { name: 'Darby', abbreviation: 'Darby', language: 'Français' },
   francrampon: { name: 'Crampon', abbreviation: 'Crampon', language: 'Français' },
@@ -37,24 +41,40 @@ const INFO: Record<string, TranslationDisplayInfo> = {
   webu: { name: 'World English Bible (Updated)', abbreviation: 'WEBU', language: 'Anglais' },
   asv: { name: 'American Standard Version (1901)', abbreviation: 'ASV', language: 'Anglais' },
   bsb: { name: 'Berean Standard Bible', abbreviation: 'BSB', language: 'Anglais' },
-  'en-ylt': { name: "Young's Literal Translation (1862)", abbreviation: 'YLT', language: 'Anglais' },
+  'en-ylt': {
+    name: "Young's Literal Translation (1862)",
+    abbreviation: 'YLT',
+    language: 'Anglais',
+  },
   'en-beb': { name: 'Bible in Basic English (1947)', abbreviation: 'BBE', language: 'Anglais' },
   'en-webster': { name: 'Noah Webster Bible (1833)', abbreviation: 'Webster', language: 'Anglais' },
 
   // ── Allemand ───────────────────────────────────────────────
   luther1912: { name: 'Luther (1912)', abbreviation: 'Luther', language: 'Allemand' },
   schlatter1951: { name: 'Schlatter (1951)', abbreviation: 'Schlatter', language: 'Allemand' },
-  'de-tkw': { name: 'Textbibel Kautzsch-Weizsäcker (1906)', abbreviation: 'TKW', language: 'Allemand' },
+  'de-tkw': {
+    name: 'Textbibel Kautzsch-Weizsäcker (1906)',
+    abbreviation: 'TKW',
+    language: 'Allemand',
+  },
 
   // ── Espagnol ───────────────────────────────────────────────
   rv1909: { name: 'Reina-Valera (1909)', abbreviation: 'RV', language: 'Espagnol' },
   'es-onbv': { name: 'Nueva Biblia Viva', abbreviation: 'NBV', language: 'Espagnol' },
-  'es-godword': { name: 'Palabra de Dios (God’s Word)', abbreviation: 'God’s Word', language: 'Espagnol' },
+  'es-godword': {
+    name: 'Palabra de Dios (God’s Word)',
+    abbreviation: 'God’s Word',
+    language: 'Espagnol',
+  },
 
   // ── Russe / Ukrainien ─────────────────────────────────────
   'ru-synodal': { name: 'Synodale', abbreviation: 'Synodale', language: 'Russe' },
   'uk-kulish1871': { name: 'Koulitch (1871)', abbreviation: 'Koulitch', language: 'Ukrainien' },
-  'uk-bju1996': { name: 'Bible de l’Église (1996)', abbreviation: 'Bible de l’Église', language: 'Ukrainien' },
+  'uk-bju1996': {
+    name: 'Bible de l’Église (1996)',
+    abbreviation: 'Bible de l’Église',
+    language: 'Ukrainien',
+  },
 
   // ── Langue latine ─────────────────────────────────────────
   'la-vulgate': { name: 'Vulgate latine', abbreviation: 'Vulgate', language: 'Latin' },
@@ -71,29 +91,57 @@ const INFO: Record<string, TranslationDisplayInfo> = {
   // ── Néerlandais / Danois / Suédois ────────────────────────
   // Descriptive names (no official edition name is publicly stable for
   // these datasets — we label by language + year rather than invent a name).
-  'nl-1917': { name: 'Bible néerlandaise (1917)', abbreviation: 'NL 1917', language: 'Néerlandais' },
+  'nl-1917': {
+    name: 'Bible néerlandaise (1917)',
+    abbreviation: 'NL 1917',
+    language: 'Néerlandais',
+  },
   'nl-nbg1951': { name: 'NBG (1951)', abbreviation: 'NBG', language: 'Néerlandais' },
   'da-1931': { name: 'Bible danoise (1931)', abbreviation: 'DA 1931', language: 'Danois' },
-  'sv-ntplus': { name: 'Nouveau Testament plus (suédois)', abbreviation: 'NT+', language: 'Suédois' },
+  'sv-ntplus': {
+    name: 'Nouveau Testament plus (suédois)',
+    abbreviation: 'NT+',
+    language: 'Suédois',
+  },
   'sv-folk': { name: 'Folkbibeln (1917)', abbreviation: 'Folkbibeln', language: 'Suédois' },
 
   // ── Ukrainien ──────────────────────────────────────────────
-  'uk-freedom': { name: 'Ukrainian Freedom Bible (ulb-ukr)', abbreviation: 'Freedom (uk)', language: 'Ukrainien' },
+  'uk-freedom': {
+    name: 'Ukrainian Freedom Bible (ulb-ukr)',
+    abbreviation: 'Freedom (uk)',
+    language: 'Ukrainien',
+  },
 
   // ── Arabe / Persan ────────────────────────────────────────
   'ar-nav': { name: 'Bible en arabe (NAV)', abbreviation: 'NAV', language: 'Arabe' },
   'fa-opcb': { name: 'Bible persane (OPCB)', abbreviation: 'OPCB', language: 'Persan' },
 
   // ── Chinois / Japonais / Coréen ───────────────────────────
-  'cmn-uvs': { name: 'Version unifiée (chinois simplifié)', abbreviation: 'UVS', language: 'Chinois' },
-  cmnswcb: { name: 'Bible standard (chinois simplifié)', abbreviation: 'SWCB', language: 'Chinois' },
-  'cmn-cu89t': { name: '和合本 / Union Version (CUV 1919, chinois traditionnel)', abbreviation: 'CUV', language: 'Chinois' },
-  'jp-freedom': { name: 'Bible Freedom (japonaise)', abbreviation: 'Freedom', language: 'Japonais' },
+  'cmn-uvs': {
+    name: 'Version unifiée (chinois simplifié)',
+    abbreviation: 'UVS',
+    language: 'Chinois',
+  },
+  cmnswcb: {
+    name: 'Bible standard (chinois simplifié)',
+    abbreviation: 'SWCB',
+    language: 'Chinois',
+  },
+  'cmn-cu89t': {
+    name: '和合本 / Union Version (CUV 1919, chinois traditionnel)',
+    abbreviation: 'CUV',
+    language: 'Chinois',
+  },
+  'jp-freedom': {
+    name: 'Bible Freedom (japonaise)',
+    abbreviation: 'Freedom',
+    language: 'Japonais',
+  },
   'ko-1910': { name: 'Bible coréenne (1910)', abbreviation: 'KO 1910', language: 'Coréen' },
 
   // ── Asie du Sud / Sud-Est ──────────────────────────────────
-  'vie1934': { name: 'Kinh Thánh (1925)', abbreviation: 'Kinh Thánh', language: 'Vietnamien' },
-  'myajvb': { name: 'Judson Burmese Bible (1956)', abbreviation: 'Judson 1956', language: 'Birman' },
+  vie1934: { name: 'Kinh Thánh (1925)', abbreviation: 'Kinh Thánh', language: 'Vietnamien' },
+  myajvb: { name: 'Judson Burmese Bible (1956)', abbreviation: 'Judson 1956', language: 'Birman' },
 
   // ── Hébreu ─────────────────────────────────────────────────
   heb: { name: 'Tanakh (hébreu)', abbreviation: 'Tanakh', language: 'Hébreu' },
@@ -102,7 +150,11 @@ const INFO: Record<string, TranslationDisplayInfo> = {
   // IRV appears in two reader-languages — the name keeps the language
   // qualifier so the two rows stay unambiguous in the picker.
   'hi-irv': { name: 'Indian Revised Version (hindi)', abbreviation: 'IRV', language: 'Hindi' },
-  'ml-irv': { name: 'Indian Revised Version (malayalam)', abbreviation: 'IRV', language: 'Malayalam' },
+  'ml-irv': {
+    name: 'Indian Revised Version (malayalam)',
+    abbreviation: 'IRV',
+    language: 'Malayalam',
+  },
   'so-bible': { name: 'Bible en somali', abbreviation: 'SO', language: 'Somali' },
   'sw-ulb': { name: 'ULB (swahili)', abbreviation: 'ULB', language: 'Swahili' },
   'tl-ulb': { name: 'ULB (tagalog)', abbreviation: 'ULB', language: 'Tagalog' },
@@ -110,7 +162,11 @@ const INFO: Record<string, TranslationDisplayInfo> = {
   // ── Vague 2 (CC-BY-SA) — Asie du Sud + Afrique + kurde ─────
   'urd-irv': { name: 'Indian Revised Version (ourdou)', abbreviation: 'IRV', language: 'Ourdou' },
   'ta-irv': { name: 'Indian Revised Version (tamoul)', abbreviation: 'IRV', language: 'Tamoul' },
-  'te-irv': { name: 'Indian Revised Version (télougou)', abbreviation: 'IRV', language: 'Télougou' },
+  'te-irv': {
+    name: 'Indian Revised Version (télougou)',
+    abbreviation: 'IRV',
+    language: 'Télougou',
+  },
   'bn-irv': { name: 'Indian Revised Version (bengali)', abbreviation: 'IRV', language: 'Bengali' },
   'yo-ulb': { name: 'ULB (yoruba)', abbreviation: 'ULB', language: 'Yoruba' },
   'ig-ulb': { name: 'ULB (igbo)', abbreviation: 'ULB', language: 'Igbo' },
@@ -145,7 +201,7 @@ export const PREFERRED_TRANSLATION_ORDER: string[] = [
 
 export function sortTranslationsInLanguage(ids: string[]): string[] {
   const preferredIndex = new Map(PREFERRED_TRANSLATION_ORDER.map((id, i) => [id, i]));
-  return [...ids].sort((a, b) => {
+  return ids.toSorted((a, b) => {
     const pa = preferredIndex.get(a);
     const pb = preferredIndex.get(b);
     if (pa !== undefined && pb !== undefined) return pa - pb;
@@ -197,10 +253,7 @@ export function getTranslationDisplayInfo(id: string): TranslationDisplayInfo {
  * When no reader-language is known (fallback) the language segment is
  * omitted so an unknown id never renders "KJV — " with a dangling dash.
  */
-export function bibleTranslationDisplayName(
-  id: string,
-  includeLanguage = false,
-): string {
+export function bibleTranslationDisplayName(id: string, includeLanguage = false): string {
   const info = getTranslationDisplayInfo(id);
   // Abbreviation is the main label; full name is the subtitle. When they are
   // identical (no stable public abbreviation) there is no redundancy to hide.

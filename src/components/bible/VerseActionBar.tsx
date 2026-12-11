@@ -10,12 +10,7 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
@@ -60,10 +55,7 @@ import {
 import { useScrollFade } from '@/hooks/useScrollFade';
 import { usePrefersReducedMotion } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import {
-  DEFAULT_BIBLE_TRANSLATIONS,
-  DEFAULT_TRANSLATION_ID,
-} from '@/domains/bible/registry';
+import { DEFAULT_BIBLE_TRANSLATIONS, DEFAULT_TRANSLATION_ID } from '@/domains/bible/registry';
 import { formatSelectionReference } from '@/lib/verse-selection';
 
 export interface VerseActionBarProps {
@@ -120,17 +112,12 @@ export function resolveVerseImageAttribution(
     versionCode,
     versionName: manifest.name,
     requiresLicenseNotice,
-    licenseNotice: requiresLicenseNotice
-      ? `${manifest.name} — ${licenseFallbackText}`
-      : null,
+    licenseNotice: requiresLicenseNotice ? `${manifest.name} — ${licenseFallbackText}` : null,
   };
 }
 
 function normalizeWheelDelta(event: globalThis.WheelEvent): number {
-  const dominant =
-    Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      ? event.deltaX
-      : event.deltaY;
+  const dominant = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
   if (event.deltaMode === 1) return dominant * 16;
   if (event.deltaMode === 2) return dominant * 120;
   return dominant;
@@ -161,9 +148,7 @@ function execCommandCopyFallback(text: string): boolean {
     area.style.pointerEvents = 'none';
     document.body.appendChild(area);
     area.select();
-    const ok =
-      typeof document.execCommand === 'function' &&
-      document.execCommand('copy');
+    const ok = typeof document.execCommand === 'function' && document.execCommand('copy');
     document.body.removeChild(area);
     return Boolean(ok);
   } catch {
@@ -204,10 +189,7 @@ export default function VerseActionBar({
   const lang = i18next.language?.split('-')[0] ?? 'fr';
   const bookName = book?.name?.[lang] ?? book?.name?.fr ?? bookId;
 
-  const sortedVerses = useMemo(
-    () => [...verses].sort((a, b) => a - b),
-    [verses],
-  );
+  const sortedVerses = useMemo(() => verses.toSorted((a, b) => a - b), [verses]);
   const verse = sortedVerses[0];
   const isMulti = sortedVerses.length > 1;
   const reference = formatSelectionReference(bookName, chapter, sortedVerses);
@@ -220,9 +202,7 @@ export default function VerseActionBar({
   const versionCode = translation.toUpperCase();
 
   const marks = useHighlightStore((s: HighlightState) => s.marks);
-  const preferredColor = useHighlightStore(
-    (s: HighlightState) => s.preferredColor,
-  );
+  const preferredColor = useHighlightStore((s: HighlightState) => s.preferredColor);
   const markVerses = useHighlightStore((s: HighlightState) => s.mark);
   const clearMarks = useHighlightStore((s: HighlightState) => s.clear);
 
@@ -254,9 +234,7 @@ export default function VerseActionBar({
   const [tagged, setTagged] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
   const [imageFormat] = useState<VerseImageFormatId>('square');
-  const [imageBg, setImageBg] = useState<VerseImageBackground>(
-    SOBER_VERSE_BACKGROUND,
-  );
+  const [imageBg, setImageBg] = useState<VerseImageBackground>(SOBER_VERSE_BACKGROUND);
   const [unsplashOpen, setUnsplashOpen] = useState(false);
   const [unsplashQuery, setUnsplashQuery] = useState('');
   const [imageUploadError, setImageUploadError] = useState('');
@@ -312,9 +290,7 @@ export default function VerseActionBar({
     setSwatchRovingId(targetColor);
     const sw = swatchesRef.current;
     if (!sw) return;
-    const appliedEl = sw.querySelector<HTMLElement>(
-      `.hl-swatch[data-hl="${targetColor}"]`,
-    );
+    const appliedEl = sw.querySelector<HTMLElement>(`.hl-swatch[data-hl="${targetColor}"]`);
     appliedEl?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
   }, [paletteOpen, commonColor, preferredColor]);
 
@@ -332,9 +308,7 @@ export default function VerseActionBar({
 
       const scroller = inSwatches ? swatchesRef.current : railRef.current;
       const canScrollOrUnmeasured =
-        !scroller ||
-        scroller.scrollWidth === 0 ||
-        scroller.scrollWidth > scroller.clientWidth;
+        !scroller || scroller.scrollWidth === 0 || scroller.scrollWidth > scroller.clientWidth;
 
       if (!canScrollOrUnmeasured && !inSwatches && !inBar) return;
 
@@ -438,9 +412,7 @@ export default function VerseActionBar({
     );
     if (buttons.length === 0) return;
 
-    const currentIdx = buttons.indexOf(
-      document.activeElement as HTMLButtonElement,
-    );
+    const currentIdx = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (currentIdx < 0) return;
 
     event.preventDefault();
@@ -450,8 +422,7 @@ export default function VerseActionBar({
     } else if (event.key === 'End') {
       nextIdx = buttons.length - 1;
     } else {
-      const isRtl =
-        typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+      const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
       const step = (event.key === 'ArrowRight' ? 1 : -1) * (isRtl ? -1 : 1);
       nextIdx = (currentIdx + step + buttons.length) % buttons.length;
     }
@@ -466,15 +437,12 @@ export default function VerseActionBar({
   const handleSwatchesKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     const buttons = Array.from(
-      event.currentTarget.querySelectorAll<HTMLButtonElement>(
-        'button:not(:disabled)',
-      ),
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'),
     );
     const idx = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (idx < 0) return;
     event.preventDefault();
-    const isRtl =
-      typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+    const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
     const step = (event.key === 'ArrowRight' ? 1 : -1) * (isRtl ? -1 : 1);
     const next = buttons[(idx + step + buttons.length) % buttons.length];
     const hl = next?.getAttribute('data-hl') as HighlightColorId | null;
@@ -521,17 +489,12 @@ export default function VerseActionBar({
       showToast(t('bible.verseCopiedToast', 'Verset copié avec sa référence'));
       setTimeout(() => setCopied(false), 1500);
     } else {
-      showToast(
-        t('bible.verseCopyFailedToast', 'Impossible de copier automatiquement'),
-      );
+      showToast(t('bible.verseCopyFailedToast', 'Impossible de copier automatiquement'));
     }
   };
 
   const shareVerse = async () => {
-    if (
-      typeof navigator !== 'undefined' &&
-      typeof navigator.share === 'function'
-    ) {
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
           title: reference,
@@ -550,9 +513,7 @@ export default function VerseActionBar({
     if (ok) {
       showToast(t('bible.verseLinkCopiedToast', 'Lien du verset copié'));
     } else {
-      showToast(
-        t('bible.verseCopyFailedToast', 'Impossible de copier automatiquement'),
-      );
+      showToast(t('bible.verseCopyFailedToast', 'Impossible de copier automatiquement'));
     }
   };
 
@@ -566,15 +527,11 @@ export default function VerseActionBar({
   );
 
   const activePreviewUrl = useMemo(
-    () =>
-      imageLoadFailed ? null : resolveBackgroundPreviewUrl(imageBg, imageFormat),
+    () => (imageLoadFailed ? null : resolveBackgroundPreviewUrl(imageBg, imageFormat)),
     [imageBg, imageFormat, imageLoadFailed],
   );
 
-  const filteredUnsplash = useMemo(
-    () => filterUnsplashBackgrounds(unsplashQuery),
-    [unsplashQuery],
-  );
+  const filteredUnsplash = useMemo(() => filterUnsplashBackgrounds(unsplashQuery), [unsplashQuery]);
 
   const directUnsplashCandidate = useMemo(
     () => parseDirectUnsplashUrl(unsplashQuery),
@@ -594,10 +551,7 @@ export default function VerseActionBar({
       setUnsplashOpen(false);
     } catch {
       setImageUploadError(
-        t(
-          'bible.verseImageFileError',
-          'Choisissez une image JPEG, PNG ou WebP de moins de 10 Mo.',
-        ),
+        t('bible.verseImageFileError', 'Choisissez une image JPEG, PNG ou WebP de moins de 10 Mo.'),
       );
     }
   };
@@ -634,18 +588,12 @@ export default function VerseActionBar({
         rootStyles.getPropertyValue('--bd').trim() ||
         rootStyles.getPropertyValue('--color-border').trim() ||
         themeMuted;
-      const photoInk =
-        rootStyles.getPropertyValue('--verse-photo-ink').trim() || themeInk;
-      const photoMuted =
-        rootStyles.getPropertyValue('--verse-photo-muted').trim() || themeMuted;
-      const scrimTop =
-        rootStyles.getPropertyValue('--verse-photo-scrim-top').trim() || bgEnd;
-      const scrimBottom =
-        rootStyles.getPropertyValue('--verse-photo-scrim-bottom').trim() || bgEnd;
+      const photoInk = rootStyles.getPropertyValue('--verse-photo-ink').trim() || themeInk;
+      const photoMuted = rootStyles.getPropertyValue('--verse-photo-muted').trim() || themeMuted;
+      const scrimTop = rootStyles.getPropertyValue('--verse-photo-scrim-top').trim() || bgEnd;
+      const scrimBottom = rootStyles.getPropertyValue('--verse-photo-scrim-bottom').trim() || bgEnd;
 
-      const loadedImg = activePreviewUrl
-        ? await loadCanvasImage(activePreviewUrl)
-        : null;
+      const loadedImg = activePreviewUrl ? await loadCanvasImage(activePreviewUrl) : null;
 
       const paintScene = (usePhoto: boolean): HTMLCanvasElement | null => {
         const canvas = document.createElement('canvas');
@@ -715,26 +663,17 @@ export default function VerseActionBar({
         const visibleLines = lines.slice(0, 12);
         ctx.fillStyle = ink;
         ctx.font = `italic ${fontSize}px Lora, Georgia, serif`;
-        const startY = Math.max(
-          240,
-          fmt.height / 2 - ((visibleLines.length - 1) * lineHeight) / 2,
-        );
+        const startY = Math.max(240, fmt.height / 2 - ((visibleLines.length - 1) * lineHeight) / 2);
         visibleLines.forEach((line, i) => {
           ctx.fillText(line, marginX, startY + i * lineHeight);
         });
 
         const hasCredit = Boolean(hasPhoto && imageBg.credit);
-        const refY =
-          fmt.height -
-          (attribution.licenseNotice || hasCredit ? 156 : 126);
+        const refY = fmt.height - (attribution.licenseNotice || hasCredit ? 156 : 126);
 
         ctx.fillStyle = ink;
         ctx.font = '600 28px Inter, system-ui, sans-serif';
-        ctx.fillText(
-          `${reference} · ${attribution.versionCode}`,
-          marginX,
-          refY,
-        );
+        ctx.fillText(`${reference} · ${attribution.versionCode}`, marginX, refY);
 
         const subFooter = attribution.licenseNotice || (hasCredit ? imageBg.credit : null);
         if (subFooter) {
@@ -834,12 +773,7 @@ export default function VerseActionBar({
 
     try {
       const svc = getMemorizationService();
-      const existing = await svc.getMemorizedRecord(
-        bookId,
-        chapter,
-        verse,
-        translation,
-      );
+      const existing = await svc.getMemorizedRecord(bookId, chapter, verse, translation);
       if (existing) {
         await svc.toggleFavorite(existing.id, next);
       } else {
@@ -890,9 +824,7 @@ export default function VerseActionBar({
             },
             (liveCurrent) =>
               Promise.resolve({
-                nextRecord: liveCurrent
-                  ? { ...liveCurrent, favorite: next }
-                  : initialRecord,
+                nextRecord: liveCurrent ? { ...liveCurrent, favorite: next } : initialRecord,
                 result: null,
               }),
           );
@@ -912,9 +844,7 @@ export default function VerseActionBar({
     } catch (e) {
       setIsFavorite(!next);
       setFavBounce(false);
-      showToast(
-        t('bible.verseFavoriteErrorToast', 'Impossible de mettre à jour le favori'),
-      );
+      showToast(t('bible.verseFavoriteErrorToast', 'Impossible de mettre à jour le favori'));
       console.error('[VerseActionBar] favorite toggle failed:', e);
     } finally {
       setFavLoading(false);
@@ -930,9 +860,7 @@ export default function VerseActionBar({
 
   const handleMemorizeClick = () => {
     setMemorizeAdded(true);
-    showToast(
-      t('bible.verseMemorizeAddedToast', 'Ajouté aux versets à mémoriser'),
-    );
+    showToast(t('bible.verseMemorizeAddedToast', 'Ajouté aux versets à mémoriser'));
     if (onMemorize) {
       onMemorize();
       return;
@@ -1021,9 +949,7 @@ export default function VerseActionBar({
       label: compareLabel,
       icon: ArrowLeftRight,
       onClick: () =>
-        navigate(
-          `/comparison/translation?bookId=${bookId}&chapter=${chapter}&verse=${verse}`,
-        ),
+        navigate(`/comparison/translation?bookId=${bookId}&chapter=${chapter}&verse=${verse}`),
     },
     {
       id: 'favorite',
@@ -1088,18 +1014,12 @@ export default function VerseActionBar({
                 <Tooltip key={color} label={name} disabled={!paletteOpen}>
                   <button
                     type="button"
-                    tabIndex={
-                      paletteOpen ? (swatchRovingId === color ? 0 : -1) : -1
-                    }
+                    tabIndex={paletteOpen ? (swatchRovingId === color ? 0 : -1) : -1}
                     onFocus={() => setSwatchRovingId(color)}
                     onClick={() => applyColor(color)}
                     aria-label={swatchAria}
                     aria-pressed={applied}
-                    className={cn(
-                      'hl-swatch',
-                      `hl-${color}`,
-                      applied && 'is-applied',
-                    )}
+                    className={cn('hl-swatch', `hl-${color}`, applied && 'is-applied')}
                     data-hl={color}
                   />
                 </Tooltip>
@@ -1113,10 +1033,7 @@ export default function VerseActionBar({
           ref={toolbarRef}
           role="toolbar"
           aria-orientation="horizontal"
-          aria-label={t(
-            'bible.verseActionsToolbar',
-            'Actions sur le verset sélectionné',
-          )}
+          aria-label={t('bible.verseActionsToolbar', 'Actions sur le verset sélectionné')}
           onKeyDown={handleToolbarKeyDown}
           className="verse-bar"
         >
@@ -1127,9 +1044,7 @@ export default function VerseActionBar({
               aria-hidden="true"
             />
             <span className="verse-bar-reference-text">{reference}</span>
-            {countLabel && (
-              <span className="verse-bar-count">{countLabel}</span>
-            )}
+            {countLabel && <span className="verse-bar-count">{countLabel}</span>}
           </span>
 
           <button
@@ -1148,11 +1063,7 @@ export default function VerseActionBar({
 
           <span className="verse-bar-divider" aria-hidden="true" />
 
-          <div
-            ref={railRef}
-            className="verse-bar-rail vf-scroll-fade-x"
-            style={railFadeVars}
-          >
+          <div ref={railRef} className="verse-bar-rail vf-scroll-fade-x" style={railFadeVars}>
             {railActions.map((action) => (
               <Tooltip
                 key={action.id}
@@ -1181,11 +1092,7 @@ export default function VerseActionBar({
                 >
                   <span
                     className="verse-action-icon"
-                    data-hl={
-                      action.showSwatchDot
-                        ? (action.swatchColor ?? undefined)
-                        : undefined
-                    }
+                    data-hl={action.showSwatchDot ? (action.swatchColor ?? undefined) : undefined}
                     aria-hidden="true"
                   >
                     <DuoIcon icon={action.icon} size={20} />
@@ -1239,51 +1146,36 @@ export default function VerseActionBar({
         )}
 
       <Dialog open={tagOpen} onOpenChange={setTagOpen}>
-        <DialogContent
-          className="reader-tool-dialog"
-          onCloseAutoFocus={restoreTrigger}
-        >
+        <DialogContent className="reader-tool-dialog" onCloseAutoFocus={restoreTrigger}>
           <DialogTitle>{t('settings.verseBar.tag', 'Taguer')}</DialogTitle>
           <DialogDescription>
             {reference}
-            {isMulti
-              ? ` · ${t('bible.firstSelectedVerse', 'Premier verset de la sélection')}`
-              : ''}
+            {isMulti ? ` · ${t('bible.firstSelectedVerse', 'Premier verset de la sélection')}` : ''}
           </DialogDescription>
           <div className="verse-bar-field">
             <p className="verse-bar-field-title">
-              {t(
-                'settings.verseBar.tagTo',
-                'Taguer ce verset avec le concept',
-              )}
+              {t('settings.verseBar.tagTo', 'Taguer ce verset avec le concept')}
             </p>
             <input
               autoFocus
               type="text"
-              aria-label={t(
-                'settings.verseBar.tagTo',
-                'Taguer ce verset avec le concept',
-              )}
+              aria-label={t('settings.verseBar.tagTo', 'Taguer ce verset avec le concept')}
               value={tagName}
               onChange={(e) => {
                 setTagName(e.target.value);
                 setTagged(false);
               }}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') void tagVerse();
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                void tagVerse();
               }}
-              placeholder={t(
-                'settings.verseBar.tagPlaceholder',
-                'ex. foi, pardon, Éternel…',
-              )}
+              placeholder={t('settings.verseBar.tagPlaceholder', 'ex. foi, pardon, Éternel…')}
               className="verse-bar-input"
             />
             <div className="verse-bar-field-actions">
-              <button
-                type="button"
-                className="verse-bar-ghost"
-                onClick={() => setTagOpen(false)}
-              >
+              <button type="button" className="verse-bar-ghost" onClick={() => setTagOpen(false)}>
                 {t('common.cancel', 'Annuler')}
               </button>
               <button
@@ -1302,18 +1194,11 @@ export default function VerseActionBar({
       </Dialog>
 
       <Dialog open={noteOpen} onOpenChange={setNoteOpen}>
-        <DialogContent
-          className="reader-tool-dialog"
-          onCloseAutoFocus={restoreTrigger}
-        >
-          <DialogTitle>
-            {t('bible.noteTitle', 'Note personnelle')}
-          </DialogTitle>
+        <DialogContent className="reader-tool-dialog" onCloseAutoFocus={restoreTrigger}>
+          <DialogTitle>{t('bible.noteTitle', 'Note personnelle')}</DialogTitle>
           <DialogDescription>
             {reference}
-            {isMulti
-              ? ` · ${t('bible.firstSelectedVerse', 'Premier verset de la sélection')}`
-              : ''}
+            {isMulti ? ` · ${t('bible.firstSelectedVerse', 'Premier verset de la sélection')}` : ''}
           </DialogDescription>
           <div className="verse-bar-field">
             <div className="verse-bar-field-head">
@@ -1322,8 +1207,7 @@ export default function VerseActionBar({
               </p>
               {noteSaved ? (
                 <span className="verse-bar-saved">
-                  <DuoIcon icon={Check} size={16} />{' '}
-                  {t('common.saved', 'Enregistré')}
+                  <DuoIcon icon={Check} size={16} /> {t('common.saved', 'Enregistré')}
                 </span>
               ) : null}
             </div>
@@ -1336,25 +1220,14 @@ export default function VerseActionBar({
               }}
               aria-label={t('bible.noteTitle', 'Note personnelle')}
               rows={5}
-              placeholder={t(
-                'bible.notePlaceholder',
-                'Écrivez une note sur ce verset...',
-              )}
+              placeholder={t('bible.notePlaceholder', 'Écrivez une note sur ce verset...')}
               className="verse-bar-textarea"
             />
             <div className="verse-bar-field-actions">
-              <button
-                type="button"
-                className="verse-bar-ghost"
-                onClick={() => setNoteOpen(false)}
-              >
+              <button type="button" className="verse-bar-ghost" onClick={() => setNoteOpen(false)}>
                 {t('common.cancel', 'Annuler')}
               </button>
-              <button
-                type="button"
-                onClick={() => void saveNote()}
-                className="verse-bar-primary"
-              >
+              <button type="button" onClick={() => void saveNote()} className="verse-bar-primary">
                 {t('common.save', 'Enregistrer')}
               </button>
             </div>
@@ -1370,9 +1243,7 @@ export default function VerseActionBar({
           <DialogTitle className="verse-image-dialog-title">
             {t('bible.verseImagePreview', 'Aperçu de l’image du verset')}
           </DialogTitle>
-          <DialogDescription className="sr-only">
-            {reference}
-          </DialogDescription>
+          <DialogDescription className="sr-only">{reference}</DialogDescription>
 
           <div
             className="verse-image-card"
@@ -1384,11 +1255,7 @@ export default function VerseActionBar({
                 <img
                   src={activePreviewUrl}
                   alt=""
-                  crossOrigin={
-                    activePreviewUrl.startsWith('data:')
-                      ? undefined
-                      : 'anonymous'
-                  }
+                  crossOrigin={activePreviewUrl.startsWith('data:') ? undefined : 'anonymous'}
                   className="verse-image-bg-photo"
                   onError={() => setImageLoadFailed(true)}
                 />
@@ -1399,17 +1266,13 @@ export default function VerseActionBar({
               <span className="verse-image-brand">
                 {t('common.appName', 'VersyFlow').toUpperCase()}
               </span>
-              <p className="verse-image-quote">
-                {`« ${verseText || reference} »`}
-              </p>
+              <p className="verse-image-quote">{`« ${verseText || reference} »`}</p>
               <div className="verse-image-footer">
                 <span className="verse-image-ref">
                   {reference} · {attribution.versionCode}
                 </span>
                 {attribution.licenseNotice ? (
-                  <span className="verse-image-license">
-                    {attribution.licenseNotice}
-                  </span>
+                  <span className="verse-image-license">{attribution.licenseNotice}</span>
                 ) : activePreviewUrl && imageBg.credit ? (
                   <span className="verse-image-credit">{imageBg.credit}</span>
                 ) : null}
@@ -1489,10 +1352,7 @@ export default function VerseActionBar({
                     'bible.verseUnsplashPlaceholder',
                     'Rechercher sur Unsplash (montagne, lumière, mer…) ou coller un lien Unsplash',
                   )}
-                  aria-label={t(
-                    'bible.verseUnsplashSearchAria',
-                    'Rechercher une photo Unsplash',
-                  )}
+                  aria-label={t('bible.verseUnsplashSearchAria', 'Rechercher une photo Unsplash')}
                 />
               </div>
 
@@ -1506,10 +1366,7 @@ export default function VerseActionBar({
                     setUnsplashOpen(false);
                   }}
                 >
-                  {t(
-                    'bible.verseUnsplashUseUrl',
-                    'Utiliser ce lien photo Unsplash',
-                  )}
+                  {t('bible.verseUnsplashUseUrl', 'Utiliser ce lien photo Unsplash')}
                 </button>
               )}
 
@@ -1530,11 +1387,7 @@ export default function VerseActionBar({
                           setImageBg(item);
                         }}
                       >
-                        <img
-                          src={item.thumbUrl ?? item.landscapeUrl}
-                          alt=""
-                          loading="lazy"
-                        />
+                        <img src={item.thumbUrl ?? item.landscapeUrl} alt="" loading="lazy" />
                         <span>{label}</span>
                       </button>
                     );
@@ -1542,21 +1395,14 @@ export default function VerseActionBar({
                 </div>
               ) : !directUnsplashCandidate ? (
                 <p className="verse-unsplash-empty">
-                  {t(
-                    'bible.verseUnsplashEmpty',
-                    'Aucune photo trouvée pour cette recherche.',
-                  )}
+                  {t('bible.verseUnsplashEmpty', 'Aucune photo trouvée pour cette recherche.')}
                 </p>
               ) : null}
             </div>
           )}
 
           <div className="verse-bar-field-actions">
-            <button
-              type="button"
-              className="verse-bar-ghost"
-              onClick={() => setImageOpen(false)}
-            >
+            <button type="button" className="verse-bar-ghost" onClick={() => setImageOpen(false)}>
               {t('common.close', 'Fermer')}
             </button>
             <button

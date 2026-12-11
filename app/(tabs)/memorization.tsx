@@ -23,16 +23,13 @@ export function resolveDailyCardVisual(
   if (PHOTO_THEMES.length > 0) {
     const preferred =
       themeMode === 'dark'
-        ? (PHOTO_THEMES.find(
-            (p) => p.id.includes('cervin') || p.id.includes('falaise'),
-          ) ?? PHOTO_THEMES[0])
+        ? (PHOTO_THEMES.find((p) => p.id.includes('cervin') || p.id.includes('falaise')) ??
+          PHOTO_THEMES[0])
         : PHOTO_THEMES[0];
     return themeLandscapeUrl(preferred.id);
   }
   // 3. Repli local garanti existant (sans URL 404 quand colorThemeId vaut 'lumina' / 'rose'…).
-  return themeLandscapeUrl(
-    themeMode === 'dark' ? 'lum-ciel-etoile' : 'arc-cathedrale-lumiere',
-  );
+  return themeLandscapeUrl(themeMode === 'dark' ? 'lum-ciel-etoile' : 'arc-cathedrale-lumiere');
 }
 
 export function formatStreakDaysLabel(count: number, lang: string): string {
@@ -62,9 +59,7 @@ export default function MemorizationHomeScreen() {
   const profileId = activeProfile?.id ?? 'default';
   const [records, setRecords] = useState<MemorizationRecord[]>([]);
   const [due, setDue] = useState<MemorizationRecord[]>([]);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(
-    'loading',
-  );
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -73,17 +68,12 @@ export default function MemorizationHomeScreen() {
     setRecords([]);
     setDue([]);
     const service = getMemorizationService(profileId);
-    Promise.all([
-      service.getAllMemorized(profileId),
-      service.getDueRecords(profileId),
-    ])
+    Promise.all([service.getAllMemorized(profileId), service.getDueRecords(profileId)])
       .then(([all, pending]) => {
         if (cancelled) return;
         setRecords(
-          [...all].sort(
-            (a, b) =>
-              (b.lastReviewedAt ?? b.createdAt) -
-              (a.lastReviewedAt ?? a.createdAt),
+          all.toSorted(
+            (a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt),
           ),
         );
         setDue(pending);
@@ -128,12 +118,7 @@ export default function MemorizationHomeScreen() {
         </header>
         {/* Playbook §07 : attente et erreur distinctes du vrai état vide. */}
         {status === 'loading' ? (
-          <div
-            role="status"
-            aria-live="polite"
-            aria-busy="true"
-            className="space-y-6"
-          >
+          <div role="status" aria-live="polite" aria-busy="true" className="space-y-6">
             <span className="sr-only">{t('common.loading')}</span>
             <Skeleton className="h-6 w-1/3" />
             <SkeletonLines lines={4} />
@@ -157,13 +142,8 @@ export default function MemorizationHomeScreen() {
           />
         ) : (
           <>
-            <section
-              aria-labelledby="home-passage"
-              className="border-y border-border py-10"
-            >
-              <p className="mb-4 text-sm text-text-secondary">
-                {t('editorial.returnToPassage')}
-              </p>
+            <section aria-labelledby="home-passage" className="border-y border-border py-10">
+              <p className="mb-4 text-sm text-text-secondary">{t('editorial.returnToPassage')}</p>
               <h2 id="home-passage" className="font-serif text-2xl">
                 {passage.bibleVerseReference ||
                   `${passage.bookId} ${passage.chapterNumber}:${passage.verseNumber}`}
@@ -173,25 +153,16 @@ export default function MemorizationHomeScreen() {
               </blockquote>
               <Button
                 className="min-h-12 whitespace-normal"
-                onClick={() =>
-                  due.length > 0
-                    ? navigate('/review/queue')
-                    : openPassage(passage)
-                }
+                onClick={() => (due.length > 0 ? navigate('/review/queue') : openPassage(passage))}
               >
-                {due.length > 0
-                  ? t('review.startReview')
-                  : t('homeDesign.practicePassage')}
+                {due.length > 0 ? t('review.startReview') : t('homeDesign.practicePassage')}
               </Button>
             </section>
             <nav
               aria-label={t('homeDesign.memoryTools')}
               className="flex flex-wrap gap-3 border-t border-border py-6"
             >
-              <Button
-                variant="outline"
-                onClick={() => navigate('/bible/explorer')}
-              >
+              <Button variant="outline" onClick={() => navigate('/bible/explorer')}>
                 {t('editorial.choosePassage')}
               </Button>
               <Button variant="ghost" onClick={() => navigate('/collections')}>
@@ -201,10 +172,7 @@ export default function MemorizationHomeScreen() {
                 {t('nav.review')}
               </Button>
             </nav>
-            <section
-              aria-labelledby="home-recent"
-              className="border-t border-border pt-8"
-            >
+            <section aria-labelledby="home-recent" className="border-t border-border pt-8">
               <h2 id="home-recent" className="mb-4 font-serif text-xl">
                 {t('home.recentVerses', 'Récemment mémorisés')}
               </h2>
