@@ -43,7 +43,3 @@ src/infrastructure/wasm/
 
 # Relique invalides (JSON non syntaxique, nom = chemin Windows ecrase)
 *review-findings.json
-
-# Scripts morts mais casses depuis avant (node --check echoue) — a fixer ou supprimer
-scripts/bible/repair-cleaners.mjs
-scripts/bible/usfm2json.mjs
