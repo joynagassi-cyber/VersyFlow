@@ -21,7 +21,12 @@
  *   markers (e.g. italics inside a footnote) resolve correctly.
  */
 
-import type { BibleBookDoc, BibleChapterDoc, BibleDocument, BibleVerseDoc } from '@/domains/bible/document';
+import type {
+  BibleBookDoc,
+  BibleChapterDoc,
+  BibleDocument,
+  BibleVerseDoc,
+} from '@/domains/bible/document';
 
 const V_TAG = /^\\v\s+(\d+)/;
 /** USFM verse-range tag: `\v 24-25 …` covers TWO verses (24 and 25). */
@@ -149,8 +154,7 @@ export class USFMAdapter {
       // GEN ch. 25 omits \v 8, swe drops ~400 verses total). Bridging
       // the gap keeps the document canonical and numbering consecutive.
       const renumber = (n: number): number =>
-        chapter.verses.length > 0 &&
-        n - chapter.verses[chapter.verses.length - 1].number > 1
+        chapter.verses.length > 0 && n - chapter.verses[chapter.verses.length - 1].number > 1
           ? chapter.verses[chapter.verses.length - 1].number + 1
           : n;
 

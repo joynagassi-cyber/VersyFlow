@@ -37,12 +37,8 @@ describe('content scripts are independent of interface language', () => {
     },
   );
   it('keeps Latin editorial typefaces and avoids unnecessary font loads', () => {
-    expect(textScriptLocales('Au commencement était la Parole. 123')).toEqual(
-      [],
-    );
-    const { result } = renderHook(() =>
-      useScriptTextFonts('A Latin quotation.'),
-    );
+    expect(textScriptLocales('Au commencement était la Parole. 123')).toEqual([]);
+    const { result } = renderHook(() => useScriptTextFonts('A Latin quotation.'));
     expect(result.current).toEqual({});
     expect(preloadScriptFont).not.toHaveBeenCalled();
   });
@@ -52,28 +48,24 @@ describe('content scripts are independent of interface language', () => {
     expect(textScriptLocales('漢字', 'ja')).toEqual(['ja']);
   });
   it('loads multiple scripts and preserves the UI fallback for inline controls', async () => {
-    document.documentElement.style.setProperty(
-      '--locale-font',
-      'Original UI font',
-    );
-    const { result, rerender } = renderHook(
-      ({ text }) => useScriptTextFonts(text),
-      { initialProps: { text: 'مرحبا 日本語です' } },
-    );
+    document.documentElement.style.setProperty('--locale-font', 'Original UI font');
+    const { result, rerender } = renderHook(({ text }) => useScriptTextFonts(text), {
+      initialProps: { text: 'مرحبا 日本語です' },
+    });
     await waitFor(() => expect(preloadScriptFont).toHaveBeenCalledWith('ar'));
     expect(preloadScriptFont).toHaveBeenCalledWith('ja');
     expect(result.current).toEqual({
       '--locale-font':
         '"Test Script ja", "Test Script ar", var(--ui-script-font, "VersyFlow Script Fallback")',
     });
-    expect(
-      document.documentElement.style.getPropertyValue('--locale-font'),
-    ).toBe('Original UI font');
+    expect(document.documentElement.style.getPropertyValue('--locale-font')).toBe(
+      'Original UI font',
+    );
     rerender({ text: 'Latin text again.' });
     expect(result.current).toEqual({});
-    expect(
-      document.documentElement.style.getPropertyValue('--locale-font'),
-    ).toBe('Original UI font');
+    expect(document.documentElement.style.getPropertyValue('--locale-font')).toBe(
+      'Original UI font',
+    );
   });
   it('does not allow a slow previous load to overwrite the new text font', async () => {
     let finish: () => void = () => {};
@@ -83,16 +75,14 @@ describe('content scripts are independent of interface language', () => {
           finish = resolve;
         }),
     );
-    const { result, rerender } = renderHook(
-      ({ text }) => useScriptTextFonts(text),
-      { initialProps: { text: 'مرحبا' } },
-    );
+    const { result, rerender } = renderHook(({ text }) => useScriptTextFonts(text), {
+      initialProps: { text: 'مرحبا' },
+    });
     rerender({ text: '日本語です' });
     finish();
     await waitFor(() =>
       expect(result.current).toEqual({
-        '--locale-font':
-          '"Test Script ja", var(--ui-script-font, "VersyFlow Script Fallback")',
+        '--locale-font': '"Test Script ja", var(--ui-script-font, "VersyFlow Script Fallback")',
       }),
     );
   });

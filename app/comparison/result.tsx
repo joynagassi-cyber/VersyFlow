@@ -3,10 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  ArrowRight01Icon as ArrowRight,
-  CheckIcon as Check,
-} from '@/components/ui/solar-icons';
+import { ArrowRight01Icon as ArrowRight, CheckIcon as Check } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { useComparisonCapability } from '@/capabilities/comparison/store';
@@ -71,14 +68,16 @@ export default function ComparisonResultScreen({ record, userAnswer }: Props) {
         {/* Substitutions */}
         {lastVerification.substitutedWords.length > 0 && (
           <div className="g2 p-4">
-            <h2 className="card-title mb-2">
-              {t('comparison.substitutions', 'Substitutions')}
-            </h2>
+            <h2 className="card-title mb-2">{t('comparison.substitutions', 'Substitutions')}</h2>
             <div className="space-y-2">
               {lastVerification.substitutedWords.map((sub, i) => (
                 <p key={i} className="text-sm">
                   <span className="text-text-primary">{sub.expected}</span>
-                  <DuoIcon icon={ArrowRight} size={16} className="directional mx-1 inline text-text-muted" />
+                  <DuoIcon
+                    icon={ArrowRight}
+                    size={16}
+                    className="directional mx-1 inline text-text-muted"
+                  />
                   <span className="text-error">{sub.got}</span>
                 </p>
               ))}
@@ -89,15 +88,10 @@ export default function ComparisonResultScreen({ record, userAnswer }: Props) {
         {/* Missing */}
         {lastVerification.missingWords.length > 0 && (
           <div className="g2 p-4">
-            <h2 className="card-title mb-2">
-              {t('comparison.missingWords', 'Mots manquants')}
-            </h2>
+            <h2 className="card-title mb-2">{t('comparison.missingWords', 'Mots manquants')}</h2>
             <div className="flex flex-wrap gap-2">
               {lastVerification.missingWords.map((word, i) => (
-                <span
-                  key={i}
-                  className="rounded-lg bg-error/10 px-2 py-1 text-sm text-error"
-                >
+                <span key={i} className="rounded-lg bg-error/10 px-2 py-1 text-sm text-error">
                   {word}
                 </span>
               ))}
@@ -131,11 +125,7 @@ export default function ComparisonResultScreen({ record, userAnswer }: Props) {
             <DuoIcon icon={Check} size={20} />
             {t('comparison.finish', 'Terminer')}
           </Button>
-          <Button
-            variant="secondary"
-            className="w-full"
-            onClick={() => navigate('/review/queue')}
-          >
+          <Button variant="secondary" className="w-full" onClick={() => navigate('/review/queue')}>
             {t('comparison.reviewQueue', 'Voir la file de revision')}
           </Button>
         </div>

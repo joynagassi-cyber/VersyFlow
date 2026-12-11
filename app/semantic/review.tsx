@@ -85,10 +85,16 @@ export default function SemanticReviewScreen() {
 
   if (!conceptId || notFound) {
     return (
-      <FullScreenPage title={t('tree.reviseBranch', 'Réviser une branche')} backPath="/semantic/tags">
+      <FullScreenPage
+        title={t('tree.reviseBranch', 'Réviser une branche')}
+        backPath="/semantic/tags"
+      >
         <EmptyState
           title={t('tree.conceptNotFound', 'Concept introuvable')}
-          description={t('tree.pickTagDesc', 'Un arbre se lit à partir d’un tag : ouvrez « Mes tags ».')}
+          description={t(
+            'tree.pickTagDesc',
+            'Un arbre se lit à partir d’un tag : ouvrez « Mes tags ».',
+          )}
           actionLabel={t('tree.myTags', 'Mes tags')}
           onAction={() => navigate('/semantic/tags')}
         />
@@ -98,7 +104,10 @@ export default function SemanticReviewScreen() {
 
   if (loading || !data) {
     return (
-      <FullScreenPage title={t('tree.reviseBranch', 'Réviser une branche')} backPath="/semantic/tree">
+      <FullScreenPage
+        title={t('tree.reviseBranch', 'Réviser une branche')}
+        backPath="/semantic/tree"
+      >
         <SemanticReviewSkeleton label={t('common.loading', 'Chargement…')} />
       </FullScreenPage>
     );

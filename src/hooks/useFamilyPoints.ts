@@ -18,11 +18,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useFamilyRoomStore } from '@/store/family-room-store';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import {
-  levelFor,
-  pointsForChallenge,
-  pointsForRecords,
-} from '@/services/family-scoring';
+import { levelFor, pointsForChallenge, pointsForRecords } from '@/services/family-scoring';
 import type { LevelInfo } from '@/services/family-scoring';
 
 export interface FamilyPointsSummary {
@@ -52,10 +48,7 @@ const EMPTY: FamilyPointsSummary = {
   challengePoints: [],
 };
 
-export function useFamilyPoints(
-  familyId: string | null,
-  me: string,
-): FamilyPointsSummary {
+export function useFamilyPoints(familyId: string | null, me: string): FamilyPointsSummary {
   const { activeProfile, isAuthenticated } = useActiveProfile();
   const profileId = activeProfile?.id ?? null;
   const challenges = useFamilyRoomStore((s) => s.challenges);
@@ -115,18 +108,13 @@ export function useFamilyPoints(
       verseStats.profileId === profileId
         ? verseStats
         : { available: false, points: 0, count: 0, mastered: 0 };
-    const mine = challenges.filter(
-      (c) => c.familyId === familyId && c.participants.includes(me),
-    );
+    const mine = challenges.filter((c) => c.familyId === familyId && c.participants.includes(me));
     const challengePoints = mine.map((c) => ({
       id: c.id,
       title: c.title,
       points: pointsForChallenge(c, me),
     }));
-    const fromChallenges = challengePoints.reduce(
-      (sum, c) => sum + c.points,
-      0,
-    );
+    const fromChallenges = challengePoints.reduce((sum, c) => sum + c.points, 0);
 
     if (!currentStats.available && challengePoints.length === 0) return EMPTY;
 

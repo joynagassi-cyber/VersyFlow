@@ -7,9 +7,7 @@
  * so the domain exposes one stable entry point.
  */
 
-export {
-  redact,
-} from './entities';
+export { redact } from './entities';
 export type {
   TelemetryEvent,
   ExerciseStrategy,
@@ -30,7 +28,4 @@ export type {
   TelemetrySummary,
 } from './entities';
 
-export type {
-  ITelemetry,
-  TelemetryEventType,
-} from './it-telemetry';
+export type { ITelemetry, TelemetryEventType } from './it-telemetry';

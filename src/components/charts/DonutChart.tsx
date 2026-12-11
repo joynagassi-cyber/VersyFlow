@@ -36,7 +36,13 @@ export function DonutChart({
 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="presentation" aria-hidden="true">
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        role="presentation"
+        aria-hidden="true"
+      >
         <circle
           cx={size / 2}
           cy={size / 2}

@@ -27,7 +27,7 @@ export class LearnerProfileDomainService {
       displayName,
       avatar,
       slogan,
-      status: 'active' as ProfileStatus,
+      status: 'active',
     };
 
     const created = await this.repository.create(profile);
@@ -55,7 +55,11 @@ export class LearnerProfileDomainService {
     return this.repository.findByAccountId(accountId);
   }
 
-  async update(id: string, updates: Partial<LearnerProfile>, accountId?: string): Promise<LearnerProfile | null> {
+  async update(
+    id: string,
+    updates: Partial<LearnerProfile>,
+    accountId?: string,
+  ): Promise<LearnerProfile | null> {
     const existing = await this.findById(id, accountId);
     if (!existing) return null;
 

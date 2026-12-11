@@ -366,411 +366,275 @@
   "sourceKeysAbsentFromEnglish": [
     {
       "key": "welcomeStory.axisMemory",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.axisToday",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.axisMonth",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.corinthians",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.chapterShort",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.verse3",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.verse4",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.verse5",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.verse6",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.reference52",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.memorize",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.highlight",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.copy",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.note",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.tag",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.writeTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.reference",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.newBadge",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.modeReveal",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.modeMask",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.modeCards",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.modeInitials",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.modeWrite",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.revealTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.revealSub",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.revealBlock",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.maskTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.maskSub",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.check",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.cardsTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.cardsSub",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.gradeGood",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.initialsTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.initialsSub",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.revealText",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.writeSub",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.result",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.workspace",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.newSession",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railHome",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railMemorization",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railBible",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railStats",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railPractice",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railRevisions",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railFamily",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railLibrary",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railSemantic",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railCollections",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.railSearch",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.localMode",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.onDevice",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.comfort",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.comfortBody",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.textSize",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.lineHeight",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demo.verseNumbers",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.curveTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.curveSub",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.forget",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.whyTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demoTitle",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.demoSub",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.why1",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.why2",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.why3",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.finale",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     },
     {
       "key": "welcomeStory.replay",
-      "files": [
-        "src/components/onboarding/WelcomeStory.tsx"
-      ]
+      "files": ["src/components/onboarding/WelcomeStory.tsx"]
     }
   ]
 }

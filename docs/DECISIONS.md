@@ -49,11 +49,11 @@ corpus en mémoire pour afficher un psaume.
 **Décision.** Le dataset est projeté en trois niveaux
 (`scripts/bible/split-lsg.mjs`, idempotent, vérifié en CI) :
 
-| Niveau | Fichier | Taille | Chargé quand |
-|---|---|---|---|
-| Structure | `public/data/bible/lsg/index.json` | ~37 Ko | toujours |
-| Chapitre | `public/data/bible/lsg/<book>/<n>.json` | ~4 Ko | quand il devient visible |
-| Corpus | `data/bible/lsg.json` (source) | 6,9 Mo | recherche plein texte, statistiques, export |
+| Niveau    | Fichier                                 | Taille | Chargé quand                                |
+| --------- | --------------------------------------- | ------ | ------------------------------------------- |
+| Structure | `public/data/bible/lsg/index.json`      | ~37 Ko | toujours                                    |
+| Chapitre  | `public/data/bible/lsg/<book>/<n>.json` | ~4 Ko  | quand il devient visible                    |
+| Corpus    | `data/bible/lsg.json` (source)          | 6,9 Mo | recherche plein texte, statistiques, export |
 
 Un fichier par **chapitre** et non par livre : le lecteur affiche un chapitre à
 la fois, et le webview mobile ne doit parser que ce qu'il montre. La projection
@@ -337,4 +337,3 @@ ASCII** sous `public/themes/` — une URL accentuée est valide mais fragile
 **Conséquence.** `public/themes/` compte 396 fichiers WebP (132 paysages,
 132 portraits, 132 vignettes) ; `theme-provenance`, `check-theme-assets` et la
 suite de tests passent sans avertissement d'orphelin.
-

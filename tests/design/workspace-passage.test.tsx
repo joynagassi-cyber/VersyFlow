@@ -54,8 +54,7 @@ vi.mock('@/services/memorization-session-service', () => ({
     };
   },
   compareWrittenRecall: vi.fn(),
-  resolveBookIdFromText: (name: string) =>
-    name === 'Genèse' ? 'gen' : undefined,
+  resolveBookIdFromText: (name: string) => (name === 'Genèse' ? 'gen' : undefined),
 }));
 import {
   WORKSPACE_LOAD_TIMEOUT_MS,
@@ -68,9 +67,8 @@ afterEach(() => {
 });
 beforeEach(() => {
   vi.clearAllMocks();
-  getVerse.mockImplementation(
-    (_t: string, _b: string, _c: number, number: number) =>
-      Promise.resolve({ text: `Text ${number}` }),
+  getVerse.mockImplementation((_t: string, _b: string, _c: number, number: number) =>
+    Promise.resolve({ text: `Text ${number}` }),
   );
   getRecord.mockResolvedValue(null);
   save.mockResolvedValue(undefined);
@@ -87,9 +85,7 @@ describe('atelier multi-versets — source et notation du bon verset', () => {
   it('conserve la sélection exacte, puis note le verset actif et non le premier', async () => {
     const { result } = renderHook(() => useMemorizationWorkspace(coords));
     await waitFor(() => expect(result.current.status).toBe('ready'));
-    expect(result.current.verses.map((verse) => verse.number)).toEqual([
-      15, 17,
-    ]);
+    expect(result.current.verses.map((verse) => verse.number)).toEqual([15, 17]);
     expect(result.current.passageReference).toBe('Genèse 3:15.17');
     act(() => result.current.selectVerse(1));
     expect(result.current.verseText).toBe('Text 17');
@@ -97,24 +93,18 @@ describe('atelier multi-versets — source et notation du bon verset', () => {
       await result.current.rate(3);
     });
     expect(compute).toHaveBeenCalledWith(17);
-    expect(save).toHaveBeenCalledWith(
-      expect.objectContaining({ verseNumber: 17 }),
-      'p',
-    );
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ verseNumber: 17 }), 'p');
   });
   it('ne présente pas une sélection partielle comme prête si un verset manque', async () => {
-    getVerse.mockImplementation(
-      (_t: string, _b: string, _c: number, n: number) =>
-        Promise.resolve(n === 17 ? null : { text: 'Text 15' }),
+    getVerse.mockImplementation((_t: string, _b: string, _c: number, n: number) =>
+      Promise.resolve(n === 17 ? null : { text: 'Text 15' }),
     );
     const { result } = renderHook(() => useMemorizationWorkspace(coords));
     await waitFor(() => expect(result.current.status).toBe('error'));
     expect(result.current.verses).toHaveLength(0);
   });
   it('propage l’échec de sauvegarde et reprend sans calculer FSRS deux fois', async () => {
-    save
-      .mockRejectedValueOnce(new Error('quota'))
-      .mockResolvedValueOnce(undefined);
+    save.mockRejectedValueOnce(new Error('quota')).mockResolvedValueOnce(undefined);
     const { result } = renderHook(() => useMemorizationWorkspace(coords));
     await waitFor(() => expect(result.current.status).toBe('ready'));
     await act(async () => {
@@ -154,9 +144,7 @@ describe('atelier multi-versets — source et notation du bon verset', () => {
     expect(result.current.reviewLogCount).toBe(1);
   });
   it('recalcule sur la fiche fraîche après un échec suivi d’une écriture concurrente sans écraser favori ni tags', async () => {
-    save
-      .mockRejectedValueOnce(new Error('quota'))
-      .mockResolvedValueOnce(undefined);
+    save.mockRejectedValueOnce(new Error('quota')).mockResolvedValueOnce(undefined);
     const { result } = renderHook(() => useMemorizationWorkspace(coords));
     await waitFor(() => expect(result.current.status).toBe('ready'));
 
@@ -301,12 +289,8 @@ describe('atelier multi-versets — source et notation du bon verset', () => {
     expect(getVerse).toHaveBeenCalledTimes(1);
   });
   it('résout les anciennes références à plusieurs versets', () => {
-    expect(parseWorkspaceReference('Genèse 3:15-17')?.verseNumbers).toEqual([
-      15, 16, 17,
-    ]);
-    expect(parseWorkspaceReference('Genèse 3:15.17')?.verseNumbers).toEqual([
-      15, 17,
-    ]);
+    expect(parseWorkspaceReference('Genèse 3:15-17')?.verseNumbers).toEqual([15, 16, 17]);
+    expect(parseWorkspaceReference('Genèse 3:15.17')?.verseNumbers).toEqual([15, 17]);
     expect(parseWorkspaceReference('Genèse 3:17-15')).toBeNull();
   });
 });

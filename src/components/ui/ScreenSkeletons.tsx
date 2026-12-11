@@ -61,10 +61,7 @@ export function SkeletonPage({
       aria-busy="true"
     >
       {label ? <span className="sr-only">{label}</span> : null}
-      <div
-        aria-hidden="true"
-        className={cn('flex flex-col', gap, innerClassName)}
-      >
+      <div aria-hidden="true" className={cn('flex flex-col', gap, innerClassName)}>
         {children}
       </div>
     </motion.div>
@@ -91,13 +88,7 @@ function SectionLabel({ className }: { className?: string }) {
  * fiche concept, la fiche communauté, les versets liés, l'index sémantique.
  * Aucun avatar : ces listes n'en portent pas.
  */
-function EntityRow({
-  pad = 'p-4',
-  caption = true,
-}: {
-  pad?: 'p-3' | 'p-4';
-  caption?: boolean;
-}) {
+function EntityRow({ pad = 'p-4', caption = true }: { pad?: 'p-3' | 'p-4'; caption?: boolean }) {
   return (
     <div className={cn('g2 flex items-center justify-between gap-3', pad)}>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -170,13 +161,7 @@ function StatTiles({ count = 3 }: { count?: number }) {
 }
 
 /** Rangée de pastilles (filtres, tags, mots). */
-function Chips({
-  count = 3,
-  className,
-}: {
-  count?: number;
-  className?: string;
-}) {
+function Chips({ count = 3, className }: { count?: number; className?: string }) {
   return (
     <div className={cn('flex flex-wrap gap-2', className)}>
       {Array.from({ length: count }, (_, index) => (
@@ -207,9 +192,7 @@ export function SemanticIndexSkeleton({ label }: { label: string }) {
     <SkeletonPage label={label} gap="gap-6">
       {[3, 3, 2].map((rows, section) => (
         <section key={section} className="flex flex-col gap-3">
-          <HeadingLg
-            title={section === 0 ? 'w-32' : section === 1 ? 'w-24' : 'w-28'}
-          />
+          <HeadingLg title={section === 0 ? 'w-32' : section === 1 ? 'w-24' : 'w-28'} />
           <div className="flex flex-col gap-2">
             {Array.from({ length: rows }, (_, index) => (
               <EntityRow key={index} pad="p-4" />
@@ -318,10 +301,7 @@ export function SemanticNodeSkeleton({ label }: { label: string }) {
         <SectionLabel className="w-28" />
         <div className="flex flex-col gap-1">
           {Array.from({ length: 4 }, (_, index) => (
-            <div
-              key={index}
-              className="flex items-center gap-2 rounded-lg px-2 py-2"
-            >
+            <div key={index} className="flex items-center gap-2 rounded-lg px-2 py-2">
               <Skeleton className="h-3.5 w-3.5 shrink-0 rounded-sm" />
               <Line className={index % 2 === 0 ? 'w-1/3' : 'w-2/5'} />
               <Skeleton className="ms-auto h-2.5 w-14 shrink-0 rounded-full" />
@@ -653,11 +633,7 @@ function QueueRow() {
  */
 export function ReviewQueueSkeleton({ label }: { label: string }) {
   return (
-    <SkeletonPage
-      label={label}
-      className="min-h-full"
-      innerClassName="min-h-full justify-between"
-    >
+    <SkeletonPage label={label} className="min-h-full" innerClassName="min-h-full justify-between">
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Skeleton className="h-8 w-28 rounded-full" />
@@ -876,11 +852,7 @@ export function WorkspaceSkeleton({ label }: { label: string }) {
  */
 export function FlashcardSkeleton({ label }: { label: string }) {
   return (
-    <SkeletonPage
-      label={label}
-      className="min-h-full"
-      innerClassName="min-h-full"
-    >
+    <SkeletonPage label={label} className="min-h-full" innerClassName="min-h-full">
       <div className="px-1">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tint">
           <Skeleton className="h-full w-1/3 rounded-full" />
@@ -1071,10 +1043,7 @@ function RetentionBars() {
   return (
     <div className="flex h-40 items-end gap-1">
       {BAR_HEIGHTS.map((height, index) => (
-        <div
-          key={index}
-          className="flex min-w-0 flex-1 flex-col items-center gap-1"
-        >
+        <div key={index} className="flex min-w-0 flex-1 flex-col items-center gap-1">
           <Skeleton className={cn('w-full rounded-t-md', height)} />
           <Skeleton className="h-2 w-4 rounded-sm" />
         </div>

@@ -46,7 +46,9 @@ describe('commandes — un seul interrupteur dans l’app', () => {
     // La signature d'un faux interrupteur : une piste ronde et une pastille
     // positionnée en absolu. `ui/Switch` est le seul à en avoir le droit.
     const offenders = all
-      .filter(({ text }) => /rounded-full[^"'`]*\babsolute\b|\babsolute[^"'`]*rounded-full/.test(text))
+      .filter(({ text }) =>
+        /rounded-full[^"'`]*\babsolute\b|\babsolute[^"'`]*rounded-full/.test(text),
+      )
       .filter(({ text }) => /top-0\.5/.test(text) || /left-\[calc\(100%/.test(text))
       .map(({ path }) => path);
     expect(offenders).toEqual([]);
@@ -54,8 +56,12 @@ describe('commandes — un seul interrupteur dans l’app', () => {
 
   it('les interrupteurs existants ont une implémentation partagée et un nom accessible', () => {
     for (const { path, text } of all.filter(({ text }) => /<Switch\b/.test(text))) {
-      expect(text, `${path} doit importer le Switch partagé`).toContain("from '@/components/ui/Switch'");
-      expect(text, `${path} doit lui donner un nom accessible`).toMatch(/<Switch[\s\S]{0,400}?label=/);
+      expect(text, `${path} doit importer le Switch partagé`).toContain(
+        "from '@/components/ui/Switch'",
+      );
+      expect(text, `${path} doit lui donner un nom accessible`).toMatch(
+        /<Switch[\s\S]{0,400}?label=/,
+      );
     }
     // No decorative switches for features with no implementation.
     const backup = read('app/settings/backup.tsx');
@@ -100,7 +106,9 @@ describe('titres de carte — un seul rôle pour la même fonction', () => {
     // Les titres de carte passent par `h2`/`h3` : ils héritent alors la serif
     // du preset (règle 9 de `globals.css`) au lieu d'une graisse arbitraire.
     const offenders = screens()
-      .filter(({ text }) => /className="[^"]*\btext-base\b[^"]*\bfont-bold\b[^"]*\btext-text-primary\b/.test(text))
+      .filter(({ text }) =>
+        /className="[^"]*\btext-base\b[^"]*\bfont-bold\b[^"]*\btext-text-primary\b/.test(text),
+      )
       .map(({ path }) => path);
     expect(offenders).toEqual([]);
   });
@@ -151,11 +159,15 @@ describe('chiffres clés — une seule main', () => {
       'app/review/calendar.tsx',
       'app/comparison/result.tsx',
     ]) {
-      expect(read(path), `${path} doit styler ses chiffres avec .stat-value`).toContain('stat-value');
+      expect(read(path), `${path} doit styler ses chiffres avec .stat-value`).toContain(
+        'stat-value',
+      );
     }
     // `progress.tsx` porte son échelle dans la feuille (grille dédiée) : c'est
     // le même rendu `.stat-value`, écrit une fois pour les quatre tuiles.
-    expect(read('src/styles/globals.css')).toMatch(/\.progress-stat strong[\s\S]{0,160}?var\(--font-serif/);
+    expect(read('src/styles/globals.css')).toMatch(
+      /\.progress-stat strong[\s\S]{0,160}?var\(--font-serif/,
+    );
   });
 
   it('un chiffre clé est tabulaire (pas de largeur qui danse)', () => {

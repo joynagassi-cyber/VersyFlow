@@ -13,13 +13,7 @@
 export type WorkspaceMode = 'reveal' | 'mask' | 'cards' | 'reference' | 'write';
 
 /** Ordre stable de la boucle — sert aussi à la navigation clavier 1–5. */
-export const MODE_LOOP_ORDER: WorkspaceMode[] = [
-  'reveal',
-  'mask',
-  'cards',
-  'reference',
-  'write',
-];
+export const MODE_LOOP_ORDER: WorkspaceMode[] = ['reveal', 'mask', 'cards', 'reference', 'write'];
 
 /** Seuils de recommandation — valeur de score 0..1 comparée ci-dessus. */
 export const RECOMMENDATION_THRESHOLDS: Readonly<Record<WorkspaceMode, number | null>> = {

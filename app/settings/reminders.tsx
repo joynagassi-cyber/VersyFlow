@@ -23,10 +23,7 @@ import {
 } from '@/components/ui/solar-icons';
 import { Button } from '@/components/ui/button';
 import { useAppearanceStore } from '@/store/appearance-store';
-import {
-  loadAdaptiveReminderSettings,
-  notificationService,
-} from '@/services/notification-service';
+import { loadAdaptiveReminderSettings, notificationService } from '@/services/notification-service';
 import type {
   AccompanimentSnapshot,
   ReminderCadence,
@@ -137,8 +134,14 @@ export default function SettingsRemindersScreen() {
         weeklyOutcome = await applyWeeklyPlan(
           weeklyPlan,
           {
-            review: t('weeklyReminders.reviewBody', 'Prenez un moment pour réviser les versets que vous apprenez.'),
-            memorization: t('weeklyReminders.memorizationBody', 'Prenez un moment pour mémoriser un passage biblique.'),
+            review: t(
+              'weeklyReminders.reviewBody',
+              'Prenez un moment pour réviser les versets que vous apprenez.',
+            ),
+            memorization: t(
+              'weeklyReminders.memorizationBody',
+              'Prenez un moment pour mémoriser un passage biblique.',
+            ),
           },
           {
             globalEnabled: useAppearanceStore.getState().reminderEnabled,
@@ -248,17 +251,13 @@ export default function SettingsRemindersScreen() {
               <DuoIcon icon={reminderEnabled ? BellRing : Bell} size={24} />
             </span>
             <div className="min-w-0">
-              <p className="reminders-hero-title">
-                {t('settings.reminders', 'Rappels')}
-              </p>
+              <p className="reminders-hero-title">{t('settings.reminders', 'Rappels')}</p>
               <p className="reminders-hero-sub">
                 {reminderEnabled
                   ? formattedNextReminder
                     ? `${
-                        isNativePlatform()
-                          ? copy.adaptiveNextLabel
-                          : copy.adaptiveNextWebLabel
-                     } · ${formattedNextReminder}`
+                        isNativePlatform() ? copy.adaptiveNextLabel : copy.adaptiveNextWebLabel
+                      } · ${formattedNextReminder}`
                     : copy.adaptivePausedLabel
                   : t(
                       'settings.remindersOffHint',
@@ -335,9 +334,7 @@ export default function SettingsRemindersScreen() {
                   }}
                   className="reminders-segment-btn"
                 >
-                  {mode === 'adaptive'
-                    ? copy.cadenceAdaptiveLabel
-                    : copy.cadenceWeeklyLabel}
+                  {mode === 'adaptive' ? copy.cadenceAdaptiveLabel : copy.cadenceWeeklyLabel}
                 </button>
               ))}
             </div>
@@ -351,9 +348,7 @@ export default function SettingsRemindersScreen() {
         <details className="g2 reminders-card reminders-advanced">
           <summary>{t('settings.notificationPush', 'Notifications locales')}</summary>
           <div className="reminders-advanced-body">
-            <h3 className="reminders-advanced-title">
-              {copy.adaptiveSectionTitle}
-            </h3>
+            <h3 className="reminders-advanced-title">{copy.adaptiveSectionTitle}</h3>
             <p>{copy.adaptiveSectionSubtitle}</p>
             {snapshot && (
               <div className="reminders-snapshot">
@@ -408,20 +403,12 @@ export default function SettingsRemindersScreen() {
                 variant="default"
                 className="w-full"
                 onClick={() => void schedulePush()}
-                disabled={
-                  !reminderEnabled ||
-                  pushStatus === 'scheduled' ||
-                  pushStatus === 'demo'
-                }
+                disabled={!reminderEnabled || pushStatus === 'scheduled' || pushStatus === 'demo'}
               >
                 <DuoIcon icon={Check} size={16} />
                 {t('settings.notificationSchedule', 'Planifier les rappels')}
               </Button>
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() => void cancelPush()}
-              >
+              <Button variant="outline" className="w-full" onClick={() => void cancelPush()}>
                 <DuoIcon icon={RefreshCw} size={16} />
                 {t('settings.notificationCancel', 'Annuler les rappels planifiés')}
               </Button>
@@ -444,9 +431,7 @@ export default function SettingsRemindersScreen() {
                     weeklyCapacity.requestedSlots,
                   )
                 : weeklyCapacity?.status === 'horizon-reduced'
-                  ? copy.weeklyCapacityHorizonReduced(
-                      weeklyCapacity.minDeferredHorizonWeeks ?? 1,
-                    )
+                  ? copy.weeklyCapacityHorizonReduced(weeklyCapacity.minDeferredHorizonWeeks ?? 1)
                   : copy.adaptiveCapacityWarning(
                       (snapshot?.capacityDiagnostics?.scheduledAdaptiveCount ?? 0) +
                         (snapshot?.capacityDiagnostics?.scheduledWeeklySlots ?? 0),

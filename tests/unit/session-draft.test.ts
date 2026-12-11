@@ -26,17 +26,19 @@ const draft: MemorizationSessionDraftV1 = {
   currentIndex: 1,
   revealed: true,
   ratedIndices: [1, 0, 1],
-  pendingAttempts: [{
-    index: 1,
-    attemptId: 'attempt-test',
-    commitToken: 'token-test',
-    rating: 3,
-    answeredAt: 1_765_000_001_000,
-    sessionId: 'session-test',
-    startedAt: 1_765_000_000_000,
-    recordSaved: true,
-    logSaved: false,
-  }],
+  pendingAttempts: [
+    {
+      index: 1,
+      attemptId: 'attempt-test',
+      commitToken: 'token-test',
+      rating: 3,
+      answeredAt: 1_765_000_001_000,
+      sessionId: 'session-test',
+      startedAt: 1_765_000_000_000,
+      recordSaved: true,
+      logSaved: false,
+    },
+  ],
   lastScheduledDays: 3,
   updatedAt: 1_765_000_002_000,
 };
@@ -48,8 +50,10 @@ describe('brouillon local de passage', () => {
 
     expect(keyA).not.toEqual(keyB);
     expect(keyA).toContain('joh');
-    expect(parseMemorizationSessionDraft(stringifyMemorizationSessionDraft(draft), expected)?.ratedIndices)
-      .toEqual([0, 1]);
+    expect(
+      parseMemorizationSessionDraft(stringifyMemorizationSessionDraft(draft), expected)
+        ?.ratedIndices,
+    ).toEqual([0, 1]);
   });
 
   it('refuse les données d’un autre apprenant, d’un autre passage ou corrompues', () => {
@@ -58,7 +62,9 @@ describe('brouillon local de passage', () => {
     expect(parseMemorizationSessionDraft(raw, { ...expected, profileId: 'prof-autre' })).toBeNull();
     expect(parseMemorizationSessionDraft(raw, { ...expected, verseStart: 15 })).toBeNull();
     expect(parseMemorizationSessionDraft('{not-json', expected)).toBeNull();
-    expect(parseMemorizationSessionDraft(JSON.stringify({ ...draft, currentIndex: 99 }), expected)).toBeNull();
+    expect(
+      parseMemorizationSessionDraft(JSON.stringify({ ...draft, currentIndex: 99 }), expected),
+    ).toBeNull();
   });
 
   it('écrit, relit et efface uniquement le brouillon local demandé', () => {

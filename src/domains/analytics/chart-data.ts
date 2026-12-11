@@ -55,7 +55,12 @@ export function reviewsPerDay(
 }
 
 /** Répartition des quatre notes FSRS. */
-export function ratingMix(logs: readonly ReviewLike[]): { again: number; hard: number; good: number; easy: number } {
+export function ratingMix(logs: readonly ReviewLike[]): {
+  again: number;
+  hard: number;
+  good: number;
+  easy: number;
+} {
   const mix = { again: 0, hard: 0, good: 0, easy: 0 };
   for (const log of logs) {
     if (log.rating in mix) mix[log.rating] += 1;
@@ -79,7 +84,9 @@ export function statusBreakdown(records: readonly Pick<MemorizationRecord, 'stat
 }
 
 /** Total cumulé des révisions : la courbe qui ne redescend jamais. */
-export function cumulativeReviews(perDay: readonly { date: string; count: number }[]): { date: string; total: number }[] {
+export function cumulativeReviews(
+  perDay: readonly { date: string; count: number }[],
+): { date: string; total: number }[] {
   let running = 0;
   return perDay.map(({ date, count }) => {
     running += count;

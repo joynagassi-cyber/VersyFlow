@@ -106,7 +106,9 @@ describe('L8 — rail de tablette et en-tête', () => {
   });
 
   it('le CSS applique le rail replié dès 768 px, dépliable à 1100 px', () => {
-    const tablet = globals.match(/@media \(min-width: 768px\) \{[\s\S]*?--rail:\s*var\(--rail-collapsed\);/);
+    const tablet = globals.match(
+      /@media \(min-width: 768px\) \{[\s\S]*?--rail:\s*var\(--rail-collapsed\);/,
+    );
     expect(tablet).not.toBeNull();
     const desktop = globals.match(
       /@media \(min-width: 1100px\) \{[\s\S]*?:root\[data-rail='expanded'\][\s\S]*?--rail:\s*var\(--rail-expanded\);/,

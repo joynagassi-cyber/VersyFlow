@@ -10,13 +10,13 @@
 
 ## Constats (mesurés le 20/09)
 
-| Mesure | Valeur |
-|---|---|
-| `.git/` | **0,6 Go** |
-| `data/bible/` tracké | **4 457 fichiers / 711 Mo** (36 JSON top-level + arborescences par livre) |
-| Historique | 18+ lots « bible: lot X/Y » + v5/v7 pushes |
-| `android/app/src/main/assets` | ✅ déjà dé-tracké + ignoré (commits `81adfd1` / `9fe7094`) |
-| Poubelle racine trackée | `VersyFlow.fig` (930 Ko), `plugin.zip`, `package.json.bak`, `sh.exe.stackdump`, `setup.js`, `test.js`, `FINAL_REPORT*.md`, `diagram-etat-projet.html`, `graphify-out/` (cache churné par un agent — **à traiter après** son passage) |
+| Mesure                        | Valeur                                                                                                                                                                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.git/`                       | **0,6 Go**                                                                                                                                                                                                                           |
+| `data/bible/` tracké          | **4 457 fichiers / 711 Mo** (36 JSON top-level + arborescences par livre)                                                                                                                                                            |
+| Historique                    | 18+ lots « bible: lot X/Y » + v5/v7 pushes                                                                                                                                                                                           |
+| `android/app/src/main/assets` | ✅ déjà dé-tracké + ignoré (commits `81adfd1` / `9fe7094`)                                                                                                                                                                           |
+| Poubelle racine trackée       | `VersyFlow.fig` (930 Ko), `plugin.zip`, `package.json.bak`, `sh.exe.stackdump`, `setup.js`, `test.js`, `FINAL_REPORT*.md`, `diagram-etat-projet.html`, `graphify-out/` (cache churné par un agent — **à traiter après** son passage) |
 
 ## Option A — Git LFS (progressif, sans force-push)
 

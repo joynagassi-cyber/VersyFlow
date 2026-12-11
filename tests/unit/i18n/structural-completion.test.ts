@@ -7,17 +7,11 @@ describe('actual dictionary completion, not fallback output', () => {
     await initI18next();
   });
   it('has a direct value for every English key across all 45 registered locales', () => {
-    const english = i18next.getResourceBundle('en', 'translation') as Record<
-      string,
-      string
-    >;
+    const english = i18next.getResourceBundle('en', 'translation') as Record<string, string>;
     expect(Object.keys(english).length).toBeGreaterThan(1000);
     let completed = 0;
     for (const { code } of SUPPORTED_LANGUAGES) {
-      const target = i18next.getResourceBundle(code, 'translation') as Record<
-        string,
-        string
-      >;
+      const target = i18next.getResourceBundle(code, 'translation') as Record<string, string>;
       const gaps = Object.keys(english).filter(
         (key) => !Object.prototype.hasOwnProperty.call(target, key),
       );
@@ -27,27 +21,17 @@ describe('actual dictionary completion, not fallback output', () => {
     expect(completed).toBe(45);
   });
   it('contains every required target CLDR form, including French many', () => {
-    const english = i18next.getResourceBundle('en', 'translation') as Record<
-      string,
-      string
-    >;
+    const english = i18next.getResourceBundle('en', 'translation') as Record<string, string>;
     const families = Object.keys(english)
       .filter((key) => key.endsWith('_other'))
       .map((key) => key.slice(0, -6));
     expect(families.length).toBeGreaterThan(0);
     for (const { code } of SUPPORTED_LANGUAGES) {
-      const target = i18next.getResourceBundle(code, 'translation') as Record<
-        string,
-        string
-      >;
-      const categories = new Intl.PluralRules(code).resolvedOptions()
-        .pluralCategories;
+      const target = i18next.getResourceBundle(code, 'translation') as Record<string, string>;
+      const categories = new Intl.PluralRules(code).resolvedOptions().pluralCategories;
       for (const family of families)
         for (const category of categories) {
-          expect(
-            target[`${family}_${category}`],
-            `${code}:${family}_${category}`,
-          ).toBeTruthy();
+          expect(target[`${family}_${category}`], `${code}:${family}_${category}`).toBeTruthy();
         }
     }
   });

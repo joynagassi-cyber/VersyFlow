@@ -22,7 +22,11 @@ export interface RadarChartProps {
   color?: string;
 }
 
-export function radarPoints(axes: RadarAxis[], radius: number, center: number): { x: number; y: number }[] {
+export function radarPoints(
+  axes: RadarAxis[],
+  radius: number,
+  center: number,
+): { x: number; y: number }[] {
   return axes.map((axis, index) => {
     const angle = (Math.PI * 2 * index) / axes.length - Math.PI / 2;
     const value = Math.min(1, Math.max(0, axis.value));
@@ -48,12 +52,19 @@ export function RadarChart({ axes, size = 220, color = 'var(--acc)' }: RadarChar
   const polygon = shape.map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' ');
 
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto h-auto w-full max-w-[260px]" role="presentation">
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      className="mx-auto h-auto w-full max-w-[260px]"
+      role="presentation"
+    >
       {rings.map((ring) => (
         <polygon
           key={ring}
           points={outer
-            .map(({ x, y }) => `${(center + (x - center) * ring).toFixed(1)},${(center + (y - center) * ring).toFixed(1)}`)
+            .map(
+              ({ x, y }) =>
+                `${(center + (x - center) * ring).toFixed(1)},${(center + (y - center) * ring).toFixed(1)}`,
+            )
             .join(' ')}
           fill="none"
           stroke="var(--bd)"
@@ -61,10 +72,25 @@ export function RadarChart({ axes, size = 220, color = 'var(--acc)' }: RadarChar
         />
       ))}
       {outer.map(({ x, y }, index) => (
-        <line key={index} x1={center} y1={center} x2={x} y2={y} stroke="var(--bd)" strokeWidth="1" />
+        <line
+          key={index}
+          x1={center}
+          y1={center}
+          x2={x}
+          y2={y}
+          stroke="var(--bd)"
+          strokeWidth="1"
+        />
       ))}
 
-      <polygon points={polygon} fill={color} fillOpacity="0.22" stroke={color} strokeWidth="2" strokeLinejoin="round" />
+      <polygon
+        points={polygon}
+        fill={color}
+        fillOpacity="0.22"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
 
       {shape.map((point, index) => (
         <circle key={index} cx={point.x} cy={point.y} r="2.6" fill={color}>
@@ -81,7 +107,9 @@ export function RadarChart({ axes, size = 220, color = 'var(--acc)' }: RadarChar
             key={index}
             x={labelX}
             y={labelY}
-            textAnchor={Math.abs(Math.cos(angle)) < 0.3 ? 'middle' : Math.cos(angle) > 0 ? 'start' : 'end'}
+            textAnchor={
+              Math.abs(Math.cos(angle)) < 0.3 ? 'middle' : Math.cos(angle) > 0 ? 'start' : 'end'
+            }
             dominantBaseline="middle"
             fill="var(--mut)"
             fontSize="10"

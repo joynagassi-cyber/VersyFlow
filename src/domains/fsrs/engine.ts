@@ -5,10 +5,10 @@
  */
 
 export enum Rating {
-  AGAIN = 1,   // Forgot / didn't recall at all
-  HARD = 2,    // Recall with difficulty
-  GOOD = 3,    // Recall correctly and smoothly
-  EASY = 4,    // Recall effortlessly
+  AGAIN = 1, // Forgot / didn't recall at all
+  HARD = 2, // Recall with difficulty
+  GOOD = 3, // Recall correctly and smoothly
+  EASY = 4, // Recall effortlessly
 }
 
 /** FSRS-5 card lifecycle phase: 0=New, 1=Learning, 2=Review, 3=Relearning */

@@ -67,7 +67,10 @@ const MAP = {
   },
   m8_famille_classement: { route: '/family/leaderboard', file: 'app/family/leaderboard.tsx' },
   m9_famille_points_et_niveaux: { route: '/family/points', file: 'app/family/points.tsx' },
-  m10_famille_d_fis_d_quipe: { route: '/family/challenges', file: 'app/family/challenges/index.tsx' },
+  m10_famille_d_fis_d_quipe: {
+    route: '/family/challenges',
+    file: 'app/family/challenges/index.tsx',
+  },
   m11_famille_cr_er_un_d_fi: {
     route: '/family/challenges/new',
     file: 'app/family/challenges/new.tsx',
@@ -104,7 +107,10 @@ const MAP = {
   m21_famille_synchronisation: { route: '/family/sync', file: 'app/family/sync.tsx' },
 
   // ── r · mémorisation, révisions, Bible, notes ────────────────────────────
-  r1_r_v_lation_progressive: { route: '/memorization/session', file: 'app/memorization/session.tsx' },
+  r1_r_v_lation_progressive: {
+    route: '/memorization/session',
+    file: 'app/memorization/session.tsx',
+  },
   r2_masquage_mots_manquants: {
     route: '/memorization/workspace',
     file: 'app/memorization/workspace.tsx',
@@ -112,7 +118,10 @@ const MAP = {
   r3_flashcard_recto: { route: '/memorization/flashcard', file: 'app/memorization/flashcard.tsx' },
   r4_flashcard_verso: { route: '/memorization/flashcard', file: 'app/memorization/flashcard.tsx' },
   r5_criture_saisie: { route: '/memory/recall-writing', file: 'app/memory/recall-writing.tsx' },
-  r6_criture_diff_note_fsrs: { route: '/memory/recall-writing', file: 'app/memory/recall-writing.tsx' },
+  r6_criture_diff_note_fsrs: {
+    route: '/memory/recall-writing',
+    file: 'app/memory/recall-writing.tsx',
+  },
   r7_lecteur_s_lection_feuille_d_actions: {
     route: '/bible/explorer/:bookId/:chapter',
     file: 'app/bible/explorer.tsx',
@@ -146,7 +155,10 @@ const MAP = {
     note: 'vue « versets » ; /bible/chapter/:bookId/:n redirige ici',
   },
   r20_enregistr_notes: { route: '/notes', file: 'app/notes.tsx' },
-  r21_rappels_et_notifications: { route: '/settings/reminders', file: 'app/settings/reminders.tsx' },
+  r21_rappels_et_notifications: {
+    route: '/settings/reminders',
+    file: 'app/settings/reminders.tsx',
+  },
   r21_s_lection_des_versions_de_la_bible: {
     route: '/settings/available-translations',
     file: 'app/settings/available-translations.tsx',
@@ -199,11 +211,13 @@ for (const folder of kitFolders) {
 
   const fileOk = existsSync(entry.file);
   const isDefaultExport =
-    fileOk &&
-    entry.kind !== 'tokens' &&
-    /export default/.test(readFileSync(entry.file, 'utf8'));
+    fileOk && entry.kind !== 'tokens' && /export default/.test(readFileSync(entry.file, 'utf8'));
   const routeOk =
-    entry.kind === 'tokens' ? true : entry.kind === 'component' ? true : declaredRoutes.has(entry.route);
+    entry.kind === 'tokens'
+      ? true
+      : entry.kind === 'component'
+        ? true
+        : declaredRoutes.has(entry.route);
 
   const ok = fileOk && routeOk && (entry.kind === 'tokens' || isDefaultExport);
   const target =
@@ -235,10 +249,7 @@ for (const folder of kitFolders) {
 // ── Documentation générée ───────────────────────────────────────────────────
 const covered = rows.filter((r) => r.status === 'couvert').length;
 const table = rows
-  .map(
-    (r) =>
-      `| \`${r.folder}\` | ${r.target} | ${r.status}${r.note ? ` · ${r.note}` : ''} |`,
-  )
+  .map((r) => `| \`${r.folder}\` | ${r.target} | ${r.status}${r.note ? ` · ${r.note}` : ''} |`)
   .join('\n');
 
 const doc = `# Correspondance prototypes Stitch → écrans réels

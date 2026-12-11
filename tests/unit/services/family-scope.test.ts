@@ -32,7 +32,12 @@ describe('Family Service Scoping', () => {
   });
 
   async function setupFamily(ownerId: string, memberIds: string[]) {
-    const family = await familyRepo.create({ ownerId, name: 'Test Family', color: '#E91E8C', icon: 'users' });
+    const family = await familyRepo.create({
+      ownerId,
+      name: 'Test Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
     const now = Date.now();
     for (const accountId of memberIds) {
       await familyRepo.addMember(family.id, {
@@ -55,7 +60,12 @@ describe('Family Service Scoping', () => {
   }
 
   it('should return empty list when user is not a member of the family', async () => {
-    const family = await familyRepo.create({ ownerId: 'owner-1', name: 'Family', color: '#E91E8C', icon: 'users' });
+    const family = await familyRepo.create({
+      ownerId: 'owner-1',
+      name: 'Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
     const members = await service.getMembersScoped(family.id, 'unknown-user');
     expect(members).toEqual([]);
   });
@@ -68,7 +78,7 @@ describe('Family Service Scoping', () => {
 
     // memberB queries members
     const membersFromB = await service.getMembersScoped(family.id, memberB);
-    const memberCEntry = membersFromB.find(m => m.accountId === memberC);
+    const memberCEntry = membersFromB.find((m) => m.accountId === memberC);
 
     // memberB should see memberC's profile info but NO cognitiveData
     expect(memberCEntry).toBeDefined();
@@ -82,7 +92,7 @@ describe('Family Service Scoping', () => {
     const family = await setupFamily(owner, [memberC]);
 
     const membersFromOwner = await service.getMembersScoped(family.id, owner);
-    const memberCEntry = membersFromOwner.find(m => m.accountId === memberC);
+    const memberCEntry = membersFromOwner.find((m) => m.accountId === memberC);
 
     // Owner should see cognitiveData for memberC
     expect(memberCEntry).toBeDefined();
@@ -96,7 +106,12 @@ describe('Family Service Scoping', () => {
     const admin = 'admin-1';
     const memberC = 'member-c';
 
-    const family = await familyRepo.create({ ownerId: owner, name: 'Admin Family', color: '#E91E8C', icon: 'users' });
+    const family = await familyRepo.create({
+      ownerId: owner,
+      name: 'Admin Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
     const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
     await familyRepo.addMember(family.id, { accountId: admin, role: 'admin', status: 'active' });
@@ -107,7 +122,7 @@ describe('Family Service Scoping', () => {
     }
 
     const membersFromAdmin = await service.getMembersScoped(family.id, admin);
-    const memberCEntry = membersFromAdmin.find(m => m.accountId === memberC);
+    const memberCEntry = membersFromAdmin.find((m) => m.accountId === memberC);
 
     // Admin should see cognitiveData
     expect(memberCEntry!.cognitiveData).toBeDefined();
@@ -120,7 +135,7 @@ describe('Family Service Scoping', () => {
     const family = await setupFamily(owner, [memberA, memberB]);
 
     const membersFromA = await service.getMembersScoped(family.id, memberA);
-    const memberBEntry = membersFromA.find(m => m.accountId === memberB);
+    const memberBEntry = membersFromA.find((m) => m.accountId === memberB);
 
     expect(memberBEntry!.cognitiveData).toBeUndefined();
     // But profile info should still be visible
@@ -131,27 +146,43 @@ describe('Family Service Scoping', () => {
   it('should exclude suspended members from scoped results', async () => {
     const owner = 'owner-1';
     const suspended = 'suspended-1';
-    const family = await familyRepo.create({ ownerId: owner, name: 'Suspended Family', color: '#E91E8C', icon: 'users' });
+    const family = await familyRepo.create({
+      ownerId: owner,
+      name: 'Suspended Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
 
     const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
-    await familyRepo.addMember(family.id, { accountId: suspended, role: 'member', status: 'suspended' });
+    await familyRepo.addMember(family.id, {
+      accountId: suspended,
+      role: 'member',
+      status: 'suspended',
+    });
 
     await profileRepo.create({ accountId: suspended, displayName: suspended, status: 'active' });
     await profileRepo.create({ accountId: owner, displayName: owner, status: 'active' });
 
     const members = await service.getMembersScoped(family.id, owner);
-    expect(members.some(m => m.accountId === suspended)).toBe(false);
+    expect(members.some((m) => m.accountId === suspended)).toBe(false);
   });
 
   it('leaveFamily should prevent owner from leaving', async () => {
     const owner = 'owner-1';
-    const family = await familyRepo.create({ ownerId: owner, name: 'Owner Family', color: '#E91E8C', icon: 'users' });
+    const family = await familyRepo.create({
+      ownerId: owner,
+      name: 'Owner Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
 
     const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
 
-    await expect(service.leaveFamily(family.id, owner)).rejects.toThrow('Owner cannot leave family');
+    await expect(service.leaveFamily(family.id, owner)).rejects.toThrow(
+      'Owner cannot leave family',
+    );
   });
 
   it('removeMember should reject non-owner/non-admin requesters', async () => {
@@ -173,6 +204,6 @@ describe('Family Service Scoping', () => {
     expect(removed).toBe(true);
 
     const members = await familyRepo.getMembers(family.id);
-    expect(members.some(m => m.accountId === memberB)).toBe(false);
+    expect(members.some((m) => m.accountId === memberB)).toBe(false);
   });
 });

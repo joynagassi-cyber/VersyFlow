@@ -18,7 +18,14 @@ export interface TickRingProps {
   color?: string;
 }
 
-export function TickRing({ value, ratio, label, size = 132, ticks = 36, color = 'var(--acc)' }: TickRingProps) {
+export function TickRing({
+  value,
+  ratio,
+  label,
+  size = 132,
+  ticks = 36,
+  color = 'var(--acc)',
+}: TickRingProps) {
   const clamped = Math.min(1, Math.max(0, ratio));
   const lit = Math.round(clamped * ticks);
   const center = size / 2;
@@ -27,7 +34,13 @@ export function TickRing({ value, ratio, label, size = 132, ticks = 36, color = 
 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} role="presentation" aria-hidden="true">
+      <svg
+        viewBox={`0 0 ${size} ${size}`}
+        width={size}
+        height={size}
+        role="presentation"
+        aria-hidden="true"
+      >
         {Array.from({ length: ticks }, (_, index) => {
           const angle = (Math.PI * 2 * index) / ticks - Math.PI / 2;
           const on = index < lit;
@@ -48,7 +61,11 @@ export function TickRing({ value, ratio, label, size = 132, ticks = 36, color = 
       </svg>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-2xl font-extrabold text-text-primary tabular-nums">{value}</span>
-        {label && <span className="max-w-[80px] text-center text-2xs leading-tight text-text-muted">{label}</span>}
+        {label && (
+          <span className="max-w-[80px] text-center text-2xs leading-tight text-text-muted">
+            {label}
+          </span>
+        )}
       </div>
     </div>
   );

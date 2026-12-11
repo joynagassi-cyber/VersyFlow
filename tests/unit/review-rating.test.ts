@@ -106,13 +106,16 @@ describe('Phase 3 / Step 3.4 — Review rating system', () => {
   describe('Service: ReviewRatingService', () => {
     const service = new ReviewRatingService();
 
-    it.each(EXPECTED)('$button maps correctly via service.map()', ({ button, fsrs, sm2, i18nKey }) => {
-      const result = service.map(button);
-      expect(result.button).toBe(button);
-      expect(result.fsrsRating).toBe(fsrs);
-      expect(result.sm2Quality).toBe(sm2);
-      expect(result.i18nKey).toBe(i18nKey);
-    });
+    it.each(EXPECTED)(
+      '$button maps correctly via service.map()',
+      ({ button, fsrs, sm2, i18nKey }) => {
+        const result = service.map(button);
+        expect(result.button).toBe(button);
+        expect(result.fsrsRating).toBe(fsrs);
+        expect(result.sm2Quality).toBe(sm2);
+        expect(result.i18nKey).toBe(i18nKey);
+      },
+    );
 
     it.each(EXPECTED)('$button maps correctly via service.toFsrsRating()', ({ button, fsrs }) => {
       expect(service.toFsrsRating(button)).toBe(fsrs);
@@ -126,15 +129,18 @@ describe('Phase 3 / Step 3.4 — Review rating system', () => {
       expect(service.i18nKeyFor(button)).toBe(i18nKey);
     });
 
-    it.each(EXPECTED)('$button builds the correct payload via service', ({ button, fsrs, sm2, i18nKey }) => {
-      const payload = service.buildCompletedPayload(button);
-      expect(payload).toEqual({
-        rating: button,
-        fsrsRating: fsrs,
-        sm2Quality: sm2,
-        i18nKey,
-      });
-    });
+    it.each(EXPECTED)(
+      '$button builds the correct payload via service',
+      ({ button, fsrs, sm2, i18nKey }) => {
+        const payload = service.buildCompletedPayload(button);
+        expect(payload).toEqual({
+          rating: button,
+          fsrsRating: fsrs,
+          sm2Quality: sm2,
+          i18nKey,
+        });
+      },
+    );
 
     it('getButtons() returns all 4 buttons', () => {
       expect(service.getButtons()).toEqual(REVIEW_RATING_BUTTONS);

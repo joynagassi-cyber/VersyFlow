@@ -1,17 +1,23 @@
 import type * as FamilyKit from '@/components/family/FamilyKit';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-const { room, navigate } = vi.hoisted(() => ({
+const { room, navigate } = vi.hoisted<{
   room: {
-    family: { id: 'a', name: 'Family A' } as {
-      id: string;
-      name: string;
-    } | null,
-    familyId: 'a' as string | null,
+    family: { id: string; name: string } | null;
+    familyId: string | null;
+    signedOut: boolean;
+    members: { accountId: string; name: string; hasProfile: boolean; role: string }[];
+    loading: boolean;
+    error: unknown;
+    reload: ReturnType<typeof vi.fn>;
+  };
+  navigate: ReturnType<typeof vi.fn>;
+}>(() => ({
+  room: {
+    family: { id: 'a', name: 'Family A' },
+    familyId: 'a',
     signedOut: false,
-    members: [
-      { accountId: 'alice', name: 'Alice', hasProfile: true, role: 'member' },
-    ],
+    members: [{ accountId: 'alice', name: 'Alice', hasProfile: true, role: 'member' }],
     loading: false,
     error: null,
     reload: vi.fn(),
@@ -24,9 +30,7 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, fallback?: unknown, vars?: Record<string, unknown>) =>
       typeof fallback === 'string'
-        ? fallback.replace(/{{(\w+)}}/g, (_, name: string) =>
-            String(vars?.[name] ?? ''),
-          )
+        ? fallback.replace(/{{(\w+)}}/g, (_, name: string) => String(vars?.[name] ?? ''))
         : key,
   }),
 }));
@@ -52,10 +56,7 @@ import List from '../../app/family/challenges';
 import Activity from '../../app/family/activity';
 import Leaderboard from '../../app/family/leaderboard';
 import { challengeProgress } from '@/services/family-challenge-progress';
-import {
-  useFamilyRoomStore as store,
-  type FamilyChallenge,
-} from '@/store/family-room-store';
+import { useFamilyRoomStore as store, type FamilyChallenge } from '@/store/family-room-store';
 function fixture(patch: Partial<FamilyChallenge> = {}): FamilyChallenge {
   return {
     id: 'one',
@@ -129,13 +130,13 @@ describe('challenge list — persisted progress and scope', () => {
     });
   });
   it('neutralizes nonfinite, negative or invalid-target legacy values', () => {
+    expect(challengeProgress(fixture({ progress: { Alice: NaN, Bob: -2 } }))).toMatchObject({
+      percent: 0,
+      started: false,
+      finished: 0,
+    });
     expect(
-      challengeProgress(fixture({ progress: { Alice: NaN, Bob: -2 } })),
-    ).toMatchObject({ percent: 0, started: false, finished: 0 });
-    expect(
-      challengeProgress(
-        fixture({ target: Infinity, progress: { Alice: Infinity, Bob: 1 } }),
-      ),
+      challengeProgress(fixture({ target: Infinity, progress: { Alice: Infinity, Bob: 1 } })),
     ).toMatchObject({ percent: 0, finished: 0 });
     expect(challengeProgress(fixture({ participants: [] }))).toMatchObject({
       percent: 0,
@@ -149,9 +150,7 @@ describe('challenge list — persisted progress and scope', () => {
     ui.rerender(<List />);
     expect(screen.queryByText('Visible challenge')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Créer un défi' })).toBeNull();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'onboardingJourney.signIn' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'onboardingJourney.signIn' }));
     expect(navigate).toHaveBeenCalledWith('/auth/login');
   });
   it('hides challenges when family is missing or changed', () => {
@@ -172,9 +171,7 @@ describe('challenge list — persisted progress and scope', () => {
     });
     render(<List />);
     expect(screen.queryByText('Visible challenge')).toBeNull();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'familyPlus.tabNotStarted' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'familyPlus.tabNotStarted' }));
     expect(screen.getByText('Visible challenge')).toBeTruthy();
     expect(screen.getByText('0 %')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Visible challenge/ }));

@@ -44,7 +44,9 @@ export default function FamilyProfileScreen() {
       navigate('/family/home', { replace: true });
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : t('errors.unknownError', 'Une erreur inattendue est survenue'),
+        e instanceof Error
+          ? e.message
+          : t('errors.unknownError', 'Une erreur inattendue est survenue'),
       );
     } finally {
       setBusy(false);
@@ -85,7 +87,10 @@ export default function FamilyProfileScreen() {
           />
           <div className="mt-2">
             <HintNote>
-              {t('familyPlus.aliasHint', 'Écris le rôle que tu veux : il apparaît sous ton prénom.')}
+              {t(
+                'familyPlus.aliasHint',
+                'Écris le rôle que tu veux : il apparaît sous ton prénom.',
+              )}
             </HintNote>
           </div>
         </SectionCard>
@@ -113,9 +118,7 @@ export default function FamilyProfileScreen() {
           </HintNote>
         )}
 
-        {error && (
-          <p className="rounded-xl bg-error/10 px-3 py-2 text-sm text-error">{error}</p>
-        )}
+        {error && <p className="rounded-xl bg-error/10 px-3 py-2 text-sm text-error">{error}</p>}
 
         <Button
           className="w-full"

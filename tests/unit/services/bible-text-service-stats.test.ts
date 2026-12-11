@@ -12,11 +12,7 @@
 import { beforeAll, describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import {
-  indexChapterCount,
-  indexVerseCount,
-  parseSplitIndex,
-} from '@/domains/bible/split-index';
+import { indexChapterCount, indexVerseCount, parseSplitIndex } from '@/domains/bible/split-index';
 import { resetBibleCaches, getTranslationStats } from '@/services/bible-text-service';
 
 const INDEX_FILE = resolve(process.cwd(), 'public/data/bible/lsg/index.json');
@@ -26,7 +22,9 @@ beforeAll(() => {
   vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
     const url = String(input);
     try {
-      return new Response(readFileSync(resolve(process.cwd(), `public${url}`), 'utf8'), { status: 200 });
+      return new Response(readFileSync(resolve(process.cwd(), `public${url}`), 'utf8'), {
+        status: 200,
+      });
     } catch {
       return new Response('not found', { status: 404 });
     }

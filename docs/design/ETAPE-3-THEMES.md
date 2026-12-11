@@ -10,11 +10,11 @@ Relevé sur `1280×900`, thème image `gri-onde-soie`, mode sombre :
 `rgb(10, 10, 10)`, rail transparent. La photo n'arrivait donc que dans les
 gouttières du rail.
 
-| # | Cause | Preuve | Correction |
-| --- | --- | --- | --- |
-| 1 | **`--app-bg-image` ne pouvait jamais valoir l'image.** La propriété est déclarée `@property … initial-value: none` : `var(--app-bg-image, var(--theme-image))` renvoie donc `none`, jamais le repli. `html::before` ne peignait rien et la coque repeignait la photo **sous un voile à 92 %**. | `src/styles/globals.css`, `@property --app-bg-image`, puis `--shell-wash` (`92 %` en sombre) | `html[data-bg='image'] { --app-bg-image: var(--theme-image, none) }` : un seul fond, peint une fois sur `html::before` |
-| 2 | **La coque restait opaque** au-dessus de ce fond (`--shell-bg`, puis sa propre copie de l'image). | `.desktop-shell, .mobile-shell { background: var(--shell-bg) }` | coque transparente en mode image ; le rail, le panneau intérieur, la barre mobile et `app-main` deviennent des verres teintés (`--panel-glass`) |
-| 3 | **Le panneau intérieur était une surface pleine** (`--panel-bg` à 93 % d'opacité), donc rien ne traversait. | `html:is([data-bg='image'],…) { --panel-bg: rgba(var(--bg-rgb), calc(.88 + var(--ga) * .12)) }` | `--panel-glass` : teinte d'accent 7 % sur `rgba(bg-rgb, max(.72, calc(.88 − voile × .26)))` |
+| #   | Cause                                                                                                                                                                                                                                                                                          | Preuve                                                                                          | Correction                                                                                                                                      |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **`--app-bg-image` ne pouvait jamais valoir l'image.** La propriété est déclarée `@property … initial-value: none` : `var(--app-bg-image, var(--theme-image))` renvoie donc `none`, jamais le repli. `html::before` ne peignait rien et la coque repeignait la photo **sous un voile à 92 %**. | `src/styles/globals.css`, `@property --app-bg-image`, puis `--shell-wash` (`92 %` en sombre)    | `html[data-bg='image'] { --app-bg-image: var(--theme-image, none) }` : un seul fond, peint une fois sur `html::before`                          |
+| 2   | **La coque restait opaque** au-dessus de ce fond (`--shell-bg`, puis sa propre copie de l'image).                                                                                                                                                                                              | `.desktop-shell, .mobile-shell { background: var(--shell-bg) }`                                 | coque transparente en mode image ; le rail, le panneau intérieur, la barre mobile et `app-main` deviennent des verres teintés (`--panel-glass`) |
+| 3   | **Le panneau intérieur était une surface pleine** (`--panel-bg` à 93 % d'opacité), donc rien ne traversait.                                                                                                                                                                                    | `html:is([data-bg='image'],…) { --panel-bg: rgba(var(--bg-rgb), calc(.88 + var(--ga) * .12)) }` | `--panel-glass` : teinte d'accent 7 % sur `rgba(bg-rgb, max(.72, calc(.88 − voile × .26)))`                                                     |
 
 Le plancher `.72` est **lié au voile** : au preset « net » (voile 0) la photo
 arriverait trop claire derrière les textes, le plancher remonte donc à `.88` ;
@@ -55,12 +55,12 @@ Mesure après correction, `1280×900` : `h1` 125→156, onglets 176→225, **éc
 
 `src/theme/display-names.ts` est la source unique :
 
-| Famille | Avant | Après |
-| --- | --- | --- |
-| 46 fonds image | « Onde de soie », « Dolomites Mirror Lake », « Nef de lumière » | **Soie**, **Miroir**, **Nef** |
-| 6 collections | « Grida · Verre & Matières », « Architecture & Sanctuaires » | **Matières**, **Sanctuaires** |
-| 24 dégradés | « Lagune opaline », « Braises de minuit » | **Lagune**, **Braise** |
-| 39 couleurs | « Neon Pink Black », « Cyan Future Teal », « Blue Enterprise » | **Néon**, **Turquoise**, **Azur** |
+| Famille        | Avant                                                           | Après                             |
+| -------------- | --------------------------------------------------------------- | --------------------------------- |
+| 46 fonds image | « Onde de soie », « Dolomites Mirror Lake », « Nef de lumière » | **Soie**, **Miroir**, **Nef**     |
+| 6 collections  | « Grida · Verre & Matières », « Architecture & Sanctuaires »    | **Matières**, **Sanctuaires**     |
+| 24 dégradés    | « Lagune opaline », « Braises de minuit »                       | **Lagune**, **Braise**            |
+| 39 couleurs    | « Neon Pink Black », « Cyan Future Teal », « Blue Enterprise »  | **Néon**, **Turquoise**, **Azur** |
 
 Les fichiers générés (`*.generated.ts`, `vendored-themes.ts`,
 `tweakcn-presets.ts`) gardent le libellé de leur source : c'est la trace de
@@ -74,14 +74,14 @@ la table courte, et un test vérifie l'égalité pour interdire la dérive.
 
 ## 5. Vérifications
 
-| Contrôle | Résultat |
-| --- | --- |
-| `npx tsc --noEmit` | 0 erreur |
-| `npx eslint` (fichiers touchés) | 0 erreur (1 avertissement préexistant dans un test) |
-| `tests/design/theme-display-names.test.ts` (nouveau, 7 tests) | 7/7 |
-| `tests/design/theme-background-application.test.ts` (nouveau, 7 tests) | 7/7 |
-| `npx vitest run` | **289 fichiers / 2456 tests**, tous verts |
-| Captures | `artifacts/visuel/phase6/qa2{5,6,7}-*.png` (bureau sombre/clair, mobile, dégradé) |
+| Contrôle                                                               | Résultat                                                                          |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `npx tsc --noEmit`                                                     | 0 erreur                                                                          |
+| `npx eslint` (fichiers touchés)                                        | 0 erreur (1 avertissement préexistant dans un test)                               |
+| `tests/design/theme-display-names.test.ts` (nouveau, 7 tests)          | 7/7                                                                               |
+| `tests/design/theme-background-application.test.ts` (nouveau, 7 tests) | 7/7                                                                               |
+| `npx vitest run`                                                       | **289 fichiers / 2456 tests**, tous verts                                         |
+| Captures                                                               | `artifacts/visuel/phase6/qa2{5,6,7}-*.png` (bureau sombre/clair, mobile, dégradé) |
 
 ## 6. Hiérarchie du bloc d'en-tête (suite du même écran)
 
@@ -90,15 +90,15 @@ Capture à `914×587`, mode sombre, avant correction : sur-titre « VERSYFLOW »
 49 px avec pastille plus sombre que sa piste. Trois niveaux dans le désordre, et
 un écart titre → sélecteur réduit à 8 px.
 
-| Élément | Avant | Après |
-| --- | --- | --- |
-| `h1` (`.settings-heading .page-title`) | 22 px, `clamp(22px, 2.4vw, 26px)` | `clamp(26px, 2.8vw, 30px)` (26 px à 914, 30 px à 1280), règle posée après l'échelle canonique |
-| Écart sur-titre → titre | 8 px | 12 px (`mt-3`) |
-| Écart titre → sélecteur | 8 px | **28 px** (`mb-7`) |
-| Sur-titre | `var(--mut)` ≈ 91 % d'encre, 12,5 px | 55 % d'encre, 12 px, interlettrage .1em |
-| Piste du sélecteur | `tx 8 %`, largeur max 500 px | `tx 6 %`, largeur max 460 px |
-| Pastille active | `--gc` (plus sombre que la piste → effet de puits) | `color-mix(tx 10 %, gc)` + liseré 1 px (galet posé, opaque sur photo) |
-| Libellés inactifs | `--inset-secondary` (97 %) | `tx 78 %` |
+| Élément                                | Avant                                              | Après                                                                                         |
+| -------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `h1` (`.settings-heading .page-title`) | 22 px, `clamp(22px, 2.4vw, 26px)`                  | `clamp(26px, 2.8vw, 30px)` (26 px à 914, 30 px à 1280), règle posée après l'échelle canonique |
+| Écart sur-titre → titre                | 8 px                                               | 12 px (`mt-3`)                                                                                |
+| Écart titre → sélecteur                | 8 px                                               | **28 px** (`mb-7`)                                                                            |
+| Sur-titre                              | `var(--mut)` ≈ 91 % d'encre, 12,5 px               | 55 % d'encre, 12 px, interlettrage .1em                                                       |
+| Piste du sélecteur                     | `tx 8 %`, largeur max 500 px                       | `tx 6 %`, largeur max 460 px                                                                  |
+| Pastille active                        | `--gc` (plus sombre que la piste → effet de puits) | `color-mix(tx 10 %, gc)` + liseré 1 px (galet posé, opaque sur photo)                         |
+| Libellés inactifs                      | `--inset-secondary` (97 %)                         | `tx 78 %`                                                                                     |
 
 Mesures après correction : `h1` 126→163, sélecteur 191→240, premier bloc 296 ;
 aucun débordement horizontal à 390 px (`documentElement.scrollWidth` = viewport).

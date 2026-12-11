@@ -99,7 +99,10 @@ export function casefoldBookToken(token: string): string {
 
 /** NFC-normalize + strip accents (é→e, ü→u, …) → canonical-key form. */
 export function stripAccents(s: string): string {
-  return s.normalize('NFC').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  return s
+    .normalize('NFC')
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '');
 }
 
 function mergeAliases(): Record<string, string[]> {
@@ -244,7 +247,7 @@ export const DEFAULT_ALIAS_TABLE: AliasTable = {
 export function normalizeLabel(
   source: string,
   label: string,
-  aliases: AliasTable = DEFAULT_ALIAS_TABLE
+  aliases: AliasTable = DEFAULT_ALIAS_TABLE,
 ): NormalizedLabel {
   const cf = casefold(label);
   const stripped = stripDiacritics(cf);
@@ -279,7 +282,7 @@ export function normalizeLabel(
  */
 export function alignTopics(
   rawTopics: Array<{ key: string; label: string; labelsByLanguage?: Record<string, string> }>,
-  opts: AlignOptions = {}
+  opts: AlignOptions = {},
 ): { normalized: Record<string, NormalizedLabel>; stats: Record<string, number> } {
   const aliases: AliasTable = { ...DEFAULT_ALIAS_TABLE, ...(opts.aliases ?? {}) };
   const threshold = opts.similarityThreshold ?? 0.9;
@@ -330,7 +333,8 @@ export function alignTopics(
     if (!normalized[winner]) continue;
     const loserEntry = normalized[loser];
     for (const [lang, lbl] of Object.entries(loserEntry?.labelsByLanguage ?? {})) {
-      if (!normalized[winner].labelsByLanguage[lang]) normalized[winner].labelsByLanguage[lang] = lbl;
+      if (!normalized[winner].labelsByLanguage[lang])
+        normalized[winner].labelsByLanguage[lang] = lbl;
     }
     delete normalized[loser];
     similarityMerges++;

@@ -9,18 +9,18 @@ fichier est celui que cite `docs/SOURCES.md` §4.
 
 Mesuré le 2026-11-19 sur `public/themes/` :
 
-| Mesure | Valeur |
-| --- | --- |
-| Catégories (un dossier chacune) | **14** |
-| Fichiers `.webp` | **396** (22 Mo sur disque, blocs de 4 Ko) |
-| dont vignettes `*-thumb.webp` | **132** (1,0 Mo, 8 Ko de moyenne, 27 Ko au plus) |
-| Nombres d'images | 132 paysages, 132 portraits, 132 vignettes (99 thèmes illustrés + 20 scènes photo + 13 scènes sacrées) |
+| Mesure                          | Valeur                                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Catégories (un dossier chacune) | **14**                                                                                                 |
+| Fichiers `.webp`                | **396** (22 Mo sur disque, blocs de 4 Ko)                                                              |
+| dont vignettes `*-thumb.webp`   | **132** (1,0 Mo, 8 Ko de moyenne, 27 Ko au plus)                                                       |
+| Nombres d'images                | 132 paysages, 132 portraits, 132 vignettes (99 thèmes illustrés + 20 scènes photo + 13 scènes sacrées) |
 
-| Format | Dimensions | Usage |
-| --- | --- | --- |
-| `*-landscape.webp` | 1248 × 832 (3:2) | fond d'écran en mode paysage, bureau |
-| `*-portrait.webp` | 832 × 1248 (2:3) | fond d'écran en mode portrait, téléphone |
-| `*-thumb.webp` | 320 × 213 | sélecteur de thèmes (grille) |
+| Format             | Dimensions       | Usage                                    |
+| ------------------ | ---------------- | ---------------------------------------- |
+| `*-landscape.webp` | 1248 × 832 (3:2) | fond d'écran en mode paysage, bureau     |
+| `*-portrait.webp`  | 832 × 1248 (2:3) | fond d'écran en mode portrait, téléphone |
+| `*-thumb.webp`     | 320 × 213        | sélecteur de thèmes (grille)             |
 
 Aucune image n'est servie sans sa vignette : le sélecteur charge 133 × 8 Ko
 (~1 Mo) au lieu de 20 Mo.
@@ -48,12 +48,12 @@ node -e "import('./scripts/themes/theme-metrics.mjs').then(m=>console.log(m.meas
 Les scripts d'import appellent **ImageMagick** (`magick` ou `convert`, testé au
 démarrage) :
 
-| Étape | Réglage | Pourquoi |
-| --- | --- | --- |
-| orientation | `-auto-orient` | une source tournée à la prise de vue ne sort pas couchée |
-| recadrage | `-resize` + `-gravity center -extent` (3:2 / 2:3) | un seul cadrage pour toutes les images : la grille du sélecteur ne « saute » pas |
-| métadonnées | `-strip` | ni GPS, ni appareil, ni date : rien de personnel dans le build |
-| encodage | `-quality 85` en WebP | meilleur compromis mesuré poids/lisibilité du texte |
+| Étape       | Réglage                                           | Pourquoi                                                                         |
+| ----------- | ------------------------------------------------- | -------------------------------------------------------------------------------- |
+| orientation | `-auto-orient`                                    | une source tournée à la prise de vue ne sort pas couchée                         |
+| recadrage   | `-resize` + `-gravity center -extent` (3:2 / 2:3) | un seul cadrage pour toutes les images : la grille du sélecteur ne « saute » pas |
+| métadonnées | `-strip`                                          | ni GPS, ni appareil, ni date : rien de personnel dans le build                   |
+| encodage    | `-quality 85` en WebP                             | meilleur compromis mesuré poids/lisibilité du texte                              |
 
 Le rendu des images n'est pas reproductible à partir du dépôt seul (les
 sources brutes sont exclues : `/artifacts/photos-src/`, `/artifacts/sacred-src/`
@@ -82,25 +82,25 @@ dans `public/themes/`.
 taille à laquelle l'utilisateur juge réellement. Conventions (identiques au
 script Python `theme-metrics.py`) :
 
-| Mesure | Définition | Sert à |
-| --- | --- | --- |
-| `p50` | luminance médiane [0–1] | image plutôt claire ou sombre |
-| `text_zone` | écart de luminance entre le haut et le bas | le texte doit rester lisible sur les deux |
-| `sharpness` | variance du laplacien / variance de l'image | une image floue ne porte pas un fond |
-| `colorfulness` | Hasler & Süsstrunk | saturation perçue, pas le seul taux de pixels colorés |
-| `highlights` | part de pixels quasi blancs | une zone brûlée rend le texte illisible |
+| Mesure         | Définition                                  | Sert à                                                |
+| -------------- | ------------------------------------------- | ----------------------------------------------------- |
+| `p50`          | luminance médiane [0–1]                     | image plutôt claire ou sombre                         |
+| `text_zone`    | écart de luminance entre le haut et le bas  | le texte doit rester lisible sur les deux             |
+| `sharpness`    | variance du laplacien / variance de l'image | une image floue ne porte pas un fond                  |
+| `colorfulness` | Hasler & Süsstrunk                          | saturation perçue, pas le seul taux de pixels colorés |
+| `highlights`   | part de pixels quasi blancs                 | une zone brûlée rend le texte illisible               |
 
 Les cibles sont dans `docs/design/theme-tone-targets.json`.
 
 ### Distribution mesurée (133 vignettes, 2026-11-19)
 
-| Mesure | min | médiane | max |
-| --- | --- | --- | --- |
-| `p50` (luminance) | 0,085 | 0,550 | 1,000 |
-| `text_zone` | −0,361 | 0,192 | 0,486 |
-| `sharpness` | 0,061 | 0,497 | 2,191 |
-| `colorfulness` | 0,033 | 0,224 | 0,405 |
-| `highlights` (pixels quasi blancs) | 0,000 | 0,002 | 0,898 |
+| Mesure                             | min    | médiane | max   |
+| ---------------------------------- | ------ | ------- | ----- |
+| `p50` (luminance)                  | 0,085  | 0,550   | 1,000 |
+| `text_zone`                        | −0,361 | 0,192   | 0,486 |
+| `sharpness`                        | 0,061  | 0,497   | 2,191 |
+| `colorfulness`                     | 0,033  | 0,224   | 0,405 |
+| `highlights` (pixels quasi blancs) | 0,000  | 0,002   | 0,898 |
 
 Lecture : la collection couvre volontairement du très sombre au très clair
 (`photos-nature/pho-feuilles` à `p50` 0,085 ; `saisons/sai-dawn` à 1,000).

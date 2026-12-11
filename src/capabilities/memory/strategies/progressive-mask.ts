@@ -16,9 +16,7 @@ export function useProgressiveMask() {
     const nextCount = Math.min(revealedCount + 1, sessionState.words.length);
     setRevealedCount(nextCount);
     updateSession({
-      revealedWordIndices: new Set(
-        Array.from({ length: nextCount }, (_, i) => i)
-      ),
+      revealedWordIndices: new Set(Array.from({ length: nextCount }, (_, i) => i)),
     });
   }, [sessionState, revealedCount, updateSession]);
 
@@ -30,7 +28,7 @@ export function useProgressiveMask() {
       setRevealedCount(newSet.size);
       updateSession({ revealedWordIndices: newSet });
     },
-    [sessionState, updateSession]
+    [sessionState, updateSession],
   );
 
   const revealAll = useCallback(() => {

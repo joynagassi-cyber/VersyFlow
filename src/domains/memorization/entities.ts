@@ -3,7 +3,7 @@
  * See docs/MEMORY_ENGINE_SPEC.md for complete memory engine specification
  */
 
-import type { FsrsState} from '@/domains/fsrs';
+import type { FsrsState } from '@/domains/fsrs';
 import { Rating } from '@/domains/fsrs';
 import type { AttemptEvidenceV1 } from './attempt-contract';
 
@@ -12,10 +12,14 @@ import type { AttemptEvidenceV1 } from './attempt-contract';
  */
 export function fsrsRatingToString(rating: Rating): 'again' | 'hard' | 'good' | 'easy' {
   switch (rating) {
-    case Rating.AGAIN: return 'again';
-    case Rating.HARD: return 'hard';
-    case Rating.GOOD: return 'good';
-    case Rating.EASY: return 'easy';
+    case Rating.AGAIN:
+      return 'again';
+    case Rating.HARD:
+      return 'hard';
+    case Rating.GOOD:
+      return 'good';
+    case Rating.EASY:
+      return 'easy';
   }
 }
 
@@ -230,10 +234,7 @@ function sameAppliedAttemptSequence(
   const right = b ?? [];
   if (left.length !== right.length) return false;
   for (let i = 0; i < left.length; i++) {
-    if (
-      left[i].attemptId !== right[i].attemptId ||
-      left[i].commitToken !== right[i].commitToken
-    ) {
+    if (left[i].attemptId !== right[i].attemptId || left[i].commitToken !== right[i].commitToken) {
       return false;
     }
   }
@@ -262,9 +263,7 @@ export function areRecordsEquivalentForCas(
   }
 
   const normalizeEnd = (rec: MemorizationRecord): number | undefined =>
-    typeof rec.endVerse === 'number' && rec.endVerse > rec.verseNumber
-      ? rec.endVerse
-      : undefined;
+    typeof rec.endVerse === 'number' && rec.endVerse > rec.verseNumber ? rec.endVerse : undefined;
 
   return (
     current.reviewCount === expectedWritten.reviewCount &&
@@ -272,31 +271,22 @@ export function areRecordsEquivalentForCas(
     current.nextReviewAt === expectedWritten.nextReviewAt &&
     current.status === expectedWritten.status &&
     Boolean(current.favorite) === Boolean(expectedWritten.favorite) &&
-    (current.totalReviewMinutes ?? 0) ===
-      (expectedWritten.totalReviewMinutes ?? 0) &&
+    (current.totalReviewMinutes ?? 0) === (expectedWritten.totalReviewMinutes ?? 0) &&
     current.bibleVerseText === expectedWritten.bibleVerseText &&
     current.bibleVerseReference === expectedWritten.bibleVerseReference &&
     normalizeEnd(current) === normalizeEnd(expectedWritten) &&
     current.fsrsState?.stability === expectedWritten.fsrsState?.stability &&
     current.fsrsState?.difficulty === expectedWritten.fsrsState?.difficulty &&
     current.fsrsState?.repetitions === expectedWritten.fsrsState?.repetitions &&
-    current.fsrsState?.lastInterval ===
-      expectedWritten.fsrsState?.lastInterval &&
-    current.fsrsState?.nextInterval ===
-      expectedWritten.fsrsState?.nextInterval &&
+    current.fsrsState?.lastInterval === expectedWritten.fsrsState?.lastInterval &&
+    current.fsrsState?.nextInterval === expectedWritten.fsrsState?.nextInterval &&
     sameStringList(current.tags, expectedWritten.tags) &&
     (current.fragileWordsAck ?? []).length === (expectedWritten.fragileWordsAck ?? []).length &&
     (current.fragileWordsAck ?? []).every(
       (index, position) => index === expectedWritten.fragileWordsAck?.[position],
     ) &&
-    sameWordPerformanceList(
-      current.wordPerformance,
-      expectedWritten.wordPerformance,
-    ) &&
-    sameAppliedAttemptSequence(
-      current.appliedAttempts,
-      expectedWritten.appliedAttempts,
-    )
+    sameWordPerformanceList(current.wordPerformance, expectedWritten.wordPerformance) &&
+    sameAppliedAttemptSequence(current.appliedAttempts, expectedWritten.appliedAttempts)
   );
 }
 
@@ -350,9 +340,7 @@ export interface RatingOriginMetadata {
   attemptRecord?: PersistedAttemptRecord;
 }
 
-const RATING_ORIGIN_SYMBOL: unique symbol = Symbol(
-  'versyflow.memorization.ratingOrigin',
-);
+const RATING_ORIGIN_SYMBOL: unique symbol = Symbol('versyflow.memorization.ratingOrigin');
 
 const MAX_DETACHED_RATING_ORIGINS = 128;
 const detachedRatingOrigins = new Map<string, RatingOriginMetadata>();
@@ -396,10 +384,7 @@ function computeRatingOriginFingerprint(target: unknown): string | null {
  * Also indexes an exact 10-field fingerprint so object-spread copies
  * (`const { id, learnerProfileId, ...rest } = rated`) retain provenance.
  */
-export function attachRatingOrigin<T extends object>(
-  target: T,
-  origin: RatingOriginMetadata,
-): T {
+export function attachRatingOrigin<T extends object>(target: T, origin: RatingOriginMetadata): T {
   Object.defineProperty(target, RATING_ORIGIN_SYMBOL, {
     value: origin,
     enumerable: false,
@@ -421,13 +406,11 @@ export function attachRatingOrigin<T extends object>(
   return target;
 }
 
-export function getRatingOrigin(
-  target: unknown,
-): RatingOriginMetadata | undefined {
+export function getRatingOrigin(target: unknown): RatingOriginMetadata | undefined {
   if (!target || typeof target !== 'object') return undefined;
-  const direct = (
-    target as { [RATING_ORIGIN_SYMBOL]?: RatingOriginMetadata }
-  )[RATING_ORIGIN_SYMBOL];
+  const direct = (target as { [RATING_ORIGIN_SYMBOL]?: RatingOriginMetadata })[
+    RATING_ORIGIN_SYMBOL
+  ];
   if (direct) return direct;
   const fp = computeRatingOriginFingerprint(target);
   return fp ? detachedRatingOrigins.get(fp) : undefined;
@@ -438,11 +421,7 @@ export function getRatingOrigin(
 // ====================
 export type MemorizationStatus = 'new' | 'in-progress' | 'mastered';
 
-export const MEMORIZATION_STATUS_ORDER: MemorizationStatus[] = [
-  'new',
-  'in-progress',
-  'mastered',
-];
+export const MEMORIZATION_STATUS_ORDER: MemorizationStatus[] = ['new', 'in-progress', 'mastered'];
 
 /** Transition rules between statuses */
 export function canTransition(from: MemorizationStatus, to: MemorizationStatus): boolean {
@@ -481,10 +460,10 @@ export function calculateMasteryLevel(record: MemorizationRecord): MasteryLevel 
 }
 
 export enum MasteryLevel {
-  IN_PROGRESS_WEAK = 'in-progress-weak',      // stability < 1 day
-  IN_PROGRESS = 'in-progress',                 // 1-7 days stability
-  IN_PROGRESS_STRONG = 'in-progress-strong',   // 7-30 days stability
-  MASTERED = 'mastered',                       // > 30 days + 5+ reviews
+  IN_PROGRESS_WEAK = 'in-progress-weak', // stability < 1 day
+  IN_PROGRESS = 'in-progress', // 1-7 days stability
+  IN_PROGRESS_STRONG = 'in-progress-strong', // 7-30 days stability
+  MASTERED = 'mastered', // > 30 days + 5+ reviews
 }
 
 // ====================
@@ -517,22 +496,22 @@ export interface WordPerformance {
 // Exercise Strategy
 // ====================
 export type ExerciseStrategy =
-  | 'active-recall'           // MVP: basic recall with progressive masking
-  | 'cloze-deletion'          // V1: fill-in-the-blank
-  | 'progressive-masking'     // MVP variant: left-to-right mask
-  | 'first-letter-mode'       // V1: show first letters only
-  | 'reference-recall'        // Future: recall verse by reference only
-  | 'typing-mode'             // Future: type entire verse
-  | 'chunk-learning'          // Future: learn in segments
-  | 'incremental-reveal'      // MVP variant: reveal one word at a time
-  | 'interleaving'            // V1: mix with other verses
-  | 'overlearning'            // V1: continue after mastery threshold
-  | 'heat-words'              // V1: highlight words frequently missed
-  | 'memory-fingerprint'      // V1: personalized pattern of words always forgotten
-  | 'smart-masking'           // Strategy recommendation: targeted masking for error-prone verses
-  | 'flashcard'               // Strategy recommendation: flashcard mode for high stability
-  | 'recall-writing'          // Strategy recommendation: recall-writing for mastery practice
-  | 'multi-modal-recall';    // Future: multi-sensory recall (visual + auditory + kinesthetic)
+  | 'active-recall' // MVP: basic recall with progressive masking
+  | 'cloze-deletion' // V1: fill-in-the-blank
+  | 'progressive-masking' // MVP variant: left-to-right mask
+  | 'first-letter-mode' // V1: show first letters only
+  | 'reference-recall' // Future: recall verse by reference only
+  | 'typing-mode' // Future: type entire verse
+  | 'chunk-learning' // Future: learn in segments
+  | 'incremental-reveal' // MVP variant: reveal one word at a time
+  | 'interleaving' // V1: mix with other verses
+  | 'overlearning' // V1: continue after mastery threshold
+  | 'heat-words' // V1: highlight words frequently missed
+  | 'memory-fingerprint' // V1: personalized pattern of words always forgotten
+  | 'smart-masking' // Strategy recommendation: targeted masking for error-prone verses
+  | 'flashcard' // Strategy recommendation: flashcard mode for high stability
+  | 'recall-writing' // Strategy recommendation: recall-writing for mastery practice
+  | 'multi-modal-recall'; // Future: multi-sensory recall (visual + auditory + kinesthetic)
 
 /** Default strategy for MVP */
 export const DEFAULT_MVP_STRATEGY: ExerciseStrategy = 'progressive-masking';
@@ -540,7 +519,14 @@ export const DEFAULT_MVP_STRATEGY: ExerciseStrategy = 'progressive-masking';
 /** Strategies available at each version */
 export const STRATEGIES_BY_VERSION: Record<string, ExerciseStrategy[]> = {
   mvp: ['active-recall', 'progressive-masking', 'incremental-reveal'],
-  v1: ['cloze-deletion', 'first-letter-mode', 'interleaving', 'overlearning', 'heat-words', 'memory-fingerprint'],
+  v1: [
+    'cloze-deletion',
+    'first-letter-mode',
+    'interleaving',
+    'overlearning',
+    'heat-words',
+    'memory-fingerprint',
+  ],
   future: ['reference-recall', 'typing-mode', 'chunk-learning', 'multi-modal-recall'],
 };
 
@@ -649,12 +635,12 @@ export interface WordPerformanceSnapshot {
 // Session State
 // ====================
 export type SessionPhase =
-  | 'idle'                // No session active
-  | 'preview'             // Showing full verse (10 seconds)
-  | 'revealing'           // Progressive word reveal
-  | 'validating'          // User submitting answer
-  | 'confirmed'           // Session complete, showing results
-  | 'abandoned';          // User quit session
+  | 'idle' // No session active
+  | 'preview' // Showing full verse (10 seconds)
+  | 'revealing' // Progressive word reveal
+  | 'validating' // User submitting answer
+  | 'confirmed' // Session complete, showing results
+  | 'abandoned'; // User quit session
 
 export interface SessionState {
   /** Current phase of the session */

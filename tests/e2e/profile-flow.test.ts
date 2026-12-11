@@ -22,7 +22,7 @@ describe('VersyFlow E2E - Profile & User Flow', () => {
         uiLanguage: 'fr',
         createdAt: Date.now(),
         updatedAt: Date.now(),
-        lastLoginAt: null
+        lastLoginAt: null,
       };
 
       expect(profile.id).toBeDefined();
@@ -41,7 +41,7 @@ describe('VersyFlow E2E - Profile & User Flow', () => {
         notificationEnabled: true,
         dailyReminderTime: '08:00:00',
         createdAt: Date.now(),
-        updatedAt: Date.now()
+        updatedAt: Date.now(),
       };
 
       expect(settings.userId).toBeDefined();
@@ -60,7 +60,7 @@ describe('VersyFlow E2E - Profile & User Flow', () => {
         versesMemorized: 5,
         reviewsCompleted: 10,
         sessionDurationMinutes: 25,
-        createdAt: Date.now()
+        createdAt: Date.now(),
       };
 
       expect(streak.userId).toBeDefined();
@@ -76,7 +76,7 @@ describe('VersyFlow E2E - Profile & User Flow', () => {
         userSession: 'versyflow:session',
         userSettings: 'versyflow:settings',
         onboardingComplete: 'versyflow:onboarding:complete',
-        lastSync: 'versyflow:sync:last'
+        lastSync: 'versyflow:sync:last',
       };
 
       expect(keys.userSession).toBe('versyflow:session');

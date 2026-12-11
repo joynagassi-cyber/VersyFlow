@@ -27,9 +27,7 @@ import {
   type CanonExpectation,
 } from '../../src/infrastructure/bible/bible-validator';
 import type { BibleDatasetManifest, Completeness } from '../../src/domains/bible/registry';
-import {
-  DEFAULT_BIBLE_TRANSLATIONS,
-} from '../../src/domains/bible/registry';
+import { DEFAULT_BIBLE_TRANSLATIONS } from '../../src/domains/bible/registry';
 
 // ---------------------------------------------------------------------------
 // ISourceProvider implementation (Node fs)
@@ -60,11 +58,14 @@ class NodeFsSourceProvider implements ISourceProvider {
     // No local source — the caller must use `EbiblleDownloadProvider` (§44).
     throw new Error(
       `No raw USFM source found for "${manifest.id}" in ${this.rawBaseDir}. ` +
-      'Use --download (eBible discovery, §44) or set source.rawPath in the registry.',
+        'Use --download (eBible discovery, §44) or set source.rawPath in the registry.',
     );
   }
 
-  readUsfmDir(dir: string, origin: 'local' | 'downloaded'): {
+  readUsfmDir(
+    dir: string,
+    origin: 'local' | 'downloaded',
+  ): {
     content: string;
     origin: 'local' | 'downloaded';
     sourceChecksum: string;
@@ -75,9 +76,7 @@ class NodeFsSourceProvider implements ISourceProvider {
     if (files.length === 0) {
       throw new Error(`No .usfm files found in ${dir}`);
     }
-    const content = files
-      .map((f) => readFileSync(join(dir, f), 'utf-8'))
-      .join('\n');
+    const content = files.map((f) => readFileSync(join(dir, f), 'utf-8')).join('\n');
     return { content, origin, sourceChecksum: sha256(content) };
   }
 }
@@ -128,9 +127,7 @@ class RawUsfmSourceProvider implements ISourceProvider {
    * `{NN}-{CODE}{slug}.usfm`).
    */
   private filterNonCanonical(raw: string): string {
-    const NON_CANONICAL_STEMS = new Set(
-      [...EBIBLE_NON_CANONICAL].map((c) => c.toLowerCase()),
-    );
+    const NON_CANONICAL_STEMS = new Set([...EBIBLE_NON_CANONICAL].map((c) => c.toLowerCase()));
     const lines = raw.split(/\r?\n/);
     const out: string[] = [];
     let skipCurrentBook = false;
@@ -177,8 +174,20 @@ export function ebibleHtmlUrl(slug: string): string {
  * maps all 66 PROTESTANT_66 codes including these.
  */
 const EBIBLE_NON_CANONICAL = new Set([
-  'FRT', 'GLO', 'TOB', 'BAR', 'JDT', 'SIR', 'WIS', 'MAN', 'PS2',
-  '2MA', '3MA', '4MA', '1ES', '2ES',
+  'FRT',
+  'GLO',
+  'TOB',
+  'BAR',
+  'JDT',
+  'SIR',
+  'WIS',
+  'MAN',
+  'PS2',
+  '2MA',
+  '3MA',
+  '4MA',
+  '1ES',
+  '2ES',
   // eBible front matter (`01-INT…usfm` — introductions, NOT a book).
   'INT',
   // `TDX` = USFM "Table of Contents" front-matter slot (0 chapters, 0 verses),
@@ -272,7 +281,8 @@ function parseEbibleHtml(dir: string): string {
       // Each verse marker is: `<span class="verse" id="V1">1&nbsp;</span>Text`.
       // The `V1` id number IS the verse number. Text runs up to the NEXT
       // verse marker (or the end of the main div).
-      const verseRe = /<span class="verse" id="V(\d+)">\d+\s*(?:&nbsp;)?\s*<\/span>([\s\S]*?)(?=<span class="verse"|<\/div>|$)/g;
+      const verseRe =
+        /<span class="verse" id="V(\d+)">\d+\s*(?:&nbsp;)?\s*<\/span>([\s\S]*?)(?=<span class="verse"|<\/div>|$)/g;
       let m: RegExpExecArray | null;
       let vcount = 0;
       while ((m = verseRe.exec(html)) !== null) {
@@ -281,7 +291,10 @@ function parseEbibleHtml(dir: string): string {
         // Strip notemarks († popups) and inline markup.
         text = text.replace(/<a href="#FN\d+"[^>]*>[\s\S]*?<\/a>/g, '');
         text = text.replace(/<[^>]+>/g, '');
-        text = decode(text).replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
+        text = decode(text)
+          .replace(/\u00A0/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
         if (!text) text = ''; // §53: EMPTY verse → warning, not blocking
         lines.push(`\\v ${num} ${text}`);
         vcount += 1;
@@ -294,7 +307,7 @@ function parseEbibleHtml(dir: string): string {
   if (bookCount < 20) {
     throw new Error(
       `Only ${bookCount} canonical books parsed from ${dir} (expected ~66). ` +
-      'index.htm book list may not match this archive.',
+        'index.htm book list may not match this archive.',
     );
   }
   return lines.join('\n');
@@ -333,8 +346,9 @@ class EbibleDownloadProvider implements ISourceProvider {
 
     // 3. Download from eBible (§41–§44) — mobile-HTML archive.
     mkdirSync(downloadsDir, { recursive: true });
-    const slug = manifest.source?.files?.[0]?.url?.match(/Scriptures\/([a-zA-Z0-9_-]+?)_html\.zip/)?.[1]
-      ?? manifest.id;
+    const slug =
+      manifest.source?.files?.[0]?.url?.match(/Scriptures\/([a-zA-Z0-9_-]+?)_html\.zip/)?.[1] ??
+      manifest.id;
     const url = manifest.source?.files?.[0]?.url ?? ebibleHtmlUrl(slug);
     const zipPath = join(downloadsDir, `${manifest.id}.zip`);
     console.log(`    ↓ ${manifest.id}: ${url}`);
@@ -367,8 +381,7 @@ function unzip(zipPath: string, outDir: string): number {
     const name = buf.subarray(offset + 30, offset + 30 + nameLen).toString('utf-8');
     const dataStart = offset + 30 + nameLen + extraLen;
     const raw = buf.subarray(dataStart, dataStart + compSize);
-    const data =
-      compressionMethod === 0 ? raw : zlib.inflateRawSync(raw);
+    const data = compressionMethod === 0 ? raw : zlib.inflateRawSync(raw);
     if (!name.endsWith('/')) {
       const target = join(outDir, name.replace(/\\/g, '/'));
       mkdirSync(dirname(target), { recursive: true });
@@ -421,20 +434,82 @@ class NodeFsFileWriter implements IFileWriter {
 function buildExpectation(completeness: Completeness = 'FULL_BIBLE'): CanonExpectation {
   // The 66-book PROTESTANT_66 canon (VersyFlow ids).
   const fullCanon = [
-    'gen','exo','lev','num','deb','jos','jug','rut','1sam','2sam','1roi','2roi','1chron','2chron',
-    'esai','neh','est','job','psa','prov','eccl','cant','isa','jer','lament','ezek','dan',
-    'os','joel','amos','abdj','jon','mich','nah','hab','sep','ag','zach','mal',
-    'mat','mar','luk','joh','act','rom','1cor','2cor','gal','eph','phil','col',
-    '1thes','2thes','1tim','2tim','tit','philem','heb','jac','1pet','2pet',
-    '1joh','2joh','3joh','jud','rev',
+    'gen',
+    'exo',
+    'lev',
+    'num',
+    'deb',
+    'jos',
+    'jug',
+    'rut',
+    '1sam',
+    '2sam',
+    '1roi',
+    '2roi',
+    '1chron',
+    '2chron',
+    'esai',
+    'neh',
+    'est',
+    'job',
+    'psa',
+    'prov',
+    'eccl',
+    'cant',
+    'isa',
+    'jer',
+    'lament',
+    'ezek',
+    'dan',
+    'os',
+    'joel',
+    'amos',
+    'abdj',
+    'jon',
+    'mich',
+    'nah',
+    'hab',
+    'sep',
+    'ag',
+    'zach',
+    'mal',
+    'mat',
+    'mar',
+    'luk',
+    'joh',
+    'act',
+    'rom',
+    '1cor',
+    '2cor',
+    'gal',
+    'eph',
+    'phil',
+    'col',
+    '1thes',
+    '2thes',
+    '1tim',
+    '2tim',
+    'tit',
+    'philem',
+    'heb',
+    'jac',
+    '1pet',
+    '2pet',
+    '1joh',
+    '2joh',
+    '3joh',
+    'jud',
+    'rev',
   ];
   const ntBooks = fullCanon.slice(39);
   // §53: a NEW_TESTAMENT corpus must be expected as NEW_TESTAMENT — the
   // canonical book list is the 27 NT books, not the 66-book canon.
   const expectedBooks =
-    completeness === 'NEW_TESTAMENT' ? ntBooks :
-    completeness === 'OLD_TESTAMENT' ? fullCanon.slice(0, 39) :
-    fullCanon;
+    completeness === 'NEW_TESTAMENT'
+      ? ntBooks
+      : completeness === 'OLD_TESTAMENT'
+        ? fullCanon.slice(0, 39)
+        : fullCanon;
   return { expectedBooks, completeness };
 }
 
@@ -454,28 +529,144 @@ function buildExpectation(completeness: Completeness = 'FULL_BIBLE'): CanonExpec
  */
 const WORLD_CORPUS_DATASETS: BibleDatasetManifest[] = [
   // FR — LSG (local + eBible), Ostervald (local), Néo-Crampon (eBible)
-  { id: 'lsg', language: 'fr', name: 'Louis Segond (1910)', year: 1910, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'fra/fraLSG_usfm'} },
-   { id: 'ostervald', language: 'fr', name: 'Ostervald (1930)', year: 1930, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'fra/fra_fob_usfm' } },
-   { id: 'francrampon', language: 'fr', name: 'Néo-Crampon Libre', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'fr/francl_usfm' } },
-   { id: 'frlsg-eb', language: 'fr', name: 'Louis Segond 1910 (eBible edition)', year: 1910, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'fr/fraLSG_usfm' } },
-   // EN — 2
-  { id: 'web', language: 'en', name: 'World English Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/engwebp_usfm'} },
-  { id: 'webu', language: 'en', name: 'World English Bible Updated', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/engwebu_usfm'} },
-  { id: 'kujv', language: 'en', name: 'KJV Cambridge Paragraph Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/engkjvcpb_usfm'} },
+  {
+    id: 'lsg',
+    language: 'fr',
+    name: 'Louis Segond (1910)',
+    year: 1910,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'fra/fraLSG_usfm' },
+  },
+  {
+    id: 'ostervald',
+    language: 'fr',
+    name: 'Ostervald (1930)',
+    year: 1930,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'fra/fra_fob_usfm' },
+  },
+  {
+    id: 'francrampon',
+    language: 'fr',
+    name: 'Néo-Crampon Libre',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'fr/francl_usfm' },
+  },
+  {
+    id: 'frlsg-eb',
+    language: 'fr',
+    name: 'Louis Segond 1910 (eBible edition)',
+    year: 1910,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'fr/fraLSG_usfm' },
+  },
+  // EN — 2
+  {
+    id: 'web',
+    language: 'en',
+    name: 'World English Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/engwebp_usfm' },
+  },
+  {
+    id: 'webu',
+    language: 'en',
+    name: 'World English Bible Updated',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/engwebu_usfm' },
+  },
+  {
+    id: 'kujv',
+    language: 'en',
+    name: 'KJV Cambridge Paragraph Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/engkjvcpb_usfm' },
+  },
   // EN — ASV + BSB (eBible slugs `eng-asv` / `engbsb`, verified 2026-10-04:
   // 66/66 canonical book codes, `00-FRT`/`01-INT` extra files filtered by
   // EBIBLE_NON_CANONICAL). ASV = American Standard Version 1901, public
   // domain. BSB = Berean Standard Bible, CC-BY (Berean Bible).
-  { id: 'asv', language: 'en', name: 'American Standard Version (1901)', year: 1901, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/asv_usfm'} },
-  { id: 'bsb', language: 'en', name: 'Berean Standard Bible', year: 2020, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/bsb_usfm'} },
+  {
+    id: 'asv',
+    language: 'en',
+    name: 'American Standard Version (1901)',
+    year: 1901,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/asv_usfm' },
+  },
+  {
+    id: 'bsb',
+    language: 'en',
+    name: 'Berean Standard Bible',
+    year: 2020,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/bsb_usfm' },
+  },
   // EN — free-access historical additions (2026-10-04, §53 verified 66/66
   // canonical book codes on eBible):
   //  - en-ylt (Young's Literal Translation 1862, PD — eBible `engylt`)
   //  - en-beb (Bible in Basic English 1947, PD — eBible `engBBE`)
   //  - en-webster (Noah Webster Bible 1833, PD — eBible `engwebster`)
-  { id: 'en-ylt', language: 'en', name: "Young's Literal Translation (1862)", year: 1862, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/en-ylt_usfm'} },
-  { id: 'en-beb', language: 'en', name: 'Bible in Basic English (1947)', year: 1947, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/en-beb_usfm'} },
-  { id: 'en-webster', language: 'en', name: 'Noah Webster Bible (1833)', year: 1833, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'en/en-webster_usfm'} },
+  {
+    id: 'en-ylt',
+    language: 'en',
+    name: "Young's Literal Translation (1862)",
+    year: 1862,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/en-ylt_usfm' },
+  },
+  {
+    id: 'en-beb',
+    language: 'en',
+    name: 'Bible in Basic English (1947)',
+    year: 1947,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/en-beb_usfm' },
+  },
+  {
+    id: 'en-webster',
+    language: 'en',
+    name: 'Noah Webster Bible (1833)',
+    year: 1833,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'en/en-webster_usfm' },
+  },
   // WAVE 1 (2026-10-04) — 4 datasets P1/P3 66/66 PD, licence vérifiée :
   //  - cmn-cu89t (CUV 和合本 1919, PD) → zh-Hant : version récitée dominante
   //    en Chine/Taïwan/Hong Kong (~230 M).
@@ -485,72 +676,416 @@ const WORLD_CORPUS_DATASETS: BibleDatasetManifest[] = [
   //    (~45 M).
   //  - heb (Tanakh / Hebrew, PD) → he : version hébraïque moderne
   //    récitation judéo-chrétienne (~9 M).
-  { id: 'cmn-cu89t', language: 'zh', name: 'Chinezh Union Version (和合本, CUV 1919)', year: 1919, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'zh-hant/cmn-cu89t_usfm'} },
-  { id: 'vie1934', language: 'vi', name: 'Kinh Thánh (1925, Vietnamese Bible)', year: 1925, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'vi/vie1934_usfm'} },
-  { id: 'myajvb', language: 'my', name: 'Judson Burmese Bible (1956)', year: 1956, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'my/myajvb_usfm'} },
-  { id: 'heb', language: 'he', name: 'Tanakh (Hébreu moderne)', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'he/heb_usfm'} },
+  {
+    id: 'cmn-cu89t',
+    language: 'zh',
+    name: 'Chinezh Union Version (和合本, CUV 1919)',
+    year: 1919,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'zh-hant/cmn-cu89t_usfm' },
+  },
+  {
+    id: 'vie1934',
+    language: 'vi',
+    name: 'Kinh Thánh (1925, Vietnamese Bible)',
+    year: 1925,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'vi/vie1934_usfm' },
+  },
+  {
+    id: 'myajvb',
+    language: 'my',
+    name: 'Judson Burmese Bible (1956)',
+    year: 1956,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'my/myajvb_usfm' },
+  },
+  {
+    id: 'heb',
+    language: 'he',
+    name: 'Tanakh (Hébreu moderne)',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'he/heb_usfm' },
+  },
   // ES — 3 (slugs verified 2026-09-13)
-  { id: 'rv1909', language: 'es', name: 'Reina-Valera 1909', year: 1909, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'es/spaRV1909_usfm'} },
-  { id: 'es-onbv', language: 'es', name: 'Spanish ONBV', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'es/spaonbv_usfm'} },
-  { id: 'es-godword', language: 'es', name: "God's Word for You (Spanish)", license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'es/spapddpt_usfm'} },
+  {
+    id: 'rv1909',
+    language: 'es',
+    name: 'Reina-Valera 1909',
+    year: 1909,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'es/spaRV1909_usfm' },
+  },
+  {
+    id: 'es-onbv',
+    language: 'es',
+    name: 'Spanish ONBV',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'es/spaonbv_usfm' },
+  },
+  {
+    id: 'es-godword',
+    language: 'es',
+    name: "God's Word for You (Spanish)",
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'es/spapddpt_usfm' },
+  },
   // PT — 1
-  { id: 'pt-onbv', language: 'pt', name: 'Portuguese ONBV', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'pt/poronbv_usfm'} },
+  {
+    id: 'pt-onbv',
+    language: 'pt',
+    name: 'Portuguese ONBV',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'pt/poronbv_usfm' },
+  },
   // DE — 2
-  { id: 'luther1912', language: 'de', name: 'German Luther Bible 1912', year: 1912, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'de/deu1912_usfm'} },
-  { id: 'schlatter1951', language: 'de', name: 'German Schlachter Bible 1951', year: 1951, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'de/deu1951_usfm'} },
+  {
+    id: 'luther1912',
+    language: 'de',
+    name: 'German Luther Bible 1912',
+    year: 1912,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'de/deu1912_usfm' },
+  },
+  {
+    id: 'schlatter1951',
+    language: 'de',
+    name: 'German Schlachter Bible 1951',
+    year: 1951,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'de/deu1951_usfm' },
+  },
   // RU — 1
-  { id: 'ru-synodal', language: 'ru', name: 'Russian Synodal Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ru/russyn_usfm'} },
+  {
+    id: 'ru-synodal',
+    language: 'ru',
+    name: 'Russian Synodal Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ru/russyn_usfm' },
+  },
   // UK — 2
-  { id: 'uk-bju1996', language: 'uk', name: 'Ukrainian Bible, BJU 1996', year: 1996, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'uk/ukr1996_usfm'} },
-  { id: 'uk-kulish1871', language: 'uk', name: 'Ukrainian Bible by P. Kulish', year: 1871, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'uk/ukr1871_usfm'} },
+  {
+    id: 'uk-bju1996',
+    language: 'uk',
+    name: 'Ukrainian Bible, BJU 1996',
+    year: 1996,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'uk/ukr1996_usfm' },
+  },
+  {
+    id: 'uk-kulish1871',
+    language: 'uk',
+    name: 'Ukrainian Bible by P. Kulish',
+    year: 1871,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'uk/ukr1871_usfm' },
+  },
   // UK — Freedom Bible (Ukrainian, CC-BY, 66/66) — 2026-10-04
-  { id: 'uk-freedom', language: 'uk', name: 'Ukrainian Freedom Bible (ulb-ukr, 66/66 CC-BY)', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'uk/uk_freedom_usfm'} },
+  {
+    id: 'uk-freedom',
+    language: 'uk',
+    name: 'Ukrainian Freedom Bible (ulb-ukr, 66/66 CC-BY)',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'uk/uk_freedom_usfm' },
+  },
   // DE — Textbibel 1906 (Kautzsch-Weizsäcker, PD 1906, 66/66)
-  { id: 'de-tkw', language: 'de', name: 'Textbibel (Kautzsch-Weizsäcker 1906)', year: 1906, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'de/deutkw_usfm'} },
+  {
+    id: 'de-tkw',
+    language: 'de',
+    name: 'Textbibel (Kautzsch-Weizsäcker 1906)',
+    year: 1906,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'de/deutkw_usfm' },
+  },
   // PT — Bíblia Livre (pt-brbsl, 66/66, libre accès — vérifier PD/CC)
-  { id: 'pt-brbsl', language: 'pt', name: 'Bíblia Livre (2022, pt-BR, libre)', year: 2022, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'pt/porbrbsl_usfm'} },
+  {
+    id: 'pt-brbsl',
+    language: 'pt',
+    name: 'Bíblia Livre (2022, pt-BR, libre)',
+    year: 2022,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'pt/porbrbsl_usfm' },
+  },
   // SV — Folkbibeln 1917 (PD 1917, 66/66)
-  { id: 'sv-folk', language: 'sv', name: 'Folkbibeln 1917 (Svenska, PD)', year: 1917, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'sv/swef_usfm'} },
+  {
+    id: 'sv-folk',
+    language: 'sv',
+    name: 'Folkbibeln 1917 (Svenska, PD)',
+    year: 1917,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'sv/swef_usfm' },
+  },
   // IT — 2
-  { id: 'it-diodati1885', language: 'it', name: 'Italian Diodati Bible 1885', year: 1885, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'it/ita1885_usfm'} },
-  { id: 'it-riveduta1927', language: 'it', name: 'Italian Riveduta Bible 1927', year: 1927, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'it/ita1927_usfm'} },
+  {
+    id: 'it-diodati1885',
+    language: 'it',
+    name: 'Italian Diodati Bible 1885',
+    year: 1885,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'it/ita1885_usfm' },
+  },
+  {
+    id: 'it-riveduta1927',
+    language: 'it',
+    name: 'Italian Riveduta Bible 1927',
+    year: 1927,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'it/ita1927_usfm' },
+  },
   // AR — 1
-  { id: 'ar-nav', language: 'ar', name: 'New Arabic Version (Book of Life)', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', direction: 'rtl', source: { rawPath: 'ar/arbnav_usfm'} },
+  {
+    id: 'ar-nav',
+    language: 'ar',
+    name: 'New Arabic Version (Book of Life)',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    direction: 'rtl',
+    source: { rawPath: 'ar/arbnav_usfm' },
+  },
   // ZH — 2
-  { id: 'cmn-uvs', language: 'zh', name: 'Chinese Union Version (simplified)', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'zh/cmncbs_usfm'} },
-  { id: 'cmnswcb', language: 'zh', name: 'World Chinese Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'zh/cmnswcb_usfm'} },
+  {
+    id: 'cmn-uvs',
+    language: 'zh',
+    name: 'Chinese Union Version (simplified)',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'zh/cmncbs_usfm' },
+  },
+  {
+    id: 'cmnswcb',
+    language: 'zh',
+    name: 'World Chinese Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'zh/cmnswcb_usfm' },
+  },
   // KO — 1
-  { id: 'ko-1910', language: 'ko', name: 'Korean Bible 1910', year: 1910, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ko/kor_usfm'} },
+  {
+    id: 'ko-1910',
+    language: 'ko',
+    name: 'Korean Bible 1910',
+    year: 1910,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ko/kor_usfm' },
+  },
   // JA — 1 (jp-freedom: 66 book files = FULL_BIBLE; jpn1965 NT-only dropped)
-  { id: 'jp-freedom', language: 'ja', name: 'Japanese Freedom Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ja/jpnm_usfm'} },
+  {
+    id: 'jp-freedom',
+    language: 'ja',
+    name: 'Japanese Freedom Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ja/jpnm_usfm' },
+  },
   // FA — 1
-  { id: 'fa-opcb', language: 'fa', name: 'Open Persian Contemporary Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', direction: 'rtl', source: { rawPath: 'fa/pesopcb_usfm'} },
+  {
+    id: 'fa-opcb',
+    language: 'fa',
+    name: 'Open Persian Contemporary Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    direction: 'rtl',
+    source: { rawPath: 'fa/pesopcb_usfm' },
+  },
   // TL — 1
-  { id: 'tl-ulb', language: 'tl', name: 'Tagalog Unlocked Literal Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'tl/tglulb_usfm'} },
+  {
+    id: 'tl-ulb',
+    language: 'tl',
+    name: 'Tagalog Unlocked Literal Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'tl/tglulb_usfm' },
+  },
   // SW — 1 (sw-1850 dropped: NT-only corpus with 26 files)
-  { id: 'sw-ulb', language: 'sw', name: 'Swahili Unlocked Literal Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'sw/swhulb_usfm'} },
+  {
+    id: 'sw-ulb',
+    language: 'sw',
+    name: 'Swahili Unlocked Literal Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'sw/swhulb_usfm' },
+  },
   // NL — 2
-  { id: 'nl-1917', language: 'nl', name: 'Dutch Bible 1917', year: 1917, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'nl/nld_usfm'} },
-  { id: 'nl-nbg1951', language: 'nl', name: 'Dutch NBG 1951 Bible', year: 1951, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'nl/nldnbg_usfm'} },
+  {
+    id: 'nl-1917',
+    language: 'nl',
+    name: 'Dutch Bible 1917',
+    year: 1917,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'nl/nld_usfm' },
+  },
+  {
+    id: 'nl-nbg1951',
+    language: 'nl',
+    name: 'Dutch NBG 1951 Bible',
+    year: 1951,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'nl/nldnbg_usfm' },
+  },
   // ID — 1
-  { id: 'id-tsi', language: 'id', name: 'Indonesian Bible (TSI)', license: 'VERIFIED_FREE', available: false, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'id/ind_usfm'} },
+  {
+    id: 'id-tsi',
+    language: 'id',
+    name: 'Indonesian Bible (TSI)',
+    license: 'VERIFIED_FREE',
+    available: false,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'id/ind_usfm' },
+  },
   // HI — 1
-  { id: 'hi-irv', language: 'hi', name: 'Hindi Indian Revised Version', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'hi/hin2017_usfm'} },
+  {
+    id: 'hi-irv',
+    language: 'hi',
+    name: 'Hindi Indian Revised Version',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'hi/hin2017_usfm' },
+  },
   // ML — 1
-  { id: 'ml-irv', language: 'ml', name: 'Malayalam Indian Revised Version', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ml/mal_usfm'} },
+  {
+    id: 'ml-irv',
+    language: 'ml',
+    name: 'Malayalam Indian Revised Version',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ml/mal_usfm' },
+  },
   // NO — 0 (no-living dropped: NT-only corpus)
   // SV — 1
-  { id: 'sv-ntplus', language: 'sv', name: 'Swedish NT+', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'sv/swe_usfm'} },
+  {
+    id: 'sv-ntplus',
+    language: 'sv',
+    name: 'Swedish NT+',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'sv/swe_usfm' },
+  },
   // DA — 1
-  { id: 'da-1931', language: 'da', name: 'Danish Bible 1931', year: 1931, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'da/dan1931_usfm'} },
+  {
+    id: 'da-1931',
+    language: 'da',
+    name: 'Danish Bible 1931',
+    year: 1931,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'da/dan1931_usfm' },
+  },
   // FI — 0 (fin-aen dropped: NT-only corpus)
   // IS — 0 (is-oln dropped: NT+ corpus)
   // SO — 1
-  { id: 'so-bible', language: 'so', name: 'Somali Bible', license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'so/som_usfm'} },
+  {
+    id: 'so-bible',
+    language: 'so',
+    name: 'Somali Bible',
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'so/som_usfm' },
+  },
   // EL — 0 (el-majority + el-solrock dropped: NT-only Greek corpora)
   // HE — 0 (heb-living dropped: NT-only Hebrew corpus)
   // LA — 1
-  { id: 'la-vulgate', language: 'la', name: 'Clementine Vulgate 1598', year: 1598, license: 'VERIFIED_FREE', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'la/latVUC_usfm' } },
+  {
+    id: 'la-vulgate',
+    language: 'la',
+    name: 'Clementine Vulgate 1598',
+    year: 1598,
+    license: 'VERIFIED_FREE',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'la/latVUC_usfm' },
+  },
 
   // WAVE 2 CC-BY-SA (2026-10-04) — 9 datasets 66/66, licence CC-BY-SA.
   // SCRAPE_PLAN.md exclut formellement le CC-BY-SA (share-alike → incompatible
@@ -569,15 +1104,99 @@ const WORLD_CORPUS_DATASETS: BibleDatasetManifest[] = [
   //   bn (benirv) = Bengali IRV
   // (tsn Tswana NT seul 27/66 = INELIGIBLE, §53 rejette — conservé en raw,
   //  non construit.)
-  { id: 'urd-irv', language: 'ur', name: 'Urdu Indian Revised Version (IRV 2017)', year: 2017, license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ur/urd_irv_usfm' } },
-  { id: 'ta-irv', language: 'ta', name: 'Tamil Indian Revised Version (IRV 2017)', year: 2017, license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ta/tam_irv2017_usfm' } },
-  { id: 'te-irv', language: 'te', name: 'Telugu Indian Revised Version (2017)', year: 2017, license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'te/tel2017_usfm' } },
-  { id: 'yo-ulb', language: 'yo', name: 'Yoruba Unlocked Literal Bible', license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'yo/yor_ulb_usfm' } },
-  { id: 'ig-ulb', language: 'ig', name: 'Igbo Unlocked Literal Bible', license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ig/ibo_ulb_usfm' } },
-  { id: 'ha-ulb', language: 'ha', name: 'Hausa Unlocked Literal Bible', license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ha/hau_ulb_usfm' } },
-  { id: 'st-hone', language: 'st', name: 'Sotho Hone Bible', license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'st/swhonen_usfm' } },
-  { id: 'ku-sorani', language: 'ku', name: 'Kurdish (Sorani) Bible', license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'ku/ckb_usfm' } },
-  { id: 'bn-irv', language: 'bn', name: 'Bengali Indian Revised Version (IRV)', license: 'CC-BY-SA', available: true, canon: 'PROTESTANT_66', completeness: 'FULL_BIBLE', source: { rawPath: 'bn/benirv_usfm' } },
+  {
+    id: 'urd-irv',
+    language: 'ur',
+    name: 'Urdu Indian Revised Version (IRV 2017)',
+    year: 2017,
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ur/urd_irv_usfm' },
+  },
+  {
+    id: 'ta-irv',
+    language: 'ta',
+    name: 'Tamil Indian Revised Version (IRV 2017)',
+    year: 2017,
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ta/tam_irv2017_usfm' },
+  },
+  {
+    id: 'te-irv',
+    language: 'te',
+    name: 'Telugu Indian Revised Version (2017)',
+    year: 2017,
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'te/tel2017_usfm' },
+  },
+  {
+    id: 'yo-ulb',
+    language: 'yo',
+    name: 'Yoruba Unlocked Literal Bible',
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'yo/yor_ulb_usfm' },
+  },
+  {
+    id: 'ig-ulb',
+    language: 'ig',
+    name: 'Igbo Unlocked Literal Bible',
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ig/ibo_ulb_usfm' },
+  },
+  {
+    id: 'ha-ulb',
+    language: 'ha',
+    name: 'Hausa Unlocked Literal Bible',
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ha/hau_ulb_usfm' },
+  },
+  {
+    id: 'st-hone',
+    language: 'st',
+    name: 'Sotho Hone Bible',
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'st/swhonen_usfm' },
+  },
+  {
+    id: 'ku-sorani',
+    language: 'ku',
+    name: 'Kurdish (Sorani) Bible',
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'ku/ckb_usfm' },
+  },
+  {
+    id: 'bn-irv',
+    language: 'bn',
+    name: 'Bengali Indian Revised Version (IRV)',
+    license: 'CC-BY-SA',
+    available: true,
+    canon: 'PROTESTANT_66',
+    completeness: 'FULL_BIBLE',
+    source: { rawPath: 'bn/benirv_usfm' },
+  },
 ];
 
 /**
@@ -607,23 +1226,18 @@ function writeReports(results: IngestionResult[], outDir = 'docs/bible/reports')
     '',
     '| Dataset | Status | Verses | Checksum |',
     '|---------|--------|--------|----------|',
-    ...results.map((r) =>
-      `| ${r.datasetId} | ${r.status} | ${r.verseCount ?? '—'} | ${(r.checksum ?? '').slice(0, 12) + '…'} |`
+    ...results.map(
+      (r) =>
+        `| ${r.datasetId} | ${r.status} | ${r.verseCount ?? '—'} | ${(r.checksum ?? '').slice(0, 12) + '…'} |`,
     ),
     '',
-    ...results
-      .filter((r) => r.status === 'FAILED')
-      .map((r) => `- **${r.datasetId}**: ${r.error}`),
+    ...results.filter((r) => r.status === 'FAILED').map((r) => `- **${r.datasetId}**: ${r.error}`),
     '',
   ].join('\n');
   writeFileSync(join(outDir, 'build-summary.md'), md, 'utf-8');
 
   // dataset-status.json
-  writeFileSync(
-    join(outDir, 'dataset-status.json'),
-    JSON.stringify(results, null, 2),
-    'utf-8',
-  );
+  writeFileSync(join(outDir, 'dataset-status.json'), JSON.stringify(results, null, 2), 'utf-8');
 
   console.log(`Reports written to ${outDir}/`);
 }
@@ -637,9 +1251,8 @@ function main() {
   const downloadMode = argv.includes('--download');
   const cliArgs = argv.filter((a) => !a.startsWith('-'));
   const allManifests = buildManifests();
-  const manifests = cliArgs.length > 0
-    ? allManifests.filter((m) => cliArgs.includes(m.id))
-    : allManifests;
+  const manifests =
+    cliArgs.length > 0 ? allManifests.filter((m) => cliArgs.includes(m.id)) : allManifests;
 
   if (manifests.length === 0) {
     console.error('No datasets selected. Available:', allManifests.map((m) => m.id).join(', '));
@@ -649,9 +1262,7 @@ function main() {
   // §64: both paths go through the single centralized orchestrator.
   // Default: local raw USFM (fetched by `scripts/bible/ebible_fetch.py`).
   // Legacy `--download`: eBible mobile-HTML archive → parsed to USFM stream.
-  const sourceProvider = downloadMode
-    ? new EbibleDownloadProvider()
-    : new RawUsfmSourceProvider();
+  const sourceProvider = downloadMode ? new EbibleDownloadProvider() : new RawUsfmSourceProvider();
 
   const orchestrator = new BibleIngestionOrchestrator({
     sourceProvider,
@@ -661,7 +1272,7 @@ function main() {
 
   console.log(
     `Building ${manifests.length} dataset(s) [${downloadMode ? 'eBible download' : 'local raw'}]: ` +
-    `${manifests.map((m) => m.id).join(', ')}\n`,
+      `${manifests.map((m) => m.id).join(', ')}\n`,
   );
 
   orchestrator.runBatch(manifests).then((results) => {

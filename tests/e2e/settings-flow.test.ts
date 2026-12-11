@@ -68,7 +68,7 @@ describe('VersyFlow E2E - Settings & Configuration Flow', () => {
         { code: 'de', name: 'Deutsch' },
         { code: 'es', name: 'Español' },
         { code: 'ar', name: 'العربية' },
-        { code: 'zh', name: '中文' }
+        { code: 'zh', name: '中文' },
       ];
 
       expect(languages).toHaveLength(6);
@@ -87,7 +87,7 @@ describe('VersyFlow E2E - Settings & Configuration Flow', () => {
         { id: 'lsg', name: 'Louis Segond' },
         { id: 'KJV', name: 'King James Version' },
         { id: 'NVI', name: 'Nueva Versión Internacional' },
-        { id: 'BSB', name: 'Berean Standard Bible' }
+        { id: 'BSB', name: 'Berean Standard Bible' },
       ];
 
       expect(translations).toHaveLength(4);
@@ -104,7 +104,7 @@ describe('VersyFlow E2E - Settings & Configuration Flow', () => {
     it('should have notification toggle', () => {
       const settings = {
         notificationEnabled: true,
-        dailyReminderTime: '08:00:00'
+        dailyReminderTime: '08:00:00',
       };
 
       expect(settings.notificationEnabled).toBe(true);
@@ -117,7 +117,7 @@ describe('VersyFlow E2E - Settings & Configuration Flow', () => {
       const privacySettings = {
         allowAnalytics: true,
         allowCrashReporting: true,
-        dataRetentionDays: 90
+        dataRetentionDays: 90,
       };
 
       expect(privacySettings.allowAnalytics).toBe(true);

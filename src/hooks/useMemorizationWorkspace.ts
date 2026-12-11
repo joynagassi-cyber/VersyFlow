@@ -167,17 +167,14 @@ function pickFreshestWorkspaceRecord(
 
 /** Load the entire requested selection atomically; exercise each actual verse
  * independently. A missing verse never silently shrinks the selected passage. */
-export function useMemorizationWorkspace(
-  coords: WorkspaceCoords,
-): MemorizationWorkspaceApi {
+export function useMemorizationWorkspace(coords: WorkspaceCoords): MemorizationWorkspaceApi {
   const { i18n } = useTranslation();
   const { activeProfile } = useActiveProfile();
   const profileId = activeProfile?.id ?? 'default';
   const [attempt, setAttempt] = useState(0);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [activeVerseIndex, setActive] = useState(0);
-  const [status, setStatus] =
-    useState<MemorizationWorkspaceApi['status']>('loading');
+  const [status, setStatus] = useState<MemorizationWorkspaceApi['status']>('loading');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(0);
   const pending = useRef(new Map<number, PendingWorkspaceRating>());
@@ -201,12 +198,7 @@ export function useMemorizationWorkspace(
     setActive(0);
     setRevealed(0);
     const numbers = parsePracticeSelection(selectionKey);
-    if (
-      !coords.bookId ||
-      !Number.isInteger(coords.chapter) ||
-      coords.chapter < 1 ||
-      !numbers
-    ) {
+    if (!coords.bookId || !Number.isInteger(coords.chapter) || coords.chapter < 1 || !numbers) {
       setStatus('error');
       setStatusMessage('Invalid passage');
       return;
@@ -264,8 +256,7 @@ export function useMemorizationWorkspace(
           );
           if (cancelled) return;
           const logs = record
-            ? (await service.getReviewLogsForRecord(record.id, profileId))
-                .length
+            ? (await service.getReviewLogsForRecord(record.id, profileId)).length
             : 0;
           if (cancelled) return;
           loaded.push({ number, text: verse.text, engine, record, logs });
@@ -277,9 +268,7 @@ export function useMemorizationWorkspace(
       } catch (error) {
         if (!cancelled) {
           setStatus('error');
-          setStatusMessage(
-            error instanceof Error ? error.message : String(error),
-          );
+          setStatusMessage(error instanceof Error ? error.message : String(error));
         }
       } finally {
         clearTimeout(timeout);
@@ -290,14 +279,7 @@ export function useMemorizationWorkspace(
       generation.current++;
       clearTimeout(timeout);
     };
-  }, [
-    coords.bookId,
-    coords.chapter,
-    coords.translationId,
-    selectionKey,
-    profileId,
-    attempt,
-  ]);
+  }, [coords.bookId, coords.chapter, coords.translationId, selectionKey, profileId, attempt]);
 
   const active = entries[activeVerseIndex];
   const verseText = active?.text ?? '';
@@ -314,14 +296,8 @@ export function useMemorizationWorkspace(
       : numbers.join('.');
   const passageReference = `${bookName} ${coords.chapter}:${selectionLabel || coords.verse}`;
   const referenceLabel = `${bookName} ${coords.chapter}:${active?.number ?? coords.verse}`;
-  const verses = useMemo(
-    () => entries.map(({ number, text }) => ({ number, text })),
-    [entries],
-  );
-  const words = useMemo(
-    () => verseText.split(/\s+/).filter(Boolean),
-    [verseText],
-  );
+  const verses = useMemo(() => entries.map(({ number, text }) => ({ number, text })), [entries]);
+  const words = useMemo(() => verseText.split(/\s+/).filter(Boolean), [verseText]);
 
   const rate = useCallback(
     async (rating: FsrsRating, context?: WorkspaceRateContext) => {
@@ -333,10 +309,7 @@ export function useMemorizationWorkspace(
         // Preserve durable attempt identity across retries; only reset if the
         // previous attempt has not saved its record yet AND the rating changed.
         let pendingState = pending.current.get(active.number);
-        if (
-          !pendingState ||
-          (!pendingState.recordSaved && pendingState.rating !== rating)
-        ) {
+        if (!pendingState || (!pendingState.recordSaved && pendingState.rating !== rating)) {
           pendingState = {
             attemptId: crypto.randomUUID(),
             commitToken: crypto.randomUUID(),
@@ -391,21 +364,17 @@ export function useMemorizationWorkspace(
           }
 
           const nowMs = state.hasComputed
-            ? Math.max(
-                Date.now(),
-                state.answeredAt,
-                effectiveBase?.lastReviewedAt ?? 0,
-              )
+            ? Math.max(Date.now(), state.answeredAt, effectiveBase?.lastReviewedAt ?? 0)
             : Math.max(state.answeredAt, effectiveBase?.lastReviewedAt ?? 0);
           state.answeredAt = nowMs;
           const activeContext = state.context;
           const engineSnapshot =
-            typeof (active.engine as { captureVerseSnapshot?: unknown })
-              .captureVerseSnapshot === 'function'
+            typeof (active.engine as { captureVerseSnapshot?: unknown }).captureVerseSnapshot ===
+            'function'
               ? active.engine.captureVerseSnapshot()
               : null;
 
-          let computed: MemorizationRecord | null = null;
+          let computed: MemorizationRecord | null;
           try {
             if (
               typeof (active.engine as { syncCurrentVerseRecord?: unknown })
@@ -414,20 +383,16 @@ export function useMemorizationWorkspace(
               active.engine.syncCurrentVerseRecord(effectiveBase);
             } else if (
               effectiveBase &&
-              typeof (active.engine as { syncRecord?: unknown }).syncRecord ===
-                'function'
+              typeof (active.engine as { syncRecord?: unknown }).syncRecord === 'function'
             ) {
               active.engine.syncRecord(effectiveBase);
             }
-            computed = await active.engine.rateCurrentVerse(
-              state.rating,
-              nowMs,
-            );
+            computed = await active.engine.rateCurrentVerse(state.rating, nowMs);
           } finally {
             if (
               engineSnapshot &&
-              typeof (active.engine as { restoreVerseSnapshot?: unknown })
-                .restoreVerseSnapshot === 'function'
+              typeof (active.engine as { restoreVerseSnapshot?: unknown }).restoreVerseSnapshot ===
+                'function'
             ) {
               active.engine.restoreVerseSnapshot(engineSnapshot);
             }
@@ -469,8 +434,7 @@ export function useMemorizationWorkspace(
               nextStatus = 'in-progress';
             } else if (
               effectiveBase?.status === 'mastered' ||
-              (nextFsrsState.stability > 30 &&
-                (nextFsrsState.repetitions ?? 0) >= 5)
+              (nextFsrsState.stability > 30 && (nextFsrsState.repetitions ?? 0) >= 5)
             ) {
               nextStatus = 'mastered';
             } else {
@@ -491,10 +455,7 @@ export function useMemorizationWorkspace(
               ? Number((activeContext.durationMs / 60_000).toFixed(2))
               : 0.25;
 
-          const predictedInterval = Math.max(
-            0,
-            Math.round((nextReviewAt - nowMs) / 86_400_000),
-          );
+          const predictedInterval = Math.max(0, Math.round((nextReviewAt - nowMs) / 86_400_000));
           const logEntry: WorkspaceLogEntry = {
             id: state.attemptId,
             memorizationRecordId: effectiveBase?.id ?? computed.id,
@@ -502,12 +463,7 @@ export function useMemorizationWorkspace(
             rating: fsrsRatingToString(state.rating),
             actualInterval:
               effectiveBase?.lastReviewedAt != null
-                ? Math.max(
-                    0,
-                    Math.round(
-                      (nowMs - effectiveBase.lastReviewedAt) / 86_400_000,
-                    ),
-                  )
+                ? Math.max(0, Math.round((nowMs - effectiveBase.lastReviewedAt) / 86_400_000))
                 : null,
             predictedInterval,
             stabilityBefore: priorState?.stability ?? 0,
@@ -526,33 +482,35 @@ export function useMemorizationWorkspace(
               hintsUsed: null,
               answerReveal: activeContext?.modality === 'flashcard' ? 'manual' : null,
               priorFeedbackViews: activeContext?.priorFeedbackViews ?? null,
-              maskRatio: activeContext?.modality === 'cloze' ? (activeContext.maskRatio ?? null) : null,
+              maskRatio:
+                activeContext?.modality === 'cloze' ? (activeContext.maskRatio ?? null) : null,
               objective: {
                 score: activeContext?.objectiveScore ?? null,
-                scoreKind: activeContext?.objectiveScore == null
-                  ? null
-                  : activeContext.modality === 'write'
-                    ? 'written-lcs'
-                    : activeContext.modality === 'cloze'
-                      ? 'cloze-accuracy'
-                      : activeContext.modality === 'reference-recall'
-                        ? 'reference-lcs'
-                        : null,
+                scoreKind:
+                  activeContext?.objectiveScore == null
+                    ? null
+                    : activeContext.modality === 'write'
+                      ? 'written-lcs'
+                      : activeContext.modality === 'cloze'
+                        ? 'cloze-accuracy'
+                        : activeContext.modality === 'reference-recall'
+                          ? 'reference-lcs'
+                          : null,
                 // reference-recall shows the citation as the cue; there is no
                 // separate reference to grade — null, never "false".
                 referenceCorrect:
                   activeContext?.modality === 'reference-recall'
                     ? null
-                    : activeContext?.referenceCorrect ?? null,
+                    : (activeContext?.referenceCorrect ?? null),
               },
-              subjectiveRating: activeContext?.modality && activeContext.modality !== 'discover'
-                ? state.rating
-                : null,
+              subjectiveRating:
+                activeContext?.modality && activeContext.modality !== 'discover'
+                  ? state.rating
+                  : null,
               fsrsRating: state.rating,
             },
             wordPerformance: (mergedWords ?? []).map((w) => {
-              const total =
-                (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
+              const total = (w.totalAttempts ?? 0) || w.correctRecalls + w.failedRecalls;
               const recalled = w.failedRecalls === 0 && total > 0;
               return {
                 wordIndex: w.wordIndex,
@@ -584,9 +542,7 @@ export function useMemorizationWorkspace(
             [attemptRecord],
           );
 
-          const baseSnapshot = effectiveBase
-            ? cloneWorkspaceRecord(effectiveBase)
-            : null;
+          const baseSnapshot = effectiveBase ? cloneWorkspaceRecord(effectiveBase) : null;
           const result: MemorizationRecord = attachRatingOrigin(
             {
               ...computed,
@@ -603,15 +559,10 @@ export function useMemorizationWorkspace(
               lastReviewedAt: nowMs,
               wordPerformance: mergedWords,
               totalReviewMinutes: Number(
-                (
-                  (effectiveBase?.totalReviewMinutes ?? 0) + addedMinutes
-                ).toFixed(2),
+                ((effectiveBase?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
               ),
-              favorite:
-                effectiveBase?.favorite ?? computed.favorite ?? false,
-              tags: effectiveBase
-                ? [...effectiveBase.tags]
-                : (computed.tags ?? []),
+              favorite: effectiveBase?.favorite ?? computed.favorite ?? false,
+              tags: effectiveBase ? [...effectiveBase.tags] : (computed.tags ?? []),
               createdAt: effectiveBase?.createdAt ?? computed.createdAt,
               ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
             },
@@ -643,9 +594,7 @@ export function useMemorizationWorkspace(
           const atomicService = service as typeof service & {
             mutateMemorizedRecordAtomically?: <T>(
               targetCoords: MutateMemorizedRecordCoords,
-              mutator: (
-                current: MemorizationRecord | null,
-              ) => Promise<AtomicRecordMutationStep<T>>,
+              mutator: (current: MemorizationRecord | null) => Promise<AtomicRecordMutationStep<T>>,
               targetProfileId?: string,
             ) => Promise<{ persistedRecord: MemorizationRecord; result: T }>;
           };
@@ -668,83 +617,73 @@ export function useMemorizationWorkspace(
             committedLog = outcome.result;
           } else {
             const fallbackLockKey = `workspace:${profileId}:${coords.bookId}:${coords.chapter}:${active.number}:${coords.translationId}`;
-            const outcome = await withRecordMutationLock(
-              fallbackLockKey,
-              async () => {
-                const MAX_CAS_ATTEMPTS = 4;
-                for (let attempt = 0; attempt < MAX_CAS_ATTEMPTS; attempt++) {
-                  const before =
-                    typeof service.getMemorizedRecord === 'function'
-                      ? await service.getMemorizedRecord(
-                          coords.bookId,
-                          coords.chapter,
-                          active.number,
-                          coords.translationId,
-                          profileId,
-                        )
-                      : null;
+            const outcome = await withRecordMutationLock(fallbackLockKey, async () => {
+              const MAX_CAS_ATTEMPTS = 4;
+              for (let attempt = 0; attempt < MAX_CAS_ATTEMPTS; attempt++) {
+                const before =
+                  typeof service.getMemorizedRecord === 'function'
+                    ? await service.getMemorizedRecord(
+                        coords.bookId,
+                        coords.chapter,
+                        active.number,
+                        coords.translationId,
+                        profileId,
+                      )
+                    : null;
 
-                  const step = await computeStepFromLiveBase(before, false);
+                const step = await computeStepFromLiveBase(before, false);
 
-                  const after =
-                    typeof service.getMemorizedRecord === 'function'
-                      ? await service.getMemorizedRecord(
-                          coords.bookId,
-                          coords.chapter,
-                          active.number,
-                          coords.translationId,
-                          profileId,
-                        )
-                      : null;
+                const after =
+                  typeof service.getMemorizedRecord === 'function'
+                    ? await service.getMemorizedRecord(
+                        coords.bookId,
+                        coords.chapter,
+                        active.number,
+                        coords.translationId,
+                        profileId,
+                      )
+                    : null;
 
-                  if (!areOptionalRecordsEquivalent(before, after)) {
-                    if (attempt + 1 < MAX_CAS_ATTEMPTS) {
-                      continue;
-                    }
-                    throw new Error('Workspace rating CAS conflict');
+                if (!areOptionalRecordsEquivalent(before, after)) {
+                  if (attempt + 1 < MAX_CAS_ATTEMPTS) {
+                    continue;
                   }
-
-                  if (!step.skipWrite) {
-                    await service.saveMemorizedRecord(
-                      step.nextRecord,
-                      profileId,
-                    );
-                  }
-
-                  const persisted =
-                    typeof service.getMemorizedRecord === 'function'
-                      ? await service
-                          .getMemorizedRecord(
-                            coords.bookId,
-                            coords.chapter,
-                            active.number,
-                            coords.translationId,
-                            profileId,
-                          )
-                          .catch(() => null)
-                      : null;
-                  return {
-                    persistedRecord:
-                      persisted ?? (step.nextRecord as MemorizationRecord),
-                    result: step.result,
-                  };
+                  throw new Error('Workspace rating CAS conflict');
                 }
-                throw new Error('Workspace rating CAS conflict');
-              },
-            );
+
+                if (!step.skipWrite) {
+                  await service.saveMemorizedRecord(step.nextRecord, profileId);
+                }
+
+                const persisted =
+                  typeof service.getMemorizedRecord === 'function'
+                    ? await service
+                        .getMemorizedRecord(
+                          coords.bookId,
+                          coords.chapter,
+                          active.number,
+                          coords.translationId,
+                          profileId,
+                        )
+                        .catch(() => null)
+                    : null;
+                return {
+                  persistedRecord: persisted ?? (step.nextRecord as MemorizationRecord),
+                  result: step.result,
+                };
+              }
+              throw new Error('Workspace rating CAS conflict');
+            });
             saved = outcome.persistedRecord;
             committedLog = outcome.result;
           }
 
           if (
-            typeof (active.engine as { commitVerseRecord?: unknown })
-              .commitVerseRecord === 'function'
-          ) {
-            active.engine.commitVerseRecord(saved);
-          } else if (
-            typeof (active.engine as { syncRecord?: unknown }).syncRecord ===
+            typeof (active.engine as { commitVerseRecord?: unknown }).commitVerseRecord ===
             'function'
           ) {
+            active.engine.commitVerseRecord(saved);
+          } else if (typeof (active.engine as { syncRecord?: unknown }).syncRecord === 'function') {
             active.engine.syncRecord(saved);
           }
           state.persistedRecord = saved;
@@ -789,11 +728,9 @@ export function useMemorizationWorkspace(
 
         const persistedLogs =
           saved &&
-          typeof (service as { getReviewLogsForRecord?: unknown })
-            .getReviewLogsForRecord === 'function'
-            ? await service
-                .getReviewLogsForRecord(saved.id, profileId)
-                .catch(() => null)
+          typeof (service as { getReviewLogsForRecord?: unknown }).getReviewLogsForRecord ===
+            'function'
+            ? await service.getReviewLogsForRecord(saved.id, profileId).catch(() => null)
             : null;
 
         if (currentGeneration !== generation.current) return;
@@ -853,9 +790,7 @@ export function useMemorizationWorkspace(
     resetReveal: () => setRevealed(0),
     rate,
     compareWriting: (written) =>
-      verseText.trim() && written.trim()
-        ? compareWrittenRecall(written, verseText)
-        : null,
+      verseText.trim() && written.trim() ? compareWrittenRecall(written, verseText) : null,
     strategy:
       !record || record.fsrsState.stability <= 5
         ? 'progressive-masking'
@@ -867,24 +802,18 @@ export function useMemorizationWorkspace(
 }
 
 /** Legacy reference URLs, including ranges and disjoint verse selections. */
-export function parseWorkspaceReference(
-  reference: string,
-): WorkspaceCoords | null {
+export function parseWorkspaceReference(reference: string): WorkspaceCoords | null {
   const match = /^(.+?)\s+(\d+)(?::([\d.,-]+))?$/.exec(reference.trim());
   if (!match) return null;
   const bookId = resolveBookIdFromText(match[1]);
   const chapter = Number(match[2]);
   const verseNumbers = parsePracticeSelection(match[3] ?? '1');
-  if (!bookId || !Number.isSafeInteger(chapter) || chapter < 1 || !verseNumbers)
-    return null;
+  if (!bookId || !Number.isSafeInteger(chapter) || chapter < 1 || !verseNumbers) return null;
   return {
     bookId,
     chapter,
     verse: verseNumbers[0],
-    verseEnd:
-      verseNumbers.length > 1
-        ? verseNumbers[verseNumbers.length - 1]
-        : undefined,
+    verseEnd: verseNumbers.length > 1 ? verseNumbers[verseNumbers.length - 1] : undefined,
     verseNumbers,
     translationId: useSettingsStore.getState().bibleTranslation || 'lsg',
   };

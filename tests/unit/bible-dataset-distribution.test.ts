@@ -71,9 +71,9 @@ describe('findRemoteDatasetEntry', () => {
 
 describe('split projection (lazy loading)', () => {
   it('the index carries the structure without any verse text', () => {
-    const raw = JSON.parse(
-      readFileSync(`${SPLIT_DIR}/lsg/index.json`, 'utf8'),
-    ) as { books: Array<{ id: string; chapterVerseCounts: unknown[] }>; };
+    const raw = JSON.parse(readFileSync(`${SPLIT_DIR}/lsg/index.json`, 'utf8')) as {
+      books: Array<{ id: string; chapterVerseCounts: unknown[] }>;
+    };
     expect(raw.books.length).toBe(66);
     // Aucun texte : la sérialisation de l'index ne contient pas le premier
     // verset de la Genèse.
@@ -116,10 +116,7 @@ describe('split projection (lazy loading)', () => {
     expect(data.books.length).toBe(66);
     expect(data.books.reduce((n, b) => n + b.chapters.length, 0)).toBe(1189);
     expect(
-      data.books.reduce(
-        (n, b) => n + b.chapters.reduce((m, c) => m + c.verses.length, 0),
-        0,
-      ),
+      data.books.reduce((n, b) => n + b.chapters.reduce((m, c) => m + c.verses.length, 0), 0),
     ).toBe(31170);
   });
 });

@@ -33,14 +33,8 @@ function createIncompleteFixture() {
     join(root, 'src/i18n/locales/fr.ts'),
     "export const fr = { settingsPolish: { fixedPage: 'Verrouillée' } };",
   );
-  writeFileSync(
-    join(root, 'src/i18n/locales/dz.ts'),
-    'export const dz = { settingsPolish: {} };',
-  );
-  writeFileSync(
-    join(root, 'src/i18n/locales/tw.ts'),
-    'export const tw = { settingsPolish: {} };',
-  );
+  writeFileSync(join(root, 'src/i18n/locales/dz.ts'), 'export const dz = { settingsPolish: {} };');
+  writeFileSync(join(root, 'src/i18n/locales/tw.ts'), 'export const tw = { settingsPolish: {} };');
   return root;
 }
 
@@ -50,9 +44,7 @@ describe('machine translation drafts are not approved resources', () => {
     try {
       const output = join(root, 'draft');
       execFileSync(process.execPath, [exportDraftsScript, output], { cwd: root });
-      const manifest = JSON.parse(
-        readFileSync(join(output, 'manifest.json'), 'utf8'),
-      ) as {
+      const manifest = JSON.parse(readFileSync(join(output, 'manifest.json'), 'utf8')) as {
         status: string;
         unsupported: string[];
         locales: string[];
@@ -67,15 +59,9 @@ describe('machine translation drafts are not approved resources', () => {
       expect(csv).toContain('VFVAR');
       expect(csv).not.toContain('{{');
       writeFileSync(join(output, 'draft.csv'), 'translator work');
-      const retry = spawnSync(
-        process.execPath,
-        [exportDraftsScript, output],
-        { cwd: root },
-      );
+      const retry = spawnSync(process.execPath, [exportDraftsScript, output], { cwd: root });
       expect(retry.status).toBe(1);
-      expect(readFileSync(join(output, 'draft.csv'), 'utf8')).toBe(
-        'translator work',
-      );
+      expect(readFileSync(join(output, 'draft.csv'), 'utf8')).toBe('translator work');
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -115,11 +101,9 @@ describe('machine translation drafts are not approved resources', () => {
       );
       const targetPath = join(root, 'src/i18n/locales/dz.ts');
       const before = readFileSync(targetPath, 'utf8');
-      const result = spawnSync(
-        process.execPath,
-        [applyReviewedScript, file, '--write'],
-        { cwd: root },
-      );
+      const result = spawnSync(process.execPath, [applyReviewedScript, file, '--write'], {
+        cwd: root,
+      });
       expect(result.status).toBe(1);
       expect(result.stderr.toString()).toContain('Named approval required');
       expect(readFileSync(targetPath, 'utf8')).toBe(before);

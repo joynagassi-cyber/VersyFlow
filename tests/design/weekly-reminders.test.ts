@@ -28,7 +28,9 @@ const mocks = vi.hoisted(() => ({
   mock: false,
   requestPermissions: vi.fn(async () => ({ display: 'granted' })),
   checkPermissions: vi.fn(async () => ({ display: 'granted' })),
-  getPending: vi.fn(async () => ({ notifications: [{ id: 1 }, { id: 101 }, { id: 108 }, { id: 113 }, { id: 999 }] })),
+  getPending: vi.fn(async () => ({
+    notifications: [{ id: 1 }, { id: 101 }, { id: 108 }, { id: 113 }, { id: 999 }],
+  })),
   cancel: vi.fn(async (_opts?: { notifications: Array<{ id: number }> }) => undefined),
   schedule: vi.fn(async (_opts?: { notifications: unknown[] }) => ({ notifications: [] })),
 }));
@@ -55,7 +57,9 @@ const bodies = { review: 'review', memorization: 'memorization' };
 
 describe('planning hebdomadaire', () => {
   it('normalise les jours et conserve des valeurs sûres', () => {
-    expect(normalizeWeeklyPlan({ review: { enabled: true, time: '25:60', days: [2, 2, 99, 7] } }).review).toEqual({ enabled: true, time: '09:00', days: [2, 7] });
+    expect(
+      normalizeWeeklyPlan({ review: { enabled: true, time: '25:60', days: [2, 2, 99, 7] } }).review,
+    ).toEqual({ enabled: true, time: '09:00', days: [2, 7] });
   });
   it('sur le Web, enregistre sans prétendre programmer des notifications', async () => {
     expect(await applyWeeklyPlan(DEFAULT_WEEKLY_PLAN, bodies)).toBe('web');
@@ -64,32 +68,62 @@ describe('planning hebdomadaire', () => {
   });
   it('sur appareil, remplace seulement les IDs hebdomadaires et utilise les horaires choisis', async () => {
     mocks.native = true;
-    const plan = { review: { enabled: true, time: '09:30', days: [2, 7] as (2 | 7)[] }, memorization: { enabled: true, time: '20:15', days: [1] as 1[] } };
+    const plan = {
+      review: { enabled: true, time: '09:30', days: [2, 7] as (2 | 7)[] },
+      memorization: { enabled: true, time: '20:15', days: [1] as 1[] },
+    };
     expect(await applyWeeklyPlan(plan, bodies)).toBe('native');
     expect(mocks.cancel).toHaveBeenCalledWith({ notifications: [{ id: 101 }, { id: 113 }] });
-    expect(mocks.schedule).toHaveBeenCalledWith({ notifications: [
-      { id: 102, title: 'VersyFlow', body: 'review', schedule: { on: { weekday: 2, hour: 9, minute: 30 }, repeats: true } },
-      { id: 107, title: 'VersyFlow', body: 'review', schedule: { on: { weekday: 7, hour: 9, minute: 30 }, repeats: true } },
-      { id: 111, title: 'VersyFlow', body: 'memorization', schedule: { on: { weekday: 1, hour: 20, minute: 15 }, repeats: true } },
-    ] });
+    expect(mocks.schedule).toHaveBeenCalledWith({
+      notifications: [
+        {
+          id: 102,
+          title: 'VersyFlow',
+          body: 'review',
+          schedule: { on: { weekday: 2, hour: 9, minute: 30 }, repeats: true },
+        },
+        {
+          id: 107,
+          title: 'VersyFlow',
+          body: 'review',
+          schedule: { on: { weekday: 7, hour: 9, minute: 30 }, repeats: true },
+        },
+        {
+          id: 111,
+          title: 'VersyFlow',
+          body: 'memorization',
+          schedule: { on: { weekday: 1, hour: 20, minute: 15 }, repeats: true },
+        },
+      ],
+    });
   });
   it('un refus de permission ne sauvegarde pas un faux succès', async () => {
     mocks.native = true;
     mocks.requestPermissions.mockResolvedValueOnce({ display: 'denied' });
-    await expect(applyWeeklyPlan({ ...DEFAULT_WEEKLY_PLAN, review: { enabled: true, time: '09:00', days: [2] } }, bodies)).rejects.toThrow('permission-denied');
+    await expect(
+      applyWeeklyPlan(
+        { ...DEFAULT_WEEKLY_PLAN, review: { enabled: true, time: '09:00', days: [2] } },
+        bodies,
+      ),
+    ).rejects.toThrow('permission-denied');
     expect(mocks.schedule).not.toHaveBeenCalled();
     expect(localStorage.getItem(WEEKLY_PLAN_KEY)).toBeNull();
   });
   it('en démo native, ne consulte ni ne modifie les notifications de l’appareil', async () => {
     mocks.native = true;
     mocks.mock = true;
-    const plan = { ...DEFAULT_WEEKLY_PLAN, review: { enabled: true, time: '09:30', days: [2] as 2[] } };
+    const plan = {
+      ...DEFAULT_WEEKLY_PLAN,
+      review: { enabled: true, time: '09:30', days: [2] as 2[] },
+    };
     expect(await applyWeeklyPlan(plan, bodies)).toBe('demo');
     expect(JSON.parse(localStorage.getItem(WEEKLY_PLAN_KEY)!)).toEqual(plan);
     const service = new NotificationService();
     expect(await service.checkPermission()).toBe(false);
     expect(await service.ensurePermissions(true)).toBe(true);
-    expect(await service.scheduleDailyReminders({ enabled: true, frequency: 1, time: '08:00' }, 'demo')).toHaveLength(1);
+    expect(
+      await service.scheduleDailyReminders({ enabled: true, frequency: 1, time: '08:00' }, 'demo'),
+    ).toHaveLength(1);
     await service.scheduleDailyReminders({ enabled: false, frequency: 1, time: '08:00' }, 'demo');
     await service.cancelAll();
     expect(mocks.requestPermissions).not.toHaveBeenCalled();
@@ -102,7 +136,9 @@ describe('planning hebdomadaire', () => {
     mocks.native = true;
     const service = new NotificationService();
     await service.cancelAll();
-    mocks.checkPermissions.mockResolvedValueOnce({ display: 'prompt' }).mockResolvedValueOnce({ display: 'granted' });
+    mocks.checkPermissions
+      .mockResolvedValueOnce({ display: 'prompt' })
+      .mockResolvedValueOnce({ display: 'granted' });
     expect(await service.checkPermission()).toBe(false);
     expect(await service.ensurePermissions(true)).toBe(true);
     expect(mocks.requestPermissions).toHaveBeenCalled();
@@ -113,15 +149,29 @@ describe('planning hebdomadaire', () => {
     const service = new NotificationService();
     await service.cancelAll();
     // Global cancelAll() sweeps daily (1..3) AND weekly (101..107, 111..117) while leaving foreign IDs (108, 999) untouched
-    expect(mocks.cancel).toHaveBeenCalledWith({ notifications: [{ id: 1 }, { id: 101 }, { id: 113 }] });
+    expect(mocks.cancel).toHaveBeenCalledWith({
+      notifications: [{ id: 1 }, { id: 101 }, { id: 113 }],
+    });
 
     mocks.cancel.mockClear();
     await service.scheduleDailyReminders({ enabled: true, frequency: 2, time: '08:00' }, 'daily');
     expect(mocks.cancel).toHaveBeenCalledWith({ notifications: [{ id: 1 }] });
-    expect(mocks.schedule).toHaveBeenCalledWith({ notifications: [
-      { id: 1, title: 'VersyFlow', body: 'daily', schedule: { on: { hour: 8, minute: 0 }, repeats: true } },
-      { id: 2, title: 'VersyFlow', body: 'daily', schedule: { on: { hour: 20, minute: 0 }, repeats: true } },
-    ] });
+    expect(mocks.schedule).toHaveBeenCalledWith({
+      notifications: [
+        {
+          id: 1,
+          title: 'VersyFlow',
+          body: 'daily',
+          schedule: { on: { hour: 8, minute: 0 }, repeats: true },
+        },
+        {
+          id: 2,
+          title: 'VersyFlow',
+          body: 'daily',
+          schedule: { on: { hour: 20, minute: 0 }, repeats: true },
+        },
+      ],
+    });
   });
 
   it('désactiver globalement les notifications supprime aussi les rappels hebdomadaires (101..107, 111..117) et bloque toute reprogrammation', async () => {
@@ -140,7 +190,9 @@ describe('planning hebdomadaire', () => {
     mocks.cancel.mockClear();
     const service = new NotificationService();
     await service.syncIntelligentSchedule({ settings: { enabled: false } });
-    expect(mocks.cancel).toHaveBeenCalledWith({ notifications: [{ id: 1 }, { id: 101 }, { id: 113 }] });
+    expect(mocks.cancel).toHaveBeenCalledWith({
+      notifications: [{ id: 1 }, { id: 101 }, { id: 113 }],
+    });
   });
 
   it('sur Android, une pratique avant l’heure prévue suspend le rappel hebdomadaire du jour (+7 j) et applique le garde-fou horaire', async () => {
@@ -158,7 +210,9 @@ describe('planning hebdomadaire', () => {
       };
     };
     let pendingQueue: PendingEntry[] = [];
-    mocks.getPending.mockImplementation(() => Promise.resolve({ notifications: [...pendingQueue] as Array<{ id: number }> }));
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({ notifications: [...pendingQueue] as Array<{ id: number }> }),
+    );
     mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const cancelled = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((item) => !cancelled.has(item.id));
@@ -188,7 +242,11 @@ describe('planning hebdomadaire', () => {
     // Avant la pratique : les 3 rappels hebdomadaires sont actifs, et 23:45 est protégé à 21:00
     const memBefore = pendingQueue.find((n) => n.id === 112);
     expect(memBefore?.schedule?.on).toEqual({ weekday: 2, hour: 21, minute: 0 });
-    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.on).toEqual({ weekday: 2, hour: 9, minute: 30 });
+    expect(pendingQueue.find((n) => n.id === 102)?.schedule?.on).toEqual({
+      weekday: 2,
+      hour: 9,
+      minute: 30,
+    });
 
     // À 08:15 (avant 09:30 !), l’utilisateur pratique un verset puis la synchronisation adaptative s’exécute
     const { useAppearanceStore } = await import('@/store/appearance-store');
@@ -290,10 +348,7 @@ describe('planning hebdomadaire', () => {
           cursor.setHours(sched.on.hour ?? 0, sched.on.minute ?? 0, 0, 0);
           while (cursor.getTime() <= endInclusive.getTime()) {
             const capWeekday = cursor.getDay() + 1;
-            if (
-              capWeekday === sched.on.weekday &&
-              cursor.getTime() >= startInclusive.getTime()
-            ) {
+            if (capWeekday === sched.on.weekday && cursor.getTime() >= startInclusive.getTime()) {
               fired.push({
                 id: item.id,
                 body: item.body,
@@ -321,25 +376,18 @@ describe('planning hebdomadaire', () => {
 
     // Vérifie les semaines 1..5 ET les semaines > 20 (semaines 20, 21, 22, 24, 29) sans rouvrir l’application
     const expectedMondays = [
-      new Date(2026, 11, 7),  // Semaine 1
+      new Date(2026, 11, 7), // Semaine 1
       new Date(2026, 11, 14), // Semaine 2
       new Date(2026, 11, 21), // Semaine 3
-      new Date(2027, 3, 19),  // Semaine 20 (19 avril 2027)
-      new Date(2027, 3, 26),  // Semaine 21 (26 avril 2027 — au-delà de 20 semaines !)
-      new Date(2027, 4, 3),   // Semaine 22 (3 mai 2027)
-      new Date(2027, 4, 17),  // Semaine 24 (17 mai 2027)
-      new Date(2027, 5, 21),  // Semaine 29 (21 juin 2027)
+      new Date(2027, 3, 19), // Semaine 20 (19 avril 2027)
+      new Date(2027, 3, 26), // Semaine 21 (26 avril 2027 — au-delà de 20 semaines !)
+      new Date(2027, 4, 3), // Semaine 22 (3 mai 2027)
+      new Date(2027, 4, 17), // Semaine 24 (17 mai 2027)
+      new Date(2027, 5, 21), // Semaine 29 (21 juin 2027)
     ];
 
     for (const monday of expectedMondays) {
-      const dayStart = new Date(
-        monday.getFullYear(),
-        monday.getMonth(),
-        monday.getDate(),
-        0,
-        0,
-        0,
-      );
+      const dayStart = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate(), 0, 0, 0);
       const dayEnd = new Date(
         monday.getFullYear(),
         monday.getMonth(),
@@ -424,7 +472,7 @@ describe('planning hebdomadaire', () => {
     let pendingQueue: SimNotif[] = [];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -433,10 +481,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      pendingQueue = [
-        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -515,7 +560,7 @@ describe('planning hebdomadaire', () => {
     ];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -524,10 +569,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      pendingQueue = [
-        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -632,7 +674,7 @@ describe('planning hebdomadaire', () => {
     }));
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -641,10 +683,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      pendingQueue = [
-        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -751,7 +790,7 @@ describe('planning hebdomadaire', () => {
     }));
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -760,10 +799,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      pendingQueue = [
-        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -855,7 +891,7 @@ describe('planning hebdomadaire', () => {
     }));
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -864,10 +900,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      pendingQueue = [
-        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -963,7 +996,7 @@ describe('planning hebdomadaire', () => {
     let pendingQueue: SimNotif[] = [];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -972,10 +1005,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      pendingQueue = [
-        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -1165,7 +1195,7 @@ describe('planning hebdomadaire', () => {
             await gate.promise;
           }
           return {
-            notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+            notifications: pendingQueue.map((n) => ({ ...n })),
           };
         });
         mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -1186,10 +1216,7 @@ describe('planning hebdomadaire', () => {
           const applySchedule = () => {
             const incoming = (opts?.notifications ?? []) as SimNotif[];
             const incomingIds = new Set(incoming.map((n) => n.id));
-            pendingQueue = [
-              ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-              ...incoming,
-            ];
+            pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
           };
           if (pauseNextStage && stage === 'schedule') {
             pauseNextStage = false;
@@ -1233,12 +1260,18 @@ describe('planning hebdomadaire', () => {
         if (stage !== 'schedule') {
           expect(scheduleCallsWhileReconverging, `${stage} via ${label}`).toBe(0);
         }
-        expect(pendingQueue.find((n) => n.id === 102), `${stage} via ${label}`).toBeUndefined();
+        expect(
+          pendingQueue.find((n) => n.id === 102),
+          `${stage} via ${label}`,
+        ).toBeUndefined();
         expect(
           pendingQueue.filter((n) => isWeeklyReminderId(n.id)),
           `${stage} via ${label}`,
         ).toEqual([]);
-        expect(pendingQueue.map((n) => n.id), `${stage} via ${label}`).toEqual([999]);
+        expect(
+          pendingQueue.map((n) => n.id),
+          `${stage} via ${label}`,
+        ).toEqual([999]);
         expect(loadWeeklyPlanCapacityState()?.globallyEnabled, `${stage} via ${label}`).toBe(false);
         expect(getDeferredWeeklyReconvergenceTimerCount(), `${stage} via ${label}`).toBe(0);
       }
@@ -1265,12 +1298,7 @@ describe('planning hebdomadaire', () => {
       memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
     };
 
-    const applyStages = [
-      'requestPermissions',
-      'getPending',
-      'cancel',
-      'schedule',
-    ] as const;
+    const applyStages = ['requestPermissions', 'getPending', 'cancel', 'schedule'] as const;
 
     for (const stage of applyStages) {
       localStorage.clear();
@@ -1313,7 +1341,7 @@ describe('planning hebdomadaire', () => {
           await stageGate;
         }
         return {
-          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+          notifications: pendingQueue.map((n) => ({ ...n })),
         };
       });
       mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -1335,10 +1363,7 @@ describe('planning hebdomadaire', () => {
         const applyIncoming = () => {
           const incoming = (opts?.notifications ?? []) as SimNotif[];
           const incomingIds = new Set(incoming.map((n) => n.id));
-          pendingQueue = [
-            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-            ...incoming,
-          ];
+          pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
         };
         if (pauseStage && stage === 'schedule') {
           pauseStage = false;
@@ -1372,15 +1397,17 @@ describe('planning hebdomadaire', () => {
         pendingQueue.filter((n) => isWeeklyReminderId(n.id)),
         `applyWeeklyPlan paused at ${stage}`,
       ).toEqual([]);
-      expect(pendingQueue.map((n) => n.id), `applyWeeklyPlan paused at ${stage}`).toEqual([999]);
+      expect(
+        pendingQueue.map((n) => n.id),
+        `applyWeeklyPlan paused at ${stage}`,
+      ).toEqual([999]);
       expect(
         loadWeeklyPlanCapacityState()?.globallyEnabled,
         `applyWeeklyPlan paused at ${stage}`,
       ).toBe(false);
-      expect(
-        getDeferredWeeklyReconvergenceTimerCount(),
-        `applyWeeklyPlan paused at ${stage}`,
-      ).toBe(0);
+      expect(getDeferredWeeklyReconvergenceTimerCount(), `applyWeeklyPlan paused at ${stage}`).toBe(
+        0,
+      );
 
       // Et une réactivation explicite ultérieure reprogramme proprement et repasse `globallyEnabled` à `true`
       const reenableOutcome = await applyWeeklyPlan(plan, bodies, {
@@ -1391,7 +1418,10 @@ describe('planning hebdomadaire', () => {
       });
       expect(reenableOutcome, `re-enable after ${stage}`).toBe('native');
       expect(loadWeeklyPlanCapacityState()?.globallyEnabled, `re-enable after ${stage}`).toBe(true);
-      expect(pendingQueue.some((n) => n.id === 102), `re-enable after ${stage}`).toBe(true);
+      expect(
+        pendingQueue.some((n) => n.id === 102),
+        `re-enable after ${stage}`,
+      ).toBe(true);
     }
   });
 
@@ -1415,12 +1445,7 @@ describe('planning hebdomadaire', () => {
       memorization: { enabled: true, time: '20:00', days: [2] as 2[] },
     };
 
-    const syncStages = [
-      'getPending',
-      'cancel',
-      'checkPermissions',
-      'schedule',
-    ] as const;
+    const syncStages = ['getPending', 'cancel', 'checkPermissions', 'schedule'] as const;
 
     for (const stage of syncStages) {
       localStorage.clear();
@@ -1457,7 +1482,7 @@ describe('planning hebdomadaire', () => {
           await stageGate;
         }
         return {
-          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+          notifications: pendingQueue.map((n) => ({ ...n })),
         };
       });
       mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -1487,10 +1512,7 @@ describe('planning hebdomadaire', () => {
         const applyIncoming = () => {
           const incoming = (opts?.notifications ?? []) as SimNotif[];
           const incomingIds = new Set(incoming.map((n) => n.id));
-          pendingQueue = [
-            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-            ...incoming,
-          ];
+          pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
         };
         if (pauseStage && stage === 'schedule') {
           pauseStage = false;
@@ -1534,9 +1556,10 @@ describe('planning hebdomadaire', () => {
       if (stage !== 'schedule') {
         expect(scheduleInvocations, `syncIntelligentSchedule paused at ${stage}`).toBe(0);
       }
-      expect(pendingQueue.map((n) => n.id), `syncIntelligentSchedule paused at ${stage}`).toEqual([
-        999,
-      ]);
+      expect(
+        pendingQueue.map((n) => n.id),
+        `syncIntelligentSchedule paused at ${stage}`,
+      ).toEqual([999]);
       expect(
         loadWeeklyPlanCapacityState()?.globallyEnabled,
         `syncIntelligentSchedule paused at ${stage}`,
@@ -1574,7 +1597,7 @@ describe('planning hebdomadaire', () => {
     });
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: weeklyOnlyQueue.map((n) => ({ ...n })) as never[],
+      notifications: weeklyOnlyQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -1591,10 +1614,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      weeklyOnlyQueue = [
-        ...weeklyOnlyQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      weeklyOnlyQueue = [...weeklyOnlyQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -1644,7 +1664,7 @@ describe('planning hebdomadaire', () => {
     // 1. Préemption synchrone immédiate (pendant `import(...)` / `reconvergenceChain`, avant tout appel natif)
     let pendingQueue: SimNotif[] = [{ id: 999, title: 'Foreign', body: 'keep' }];
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
     mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
@@ -1653,10 +1673,7 @@ describe('planning hebdomadaire', () => {
     mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
-      pendingQueue = [
-        ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-        ...incoming,
-      ];
+      pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
       return { notifications: [] };
     });
 
@@ -1722,7 +1739,7 @@ describe('planning hebdomadaire', () => {
           await stageGate;
         }
         return {
-          notifications: pendingQueue.map((n) => ({ ...n })) as never[],
+          notifications: pendingQueue.map((n) => ({ ...n })),
         };
       });
       mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
@@ -1761,10 +1778,7 @@ describe('planning hebdomadaire', () => {
         const applyIncoming = () => {
           const incoming = (opts?.notifications ?? []) as SimNotif[];
           const incomingIds = new Set(incoming.map((n) => n.id));
-          pendingQueue = [
-            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-            ...incoming,
-          ];
+          pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
         };
         if (pauseStage && stage === 'schedule') {
           pauseStage = false;
@@ -1843,10 +1857,7 @@ describe('planning hebdomadaire', () => {
         const incoming = (opts?.notifications ?? []) as SimNotif[];
         const applyIncoming = () => {
           const incomingIds = new Set(incoming.map((n) => n.id));
-          pendingQueue = [
-            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-            ...incoming,
-          ];
+          pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
         };
         if (interceptFirstSchedule) {
           interceptFirstSchedule = false;
@@ -2001,10 +2012,7 @@ describe('planning hebdomadaire', () => {
         const incoming = (opts?.notifications ?? []) as SimNotif[];
         const applyIncoming = () => {
           const incomingIds = new Set(incoming.map((n) => n.id));
-          pendingQueue = [
-            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-            ...incoming,
-          ];
+          pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
         };
         if (interceptSyncSchedule && incoming.some((n) => n.id >= 201 && n.id <= 298)) {
           interceptSyncSchedule = false;
@@ -2058,10 +2066,7 @@ describe('planning hebdomadaire', () => {
         const incoming = (opts?.notifications ?? []) as SimNotif[];
         const applyIncoming = () => {
           const incomingIds = new Set(incoming.map((n) => n.id));
-          pendingQueue = [
-            ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-            ...incoming,
-          ];
+          pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
         };
         if (interceptDaily08h && incoming.some((n) => n.id === 1)) {
           interceptDaily08h = false;
@@ -2104,14 +2109,12 @@ describe('planning hebdomadaire', () => {
     let pendingQueue: SimNotif[] = [];
 
     mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })) as never,
+      notifications: pendingQueue.map((n) => ({ ...n })),
     }));
-    mocks.cancel.mockImplementation(
-      async (opts?: { notifications: Array<{ id: number }> }) => {
-        const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
-        pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
-      },
-    );
+    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
+      pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+    });
 
     vi.useFakeTimers();
     try {
@@ -2139,27 +2142,22 @@ describe('planning hebdomadaire', () => {
         });
         let interceptFirstSchedule = true;
 
-        mocks.schedule.mockImplementation(
-          async (opts?: { notifications: unknown[] }) => {
-            const incoming = (opts?.notifications ?? []) as SimNotif[];
-            const applyIncoming = () => {
-              const incomingIds = new Set(incoming.map((n) => n.id));
-              pendingQueue = [
-                ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-                ...incoming,
-              ];
-            };
-            if (interceptFirstSchedule) {
-              interceptFirstSchedule = false;
-              notifyEnteredDelayedSchedule();
-              await delayedScheduleGate;
-              applyIncoming();
-              return { notifications: [] };
-            }
+        mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+          const incoming = (opts?.notifications ?? []) as SimNotif[];
+          const applyIncoming = () => {
+            const incomingIds = new Set(incoming.map((n) => n.id));
+            pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
+          };
+          if (interceptFirstSchedule) {
+            interceptFirstSchedule = false;
+            notifyEnteredDelayedSchedule();
+            await delayedScheduleGate;
             applyIncoming();
             return { notifications: [] };
-          },
-        );
+          }
+          applyIncoming();
+          return { notifications: [] };
+        });
 
         const firstApply = applyWeeklyPlan(mondayDualSlotsPlan, bodies, {
           globalEnabled: true,
@@ -2175,12 +2173,8 @@ describe('planning hebdomadaire', () => {
           completedToday: true,
         });
         // À 08:15 avant la réponse retardée, la file contient les one-shots différés (+7j..+36j)
-        expect(pendingQueue.find((n) => n.id === 102)?.schedule).toHaveProperty(
-          'at',
-        );
-        expect(pendingQueue.find((n) => n.id === 112)?.schedule).toHaveProperty(
-          'at',
-        );
+        expect(pendingQueue.find((n) => n.id === 102)?.schedule).toHaveProperty('at');
+        expect(pendingQueue.find((n) => n.id === 112)?.schedule).toHaveProperty('at');
 
         // L’horloge avance jusqu’à 21:00 (après 09:30 ET 20:00) sans que les minuteurs JS aient tourné
         // (suspension OS), puis la réponse native retardée arrive à 21:00 :
@@ -2197,9 +2191,7 @@ describe('planning hebdomadaire', () => {
           on: { weekday: 2, hour: 20, minute: 0 },
           repeats: true,
         });
-        expect(
-          pendingQueue.filter((n) => n.id >= 10000 && n.id <= 11399),
-        ).toHaveLength(0);
+        expect(pendingQueue.filter((n) => n.id >= 10000 && n.id <= 11399)).toHaveLength(0);
         expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
       }
 
@@ -2226,27 +2218,22 @@ describe('planning hebdomadaire', () => {
         });
         let interceptFirst = true;
 
-        mocks.schedule.mockImplementation(
-          async (opts?: { notifications: unknown[] }) => {
-            const incoming = (opts?.notifications ?? []) as SimNotif[];
-            const applyIncoming = () => {
-              const incomingIds = new Set(incoming.map((n) => n.id));
-              pendingQueue = [
-                ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-                ...incoming,
-              ];
-            };
-            if (interceptFirst) {
-              interceptFirst = false;
-              notifyEnteredRolloverSchedule();
-              await rolloverScheduleGate;
-              applyIncoming();
-              return { notifications: [] };
-            }
+        mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+          const incoming = (opts?.notifications ?? []) as SimNotif[];
+          const applyIncoming = () => {
+            const incomingIds = new Set(incoming.map((n) => n.id));
+            pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
+          };
+          if (interceptFirst) {
+            interceptFirst = false;
+            notifyEnteredRolloverSchedule();
+            await rolloverScheduleGate;
             applyIncoming();
             return { notifications: [] };
-          },
-        );
+          }
+          applyIncoming();
+          return { notifications: [] };
+        });
 
         const firstApply = applyWeeklyPlan(monTuePlan, bodies, {
           globalEnabled: true,
@@ -2283,9 +2270,7 @@ describe('planning hebdomadaire', () => {
           on: { weekday: 3, hour: 20, minute: 0 },
           repeats: true,
         });
-        expect(
-          pendingQueue.filter((n) => n.id >= 10000 && n.id <= 11399),
-        ).toHaveLength(0);
+        expect(pendingQueue.filter((n) => n.id >= 10000 && n.id <= 11399)).toHaveLength(0);
         expect(getDeferredWeeklyReconvergenceTimerCount()).toBe(0);
       }
 
@@ -2312,27 +2297,22 @@ describe('planning hebdomadaire', () => {
         });
         let interceptFirst = true;
 
-        mocks.schedule.mockImplementation(
-          async (opts?: { notifications: unknown[] }) => {
-            const incoming = (opts?.notifications ?? []) as SimNotif[];
-            const applyIncoming = () => {
-              const incomingIds = new Set(incoming.map((n) => n.id));
-              pendingQueue = [
-                ...pendingQueue.filter((n) => !incomingIds.has(n.id)),
-                ...incoming,
-              ];
-            };
-            if (interceptFirst) {
-              interceptFirst = false;
-              notifyEnteredPracticeRace();
-              await practiceRaceGate;
-              applyIncoming();
-              return { notifications: [] };
-            }
+        mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+          const incoming = (opts?.notifications ?? []) as SimNotif[];
+          const applyIncoming = () => {
+            const incomingIds = new Set(incoming.map((n) => n.id));
+            pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
+          };
+          if (interceptFirst) {
+            interceptFirst = false;
+            notifyEnteredPracticeRace();
+            await practiceRaceGate;
             applyIncoming();
             return { notifications: [] };
-          },
-        );
+          }
+          applyIncoming();
+          return { notifications: [] };
+        });
 
         const firstApply = applyWeeklyPlan(mondayPlan, bodies, {
           globalEnabled: true,
@@ -2354,9 +2334,7 @@ describe('planning hebdomadaire', () => {
 
         // À 08:30 l’utilisateur réalise une pratique de mémorisation, puis à 08:45 la requête retardée se termine :
         vi.setSystemTime(new Date(2026, 10, 30, 8, 30, 0));
-        const { getMemorizationService } = await import(
-          '@/services/memorization-service-factory'
-        );
+        const { getMemorizationService } = await import('@/services/memorization-service-factory');
         const { Rating } = await import('@/domains/fsrs');
         await getMemorizationService().recordLearningAttempt({
           bookId: 'psa',

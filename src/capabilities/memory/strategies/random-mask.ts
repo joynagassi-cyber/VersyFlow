@@ -27,12 +27,9 @@ export function useRandomMask() {
     updateSession({ revealedWordIndices: maskedIndices });
   }, [sessionState, maskPercentage, updateSession]);
 
-  const setMaskLevel = useCallback(
-    (percentage: number) => {
-      setMaskPercentage(percentage);
-    },
-    []
-  );
+  const setMaskLevel = useCallback((percentage: number) => {
+    setMaskPercentage(percentage);
+  }, []);
 
   return {
     maskPercentage,

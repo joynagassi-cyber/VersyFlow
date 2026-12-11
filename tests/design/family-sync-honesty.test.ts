@@ -65,9 +65,7 @@ describe('synchronisation familiale — aucun envoi promis', () => {
   for (const lang of ['fr', 'en'] as const) {
     it(`le catalogue ${lang} ne promet pas d’envoi vers un serveur`, () => {
       const text = blocks[lang].toLowerCase().replace(/’/g, "'");
-      const found = FORBIDDEN.filter(({ pattern }) => pattern.test(text)).map(
-        ({ label }) => label,
-      );
+      const found = FORBIDDEN.filter(({ pattern }) => pattern.test(text)).map(({ label }) => label);
       expect(found).toEqual([]);
     });
   }
@@ -80,8 +78,16 @@ describe('synchronisation familiale — aucun envoi promis', () => {
   });
 
   it('les clés retirées ne sont plus référencées par un écran', () => {
-    for (const key of ['familyPlus.pendingHint2', 'familyPlus.offlineHint', 'familyPlus.pendingHint']) {
-      const hits = ['app/family/session/live.tsx', 'app/family/sync.tsx', 'app/family/session/prepare.tsx']
+    for (const key of [
+      'familyPlus.pendingHint2',
+      'familyPlus.offlineHint',
+      'familyPlus.pendingHint',
+    ]) {
+      const hits = [
+        'app/family/session/live.tsx',
+        'app/family/sync.tsx',
+        'app/family/session/prepare.tsx',
+      ]
         .map((file) => readFileSync(join(ROOT, file), 'utf8'))
         .filter((source) => source.includes(key));
       expect(`${key} : ${hits.length}`).toBe(`${key} : 0`);

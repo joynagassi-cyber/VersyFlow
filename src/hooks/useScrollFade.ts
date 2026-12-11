@@ -41,8 +41,7 @@ export function computeScrollFade(
   };
 }
 
-const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 /**
  * Hook `useScrollFade(ref)` — maintient les variables CSS `--ml` et `--mr`
@@ -74,9 +73,7 @@ export function useScrollFade(
     );
     el.style.setProperty('--ml', next.ml);
     el.style.setProperty('--mr', next.mr);
-    setFade((prev) =>
-      prev.ml === next.ml && prev.mr === next.mr ? prev : next,
-    );
+    setFade((prev) => (prev.ml === next.ml && prev.mr === next.mr ? prev : next));
   }, [ref, fadePx]);
 
   useIsomorphicLayoutEffect(() => {
@@ -98,16 +95,10 @@ export function useScrollFade(
       window.addEventListener('resize', onWindowResize, { passive: true });
     }
 
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => sync())
-        : null;
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => sync()) : null;
     ro?.observe(el);
 
-    const mo =
-      typeof MutationObserver !== 'undefined'
-        ? new MutationObserver(() => sync())
-        : null;
+    const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(() => sync()) : null;
     mo?.observe(el, { childList: true, subtree: false });
 
     return () => {

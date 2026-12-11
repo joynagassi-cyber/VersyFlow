@@ -11,13 +11,7 @@ vi.mock('react-i18next', () => ({
 }));
 vi.mock('@/hooks/useFamilyRoom', () => ({ useFamilyRoom: room }));
 vi.mock('@/components/family/FamilyKit', () => ({
-  FamilyHubPage: ({
-    title,
-    children,
-  }: {
-    title: string;
-    children: React.ReactNode;
-  }) => (
+  FamilyHubPage: ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div>
       <h1>{title}</h1>
       {children}
@@ -47,9 +41,7 @@ describe('famille — calendrier, défi, activité de la famille active', () => 
   it('n’affiche aucune activité ni aucun défi inventé', () => {
     render(<FamilyHome />);
     expect(screen.getByText('homeDesign.activityEmpty')).toBeTruthy();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'homeDesign.launchChallenge' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'homeDesign.launchChallenge' }));
     expect(navigate).toHaveBeenCalledWith('/family/challenges/new');
   });
   it('exclut les autres familles et enregistre une seule réaction par activation', () => {
@@ -63,17 +55,14 @@ describe('famille — calendrier, défi, activité de la famille active', () => 
       reactions: {},
     };
     useFamilyRoomStore.setState({
-      activities: [
-        entry,
-        { ...entry, id: 'b', familyId: 'other', target: 'private' },
-      ],
+      activities: [entry, { ...entry, id: 'b', familyId: 'other', target: 'private' }],
     });
     render(<FamilyHome />);
     expect(screen.queryByText(/private/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'homeDesign.cheer' }));
     expect(useFamilyRoomStore.getState().activities[0].reactions.cheer).toBe(1);
     expect(
-      screen.getByRole('button', {name: /homeDesign.cheered/}).hasAttribute('disabled'),
+      screen.getByRole('button', { name: /homeDesign.cheered/ }).hasAttribute('disabled'),
     ).toBe(true);
   });
   it('permet de reprendre le chargement des membres en échec', () => {
@@ -99,8 +88,6 @@ describe('famille — calendrier, défi, activité de la famille active', () => 
     render(<FamilyHome />);
     fireEvent.click(screen.getByRole('button', { name: 'auth.login' }));
     expect(navigate).toHaveBeenCalledWith('/auth/login');
-    expect(
-      screen.queryByRole('button', { name: 'homeDesign.create' }),
-    ).toBeNull();
+    expect(screen.queryByRole('button', { name: 'homeDesign.create' })).toBeNull();
   });
 });

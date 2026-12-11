@@ -25,10 +25,7 @@ import {
   uiFontFamilyOf,
 } from '@/theme/theme-fonts';
 import { applyThemeToDocument, resolveTheme } from '@/theme/resolve-theme';
-import {
-  applySurfaceTriplets,
-  applyThemeColor,
-} from '@/theme/surface-triplets';
+import { applySurfaceTriplets, applyThemeColor } from '@/theme/surface-triplets';
 import { applyAppIcon } from '@/theme/app-icons';
 import { useMotionGuard } from '@/hooks/useMotionGuard';
 
@@ -162,13 +159,7 @@ export function ThemeManager() {
       letterSpacing: bibleLetterSpacing,
       lineLength: bibleLineLength,
     });
-  }, [
-    bibleFontFamily,
-    bibleFontSize,
-    bibleLineHeight,
-    bibleLetterSpacing,
-    bibleLineLength,
-  ]);
+  }, [bibleFontFamily, bibleFontSize, bibleLineHeight, bibleLetterSpacing, bibleLineLength]);
 
   return null;
 }

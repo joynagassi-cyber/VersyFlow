@@ -142,13 +142,13 @@ describe('SessionEngine — Passage Support', () => {
       engine.initPassage(passageTexts, 'target-1', 'passage');
       engine.startPreview();
 
-      const firstVerseWords = passageTexts[0].split(/\s+/).filter(w => w.length > 0);
+      const firstVerseWords = passageTexts[0].split(/\s+/).filter((w) => w.length > 0);
       expect(engine.getState().words).toEqual(firstVerseWords);
       expect(engine.getState().totalWords).toBe(firstVerseWords.length);
 
       // Move to second verse
       engine.revealNextVerse();
-      const secondVerseWords = passageTexts[1].split(/\s+/).filter(w => w.length > 0);
+      const secondVerseWords = passageTexts[1].split(/\s+/).filter((w) => w.length > 0);
       expect(engine.getState().words).toEqual(secondVerseWords);
       expect(engine.getState().totalWords).toBe(secondVerseWords.length);
     });
@@ -213,7 +213,9 @@ describe('SessionEngine — Passage Support', () => {
       const state = engine.getState();
       // revealNextVerse sets phase to 'revealing'
       expect(state.verseText).toBe(passageTexts[1]);
-      expect(state.totalWords).toBe(passageTexts[1].split(/\s+/).filter(w => w.length > 0).length);
+      expect(state.totalWords).toBe(
+        passageTexts[1].split(/\s+/).filter((w) => w.length > 0).length,
+      );
     });
 
     it('should handle targetId and targetType correctly', () => {

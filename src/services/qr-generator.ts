@@ -13,7 +13,11 @@ export interface QRPayload {
 /**
  * Generate a QR-safe payload from an invitation
  */
-export function generateQRPayload(invitation: { token: string; familyId: string; createdAt: number }): string {
+export function generateQRPayload(invitation: {
+  token: string;
+  familyId: string;
+  createdAt: number;
+}): string {
   const payload: QRPayload = {
     type: 'family_invitation',
     token: invitation.token,

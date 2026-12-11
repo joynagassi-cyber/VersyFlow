@@ -26,15 +26,28 @@ export interface StatCardProps {
   className?: string;
 }
 
-export function StatCard({ title, icon, value, unit, hint, visual, onClick, className }: StatCardProps) {
+export function StatCard({
+  title,
+  icon,
+  value,
+  unit,
+  hint,
+  visual,
+  onClick,
+  className,
+}: StatCardProps) {
   const content = (
     <>
       <div className="flex items-center gap-2">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface-tint text-text-secondary">
           <DuoIcon icon={icon} size={20} />
         </span>
-        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-text-primary">{title}</span>
-        {onClick && <DuoIcon icon={ChevronRight} size={16} className="directional shrink-0 text-text-muted" />}
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-text-primary">
+          {title}
+        </span>
+        {onClick && (
+          <DuoIcon icon={ChevronRight} size={16} className="directional shrink-0 text-text-muted" />
+        )}
       </div>
 
       <div className="mt-3 flex items-end justify-between gap-3">

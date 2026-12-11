@@ -19,13 +19,8 @@ export function BibleQuickSettings() {
         ⋯
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          className="reader-tool-dialog"
-          aria-describedby={undefined}
-        >
-          <DialogTitle>
-            {t('bible.quickSettings', 'Réglages de lecture')}
-          </DialogTitle>
+        <DialogContent className="reader-tool-dialog" aria-describedby={undefined}>
+          <DialogTitle>{t('bible.quickSettings', 'Réglages de lecture')}</DialogTitle>
           <div className="space-y-5">
             <label className="block">
               {t('bible.fontSize', 'Taille du texte')} · {a.bibleFontSize}px

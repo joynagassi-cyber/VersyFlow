@@ -30,13 +30,16 @@ if (t.trim() !== 'word') console.log('  ⚠ expected "word"');
 // --- Test 3: real MAT 5:3 line ---
 const matSrc = readFileSync('data/bible/raw/fra/fraLSG_usfm/70-MATfraLSG.usfm', 'utf8');
 const matLines = matSrc.split(/\r?\n/);
-const heureuxLine = matLines.find(l => l.includes('Heureux'));
+const heureuxLine = matLines.find((l) => l.includes('Heureux'));
 if (heureuxLine) {
   const raw = heureuxLine.replace(/^\\v 3\s*/, '');
   console.log('MAT 5:3 raw:', JSON.stringify(raw.slice(0, 120)));
   t = raw;
   for (const [re, repl] of CLEANERS) t = t.replace(re, repl);
-  t = t.replace(new RegExp(String.fromCharCode(92, 92) + 'q[0-9]?' + String.fromCharCode(92) + 's?', 'g'), ' ');
+  t = t.replace(
+    new RegExp(String.fromCharCode(92, 92) + 'q[0-9]?' + String.fromCharCode(92) + 's?', 'g'),
+    ' ',
+  );
   t = t.replace(/[ \t]+/g, ' ').trim();
   console.log('MAT 5:3 final:', JSON.stringify(t.slice(0, 80)));
   if (t.includes('*')) console.log('  ⚠ still has * !');
@@ -44,7 +47,7 @@ if (heureuxLine) {
 
 // --- Test 4: RE_* patterns against real data ---
 // Check that RE_ID matches \id lines
-const C = String.fromCharCode(92);  // one backslash char (B in the file)
+const C = String.fromCharCode(92); // one backslash char (B in the file)
 const P = String.fromCharCode(92, 92);
 const OPEN = String.fromCharCode(40);
 const CLOSE = String.fromCharCode(41);
@@ -56,7 +59,30 @@ const m = testId.match(RE_ID);
 console.log('  match:', m ? m[1] : 'NULL');
 
 // --- Test 5: RE_V against real verse line ---
-const RE_V = new RegExp('^' + P + 'v ' + C + 's+' + OPEN + '(' + C + 'd+)' + CLOSE + C + 's*' + OPEN + '(' + C + '[' + C + 's' + C + 'S]*' + C + ']*)$');
+const RE_V = new RegExp(
+  '^' +
+    P +
+    'v ' +
+    C +
+    's+' +
+    OPEN +
+    '(' +
+    C +
+    'd+)' +
+    CLOSE +
+    C +
+    's*' +
+    OPEN +
+    '(' +
+    C +
+    '[' +
+    C +
+    's' +
+    C +
+    'S]*' +
+    C +
+    ']*)$',
+);
 const testV = C + 'v 3  Heureux ' + String.fromCharCode(92) + 'w les* ';
 console.log('RE_V test:', JSON.stringify(testV));
 const mv = testV.match(RE_V);

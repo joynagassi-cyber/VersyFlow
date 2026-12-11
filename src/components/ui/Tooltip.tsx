@@ -93,12 +93,8 @@ export function Tooltip({
         VIEWPORT_PADDING_PX + 36,
         Math.min(vw - VIEWPORT_PADDING_PX - 36, rect.left + rect.width / 2),
       );
-      const placement: 'top' | 'bottom' =
-        rect.top < TOP_FLIP_THRESHOLD_PX ? 'bottom' : 'top';
-      const y =
-        placement === 'top'
-          ? rect.top - ANCHOR_GAP_PX
-          : rect.bottom + ANCHOR_GAP_PX;
+      const placement: 'top' | 'bottom' = rect.top < TOP_FLIP_THRESHOLD_PX ? 'bottom' : 'top';
+      const y = placement === 'top' ? rect.top - ANCHOR_GAP_PX : rect.bottom + ANCHOR_GAP_PX;
 
       anchorRef.current = target;
       setCoords({ x: clampedX, y, placement });
@@ -148,13 +144,10 @@ export function Tooltip({
 
   const handlePointerEnter = (event: ReactPointerEvent<HTMLElement>) => {
     if (typeof childProps.onPointerEnter === 'function') {
-      (childProps.onPointerEnter as (e: ReactPointerEvent<HTMLElement>) => void)(
-        event,
-      );
+      (childProps.onPointerEnter as (e: ReactPointerEvent<HTMLElement>) => void)(event);
     }
     const pointerType =
-      (event.nativeEvent as { pointerType?: string } | undefined)?.pointerType ??
-      event.pointerType;
+      (event.nativeEvent as { pointerType?: string } | undefined)?.pointerType ?? event.pointerType;
     if (disabled || !label || pointerType === 'touch') return;
     pointerDownRef.current = false;
     const target = event.currentTarget;
@@ -171,9 +164,7 @@ export function Tooltip({
 
   const handlePointerLeave = (event: ReactPointerEvent<HTMLElement>) => {
     if (typeof childProps.onPointerLeave === 'function') {
-      (childProps.onPointerLeave as (e: ReactPointerEvent<HTMLElement>) => void)(
-        event,
-      );
+      (childProps.onPointerLeave as (e: ReactPointerEvent<HTMLElement>) => void)(event);
     }
     pointerDownRef.current = false;
     hide();
@@ -181,9 +172,7 @@ export function Tooltip({
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (typeof childProps.onPointerDown === 'function') {
-      (childProps.onPointerDown as (e: ReactPointerEvent<HTMLElement>) => void)(
-        event,
-      );
+      (childProps.onPointerDown as (e: ReactPointerEvent<HTMLElement>) => void)(event);
     }
     pointerDownRef.current = true;
     hide();
@@ -209,9 +198,7 @@ export function Tooltip({
   };
 
   const existingDescribedBy =
-    typeof childProps['aria-describedby'] === 'string'
-      ? childProps['aria-describedby']
-      : undefined;
+    typeof childProps['aria-describedby'] === 'string' ? childProps['aria-describedby'] : undefined;
   const mergedDescribedBy = isOpen
     ? existingDescribedBy
       ? `${existingDescribedBy} ${tooltipId}`

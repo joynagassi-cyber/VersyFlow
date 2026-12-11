@@ -6,6 +6,7 @@
 > sous **libre accès** uniquement (PD / CC0 / CC-BY — sans NC ni SA).
 >
 > **Règle de licence (non négociable, cf. `SCRAPE_PLAN.md`)** :
+>
 > - PD (Public Domain), CC0, CC-BY → **acceptés**
 > - CC-BY-SA, CC-BY-NC, CC-BY-ND → **exclus** (share-alike / non-commerciaux inacceptables)
 > - Versions propriétaires (Lockman, SBB, NIV, ESV, KOB, RVR-1960, GNB, LSG-21, NIV-PT,
@@ -18,14 +19,14 @@
 
 ## Légende des statuts
 
-| Statut | Signification |
-|---|---|
-| `ready` | USFM 66/66 téléchargé dans `data/bible/raw/`, licence PD/CC-BY confirmée, prêt à `bible:build` |
-| `ready-SA` | USFM 66/66 téléchargé, licence CC BY-SA (exclure par politique, conserver à titre documentaire si politique évolue) |
-| `incomplete` | USFM partiel (< 66/66) téléchargé, non constructible sans archive complète |
-| `à trouver` | pas d'USFM complet libre accessible à ce jour ; identifier source ou version alternative |
-| `exclu-licence` | version dominante est sous licence restrictive (ND/NC/propriétaire) ; substitut libre à chercher |
-| `catalog-existant` | déjà dans `dataset-catalog.json` (construit ou pending) |
+| Statut             | Signification                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `ready`            | USFM 66/66 téléchargé dans `data/bible/raw/`, licence PD/CC-BY confirmée, prêt à `bible:build`                      |
+| `ready-SA`         | USFM 66/66 téléchargé, licence CC BY-SA (exclure par politique, conserver à titre documentaire si politique évolue) |
+| `incomplete`       | USFM partiel (< 66/66) téléchargé, non constructible sans archive complète                                          |
+| `à trouver`        | pas d'USFM complet libre accessible à ce jour ; identifier source ou version alternative                            |
+| `exclu-licence`    | version dominante est sous licence restrictive (ND/NC/propriétaire) ; substitut libre à chercher                    |
+| `catalog-existant` | déjà dans `dataset-catalog.json` (construit ou pending)                                                             |
 
 ---
 
@@ -35,7 +36,7 @@
 
 - **Version dominante et récitée** : 和合本 (CUV, Chuhe-ho / Union Version, 1919)
 - **Libre accès ?** : le CUV original 1919 est PD aux États-Unis ; les éditions ré-imprimées
-  (cu89t sur eBible) sont clairement marquées *Public Domain* → **PD ✅**
+  (cu89t sur eBible) sont clairement marquées _Public Domain_ → **PD ✅**
 - **Source USFM** : `cmn-cu89t` eBible — `https://ebible.org/Scriptures/cmn-cu89t_usfm.zip`
 - **Format** : USFM, 66/66 téléchargé dans `data/bible/raw/zh-hant/cmn-cu89t_usfm/`
 - **Statut** : `ready` (PD, 66/66)
@@ -367,75 +368,53 @@
 
 ## Tableau récapitulatif (30 lignes)
 
-| # | Langue (code) | Version recommandée | Licence | Statut | Effort |
-|---|---|---|---|---|---|
-| 1 | Chinois trad. (zh-Hant) | CUV 和合本 (cmn-cu89t) | PD | ready | petit |
-| 2 | Japonais (ja) | Shin-Kaikyaku 1965 (jpn1965) | PD | incomplete (27/66) | moyen |
-| 3 | Coréen (ko) | 한문 1910 (kor) | PD | catalog-existant | n/a |
-| 4 | Thaï (th) | Thai KJV / Thai Freedom (thafb) | PD (thafb) / NC-ND (thakjv exclue) | incomplete (46/66) | gros |
-| 5 | Vietnamien (vi) | Kinh Thánh 1925 (vie1934) | PD (NT 2019, OT 2021) | ready | petit |
-| 6 | Indonésien (id) / Malais (ms) | Alkitab TB 1974 (propriétaire) | NC / propriétaire | exclu-licence | gros |
-| 7 | Birman (my) | Judson 1956 (myajvb) | PD | ready | petit |
-| 8 | Khmer (km) | Khmer Standard 2005 / Hammond 1954 (khm / khm-h) | propriétaire UBS | exclu-licence | gros |
-| 9 | Lao (lo) | Lao KJV | ? | à trouver | gros |
-| 10 | Népali (ne) | Nepali ULB 2019 (npiulb) | CC BY-SA | ready-SA | petit |
-| 11 | Bengali (bn) | IRV 2018-19 (benirv) | CC BY-SA | ready-SA | petit |
-| 12 | Hindi (hi) | IRV 2017 (hin2017) | CC BY-SA | catalog-existant | n/a |
-| 13 | Tamoul (ta) | IRV 2017 (tam2017) | CC BY-SA | ready-SA | petit |
-| 14 | Télougou (te) | IRV 2017 (tel2017) | CC BY-SA | ready-SA | petit |
-| 15 | Malayalam (ml) | IRV (mal) | CC BY-SA | catalog-existant | n/a |
-| 16 | Sinhalais (si) | Bible Society of Ceylon 1955 | propriétaire | à trouver | gros |
-| 17 | Ourdou (ur) | IRV 2019 (urd) | CC BY-SA | ready-SA | petit |
-| 18 | Pachtô (ps) | Pushto Bible (UBS) | ? | à trouver | gros |
-| 19 | Sindhi (sd) | Sindhi Bible (BSP) | propriétaire | à trouver | gros |
-| 20 | Yoruba (yo) | Yoruba ULB 2017 (yor) | CC BY-SA | ready-SA | petit |
-| 21 | Igbo (ig) | Igbo ULB 2020 (ibo) | CC BY-SA | ready-SA | petit |
-| 22 | Haoussa (ha) | Hausa ULB 2020 (hausa) | CC BY-SA | ready-SA | petit |
-| 23 | Sotho du Sud (st) | Sesotho ULB (swhonen) | CC BY-SA | ready-SA | petit |
-| 24 | Tswana (tw) | Setswana ULB 2020 (tsn) | CC BY-SA | ready-SA | petit |
-| 25 | Amharique (am) | Amharic UBS 1962/2003 | non-libre + 27/66 | incomplete + exclu | gros |
-| 26 | Polonais (pl) | Biblia Tysiąclecia 2003 | propriétaire | exclu-licence | gros |
-| 27 | Turc (tr) | Diyanet İşleri Meali | officiel (propriétaire) | exclu-licence | gros |
-| 28 | Hébreu (he) | Tanakh / Mesorat (heb) | PD | ready | petit |
-| 29 | Kurde (ku) | Kurdish Sorani 2020 (ckb) | CC BY-SA | ready-SA | petit |
-| 30 | Dzongkha (dz) | Bhutanese Dzongkha (UBS) | ? | à trouver | gros |
+| #   | Langue (code)                 | Version recommandée                              | Licence                            | Statut             | Effort |
+| --- | ----------------------------- | ------------------------------------------------ | ---------------------------------- | ------------------ | ------ |
+| 1   | Chinois trad. (zh-Hant)       | CUV 和合本 (cmn-cu89t)                           | PD                                 | ready              | petit  |
+| 2   | Japonais (ja)                 | Shin-Kaikyaku 1965 (jpn1965)                     | PD                                 | incomplete (27/66) | moyen  |
+| 3   | Coréen (ko)                   | 한문 1910 (kor)                                  | PD                                 | catalog-existant   | n/a    |
+| 4   | Thaï (th)                     | Thai KJV / Thai Freedom (thafb)                  | PD (thafb) / NC-ND (thakjv exclue) | incomplete (46/66) | gros   |
+| 5   | Vietnamien (vi)               | Kinh Thánh 1925 (vie1934)                        | PD (NT 2019, OT 2021)              | ready              | petit  |
+| 6   | Indonésien (id) / Malais (ms) | Alkitab TB 1974 (propriétaire)                   | NC / propriétaire                  | exclu-licence      | gros   |
+| 7   | Birman (my)                   | Judson 1956 (myajvb)                             | PD                                 | ready              | petit  |
+| 8   | Khmer (km)                    | Khmer Standard 2005 / Hammond 1954 (khm / khm-h) | propriétaire UBS                   | exclu-licence      | gros   |
+| 9   | Lao (lo)                      | Lao KJV                                          | ?                                  | à trouver          | gros   |
+| 10  | Népali (ne)                   | Nepali ULB 2019 (npiulb)                         | CC BY-SA                           | ready-SA           | petit  |
+| 11  | Bengali (bn)                  | IRV 2018-19 (benirv)                             | CC BY-SA                           | ready-SA           | petit  |
+| 12  | Hindi (hi)                    | IRV 2017 (hin2017)                               | CC BY-SA                           | catalog-existant   | n/a    |
+| 13  | Tamoul (ta)                   | IRV 2017 (tam2017)                               | CC BY-SA                           | ready-SA           | petit  |
+| 14  | Télougou (te)                 | IRV 2017 (tel2017)                               | CC BY-SA                           | ready-SA           | petit  |
+| 15  | Malayalam (ml)                | IRV (mal)                                        | CC BY-SA                           | catalog-existant   | n/a    |
+| 16  | Sinhalais (si)                | Bible Society of Ceylon 1955                     | propriétaire                       | à trouver          | gros   |
+| 17  | Ourdou (ur)                   | IRV 2019 (urd)                                   | CC BY-SA                           | ready-SA           | petit  |
+| 18  | Pachtô (ps)                   | Pushto Bible (UBS)                               | ?                                  | à trouver          | gros   |
+| 19  | Sindhi (sd)                   | Sindhi Bible (BSP)                               | propriétaire                       | à trouver          | gros   |
+| 20  | Yoruba (yo)                   | Yoruba ULB 2017 (yor)                            | CC BY-SA                           | ready-SA           | petit  |
+| 21  | Igbo (ig)                     | Igbo ULB 2020 (ibo)                              | CC BY-SA                           | ready-SA           | petit  |
+| 22  | Haoussa (ha)                  | Hausa ULB 2020 (hausa)                           | CC BY-SA                           | ready-SA           | petit  |
+| 23  | Sotho du Sud (st)             | Sesotho ULB (swhonen)                            | CC BY-SA                           | ready-SA           | petit  |
+| 24  | Tswana (tw)                   | Setswana ULB 2020 (tsn)                          | CC BY-SA                           | ready-SA           | petit  |
+| 25  | Amharique (am)                | Amharic UBS 1962/2003                            | non-libre + 27/66                  | incomplete + exclu | gros   |
+| 26  | Polonais (pl)                 | Biblia Tysiąclecia 2003                          | propriétaire                       | exclu-licence      | gros   |
+| 27  | Turc (tr)                     | Diyanet İşleri Meali                             | officiel (propriétaire)            | exclu-licence      | gros   |
+| 28  | Hébreu (he)                   | Tanakh / Mesorat (heb)                           | PD                                 | ready              | petit  |
+| 29  | Kurde (ku)                    | Kurdish Sorani 2020 (ckb)                        | CC BY-SA                           | ready-SA           | petit  |
+| 30  | Dzongkha (dz)                 | Bhutanese Dzongkha (UBS)                         | ?                                  | à trouver          | gros   |
 
 ---
 
 ## Priorisation des datasets à construire (ordre recommandé)
 
 **Vague 1 — builds PD/CC-BY immédiats (petit effort, ready) :**
+
 1. `zh-Hant` → `cmn-cu89t` (PD, 66/66) — **1ʳ priorité**
 2. `vi` → `vie1934` (PD, 66/66)
 3. `my` → `myajvb` (PD, 66/66, Judson 1956)
 4. `he` → `heb` (PD, 66/66)
 
-**Vague 2 — builds CC BY-SA (à valider si politique SA évolue) :**
-6. `ur` → `urd` (66/66)
-7. `ta` → `tam2017` (66/66)
-8. `te` → `tel2017` (66/66)
-9. `yo` → `yor` (66/66)
-10. `ig` → `ibo` (66/66)
-11. `ha` → `hausa` (66/66)
-12. `st` → `swhonen` (66/66)
-13. `tw` → `tsn` (66/66)
-14. `ku` → `ckb` (66/66)
-15. `ne` → `npiulb` (66/66)
-16. `bn` → `benirv` (66/66)
+**Vague 2 — builds CC BY-SA (à valider si politique SA évolue) :** 6. `ur` → `urd` (66/66) 7. `ta` → `tam2017` (66/66) 8. `te` → `tel2017` (66/66) 9. `yo` → `yor` (66/66) 10. `ig` → `ibo` (66/66) 11. `ha` → `hausa` (66/66) 12. `st` → `swhonen` (66/66) 13. `tw` → `tsn` (66/66) 14. `ku` → `ckb` (66/66) 15. `ne` → `npiulb` (66/66) 16. `bn` → `benirv` (66/66)
 
-**Vague 3 — recherches à mener (gros effort, sources incomplètes) :**
-17. `ja` → localiser Shin-Kaikyaku 1954/1965 66/66 via gBible/unfda
-18. `th` → localiser une version thaï complète PD/CC-BY (éviter thakjv CC BY-NC-ND)
-19. `km` → localiser une version khmère complète PD (éviter le Standard 2005 / Hammond protégés)
-20. `lo` → Lao KJV (unfda)
-21. `si` → sinhalais 66/66 (unfda)
-22. `ps` → pachtô (unfda)
-23. `sd` → sindhi (unfda)
-24. `dz` → dzongkha (unfda)
-25. `id`/`ms` → option libre en indonésien/malais (rechercher une édition PD pré-1974)
-26. `am` → amharique 66/66 libre
-27. `pl` → polonais libre (à défaut, Gdańska 1563 en fallback historique)
-28. `tr` → turc libre (à défaut, turobt CC BY-SA si SA accepté)
+**Vague 3 — recherches à mener (gros effort, sources incomplètes) :** 17. `ja` → localiser Shin-Kaikyaku 1954/1965 66/66 via gBible/unfda 18. `th` → localiser une version thaï complète PD/CC-BY (éviter thakjv CC BY-NC-ND) 19. `km` → localiser une version khmère complète PD (éviter le Standard 2005 / Hammond protégés) 20. `lo` → Lao KJV (unfda) 21. `si` → sinhalais 66/66 (unfda) 22. `ps` → pachtô (unfda) 23. `sd` → sindhi (unfda) 24. `dz` → dzongkha (unfda) 25. `id`/`ms` → option libre en indonésien/malais (rechercher une édition PD pré-1974) 26. `am` → amharique 66/66 libre 27. `pl` → polonais libre (à défaut, Gdańska 1563 en fallback historique) 28. `tr` → turc libre (à défaut, turobt CC BY-SA si SA accepté)
 
 ---
 
@@ -457,29 +436,29 @@ pas de clause SA sur le dérivé du dataset) et concentrer l'effort sur la Vague
 
 ## Fichiers bruts déjà téléchargés (`data/bible/raw/`)
 
-| Langue | Dossier | id eBible | Licence | Complétude |
-|---|---|---|---|---|
-| zh-Hant | `zh-hant/cmn-cu89t_usfm/` | cmn-cu89t | PD | 66/66 |
-| ja | `ja/jpn1965_usfm/` | jpn1965 | PD | 27/66 |
-| th | `th/thafb_usfm/` | thafb | PD | 46/66 |
-| id | `id/indags_usfm/`, `id/ind_usfm/` | indags, ind | CC BY-SA | 27/66, 48/66 |
-| my | `my/mya_usfm/`, `my/myajvb_usfm/` | mya, myajvb | CC BY-SA / PD | 66/66 |
-| km | — | khm, khm-h (restrictées, copyright UBS) | propriétaire | 66/66 (non téléchargeable libre) |
-| bn | `bn/benirv_usfm/` | benirv | CC BY-SA | 66/66 |
-| ta | `ta/tam_irv2017_usfm/` | tam2017 | CC BY-SA | 66/66 |
-| te | `te/tel2017_usfm/` | tel2017 | CC BY-SA | 66/66 |
-| ml | `ml/mal_ulb_usfm/` | mal | CC BY-SA | 66/66 |
-| ur | `ur/urd_irv_usfm/` | urd | CC BY-SA | 66/66 |
-| yo | `yo/yor_ulb_usfm/` | yor | CC BY-SA | 66/66 |
-| ig | `ig/ibo_ulb_usfm/` | ibo | CC BY-SA | 66/66 |
-| ha | `ha/hau_ulb_usfm/` | hausa | CC BY-SA | 66/66 |
-| st | `st/swhonen_usfm/` | swhonen | CC BY-SA | 66/66 |
-| tw | `tw/tsn_usfm/`, `tw/tsw_usfm/` | tsn, tsw | CC BY-SA | 27/66, 6/66 |
-| am | `am/amh_ulb_usfm/` | amh | non-libre | 27/66 |
-| pl | `pl/pol_ubg_usfm/` | polubg | CC BY-ND | 66/66 |
-| tr | `tr/tur_ytc_usfm/` | turytc | CC BY-ND | 67/66 |
-| he | `he/heb_usfm/` | heb | PD | 66/66 |
-| ku | `ku/ckb_usfm/` | ckb | CC BY-SA | 66/66 |
-| vi | `vi/vie1934_usfm/` | vie1934 | PD | 66/66 |
-| uk (ref) | `uk/uk_freedom_usfm/` | ukrfb | PD | 66/66 |
-| ig (ref) | `ig/uiglat_usfm/` | uiglat | CC BY-SA | 66/66 |
+| Langue   | Dossier                           | id eBible                               | Licence       | Complétude                       |
+| -------- | --------------------------------- | --------------------------------------- | ------------- | -------------------------------- |
+| zh-Hant  | `zh-hant/cmn-cu89t_usfm/`         | cmn-cu89t                               | PD            | 66/66                            |
+| ja       | `ja/jpn1965_usfm/`                | jpn1965                                 | PD            | 27/66                            |
+| th       | `th/thafb_usfm/`                  | thafb                                   | PD            | 46/66                            |
+| id       | `id/indags_usfm/`, `id/ind_usfm/` | indags, ind                             | CC BY-SA      | 27/66, 48/66                     |
+| my       | `my/mya_usfm/`, `my/myajvb_usfm/` | mya, myajvb                             | CC BY-SA / PD | 66/66                            |
+| km       | —                                 | khm, khm-h (restrictées, copyright UBS) | propriétaire  | 66/66 (non téléchargeable libre) |
+| bn       | `bn/benirv_usfm/`                 | benirv                                  | CC BY-SA      | 66/66                            |
+| ta       | `ta/tam_irv2017_usfm/`            | tam2017                                 | CC BY-SA      | 66/66                            |
+| te       | `te/tel2017_usfm/`                | tel2017                                 | CC BY-SA      | 66/66                            |
+| ml       | `ml/mal_ulb_usfm/`                | mal                                     | CC BY-SA      | 66/66                            |
+| ur       | `ur/urd_irv_usfm/`                | urd                                     | CC BY-SA      | 66/66                            |
+| yo       | `yo/yor_ulb_usfm/`                | yor                                     | CC BY-SA      | 66/66                            |
+| ig       | `ig/ibo_ulb_usfm/`                | ibo                                     | CC BY-SA      | 66/66                            |
+| ha       | `ha/hau_ulb_usfm/`                | hausa                                   | CC BY-SA      | 66/66                            |
+| st       | `st/swhonen_usfm/`                | swhonen                                 | CC BY-SA      | 66/66                            |
+| tw       | `tw/tsn_usfm/`, `tw/tsw_usfm/`    | tsn, tsw                                | CC BY-SA      | 27/66, 6/66                      |
+| am       | `am/amh_ulb_usfm/`                | amh                                     | non-libre     | 27/66                            |
+| pl       | `pl/pol_ubg_usfm/`                | polubg                                  | CC BY-ND      | 66/66                            |
+| tr       | `tr/tur_ytc_usfm/`                | turytc                                  | CC BY-ND      | 67/66                            |
+| he       | `he/heb_usfm/`                    | heb                                     | PD            | 66/66                            |
+| ku       | `ku/ckb_usfm/`                    | ckb                                     | CC BY-SA      | 66/66                            |
+| vi       | `vi/vie1934_usfm/`                | vie1934                                 | PD            | 66/66                            |
+| uk (ref) | `uk/uk_freedom_usfm/`             | ukrfb                                   | PD            | 66/66                            |
+| ig (ref) | `ig/uiglat_usfm/`                 | uiglat                                  | CC BY-SA      | 66/66                            |

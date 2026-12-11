@@ -101,12 +101,8 @@ describe('L6 — manifeste de provenance photographique et studio Grida', () => 
       expect(entry.declaredColor).toMatch(/^#[0-9a-fA-F]{6}$/);
       expect(entry.portrait.present).toBe(true);
       expect(entry.landscape.present).toBe(true);
-      expect(entry.portrait.path).toBe(
-        `/themes/${entry.category}/${entry.id}-portrait.webp`,
-      );
-      expect(entry.landscape.path).toBe(
-        `/themes/${entry.category}/${entry.id}-landscape.webp`,
-      );
+      expect(entry.portrait.path).toBe(`/themes/${entry.category}/${entry.id}-portrait.webp`);
+      expect(entry.landscape.path).toBe(`/themes/${entry.category}/${entry.id}-landscape.webp`);
     }
   });
 
@@ -121,7 +117,7 @@ describe('L6 — manifeste de provenance photographique et studio Grida', () => 
     const expectedTotal = totalThemes * 2;
     expect(tracked.length).toBe(expectedTotal);
     expect(tracked.filter((f) => f.includes('-portrait.webp')).length).toBe(totalThemes);
-    let ignored = '';
+    let ignored: string;
     try {
       ignored = execFileSync(
         'git',

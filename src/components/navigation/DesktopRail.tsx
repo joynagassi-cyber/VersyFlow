@@ -40,12 +40,7 @@ import {
   GitCompareIcon,
   UserGroupIcon,
 } from '@/components/ui/solar-icons';
-import {
-  ALL_MENU_ITEMS,
-  ALL_TABS,
-  useUiStore,
-  type TabId,
-} from '@/store/ui-store';
+import { ALL_MENU_ITEMS, ALL_TABS, useUiStore, type TabId } from '@/store/ui-store';
 import { useAuthStore } from '@/store/auth-store';
 import { cn } from '@/lib/utils';
 
@@ -93,10 +88,8 @@ export function DesktopRail() {
   // Le repli reste une action explicite, y compris sur tablette.
   const collapsed = railMode === 'collapsed';
   const user = useAuthStore((s) => s.user);
-  const profileName =
-    user?.display_name || t('profile.localMode', 'Mode local');
-  const profileDetail =
-    user?.email || t('settingsPolish.onThisDevice', 'Sur cet appareil');
+  const profileName = user?.display_name || t('profile.localMode', 'Mode local');
+  const profileDetail = user?.email || t('settingsPolish.onThisDevice', 'Sur cet appareil');
   const initials = profileName
     .trim()
     .split(/\s+/)
@@ -108,9 +101,7 @@ export function DesktopRail() {
   // La largeur réelle est décidée par le CSS ; ce composant ne fait que dire
   // dans quel état on est. Une seule source pour `--rail`.
   useEffect(() => {
-    document.documentElement.dataset.rail = collapsed
-      ? 'collapsed'
-      : 'expanded';
+    document.documentElement.dataset.rail = collapsed ? 'collapsed' : 'expanded';
     return () => {
       delete document.documentElement.dataset.rail;
     };
@@ -121,10 +112,7 @@ export function DesktopRail() {
     (item) =>
       visibleMenuPaths.includes(item.path) &&
       !(item.path === '/bible/explorer' && visibleTabs.includes('explore')) &&
-      !(
-        item.path === '/tabs/memorization' &&
-        visibleTabs.includes('memorization')
-      ),
+      !(item.path === '/tabs/memorization' && visibleTabs.includes('memorization')),
   );
 
   const itemBase =
@@ -153,9 +141,7 @@ export function DesktopRail() {
             <AppIcon size={30} rounded alt="" />
           </span>
           <span className="rail-label grid min-w-0 gap-0.5">
-            <span className="truncate text-sm font-semibold text-text-primary">
-              VersyFlow
-            </span>
+            <span className="truncate text-sm font-semibold text-text-primary">VersyFlow</span>
             <span className="truncate text-xs text-text-secondary">
               {t('shell.workspace', 'Espace de travail')}
             </span>
@@ -201,17 +187,14 @@ export function DesktopRail() {
         aria-label={t('shell.railNav', 'Navigation des onglets')}
         className="min-h-0 flex-1 overflow-y-auto px-2 pb-3"
       >
-        <p className="rail-label rail-group-title">
-          {t('shell.workspace', 'Espace de travail')}
-        </p>
+        <p className="rail-label rail-group-title">{t('shell.workspace', 'Espace de travail')}</p>
         <div className="flex flex-col gap-0.5">
           {tabs
             .filter((tab) => tab.id !== 'settings')
             .map((tab) => {
               const active =
                 isActive(location.pathname, tab.path) ||
-                (tab.id === 'explore' &&
-                  location.pathname.startsWith('/bible/'));
+                (tab.id === 'explore' && location.pathname.startsWith('/bible/'));
               return (
                 <button
                   key={tab.id}
@@ -233,9 +216,7 @@ export function DesktopRail() {
                   <span className={iconColumn}>
                     <DuoIcon icon={TAB_ICONS[tab.id]} size={20} />
                   </span>
-                  <span className="rail-label truncate">
-                    {t(tab.labelKey, tab.label)}
-                  </span>
+                  <span className="rail-label truncate">{t(tab.labelKey, tab.label)}</span>
                 </button>
               );
             })}
@@ -267,16 +248,10 @@ export function DesktopRail() {
             ],
           },
         ].map((group) => {
-          const items = menuItems.filter((item) =>
-            group.paths.includes(item.path),
-          );
+          const items = menuItems.filter((item) => group.paths.includes(item.path));
           if (!items.length) return null;
           return (
-            <section
-              className="rail-nav-group"
-              key={group.key}
-              aria-label={t(group.key)}
-            >
+            <section className="rail-nav-group" key={group.key} aria-label={t(group.key)}>
               <h2 className="rail-label rail-group-title">{t(group.key)}</h2>
               <div className="flex flex-col gap-0.5">
                 {items.map((item) => {
@@ -289,9 +264,7 @@ export function DesktopRail() {
                       onClick={() => navigate(item.path)}
                       aria-current={active ? 'page' : undefined}
                       aria-label={t(item.labelKey, item.label)}
-                      title={
-                        collapsed ? t(item.labelKey, item.label) : undefined
-                      }
+                      title={collapsed ? t(item.labelKey, item.label) : undefined}
                       className={cn(
                         itemBase,
                         'nav-item',
@@ -302,9 +275,7 @@ export function DesktopRail() {
                       <span className={iconColumn}>
                         <DuoIcon icon={Icon} size={20} />
                       </span>
-                      <span className="rail-label truncate">
-                        {t(item.labelKey, item.label)}
-                      </span>
+                      <span className="rail-label truncate">{t(item.labelKey, item.label)}</span>
                     </button>
                   );
                 })}
@@ -320,22 +291,14 @@ export function DesktopRail() {
             type="button"
             onClick={() => navigate('/tabs/settings')}
             aria-label={t('nav.settings', 'Réglages')}
-            aria-current={
-              isActive(location.pathname, '/tabs/settings') ? 'page' : undefined
-            }
+            aria-current={isActive(location.pathname, '/tabs/settings') ? 'page' : undefined}
             title={collapsed ? t('nav.settings', 'Réglages') : undefined}
-            className={cn(
-              itemBase,
-              'nav-item',
-              collapsed && 'justify-center px-0',
-            )}
+            className={cn(itemBase, 'nav-item', collapsed && 'justify-center px-0')}
           >
             <span className={iconColumn}>
               <DuoIcon icon={Settings01Icon} size={20} />
             </span>
-            <span className="rail-label truncate">
-              {t('nav.settings', 'Réglages')}
-            </span>
+            <span className="rail-label truncate">{t('nav.settings', 'Réglages')}</span>
           </button>
         </div>
       )}
@@ -344,16 +307,12 @@ export function DesktopRail() {
         <button
           type="button"
           onClick={() => navigate('/profile')}
-          aria-current={
-            isActive(location.pathname, '/profile') ? 'page' : undefined
-          }
+          aria-current={isActive(location.pathname, '/profile') ? 'page' : undefined}
           aria-label={`${t('nav.profile', 'Profil')} — ${profileName}`}
           className={cn(
             itemBase,
             collapsed && 'justify-center px-0',
-            isActive(location.pathname, '/profile')
-              ? 'nav-item font-semibold'
-              : 'nav-item',
+            isActive(location.pathname, '/profile') ? 'nav-item font-semibold' : 'nav-item',
           )}
         >
           <span className="rail-account-avatar" aria-hidden="true">
@@ -361,9 +320,7 @@ export function DesktopRail() {
           </span>
           <span className="rail-label grid min-w-0 flex-1 gap-0.5">
             <span className="truncate text-sm font-medium">{profileName}</span>
-            <span className="truncate text-xs text-text-secondary">
-              {profileDetail}
-            </span>
+            <span className="truncate text-xs text-text-secondary">{profileDetail}</span>
           </span>
         </button>
       </div>

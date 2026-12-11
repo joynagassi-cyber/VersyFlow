@@ -11,12 +11,12 @@
 
 ## License exclusions
 
-| Translation | Language | Year | License Status | Reason |
-|-------------|----------|------|----------------|--------|
-| Parole de Vie 2017 | fr | 2017 | LICENSE_REQUIRED | Propriétaire (Editions de la Pierre / OMF). Redistribuable uniquement avec autorisation écrite. |
-| Bible du Semeur 2015 | fr | 2015 | LICENSE_REQUIRED | Propriétaire (Alliance). Texte protégé par le droit d'auteur. |
-| Segond 21 | fr | 2007 | LICENSE_REQUIRED | Propriétaire (Alliance). Version moderne protégée. |
-| TOB (Traduction Œcuménique de la Bible) | fr | 1999 | LICENSE_REQUIRED | Propriétaire (Alliance/La Baconnière). Redistribuable uniquement avec licence. |
+| Translation                             | Language | Year | License Status   | Reason                                                                                          |
+| --------------------------------------- | -------- | ---- | ---------------- | ----------------------------------------------------------------------------------------------- |
+| Parole de Vie 2017                      | fr       | 2017 | LICENSE_REQUIRED | Propriétaire (Editions de la Pierre / OMF). Redistribuable uniquement avec autorisation écrite. |
+| Bible du Semeur 2015                    | fr       | 2015 | LICENSE_REQUIRED | Propriétaire (Alliance). Texte protégé par le droit d'auteur.                                   |
+| Segond 21                               | fr       | 2007 | LICENSE_REQUIRED | Propriétaire (Alliance). Version moderne protégée.                                              |
+| TOB (Traduction Œcuménique de la Bible) | fr       | 1999 | LICENSE_REQUIRED | Propriétaire (Alliance/La Baconnière). Redistribuable uniquement avec licence.                  |
 
 ## §53 Source-completeness exclusions
 
@@ -25,9 +25,9 @@ are `available: false` in `build-bible.ts` (skipped by every build) and
 `available: false` in `BIBLE_TRANSLATION_CATALOG.json` — they may re-enter
 the corpus when eBible publishes a complete archive.
 
-| Dataset | Language | eBible archive | Present / required | Status |
-|---------|----------|----------------|--------------------|--------|
-| `id-tsi` | id | `ind` | 51 / 66 USFM files (15 books missing, §53) | Excluded until a complete archive is available |
+| Dataset  | Language | eBible archive | Present / required                         | Status                                         |
+| -------- | -------- | -------------- | ------------------------------------------ | ---------------------------------------------- |
+| `id-tsi` | id       | `ind`          | 51 / 66 USFM files (15 books missing, §53) | Excluded until a complete archive is available |
 
 > Note: `id-tsi.json` was produced in an earlier build cycle when the
 > 51-file archive was treated as admissible. It is **not** in the

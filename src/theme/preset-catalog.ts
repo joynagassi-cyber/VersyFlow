@@ -30,9 +30,7 @@ export type PresetMeta = TweakcnPresetMeta & {
 };
 
 export const PRESET_CATALOG: PresetMeta[] = [
-  ...VENDORED_PRESETS.map(
-    (p: VendoredPresetMeta): PresetMeta => ({ ...p, darkOnly: p.darkOnly }),
-  ),
+  ...VENDORED_PRESETS.map((p: VendoredPresetMeta): PresetMeta => ({ ...p, darkOnly: p.darkOnly })),
   ...TWEAKCN_PRESETS,
 ];
 

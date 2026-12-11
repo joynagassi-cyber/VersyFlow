@@ -58,7 +58,8 @@ describe('ce que l’écran peut réellement télécharger', () => {
 
   it('le coût évité est réel, pas théorique', () => {
     // Une preuve chiffrée du parcours qui serait lancé à tort.
-    const chapters = fs.readdirSync(path.join(ROOT, 'public/data/bible/lsg'), { recursive: true } as never)
+    const chapters = fs
+      .readdirSync(path.join(ROOT, 'public/data/bible/lsg'), { recursive: true } as never)
       .filter((f: string) => /^\d+\.json$/.test(path.basename(f))).length;
     expect(chapters).toBe(1189);
   });

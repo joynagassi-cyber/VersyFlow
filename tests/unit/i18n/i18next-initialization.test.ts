@@ -85,13 +85,13 @@ describe('i18next initialization', () => {
     it("t('comparison.loading') should resolve to non-literal string", () => {
       const result = i18next.t('comparison.loading');
       expect(result).not.toBe('comparison.loading');
-      expect(result).toBe("Chargement...");
+      expect(result).toBe('Chargement...');
     });
 
     it("t('comparison.title') should resolve to non-literal string", () => {
       const result = i18next.t('comparison.title');
       expect(result).not.toBe('comparison.title');
-      expect(result).toBe("Comparaison des traductions");
+      expect(result).toBe('Comparaison des traductions');
     });
 
     it("t('comparison.available') should resolve to non-literal string", () => {
@@ -377,9 +377,7 @@ describe('i18next initialization', () => {
   });
 
   it('should resolve errors.verseNotFound to French string', () => {
-    expect(i18next.t('errors.verseNotFound')).toBe(
-      'Verset non disponible dans cette traduction',
-    );
+    expect(i18next.t('errors.verseNotFound')).toBe('Verset non disponible dans cette traduction');
   });
 
   it('should resolve common.loading to English string when lng=en', () => {

@@ -39,31 +39,37 @@ Le VCC est maintenant actif avec 7 cellules spécialisées qui couvrent l'intég
 ## Documents Générés par le VCC
 
 ### 1. MASTER_BACKLOG.md
+
 - **Source**: PRD + Features + Implementation Plan
 - **Mise à jour**: Auto lors de chaque sprint
 - **Agit comme**: Backlog canonique unique, atomique, priorisé
 
 ### 2. KANBAN_BOARD.md
+
 - **Source**: MASTER_BACKLOG.md + Sprint Review
 - **Mise à jour**: Auto après chaque merge/commit
 - **Agit comme**: Tableau visuel synchronisé
 
 ### 3. DEPENDENCY_DIAGRAM.md
+
 - **Source**: EXECUTION_ROADMAP.md + DEPENDENCY_GRAPH.md + architecture
 - **Mise à jour**: Auto quand nouvelles tâches ajoutées au backlog
 - **Agit comme**: Graphique de dépendances en temps réel
 
 ### 4. CHANGELOG.md
+
 - **Source**: Commits Git + PR merge history
 - **Mise à jour**: Auto-généré à partir des commits (Conventional Commits)
 - **Agit comme**: Historique structuré des versions
 
 ### 5. METRICS_DASHBOARD.md
+
 - **Source**: Tous les documents + CI pipeline + codebase scan
 - **Mise à jour**: Après chaque sprint ou commit critique
 - **Agit comme**: Dashboard de santé du projet en temps réel
 
 ### 6. ARCHITECTURE_DECISION_RECORDS.md
+
 - **Source**: Décisions architecturales prises pendant développement
 - **Mise à jour**: À chaque décision majeure (>2h impact)
 - **Agit comme**: Historique des choix architecturaux justifiés
@@ -73,21 +79,27 @@ Le VCC est maintenant actif avec 7 cellules spécialisées qui couvrent l'intég
 ## Cycle d'Exécution VCC
 
 ### Step 1: OBSERVER
+
 Scanner automatiquement:
+
 - Status du backlog (quelles tâches sont prêtes/blockées)
 - Health du code (compilation, lint, tests)
 - Violations architecture (imports interdits, anti-patterns)
 - Risques ouverts (risque register mis à jour?)
 
 ### Step 2: ANALYSER
+
 Comparer état actuel vs cible sprint:
+
 - Progression réelle vs planification
 - Taux de blocage
 - Qualité du code (couverture, complexité)
 - Dette technique accumulée
 
 ### Step 3: PRIORISER
+
 Appliquer hiérarchie décisionnelle:
+
 1. Sécurité architecture (Constitution + rulebooks)
 2. Stabilité harnais technique
 3. Chemin critique MVP
@@ -97,27 +109,35 @@ Appliquer hiérarchie décisionnelle:
 7. Performance optimization
 
 ### Step 4: DÉCOUPER
+
 Vérifier que chaque tâche est atomique:
+
 - < 2h de travail estimé
 - Testable indépendant
 - Propriétaire unique assigné
 - Dépendances explicites tracées
 
 ### Step 5: ASSIGNER
+
 Assigner aux agents selon MODULE_OWNERSHIP.md:
+
 - Aucun chevauchement de fichiers possible
 - Chaque agent connaît ses limites
 - Communication via protocols établis
 
 ### Step 6: SUPERVISER
+
 Monitorer en temps réel:
+
 - Progression des tâches
 - Blocages détectés automatiquement
 - Violations signalées immédiatement
 - Qualité mesurée continuellement
 
 ### Step 7: VÉRIFIER
+
 Validate avant integration:
+
 - Compilation passe
 - Lint + typecheck vert
 - Tests passent (couverture ≥ seuil)
@@ -126,21 +146,27 @@ Validate avant integration:
 - Accessibilité vérifiée
 
 ### Step 8: INTÉGRER
+
 Merge uniquement si:
+
 - Toutes les gates passées
 - Code review passé
 - Documentation mise à jour
 - Aucune violation détectée
 
 ### Step 9: MESURER
+
 After integration:
+
 - Update metrics dashboard
 - Update changelog
 - Update kanban board
 - Track velocity
 
 ### Step 10: AMÉLIORER
+
 Continuous improvement:
+
 - Retro sprint findings
 - Process adjustments
 - Rulebook refinements
@@ -152,15 +178,15 @@ Continuous improvement:
 
 Le VCC arrête IMMÉDIATEMENT le développement si:
 
-| Condition | Action | Severity |
-|-----------|--------|----------|
-| Violation Constitution | STOP + Alert Guardian | CRITICAL |
-| Import direction interdit | BLOCK merge | HIGH |
-| Domain Event supprimé sans justification | STOP + Alert all agents | CRITICAL |
-| Module sans propriétaire | Reassign before continuing | MEDIUM |
-| Regression critique détectée | Rollback + Alert | HIGH |
-| Backlog incohérent (tâche sans owner/deps) | BLOCK before assignment | MEDIUM |
-| Quality Gate échoue | BLOCK merge | HIGH |
+| Condition                                  | Action                     | Severity |
+| ------------------------------------------ | -------------------------- | -------- |
+| Violation Constitution                     | STOP + Alert Guardian      | CRITICAL |
+| Import direction interdit                  | BLOCK merge                | HIGH     |
+| Domain Event supprimé sans justification   | STOP + Alert all agents    | CRITICAL |
+| Module sans propriétaire                   | Reassign before continuing | MEDIUM   |
+| Regression critique détectée               | Rollback + Alert           | HIGH     |
+| Backlog incohérent (tâche sans owner/deps) | BLOCK before assignment    | MEDIUM   |
+| Quality Gate échoue                        | BLOCK merge                | HIGH     |
 
 ---
 
@@ -193,6 +219,7 @@ Le VCC arrête IMMÉDIATEMENT le développement si:
    - Audit findings de Guardian sont bloqueants
 
 3. **Resolution de conflits**
+
    ```
    Conflit détecté
        ↓
@@ -220,15 +247,15 @@ Le VCC arrête IMMÉDIATEMENT le développement si:
 
 ## Métriques de Santé du Projet
 
-| Catégorie | Indicateur | Valeur Actuelle | Cible | Statut |
-|-----------|-----------|----------------|-------|--------|
-| Product | MVP Features Complete | 0% | 100% (Sprint 5) | 🟡 On track |
-| Architecture | Clean Arch Violations | 0 | 0 | ✅ |
-| Code Quality | TypeScript Compiles | ✅ Yes | — | ✅ |
-| Tests | Unit Coverage | 0% | 90% domains | ⚠️ Next sprint |
-| Docs | Spec Docs Complete | 35/35 | 35+ | ✅ |
-| Governance | Quality Gates Passing | N/A (no builds yet) | 10/10 | ⏳ Pending |
-| Velocity | Sprint 0 Completion | 82% | 100% | 🟡 |
+| Catégorie    | Indicateur            | Valeur Actuelle     | Cible           | Statut         |
+| ------------ | --------------------- | ------------------- | --------------- | -------------- |
+| Product      | MVP Features Complete | 0%                  | 100% (Sprint 5) | 🟡 On track    |
+| Architecture | Clean Arch Violations | 0                   | 0               | ✅             |
+| Code Quality | TypeScript Compiles   | ✅ Yes              | —               | ✅             |
+| Tests        | Unit Coverage         | 0%                  | 90% domains     | ⚠️ Next sprint |
+| Docs         | Spec Docs Complete    | 35/35               | 35+             | ✅             |
+| Governance   | Quality Gates Passing | N/A (no builds yet) | 10/10           | ⏳ Pending     |
+| Velocity     | Sprint 0 Completion   | 82%                 | 100%            | 🟡             |
 
 ---
 
@@ -250,6 +277,6 @@ Le VCC arrête IMMÉDIATEMENT le développement si:
 
 ---
 
-*VCC Command Center activé le 2026-07-27*
-*Prochaine activation automatique: Fin de Sprint 1*
-*Statut: MONITORING ACTIVE — Prêt pour Sprint 1*
+_VCC Command Center activé le 2026-07-27_
+_Prochaine activation automatique: Fin de Sprint 1_
+_Statut: MONITORING ACTIVE — Prêt pour Sprint 1_

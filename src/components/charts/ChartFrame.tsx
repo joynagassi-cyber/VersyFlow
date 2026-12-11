@@ -79,7 +79,9 @@ export function ChartFrame({
         </div>
       ) : (
         <div className="flex flex-col items-center gap-1 py-6 text-center">
-          <p className="text-sm font-semibold text-text-secondary">{empty?.title ?? 'Rien à afficher pour l’instant'}</p>
+          <p className="text-sm font-semibold text-text-secondary">
+            {empty?.title ?? 'Rien à afficher pour l’instant'}
+          </p>
           {empty?.hint && <p className="text-xs text-text-muted">{empty.hint}</p>}
         </div>
       )}

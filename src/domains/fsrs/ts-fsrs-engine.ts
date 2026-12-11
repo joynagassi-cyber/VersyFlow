@@ -153,7 +153,9 @@ export function sanitizeFsrsState(
   }
 
   const realElapsedDays =
-    lastReviewedAt != null ? Math.max(0, (nowMs - lastReviewedAt) / MS_PER_DAY) : fallbackElapsedDays;
+    lastReviewedAt != null
+      ? Math.max(0, (nowMs - lastReviewedAt) / MS_PER_DAY)
+      : fallbackElapsedDays;
 
   const recallProbability =
     stability > 0
@@ -224,7 +226,7 @@ export class TsFsrsEngine implements IFsrsEngine {
       elapsedDays: card.elapsed_days,
       repetitions: card.reps,
       requestedRetention,
-      cardState: (card.state) ?? 0,
+      cardState: card.state ?? 0,
       lapses: card.lapses,
       learningSteps: card.learning_steps,
       lastReviewedAt: card.last_review instanceof Date ? card.last_review.getTime() : reviewedAtMs,
@@ -233,7 +235,10 @@ export class TsFsrsEngine implements IFsrsEngine {
   }
 
   /** Map domain FsrsState -> ts-fsrs Card deterministically at `nowDate` */
-  private fromFsrsState(state: FsrsState, nowDate: Date): { card: Card; sanitized: SanitizedFsrsState } {
+  private fromFsrsState(
+    state: FsrsState,
+    nowDate: Date,
+  ): { card: Card; sanitized: SanitizedFsrsState } {
     const nowMs = nowDate.getTime();
     const sanitized = sanitizeFsrsState(state, nowMs);
 
@@ -317,11 +322,7 @@ export class TsFsrsEngine implements IFsrsEngine {
     };
   }
 
-  async review(
-    state: FsrsState,
-    domainRating: Rating,
-    now?: Date | number,
-  ): Promise<FsrsReview> {
+  async review(state: FsrsState, domainRating: Rating, now?: Date | number): Promise<FsrsReview> {
     return this.runReviewSync(state, domainRating, now);
   }
 

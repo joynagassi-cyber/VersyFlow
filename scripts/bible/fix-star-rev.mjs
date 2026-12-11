@@ -11,17 +11,17 @@ let src = readFileSync(p, 'utf8');
 
 const pairs = [
   // [oldSuffix, newSuffix] — only the suffix after the word-marker content
-  ["+ STRONGREF + P + 'w' + STAR",      "+ STRONGREF + P + 'w' + P + STAR"],
-  ["+ STRONGREF + P + '+' + 'w' + STAR","+ STRONGREF + P + '+' + 'w' + P + STAR"],
-  ["+ P + 'w' + STAR",                  "+ P + 'w' + P + STAR"],
-  ["+ P + '+' + 'w' + STAR",            "+ P + '+' + 'w' + P + STAR"],
-  ["+ P + 'nd' + STAR",                 "+ P + 'nd' + P + STAR"],
-  ["+ P + 'd' + STAR",                  "+ P + 'd' + P + STAR"],
-  ["+ P + '+' + 'it' + STAR",           "+ P + '+' + 'it' + P + STAR"],
-  ["+ P + 'it' + STAR",                 "+ P + 'it' + P + STAR"],
-  ["+ P + 'j' + STAR",                  "+ P + 'j' + P + STAR"],
-  ["+ P + 'q' + STAR",                  "+ P + 'q' + P + STAR"],
-  ["+ P + 's' + STAR",                  "+ P + 's' + P + STAR"],
+  ["+ STRONGREF + P + 'w' + STAR", "+ STRONGREF + P + 'w' + P + STAR"],
+  ["+ STRONGREF + P + '+' + 'w' + STAR", "+ STRONGREF + P + '+' + 'w' + P + STAR"],
+  ["+ P + 'w' + STAR", "+ P + 'w' + P + STAR"],
+  ["+ P + '+' + 'w' + STAR", "+ P + '+' + 'w' + P + STAR"],
+  ["+ P + 'nd' + STAR", "+ P + 'nd' + P + STAR"],
+  ["+ P + 'd' + STAR", "+ P + 'd' + P + STAR"],
+  ["+ P + '+' + 'it' + STAR", "+ P + '+' + 'it' + P + STAR"],
+  ["+ P + 'it' + STAR", "+ P + 'it' + P + STAR"],
+  ["+ P + 'j' + STAR", "+ P + 'j' + P + STAR"],
+  ["+ P + 'q' + STAR", "+ P + 'q' + P + STAR"],
+  ["+ P + 's' + STAR", "+ P + 's' + P + STAR"],
 ];
 
 for (const [old, nw] of pairs) {
@@ -34,8 +34,8 @@ for (const [old, nw] of pairs) {
 }
 
 // --- Fix 2: RE_V — replace the whole line ---
-const reVStart = src.indexOf("  const RE_V   = new RegExp");
-const reVEnd   = src.indexOf('\n', reVStart);
+const reVStart = src.indexOf('  const RE_V   = new RegExp');
+const reVEnd = src.indexOf('\n', reVStart);
 if (reVStart !== -1) {
   // Build the new RE_V line. We want RegExp source:
   //   ^  \v  \s+  (\d+)  \s*  ([\s\S]*)  $

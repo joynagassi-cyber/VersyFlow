@@ -22,18 +22,11 @@ vi.mock('@/hooks/useFamilyRoom', () => ({ useFamilyRoom: () => room }));
 vi.mock('react-router-dom', () => ({ useNavigate: () => navigate }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, fallback?: unknown) =>
-      typeof fallback === 'string' ? fallback : key,
+    t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key),
   }),
 }));
 vi.mock('@/components/layout/FullScreenPage', () => ({
-  FullScreenPage: ({
-    children,
-    title,
-  }: {
-    children: React.ReactNode;
-    title: string;
-  }) => (
+  FullScreenPage: ({ children, title }: { children: React.ReactNode; title: string }) => (
     <main>
       <h1>{title}</h1>
       {children}
@@ -93,17 +86,12 @@ describe('family creation forms', () => {
     fireEvent.change(screen.getByLabelText('Titre du défi'), {
       target: { value: 'Mon défi' },
     });
-    expect(
-      screen.getByRole('button', { name: 'Lancer le défi' }),
-    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Lancer le défi' })).toBeDisabled();
     expect(screen.getByRole('status')).toBeTruthy();
     room.loading = false;
     room.members = [alice];
     ui.rerender(<NewChallenge />);
-    expect(screen.getByRole('button', { name: 'Alice' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(screen.getByRole('button', { name: 'Alice' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Lancer le défi' }));
     expect(store.getState().challenges[0].participants).toEqual(['Alice']);
     expect(store.getState().activities).toHaveLength(1);
@@ -114,14 +102,8 @@ describe('family creation forms', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Alice' }));
     room.members = [alice, { ...alice, accountId: 'bob', name: 'Bob' }];
     ui.rerender(<NewChallenge />);
-    expect(screen.getByRole('button', { name: 'Alice' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
-    expect(screen.getByRole('button', { name: 'Bob' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(screen.getByRole('button', { name: 'Alice' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Bob' })).toHaveAttribute('aria-pressed', 'true');
   });
   it('resets the draft when the active family changes', () => {
     const ui = render(<NewChallenge />);
@@ -132,9 +114,7 @@ describe('family creation forms', () => {
     room.family = { id: 'b', name: 'B' };
     ui.rerender(<NewChallenge />);
     expect(screen.getByLabelText('Titre du défi')).toHaveValue('');
-    expect(
-      screen.getByRole('button', { name: 'Lancer le défi' }),
-    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Lancer le défi' })).toBeDisabled();
   });
   it('does not select missing profiles or ambiguous identical names', () => {
     room.members = [
@@ -146,9 +126,7 @@ describe('family creation forms', () => {
     fireEvent.change(screen.getByLabelText('Titre du défi'), {
       target: { value: 'Valid title' },
     });
-    expect(
-      screen.getByRole('button', { name: 'Lancer le défi' }),
-    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Lancer le défi' })).toBeDisabled();
     for (const button of screen.getAllByRole('button', { name: 'Alice' }))
       expect(button).toBeDisabled();
   });
@@ -176,15 +154,9 @@ describe('family creation forms', () => {
     fireEvent.change(screen.getByLabelText('Passage'), {
       target: { value: 'Jean 3:16' },
     });
-    fireEvent.click(
-      screen.getByRole('button', { name: 'familyPlus.formSelected · Alice' }),
-    );
-    expect(
-      screen.getByRole('button', { name: 'Ouvrir la séance' }),
-    ).toBeDisabled();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'familyPlus.formSelect · Alice' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'familyPlus.formSelected · Alice' }));
+    expect(screen.getByRole('button', { name: 'Ouvrir la séance' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'familyPlus.formSelect · Alice' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ouvrir la séance' }));
     expect(store.getState().sessions[0].participants).toEqual([
       { name: 'Alice', state: 'offline' },
@@ -218,23 +190,17 @@ describe('family creation forms', () => {
       durationDays: 7,
       participants: ['Alice'],
     };
+    expect(() => store.getState().createChallenge({ ...input, target: NaN })).toThrow();
     expect(() =>
-      store.getState().createChallenge({ ...input, target: NaN }),
+      store.getState().createChallenge({ ...input, participants: ['Alice', 'Alice'] }),
     ).toThrow();
     expect(() =>
-      store
-        .getState()
-        .createChallenge({ ...input, participants: ['Alice', 'Alice'] }),
-    ).toThrow();
-    expect(() =>
-      store
-        .getState()
-        .planSession({
-          familyId: 'a',
-          passage: 'John 3:16',
-          mode: 'flashcard',
-          participants: [],
-        }),
+      store.getState().planSession({
+        familyId: 'a',
+        passage: 'John 3:16',
+        mode: 'flashcard',
+        participants: [],
+      }),
     ).toThrow();
     expect(store.getState().challenges).toEqual([]);
     expect(store.getState().sessions).toEqual([]);
@@ -246,8 +212,6 @@ describe('family creation forms', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('family.loadFailed');
     fireEvent.click(screen.getByRole('button', { name: 'common.retry' }));
     expect(room.reload).toHaveBeenCalled();
-    expect(
-      screen.getByRole('button', { name: 'Ouvrir la séance' }),
-    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Ouvrir la séance' })).toBeDisabled();
   });
 });

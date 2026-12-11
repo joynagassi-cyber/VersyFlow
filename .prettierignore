@@ -1,0 +1,49 @@
+# Dépendances et sorties de build
+node_modules/
+www/
+coverage/
+dist/
+package-lock.json
+
+# Corpus et données générés (comparés par les scripts `--check` de la CI)
+public/data/
+data/
+
+# Sorties d'outils et archives — jamais éditées à la main
+_bmad/
+versyflow_bmad_output/
+.stitch/
+archive/
+
+# Contenu verrouillé de sources externes
+stitch_monochrome_pink_ui_kit/
+.agents/
+
+# Projets natifs — le format est imposé par les SDK
+android/
+ios/
+
+# Sorties de générateurs i18n — comparées octet à octet par leurs --check
+src/i18n/fonts/
+src/i18n/calendar-data.json
+
+# Contrat de texte épinglé par les tests : hash de provenance, --check des
+# générateurs, assertions au caractère près sur le CSS — ne jamais reformater.
+*.css
+src/theme/*.generated.ts
+src/theme/vendored-themes.ts
+docs/design/vendored-theme-contrast.md
+docs/i18n/machine-drafts/
+
+# Rapport régénéré par `npm run playbook:audit` (sortie d'outil, pas un doc)
+docs/design/PLAYBOOK-AUDIT.md
+
+# Sortie de wasm-pack (regenerée telle quelle)
+src/infrastructure/wasm/
+
+# Relique invalides (JSON non syntaxique, nom = chemin Windows ecrase)
+*review-findings.json
+
+# Scripts morts mais casses depuis avant (node --check echoue) — a fixer ou supprimer
+scripts/bible/repair-cleaners.mjs
+scripts/bible/usfm2json.mjs

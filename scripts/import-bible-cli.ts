@@ -11,17 +11,12 @@
 import { cwd } from 'node:process';
 import runImport from './import-bible';
 
-const id =
-  process.argv[2] ??
-  process.env.BIBLE_IMPORT_ID ??
-  'lsg';
+const id = process.argv[2] ?? process.env.BIBLE_IMPORT_ID ?? 'lsg';
 
 try {
   const report = runImport(id, cwd());
   console.log(`\n=== import-bible: ${report.translationId} ===`);
-  console.log(
-    `books: ${report.books}  chapters: ${report.chapters}  verses: ${report.verses}`,
-  );
+  console.log(`books: ${report.books}  chapters: ${report.chapters}  verses: ${report.verses}`);
 
   if (report.missingCanon.length) {
     console.warn(
@@ -40,9 +35,6 @@ try {
   console.log(report.ok ? '\nRESULT: OK' : '\nRESULT: FAILED (canon incomplete)');
   process.exitCode = report.ok ? 0 : 1;
 } catch (err) {
-  console.error(
-    'import-bible failed:',
-    err instanceof Error ? err.message : err,
-  );
+  console.error('import-bible failed:', err instanceof Error ? err.message : err);
   process.exitCode = 1;
 }

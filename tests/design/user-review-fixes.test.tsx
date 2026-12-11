@@ -35,9 +35,7 @@ describe('Correctifs revue utilisateur — 6 points UI/UX & fonctionnels', () =>
       /section\[aria-labelledby='home-recent'\] li > button\s*\{\s*padding-inline:\s*18px/,
     );
     expect(css).toMatch(/\.mem4-card\s*\{\s*padding:\s*26px 28px 22px/);
-    expect(css).toMatch(
-      /\.verse-image-dialog \.verse-image-card\s*\{[\s\S]*?padding:\s*32px 34px/,
-    );
+    expect(css).toMatch(/\.verse-image-dialog \.verse-image-card\s*\{[\s\S]*?padding:\s*32px 34px/);
   });
 
   it('2. Aucun placeholder brut {days} ou {plural} dans les rappels de révision', () => {
@@ -46,26 +44,16 @@ describe('Correctifs revue utilisateur — 6 points UI/UX & fonctionnels', () =>
     expect(reviewSession).toContain("t('practice.nextReviewLabel'");
 
     expect(
-      formatLegacyInterpolation(
-        'Prochain rappel: dans {days} jour{plural}',
-        { days: 2 },
-        'fr',
-      ),
+      formatLegacyInterpolation('Prochain rappel: dans {days} jour{plural}', { days: 2 }, 'fr'),
     ).toBe('Prochain rappel: dans 2 jours');
     expect(
-      formatLegacyInterpolation(
-        'Prochain rappel: dans {days} jour{plural}',
-        { days: 1 },
-        'fr',
-      ),
+      formatLegacyInterpolation('Prochain rappel: dans {days} jour{plural}', { days: 1 }, 'fr'),
     ).toBe('Prochain rappel: dans 1 jour');
   });
 
   it('3. Panneau Plus compact (7+ icônes sur grille 4 colonnes) et zéro glow sur la barre basse', () => {
     // Suppression de tout halo/glow autour de la pastille active et du panneau
-    expect(css).toMatch(
-      /\.tab-item\[aria-current='page'\] \.tab-pill\s*\{[^}]*box-shadow:\s*none/,
-    );
+    expect(css).toMatch(/\.tab-item\[aria-current='page'\] \.tab-pill\s*\{[^}]*box-shadow:\s*none/);
     expect(css).toMatch(/\.nav-more-panel\s*\{[^}]*box-shadow:\s*none/);
     expect(css).toMatch(
       /\.nav-more-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
@@ -117,9 +105,7 @@ describe('Correctifs revue utilisateur — 6 points UI/UX & fonctionnels', () =>
       </MemoryRouter>,
     );
 
-    const imageAction = container.querySelector(
-      '[data-action="image"]',
-    ) as HTMLButtonElement;
+    const imageAction = container.querySelector('[data-action="image"]') as HTMLButtonElement;
     fireEvent.click(imageAction);
 
     const card = document.body.querySelector('.verse-image-card');
@@ -137,9 +123,7 @@ describe('Correctifs revue utilisateur — 6 points UI/UX & fonctionnels', () =>
     expect(card?.querySelector('img.verse-image-bg-photo')).not.toBeNull();
 
     // Import d'une image personnelle depuis l'appareil
-    const fileInput = document.body.querySelector(
-      'input[type="file"]',
-    ) as HTMLInputElement;
+    const fileInput = document.body.querySelector('input[type="file"]') as HTMLInputElement;
     expect(fileInput).not.toBeNull();
     const fakeFile = new File(['png-bytes'], 'mon-fond.png', {
       type: 'image/png',
@@ -147,9 +131,7 @@ describe('Correctifs revue utilisateur — 6 points UI/UX & fonctionnels', () =>
     fireEvent.change(fileInput, { target: { files: [fakeFile] } });
 
     await waitFor(() => {
-      const img = card?.querySelector(
-        'img.verse-image-bg-photo',
-      ) as HTMLImageElement | null;
+      const img = card?.querySelector('img.verse-image-bg-photo') as HTMLImageElement | null;
       expect(img?.getAttribute('src')).toMatch(/^data:image\/png;base64,/);
     });
   });
@@ -157,12 +139,7 @@ describe('Correctifs revue utilisateur — 6 points UI/UX & fonctionnels', () =>
   it('5. Mode Écrire : vérification explicite de la référence et encart pédagogique en bas', () => {
     const onRate = vi.fn().mockResolvedValue(undefined);
     const { container } = render(
-      <ModeWrite
-        text="Jésus pleura."
-        referenceLabel="Jean 11:35"
-        record={null}
-        onRate={onRate}
-      />,
+      <ModeWrite text="Jésus pleura." referenceLabel="Jean 11:35" record={null} onRate={onRate} />,
     );
 
     // L'encart pédagogique court est présent en bas du mode Écrire

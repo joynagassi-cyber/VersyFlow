@@ -86,35 +86,38 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
    * Démarre une nouvelle session de méméorisation pour un verset spécifique
    * Signature legacy: startSession(bookId, chapter, verse, text, reference)
    */
-  const startSession = useCallback((bookId: string, chapter: number, verse: number, text: string, reference: string) => {
-    const engine = createSessionEngine(text);
-    sessionEngineRef.current = engine;
+  const startSession = useCallback(
+    (bookId: string, chapter: number, verse: number, text: string, reference: string) => {
+      const engine = createSessionEngine(text);
+      sessionEngineRef.current = engine;
 
-    const words = text.split(/\s+/).filter(w => w.length > 0);
-    const session = {
-      phase: 'preview' as const,
-      verseText: text,
-      reference,
-      bookId,
-      chapter,
-      verse,
-      translationId: 'lsg', // default pour le MVP
-      words,
-      revealedWords: new Set<number>(),
-      wordsRevealed: 0,
-      startTime: Date.now(),
-      isComplete: false,
-      rating: null as Rating | null,
-      nextReviewAt: 0,
-      targetId: undefined,
-      targetType: 'single-verse' as MemorizationTargetType,
-      currentVerseIndex: 0,
-      totalVerses: 1,
-    };
+      const words = text.split(/\s+/).filter((w) => w.length > 0);
+      const session = {
+        phase: 'preview' as const,
+        verseText: text,
+        reference,
+        bookId,
+        chapter,
+        verse,
+        translationId: 'lsg', // default pour le MVP
+        words,
+        revealedWords: new Set<number>(),
+        wordsRevealed: 0,
+        startTime: Date.now(),
+        isComplete: false,
+        rating: null as Rating | null,
+        nextReviewAt: 0,
+        targetId: undefined,
+        targetType: 'single-verse' as MemorizationTargetType,
+        currentVerseIndex: 0,
+        totalVerses: 1,
+      };
 
-    setSessionState(session);
-    return session;
-  }, []);
+      setSessionState(session);
+      return session;
+    },
+    [],
+  );
 
   /**
    * Démarre une session pour un passage (target-based)
@@ -126,7 +129,7 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
     engine.initPassage(verseTexts, target.id, target.type);
     sessionEngineRef.current = engine;
 
-    const firstVerseWords = verseTexts[0].split(/\s+/).filter(w => w.length > 0);
+    const firstVerseWords = verseTexts[0].split(/\s+/).filter((w) => w.length > 0);
     const session = {
       phase: 'preview' as const,
       verseText: verseTexts[0],
@@ -181,11 +184,15 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
 
     if (nextIndex !== -1) {
       revealed.add(nextIndex);
-      setSessionState((prev) => (prev ? {
-        ...prev,
-        revealedWords: revealed,
-        wordsRevealed: revealed.size,
-      } : prev));
+      setSessionState((prev) =>
+        prev
+          ? {
+              ...prev,
+              revealedWords: revealed,
+              wordsRevealed: revealed.size,
+            }
+          : prev,
+      );
     }
 
     return nextIndex;
@@ -194,20 +201,27 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
   /**
    * Révèle un mot spécifique (pour le mode tap-to-reveal)
    */
-  const revealWordAt = useCallback((index: number) => {
-    if (!sessionState || sessionState.phase !== 'revealing') return;
-    if (index < 0 || index >= sessionState.words.length) return;
+  const revealWordAt = useCallback(
+    (index: number) => {
+      if (!sessionState || sessionState.phase !== 'revealing') return;
+      if (index < 0 || index >= sessionState.words.length) return;
 
-    const revealed = new Set(sessionState.revealedWords);
-    if (!revealed.has(index)) {
-      revealed.add(index);
-      setSessionState((prev) => (prev ? {
-        ...prev,
-        revealedWords: revealed,
-        wordsRevealed: revealed.size,
-      } : prev));
-    }
-  }, [sessionState]);
+      const revealed = new Set(sessionState.revealedWords);
+      if (!revealed.has(index)) {
+        revealed.add(index);
+        setSessionState((prev) =>
+          prev
+            ? {
+                ...prev,
+                revealedWords: revealed,
+                wordsRevealed: revealed.size,
+              }
+            : prev,
+        );
+      }
+    },
+    [sessionState],
+  );
 
   /**
    * Passe au verset suivant dans un passage
@@ -219,16 +233,20 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
 
     const moved = engine.revealNextVerse();
     if (moved) {
-      setSessionState((prev) => (prev ? {
-        ...prev,
-        verseText: engine.getState().verseText,
-        words: engine.getState().words,
-        revealedWords: new Set<number>(),
-        wordsRevealed: 0,
-        currentVerseIndex: engine.getCurrentVerseIndex(),
-        totalVerses: engine.getTotalVerses(),
-        phase: 'preview' as const,
-      } : prev));
+      setSessionState((prev) =>
+        prev
+          ? {
+              ...prev,
+              verseText: engine.getState().verseText,
+              words: engine.getState().words,
+              revealedWords: new Set<number>(),
+              wordsRevealed: 0,
+              currentVerseIndex: engine.getCurrentVerseIndex(),
+              totalVerses: engine.getTotalVerses(),
+              phase: 'preview' as const,
+            }
+          : prev,
+      );
       return true;
     }
     return false;
@@ -243,16 +261,20 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
 
     const moved = engine.revealPrevVerse();
     if (moved) {
-      setSessionState((prev) => (prev ? {
-        ...prev,
-        verseText: engine.getState().verseText,
-        words: engine.getState().words,
-        revealedWords: new Set<number>(),
-        wordsRevealed: 0,
-        currentVerseIndex: engine.getCurrentVerseIndex(),
-        totalVerses: engine.getTotalVerses(),
-        phase: 'preview' as const,
-      } : prev));
+      setSessionState((prev) =>
+        prev
+          ? {
+              ...prev,
+              verseText: engine.getState().verseText,
+              words: engine.getState().words,
+              revealedWords: new Set<number>(),
+              wordsRevealed: 0,
+              currentVerseIndex: engine.getCurrentVerseIndex(),
+              totalVerses: engine.getTotalVerses(),
+              phase: 'preview' as const,
+            }
+          : prev,
+      );
       return true;
     }
     return false;
@@ -262,67 +284,77 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
    * Vérifie la réponse de l'utilisateur (mode saisie de texte)
    * Réutilise le sessionEngine existant pour la comparaison
    */
-  const verifyAnswer = useCallback((userInput: string) => {
-    if (!sessionState) return null;
+  const verifyAnswer = useCallback(
+    (userInput: string) => {
+      if (!sessionState) return null;
 
-    const engine = sessionEngineRef.current;
-    if (!engine) return null;
+      const engine = sessionEngineRef.current;
+      if (!engine) return null;
 
-    // Restaurer le state de révélation dans l'engine existant
-    engine.startPreview();
-    Array.from(sessionState.revealedWords).forEach((index: number) => {
-      engine.revealWordAt(index);
-    });
+      // Restaurer le state de révélation dans l'engine existant
+      engine.startPreview();
+      Array.from(sessionState.revealedWords).forEach((index: number) => {
+        engine.revealWordAt(index);
+      });
 
-    return engine.verifyAnswer(userInput);
-  }, [sessionState]);
+      return engine.verifyAnswer(userInput);
+    },
+    [sessionState],
+  );
 
   /**
    * Termine la session et enregistre le rating dans le service
    */
-  const completeSession = useCallback((rating: Rating) => {
-    const service = serviceRef.current;
-    if (!sessionState || !service) return null;
+  const completeSession = useCallback(
+    (rating: Rating) => {
+      const service = serviceRef.current;
+      if (!sessionState || !service) return null;
 
-    const isComplete = sessionState.revealedWords.size >= sessionState.words.length;
+      const isComplete = sessionState.revealedWords.size >= sessionState.words.length;
 
-    // Forcer AGAIN si la session n'est pas complète.
-    // `RATING_AGAIN` is typed `number` by the service layer; narrowing it once
-    // to `Rating` keeps the comparison enum-to-enum (no mixed comparison) and
-    // lets the assignment below need no double cast.
-    const ratingAgain = RATING_AGAIN as Rating;
-    let effectiveRating = rating;
-    if (!isComplete && rating !== ratingAgain) {
-      console.warn('Session pas complète, rating forcé à AGAIN');
-      effectiveRating = ratingAgain;
-    }
+      // Forcer AGAIN si la session n'est pas complète.
+      // `RATING_AGAIN` is typed `number` by the service layer; narrowing it once
+      // to `Rating` keeps the comparison enum-to-enum (no mixed comparison) and
+      // lets the assignment below need no double cast.
+      const ratingAgain = RATING_AGAIN as Rating;
+      let effectiveRating = rating;
+      if (!isComplete && rating !== ratingAgain) {
+        console.warn('Session pas complète, rating forcé à AGAIN');
+        effectiveRating = ratingAgain;
+      }
 
-    // Dans une version complète, appellerait service.memorizeVerse()
-    // Pour le MVP, on met juste à jour l'état local
-    const completedState = {
-      ...sessionState,
-      rating: effectiveRating,
-      completedAt: Date.now(),
-      phase: 'confirmed' as const,
-    };
+      // Dans une version complète, appellerait service.memorizeVerse()
+      // Pour le MVP, on met juste à jour l'état local
+      const completedState = {
+        ...sessionState,
+        rating: effectiveRating,
+        completedAt: Date.now(),
+        phase: 'confirmed' as const,
+      };
 
-    setSessionState(completedState);
-    return completedState;
-  }, [sessionState]);
+      setSessionState(completedState);
+      return completedState;
+    },
+    [sessionState],
+  );
 
   /**
    * Réinitialise la session (pour recommencer)
    */
   const resetSession = useCallback(() => {
     if (!sessionState) return;
-    setSessionState((prev) => (prev ? {
-      ...prev,
-      phase: 'preview',
-      revealedWords: new Set<number>(),
-      wordsRevealed: 0,
-      isComplete: false,
-      rating: null,
-    } : prev));
+    setSessionState((prev) =>
+      prev
+        ? {
+            ...prev,
+            phase: 'preview',
+            revealedWords: new Set<number>(),
+            wordsRevealed: 0,
+            isComplete: false,
+            rating: null,
+          }
+        : prev,
+    );
   }, [sessionState]);
 
   /**
@@ -335,12 +367,15 @@ export function useMemorizationSession(deps?: MemorizationSessionDeps) {
   /**
    * Change l'exercice stratégie pendant la session
    */
-  const setStrategy = useCallback((strategy: ExerciseStrategy) => {
-    const engine = sessionEngineRef.current;
-    if (!engine) return;
-    engine.setStrategy(strategy);
-    resetSession();
-  }, [resetSession]);
+  const setStrategy = useCallback(
+    (strategy: ExerciseStrategy) => {
+      const engine = sessionEngineRef.current;
+      if (!engine) return;
+      engine.setStrategy(strategy);
+      resetSession();
+    },
+    [resetSession],
+  );
 
   return {
     sessionState,

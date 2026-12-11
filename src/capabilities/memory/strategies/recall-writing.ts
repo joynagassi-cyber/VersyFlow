@@ -54,12 +54,8 @@ export function useRecallWriting() {
       score,
       wordCount: expectedWords.length,
       correctWords,
-      missingWords: expectedWords.filter(
-        (w, i) => w !== providedWords[i]
-      ),
-      extraWords: providedWords.filter(
-        (w, i) => !expectedWords[i] || expectedWords[i] !== w
-      ),
+      missingWords: expectedWords.filter((w, i) => w !== providedWords[i]),
+      extraWords: providedWords.filter((w, i) => !expectedWords[i] || expectedWords[i] !== w),
       substitutions,
     };
   }, [sessionState, userInput]);

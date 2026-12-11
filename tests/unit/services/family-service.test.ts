@@ -17,7 +17,7 @@ describe('Family Service', () => {
       memberships: new Map(),
       findById: vi.fn(async (id: string) => mockRepo.families.get(id) || null),
       findByOwnerId: vi.fn(async (ownerId: string) =>
-        Array.from(mockRepo.families.values()).filter((f: any) => f.ownerId === ownerId)
+        Array.from(mockRepo.families.values()).filter((f: any) => f.ownerId === ownerId),
       ),
       create: vi.fn(async (family: any) => {
         idCounter++;
@@ -40,12 +40,18 @@ describe('Family Service', () => {
         return true;
       }),
       getMembers: vi.fn(async (familyId: string) =>
-        Array.from(mockRepo.memberships.values()).filter((m: any) => m.familyId === familyId)
+        Array.from(mockRepo.memberships.values()).filter((m: any) => m.familyId === familyId),
       ),
       addMember: vi.fn(async (familyId: string, membership: any) => {
         idCounter++;
         const id = `mem-${idCounter}`;
-        const newMembership = { ...membership, id, familyId, createdAt: Date.now(), joinedAt: Date.now() };
+        const newMembership = {
+          ...membership,
+          id,
+          familyId,
+          createdAt: Date.now(),
+          joinedAt: Date.now(),
+        };
         mockRepo.memberships.set(id, newMembership);
         return newMembership;
       }),

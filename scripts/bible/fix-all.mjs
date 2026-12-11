@@ -38,7 +38,7 @@ if (start === -1 || end === -1) {
 // All backslashes in the OUTPUT file are produced by String.fromCharCode calls,
 // never written as literal \ characters in this source.
 
-const B = String.fromCharCode(92);   // used only in comments/strings below
+const B = String.fromCharCode(92); // used only in comments/strings below
 const L = []; // lines of the output block
 
 L.push(startMarker);
@@ -63,16 +63,20 @@ L.push("const P_Q   = B + 'q';");
 L.push("const P_P   = B + 'p ';");
 L.push('');
 L.push('// pattern fragments');
-L.push("const STAR      = String.fromCharCode(42);");
-L.push("const CLS       = String.fromCharCode(91) + String.fromCharCode(94) + '|' + String.fromCharCode(93) + STAR;  // [^|]*");
-L.push("const CLS_L     = CLS + String.fromCharCode(63);  // [^|]*? lazy");
-L.push("const OPEN      = String.fromCharCode(40);  // (");
-L.push("const CLOSE     = String.fromCharCode(41);  // )");
-L.push("const LB        = String.fromCharCode(91);  // [");
-L.push("const RB        = String.fromCharCode(93);  // ]");
-L.push("// STRONGREF: literal text  |strong=\"H1234\"");
-L.push("// The | (124) needs no escaping; the quotes are plain chars.");
-L.push("const STRONGREF = String.fromCharCode(124) + 'strong=' + String.fromCharCode(34) + '[^' + String.fromCharCode(34) + ']*' + String.fromCharCode(34);");
+L.push('const STAR      = String.fromCharCode(42);');
+L.push(
+  "const CLS       = String.fromCharCode(91) + String.fromCharCode(94) + '|' + String.fromCharCode(93) + STAR;  // [^|]*",
+);
+L.push('const CLS_L     = CLS + String.fromCharCode(63);  // [^|]*? lazy');
+L.push('const OPEN      = String.fromCharCode(40);  // (');
+L.push('const CLOSE     = String.fromCharCode(41);  // )');
+L.push('const LB        = String.fromCharCode(91);  // [');
+L.push('const RB        = String.fromCharCode(93);  // ]');
+L.push('// STRONGREF: literal text  |strong="H1234"');
+L.push('// The | (124) needs no escaping; the quotes are plain chars.');
+L.push(
+  "const STRONGREF = String.fromCharCode(124) + 'strong=' + String.fromCharCode(34) + '[^' + String.fromCharCode(34) + ']*' + String.fromCharCode(34);",
+);
 L.push('');
 L.push('// Inline verse-text cleaner. ORDER MATTERS: pair closers before residue strippers.');
 L.push('const CLEANERS = [');
@@ -89,16 +93,22 @@ L.push('  // 2. cross-refs  (removed)');
 L.push("  [new RegExp(P + 'x ' + CLS_L + P + 'x' + P + STAR, 'g'), ''],");
 // 3. Hebrew word marker with strongs \w word|strong="H1234" \w* → keep word
 L.push('  // 3. Hebrew word marker with strongs  (keep word)');
-L.push("  [new RegExp(P + 'w ' + OPEN + CLS + CLOSE + STRONGREF + P + 'w' + P + STAR, 'g'), '$1'],");
+L.push(
+  "  [new RegExp(P + 'w ' + OPEN + CLS + CLOSE + STRONGREF + P + 'w' + P + STAR, 'g'), '$1'],",
+);
 // 4. Greek word marker with strongs \+w word|strong="G1234" \+w* → keep word
 L.push('  // 4. Greek word marker with strongs  (keep word)');
-L.push("  [new RegExp(P + '+' + 'w ' + OPEN + CLS + CLOSE + STRONGREF + P + '+' + 'w' + P + STAR, 'g'), '$1'],");
+L.push(
+  "  [new RegExp(P + '+' + 'w ' + OPEN + CLS + CLOSE + STRONGREF + P + '+' + 'w' + P + STAR, 'g'), '$1'],",
+);
 // 5. word marker without strongs \w word \w* → keep word
 L.push('  // 5. word marker without strongs  (keep word)');
 L.push("  [new RegExp(P + 'w ' + OPEN + CLS + CLOSE + P + 'w' + P + STAR, 'g'), '$1'],");
 // 6. +word marker without strongs \+w word \+w* → keep word
 L.push('  // 6. +word marker without strongs  (keep word)');
-L.push("  [new RegExp(P + '+' + 'w ' + OPEN + CLS + CLOSE + P + '+' + 'w' + P + STAR, 'g'), '$1'],");
+L.push(
+  "  [new RegExp(P + '+' + 'w ' + OPEN + CLS + CLOSE + P + '+' + 'w' + P + STAR, 'g'), '$1'],",
+);
 // 7. name division \nd Name\nd* → keep the name
 L.push('  // 7. name division  (keep the name)');
 L.push("  [new RegExp(P + 'nd ' + OPEN + CLS + CLOSE + P + 'nd' + P + STAR, 'g'), '$1'],");
@@ -107,7 +117,9 @@ L.push('  // 8. division marks  (replace with space)');
 L.push("  [new RegExp(P + 'd ' + OPEN + CLS_L + CLOSE + P + 'd' + P + STAR, 'g'), ' '],");
 // 9. Greek italics \+it <text> \+it* → keep text
 L.push('  // 9. Greek italics  (keep text)');
-L.push("  [new RegExp(P + '+' + 'it' + OPEN + CLS + CLOSE + P + '+' + 'it' + P + STAR, 'g'), '$1'],");
+L.push(
+  "  [new RegExp(P + '+' + 'it' + OPEN + CLS + CLOSE + P + '+' + 'it' + P + STAR, 'g'), '$1'],",
+);
 // 10. general italics \it <text> \it* → keep text
 L.push('  // 10. general italics  (keep text)');
 L.push("  [new RegExp(P + 'it' + OPEN + CLS + CLOSE + P + 'it' + P + STAR, 'g'), '$1'],");
@@ -138,7 +150,7 @@ L.push('/** Strip USFM presentation markers from verse text, keeping only script
 L.push('function cleanVerseText(raw) {');
 L.push('  let t = raw;');
 L.push('  for (const [re, repl] of CLEANERS) t = t.replace(re, repl);');
-L.push("  // poetry markers (\\q / \\q1 / \\q2) → space");
+L.push('  // poetry markers (\\q / \\q1 / \\q2) → space');
 L.push("  t = t.replace(new RegExp(P + 'q[0-9]?' + P + 's?', 'g'), ' ');");
 L.push("  return t.replace(/[ \\t]+/g, ' ').trim();");
 L.push('}');
@@ -167,7 +179,9 @@ L.push("    'OBA','JON','MIC','NAM','HAB','ZEP','HAG','ZEC','MAL',");
 L.push('  ]);');
 L.push('');
 // RE_* patterns: use P for backslash-matching, [0-9] for digits, ( ) for groups
-L.push("  const RE_ID  = new RegExp('^' + P + 'id' + P + 's+' + OPEN + '(' + '[^' + ' \\/]+' + CLOSE);");
+L.push(
+  "  const RE_ID  = new RegExp('^' + P + 'id' + P + 's+' + OPEN + '(' + '[^' + ' \\/]+' + CLOSE);",
+);
 L.push("  const RE_H   = new RegExp('^' + P + 'h '  + P + 's*' + '(.*' + B + 'S)');");
 L.push("  const RE_TOC = new RegExp('^' + P + 'toc[123]?' + P + 's*' + '(.*' + B + 'S)');");
 L.push("  const RE_MT  = new RegExp('^' + P + 'mt1?' + P + 's*' + '(.*' + B + 'S)');");
@@ -179,12 +193,13 @@ console.log('OK — replaced block. New size:', src.length);
 
 // --- Verify: compile all CLEANER regexes ---
 const block = L.join('\n');
-const CLEANERS_TEST = new Function(
-  block + '\nreturn CLEANERS;'
-)();
+const CLEANERS_TEST = new Function(block + '\nreturn CLEANERS;')();
 console.log('CLEANERS count:', CLEANERS_TEST.length);
 for (let i = 0; i < CLEANERS_TEST.length; i++) {
   const [re] = CLEANERS_TEST[i];
-  if (!re) { console.error('CLEANER[' + i + '] is null'); process.exit(1); }
+  if (!re) {
+    console.error('CLEANER[' + i + '] is null');
+    process.exit(1);
+  }
 }
 console.log('All CLEANER regexes compiled OK.');

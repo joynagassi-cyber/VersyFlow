@@ -3,7 +3,15 @@
  * Verify role-based access control
  */
 
-import { FamilyRole, FamilyPermission, hasPermission, canManageFamily, canInviteMember, canRemoveMember, canManageLocalProfile } from '@/domains/family/permissions';
+import {
+  FamilyRole,
+  FamilyPermission,
+  hasPermission,
+  canManageFamily,
+  canInviteMember,
+  canRemoveMember,
+  canManageLocalProfile,
+} from '@/domains/family/permissions';
 
 describe('Family Permissions', () => {
   describe('hasPermission', () => {

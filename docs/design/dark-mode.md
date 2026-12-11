@@ -14,12 +14,12 @@ dégradé clair — pas le résultat d'une décision.
 
 ## 2. Figé — le sombre ignorait le preset
 
-| Jeton | Clair (avant) | Sombre (avant) | Effet |
-| --- | --- | --- | --- |
-| `--gc` | `#ffffff` | `#171717` | le clair valait la **surface**, le sombre le **fond** |
-| `--tx` | `#1b1220` | `#f3f3f3` | aucun preset ne les changeait |
-| `--acc` | `--color-primary` | `color-mix(primary 45 %, --mut)` | accent **désaturé** en sombre seulement |
-| `--glass-rgb` | `255,255,255` | `18,18,18` | le verre ne suivait pas la carte du preset |
+| Jeton         | Clair (avant)     | Sombre (avant)                   | Effet                                                 |
+| ------------- | ----------------- | -------------------------------- | ----------------------------------------------------- |
+| `--gc`        | `#ffffff`         | `#171717`                        | le clair valait la **surface**, le sombre le **fond** |
+| `--tx`        | `#1b1220`         | `#f3f3f3`                        | aucun preset ne les changeait                         |
+| `--acc`       | `--color-primary` | `color-mix(primary 45 %, --mut)` | accent **désaturé** en sombre seulement               |
+| `--glass-rgb` | `255,255,255`     | `18,18,18`                       | le verre ne suivait pas la carte du preset            |
 
 Le défaut le plus visible n'était pas l'accent, mais `--gc` : en clair il valait
 la surface (`#ffffff`), en sombre il valait le fond (`#171717`). **Les cartes
@@ -42,11 +42,16 @@ n'était pas là où vivait la règle. Elles sont remplacées par des règles
 Un bloc **commun** aux deux modes porte l'identité et les densités :
 
 ```css
---acc: var(--color-primary);      --acc2: var(--color-accent);
---tx:  var(--color-text-primary); --mut:  var(--color-text-secondary);
---gc:  rgb(var(--gc-rgb));        --bg:   rgb(var(--bg-rgb));
---bl: var(--bg-blur); --gb: var(--glass-blur);
---ga: var(--glass-alpha); --veil: var(--veil-alpha);
+--acc: var(--color-primary);
+--acc2: var(--color-accent);
+--tx: var(--color-text-primary);
+--mut: var(--color-text-secondary);
+--gc: rgb(var(--gc-rgb));
+--bg: rgb(var(--bg-rgb));
+--bl: var(--bg-blur);
+--gb: var(--glass-blur);
+--ga: var(--glass-alpha);
+--veil: var(--veil-alpha);
 --on-accent: var(--color-on-primary);
 ```
 
@@ -66,11 +71,11 @@ diverger.
 
 ### Les encres, mesurées
 
-| Paire | Clair | Sombre |
-| --- | --- | --- |
-| texte / surface | 17,08:1 | 16,67:1 |
-| texte secondaire / surface | 9,33:1 | 8,53:1 |
-| accent textuel / surface | 10,00:1 | 8,58:1 |
+| Paire                      | Clair   | Sombre  |
+| -------------------------- | ------- | ------- |
+| texte / surface            | 17,08:1 | 16,67:1 |
+| texte secondaire / surface | 9,33:1  | 8,53:1  |
+| accent textuel / surface   | 10,00:1 | 8,58:1  |
 
 L'écart entre les deux modes passe sous 0,5 point de contraste. `--acc-text`
 est calculé depuis l'accent (`mix(acc 70 %, texte)` en sombre, `50 %` en clair),

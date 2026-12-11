@@ -19,11 +19,9 @@ function main() {
     throw Error(
       'Usage: correct-machine-context.cjs PRIOR_PROVENANCE BUNDLES NEW_PROVENANCE [--write-unreviewed]',
     );
-  if (fs.existsSync(evidence))
-    throw Error('Provenance exists; refusing overwrite');
+  if (fs.existsSync(evidence)) throw Error('Provenance exists; refusing overwrite');
   const history = JSON.parse(fs.readFileSync(historyFile, 'utf8'));
-  if (history.nativeReviewed !== false)
-    throw Error('Expected unreviewed machine provenance');
+  if (history.nativeReviewed !== false) throw Error('Expected unreviewed machine provenance');
   const report = {
     nativeReviewed: false,
     status: 'machine-context-corrected-native-review-pending',
@@ -47,35 +45,22 @@ function main() {
   sourceEntries(exports.en);
   const plans = [];
   for (const locale of history.locales) {
-    if (
-      !/^[a-z]{2,3}(?:-Hant)?$/.test(locale.locale) ||
-      ['en', 'fr'].includes(locale.locale)
-    )
+    if (!/^[a-z]{2,3}(?:-Hant)?$/.test(locale.locale) || ['en', 'fr'].includes(locale.locale))
       throw Error('Unsafe or core locale');
     const candidateFile = path.join(bundles, locale.locale + '.json');
     if (!fs.existsSync(candidateFile)) continue;
     const bundle = JSON.parse(fs.readFileSync(candidateFile, 'utf8'));
     if (bundle.nativeReviewed !== false || bundle.locale !== locale.locale)
       throw Error('Bundle locale or status differs');
-    const candidates = new Map(
-      bundle.entries.map((entry) => [entry.key, entry]),
-    );
+    const candidates = new Map(bundle.entries.map((entry) => [entry.key, entry]));
     const old = new Map(
       locale.accepted
-        .filter(
-          (entry) =>
-            entry.status === 'machine-translated-native-review-pending',
-        )
+        .filter((entry) => entry.status === 'machine-translated-native-review-pending')
         .map((entry) => [entry.key, entry]),
     );
     const file = `src/i18n/locales/${locale.locale}.ts`,
       original = fs.readFileSync(file, 'utf8');
-    const ast = ts.createSourceFile(
-        file,
-        original,
-        ts.ScriptTarget.Latest,
-        true,
-      ),
+    const ast = ts.createSourceFile(file, original, ts.ScriptTarget.Latest, true),
       edits = [];
     function visitObject(object, prefix = '') {
       for (const property of object.properties) {
@@ -137,10 +122,7 @@ function main() {
     for (const statement of ast.statements.filter(ts.isVariableStatement))
       for (const declaration of statement.declarationList.declarations) {
         let value = declaration.initializer;
-        while (
-          value &&
-          (ts.isAsExpression(value) || ts.isSatisfiesExpression(value))
-        )
+        while (value && (ts.isAsExpression(value) || ts.isSatisfiesExpression(value)))
           value = value.expression;
         if (value && ts.isObjectLiteralExpression(value)) visitObject(value);
       }

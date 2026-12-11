@@ -15,7 +15,4 @@ export const PHOTO_SIZES: {
   portrait: { width: number; height: number };
   thumb: { width: number; height: number | null };
 };
-export function buildPrompt(
-  scene: PhotoScene,
-  format: 'landscape' | 'portrait',
-): string;
+export function buildPrompt(scene: PhotoScene, format: 'landscape' | 'portrait'): string;

@@ -45,9 +45,8 @@ describe('famille en mode démo', () => {
     ensureMockSeed();
     const room = seedMockFamilyRoom();
 
-    const { getFamilyRepository, getLearnerProfileRepository } = await import(
-      '@/infrastructure/repository/mode-repositories'
-    );
+    const { getFamilyRepository, getLearnerProfileRepository } =
+      await import('@/infrastructure/repository/mode-repositories');
     const { FamilyService } = await import('@/services/family-service');
     const { MockFamilyInvitationRepository } = await import('@/dev/mock/repositories');
 
@@ -85,7 +84,9 @@ describe('famille en mode démo', () => {
     ensureMockSeed();
 
     const familyId = seedMockFamilyRoom().familyId!;
-    useFamilyRoomStore.getState().updateSettings(familyId, { showScores: false, resetDay: 'sunday' });
+    useFamilyRoomStore
+      .getState()
+      .updateSettings(familyId, { showScores: false, resetDay: 'sunday' });
     seedMockFamilyRoom({ force: true });
 
     const settings = useFamilyRoomStore.getState().settingsFor(familyId);

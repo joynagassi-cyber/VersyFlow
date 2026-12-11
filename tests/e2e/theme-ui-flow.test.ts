@@ -133,7 +133,7 @@ describe('VersyFlow E2E - Theme & UI System', () => {
       const themeStructure = {
         primary: '#E91E8C',
         background: '#fcf9f8',
-        isDark: false
+        isDark: false,
       };
 
       expect(themeStructure.primary).toBe('#E91E8C');

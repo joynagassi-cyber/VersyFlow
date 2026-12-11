@@ -29,11 +29,7 @@ export default function LoginScreen() {
       await completeOnboardingForAccount(accountId);
       navigate('/tabs/home', { replace: true });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : t('auth.loginError', 'Connexion impossible'),
-      );
+      setError(err instanceof Error ? err.message : t('auth.loginError', 'Connexion impossible'));
     } finally {
       setBusy(false);
     }

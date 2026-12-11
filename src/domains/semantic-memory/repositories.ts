@@ -11,13 +11,7 @@
  * assume well-formed entities.
  */
 
-import type {
-  Community,
-  Concept,
-  ConceptRelation,
-  VerseConcept,
-  VerseRelation,
-} from './entities';
+import type { Community, Concept, ConceptRelation, VerseConcept, VerseRelation } from './entities';
 
 // ====================
 // Concept repository

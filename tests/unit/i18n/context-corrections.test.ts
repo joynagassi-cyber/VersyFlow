@@ -1,12 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -79,9 +72,7 @@ describe('context correction provenance boundary', () => {
       execFileSync(process.execPath, [...args, '--write-unreviewed'], {
         cwd: f.root,
       });
-      expect(readFileSync(f.file, 'utf8')).toContain(
-        'Ihr Bereich wird geöffnet…',
-      );
+      expect(readFileSync(f.file, 'utf8')).toContain('Ihr Bereich wird geöffnet…');
       const evidence = JSON.parse(readFileSync(f.evidence, 'utf8')) as {
         nativeReviewed: boolean;
       };
@@ -95,12 +86,7 @@ describe('context correction provenance boundary', () => {
       const stale = JSON.parse(
         execFileSync(
           process.execPath,
-          [
-            script,
-            f.history,
-            join(f.root, 'bundles'),
-            join(f.root, 'stale.json'),
-          ],
+          [script, f.history, join(f.root, 'bundles'), join(f.root, 'stale.json')],
           { cwd: f.root, encoding: 'utf8' },
         ),
       ) as { corrections: number };
@@ -116,20 +102,12 @@ describe('context correction provenance boundary', () => {
       const result = JSON.parse(
         execFileSync(
           process.execPath,
-          [
-            script,
-            f.history,
-            join(f.root, 'bundles'),
-            f.evidence,
-            '--write-unreviewed',
-          ],
+          [script, f.history, join(f.root, 'bundles'), f.evidence, '--write-unreviewed'],
           { cwd: f.root, encoding: 'utf8' },
         ),
       ) as { corrections: number };
       expect(result.corrections).toBe(0);
-      expect(readFileSync(f.file, 'utf8')).toContain(
-        'Manually revised translation',
-      );
+      expect(readFileSync(f.file, 'utf8')).toContain('Manually revised translation');
     } finally {
       rmSync(f.root, { recursive: true, force: true });
     }
@@ -155,13 +133,7 @@ describe('context correction provenance boundary', () => {
       const before = readFileSync(f.file, 'utf8');
       const result = spawnSync(
         process.execPath,
-        [
-          script,
-          f.history,
-          join(f.root, 'bundles'),
-          f.evidence,
-          '--write-unreviewed',
-        ],
+        [script, f.history, join(f.root, 'bundles'), f.evidence, '--write-unreviewed'],
         { cwd: f.root },
       );
       expect(result.status).toBe(1);

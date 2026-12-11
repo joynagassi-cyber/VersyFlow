@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  activityFamily,
-  type AttemptEvidenceV1,
-} from '@/domains/memorization/attempt-contract';
+import { activityFamily, type AttemptEvidenceV1 } from '@/domains/memorization/attempt-contract';
 import type { LearningModality } from '@/domains/fsrs';
 
 describe('Attempt contract — familles d’activité', () => {

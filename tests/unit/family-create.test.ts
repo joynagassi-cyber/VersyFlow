@@ -27,7 +27,7 @@ function makeFamilyRepo() {
     calls,
     create: (family: Omit<Family, 'id' | 'createdAt'>) => {
       calls.push('create');
-      return Promise.resolve({ ...family, id: 'fam-1', createdAt: 0 } as Family);
+      return Promise.resolve({ ...family, id: 'fam-1', createdAt: 0 });
     },
     addMember: (
       familyId: string,
@@ -40,7 +40,7 @@ function makeFamilyRepo() {
         id: 'mem-1',
         createdAt: 0,
         joinedAt: 0,
-      } as FamilyMembership);
+      });
     },
   };
   return repo as unknown as IFamilyRepository & { calls: string[] };
@@ -65,11 +65,7 @@ describe('P1C-0 FamilyService.createFamily', () => {
 
   beforeEach(() => {
     familyRepo = makeFamilyRepo();
-    service = new FamilyService(
-      familyRepo,
-      makeInvRepo(),
-      makeProfileRepo(),
-    );
+    service = new FamilyService(familyRepo, makeInvRepo(), makeProfileRepo());
   });
 
   it('writes the family + owner membership via the repositories', async () => {

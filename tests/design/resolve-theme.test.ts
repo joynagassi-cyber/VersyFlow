@@ -127,7 +127,12 @@ describe('resolveTheme — décision pure', () => {
     const plans = [
       resolveTheme(base),
       resolveTheme({ ...base, backgroundType: 'gradient', gradientId: 'plum-plate' }),
-      resolveTheme({ ...base, backgroundType: 'image', colorThemeId: 'esprit-feu', accentValues: accent }),
+      resolveTheme({
+        ...base,
+        backgroundType: 'image',
+        colorThemeId: 'esprit-feu',
+        accentValues: accent,
+      }),
       resolveTheme({ ...base, reducedTransparency: true, highContrast: true, uiFontFamily: 'x' }),
     ];
     for (const plan of plans) {
@@ -184,12 +189,19 @@ describe('applyThemePlan — l’unique écrivain', () => {
 
   it('retire avant de poser, pour qu’une valeur ne se fasse pas effacer', () => {
     const root = fakeRoot();
-    const plan: ThemePlan = resolveTheme({ ...base, backgroundType: 'image', colorThemeId: 'esprit-feu', accentValues: accent });
+    const plan: ThemePlan = resolveTheme({
+      ...base,
+      backgroundType: 'image',
+      colorThemeId: 'esprit-feu',
+      accentValues: accent,
+    });
     applyThemePlan(root, plan);
     expect(root.attributes.get('data-preset')).toBe('lara-red');
     expect(root.attributes.get('data-theme-image')).toBe('on');
     expect(root.vars.get('--color-primary')).toBe('#e6067a');
-    expect(root.calls.indexOf('rm:--color-primary')).toBeLessThan(root.calls.indexOf('set:--color-primary'));
+    expect(root.calls.indexOf('rm:--color-primary')).toBeLessThan(
+      root.calls.indexOf('set:--color-primary'),
+    );
   });
 
   it('efface réellement l’accent quand on revient au preset seul', () => {

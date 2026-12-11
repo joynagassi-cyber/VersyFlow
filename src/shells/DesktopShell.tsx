@@ -33,10 +33,7 @@ export function DesktopShell() {
     <>
       <SkipLink />
       <DesktopRail />
-      <IonPage
-        className="desktop-shell"
-        data-desktop={isDesktop ? 'true' : 'false'}
-      >
+      <IonPage className="desktop-shell" data-desktop={isDesktop ? 'true' : 'false'}>
         <InsetGroup
           variant="panel"
           id="main-content"

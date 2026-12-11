@@ -28,16 +28,12 @@ export const useMemoryCapability = create<MemoryCapabilityState>((set) => ({
 
   updateSession: (partial) =>
     set((state) => ({
-      sessionState: state.sessionState
-        ? { ...state.sessionState, ...partial }
-        : null,
+      sessionState: state.sessionState ? { ...state.sessionState, ...partial } : null,
     })),
 
   completeSession: () =>
     set((state) => ({
-      sessionState: state.sessionState
-        ? { ...state.sessionState, phase: 'confirmed' }
-        : null,
+      sessionState: state.sessionState ? { ...state.sessionState, phase: 'confirmed' } : null,
     })),
 
   resetSession: () => set({ sessionState: null }),

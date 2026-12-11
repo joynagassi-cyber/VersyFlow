@@ -20,7 +20,10 @@ export function GroupedBars({ labels, seriesA, seriesB, height = 120 }: GroupedB
     <div>
       <div className="flex items-end gap-2" style={{ height }}>
         {labels.map((label, index) => (
-          <div key={`${label}-${index}`} className="flex h-full flex-1 items-end justify-center gap-[3px]">
+          <div
+            key={`${label}-${index}`}
+            className="flex h-full flex-1 items-end justify-center gap-[3px]"
+          >
             <span
               className="w-1.5 rounded-t-[3px] transition-[height] duration-300 motion-reduce:transition-none"
               style={{
@@ -52,7 +55,11 @@ export function GroupedBars({ labels, seriesA, seriesB, height = 120 }: GroupedB
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-2xs">
         {[seriesA, seriesB].map((series) => (
           <li key={series.label} className="flex items-center gap-1.5 text-text-muted">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: series.color }} />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: series.color }}
+            />
             {series.label}
           </li>
         ))}

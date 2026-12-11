@@ -68,8 +68,7 @@ const recordSchema = z
 export type BackupRecord = Omit<MemorizationRecord, 'id' | 'learnerProfileId'>;
 /** Parse the whole document before the first write. Unknown ownership fields are stripped. */
 export function parseBackup(text: string): BackupRecord[] {
-  if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES)
-    throw new Error('backup-size');
+  if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) throw new Error('backup-size');
   const raw: unknown = JSON.parse(text);
   const list = Array.isArray(raw)
     ? raw
@@ -84,18 +83,9 @@ export function parseBackup(text: string): BackupRecord[] {
   if (list.length > 10000) throw new Error('backup-count');
   return z.array(recordSchema).max(10000).parse(list);
 }
-function key(
-  r: CanonicalEndVerseCandidate,
-  siblings?: readonly CanonicalEndVerseCandidate[],
-) {
+function key(r: CanonicalEndVerseCandidate, siblings?: readonly CanonicalEndVerseCandidate[]) {
   const normalizedEnd = canonicalizeRecordEndVerse(r, siblings) ?? 0;
-  return JSON.stringify([
-    r.bookId,
-    r.chapterNumber,
-    r.verseNumber,
-    normalizedEnd,
-    r.translationId,
-  ]);
+  return JSON.stringify([r.bookId, r.chapterNumber, r.verseNumber, normalizedEnd, r.translationId]);
 }
 
 function normalizeImportedRecord(

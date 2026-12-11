@@ -94,7 +94,9 @@ const SIZE_CAP = 25;
  *   lexicographically smallest label. Fixed max iterations (32) so the
  *   result is a pure function of the input.
  */
-export function clusterConcepts(input: Pick<CommunityInput, 'degree' | 'conceptEdges'>): Map<string, string> {
+export function clusterConcepts(
+  input: Pick<CommunityInput, 'degree' | 'conceptEdges'>,
+): Map<string, string> {
   const labels = new Map<string, string>();
   const nodes = new Set<string>();
   const adj = new Map<string, Set<string>>();
@@ -157,7 +159,10 @@ export function clusterConcepts(input: Pick<CommunityInput, 'degree' | 'conceptE
  * contribute at least 1/|Ai ∪ Bj| — the co-occurrence signal the 0.4
  * floor tests. Pairs that share no verses contribute 0.
  */
-export function clusterCoherence(members: string[], versesByConcept: Record<string, string[]>): number {
+export function clusterCoherence(
+  members: string[],
+  versesByConcept: Record<string, string[]>,
+): number {
   if (members.length < 2) return members.length === 1 ? 1 : 0;
   let total = 0;
   let pairs = 0;
@@ -175,7 +180,10 @@ export function clusterCoherence(members: string[], versesByConcept: Record<stri
   return pairs === 0 ? 0 : total / pairs;
 }
 
-function rankAnchors(members: string[], degree: Record<string, number>): Array<{ key: string; degree: number }> {
+function rankAnchors(
+  members: string[],
+  degree: Record<string, number>,
+): Array<{ key: string; degree: number }> {
   return members
     .map((k) => ({ key: k, degree: degree[k] ?? 0 }))
     .sort((a, b) => (a.degree !== b.degree ? b.degree - a.degree : a.key < b.key ? -1 : 1))
@@ -190,7 +198,11 @@ export function buildClusters(input: CommunityInput): Cluster[] {
   const labels = clusterConcepts(input);
   const groups = new Map<string, string[]>();
   for (const [node, lbl] of labels.entries()) {
-    const arr = groups.get(lbl) ?? (groups.set(lbl, []).get(lbl) as string[]);
+    let arr = groups.get(lbl);
+    if (!arr) {
+      arr = [];
+      groups.set(lbl, arr);
+    }
     arr.push(node);
   }
 
@@ -204,7 +216,10 @@ export function buildClusters(input: CommunityInput): Cluster[] {
       const ranked = sorted
         .map((k) => ({ k, d: input.degree[k] ?? 0 }))
         .sort((a, b) => (b.d !== a.d ? b.d - a.d : a.k < b.k ? -1 : 1));
-      membersCapped = ranked.slice(0, SIZE_CAP).map((x) => x.k).sort();
+      membersCapped = ranked
+        .slice(0, SIZE_CAP)
+        .map((x) => x.k)
+        .sort();
     }
     const verseSet = new Set<string>();
     for (const m of membersCapped) for (const v of input.versesByConcept[m] ?? []) verseSet.add(v);
@@ -303,10 +318,7 @@ function inputLabel(key: string, seedLabels?: Record<string, string>): string {
   return key.split(':').slice(1).join(':') ?? key;
 }
 
-function validateLlmName(
-  name: string,
-  cluster: Cluster
-): boolean {
+function validateLlmName(name: string, cluster: Cluster): boolean {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length > 6) return false; // ≤ 6 words
   // Must reuse at least one anchor label verbatim (case-insensitive).
@@ -315,7 +327,7 @@ function validateLlmName(
   if (!reusesAnchor) return false;
   // Must not introduce an entity absent from the community.
   const memberLabels = new Set(
-    cluster.members.map((m) => inputLabel(m, cluster.seedLabels)).map((l) => l.toLowerCase())
+    cluster.members.map((m) => inputLabel(m, cluster.seedLabels)).map((l) => l.toLowerCase()),
   );
   for (const w of words) {
     if (w.toLowerCase() === 'community' || /^\d+$/.test(w)) continue;
@@ -329,10 +341,7 @@ function validateLlmName(
  * for communities that pass the structural rule AND whose top anchor is
  * not unique. `NoopLlmPort` makes this a deterministic no-op by default.
  */
-export async function runCommunities(
-  input: CommunityInput,
-  port: ILlmPort
-): Promise<CommunityOut> {
+export async function runCommunities(input: CommunityInput, port: ILlmPort): Promise<CommunityOut> {
   const clusters = buildClusters(input);
   const valid = clusters.filter((c) => c.valid);
   const communities: MintedCommunity[] = [];
@@ -354,7 +363,11 @@ export async function runCommunities(
           id,
           size: cluster.members.length,
           coherence: cluster.coherence,
-          anchorConcepts: cluster.anchors.map((a) => ({ key: a.key, label: a.label, degree: a.degree })),
+          anchorConcepts: cluster.anchors.map((a) => ({
+            key: a.key,
+            label: a.label,
+            degree: a.degree,
+          })),
           memberLabels: cluster.members.map((m) => inputLabel(m, cluster.seedLabels)),
         },
       });

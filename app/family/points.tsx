@@ -71,10 +71,7 @@ export default function FamilyPointsScreen() {
     : 0;
 
   return (
-    <FamilyHubPage
-      title={t('familyPlus.pointsTitle', 'Points et niveaux')}
-      subtitle={family?.name}
-    >
+    <FamilyHubPage title={t('familyPlus.pointsTitle', 'Points et niveaux')} subtitle={family?.name}>
       <FamilyHero
         label={
           summary.available
@@ -87,20 +84,13 @@ export default function FamilyPointsScreen() {
         unit={t('familyPlus.points', 'points')}
         caption={
           summary.available
-            ? t(
-                'familyPlus.pointsToNext',
-                'Encore {{points}} points avant le palier suivant.',
-                {
-                  points: toNext.toLocaleString(),
-                },
-              )
+            ? t('familyPlus.pointsToNext', 'Encore {{points}} points avant le palier suivant.', {
+                points: toNext.toLocaleString(),
+              })
             : t('familyPlus.pointsScopeUnavailable')
         }
         ring={ring}
-        ringLabel={t(
-          'familyPlus.pointsProgress',
-          'Progression vers le palier suivant',
-        )}
+        ringLabel={t('familyPlus.pointsProgress', 'Progression vers le palier suivant')}
         footnote={
           <>
             <span>
@@ -119,9 +109,7 @@ export default function FamilyPointsScreen() {
         }
       />
 
-      {!summary.available && (
-        <HintNote>{t('familyPlus.pointsScopeUnavailable')}</HintNote>
-      )}
+      {!summary.available && <HintNote>{t('familyPlus.pointsScopeUnavailable')}</HintNote>}
 
       {summary.available && !summary.versesAvailable && (
         <HintNote>{t('familyPlus.pointsPartial')}</HintNote>
@@ -143,10 +131,7 @@ export default function FamilyPointsScreen() {
           <EmptyState
             tone="inline"
             icon={Fire}
-            title={t(
-              'familyPlus.emptyHistoryTitle',
-              'Aucun défi marqué de points',
-            )}
+            title={t('familyPlus.emptyHistoryTitle', 'Aucun défi marqué de points')}
             description={t(
               'familyPlus.emptyHistory',
               'Les points de versets se cumulent dès votre première mémorisation ; les défis réussis apparaîtront ici.',

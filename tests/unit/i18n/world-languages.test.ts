@@ -2,11 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import i18next from 'i18next';
 import { flattenNamespaces } from '@/i18n/flatten-resources';
 import { initI18next } from '@/i18n/i18next-init';
-import {
-  isRTL,
-  normalizeLocaleCode,
-  SUPPORTED_LANGUAGES,
-} from '@/domains/i18n/config';
+import { isRTL, normalizeLocaleCode, SUPPORTED_LANGUAGES } from '@/domains/i18n/config';
 
 afterEach(() => vi.restoreAllMocks());
 describe('world language routing and scripts', () => {
@@ -28,15 +24,11 @@ describe('world language routing and scripts', () => {
   ])('resolves %s to the correct shipped resource %s', (raw, expected) => {
     expect(normalizeLocaleCode(raw)).toBe(expected);
   });
-  it.each(['ar-MA', 'he-IL', 'fa-IR', 'ur-PK', 'ps-AF', 'sd-PK'])(
-    'uses RTL for %s',
-    (code) => {
-      expect(isRTL(code)).toBe(true);
-    },
-  );
+  it.each(['ar-MA', 'he-IL', 'fa-IR', 'ur-PK', 'ps-AF', 'sd-PK'])('uses RTL for %s', (code) => {
+    expect(isRTL(code)).toBe(true);
+  });
   it('keeps all locale direction metadata consistent with script resolution', () => {
-    for (const language of SUPPORTED_LANGUAGES)
-      expect(isRTL(language.code)).toBe(language.rtl);
+    for (const language of SUPPORTED_LANGUAGES) expect(isRTL(language.code)).toBe(language.rtl);
     expect(isRTL('ku')).toBe(false); // The shipped Kurdish resource is Latin-script.
     expect(isRTL('hi')).toBe(false);
     expect(normalizeLocaleCode(null)).toBe('fr');
@@ -66,11 +58,7 @@ describe('world language routing and scripts', () => {
         'settingsPolish.moreHint',
         'settingsPolish.customizeNav',
       ]) {
-        const value: unknown = i18next.getResource(
-          language.code,
-          'translation',
-          key,
-        );
+        const value: unknown = i18next.getResource(language.code, 'translation', key);
         expect(typeof value, `${language.code}:${key}`).toBe('string');
         expect((value as string).trim().length).toBeGreaterThan(0);
       }
@@ -80,13 +68,25 @@ describe('world language routing and scripts', () => {
     await initI18next();
     for (const language of SUPPORTED_LANGUAGES) {
       for (const key of ['profile.localMode', 'settingsPolish.onThisDevice']) {
-        expect(typeof i18next.getResource(language.code, 'translation', key), `${language.code}:${key}`).toBe('string');
+        expect(
+          typeof i18next.getResource(language.code, 'translation', key),
+          `${language.code}:${key}`,
+        ).toBe('string');
       }
-      for (const key of ['subtitle', 'viewProfile', 'search', 'practice', 'library', 'progress', 'appearance']) {
+      for (const key of [
+        'subtitle',
+        'viewProfile',
+        'search',
+        'practice',
+        'library',
+        'progress',
+        'appearance',
+      ]) {
         const value = i18next.getResource(language.code, 'translation', `drawer.${key}`) as unknown;
         expect(typeof value, `${language.code}:drawer.${key}`).toBe('string');
         expect((value as string).trim().length).toBeGreaterThan(0);
-        if (!['fr', 'en'].includes(language.code)) expect(value).not.toBe(i18next.getResource('en', 'translation', `drawer.${key}`));
+        if (!['fr', 'en'].includes(language.code))
+          expect(value).not.toBe(i18next.getResource('en', 'translation', `drawer.${key}`));
       }
     }
   });
@@ -113,24 +113,15 @@ describe('world language routing and scripts', () => {
       'settingsPolish.destination0': 'Localized home',
       'settingsPolish.destination1': 'Contextual Bible',
     });
+    expect(flattenNamespaces(data, ['nav'])['settingsPolish.destination0']).toBeUndefined();
     expect(
-      flattenNamespaces(data, ['nav'])['settingsPolish.destination0'],
-    ).toBeUndefined();
-    expect(
-      flattenNamespaces(data, ['settingsPolish'])[
-        'settingsPolish.destination0'
-      ],
+      flattenNamespaces(data, ['settingsPolish'])['settingsPolish.destination0'],
     ).toBeUndefined();
   });
   it('ships all 20 shell keys directly in the 17 newly translated locales', async () => {
     await initI18next();
-    const english = i18next.getResourceBundle('en', 'translation') as Record<
-      string,
-      string
-    >;
-    const shellKeys = Object.keys(english).filter((key) =>
-      key.startsWith('shell.'),
-    );
+    const english = i18next.getResourceBundle('en', 'translation') as Record<string, string>;
+    const shellKeys = Object.keys(english).filter((key) => key.startsWith('shell.'));
     expect(shellKeys).toHaveLength(20);
     for (const code of [
       'ar',
@@ -152,10 +143,9 @@ describe('world language routing and scripts', () => {
       'it',
     ]) {
       for (const key of shellKeys)
-        expect(
-          typeof i18next.getResource(code, 'translation', key),
-          `${code}:${key}`,
-        ).toBe('string');
+        expect(typeof i18next.getResource(code, 'translation', key), `${code}:${key}`).toBe(
+          'string',
+        );
     }
   });
 });

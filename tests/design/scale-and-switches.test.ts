@@ -38,14 +38,23 @@ describe('échelle de titres — trois pas, pas davantage', () => {
     const users = ['app/(tabs)/index.tsx', 'src/components/profile/ProfileContent.tsx'];
     for (const path of users) expect(read(path), path).toContain('className="display-title');
     // Ailleurs, c'est `.page-title` : un écran ne monte pas à 52 px.
-    for (const path of ['app/(tabs)/explore.tsx', 'app/(tabs)/progress.tsx', 'app/(tabs)/settings.tsx']) {
+    for (const path of [
+      'app/(tabs)/explore.tsx',
+      'app/(tabs)/progress.tsx',
+      'app/(tabs)/settings.tsx',
+    ]) {
       expect(read(path), path).toContain('className="page-title');
       expect(read(path), path).not.toContain('display-title');
     }
   });
 
   it('les en-têtes d’onglet ne redessinent plus leur propre `<h1>`', () => {
-    for (const selector of ['home-greeting h1', 'explore-heading h1', 'progress-heading h1', 'settings-heading h1']) {
+    for (const selector of [
+      'home-greeting h1',
+      'explore-heading h1',
+      'progress-heading h1',
+      'settings-heading h1',
+    ]) {
       expect(globals, selector).not.toContain(`.${selector}`);
     }
   });
@@ -90,7 +99,12 @@ describe('lignes vides — une seule classe', () => {
   });
 
   it('les sous-listes vides des écrans sémantiques l’utilisent', () => {
-    for (const path of ['app/semantic/index.tsx', 'app/semantic/concept.tsx', 'app/semantic/verse.tsx', 'app/semantic/community.tsx']) {
+    for (const path of [
+      'app/semantic/index.tsx',
+      'app/semantic/concept.tsx',
+      'app/semantic/verse.tsx',
+      'app/semantic/community.tsx',
+    ]) {
       const text = read(path);
       expect(text, path).toContain('className="empty-line"');
       expect(text, `${path} n’écrit plus l’état vide à la main`).not.toMatch(
@@ -108,16 +122,25 @@ describe('en-têtes d’onglet — un matériau, un padding, une eyebrow', () =>
     for (const path of tabs) {
       const text = read(path);
       expect(text, path).toMatch(/className="g1 tab-heading \w+-\w+"/);
-      expect(text, `${path} ne descend pas d’un cran de matériau`).not.toContain('g2 home-greeting');
+      expect(text, `${path} ne descend pas d’un cran de matériau`).not.toContain(
+        'g2 home-greeting',
+      );
     }
-    expect(globals, 'un seul padding d’en-tête').toMatch(/\.tab-heading\s*\{[^}]*@apply px-0 pb-8 pt-2/);
+    expect(globals, 'un seul padding d’en-tête').toMatch(
+      /\.tab-heading\s*\{[^}]*@apply px-0 pb-8 pt-2/,
+    );
     for (const selector of ['.explore-heading {', '.progress-heading {', '.settings-heading {']) {
       expect(globals, `${selector} a disparu`).not.toContain(selector);
     }
   });
 
   it('l’eyebrow d’un écran est `.section-label`, pas quatre classes maison', () => {
-    for (const selector of ['.home-label', '.explore-label', '.progress-label', '.settings-eyebrow']) {
+    for (const selector of [
+      '.home-label',
+      '.explore-label',
+      '.progress-label',
+      '.settings-eyebrow',
+    ]) {
       expect(globals, selector).not.toContain(selector);
     }
     for (const path of tabs) expect(read(path), path).toContain('className="section-label"');

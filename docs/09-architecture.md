@@ -67,23 +67,26 @@ VersyFlow suit une **Architecture en couches séparées** inspirée de Clean Arc
 ## 2. Couche UI (`app/` + `src/components/`)
 
 ### Responsabilités
+
 - Rendus visuels uniquement
 - Navigation entre écrans
 - Réception d'événements utilisateur (tap, scroll, swipe)
 - Appel de hooks → qui appellent services → qui appellent domaines
 
 ### Ce qu'elle NE FAIT PAS
+
 - ❌ Aucune logique métier
 - ❌ Aucune transformation de données
 - ❌ Aucun appel direct au storage
 - ❌ Aucune règle de validation complexe
 
 ### Exemple: COMPOSANT CORRECT
+
 ```typescript
 // ✅ CORRECT — Composant purement présentational
 function VerseCard({ reference, text, status, onPress }: VerseCardProps) {
   const statusColor = statusColors[status]; // static mapping
-  
+
   return (
     <TouchableOpacity onPress={onPress}>
       <View style={[styles.card, { borderLeftColor: statusColor }]}>
@@ -97,12 +100,13 @@ function VerseCard({ reference, text, status, onPress }: VerseCardProps) {
 ```
 
 ### Exemple: ANTI-PATTERN (À NE JAMAIS FAIRE)
+
 ```typescript
 // ❌ INCORRECT — Logique métier dans le composant
 function VerseCard({ verse }: { verse: BibleVerse }) {
   const status = calculateMemorizationStatus(verse); // DOMAIN LOGIC!
   const nextReview = fsrs.predictNextReview(verse.fsrsState); // SERVICE LOGIC!
-  
+
   return <View>{/* ... */}</View>;
 }
 ```
@@ -112,12 +116,14 @@ function VerseCard({ verse }: { verse: BibleVerse }) {
 ## 3. Couche Application (`src/services/`)
 
 ### Responsabilités
+
 - Orchestration de plusieurs domaines
 - Gestion d'état global (Zustand stores)
 - Adaptation des données domaine pour la consommation UI
 - Déclenchement de domain events
 
 ### Architecture des Services
+
 ```typescript
 // src/services/bible-service.ts
 import { BibleDomain } from '@/domains/bible';
@@ -125,16 +131,16 @@ import { IStorage } from '@/infrastructure/storage';
 
 export class BibleService {
   constructor(private storage: IStorage) {}
-  
+
   async getBookById(bookId: string): Promise<BibleBook> {
     const cached = await this.storage.get('bible:' + bookId);
     if (cached) return cached;
-    
+
     const book = await BibleDomain.loadBook(bookId);
     await this.storage.set('bible:' + bookId, book);
     return book;
   }
-  
+
   async searchByReference(ref: string): Promise<BibleVerse | null> {
     return BibleDomain.resolveReference(ref);
   }
@@ -145,12 +151,9 @@ import { FsrsDomain, IFsrsEngine } from '@/domains/fsrs';
 
 export class FsrsService {
   constructor(private engine: IFsrsEngine) {}
-  
+
   scheduleNextReview(record: MemorizationRecord): number {
-    const newState = this.engine.review(
-      record.fsrsState,
-      record.lastRating
-    );
+    const newState = this.engine.review(record.fsrsState, record.lastRating);
     record.fsrsState = newState;
     return newState.nextReviewAt; // unix timestamp
   }
@@ -162,6 +165,7 @@ export class FsrsService {
 ## 4. Couche Domaine (`src/domains/`)
 
 ### Responsabilités
+
 - Entités pures (data structures without I/O)
 - Règles de domaine (calculs, validation, parsing)
 - Interfaces de ports (abstractions vers infrastructure)
@@ -187,6 +191,7 @@ src/domains/fsrs/
 ```
 
 ### Domain Events
+
 ```typescript
 // Event system for cross-domain communication
 interface DomainEvent {
@@ -214,12 +219,14 @@ const reviewCompleted: DomainEvent = {
 ## 5. Couche Infrastructure (`src/infrastructure/`)
 
 ### Responsabilités
+
 - Implémentations concrètes des ports définis en domaine
 - Persistance (MMKV, AsyncStorage)
 - Intégration externe (WASM Rust loader)
 - Logging et telemetry
 
 ### Architecture adapter pattern
+
 ```
 Domaine définit l'interface (port):
   interface IStorage { get(key: string): Promise<any>; set(...): Promise<void>; }
@@ -230,7 +237,7 @@ Infrastructure implémente:
 
 Service utilise l'interface, pas l'implémentation:
   class BibleService { constructor(private storage: IStorage) {} }
-  
+
   // Dependency Injection — swap implementation easily
   const service = new BibleService(new MmkvStorage());
 ```
@@ -240,16 +247,19 @@ Service utilise l'interface, pas l'implémentation:
 ## 6. Stratégie de Stockage
 
 ### Primaire: MMKV (Performance)
+
 - Settings utilisateur
 - Versets mémorisés + état FSRS
 - Historique révisions
 - Recherche index locale
 
 ### Secondaire: AsyncStorage (Fallback premier lancement)
+
 - Préférences temporaires
 - Migration automatique vers MMKV au premier accès
 
 ### Base biblique: Fichier JSON statique
+
 - LSG.json dans `data/bible/lsg.json` (~2-5MB compressé)
 - Chargé au premier lancement, stocké en mémoire
 - Accès en lecture seule (pas de modification)
@@ -259,6 +269,7 @@ Service utilise l'interface, pas l'implémentation:
 ## 7. Intégration Rust (FSRS Engine)
 
 ### Stack d'intégration
+
 ```
 TypeScript App (FsrsService)
     ↓ abstraction
@@ -274,6 +285,7 @@ Rust Library (fsrs crate)
 ```
 
 ### Stratégie de chargement
+
 1. WASM module chargé de manière asynchrone au démarrage app
 2. Si WASM succès → WasmFsrsEngine actif
 3. Si WASM échoue → fallback SM-2 JS automatique
@@ -281,6 +293,7 @@ Rust Library (fsrs crate)
 5. Journalisation de l'état du moteur (WASM vs Fallback)
 
 ### Interface TypeScript abstraite
+
 ```typescript
 export enum Rating {
   AGAIN = 1,
@@ -317,15 +330,18 @@ export interface FsrsReview {
 ## 8. Offline-First Strategy
 
 ### Principe fondamental
+
 Toutes les données sont d'abord stockées localement. Aucune opération ne nécessite de réseau.
 
 ### Implications architecturales
+
 - 0 dépendance network pour fonctionnalité MVP
 - Structure de données auto-suffisante côté client
 - Future sync layer serait ADDITIVE (couche au-dessus), pas fondamentale
 - Toutes les opérations de read/write sont synchro ou locale-asynchrone (MMKV)
 
 ### Pattern de code offline-first
+
 ```typescript
 // ✅ CORRECT — Opération 100% locale
 async function memorizeVerse(verse: BibleVerse, rating: Rating) {
@@ -348,16 +364,19 @@ async function memorizeVerse(verse) {
 ## 9. Stratégie d'Extensibilité
 
 ### Ajouter une traduction biblique = ZÉRO code change
+
 1. Placer fichier JSON dans `data/bible/{translation-id}.json`
 2. Le registry scanne automatiquement `data/bible/*.json` au runtime
 3. Nouvelle traduction apparaît dans le picker
 
 ### Ajouter une langue UI = ZÉRO code change
+
 1. Créer `src/i18n/locales/{code}.json`
 2. Ajouter dans SUPPORTED_LANGUAGES config
 3. RTL détecté automatiquement si nécessaire
 
 ### Ajouter un futur domaine = plug-and-play
+
 1. Créer dossier `src/domains/{new-domain}/`
 2. Définir interfaces de ports
 3. Implémenter en infrastructure
@@ -366,4 +385,4 @@ async function memorizeVerse(verse) {
 
 ---
 
-*Document approuvé. Transmis à l'Agent E pour Data Model.*
+_Document approuvé. Transmis à l'Agent E pour Data Model._

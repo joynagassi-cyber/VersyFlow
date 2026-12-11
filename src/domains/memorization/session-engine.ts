@@ -4,8 +4,16 @@
  * Extension passage: revealNextVerse() pour navigation verset par verset
  */
 
-import type { SessionState, VerificationResult, ExerciseStrategy, MaskingConfig, MemorizationTargetType, MemorizationStatus } from './entities';
-import { SessionPhase, DEFAULT_MVP_STRATEGY, attachRatingOrigin, getMaskingConfigForStability } from './entities';
+import type {
+  SessionState,
+  VerificationResult,
+  ExerciseStrategy,
+  MaskingConfig,
+  MemorizationTargetType,
+  MemorizationStatus,
+  SessionPhase,
+} from './entities';
+import { DEFAULT_MVP_STRATEGY, attachRatingOrigin, getMaskingConfigForStability } from './entities';
 import { ComparisonEngine } from './comparison-engine';
 import type { IWordFailureTracker } from './tracker';
 import { Rating } from '@/domains/fsrs';
@@ -173,7 +181,13 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
         displayReference: `${bookId} ${chapter}:${verseStart}${verseEnd !== verseStart ? `-${verseEnd}` : ''}`,
         passageLength: verseEnd - verseStart + 1,
         exerciseType: 'active-recall',
-        context: { bookId, chapterNumber: chapter, startVerse: verseStart, endVerse: verseEnd, translationId },
+        context: {
+          bookId,
+          chapterNumber: chapter,
+          startVerse: verseStart,
+          endVerse: verseEnd,
+          translationId,
+        },
       },
     });
   }
@@ -381,8 +395,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
         : {}),
       targetId: existingRecord?.targetId ?? recordKey,
       targetType: 'single-verse',
-      ...(existingRecord?.appliedAttempts &&
-      existingRecord.appliedAttempts.length > 0
+      ...(existingRecord?.appliedAttempts && existingRecord.appliedAttempts.length > 0
         ? {
             appliedAttempts: existingRecord.appliedAttempts.map((entry) => ({
               ...entry,
@@ -481,7 +494,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
     return {
       phase: this.phase as SessionPhase,
       verseText: this.verses[this.currentIndex]?.text ?? '',
-      words: this.verses[this.currentIndex]?.text?.split(/\s+/).filter(w => w.length > 0) ?? [],
+      words: this.verses[this.currentIndex]?.text?.split(/\s+/).filter((w) => w.length > 0) ?? [],
       revealedWordIndices: new Set(),
       startedAt: this.startedAt,
       durationSeconds: 0,
@@ -543,7 +556,7 @@ export class SessionEngine {
     this.state = {
       phase: 'idle',
       verseText,
-      words: verseText.split(/\s+/).filter(w => w.length > 0),
+      words: verseText.split(/\s+/).filter((w) => w.length > 0),
       revealedWordIndices: new Set(),
       startedAt: Date.now(),
       durationSeconds: 0,
@@ -569,7 +582,7 @@ export class SessionEngine {
     this.targetType = targetType;
     this.currentVerseIndex = 0;
     this.state.verseText = verseTexts[0];
-    this.state.words = verseTexts[0].split(/\s+/).filter(w => w.length > 0);
+    this.state.words = verseTexts[0].split(/\s+/).filter((w) => w.length > 0);
     this.state.totalWords = this.state.words.length;
     this.state.revealedWordIndices = new Set();
     this.state.wordsRevealed = 0;
@@ -594,7 +607,7 @@ export class SessionEngine {
     if (this.currentVerseIndex < this.passageTexts.length - 1) {
       this.currentVerseIndex++;
       this.state.verseText = this.passageTexts[this.currentVerseIndex];
-      this.state.words = this.state.verseText.split(/\s+/).filter(w => w.length > 0);
+      this.state.words = this.state.verseText.split(/\s+/).filter((w) => w.length > 0);
       this.state.totalWords = this.state.words.length;
       this.state.revealedWordIndices = new Set();
       this.state.wordsRevealed = 0;
@@ -616,7 +629,7 @@ export class SessionEngine {
     if (this.currentVerseIndex > 0) {
       this.currentVerseIndex--;
       this.state.verseText = this.passageTexts[this.currentVerseIndex];
-      this.state.words = this.state.verseText.split(/\s+/).filter(w => w.length > 0);
+      this.state.words = this.state.verseText.split(/\s+/).filter((w) => w.length > 0);
       this.state.totalWords = this.state.words.length;
       this.state.revealedWordIndices = new Set();
       this.state.wordsRevealed = 0;
@@ -717,7 +730,7 @@ export class SessionEngine {
     let nextEnd = -1;
     for (const end of sentenceEnds) {
       const wordsUpToEnd = this.getWordsUpToPosition(end);
-      if (wordsUpToEnd.some(wIndex => !this.state.revealedWordIndices.has(wIndex))) {
+      if (wordsUpToEnd.some((wIndex) => !this.state.revealedWordIndices.has(wIndex))) {
         nextEnd = end;
         break;
       }
@@ -832,9 +845,7 @@ export class SessionEngine {
    * Get session progress (0-1)
    */
   getProgress(): number {
-    return this.state.totalWords > 0
-      ? this.state.wordsRevealed / this.state.totalWords
-      : 0;
+    return this.state.totalWords > 0 ? this.state.wordsRevealed / this.state.totalWords : 0;
   }
 
   /**
@@ -887,10 +898,7 @@ export class SessionEngine {
     // When compare() captured the user's answer, use LCS occurrence alignment so
     // omitted/substituted words never shift subsequent occurrences out of phase.
     if (typeof verification.userInput === 'string') {
-      const diag = comparison.evaluateWordOccurrences(
-        this.state.verseText,
-        verification.userInput,
-      );
+      const diag = comparison.evaluateWordOccurrences(this.state.verseText, verification.userInput);
       for (const outcome of diag.outcomes) {
         if (!outcome.matched) {
           this.wordFailureTracker?.recordFailure(
@@ -949,7 +957,9 @@ export class SessionEngine {
   /**
    * Get the most forgotten words for this session
    */
-  getMostForgottenWords(count: number = 3): Array<{ word: string; failCount: number; lastFailedAt: number; position: number }> {
+  getMostForgottenWords(
+    count: number = 3,
+  ): Array<{ word: string; failCount: number; lastFailedAt: number; position: number }> {
     return this.wordFailureTracker?.getMostForgottenWords(count) ?? [];
   }
 

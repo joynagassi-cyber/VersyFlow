@@ -27,11 +27,7 @@ const css = readFileSync(join(process.cwd(), 'src/styles/globals.css'), 'utf8');
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, fallback?: string | { count: number }) =>
-      typeof fallback === 'string'
-        ? fallback
-        : fallback
-          ? `${fallback.count} versets`
-          : key,
+      typeof fallback === 'string' ? fallback : fallback ? `${fallback.count} versets` : key,
     i18n: { language: 'fr', resolvedLanguage: 'fr' },
   }),
 }));
@@ -73,15 +69,14 @@ describe('magasin de surlignage', () => {
   });
 
   it('relit le format versionné, migre les anciens identifiants et rabat une couleur inconnue sur la couleur par défaut', () => {
-    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"gold"}}')).toEqual(
-      { 'gen:1:1': 'gold' },
-    );
-    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"lagoon","gen:1:2":"leaf"}}')).toEqual(
-      { 'gen:1:1': 'teal', 'gen:1:2': 'green' },
-    );
-    expect(
-      parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"turquoise"}}'),
-    ).toEqual({
+    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"gold"}}')).toEqual({
+      'gen:1:1': 'gold',
+    });
+    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"lagoon","gen:1:2":"leaf"}}')).toEqual({
+      'gen:1:1': 'teal',
+      'gen:1:2': 'green',
+    });
+    expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"turquoise"}}')).toEqual({
       'gen:1:1': DEFAULT_HIGHLIGHT_COLOR,
     });
   });
@@ -111,14 +106,10 @@ describe('magasin de surlignage', () => {
 
 describe('référence d’une sélection multiple', () => {
   it('abrège une plage continue', () => {
-    expect(formatSelectionReference('Genèse', 1, [3, 4, 5])).toBe(
-      'Genèse 1:3-5',
-    );
+    expect(formatSelectionReference('Genèse', 1, [3, 4, 5])).toBe('Genèse 1:3-5');
   });
   it('énumère les versets disjoints sans déborder', () => {
-    expect(formatSelectionReference('Genèse', 1, [9, 3, 5])).toBe(
-      'Genèse 1:3.5.9',
-    );
+    expect(formatSelectionReference('Genèse', 1, [9, 3, 5])).toBe('Genèse 1:3.5.9');
   });
   it('garde la forme simple pour un seul verset', () => {
     expect(formatSelectionReference('Genèse', 1, [1])).toBe('Genèse 1:1');
@@ -186,20 +177,14 @@ describe('sélection multiple à l’écran', () => {
     for (const verse of verses) {
       await act(async () => verse.click());
     }
-    expect(verses.every((v) => v.getAttribute('aria-pressed') === 'true')).toBe(
-      true,
-    );
+    expect(verses.every((v) => v.getAttribute('aria-pressed') === 'true')).toBe(true);
     // La barre reçoit la sélection entière, pas seulement le dernier appui.
-    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe(
-      '1,2,3,4',
-    );
+    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe('1,2,3,4');
 
     // Second appui sur le deuxième : il sort de la sélection, les autres restent.
     await act(async () => verses[1].click());
     expect(verses[1].getAttribute('aria-pressed')).toBe('false');
-    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe(
-      '1,3,4',
-    );
+    expect(host.querySelector('[data-testid="bar"]')?.textContent).toBe('1,3,4');
 
     await act(async () => root.unmount());
     host.remove();

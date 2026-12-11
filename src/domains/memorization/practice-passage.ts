@@ -30,16 +30,11 @@ function getSegmenter(): SegmenterConstructor | null {
   return intlWithSegmenter.Segmenter ?? null;
 }
 
-function segment(
-  text: string,
-  granularity: 'word' | 'grapheme',
-): string[] | null {
+function segment(text: string, granularity: 'word' | 'grapheme'): string[] | null {
   const Segmenter = getSegmenter();
   if (!Segmenter) return null;
   try {
-    return [...new Segmenter('und', { granularity }).segment(text)].map(
-      (entry) => entry.segment,
-    );
+    return [...new Segmenter('und', { granularity }).segment(text)].map((entry) => entry.segment);
   } catch {
     return null;
   }
@@ -50,11 +45,7 @@ function splitWordLikeUnits(text: string): string[] {
   if (whitespaceSeparated && whitespaceSeparated.length > 1) {
     return whitespaceSeparated;
   }
-  return (
-    segment(text, 'word') ??
-    segment(text, 'grapheme') ??
-    Array.from(text)
-  );
+  return segment(text, 'word') ?? segment(text, 'grapheme') ?? Array.from(text);
 }
 
 /** Nombre d'unités lisibles (mots, ou caractères pour les écritures sans espaces). */
@@ -122,10 +113,7 @@ function splitByWordBudget(text: string, maxWords: number): CharRange[] {
  * puis, si une proposition dépasse encore le budget, par nombre de mots.
  */
 function splitSentence(text: string, maxWords: number): CharRange[] {
-  const clauses = rangesFromCuts(
-    text.length,
-    boundaryCuts(text, CLAUSE_BOUNDARY),
-  );
+  const clauses = rangesFromCuts(text.length, boundaryCuts(text, CLAUSE_BOUNDARY));
   if (clauses.length <= 1) return splitByWordBudget(text, maxWords);
 
   const groups: CharRange[] = [];
@@ -140,10 +128,7 @@ function splitSentence(text: string, maxWords: number): CharRange[] {
         current = null;
         currentUnits = 0;
       }
-      for (const part of splitByWordBudget(
-        text.slice(clause.start, clause.end),
-        maxWords,
-      )) {
+      for (const part of splitByWordBudget(text.slice(clause.start, clause.end), maxWords)) {
         groups.push({ start: clause.start + part.start, end: clause.start + part.end });
       }
       continue;
@@ -175,16 +160,10 @@ function splitSentence(text: string, maxWords: number): CharRange[] {
  *
  * Aucun caractère n'est perdu : `splitVerseInOrder(t).join('') === t`.
  */
-export function splitVerseInOrder(
-  text: string,
-  maxWords: number = GROUP_MAX_WORDS,
-): string[] {
+export function splitVerseInOrder(text: string, maxWords: number = GROUP_MAX_WORDS): string[] {
   if (!text.trim()) return [];
   const budget = Math.max(2, Math.floor(maxWords));
-  const sentences = rangesFromCuts(
-    text.length,
-    boundaryCuts(text, SENTENCE_BOUNDARY),
-  );
+  const sentences = rangesFromCuts(text.length, boundaryCuts(text, SENTENCE_BOUNDARY));
   const parts: string[] = [];
   for (const sentence of sentences) {
     const slice = text.slice(sentence.start, sentence.end);
@@ -228,9 +207,7 @@ export function parsePracticeSelection(value: string): number[] | null {
     return Array.from({ length: end - start + 1 }, (_, index) => start + index);
   }
   if (!/^\d+(?:[.,]\d+)*$/.test(raw)) return null;
-  const numbers = [...new Set(raw.split(/[.,]/).map(Number))].sort(
-    (a, b) => a - b,
-  );
+  const numbers = [...new Set(raw.split(/[.,]/).map(Number))].sort((a, b) => a - b);
   return numbers.length <= 200 &&
     numbers.every((number) => Number.isSafeInteger(number) && number > 0)
     ? numbers

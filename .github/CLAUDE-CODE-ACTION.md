@@ -22,6 +22,7 @@ Tu dois ajouter ces secrets dans les paramètres de ton repository :
 ### Permissions
 
 Le workflow nécessite les permissions suivantes (déjà configurées dans le workflow) :
+
 - `contents: read`
 - `pull-requests: write`
 - `issues: write`
@@ -36,6 +37,7 @@ Le workflow se déclenche automatiquement à chaque nouvelle PR ou mise à jour.
 ### 2. Commenter sur une issue
 
 Réponds à un commentaire d'issue avec une instruction, par exemple :
+
 ```
 @claude-code Please review this bug report and suggest fixes
 ```
@@ -43,6 +45,7 @@ Réponds à un commentaire d'issue avec une instruction, par exemple :
 ### 3. Exécution manuelle
 
 Depuis l'onglet Actions de ton repository :
+
 1. Clique sur "Claude Code AI Assistant"
 2. Clique sur "Run workflow"
 3. Remplis les paramètres (instructions, PR number, etc.)
@@ -69,12 +72,15 @@ Crée un fichier `.claude/CLAUDE.md` pour définir des instructions personnalis�
 ## Dépannage
 
 ### Erreur: ANTHROPIC_API_KEY non défini
+
 - Vérifie que le secret `ANTHROPIC_API_KEY` est bien configuré dans ton repository GitHub.
 
 ### Erreur de permission
+
 - Vérifie que les permissions sont bien accordées dans le workflow.
 
 ### Le workflow ne se déclenche pas
+
 - Vérifie que le workflow est activé dans l'onglet Actions de ton repository.
 - Assure-toi que les triggers sont correctement configurés.
 

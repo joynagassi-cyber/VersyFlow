@@ -54,9 +54,7 @@ function quickMatch(row: SearchRow, q: string): boolean {
   const bookPart = (m?.[1] ?? q).trim();
   const refPart = (m?.[2] ?? '').replace(/^:+/, '');
   const bookHit =
-    !bookPart ||
-    row.bookLower.startsWith(bookPart) ||
-    row.bookLower.includes(bookPart);
+    !bookPart || row.bookLower.startsWith(bookPart) || row.bookLower.includes(bookPart);
   const refHit = !refPart || `${row.chapter}:${row.verse}`.includes(refPart);
   return bookHit && refHit;
 }
@@ -82,35 +80,32 @@ export default function SearchScreen() {
     }
   });
 
-  const buildIndex = useCallback(
-    (booksData: Awaited<ReturnType<typeof loadTranslationBooks>>) => {
-      if (!booksData) return;
-      const rows: SearchRow[] = [];
-      for (const book of booksData) {
-        const bookName = book.name.fr;
-        const bookLower = bookName.toLowerCase();
-        for (const ch of book.chapters ?? []) {
-          for (const v of ch.verses ?? []) {
-            const reference = `${bookName} ${ch.number}:${v.number}`;
-            rows.push({
-              id: book.id + '-' + ch.number + '-' + v.number,
-              reference,
-              refLower: reference.toLowerCase(),
-              book: bookName,
-              bookLower,
-              chapter: ch.number,
-              verse: v.number,
-              text: v.text,
-              textLower: v.text.toLowerCase(),
-              relevance: 0,
-            });
-          }
+  const buildIndex = useCallback((booksData: Awaited<ReturnType<typeof loadTranslationBooks>>) => {
+    if (!booksData) return;
+    const rows: SearchRow[] = [];
+    for (const book of booksData) {
+      const bookName = book.name.fr;
+      const bookLower = bookName.toLowerCase();
+      for (const ch of book.chapters ?? []) {
+        for (const v of ch.verses ?? []) {
+          const reference = `${bookName} ${ch.number}:${v.number}`;
+          rows.push({
+            id: book.id + '-' + ch.number + '-' + v.number,
+            reference,
+            refLower: reference.toLowerCase(),
+            book: bookName,
+            bookLower,
+            chapter: ch.number,
+            verse: v.number,
+            text: v.text,
+            textLower: v.text.toLowerCase(),
+            relevance: 0,
+          });
         }
       }
-      setIndex(rows);
-    },
-    [],
-  );
+    }
+    setIndex(rows);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -122,9 +117,7 @@ export default function SearchScreen() {
         if (cancelled) return;
         if (!booksData) {
           setIndexing(false);
-          setIndexError(
-            t('errors.unknownError', 'Impossible de charger la recherche'),
-          );
+          setIndexError(t('errors.unknownError', 'Impossible de charger la recherche'));
           return;
         }
         buildIndex(booksData);
@@ -134,9 +127,7 @@ export default function SearchScreen() {
       })
       .catch(() => {
         if (!cancelled) {
-          setIndexError(
-            t('errors.unknownError', 'Impossible de charger la recherche'),
-          );
+          setIndexError(t('errors.unknownError', 'Impossible de charger la recherche'));
           setIndexing(false);
         }
       });
@@ -168,17 +159,8 @@ export default function SearchScreen() {
     const q = raw.trim().toLowerCase();
     if (q.length < 2) return null;
     const matches = index
-      .filter(
-        (r) =>
-          r.refLower.includes(q) ||
-          r.bookLower.includes(q) ||
-          r.textLower.includes(q),
-      )
-      .sort(
-        (a, b) =>
-          (b.refLower.startsWith(q) ? 1 : 0) -
-          (a.refLower.startsWith(q) ? 1 : 0),
-      )
+      .filter((r) => r.refLower.includes(q) || r.bookLower.includes(q) || r.textLower.includes(q))
+      .sort((a, b) => (b.refLower.startsWith(q) ? 1 : 0) - (a.refLower.startsWith(q) ? 1 : 0))
       .slice(0, 25)
       .map((r) => ({ ...r, relevance: r.refLower.startsWith(q) ? 100 : 60 }))
       .map(({ id, reference, book, chapter, verse, text, relevance }) => ({
@@ -260,13 +242,7 @@ export default function SearchScreen() {
     navigate('/memorization/session?' + qs);
   };
 
-  const SUGGESTIONS = [
-    'Jean 3:16',
-    'Psaume 23',
-    'Genèse 1',
-    'Romains 8:28',
-    'Philippiens 4:13',
-  ];
+  const SUGGESTIONS = ['Jean 3:16', 'Psaume 23', 'Genèse 1', 'Romains 8:28', 'Philippiens 4:13'];
 
   return (
     <FullScreenPage title={t('nav.search', 'Recherche')} showBack>
@@ -284,10 +260,7 @@ export default function SearchScreen() {
             autoCapitalize="sentences"
           />
           {query && (
-            <button
-              onClick={() => handleSearch('')}
-              aria-label={t('common.clear', 'Effacer')}
-            >
+            <button onClick={() => handleSearch('')} aria-label={t('common.clear', 'Effacer')}>
               <DuoIcon icon={X} size={20} className="text-text-muted" />
             </button>
           )}
@@ -295,15 +268,8 @@ export default function SearchScreen() {
 
         {/* Index load failure hint */}
         {indexError && (
-          <div
-            role="alert"
-            className="glass mt-4 flex items-center gap-3 rounded-2xl p-4"
-          >
-            <DuoIcon
-              icon={AlertCircle}
-              size={20}
-              className="shrink-0 text-error"
-            />
+          <div role="alert" className="glass mt-4 flex items-center gap-3 rounded-2xl p-4">
+            <DuoIcon icon={AlertCircle} size={20} className="shrink-0 text-error" />
             <p className="flex-1 text-sm text-error">{indexError}</p>
             <button
               onClick={() => {
@@ -349,9 +315,7 @@ export default function SearchScreen() {
                 className="flex w-full items-center gap-3 border-b border-[color:var(--color-divider)] py-3 text-start"
               >
                 <DuoIcon icon={Clock} size={16} className="text-text-muted" />
-                <span className="flex-1 text-base text-text-primary">
-                  {item}
-                </span>
+                <span className="flex-1 text-base text-text-primary">{item}</span>
               </button>
             ))}
           </div>
@@ -384,9 +348,7 @@ export default function SearchScreen() {
                     {result.relevance}%
                   </span>
                 </div>
-                <p className="line-clamp-2 text-sm text-text-secondary">
-                  {result.text}
-                </p>
+                <p className="line-clamp-2 text-sm text-text-secondary">{result.text}</p>
                 <div className="mt-3 flex gap-2">
                   <button
                     onClick={() => openResult(result)}
@@ -413,10 +375,7 @@ export default function SearchScreen() {
           <div className="mt-10">
             <EmptyState
               title={t('search.noResults', 'Aucun resultat')}
-              description={t(
-                'search.noResultsHint',
-                'Essayez une autre reference ou un mot-cle.',
-              )}
+              description={t('search.noResultsHint', 'Essayez une autre reference ou un mot-cle.')}
               showLogo={false}
             />
           </div>

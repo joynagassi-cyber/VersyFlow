@@ -1,5 +1,6 @@
 // Cardinal plural families can have more target forms than English.
-const categories = locale => new Intl.PluralRules(locale === 'tw' ? 'ak' : locale).resolvedOptions().pluralCategories;
+const categories = (locale) =>
+  new Intl.PluralRules(locale === 'tw' ? 'ak' : locale).resolvedOptions().pluralCategories;
 function expandedSource(baseline, locale) {
   const expanded = { ...baseline };
   for (const [key, value] of Object.entries(baseline)) {
@@ -15,7 +16,8 @@ function assertCompletePlurals(keys, current, locale) {
     const match = key.match(/^(.*)_(zero|one|two|few|many|other)$/);
     if (!match) continue;
     for (const category of categories(locale)) {
-      if (!available.has(`${match[1]}_${category}`)) throw Error(`Incomplete plural family: ${match[1]}_${category}`);
+      if (!available.has(`${match[1]}_${category}`))
+        throw Error(`Incomplete plural family: ${match[1]}_${category}`);
     }
   }
 }

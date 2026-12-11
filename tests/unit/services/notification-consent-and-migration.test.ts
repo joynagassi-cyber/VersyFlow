@@ -6,14 +6,7 @@ const mocks = vi.hoisted(() => ({
   requestPermissions: vi.fn(async () => ({ display: 'granted' })),
   checkPermissions: vi.fn(async () => ({ display: 'granted' })),
   getPending: vi.fn(async () => ({
-    notifications: [
-      { id: 1 },
-      { id: 2 },
-      { id: 102 },
-      { id: 201 },
-      { id: 202 },
-      { id: 999 },
-    ],
+    notifications: [{ id: 1 }, { id: 2 }, { id: 102 }, { id: 201 }, { id: 202 }, { id: 999 }],
   })),
   cancel: vi.fn(async (_opts?: { notifications: Array<{ id: number }> }) => undefined),
   schedule: vi.fn(async (_opts: { notifications: Array<{ id: number }> }) => ({
@@ -148,9 +141,7 @@ describe('NotificationService — single consent source, legacy migration & Web 
     });
     expect(snap.plannedNotifications.length).toBeGreaterThan(0);
     expect(mocks.schedule).toHaveBeenCalledTimes(1);
-    const scheduledIds = (
-      mocks.schedule.mock.calls[0]?.[0] as { notifications: Array<{ id: number }> }
-    ).notifications.map((n) => n.id);
+    const scheduledIds = mocks.schedule.mock.calls[0][0].notifications.map((n) => n.id);
     expect(scheduledIds.every((id) => id >= 201 && id <= 299)).toBe(true);
   });
 
@@ -161,7 +152,7 @@ describe('NotificationService — single consent source, legacy migration & Web 
     const delivered: Array<{ title: string; options?: NotificationOptions }> = [];
     class FakeWebNotification {
       static permission: NotificationPermission = 'granted';
-      static requestPermission = vi.fn(async () => 'granted' as NotificationPermission);
+      static requestPermission = vi.fn(async () => 'granted');
       constructor(title: string, options?: NotificationOptions) {
         delivered.push({ title, options });
       }

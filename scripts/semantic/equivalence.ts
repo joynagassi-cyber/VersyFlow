@@ -80,7 +80,7 @@ function assertTableInvariants(table: EquivalenceEntry[]): void {
       if (owner !== undefined && owner !== e.canonicalTerm) {
         throw new Error(
           `[equivalence] label "${raw}" appears in two entries ("${owner}" and ` +
-            `"${e.canonicalTerm}") — groups must be disjoint`
+            `"${e.canonicalTerm}") — groups must be disjoint`,
         );
       }
       seen.set(n, e.canonicalTerm);

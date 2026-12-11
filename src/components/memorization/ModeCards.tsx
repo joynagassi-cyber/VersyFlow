@@ -4,11 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { ArrowRight01Icon as ArrowRight } from '@/components/ui/solar-icons';
 import { Rating as FsrsRating } from '@/services/review-rating-service';
-import {
-  buildRatingPreviews,
-  describeMemoryPhase,
-  evaluateLearningAttempt,
-} from '@/domains/fsrs';
+import { buildRatingPreviews, describeMemoryPhase, evaluateLearningAttempt } from '@/domains/fsrs';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
 import { bibleTranslationDisplayName } from '@/services/bible-translation-names';
@@ -40,10 +36,7 @@ function formatNextDueDate(
     });
   }
   if (!due) {
-    return t(
-      'workspace.emptyQueueAllCaughtUp',
-      'Toutes vos révisions du jour sont planifiées.',
-    );
+    return t('workspace.emptyQueueAllCaughtUp', 'Toutes vos révisions du jour sont planifiées.');
   }
   const diffMs = due.getTime() - Date.now();
   if (diffMs <= 0) {
@@ -124,10 +117,7 @@ function RecallCard({
 
   // Une seule carte : celle du passage ouvert. « File vide » = journée soldée.
   const isQueueDone = emptyQueue;
-  const copy = useMemo(
-    () => getMemorizationModeCopy(lang),
-    [lang],
-  );
+  const copy = useMemo(() => getMemorizationModeCopy(lang), [lang]);
   const activeReference = referenceLabel;
   const activeText = text;
   const activeRecord = record;
@@ -136,10 +126,7 @@ function RecallCard({
     [translationId],
   );
 
-  const wordCount = useMemo(
-    () => activeText.split(/\s+/).filter(Boolean).length,
-    [activeText],
-  );
+  const wordCount = useMemo(() => activeText.split(/\s+/).filter(Boolean).length, [activeText]);
 
   const phaseSummary = useMemo(
     () => describeMemoryPhase(activeRecord?.fsrsState, undefined, lang),
@@ -272,11 +259,7 @@ function RecallCard({
           ? t('workspace.againReviewToast', 'À revoir dans {{interval}}', {
               interval,
             })
-          : t(
-              'workspace.nextReviewToast',
-              'Prochaine révision dans {{interval}}',
-              { interval },
-            ),
+          : t('workspace.nextReviewToast', 'Prochaine révision dans {{interval}}', { interval }),
       );
 
       if (prefersReducedMotion()) {
@@ -387,9 +370,7 @@ function RecallCard({
         className={cn('mem4-toast', Boolean(toastMsg) && 'is-on')}
       >
         {toastMsg ?? ''}
-        {lastIntervalText && (
-          <span className="sr-only"> {t('rehearsal.ratingSaved')}</span>
-        )}
+        {lastIntervalText && <span className="sr-only"> {t('rehearsal.ratingSaved')}</span>}
       </div>
     </section>
   );

@@ -17,10 +17,7 @@ import { BibleQuickSettings } from '@/components/bible/BibleQuickSettings';
  */
 
 import { useState, useMemo } from 'react';
-import {
-  BibleExplorerSkeleton,
-  BibleReaderSkeleton,
-} from '@/components/ui/ScreenSkeletons';
+import { BibleExplorerSkeleton, BibleReaderSkeleton } from '@/components/ui/ScreenSkeletons';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -56,8 +53,7 @@ export default function BibleExplorerScreen() {
   const [searchParams] = useSearchParams();
   const choosingVerse = searchParams.get('chooseVerse') === '1';
   const verseParam = Number(searchParams.get('verse'));
-  const initialVerse =
-    Number.isInteger(verseParam) && verseParam > 0 ? verseParam : undefined;
+  const initialVerse = Number.isInteger(verseParam) && verseParam > 0 ? verseParam : undefined;
   const { t, i18n } = useTranslation();
   const continuous = useAppearanceStore((s) => s.bibleContinuous);
   const verseLayout = useAppearanceStore((s) => s.bibleVerseLayout);
@@ -67,20 +63,13 @@ export default function BibleExplorerScreen() {
   const { index, status, getChapter, reload } = useBibleData();
 
   const rawBookId = params.bookId ?? null;
-  const selectedBookId =
-    rawBookId != null && byId.has(rawBookId) ? rawBookId : null;
+  const selectedBookId = rawBookId != null && byId.has(rawBookId) ? rawBookId : null;
   const chapterParam = Number(params.chapter);
   const selectedChapter =
-    selectedBookId && Number.isInteger(chapterParam) && chapterParam > 0
-      ? chapterParam
-      : null;
+    selectedBookId && Number.isInteger(chapterParam) && chapterParam > 0 ? chapterParam : null;
 
   const viewMode: ViewMode =
-    selectedBookId && selectedChapter != null
-      ? 'verses'
-      : selectedBookId
-        ? 'chapters'
-        : 'books';
+    selectedBookId && selectedChapter != null ? 'verses' : selectedBookId ? 'chapters' : 'books';
 
   const selectedBook: BookMeta | null =
     selectedBookId != null ? (byId.get(selectedBookId) ?? null) : null;
@@ -89,25 +78,18 @@ export default function BibleExplorerScreen() {
     const q = query.trim().toLowerCase();
     const all = [...byId.values()];
     if (!q) return all;
-    return all.filter((b) =>
-      [b.displayName, b.id].some((n) => n?.toLowerCase().includes(q)),
-    );
+    return all.filter((b) => [b.displayName, b.id].some((n) => n?.toLowerCase().includes(q)));
   }, [query, byId]);
 
-  const oldTestamentFiltered = filteredBooks.filter(
-    (b) => b.testament === 'old',
-  );
-  const newTestamentFiltered = filteredBooks.filter(
-    (b) => b.testament === 'new',
-  );
+  const oldTestamentFiltered = filteredBooks.filter((b) => b.testament === 'old');
+  const newTestamentFiltered = filteredBooks.filter((b) => b.testament === 'new');
 
   const openBook = (id: string) => {
     navigate(`/bible/explorer/${id}`);
   };
 
   const openChapter = (chapter: number) => {
-    if (selectedBookId)
-      navigate(`/bible/explorer/${selectedBookId}/${chapter}?chooseVerse=1`);
+    if (selectedBookId) navigate(`/bible/explorer/${selectedBookId}/${chapter}?chooseVerse=1`);
   };
 
   const translationLabel = bibleTranslationDisplayName(translationId);
@@ -167,24 +149,15 @@ export default function BibleExplorerScreen() {
           tone="inline"
           title={t('practice.passageUnavailable')}
           description={t('editorial.bibleUnavailable')}
-          actionLabel={
-            status === 'error'
-              ? t('common.retry')
-              : t('editorial.chooseTranslation')
-          }
+          actionLabel={status === 'error' ? t('common.retry') : t('editorial.chooseTranslation')}
           onAction={() =>
-            status === 'error'
-              ? reload()
-              : navigate('/settings/available-translations')
+            status === 'error' ? reload() : navigate('/settings/available-translations')
           }
         />
       )}
       {viewMode === 'books' && !showUnavailable && (
         <div className="mb-6">
-          <label
-            htmlFor="reader-book-search"
-            className="mb-2 block text-sm text-text-secondary"
-          >
+          <label htmlFor="reader-book-search" className="mb-2 block text-sm text-text-secondary">
             {t('editorial.searchLabel')}
           </label>
           <div className="relative">
@@ -214,16 +187,14 @@ export default function BibleExplorerScreen() {
           </div>
         </div>
       )}
-      {viewMode === 'books' &&
-        status === 'ready' &&
-        filteredBooks.length === 0 && (
-          <EmptyState
-            tone="inline"
-            title={t('bible.noResultsTitle', 'Aucun livre trouvé')}
-            actionLabel={t('common.clear')}
-            onAction={() => setQuery('')}
-          />
-        )}
+      {viewMode === 'books' && status === 'ready' && filteredBooks.length === 0 && (
+        <EmptyState
+          tone="inline"
+          title={t('bible.noResultsTitle', 'Aucun livre trouvé')}
+          actionLabel={t('common.clear')}
+          onAction={() => setQuery('')}
+        />
+      )}
 
       {/* Books */}
       {viewMode === 'books' && status === 'loading' && !index && (
@@ -239,22 +210,14 @@ export default function BibleExplorerScreen() {
               key: 'old',
               label: t('bible.oldTestament', 'Ancien Testament'),
               list: oldTestamentFiltered,
-              icon: (
-                <DuoIcon icon={BookOpen} size={16} className="text-primary" />
-              ),
+              icon: <DuoIcon icon={BookOpen} size={16} className="text-primary" />,
               iconBg: 'bg-surface-tint',
             },
             {
               key: 'new',
               label: t('bible.newTestament', 'Nouveau Testament'),
               list: newTestamentFiltered,
-              icon: (
-                <DuoIcon
-                  icon={BookOpen}
-                  size={16}
-                  className="text-text-secondary"
-                />
-              ),
+              icon: <DuoIcon icon={BookOpen} size={16} className="text-text-secondary" />,
               iconBg: 'bg-surface-tint',
             },
           ].map((section) =>
@@ -309,32 +272,26 @@ export default function BibleExplorerScreen() {
       )}
 
       {/* Chapters */}
-      {viewMode === 'chapters' &&
-        selectedBook &&
-        status === 'loading' &&
-        !index && (
-          <BibleExplorerSkeleton
-            label={t('common.loading', 'Chargement des chapitres…')}
-            layout="chapters"
-          />
-        )}
+      {viewMode === 'chapters' && selectedBook && status === 'loading' && !index && (
+        <BibleExplorerSkeleton
+          label={t('common.loading', 'Chargement des chapitres…')}
+          layout="chapters"
+        />
+      )}
       {viewMode === 'chapters' && selectedBook && status === 'ready' && (
         <div className="grid grid-cols-3 gap-3 pb-12 sm:grid-cols-5">
-          {(
-            index?.books.find((book) => book.id === selectedBook.id)
-              ?.chapterVerseCounts ?? []
-          ).map(({ number: chapter }) => (
-            <button
-              key={chapter}
-              onClick={() => openChapter(chapter)}
-              aria-label={t('practice.openChapter', { chapter })}
-              className="touch-target flex min-h-12 flex-col items-center justify-center border-b border-border py-4"
-            >
-              <span className="text-base font-semibold text-text-primary">
-                {chapter}
-              </span>
-            </button>
-          ))}
+          {(index?.books.find((book) => book.id === selectedBook.id)?.chapterVerseCounts ?? []).map(
+            ({ number: chapter }) => (
+              <button
+                key={chapter}
+                onClick={() => openChapter(chapter)}
+                aria-label={t('practice.openChapter', { chapter })}
+                className="touch-target flex min-h-12 flex-col items-center justify-center border-b border-border py-4"
+              >
+                <span className="text-base font-semibold text-text-primary">{chapter}</span>
+              </button>
+            ),
+          )}
         </div>
       )}
 
@@ -363,9 +320,7 @@ export default function BibleExplorerScreen() {
               translation={translationLabel}
               getChapter={getChapter}
               onChoose={(verse) =>
-                navigate(
-                  `/bible/explorer/${selectedBook.id}/${selectedChapter}?verse=${verse}`,
-                )
+                navigate(`/bible/explorer/${selectedBook.id}/${selectedChapter}?verse=${verse}`)
               }
             />
           ) : index && !showUnavailable ? (

@@ -27,13 +27,13 @@ Chaque entrée porte un `visual` : un thème du catalogue local
 (`public/themes/<catégorie>/<id>-landscape.png`), choisi pour son **sens** et non
 pour son esthétique :
 
-| Verset | Visuel | Pourquoi |
-| --- | --- | --- |
-| Psaume 23:1 | `ani-agneau` | le berger et sa brebis |
-| Ésaïe 40:31 | `ani-aigle` | « ils prennent le vol comme les aigles » |
-| Jean 8:12 | `lum-phares` | « je suis la lumière du monde » |
-| Hébreux 11:1 | `obj-anchor` | l'ancre de l'espérance |
-| Jean 15:5 | `nat-fleurs` | le cep et les sarments |
+| Verset       | Visuel       | Pourquoi                                 |
+| ------------ | ------------ | ---------------------------------------- |
+| Psaume 23:1  | `ani-agneau` | le berger et sa brebis                   |
+| Ésaïe 40:31  | `ani-aigle`  | « ils prennent le vol comme les aigles » |
+| Jean 8:12    | `lum-phares` | « je suis la lumière du monde »          |
+| Hébreux 11:1 | `obj-anchor` | l'ancre de l'espérance                   |
+| Jean 15:5    | `nat-fleurs` | le cep et les sarments                   |
 
 Le test refuse une entrée dont l'image n'existe pas sur le disque : pas de
 vignette cassée, pas de repli silencieux vers un paysage générique. Cinquante
@@ -48,10 +48,10 @@ Le thème d'image choisi par l'utilisateur continue de peindre le reste de l'app
 notification portant le texte de son jour (pas un « Votre verset vous attend »).
 Identifiants 1001–1200 : aucune collision avec les rappels de révision (1–24).
 
-| Plateforme | Comportement |
-| --- | --- |
-| Android / iOS / Windows (Capacitor) | notifications système à 8 h, app fermée comprise ; fenêtre reprogrammée à chaque retour au premier plan |
-| Web | pas de notification onglet fermé — le navigateur ne réveille pas une PWA sans push. Le verset reste dans l'app et dans l'écran Notifications, et l'écran le dit |
+| Plateforme                          | Comportement                                                                                                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android / iOS / Windows (Capacitor) | notifications système à 8 h, app fermée comprise ; fenêtre reprogrammée à chaque retour au premier plan                                                         |
+| Web                                 | pas de notification onglet fermé — le navigateur ne réveille pas une PWA sans push. Le verset reste dans l'app et dans l'écran Notifications, et l'écran le dit |
 
 La permission n'est **jamais** demandée au démarrage : `DailyVerseNotifier`
 reprogramme seulement si elle est déjà accordée. L'activation explicite vit dans

@@ -10,16 +10,16 @@ describe('VersyFlow E2E - Notification & Reminder Flow', () => {
         enabled: true,
         dailyReminder: {
           enabled: true,
-          time: '08:00:00'
+          time: '08:00:00',
         },
         reviewReminders: {
           enabled: true,
-          minDue: 1
+          minDue: 1,
         },
         streakReminders: {
           enabled: true,
-          minStreak: 3
-        }
+          minStreak: 3,
+        },
       };
 
       expect(preferences.enabled).toBe(true);
@@ -35,7 +35,7 @@ describe('VersyFlow E2E - Notification & Reminder Flow', () => {
         'review_due',
         'streak_milestone',
         'achievement_unlocked',
-        'new_verse_available'
+        'new_verse_available',
       ];
 
       expect(types).toHaveLength(5);

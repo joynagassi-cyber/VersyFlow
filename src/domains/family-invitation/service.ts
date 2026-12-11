@@ -34,7 +34,7 @@ export class FamilyInvitationService {
       familyId,
       createdBy,
       token,
-      status: 'active' as InvitationStatus,
+      status: 'active',
       expiresInDays,
     });
 
@@ -51,7 +51,9 @@ export class FamilyInvitationService {
   /**
    * Validate an invitation token and return the family if valid
    */
-  async validate(token: string): Promise<{ familyId: string; invitation: FamilyInvitation } | null> {
+  async validate(
+    token: string,
+  ): Promise<{ familyId: string; invitation: FamilyInvitation } | null> {
     const invitation = await this.repository.findByToken(token);
     if (!invitation) return null;
 

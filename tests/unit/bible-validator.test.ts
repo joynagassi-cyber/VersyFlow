@@ -7,11 +7,22 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { validateDocument, type ValidationReport, type CanonExpectation } from '@/infrastructure/bible/bible-validator';
+import {
+  validateDocument,
+  type ValidationReport,
+  type CanonExpectation,
+} from '@/infrastructure/bible/bible-validator';
 import type { BibleDocument } from '@/domains/bible/document';
 
 /** Build a minimal valid 2-book BibleDocument (normalized, VersyFlow ids). */
-function makeDoc(overrides: { books?: Array<{ id: string; chapters: Array<{ number: number; verses: Array<{ number: number; text: string }> }> }> } = {}): BibleDocument {
+function makeDoc(
+  overrides: {
+    books?: Array<{
+      id: string;
+      chapters: Array<{ number: number; verses: Array<{ number: number; text: string }> }>;
+    }>;
+  } = {},
+): BibleDocument {
   return {
     books: overrides.books ?? [
       {
@@ -84,7 +95,10 @@ describe('validateDocument', () => {
           chapters: [
             {
               number: 1,
-              verses: [{ number: 1, text: 'v' }, { number: 2, text: 'v' }],
+              verses: [
+                { number: 1, text: 'v' },
+                { number: 2, text: 'v' },
+              ],
             },
           ],
         },

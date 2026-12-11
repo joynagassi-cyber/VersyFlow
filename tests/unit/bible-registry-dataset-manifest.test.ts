@@ -8,10 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import type {
-  BibleDatasetManifest,
-  BibleTranslationManifest,
-} from '@/domains/bible/registry';
+import type { BibleDatasetManifest, BibleTranslationManifest } from '@/domains/bible/registry';
 
 describe('BibleDatasetManifest', () => {
   it('extends BibleTranslationManifest (type-level check)', () => {

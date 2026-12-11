@@ -15,8 +15,7 @@ import { useAuthStore } from '@/store/auth-store';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, fallback?: unknown) =>
-      typeof fallback === 'string' ? fallback : key,
+    t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key),
     i18n: { language: 'fr', resolvedLanguage: 'fr' },
   }),
 }));
@@ -54,13 +53,8 @@ function walkFiles(dir: string, acc: string[] = []): string[] {
 
 describe('ShaderCard & Tilt3DCard — contrat React Bits Pro et périmètre strict', () => {
   it('configure les registres React Bits Pro et REACTBITS_LICENSE_KEY dans components.json', () => {
-    const raw = JSON.parse(
-      readFileSync(join(process.cwd(), 'components.json'), 'utf8'),
-    ) as {
-      registries?: Record<
-        string,
-        { url?: string; headers?: Record<string, string> }
-      >;
+    const raw = JSON.parse(readFileSync(join(process.cwd(), 'components.json'), 'utf8')) as {
+      registries?: Record<string, { url?: string; headers?: Record<string, string> }>;
     };
     expect(raw.registries?.['@reactbits-starter']?.url).toBe(
       'https://pro.reactbits.dev/r/starter/{name}.json',
@@ -99,8 +93,7 @@ describe('ShaderCard & Tilt3DCard — contrat React Bits Pro et périmètre stri
       }))
       .filter(
         ({ rel, content }) =>
-          rel !== 'src/components/ui/shader-card.tsx' &&
-          /<ShaderCard\b/.test(content),
+          rel !== 'src/components/ui/shader-card.tsx' && /<ShaderCard\b/.test(content),
       )
       .map(({ rel }) => rel);
 
@@ -113,9 +106,7 @@ describe('ShaderCard & Tilt3DCard — contrat React Bits Pro et périmètre stri
         <MemorizationStartScreen />
       </MemoryRouter>,
     );
-    expect(
-      startContainer.querySelectorAll('[data-shader-flame="true"]'),
-    ).toHaveLength(0);
+    expect(startContainer.querySelectorAll('[data-shader-flame="true"]')).toHaveLength(0);
 
     const { container: flipContainer } = render(
       <RecallFlipCard
@@ -129,43 +120,27 @@ describe('ShaderCard & Tilt3DCard — contrat React Bits Pro et périmètre stri
     expect(flipContainer.querySelector('[data-shader-flame="true"]')).toBeNull();
 
     const { container: revealContainer } = render(
-      <ModeReveal
-        text="L’Éternel est mon berger."
-        referenceLabel="Psaume 23:1"
-      />,
+      <ModeReveal text="L’Éternel est mon berger." referenceLabel="Psaume 23:1" />,
     );
     expect(revealContainer.querySelector('[data-3d-card="true"]')).toBeNull();
     expect(revealContainer.querySelector('[data-shader-flame="true"]')).toBeNull();
 
     const { container: maskContainer } = render(
-      <ModeMask
-        text="L’Éternel est mon berger."
-        referenceLabel="Psaume 23:1"
-      />,
+      <ModeMask text="L’Éternel est mon berger." referenceLabel="Psaume 23:1" />,
     );
     expect(maskContainer.querySelector('[data-3d-card="true"]')).toBeNull();
     expect(maskContainer.querySelector('[data-shader-flame="true"]')).toBeNull();
 
     const { container: writeContainer } = render(
-      <ModeWrite
-        text="L’Éternel est mon berger."
-        referenceLabel="Psaume 23:1"
-        onRate={vi.fn()}
-      />,
+      <ModeWrite text="L’Éternel est mon berger." referenceLabel="Psaume 23:1" onRate={vi.fn()} />,
     );
     expect(writeContainer.querySelector('[data-3d-card="true"]')).toBeNull();
     expect(writeContainer.querySelector('[data-shader-flame="true"]')).toBeNull();
 
     // Sur la page de file de révision (queue.tsx), aucun effet 3D ni glow.
     // Dans "Commencer la révision" (session.tsx), seule la carte de révision elle-même a l'effet 3D pur (zéro glow curseur).
-    const reviewQueueSrc = readFileSync(
-      join(process.cwd(), 'app/review/queue.tsx'),
-      'utf8',
-    );
-    const reviewSessionSrc = readFileSync(
-      join(process.cwd(), 'app/review/session.tsx'),
-      'utf8',
-    );
+    const reviewQueueSrc = readFileSync(join(process.cwd(), 'app/review/queue.tsx'), 'utf8');
+    const reviewSessionSrc = readFileSync(join(process.cwd(), 'app/review/session.tsx'), 'utf8');
     expect(reviewQueueSrc).not.toContain('Tilt3DCard');
     expect(reviewQueueSrc).not.toContain('ShaderCard');
     expect(reviewSessionSrc.match(/<Tilt3DCard\b/g)).toHaveLength(1);

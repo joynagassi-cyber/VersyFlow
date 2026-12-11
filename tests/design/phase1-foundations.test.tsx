@@ -63,9 +63,10 @@ describe('Phase 1 — Fondations partagées', () => {
 
   describe('1.2 useScrollFade & computeScrollFade', () => {
     it('calcule 0px / 0px quand le contenu ne déborde pas', () => {
-      expect(
-        computeScrollFade({ scrollLeft: 0, scrollWidth: 240, clientWidth: 240 }),
-      ).toEqual({ ml: '0px', mr: '0px' });
+      expect(computeScrollFade({ scrollLeft: 0, scrollWidth: 240, clientWidth: 240 })).toEqual({
+        ml: '0px',
+        mr: '0px',
+      });
     });
 
     it('met à jour --ml et --mr au montage, au scroll et au resize', () => {
@@ -221,14 +222,10 @@ describe('Phase 1 — Fondations partagées', () => {
             onchange: null,
             addEventListener: (_: string, cb: (e: MediaQueryListEvent) => void) =>
               listeners.add(cb),
-            removeEventListener: (
-              _: string,
-              cb: (e: MediaQueryListEvent) => void,
-            ) => listeners.delete(cb),
-            addListener: (cb: (e: MediaQueryListEvent) => void) =>
-              listeners.add(cb),
-            removeListener: (cb: (e: MediaQueryListEvent) => void) =>
+            removeEventListener: (_: string, cb: (e: MediaQueryListEvent) => void) =>
               listeners.delete(cb),
+            addListener: (cb: (e: MediaQueryListEvent) => void) => listeners.add(cb),
+            removeListener: (cb: (e: MediaQueryListEvent) => void) => listeners.delete(cb),
             dispatchEvent: () => true,
           }) as unknown as MediaQueryList,
       );

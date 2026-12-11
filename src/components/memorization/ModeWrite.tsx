@@ -20,10 +20,7 @@ import type {
 } from '@/domains/memorization/comparison-engine';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 import { Rating as FsrsRating } from '@/services/review-rating-service';
-import {
-  buildRatingPreviews,
-  evaluateLearningAttempt,
-} from '@/domains/fsrs';
+import { buildRatingPreviews, evaluateLearningAttempt } from '@/domains/fsrs';
 import {
   parseWorkspaceReference,
   type WorkspaceRateContext,
@@ -103,8 +100,7 @@ export function ModeWrite({
 
   const [written, setWritten] = useState('');
   const [verified, setVerified] = useState<WrittenRecallResult | null>(null);
-  const [occurrenceDiag, setOccurrenceDiag] =
-    useState<WordOccurrenceDiagnostic | null>(null);
+  const [occurrenceDiag, setOccurrenceDiag] = useState<WordOccurrenceDiagnostic | null>(null);
   const [givenReference, setGivenReference] = useState('');
   const [referenceCheck, setReferenceCheck] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
@@ -124,15 +120,9 @@ export function ModeWrite({
       stripDiacritics(written),
       stripDiacritics(text),
     );
-    const result =
-      foldedResult.matchScore >= exactResult.matchScore
-        ? foldedResult
-        : exactResult;
+    const result = foldedResult.matchScore >= exactResult.matchScore ? foldedResult : exactResult;
     const surfaceTokens = text.trim().split(/\s+/).filter(Boolean);
-    const rawOcc = engine.evaluateWordOccurrences(
-      stripDiacritics(text),
-      stripDiacritics(written),
-    );
+    const rawOcc = engine.evaluateWordOccurrences(stripDiacritics(text), stripDiacritics(written));
     const occ: WordOccurrenceDiagnostic = {
       ...rawOcc,
       outcomes: rawOcc.outcomes.map((o) => ({
@@ -172,17 +162,11 @@ export function ModeWrite({
           modality: 'write',
           accuracy: verified?.matchScore ?? 0,
           referenceExact: Boolean(referenceCheck),
-          repeatedOccurrenceMisses:
-            occurrenceDiag?.repeatedOccurrenceMisses ?? 0,
+          repeatedOccurrenceMisses: occurrenceDiag?.repeatedOccurrenceMisses ?? 0,
         },
         lang,
       ),
-    [
-      verified?.matchScore,
-      referenceCheck,
-      occurrenceDiag?.repeatedOccurrenceMisses,
-      lang,
-    ],
+    [verified?.matchScore, referenceCheck, occurrenceDiag?.repeatedOccurrenceMisses, lang],
   );
 
   const previews = useMemo(
@@ -200,8 +184,7 @@ export function ModeWrite({
         ...option,
         label: t(option.labelKey, option.label),
         hint: previews[option.value].intervalText,
-        recommended:
-          verified != null && pedagogy.recommendedRating === option.value,
+        recommended: verified != null && pedagogy.recommendedRating === option.value,
       })),
     [t, previews, verified, pedagogy.recommendedRating],
   );
@@ -210,12 +193,13 @@ export function ModeWrite({
     if (saving || saved) return;
     setSaving(true);
     setSaveError(false);
-    const wordObservations: WordAttemptObservation[] | undefined =
-      occurrenceDiag?.outcomes.map((o) => ({
+    const wordObservations: WordAttemptObservation[] | undefined = occurrenceDiag?.outcomes.map(
+      (o) => ({
         wordIndex: o.wordIndex,
         word: o.surfaceWord,
         recalled: o.matched,
-      }));
+      }),
+    );
     try {
       await onRate(value, {
         modality: 'write',
@@ -249,9 +233,7 @@ export function ModeWrite({
 
   const wordPercent = verified != null ? Math.round(verified.matchScore * 100) : 0;
   const globalPercent =
-    verified != null
-      ? Math.round(verified.matchScore * 85 + (referenceCheck ? 15 : 0))
-      : 0;
+    verified != null ? Math.round(verified.matchScore * 85 + (referenceCheck ? 15 : 0)) : 0;
 
   const typedWordsHeader =
     typedWordCount === 1
@@ -286,10 +268,7 @@ export function ModeWrite({
               id="mem-write-text"
               value={written}
               onChange={(e) => setWritten(e.target.value)}
-              placeholder={t(
-                'workspace.writePlaceholder',
-                'Écrivez le verset de mémoire…',
-              )}
+              placeholder={t('workspace.writePlaceholder', 'Écrivez le verset de mémoire…')}
               spellCheck={false}
               className="mem4-ta"
             />
@@ -306,11 +285,9 @@ export function ModeWrite({
                 {' · '}
                 {referenceCheck
                   ? t('workspace.referenceScoreOk', 'référence exacte')
-                  : t(
-                      'workspace.referenceScoreMiss',
-                      'texte {{pct}} % · référence à corriger',
-                      { pct: wordPercent },
-                    )}
+                  : t('workspace.referenceScoreMiss', 'texte {{pct}} % · référence à corriger', {
+                      pct: wordPercent,
+                    })}
               </small>
             </p>
             <p className="mem4-ver !mb-0 !mt-2.5">
@@ -395,10 +372,7 @@ export function ModeWrite({
             type="text"
             value={givenReference}
             onChange={(event) => setGivenReference(event.target.value)}
-            placeholder={t(
-              'workspace.referencePlaceholder',
-              'Livre chapitre:verset',
-            )}
+            placeholder={t('workspace.referencePlaceholder', 'Livre chapitre:verset')}
             autoComplete="off"
             autoCapitalize="words"
             spellCheck={false}
@@ -456,10 +430,7 @@ export function ModeWrite({
             </p>
           )}
           {saved && (
-            <p
-              role="status"
-              className="text-center text-xs font-semibold text-success"
-            >
+            <p role="status" className="text-center text-xs font-semibold text-success">
               {copy.writeSaved}
             </p>
           )}

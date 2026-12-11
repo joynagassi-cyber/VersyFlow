@@ -30,7 +30,8 @@ import {
   importAllLayers,
   buildMinimalSeed,
   alignCrossrefs,
-} from './import';import { alignTopics } from './align';
+} from './import';
+import { alignTopics } from './align';
 import { seedMinimalSeed, type SeedOut } from './seed';
 import { dedupConcepts } from './normalize';
 import { mapVerseRoles, type MapResult } from './map';
@@ -60,7 +61,12 @@ interface StageAOut {
   universeVerses: string[];
   universeBookIds: number;
   /** Aligned source crossref edges (empty when no crossref dataset is present). */
-  alignedCrossrefs: Array<{ fromVerseId: string; toVerseId: string; confidence?: number; source?: string }>;
+  alignedCrossrefs: Array<{
+    fromVerseId: string;
+    toVerseId: string;
+    confidence?: number;
+    source?: string;
+  }>;
   minimalSeed: ReturnType<typeof buildMinimalSeed>;
   errors: string[];
 }
@@ -82,7 +88,9 @@ function runStageA(opts: RunOptions): StageAOut {
   // edge — verse 1 of each referenced chapter; out-of-range chapters and
   // unresolvable book tokens are counted, not errors).
   const xref = alignCrossrefs(imported.crossrefs, universe);
-  errors.push(...(xref.unresolved > 0 ? [`crossrefs: ${xref.unresolved} unresolved book token(s)`] : []));
+  errors.push(
+    ...(xref.unresolved > 0 ? [`crossrefs: ${xref.unresolved} unresolved book token(s)`] : []),
+  );
 
   const now = opts.now ?? DEFAULT_NOW;
   const minimalSeed = buildMinimalSeed({ now });
@@ -120,10 +128,7 @@ function runStageB(seed: StageAOut['minimalSeed']) {
 // ---------------------------------------------------------------------------
 
 function runStageC(seed: StageAOut['minimalSeed'], now: string): SeedOut {
-  return seedMinimalSeed(
-    { concepts: seed.concepts, relations: seed.relations },
-    now
-  );
+  return seedMinimalSeed({ concepts: seed.concepts, relations: seed.relations }, now);
 }
 
 // ---------------------------------------------------------------------------
@@ -181,7 +186,11 @@ function versesByConceptFrom(seeded: SeedOut): Record<string, string[]> {
   return out;
 }
 
-function runStageF(seeded: SeedOut, normalized: ReturnType<typeof runStageD>, alignedCrossrefs?: StageAOut['alignedCrossrefs']) {
+function runStageF(
+  seeded: SeedOut,
+  normalized: ReturnType<typeof runStageD>,
+  alignedCrossrefs?: StageAOut['alignedCrossrefs'],
+) {
   const versesByConcept = versesByConceptFrom(seeded);
   // When the source crossref dataset is present, its aligned edges take
   // precedence over the curated fallback.
@@ -189,7 +198,7 @@ function runStageF(seeded: SeedOut, normalized: ReturnType<typeof runStageD>, al
     shared: {
       versesByConcept,
       meanConfidenceByConcept: Object.fromEntries(
-        Object.keys(versesByConcept).map((k) => [k, 0.95])
+        Object.keys(versesByConcept).map((k) => [k, 0.95]),
       ),
       minConfidence: 0.7,
     },
@@ -204,7 +213,7 @@ function runStageF(seeded: SeedOut, normalized: ReturnType<typeof runStageD>, al
 async function runStageG(
   seeded: SeedOut,
   normalized: ReturnType<typeof runStageD>,
-  now: string
+  now: string,
 ): Promise<CommunityOut> {
   const port = new NoopLlmPort();
   const versesByConcept: Record<string, string[]> = {};
@@ -224,7 +233,7 @@ async function runStageG(
       seedLabels: normalized.seedLabels,
       now,
     },
-    port
+    port,
   );
 }
 
@@ -237,7 +246,7 @@ function buildInMemoryRows(
   mapResult: MapResult,
   relations: ReturnType<typeof runStageF>,
   sameCommunity: ReturnType<typeof buildSameCommunityRelations>,
-  communities: CommunityOut
+  communities: CommunityOut,
 ): InMemoryRows {
   const conceptIds = new Set(seeded.concepts.map((c) => c.id));
 
@@ -346,7 +355,12 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
   const semanticDir = join(root, 'data', 'bible', 'semantic');
 
   const stages: StageResult[] = [];
-  const mark = (stage: string, startedAt: number, counts: Record<string, number>, errors: string[] = []) => {
+  const mark = (
+    stage: string,
+    startedAt: number,
+    counts: Record<string, number>,
+    errors: string[] = [],
+  ) => {
     stages.push({
       stage,
       ok: errors.length === 0,
@@ -369,7 +383,7 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
       seed_concepts: stageA.minimalSeed.concepts.length,
       seed_relations: stageA.minimalSeed.relations.length,
     },
-    stageA.errors
+    stageA.errors,
   );
 
   // --- B ---
@@ -430,7 +444,7 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
     rows,
     verseUniverse: stageA.universeVerses,
     concepts: Object.values(normalized.concepts) as unknown as Array<Record<string, unknown>>,
-    conceptEdges: normalized.edges as unknown as Array<Record<string, unknown>>,
+    conceptEdges: normalized.edges,
     conceptIds: seeded.concepts.map((c) => c.id),
     verseConcepts: seeded.verseConcepts as unknown as Array<Record<string, unknown>>,
   });
@@ -447,7 +461,7 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
       ...(h.counts as unknown as Record<string, number>),
       passed: h.passed ? 1 : 0,
     },
-    hErrors
+    hErrors,
   );
 
   const report: PipelineReport = {
@@ -504,7 +518,15 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
   };
 
   if (write) {
-    const subs = ['aligned', 'concepts', 'normalize', 'verse-concepts', 'relations', 'communities', 'report'];
+    const subs = [
+      'aligned',
+      'concepts',
+      'normalize',
+      'verse-concepts',
+      'relations',
+      'communities',
+      'report',
+    ];
     if (!h.passed) {
       // Revert the offending batch: staged outputs must not ship.
       for (const sub of subs) {
@@ -514,7 +536,7 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
       writeFileSync(
         join(semanticDir, 'report', 'pipeline-report.json'),
         JSON.stringify(persistedReport, null, 2) + '\n',
-        'utf8'
+        'utf8',
       );
     } else {
       const writeJson = (rel: string, value: unknown) => {
@@ -532,7 +554,7 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
       writeFileSync(
         join(semanticDir, 'report', 'pipeline-report.json'),
         JSON.stringify(persistedReport, null, 2) + '\n',
-        'utf8'
+        'utf8',
       );
     }
     // Dataset report (json + markdown) is always written — it is the
@@ -540,12 +562,12 @@ export async function runPipeline(opts: RunOptions = {}): Promise<{
     writeFileSync(
       join(semanticDir, 'report', 'semantic-dataset-report.json'),
       JSON.stringify(datasetReport, null, 2) + '\n',
-      'utf8'
+      'utf8',
     );
     writeFileSync(
       join(semanticDir, 'report', 'semantic-dataset-report.md'),
       renderDatasetReportMarkdown(datasetReport),
-      'utf8'
+      'utf8',
     );
   }
 
@@ -579,7 +601,7 @@ export interface DatasetReport {
 export function buildDatasetReport(
   report: PipelineReport,
   h: HResult,
-  stageA: StageAOut
+  stageA: StageAOut,
 ): DatasetReport {
   // One 'pass'/'fail' entry per check — the invariants named in the
   // design decision + the extended checks run in `runExtendedChecks`.
@@ -701,7 +723,7 @@ async function main(): Promise<void> {
     for (const e of s.errors) console.log(`         ${e}`);
   }
   console.log(
-    `[semantic] Stage H passed=${h.passed}  (concepts=${h.counts.concepts}, orphan ratio=${h.counts.orphan_concept_ratio})`
+    `[semantic] Stage H passed=${h.passed}  (concepts=${h.counts.concepts}, orphan ratio=${h.counts.orphan_concept_ratio})`,
   );
   console.log(`[semantic] dataset report: ${dataset.result}`);
   for (const [name, detail] of Object.entries(dataset.details)) {

@@ -34,13 +34,7 @@ export function highlightColorLabel(
   return key ? translate(key) : color;
 }
 
-export function HighlightQuote({
-  verse,
-  onOpen,
-}: {
-  verse: HighlightedVerse;
-  onOpen: () => void;
-}) {
+export function HighlightQuote({ verse, onOpen }: { verse: HighlightedVerse; onOpen: () => void }) {
   const { t } = useTranslation();
   const reference = formatVerseKey(verse.key);
   const colorName = highlightColorLabel(verse.color, t);
@@ -49,10 +43,7 @@ export function HighlightQuote({
   return (
     <blockquote data-hl={verse.color} className="hl-quote">
       {verse.text && (
-        <p
-          dir="auto"
-          className="hl-quote-text bible-text text-text-primary"
-        >
+        <p dir="auto" className="hl-quote-text bible-text text-text-primary">
           {verse.text}
         </p>
       )}

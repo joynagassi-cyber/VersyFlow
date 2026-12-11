@@ -31,9 +31,7 @@ export const REVIEW_RATING_BUTTONS: ReviewRatingButton[] = [
  * The IFsrsEngine quality scale is the 1-4 rating enum,
  * derived from the classic SM-2 0-5 quality scale (0=forgot → 5=easy).
  */
-export function ratingButtonToFsrsRating(
-  button: ReviewRatingButton,
-): Rating {
+export function ratingButtonToFsrsRating(button: ReviewRatingButton): Rating {
   switch (button) {
     case ReviewRatingButton.AGAIN:
       return Rating.AGAIN; // 1
@@ -75,9 +73,7 @@ export function ratingButtonI18nKey(button: ReviewRatingButton): string {
  * Build the REVIEW_COMPLETED event payload from a rating button.
  * Shape: { rating, fsrsRating, sm2Quality, i18nKey }
  */
-export function buildReviewCompletedPayload(
-  button: ReviewRatingButton,
-): Record<string, unknown> {
+export function buildReviewCompletedPayload(button: ReviewRatingButton): Record<string, unknown> {
   return {
     rating: button,
     fsrsRating: ratingButtonToFsrsRating(button),

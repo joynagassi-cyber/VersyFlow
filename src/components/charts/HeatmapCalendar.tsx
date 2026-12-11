@@ -31,7 +31,10 @@ export function HeatmapCalendar({ cells, max, weekdayLabels, monthLabels }: Heat
     <div className="overflow-x-auto">
       <div className="flex gap-1.5">
         {weekdayLabels && (
-          <div className="flex shrink-0 flex-col justify-between py-0 text-2xs text-text-muted" aria-hidden="true">
+          <div
+            className="flex shrink-0 flex-col justify-between py-0 text-2xs text-text-muted"
+            aria-hidden="true"
+          >
             {weekdayLabels.map((label, index) => (
               <span key={`${label}-${index}`} className="h-[11px] leading-[11px]">
                 {index % 2 === 1 ? label : ''}
@@ -52,7 +55,9 @@ export function HeatmapCalendar({ cells, max, weekdayLabels, monthLabels }: Heat
                     data-level={level}
                     style={
                       level >= 0
-                        ? { backgroundColor: `color-mix(in srgb, var(--acc) ${Math.round(LEVELS[level] * 100)}%, var(--gc))` }
+                        ? {
+                            backgroundColor: `color-mix(in srgb, var(--acc) ${Math.round(LEVELS[level] * 100)}%, var(--gc))`,
+                          }
                         : undefined
                     }
                   />
@@ -72,7 +77,9 @@ export function HeatmapCalendar({ cells, max, weekdayLabels, monthLabels }: Heat
               key={alpha}
               aria-hidden="true"
               className="h-2.5 w-2.5 rounded-[3px]"
-              style={{ backgroundColor: `color-mix(in srgb, var(--acc) ${Math.round(alpha * 100)}%, var(--gc))` }}
+              style={{
+                backgroundColor: `color-mix(in srgb, var(--acc) ${Math.round(alpha * 100)}%, var(--gc))`,
+              }}
             />
           ))}
           +

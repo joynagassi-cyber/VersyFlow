@@ -63,7 +63,7 @@ function report(url: string, method: string) {
   blocked.push({ url, method, at });
   const message =
     `[mock-net-guard] Requête externe BLOQUÉE en mode mock : ${method} ${url}\n` +
-    "Le frontend doit fonctionner sans backend. Soit cette ressource doit être\n" +
+    'Le frontend doit fonctionner sans backend. Soit cette ressource doit être\n' +
     "embarquée (public/ ou import), soit l'appel doit être ignoré en mode mock.\n" +
     (at ? `${at}\n` : '');
   console.error(message);
@@ -98,8 +98,7 @@ function showBanner(url: string) {
 /** Installe le garde-fou. Idempotent : un double import ne réinstalle rien. */
 export function installNetworkGuard(): void {
   if (!isMockMode()) return;
-  const enabled =
-    (import.meta.env.VITE_MOCK_NET_GUARD ?? 'on').toString().toLowerCase() !== 'off';
+  const enabled = (import.meta.env.VITE_MOCK_NET_GUARD ?? 'on').toString().toLowerCase() !== 'off';
   if (!enabled) {
     console.warn('[mock-net-guard] Désactivé par VITE_MOCK_NET_GUARD=off.');
     return;
@@ -117,12 +116,15 @@ export function installNetworkGuard(): void {
   globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     if (!isSameOrigin(url)) {
-      report(url, init?.method ?? (typeof input === 'object' && 'method' in input ? input.method : 'GET'));
+      report(
+        url,
+        init?.method ?? (typeof input === 'object' && 'method' in input ? input.method : 'GET'),
+      );
       return Promise.reject(
         new TypeError(`[mock-net-guard] Requête externe bloquée en mode mock : ${url}`),
       );
     }
-    return originalFetch(input as RequestInfo, init);
+    return originalFetch(input, init);
   };
 
   // 2. XMLHttpRequest (les SDK passent par là)
@@ -133,7 +135,12 @@ export function installNetworkGuard(): void {
   if (XHR) {
     const open = XHR.prototype.open;
     const send = XHR.prototype.send;
-    XHR.prototype.open = function (this: GuardedXhr, method: string, url: string, ...rest: unknown[]) {
+    XHR.prototype.open = function (
+      this: GuardedXhr,
+      method: string,
+      url: string,
+      ...rest: unknown[]
+    ) {
       this.__mockBlocked = !isSameOrigin(url);
       if (this.__mockBlocked) report(url, method);
       return open.apply(this, [method, url, ...rest] as never);
@@ -150,7 +157,8 @@ export function installNetworkGuard(): void {
   const NativeWS = globalThis.WebSocket;
   if (NativeWS) {
     const isViteHmrConnection = () =>
-      import.meta.env.DEV && /(?:\/@vite\/client|vite\/dist\/client)/i.test(new Error().stack ?? '');
+      import.meta.env.DEV &&
+      /(?:\/@vite\/client|vite\/dist\/client)/i.test(new Error().stack ?? '');
 
     const Guarded = function (url: string | URL, protocols?: string | string[]) {
       const href = typeof url === 'string' ? url : url.href;
@@ -159,7 +167,10 @@ export function installNetworkGuard(): void {
       // keep that one development-only socket out of the mock network guard.
       if (!isSameOrigin(href) && !isViteHmrConnection()) {
         report(href, 'WS');
-        throw new DOMException('[mock-net-guard] WebSocket externe bloqué en mode mock.', 'SecurityError');
+        throw new DOMException(
+          '[mock-net-guard] WebSocket externe bloqué en mode mock.',
+          'SecurityError',
+        );
       }
       return new NativeWS(href, protocols);
     } as unknown as typeof WebSocket;

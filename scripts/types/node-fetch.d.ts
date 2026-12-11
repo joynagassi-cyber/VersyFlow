@@ -24,7 +24,7 @@ declare module 'node-fetch' {
     redirect?: 'follow' | 'error' | 'manual';
   }
   export type BodyInit = string | ArrayBuffer | ReadableStream | FormData;
-  export interface FetchOptions extends RequestInit {}
+  export type FetchOptions = RequestInit;
   export type FetchRequest = string | Request;
   export class Request {
     constructor(input: FetchRequest, init?: RequestInit);
@@ -32,10 +32,7 @@ declare module 'node-fetch' {
     url: string;
     headers: { get(name: string): string | null };
   }
-  export function fetch(
-    input: FetchRequest,
-    init?: FetchOptions
-  ): Promise<Response>;
+  export function fetch(input: FetchRequest, init?: FetchOptions): Promise<Response>;
   export interface HeadersInit {
     get(name: string): string | null;
     [key: string]: unknown;

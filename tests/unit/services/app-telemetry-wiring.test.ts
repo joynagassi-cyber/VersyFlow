@@ -3,10 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import {
-  wireAppTelemetry,
-  unwireAppTelemetry,
-} from '@/services/app-telemetry-wiring';
+import { wireAppTelemetry, unwireAppTelemetry } from '@/services/app-telemetry-wiring';
 import { getTelemetryService } from '@/services/telemetry-service-factory';
 import { TelemetryListener } from '@/services/telemetry-listener';
 
@@ -62,7 +59,9 @@ describe('app-telemetry-wiring', () => {
     it('attaches pagehide listener when window is available', () => {
       const addEventListenerSpy = vi.spyOn(window, 'addEventListener');
       wireAppTelemetry();
-      expect(addEventListenerSpy).toHaveBeenCalledWith('pagehide', expect.any(Function), { once: true });
+      expect(addEventListenerSpy).toHaveBeenCalledWith('pagehide', expect.any(Function), {
+        once: true,
+      });
       addEventListenerSpy.mockRestore();
     });
 

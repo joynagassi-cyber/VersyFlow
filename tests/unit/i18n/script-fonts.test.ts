@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
-import {
-  SCRIPT_FONTS,
-  loadScriptFont,
-  scriptFontFor,
-} from '@/i18n/script-fonts';
+import { SCRIPT_FONTS, loadScriptFont, scriptFontFor } from '@/i18n/script-fonts';
 
 describe('self-hosted world script coverage', () => {
   it.each([
@@ -33,16 +29,11 @@ describe('self-hosted world script coverage', () => {
     const packageName =
       locale === 'dz'
         ? 'noto-serif-tibetan'
-        : font.family
-            .replace('VersyFlow ', '')
-            .toLowerCase()
-            .replace(/ /g, '-');
-    expect(existsSync(`node_modules/@fontsource/${packageName}/400.css`)).toBe(
-      true,
+        : font.family.replace('VersyFlow ', '').toLowerCase().replace(/ /g, '-');
+    expect(existsSync(`node_modules/@fontsource/${packageName}/400.css`)).toBe(true);
+    expect(readFileSync(`public/font-licenses/${packageName}.txt`, 'utf8')).toContain(
+      'SIL Open Font License',
     );
-    expect(
-      readFileSync(`public/font-licenses/${packageName}.txt`, 'utf8'),
-    ).toContain('SIL Open Font License');
   });
   it.each(['fa-IR', 'ur', 'ps', 'sd'])('covers Arabic-script %s', (locale) => {
     expect(scriptFontFor(locale)).toBe(SCRIPT_FONTS.ar);
@@ -54,9 +45,7 @@ describe('self-hosted world script coverage', () => {
   it('clears the locale fallback when returning to a Latin locale', async () => {
     document.documentElement.style.setProperty('--locale-font', 'old-font');
     await loadScriptFont('fr');
-    expect(
-      document.documentElement.style.getPropertyValue('--locale-font'),
-    ).toBe('');
+    expect(document.documentElement.style.getPropertyValue('--locale-font')).toBe('');
   });
 });
 
@@ -64,21 +53,15 @@ describe('script faces preserve Latin editorial typography', () => {
   it('rebuilds deterministically from licensed font packages', async () => {
     const { execFileSync } = await import('node:child_process');
     expect(() =>
-      execFileSync(process.execPath, [
-        'scripts/i18n/build-script-fonts.cjs',
-        '--check',
-      ]),
+      execFileSync(process.execPath, ['scripts/i18n/build-script-fonts.cjs', '--check']),
     ).not.toThrow();
   });
   it('excludes Latin glyphs from every generated script face', () => {
-    const manifest = JSON.parse(
-      readFileSync('public/font-licenses/manifest.json', 'utf8'),
-    ) as { package: string }[];
+    const manifest = JSON.parse(readFileSync('public/font-licenses/manifest.json', 'utf8')) as {
+      package: string;
+    }[];
     for (const { package: packageName } of manifest) {
-      const css = readFileSync(
-        `src/i18n/fonts/${packageName.split('/')[1]}.css`,
-        'utf8',
-      );
+      const css = readFileSync(`src/i18n/fonts/${packageName.split('/')[1]}.css`, 'utf8');
       expect(css).toContain("font-family: 'VersyFlow Noto");
       expect(css).not.toContain("format('woff')");
       for (const match of css.matchAll(/unicode-range:\s*([^;]+);/g)) {

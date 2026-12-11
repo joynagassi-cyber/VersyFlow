@@ -12,7 +12,7 @@ const { CLEANERS } = factory();
 
 const s = readFileSync('data/bible/raw/fra/fraLSG_usfm/70-MATfraLSG.usfm', 'utf8');
 const lines = s.split(/\r?\n/);
-const idx = lines.findIndex(l => l.includes('Heureux'));
+const idx = lines.findIndex((l) => l.includes('Heureux'));
 const raw = lines[idx].replace(/^\\v 3\s*/, '');
 console.log('RAW:', JSON.stringify(raw.slice(0, 100)));
 

@@ -28,8 +28,7 @@ export function getMemorizationModeCopy(lang?: string | null) {
       writeSaved: 'Restitution et mémoire espacée mises à jour.',
       initialsTitle: 'Rappel par initiales',
       initialsTab: 'Initiales',
-      initialsPrompt:
-        'Récitez à voix haute, puis affichez le texte pour vous comparer.',
+      initialsPrompt: 'Récitez à voix haute, puis affichez le texte pour vous comparer.',
       initialsHint: 'La charpente du verset : première lettre de chaque mot.',
       initialsReveal: 'Afficher le texte',
       initialsHide: 'Masquer le texte',
@@ -41,8 +40,7 @@ export function getMemorizationModeCopy(lang?: string | null) {
       cardsSessionLabel: (count: number) =>
         count === 1 ? 'Carte du passage · 1 mot' : `Carte du passage · ${count} mots`,
       heatWordsTitle: 'Mots à risque',
-      heatWordsSource:
-        'Signal tiré de vos essais sur ce passage : ni note, ni jugement.',
+      heatWordsSource: 'Signal tiré de vos essais sur ce passage : ni note, ni jugement.',
       heatWordsEmpty: 'Tous les mots signalés sont marqués comme maîtrisés.',
       heatWordsAck: 'Maîtrisé',
       heatWordsRestore: 'Rétablir',
@@ -115,8 +113,7 @@ export function getMemorizationModeCopy(lang?: string | null) {
     initialsWords: (count: number) => (count === 1 ? '1 word' : `${count} words`),
     initialsSaved: 'Guided recall saved to your spaced schedule.',
     initialsPedagogy: 'Initials mode cues',
-    initialsScoreFsrs:
-      'FSRS scheduling — your self-rating sets the interval, you stay in control.',
+    initialsScoreFsrs: 'FSRS scheduling — your self-rating sets the interval, you stay in control.',
     cardsSessionLabel: (count: number) =>
       count === 1 ? 'Passage card · 1 word' : `Passage card · ${count} words`,
     heatWordsTitle: 'Words at risk',

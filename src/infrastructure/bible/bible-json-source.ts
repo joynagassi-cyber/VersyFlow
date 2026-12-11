@@ -40,12 +40,12 @@ export class BibleJsonFileSource implements IBibleTextSource {
     this.useNodeFs = options.useNodeFs ?? !hasFetch;
     // Relative fetch paths resolve against the current route (e.g. /bible/chapter/…).
     // Resolve the bundled dataset against Vite's deployment base instead.
-    this.dataDir = options.dataDir ?? (this.useNodeFs ? 'data/bible' : `${import.meta.env.BASE_URL}data/bible`);
+    this.dataDir =
+      options.dataDir ?? (this.useNodeFs ? 'data/bible' : `${import.meta.env.BASE_URL}data/bible`);
     // `fetch` must keep its global receiver: storing the bare reference and
     // calling it detached throws "Illegal invocation" in WebKit.
     this.fetchImpl =
-      options.fetchImpl ??
-      (typeof fetch === 'function' ? fetch.bind(globalThis) : null);
+      options.fetchImpl ?? (typeof fetch === 'function' ? fetch.bind(globalThis) : null);
   }
 
   private resolvePath(translationId: string): string {
@@ -69,9 +69,7 @@ export class BibleJsonFileSource implements IBibleTextSource {
       const { readFile } = await import('node:fs/promises');
       const { resolve } = await import('node:path');
       const { cwd } = await import('node:process');
-      const abs = path.startsWith('/') || path.includes('\\')
-        ? path
-        : resolve(cwd(), path);
+      const abs = path.startsWith('/') || path.includes('\\') ? path : resolve(cwd(), path);
       return await readFile(abs, 'utf-8');
     }
     if (!this.fetchImpl) {
@@ -79,9 +77,7 @@ export class BibleJsonFileSource implements IBibleTextSource {
     }
     const res = await this.fetchImpl(path);
     if (!res.ok) {
-      throw new Error(
-        `Failed to load Bible dataset "${path}" (HTTP ${res.status})`,
-      );
+      throw new Error(`Failed to load Bible dataset "${path}" (HTTP ${res.status})`);
     }
     return await res.text();
   }

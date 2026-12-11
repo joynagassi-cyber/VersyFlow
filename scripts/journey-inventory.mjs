@@ -26,7 +26,12 @@ const OUT = join(root, 'docs', 'plan', 'parcours-inventaire.md');
 
 /** Parcours attendus : nom lisible, préfixes de route, dépendance de données. */
 const JOURNEYS = [
-  { name: 'Démarrage et onboarding', prefix: ['/onboarding', '/onboarding/welcome'], data: null, tests: /onboarding/i },
+  {
+    name: 'Démarrage et onboarding',
+    prefix: ['/onboarding', '/onboarding/welcome'],
+    data: null,
+    tests: /onboarding/i,
+  },
   { name: 'Authentification', prefix: ['/auth'], data: null, tests: /auth/i },
   {
     name: 'Accueil et navigation',
@@ -35,14 +40,49 @@ const JOURNEYS = [
     data: null,
     tests: /navigation/i,
   },
-  { name: 'Explorer la Bible', prefix: ['/bible/explorer', '/bible/book'], data: 'data/bible/lsg.json', tests: /bible/i },
-  { name: 'Lire un chapitre', prefix: ['/bible/chapter'], data: 'data/bible/lsg.json', tests: /bible/i },
-  { name: 'Mémoriser un verset', prefix: ['/memorization'], data: 'data/bible/lsg.json', tests: /memorization/i },
+  {
+    name: 'Explorer la Bible',
+    prefix: ['/bible/explorer', '/bible/book'],
+    data: 'data/bible/lsg.json',
+    tests: /bible/i,
+  },
+  {
+    name: 'Lire un chapitre',
+    prefix: ['/bible/chapter'],
+    data: 'data/bible/lsg.json',
+    tests: /bible/i,
+  },
+  {
+    name: 'Mémoriser un verset',
+    prefix: ['/memorization'],
+    data: 'data/bible/lsg.json',
+    tests: /memorization/i,
+  },
   { name: 'Réviser (FSRS)', prefix: ['/review'], data: 'data/bible/lsg.json', tests: /review/i },
-  { name: 'Comparer les traductions', prefix: ['/comparison'], data: 'data/bible/lsg.json', tests: /theme|comparison|navigation/i },
-  { name: 'Mémoire sémantique', prefix: ['/semantic'], data: 'data/bible/lsg.json', tests: /semantic/i },
-  { name: 'Collections et succès', prefix: ['/collections', '/achievements'], data: null, tests: /collections|achievements/i },
-  { name: 'Maîtrise et analytique', prefix: ['/mastery', '/analytics'], data: null, tests: /progress|mastery|analytics/i },
+  {
+    name: 'Comparer les traductions',
+    prefix: ['/comparison'],
+    data: 'data/bible/lsg.json',
+    tests: /theme|comparison|navigation/i,
+  },
+  {
+    name: 'Mémoire sémantique',
+    prefix: ['/semantic'],
+    data: 'data/bible/lsg.json',
+    tests: /semantic/i,
+  },
+  {
+    name: 'Collections et succès',
+    prefix: ['/collections', '/achievements'],
+    data: null,
+    tests: /collections|achievements/i,
+  },
+  {
+    name: 'Maîtrise et analytique',
+    prefix: ['/mastery', '/analytics'],
+    data: null,
+    tests: /progress|mastery|analytics/i,
+  },
   { name: 'Recherche', prefix: ['/search'], data: 'data/bible/lsg.json', tests: /search/i },
   { name: 'Famille et partage', prefix: ['/family'], data: null, tests: /family/i },
   { name: 'Profil', prefix: ['/profile'], data: null, tests: /profile/i },
@@ -68,16 +108,16 @@ const testFiles = walk(join(root, 'tests')).map((file) => ({
 }));
 
 function routeExists(prefix) {
-  return routes.filter((r) => prefix.some((p) => r === p || r.startsWith(`${p}/`) || r.startsWith(p)));
+  return routes.filter((r) =>
+    prefix.some((p) => r === p || r.startsWith(`${p}/`) || r.startsWith(p)),
+  );
 }
 
 function testsFor(journey) {
   return testFiles
     .filter((t) => {
       // 1. le test cite un chemin du parcours…
-      const byPath = journey.prefix.some(
-        (p) => t.src.includes(`'${p}`) || t.src.includes(`"${p}`),
-      );
+      const byPath = journey.prefix.some((p) => t.src.includes(`'${p}`) || t.src.includes(`"${p}`));
       // 2. … ou son nom de fichier nomme le domaine (navigation-flow, semantic…).
       const byName = journey.tests ? journey.tests.test(t.file) : false;
       return byPath || byName;
@@ -103,8 +143,10 @@ const table = [
     (r) =>
       `| ${r.name} | ${r.routes.length} | ${
         r.tests.length
-          ? r.tests.slice(0, 3).map((t) => `\`${t}\``).join('<br>') +
-            (r.tests.length > 3 ? `<br>+${r.tests.length - 3}` : '')
+          ? r.tests
+              .slice(0, 3)
+              .map((t) => `\`${t}\``)
+              .join('<br>') + (r.tests.length > 3 ? `<br>+${r.tests.length - 3}` : '')
           : '—'
       } | ${
         r.dataPresent === null ? '—' : r.dataPresent ? 'présentes' : 'absentes du poste'

@@ -6,33 +6,33 @@ Cette page indexe toute la documentation du projet VersyFlow. Chaque document es
 
 ## Production v1 Docs (Core)
 
-| # | Document | Agent | Résumé |
-|---|----------|-------|--------|
-| 01 | [01-vision-produit.md](./01-vision-produit.md) | A | Vision, personas, différenciation vs YouVersion, métriques succès MVP |
-| 02 | [02-principes-produit.md](./02-principes-produit.md) | B | 10 principes architecturaux + 3 principes produit + contraintes techniques |
-| 03 | [03-prd.md](./03-prd.md) | B | PRD complet: 4 problèmes, 4 cas d'usage, 6 user stories, 8 NF, MoSCoW |
-| 04 | [04-user-flows.md](./04-user-flows.md) | C | 7 user flows avec diagrammes ASCII et cas d'erreur |
-| 05 | [05-features.md](./05-features.md) | B | 7 features MVP détaillées, 4 V1, 4 futur avec sous-fonctionnalités |
-| 06 | [06-design-system.md](./06-design-system.md) | D | Direction artistique, 9 composants UI, 6 micro-interactions, accessibilité WCAG |
-| 07 | [07-design-tokens.md](./07-design-tokens.md) | D | Couleurs rose, typo, espacement, radius, shadows, animations, dark mode |
-| 08 | [08-ui-screens.md](./08-ui-screens.md) | D | 11 écrans avec structures hiérarchiques, états, transitions |
-| 09 | [09-architecture.md](./09-architecture.md) | E | 4 couches Clean Architecture, adapter pattern, offline-first, Rust integration |
-| 10 | [10-data-model.md](./10-data-model.md) | E | 7 entités TypeScript, relations, schéma MMKV, format JSON bible |
-| 11 | [11-bible-domain.md](./11-bible-domain.md) | F | 66 livres, parser référence, translation registry, agnosticisme linguistique |
-| 12 | [12-internationalization.md](./12-internationalization.md) | G | 5 langues, structure fichiers, hook useI18n, RTL, fallback chain |
-| 13 | [13-fsrs-domain.md](./13-fsrs-domain.md) | H | Formules mathématiques, IFsrsEngine interface, WASM bridge, fallback SM-2 |
-| 14 | [14-folder-structure.md](./14-folder-structure.md) | I | Arborescence complète + règles directionnelles + conventions nommage |
-| 15 | [15-implementation-plan.md](./15-implementation-plan.md) | I | 5 phases, ~87 jours, dépendances critiques pour 1 dev senior |
-| 16 | [16-ai-dev-guide.md](./16-ai-dev-guide.md) | I | Règles IA, template prompt, anti-patterns, checklist validation |
-| 17 | [17-workflows-systeme.md](./17-workflows-systeme.md) | I | 10 workflows système: doc gen, consistency check, Rust integration, CI/CD... |
+| #   | Document                                                   | Agent | Résumé                                                                          |
+| --- | ---------------------------------------------------------- | ----- | ------------------------------------------------------------------------------- |
+| 01  | [01-vision-produit.md](./01-vision-produit.md)             | A     | Vision, personas, différenciation vs YouVersion, métriques succès MVP           |
+| 02  | [02-principes-produit.md](./02-principes-produit.md)       | B     | 10 principes architecturaux + 3 principes produit + contraintes techniques      |
+| 03  | [03-prd.md](./03-prd.md)                                   | B     | PRD complet: 4 problèmes, 4 cas d'usage, 6 user stories, 8 NF, MoSCoW           |
+| 04  | [04-user-flows.md](./04-user-flows.md)                     | C     | 7 user flows avec diagrammes ASCII et cas d'erreur                              |
+| 05  | [05-features.md](./05-features.md)                         | B     | 7 features MVP détaillées, 4 V1, 4 futur avec sous-fonctionnalités              |
+| 06  | [06-design-system.md](./06-design-system.md)               | D     | Direction artistique, 9 composants UI, 6 micro-interactions, accessibilité WCAG |
+| 07  | [07-design-tokens.md](./07-design-tokens.md)               | D     | Couleurs rose, typo, espacement, radius, shadows, animations, dark mode         |
+| 08  | [08-ui-screens.md](./08-ui-screens.md)                     | D     | 11 écrans avec structures hiérarchiques, états, transitions                     |
+| 09  | [09-architecture.md](./09-architecture.md)                 | E     | 4 couches Clean Architecture, adapter pattern, offline-first, Rust integration  |
+| 10  | [10-data-model.md](./10-data-model.md)                     | E     | 7 entités TypeScript, relations, schéma MMKV, format JSON bible                 |
+| 11  | [11-bible-domain.md](./11-bible-domain.md)                 | F     | 66 livres, parser référence, translation registry, agnosticisme linguistique    |
+| 12  | [12-internationalization.md](./12-internationalization.md) | G     | 5 langues, structure fichiers, hook useI18n, RTL, fallback chain                |
+| 13  | [13-fsrs-domain.md](./13-fsrs-domain.md)                   | H     | Formules mathématiques, IFsrsEngine interface, WASM bridge, fallback SM-2       |
+| 14  | [14-folder-structure.md](./14-folder-structure.md)         | I     | Arborescence complète + règles directionnelles + conventions nommage            |
+| 15  | [15-implementation-plan.md](./15-implementation-plan.md)   | I     | 5 phases, ~87 jours, dépendances critiques pour 1 dev senior                    |
+| 16  | [16-ai-dev-guide.md](./16-ai-dev-guide.md)                 | I     | Règles IA, template prompt, anti-patterns, checklist validation                 |
+| 17  | [17-workflows-systeme.md](./17-workflows-systeme.md)       | I     | 10 workflows système: doc gen, consistency check, Rust integration, CI/CD...    |
 
 ## Production v2 Docs (Audit P0)
 
-| # | Document | Résumé |
-|---|----------|--------|
-| 18 | [18-test-strategy.md](./18-test-strategy.md) | Stratégie testing complète: unit tests par domaine, mocking strategy, E2E Detox scenarios, Rust tests, coverage minimums, CI gates |
-| 19 | [19-domain-events.md](./19-domain-events.md) | 16 domain events catalogués avec déclencheurs, payload, conséquences: Bible, Memorization, Review, Progression, Settings, Error events |
-| 20 | [20-domain-use-cases.md](./20-domain-use-cases.md) | 6 domain use cases formels avec préconditions, postconditions, règles métier, séquences détaillées, erreurs: Memorize, Review, ResolveReference, ChangeLanguage, CalculateStreak, PredictInterval |
+| #   | Document                                           | Résumé                                                                                                                                                                                            |
+| --- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 18  | [18-test-strategy.md](./18-test-strategy.md)       | Stratégie testing complète: unit tests par domaine, mocking strategy, E2E Detox scenarios, Rust tests, coverage minimums, CI gates                                                                |
+| 19  | [19-domain-events.md](./19-domain-events.md)       | 16 domain events catalogués avec déclencheurs, payload, conséquences: Bible, Memorization, Review, Progression, Settings, Error events                                                            |
+| 20  | [20-domain-use-cases.md](./20-domain-use-cases.md) | 6 domain use cases formels avec préconditions, postconditions, règles métier, séquences détaillées, erreurs: Memorize, Review, ResolveReference, ChangeLanguage, CalculateStreak, PredictInterval |
 
 ---
 

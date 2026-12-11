@@ -48,19 +48,13 @@ export function MobileShell() {
               className="touch-target rounded-full active:bg-surface-tint"
               aria-label={t('shell.openMenu', 'Ouvrir le menu')}
             >
-              <DuoIcon
-                icon={Menu01Icon}
-                size={24}
-                color="var(--color-text-primary)"
-              />
+              <DuoIcon icon={Menu01Icon} size={24} color="var(--color-text-primary)" />
             </button>
             <div className="flex items-center gap-2">
               <span className="brand-tile" aria-hidden="true">
                 <AppIcon size={24} rounded alt="" />
               </span>
-              <span className="text-primary text-base font-extrabold">
-                VersyFlow
-              </span>
+              <span className="text-primary text-base font-extrabold">VersyFlow</span>
             </div>
             <div className="flex items-center justify-end gap-1.5">
               <DemoModeBadge />

@@ -161,7 +161,10 @@ export function score(actual, target) {
  * des scores — l'historique sert à prouver la convergence, pas à décorer.
  */
 export function autotune(src, dest, { target, iterations = 6 } = {}) {
-  const work = join(dirname(dest), `.autotune-${process.pid}-${basename(dest, extname(dest))}.webp`);
+  const work = join(
+    dirname(dest),
+    `.autotune-${process.pid}-${basename(dest, extname(dest))}.webp`,
+  );
   const recipe = { ...DEFAULT_RECIPE };
   const history = [];
   let best = null;
@@ -265,7 +268,10 @@ if (isMain) {
       report.push({ src: f, score: r.score, metrics: r.metrics });
       console.log(`${f}  ${r.score === null ? 'borné' : `score=${r.score.toFixed(3)}`}`);
     }
-    writeFileSync(join(outDir, 'autotune-report.json'), JSON.stringify({ target, report }, null, 2));
+    writeFileSync(
+      join(outDir, 'autotune-report.json'),
+      JSON.stringify({ target, report }, null, 2),
+    );
     const scored = report.filter((r) => typeof r.score === 'number');
     const summary = scored.length
       ? `score moyen ${(scored.reduce((a, r) => a + r.score, 0) / scored.length).toFixed(3)}`
@@ -274,16 +280,23 @@ if (isMain) {
     process.exit(0);
   }
 
-  const [src, dest] = argv.filter((a) => !a.startsWith('--') && !argv[argv.indexOf(a) - 1]?.startsWith('--'));
+  const [src, dest] = argv.filter(
+    (a) => !a.startsWith('--') && !argv[argv.indexOf(a) - 1]?.startsWith('--'),
+  );
   if (!src || !dest) {
     console.error('usage: theme-autotune.mjs <src> <dest> [--iter 6] [--target file.json]');
     process.exit(2);
   }
   const r = autotune(src, dest, { target, iterations });
   console.log(`${dest}\n  score final : ${r.score.toFixed(3)}`);
-  console.log('  recette :', JSON.stringify(r.recipe, (k, v) => (typeof v === 'number' ? Number(v.toFixed(3)) : v)));
+  console.log(
+    '  recette :',
+    JSON.stringify(r.recipe, (k, v) => (typeof v === 'number' ? Number(v.toFixed(3)) : v)),
+  );
   for (const [k, w] of Object.entries(TUNING_AXES)) {
     const a = r.metrics[k];
-    console.log(`  ${k.padEnd(13)} ${a.toFixed(4)}   cible ${target[k].toFixed(4)}   ${((a - target[k]) / Math.abs(target[k]) * 100).toFixed(1)}%`);
+    console.log(
+      `  ${k.padEnd(13)} ${a.toFixed(4)}   cible ${target[k].toFixed(4)}   ${(((a - target[k]) / Math.abs(target[k])) * 100).toFixed(1)}%`,
+    );
   }
 }

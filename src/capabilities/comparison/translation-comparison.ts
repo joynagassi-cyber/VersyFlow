@@ -50,7 +50,12 @@ export class TranslationComparisonEngine implements ITranslationComparisonEngine
       const manifest = this.registry.getById(tid);
       if (!manifest) continue;
 
-      const verse = await this.repo.getVerse(tid, reference.bookId, reference.chapter, reference.verse);
+      const verse = await this.repo.getVerse(
+        tid,
+        reference.bookId,
+        reference.chapter,
+        reference.verse,
+      );
 
       results.push({
         translationId: tid,

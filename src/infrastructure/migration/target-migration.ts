@@ -38,15 +38,10 @@ export function migrateRecordToTarget(record: MemorizationRecord): MemorizationR
 
   // Determine target type
   const targetType: 'single-verse' | 'passage' =
-    record.endVerse && record.endVerse > record.verseNumber
-      ? 'passage'
-      : 'single-verse';
+    record.endVerse && record.endVerse > record.verseNumber ? 'passage' : 'single-verse';
 
   // Build verse texts if passage
-  const verseTexts =
-    targetType === 'passage' && record.verseTexts
-      ? record.verseTexts
-      : undefined;
+  const verseTexts = targetType === 'passage' && record.verseTexts ? record.verseTexts : undefined;
 
   return {
     ...record,
@@ -93,7 +88,9 @@ export async function runTargetMigration(
 
       recordsMigrated++;
     } catch (error) {
-      errors.push(`Failed to migrate record at key ${key}: ${error instanceof Error ? error.message : String(error)}`);
+      errors.push(
+        `Failed to migrate record at key ${key}: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 

@@ -34,9 +34,7 @@ describe('stage G — communities', () => {
   it('clusterConcepts is deterministic (fixed-point, lexicographic tie-break)', () => {
     const a = clusterConcepts(tight);
     const b = clusterConcepts(tight);
-    expect(JSON.stringify([...a.entries()].sort())).toBe(
-      JSON.stringify([...b.entries()].sort()),
-    );
+    expect(JSON.stringify([...a.entries()].sort())).toBe(JSON.stringify([...b.entries()].sort()));
     // The triangle converges to one shared label.
     expect(a.get('a:x')).toBe(a.get('b:y'));
     expect(a.get('b:y')).toBe(a.get('c:z'));

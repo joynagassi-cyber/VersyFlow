@@ -201,30 +201,32 @@ Infrastructure (src/infrastructure/)
 ```
 
 **Interdits formels:**
+
 - ❌ `domains` importe depuis `services` ou `components`
 - ❌ `components` importe depuis `services`, `domains`, ou `infrastructure`
 - ❌ `services` importe depuis `components`
 
 ### Règle de LOCALISATION
 
-| Type de fichier | Où le créer |
-|-----------------|-------------|
-| Écran (route) | `app/[feature]/[name].tsx` |
-| Composant UI pur | `src/components/[category]/[Name].tsx` |
-| Hook React | `src/hooks/use[Name].ts` |
-| Service métier | `src/services/[name]-service.ts` |
-| Entité domaine | `src/domains/[domain]/entities.ts` |
+| Type de fichier   | Où le créer                                         |
+| ----------------- | --------------------------------------------------- |
+| Écran (route)     | `app/[feature]/[name].tsx`                          |
+| Composant UI pur  | `src/components/[category]/[Name].tsx`              |
+| Hook React        | `src/hooks/use[Name].ts`                            |
+| Service métier    | `src/services/[name]-service.ts`                    |
+| Entité domaine    | `src/domains/[domain]/entities.ts`                  |
 | Interface domaine | `src/domains/[domain]/repository.ts` ou `engine.ts` |
-| Infrastructure | `src/infrastructure/[type]/[name].ts` |
-| Utility pure | `src/utils/[name]-utils.ts` |
-| Fichier données | `data/[type]/[name].json` |
-| Code Rust | `rust/src/[name].rs` |
+| Infrastructure    | `src/infrastructure/[type]/[name].ts`               |
+| Utility pure      | `src/utils/[name]-utils.ts`                         |
+| Fichier données   | `data/[type]/[name].json`                           |
+| Code Rust         | `rust/src/[name].rs`                                |
 
 ---
 
 ## 3. Conventions de Code
 
 ### Nommage
+
 - **Composants**: PascalCase (`MemorizationSessionScreen`)
 - **Hooks**: camelCase avec préfixe `use` (`useMemorizationSession`)
 - **Services**: camelCase avec suffixe `Service` (`BibleService`)
@@ -235,6 +237,7 @@ Infrastructure (src/infrastructure/)
 - **Fichiers**: camelCase pour `.ts/.tsx`, PascalCase pour composants `.tsx` uniquement si nommée dans le fichier
 
 ### TypeScript Strict Mode
+
 - `noImplicitAny: true`
 - `strict: true`
 - `noUnusedLocals: true`
@@ -242,4 +245,4 @@ Infrastructure (src/infrastructure/)
 
 ---
 
-*Document approuvé. Transmis à l'Agent I pour Implementation Plan.*
+_Document approuvé. Transmis à l'Agent I pour Implementation Plan._

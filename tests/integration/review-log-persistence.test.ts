@@ -37,7 +37,16 @@ describe('Review Log Persistence (Integration)', () => {
       bibleVerseReference: 'Jean 3:16',
       bibleVerseText: 'Car Dieu a tellement aimé le monde...',
       status: 'in-progress',
-      fsrsState: { stability: 2.5, difficulty: 5, recallProbability: 0.75, lastInterval: 1, nextInterval: 3, elapsedDays: 1, repetitions: 1, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 2.5,
+        difficulty: 5,
+        recallProbability: 0.75,
+        lastInterval: 1,
+        nextInterval: 3,
+        elapsedDays: 1,
+        repetitions: 1,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: now,
       createdAt: now - 86400000,
       lastReviewedAt: null,
@@ -69,9 +78,9 @@ describe('Review Log Persistence (Integration)', () => {
       now + 86400000 * 7,
       [],
       2.5, // stabilityBefore
-      5,   // difficultyBefore
-      3,   // predictedInterval
-      1,   // actualInterval
+      5, // difficultyBefore
+      3, // predictedInterval
+      1, // actualInterval
     );
 
     // Assert - Verify the record was updated and a log was saved
@@ -107,7 +116,16 @@ describe('Review Log Persistence (Integration)', () => {
       bibleVerseReference: 'Jean 3:16 (second review)',
       bibleVerseText: 'Car Dieu a tellement aimé le monde...',
       status: 'in-progress',
-      fsrsState: { stability: 3.0, difficulty: 4.8, recallProbability: 0.8, lastInterval: 3, nextInterval: 7, elapsedDays: 2, repetitions: 2, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 3.0,
+        difficulty: 4.8,
+        recallProbability: 0.8,
+        lastInterval: 3,
+        nextInterval: 7,
+        elapsedDays: 2,
+        repetitions: 2,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: now,
       createdAt: now - 86400000,
       lastReviewedAt: now,
@@ -138,7 +156,10 @@ describe('Review Log Persistence (Integration)', () => {
       newFsrsState1,
       now + 86400000 * 14,
       [],
-      3.0, 4.8, 7, 3
+      3.0,
+      4.8,
+      7,
+      3,
     );
 
     // Second review with different rating
@@ -159,7 +180,10 @@ describe('Review Log Persistence (Integration)', () => {
       newFsrsState2,
       now + 86400000 * 30,
       [],
-      3.5, 4.5, 14, 7
+      3.5,
+      4.5,
+      14,
+      7,
     );
 
     // Assert - Should have 2 review logs
@@ -191,7 +215,16 @@ describe('Review Log Persistence (Integration)', () => {
       bibleVerseReference: 'Genèse 1:1',
       bibleVerseText: 'Au commencement Dieu créa les cieux et la terre.',
       status: 'in-progress',
-      fsrsState: { stability: 2.0, difficulty: 5, recallProbability: 0.7, lastInterval: 0, nextInterval: 1, elapsedDays: 0, repetitions: 0, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 2.0,
+        difficulty: 5,
+        recallProbability: 0.7,
+        lastInterval: 0,
+        nextInterval: 1,
+        elapsedDays: 0,
+        repetitions: 0,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: now,
       createdAt: now - 86400000,
       lastReviewedAt: null,
@@ -211,9 +244,18 @@ describe('Review Log Persistence (Integration)', () => {
       verseNumber: 1,
       translationId: 'lsg',
       bibleVerseReference: 'Exode 2:1',
-      bibleVerseText: 'Il arriva alors qu\'un homme d\'Égypte épousa une femme du pays.',
+      bibleVerseText: "Il arriva alors qu'un homme d'Égypte épousa une femme du pays.",
       status: 'new',
-      fsrsState: { stability: 1.0, difficulty: 6, recallProbability: 0.5, lastInterval: 0, nextInterval: 1, elapsedDays: 0, repetitions: 0, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 1.0,
+        difficulty: 6,
+        recallProbability: 0.5,
+        lastInterval: 0,
+        nextInterval: 1,
+        elapsedDays: 0,
+        repetitions: 0,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: now + 86400000,
       createdAt: now - 2 * 86400000,
       lastReviewedAt: null,
@@ -229,19 +271,43 @@ describe('Review Log Persistence (Integration)', () => {
     await service.updateRecordAfterReview(
       recordId1,
       Rating.HARD,
-      { stability: 2.2, difficulty: 5.2, recallProbability: 0.65, lastInterval: 1, nextInterval: 2, elapsedDays: 1, repetitions: 1, requestedRetention: 0.9 },
+      {
+        stability: 2.2,
+        difficulty: 5.2,
+        recallProbability: 0.65,
+        lastInterval: 1,
+        nextInterval: 2,
+        elapsedDays: 1,
+        repetitions: 1,
+        requestedRetention: 0.9,
+      },
       now + 2 * 86400000,
       [],
-      2.0, 5.0, 1, 0
+      2.0,
+      5.0,
+      1,
+      0,
     );
 
     await service.updateRecordAfterReview(
       recordId2,
       Rating.GOOD,
-      { stability: 1.5, difficulty: 5.5, recallProbability: 0.6, lastInterval: 1, nextInterval: 3, elapsedDays: 1, repetitions: 1, requestedRetention: 0.9 },
+      {
+        stability: 1.5,
+        difficulty: 5.5,
+        recallProbability: 0.6,
+        lastInterval: 1,
+        nextInterval: 3,
+        elapsedDays: 1,
+        repetitions: 1,
+        requestedRetention: 0.9,
+      },
       now + 3 * 86400000,
       [],
-      1.0, 6.0, 1, 0
+      1.0,
+      6.0,
+      1,
+      0,
     );
 
     // Act - Get all review logs
@@ -251,7 +317,7 @@ describe('Review Log Persistence (Integration)', () => {
     // Note: when both reviews execute in the same ms, sort is unstable —
     // verify both IDs are present rather than asserting strict index order.
     expect(allLogs.length).toBe(2);
-    const ids = allLogs.map(l => l.memorizationRecordId);
+    const ids = allLogs.map((l) => l.memorizationRecordId);
     expect(ids).toContain(recordId1);
     expect(ids).toContain(recordId2);
   });

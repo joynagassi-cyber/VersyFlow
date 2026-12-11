@@ -136,7 +136,12 @@ export const settingsStorePersist = {
   save: async () => {
     const { uiLanguage, bibleTranslation, bibleVersionType, onboardingCompleted } =
       useSettingsStore.getState();
-    const value = JSON.stringify({ uiLanguage, bibleTranslation, bibleVersionType, onboardingCompleted });
+    const value = JSON.stringify({
+      uiLanguage,
+      bibleTranslation,
+      bibleVersionType,
+      onboardingCompleted,
+    });
     await storage.set('versyflow-settings-storage', value);
     // Mirror the language to the localStorage key that main.tsx boot-time
     // restore reads, so the persisted choice survives an app restart

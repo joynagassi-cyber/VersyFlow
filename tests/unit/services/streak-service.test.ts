@@ -27,7 +27,9 @@ function makeReviewLog(overrides: Partial<ReviewLogEntry> = {}): ReviewLogEntry 
   };
 }
 
-function makeMockMemorizationService(overrides: Partial<MemorizationService> = {}): MemorizationService {
+function makeMockMemorizationService(
+  overrides: Partial<MemorizationService> = {},
+): MemorizationService {
   return {
     getAllMemorized: vi.fn(async () => []),
     getReviewLogsForRecord: vi.fn(async () => []),
@@ -40,7 +42,7 @@ function makeMockRepository(overrides: Partial<IStreakRepository> = {}): IStreak
     insert: vi.fn(async () => {}),
     getForDate: vi.fn(async () => null),
     ...overrides,
-  } as unknown as IStreakRepository;
+  };
 }
 
 describe('StreakService', () => {
@@ -225,23 +227,27 @@ describe('StreakService', () => {
         sessionDurationMinutes: 30,
       });
 
-      expect(insertSpy).toHaveBeenCalledWith(expect.objectContaining({
-        userId: 'user-1',
-        versesMemorized: 3,
-        reviewsCompleted: 10,
-        sessionDurationMinutes: 30,
-      }));
+      expect(insertSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          userId: 'user-1',
+          versesMemorized: 3,
+          reviewsCompleted: 10,
+          sessionDurationMinutes: 30,
+        }),
+      );
     });
 
     it('uses defaults when input is undefined', async () => {
       const insertSpy = vi.spyOn(mockRepo, 'insert').mockResolvedValue(undefined);
       await service.recordDailyStreak();
 
-      expect(insertSpy).toHaveBeenCalledWith(expect.objectContaining({
-        versesMemorized: 0,
-        reviewsCompleted: 0,
-        sessionDurationMinutes: 0,
-      }));
+      expect(insertSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          versesMemorized: 0,
+          reviewsCompleted: 0,
+          sessionDurationMinutes: 0,
+        }),
+      );
     });
 
     it('uses today date in YYYY-MM-DD format', async () => {

@@ -12,8 +12,7 @@ export function flattenNamespaces(
       return;
     }
     if (!value || typeof value !== 'object' || Array.isArray(value)) return;
-    for (const [key, child] of Object.entries(value))
-      visit(child, `${prefix}.${key}`);
+    for (const [key, child] of Object.entries(value)) visit(child, `${prefix}.${key}`);
   }
   for (const namespace of namespaces) visit(data[namespace], namespace);
   // Reuse existing target-language navigation terms rather than silently
@@ -55,8 +54,7 @@ export function flattenNamespaces(
     'nav.bible': 'nav.explore',
   };
   for (const [destination, source] of Object.entries(contextualAliases)) {
-    if (!(destination in flat) && flat[source])
-      flat[destination] = flat[source];
+    if (!(destination in flat) && flat[source]) flat[destination] = flat[source];
   }
   return flat;
 }

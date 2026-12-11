@@ -6,10 +6,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import {
-  BibleTranslationRegistry,
-  type BibleTranslationManifest,
-} from '@/domains/bible/registry';
+import { BibleTranslationRegistry, type BibleTranslationManifest } from '@/domains/bible/registry';
 import {
   LocalBibleRepository,
   InMemoryBibleTextSource,
@@ -63,25 +60,41 @@ describe('TranslationComparisonEngine', () => {
     });
 
     const registry = new BibleTranslationRegistry([
-      { id: 'lsg', language: 'fr', name: 'Louis Segond', license: 'VERIFIED_FREE', available: true },
+      {
+        id: 'lsg',
+        language: 'fr',
+        name: 'Louis Segond',
+        license: 'VERIFIED_FREE',
+        available: true,
+      },
       { id: 'darby', language: 'fr', name: 'Darby', license: 'LICENSE_REQUIRED', available: true },
-      { id: 'ostervald', language: 'fr', name: 'Ostervald', license: 'LICENSE_REQUIRED', available: true },
+      {
+        id: 'ostervald',
+        language: 'fr',
+        name: 'Ostervald',
+        license: 'LICENSE_REQUIRED',
+        available: true,
+      },
     ]);
 
     const engine = buildEngine(registry, source);
     const results = await engine.compare(REF, ['lsg', 'darby', 'ostervald']);
 
     expect(results).toHaveLength(3);
-    expect(results.find(r => r.translationId === 'lsg')!.text).toBe('Car Dieu a tant aime le monde...');
-    expect(results.find(r => r.translationId === 'darby')!.text).toBe('Car Dieu a tant aime');
-    expect(results.find(r => r.translationId === 'ostervald')!.text).toBe('Car ainsi Dieu a aime');
+    expect(results.find((r) => r.translationId === 'lsg')!.text).toBe(
+      'Car Dieu a tant aime le monde...',
+    );
+    expect(results.find((r) => r.translationId === 'darby')!.text).toBe('Car Dieu a tant aime');
+    expect(results.find((r) => r.translationId === 'ostervald')!.text).toBe(
+      'Car ainsi Dieu a aime',
+    );
   });
 
   it('returns null text when verse is missing in a translation', async () => {
     // Source has lsg with the verse but tm02 only has chapter 1 (no chapter 3)
     const source = new InMemoryBibleTextSource({
       lsg: makeJoh3_16Dataset('lsg', 'Car Dieu a tant aime le monde...'),
-      'tm02': {
+      tm02: {
         id: 'tm02',
         language: 'fr',
         name: 'Test Missing',
@@ -91,25 +104,32 @@ describe('TranslationComparisonEngine', () => {
             name: { fr: 'Jean', en: 'John' },
             testament: 'new',
             chapterCount: 21,
-            chapters: [
-              { number: 1, verses: [{ number: 1, text: 'Au commencement...' }], },
-            ],
+            chapters: [{ number: 1, verses: [{ number: 1, text: 'Au commencement...' }] }],
           },
         ],
-      } as unknown as Record<string, unknown>,
+      },
     });
 
-    const registry = new BibleTranslationRegistry([
-      { id: 'lsg', language: 'fr', name: 'LSG', license: 'VERIFIED_FREE', available: true },
-      { id: 'tm02', language: 'fr', name: 'Test Missing', license: 'VERIFIED_FREE', available: true },
-    ], 'lsg');
+    const registry = new BibleTranslationRegistry(
+      [
+        { id: 'lsg', language: 'fr', name: 'LSG', license: 'VERIFIED_FREE', available: true },
+        {
+          id: 'tm02',
+          language: 'fr',
+          name: 'Test Missing',
+          license: 'VERIFIED_FREE',
+          available: true,
+        },
+      ],
+      'lsg',
+    );
 
     const engine = buildEngine(registry, source);
     const results = await engine.compare(REF, ['lsg', 'tm02']);
 
     expect(results).toHaveLength(2);
-    expect(results.find(r => r.translationId === 'lsg')!.text).not.toBeNull();
-    expect(results.find(r => r.translationId === 'tm02')!.text).toBeNull();
+    expect(results.find((r) => r.translationId === 'lsg')!.text).not.toBeNull();
+    expect(results.find((r) => r.translationId === 'tm02')!.text).toBeNull();
   });
 
   it('respects registry availability flag', async () => {
@@ -126,10 +146,10 @@ describe('TranslationComparisonEngine', () => {
     const engine = buildEngine(registry, source);
     const results = await engine.compare(REF, ['lsg', 'darby']);
 
-    expect(results.find(r => r.translationId === 'lsg')!.available).toBe(true);
-    expect(results.find(r => r.translationId === 'darby')!.available).toBe(false);
+    expect(results.find((r) => r.translationId === 'lsg')!.available).toBe(true);
+    expect(results.find((r) => r.translationId === 'darby')!.available).toBe(false);
     // Still returns text even when unavailable (display only)
-    expect(results.find(r => r.translationId === 'darby')!.text).not.toBeNull();
+    expect(results.find((r) => r.translationId === 'darby')!.text).not.toBeNull();
   });
 
   it('translation name comes from registry, not dataset id', async () => {
@@ -137,9 +157,18 @@ describe('TranslationComparisonEngine', () => {
       test: makeJoh3_16Dataset('test', 'Some text'),
     });
 
-    const registry = new BibleTranslationRegistry([
-      { id: 'test', language: 'fr', name: 'Test LSG Custom Name', license: 'VERIFIED_FREE', available: true },
-    ], 'test');
+    const registry = new BibleTranslationRegistry(
+      [
+        {
+          id: 'test',
+          language: 'fr',
+          name: 'Test LSG Custom Name',
+          license: 'VERIFIED_FREE',
+          available: true,
+        },
+      ],
+      'test',
+    );
 
     const engine = buildEngine(registry, source);
     const results = await engine.compare(REF, ['test']);
@@ -155,11 +184,14 @@ describe('TranslationComparisonEngine', () => {
       gamma: makeJoh3_16Dataset('gamma', 'Text C only'),
     });
 
-    const registry = new BibleTranslationRegistry([
-      { id: 'alpha', language: 'fr', name: 'A', license: 'VERIFIED_FREE', available: true },
-      { id: 'beta', language: 'fr', name: 'B', license: 'VERIFIED_FREE', available: true },
-      { id: 'gamma', language: 'fr', name: 'C', license: 'VERIFIED_FREE', available: true },
-    ], 'alpha');
+    const registry = new BibleTranslationRegistry(
+      [
+        { id: 'alpha', language: 'fr', name: 'A', license: 'VERIFIED_FREE', available: true },
+        { id: 'beta', language: 'fr', name: 'B', license: 'VERIFIED_FREE', available: true },
+        { id: 'gamma', language: 'fr', name: 'C', license: 'VERIFIED_FREE', available: true },
+      ],
+      'alpha',
+    );
 
     const engine = buildEngine(registry, source);
     const results = await engine.compare(REF, ['alpha', 'beta', 'gamma']);

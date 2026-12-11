@@ -8,6 +8,7 @@
 ## 1. Structure Canonique des Traductions
 
 ### Fichier unique par traduction
+
 ```
 data/bible/{translation-id}.json
 ```
@@ -35,16 +36,17 @@ Chaque fichier contient TOUTES les données d'une traduction biblique complète 
 
 ```json
 {
-  "id": "gen",                  // Standard short code
-  "name": {                     // Localized per UI language
+  "id": "gen", // Standard short code
+  "name": {
+    // Localized per UI language
     "fr": "Genèse",
     "en": "Genesis",
     "ar": "التكوين",
     "de": "Genesis",
     "zh": "创世记"
   },
-  "testament": "old",          // 'old' | 'new'
-  "chapterCount": 50            // Total chapters
+  "testament": "old", // 'old' | 'new'
+  "chapterCount": 50 // Total chapters
 }
 ```
 
@@ -117,16 +119,18 @@ const BibleTranslationSchema = z.object({
 ## 4. Indexation Biblique
 
 ### Code Standard par Livre
-| Code | Français | Anglais | Arabes |
-|------|----------|---------|--------|
-| gen | Genèse | Genesis | التكوين |
-| exo | Exode | Exodus | الخروج |
-| psa | Psaumes | Psalms | مزامير |
-| joh | Jean | John | يوحنا |
-| mat | Matthieu | Matthew | متى |
-| rev | Apocalypse | Revelation | سفر الرؤيا |
+
+| Code | Français   | Anglais    | Arabes     |
+| ---- | ---------- | ---------- | ---------- |
+| gen  | Genèse     | Genesis    | التكوين    |
+| exo  | Exode      | Exodus     | الخروج     |
+| psa  | Psaumes    | Psalms     | مزامير     |
+| joh  | Jean       | John       | يوحنا      |
+| mat  | Matthieu   | Matthew    | متى        |
+| rev  | Apocalypse | Revelation | سفر الرؤيا |
 
 ### Résolution d'Alias
+
 ```typescript
 interface BookAliasMap {
   [code: string]: string[];
@@ -147,15 +151,17 @@ resolveBookId('JOHN') → 'joh'  // Case insensitive
 ## 5. Parsing de Références
 
 ### Formats Supportés
-| Format | Exemple | Résultat |
-|--------|---------|----------|
-| Book Chapter:Verse | `Jean 3:16` | `{ bookId: 'joh', chapter: 3, verse: 16 }` |
-| Abbreviation | `Jn 3:16` | `{ bookId: 'joh', chapter: 3, verse: 16 }` |
-| Full Name | `Genèse 1:1` | `{ bookId: 'gen', chapter: 1, verse: 1 }` |
-| Range | `Jean 3:16-18` | `{ bookId: 'joh', chapter: 3, verse: 16, verseEnd: 18 }` |
-| Chapter only | `Psaume 23` | `{ bookId: 'psa', chapter: 23 }` |
+
+| Format             | Exemple        | Résultat                                                 |
+| ------------------ | -------------- | -------------------------------------------------------- |
+| Book Chapter:Verse | `Jean 3:16`    | `{ bookId: 'joh', chapter: 3, verse: 16 }`               |
+| Abbreviation       | `Jn 3:16`      | `{ bookId: 'joh', chapter: 3, verse: 16 }`               |
+| Full Name          | `Genèse 1:1`   | `{ bookId: 'gen', chapter: 1, verse: 1 }`                |
+| Range              | `Jean 3:16-18` | `{ bookId: 'joh', chapter: 3, verse: 16, verseEnd: 18 }` |
+| Chapter only       | `Psaume 23`    | `{ bookId: 'psa', chapter: 23 }`                         |
 
 ### Regex Parser
+
 ```typescript
 const rangePattern = /^([a-zÀ-ÿ\s-]+)\s+(\d+):(\d+)\s*-\s*(\d+)$/i;
 const singlePattern = /^([a-zÀ-ÿ\s-]+)\s+(\d+):(\d+)$/i;
@@ -178,13 +184,13 @@ Processus **zero code change**:
 
 ## 7. Contraintes de Performance
 
-| Métrique | Valeur |
-|----------|--------|
-| Taille JSON LSG compressée | ~2-5 MB |
-| Temps de parse JSON | < 50ms |
-| Mémoire après parse | ~10-15 MB (in-memory index) |
-| Temps recherche référence | < 5ms |
+| Métrique                   | Valeur                      |
+| -------------------------- | --------------------------- |
+| Taille JSON LSG compressée | ~2-5 MB                     |
+| Temps de parse JSON        | < 50ms                      |
+| Mémoire après parse        | ~10-15 MB (in-memory index) |
+| Temps recherche référence  | < 5ms                       |
 
 ---
 
-*Ce schéma est figé. Toute modification nécessite un audit d'impact sur tous les consumers.*
+_Ce schéma est figé. Toute modification nécessite un audit d'impact sur tous les consumers._

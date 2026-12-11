@@ -60,12 +60,7 @@ export default function ProgressScreen() {
     const load = async () => {
       try {
         const service = getMemorizationService(profileId);
-        const progressService = new ProgressService(
-          service,
-          getFsrsEngine(),
-          undefined,
-          profileId,
-        );
+        const progressService = new ProgressService(service, getFsrsEngine(), undefined, profileId);
         const data = await progressService.getStats();
         if (!cancelled) setStats(data);
       } catch (error) {
@@ -118,9 +113,7 @@ export default function ProgressScreen() {
         <header className="g1 tab-heading progress-heading">
           <p className="section-label">{t('nav.progress', 'Progression')}</p>
           <div className="progress-head-row">
-            <h1 className="page-title">
-              {t('progress.yourProgress', 'Votre progression')}
-            </h1>
+            <h1 className="page-title">{t('progress.yourProgress', 'Votre progression')}</h1>
             <button
               type="button"
               className="progress-demo-toggle"
@@ -147,9 +140,7 @@ export default function ProgressScreen() {
         </header>
 
         {loading && !demo ? (
-          <ProgressSkeleton
-            label={t('progress.loading', 'Chargement des statistiques…')}
-          />
+          <ProgressSkeleton label={t('progress.loading', 'Chargement des statistiques…')} />
         ) : !stats ? (
           <section className="g2 progress-card progress-message" role="status">
             <h2>{t('progress.unavailable', 'Statistiques indisponibles')}</h2>
@@ -176,9 +167,7 @@ export default function ProgressScreen() {
             >
               {statCards.map(({ label, value }) => (
                 <article className="g2 progress-stat" key={label}>
-                  <span className="progress-stat-label section-label">
-                    {label}
-                  </span>
+                  <span className="progress-stat-label section-label">{label}</span>
                   <strong>{value}</strong>
                 </article>
               ))}
@@ -194,15 +183,11 @@ export default function ProgressScreen() {
                 <p className="progress-trend-change">
                   {hasComparison ? (
                     <>
-                      <DuoIcon
-                        icon={change < 0 ? TrendingDown : TrendingUp}
-                        size={16}
-                      />
+                      <DuoIcon icon={change < 0 ? TrendingDown : TrendingUp} size={16} />
                       {change > 0 ? '+' : ''}
                       {change}% {t('progress.vsLastWeek', 'vs semaine précédente')}
                       <span className="progress-trend-baseline">
-                        {t('progress.lastWeek', 'Semaine dernière')} ·{' '}
-                        {stats.weeklyTrend.lastWeek}
+                        {t('progress.lastWeek', 'Semaine dernière')} · {stats.weeklyTrend.lastWeek}
                       </span>
                     </>
                   ) : (
@@ -216,10 +201,7 @@ export default function ProgressScreen() {
                 <p className="progress-mastery">
                   <strong>{mastery === null ? '—' : `${mastery}%`}</strong>
                   <span>
-                    {t(
-                      'progress.masteryExplanation',
-                      'Versets maîtrisés sur le total mémorisé',
-                    )}
+                    {t('progress.masteryExplanation', 'Versets maîtrisés sur le total mémorisé')}
                   </span>
                 </p>
                 {mastery !== null && (
@@ -265,18 +247,14 @@ export default function ProgressScreen() {
             </section>
 
             <details className="g2 progress-card progress-details">
-              <summary className="touch-target">
-                {t('editorial.detailedStats')}
-              </summary>
+              <summary className="touch-target">{t('editorial.detailedStats')}</summary>
               <p className="progress-details-note">
                 {t(
                   'stats.memoryDisclaimer',
                   'Probabilité de rappel estimée par FSRS, et non résultat mesuré.',
                 )}
               </p>
-              {!demo && (
-                <StatsDashboard key={profileId} profileId={profileId} compact />
-              )}
+              {!demo && <StatsDashboard key={profileId} profileId={profileId} compact />}
             </details>
           </>
         )}

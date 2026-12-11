@@ -78,7 +78,8 @@ export function indexChapterCount(index: SplitBibleIndex): number {
 /** Nombre total de versets annoncés par un index. */
 export function indexVerseCount(index: SplitBibleIndex): number {
   return index.books.reduce(
-    (total, book) => total + book.chapterVerseCounts.reduce((sum, chapter) => sum + chapter.verses, 0),
+    (total, book) =>
+      total + book.chapterVerseCounts.reduce((sum, chapter) => sum + chapter.verses, 0),
     0,
   );
 }

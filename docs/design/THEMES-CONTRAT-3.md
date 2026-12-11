@@ -12,14 +12,14 @@ document ; chaque affirmation de ce fichier peut être rejouée.
 
 ## 1. Ce qui a été demandé, et où c'est appliqué
 
-| Demande | État | Où le vérifier |
-| --- | --- | --- |
-| Thème par défaut = tweakcn `cmvukmb1k000004iifp7x5wji` | fait | `src/styles/vendored-themes.css` (bloc `lara-red`), `src/theme/resolve-theme.ts` (`DEFAULT_PRESET_ID`) |
-| Typographie du défaut : Inter / Noto Serif Georgian / JetBrains Mono | fait, polices réellement chargées | `src/styles/vendored-themes.css` (`--font-sans/serif/mono`), `src/main.tsx` (`@fontsource/*`) |
-| `radius 0.5rem`, `tracking 0em`, ombres `0 1px 4px` / opacité 0.1 | fait | `--radius`, `--tracking-normal`, `--shadow-preset-sm` du bloc `lara-red` |
-| Primaire `oklch(0.6370 0.2370 25.3310)` conservée | fait (aucune retouche de teinte) | `--primary: #fb2c36` (= oklch 0.6370 0.2370 25.3310, test dédié) |
-| Intégration des thèmes fournis dans le sélecteur d'apparence | 14 thèmes intégrés (voir §3) | `src/theme/preset-catalog.ts`, écran `app/settings/appearance.tsx` |
-| Ne pas casser l'existant (25 presets, design system unique) | fait | `npm run verify` → C02/C16 PASS, 25 presets historiques inchangés |
+| Demande                                                              | État                              | Où le vérifier                                                                                         |
+| -------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Thème par défaut = tweakcn `cmvukmb1k000004iifp7x5wji`               | fait                              | `src/styles/vendored-themes.css` (bloc `lara-red`), `src/theme/resolve-theme.ts` (`DEFAULT_PRESET_ID`) |
+| Typographie du défaut : Inter / Noto Serif Georgian / JetBrains Mono | fait, polices réellement chargées | `src/styles/vendored-themes.css` (`--font-sans/serif/mono`), `src/main.tsx` (`@fontsource/*`)          |
+| `radius 0.5rem`, `tracking 0em`, ombres `0 1px 4px` / opacité 0.1    | fait                              | `--radius`, `--tracking-normal`, `--shadow-preset-sm` du bloc `lara-red`                               |
+| Primaire `oklch(0.6370 0.2370 25.3310)` conservée                    | fait (aucune retouche de teinte)  | `--primary: #fb2c36` (= oklch 0.6370 0.2370 25.3310, test dédié)                                       |
+| Intégration des thèmes fournis dans le sélecteur d'apparence         | 14 thèmes intégrés (voir §3)      | `src/theme/preset-catalog.ts`, écran `app/settings/appearance.tsx`                                     |
+| Ne pas casser l'existant (25 presets, design system unique)          | fait                              | `npm run verify` → C02/C16 PASS, 25 presets historiques inchangés                                      |
 
 ## 2. D'où viennent les valeurs (aucune couleur inventée)
 
@@ -37,22 +37,22 @@ registre officiel `https://tweakcn.com/r/themes/<id>` au format
 
 ## 3. Les 14 thèmes intégrés
 
-| id | Nom (registre) | Source | Rayon | Échelle de rayons | Mode |
-| --- | --- | --- | --- | --- | --- |
-| `lara-red` **(défaut)** | rose-Versyflow | `cmvukmb1k000004iifp7x5wji` | 0.5rem | 1 | clair + sombre |
-| `lara` | Lara | `cmm2769u2000004jobride6q4` | 0.5rem | 1 | clair + sombre |
-| `emerald` | Emerald | `cmli3sqr4000004le5a0y0d9f` | 1.875rem | 3.75 | clair + sombre |
-| `blue-enterprise` | enterprise blue | `cmoywv3xi000004joegevhg1g` | 1.4rem | 2.8 | clair + sombre |
-| `neutral-minimal` | Minimal Neutral | `cmho4nr9l000h04l1gu419ckw` | 1rem | 2 | clair + sombre |
-| `deep-purple` | Deep Purple | `cmlh0x713000104jrgmds6vcd` | 1rem | 2 | clair + sombre |
-| `orange-autoblog` | autoblog | `cmhxosuz5000804l7gqzefqxg` | 1.4rem | 2.8 | clair + sombre |
-| `cyan-future-teal` | Future Teal | `cmnl3tsn3000204l3ff39foko` | 0.5rem | 1 | clair + sombre |
-| `neon-pink-black` | Black and pink | `cmh70ioup000104jr60yx9c30` | 0.5rem | 1 | **sombre uniquement** |
-| `dark-green` | hex | `cmninq0c3000604l25wvb3xgh` | 0.25rem | 0.5 | **sombre uniquement** |
-| `violet-amber` | gypsy | `cmog0awkr000004lg13pkhovw` | 0.3rem | 0.6 | clair + sombre |
-| `cream-space` | SpaceLinear | `cmm4y9w3o000004l79sky7cqm` | 0.5rem | 1 | clair + sombre |
-| `sand-lifeos` | LifeOS-V1 | `cmnxpdhkt000004l49lq9b07w` | 1.25rem | 2.5 | clair + sombre |
-| `yellow-sun` | Yellow | `cmn7c96e2000104l88vcy27jo` | 0.5rem | 1 | clair + sombre |
+| id                      | Nom (registre)  | Source                      | Rayon    | Échelle de rayons | Mode                  |
+| ----------------------- | --------------- | --------------------------- | -------- | ----------------- | --------------------- |
+| `lara-red` **(défaut)** | rose-Versyflow  | `cmvukmb1k000004iifp7x5wji` | 0.5rem   | 1                 | clair + sombre        |
+| `lara`                  | Lara            | `cmm2769u2000004jobride6q4` | 0.5rem   | 1                 | clair + sombre        |
+| `emerald`               | Emerald         | `cmli3sqr4000004le5a0y0d9f` | 1.875rem | 3.75              | clair + sombre        |
+| `blue-enterprise`       | enterprise blue | `cmoywv3xi000004joegevhg1g` | 1.4rem   | 2.8               | clair + sombre        |
+| `neutral-minimal`       | Minimal Neutral | `cmho4nr9l000h04l1gu419ckw` | 1rem     | 2                 | clair + sombre        |
+| `deep-purple`           | Deep Purple     | `cmlh0x713000104jrgmds6vcd` | 1rem     | 2                 | clair + sombre        |
+| `orange-autoblog`       | autoblog        | `cmhxosuz5000804l7gqzefqxg` | 1.4rem   | 2.8               | clair + sombre        |
+| `cyan-future-teal`      | Future Teal     | `cmnl3tsn3000204l3ff39foko` | 0.5rem   | 1                 | clair + sombre        |
+| `neon-pink-black`       | Black and pink  | `cmh70ioup000104jr60yx9c30` | 0.5rem   | 1                 | **sombre uniquement** |
+| `dark-green`            | hex             | `cmninq0c3000604l25wvb3xgh` | 0.25rem  | 0.5               | **sombre uniquement** |
+| `violet-amber`          | gypsy           | `cmog0awkr000004lg13pkhovw` | 0.3rem   | 0.6               | clair + sombre        |
+| `cream-space`           | SpaceLinear     | `cmm4y9w3o000004l79sky7cqm` | 0.5rem   | 1                 | clair + sombre        |
+| `sand-lifeos`           | LifeOS-V1       | `cmnxpdhkt000004l49lq9b07w` | 1.25rem  | 2.5               | clair + sombre        |
+| `yellow-sun`            | Yellow          | `cmn7c96e2000104l88vcy27jo` | 0.5rem   | 1                 | clair + sombre        |
 
 ### Trois cas particuliers, traités explicitement
 
@@ -89,11 +89,11 @@ Conséquence visible sur le thème par défaut : la primaire reste exactement
 
 ## 5. Ce qui n'est **pas** intégré, et pourquoi
 
-| Élément demandé | État | Raison |
-| --- | --- | --- |
-| n°16 — « échelles seules » `--base-50…1000`, `--primary-50…1000`, `--secondary-50…1000` | **non intégré** | Aucun identifiant, aucune URL, et aucun jeton sémantique (`--background`, `--primary`…) : le modèle `[data-preset]` de VersyFlow ne peut pas l'activer sans inventer les correspondances. Le bloc CSS n'était présent que dans la conversation (perdu à la compaction). **Renvoyer le bloc suffit** pour l'ajouter. |
-| n°17 — `npx shadcn@latest apply --preset bKsI1x32 --only theme` | **non intégré** | Le CLI shadcn ne peut pas tourner (réseau limité à npm/GitHub/PyPI) et l'identifiant `bKsI1x32` renvoie 404 sur les URL de registre publiques testées (`/r/themes/`, `/r/styles/`, `/r/presets/`, `/api/presets/`). Les seuls éléments connus (rouge, radius 0.875rem, `--border` en alpha, pas de `--destructive-foreground`) ne permettent pas de reconstituer 32 jetons sans invention. **Coller la sortie du CLI** suffit. |
-| n°18 | **absent** | Titre fourni sans contenu. |
+| Élément demandé                                                                         | État            | Raison                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| n°16 — « échelles seules » `--base-50…1000`, `--primary-50…1000`, `--secondary-50…1000` | **non intégré** | Aucun identifiant, aucune URL, et aucun jeton sémantique (`--background`, `--primary`…) : le modèle `[data-preset]` de VersyFlow ne peut pas l'activer sans inventer les correspondances. Le bloc CSS n'était présent que dans la conversation (perdu à la compaction). **Renvoyer le bloc suffit** pour l'ajouter.                                                                                                            |
+| n°17 — `npx shadcn@latest apply --preset bKsI1x32 --only theme`                         | **non intégré** | Le CLI shadcn ne peut pas tourner (réseau limité à npm/GitHub/PyPI) et l'identifiant `bKsI1x32` renvoie 404 sur les URL de registre publiques testées (`/r/themes/`, `/r/styles/`, `/r/presets/`, `/api/presets/`). Les seuls éléments connus (rouge, radius 0.875rem, `--border` en alpha, pas de `--destructive-foreground`) ne permettent pas de reconstituer 32 jetons sans invention. **Coller la sortie du CLI** suffit. |
+| n°18                                                                                    | **absent**      | Titre fourni sans contenu.                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 Signalement : l'exclusion « cyberpunk / néon / glow » d'un contrat antérieur
 entre en tension avec la demande explicite des thèmes `neon-pink-black` et

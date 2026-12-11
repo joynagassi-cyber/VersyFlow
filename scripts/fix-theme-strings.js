@@ -63,4 +63,4 @@ function scanDir(dir) {
 const results = scanDir('app');
 console.log('=== Post-Processing Fix Complete ===');
 console.log('Fixed ' + results.length + ' files');
-results.forEach(r => console.log('  ' + r));
+results.forEach((r) => console.log('  ' + r));

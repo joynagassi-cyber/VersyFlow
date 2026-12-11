@@ -23,7 +23,8 @@ export const GRIDA_SCENES = [
     category: 'grida-studio',
     color: '#3B669A',
     repoPath: 'apps/backgrounds/public/preview/shadergradient-93.png',
-    motif: 'ShaderGradient 93 Twilight Blue — dégradé grainé 3D bleu d’ardoise et sable chaud (Grida)',
+    motif:
+      'ShaderGradient 93 Twilight Blue — dégradé grainé 3D bleu d’ardoise et sable chaud (Grida)',
   },
   {
     id: 'gri-halo-solaire',

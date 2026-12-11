@@ -28,22 +28,12 @@
  *   - `DEFAULT_SESSION_STRATEGY` → re-export of `DEFAULT_MVP_STRATEGY`.
  */
 
-import {
-  MemorizationSessionEngine,
-  SessionEngine,
-} from '@/domains/memorization/session-engine';
+import { MemorizationSessionEngine, SessionEngine } from '@/domains/memorization/session-engine';
 import type { IFsrsEngine } from '@/domains/fsrs';
 export type { MemorizationSessionEngine, SessionEngine };
-import {
-  MemorizationService,
-} from '@/domains/memorization/service';
-import {
-  DEFAULT_MVP_STRATEGY,
-} from '@/domains/memorization/entities';
-import {
-  resolveBookId,
-  BIBLE_BOOKS,
-} from '@/domains/bible/entities';
+import { MemorizationService } from '@/domains/memorization/service';
+import { DEFAULT_MVP_STRATEGY } from '@/domains/memorization/entities';
+import { resolveBookId, BIBLE_BOOKS } from '@/domains/bible/entities';
 import {
   ComparisonEngine,
   type WrittenRecallResult,
@@ -59,9 +49,7 @@ import type { IBibleTextSource } from '@/domains/bible/repository-local';
  * exposed through the service layer so UI screens don't value-import
  * `@/domains/bible/repository-local` directly.
  */
-export function createLocalBibleRepository(
-  source: IBibleTextSource,
-): ILocalBibleRepository {
+export function createLocalBibleRepository(source: IBibleTextSource): ILocalBibleRepository {
   return new LocalBibleRepository(source);
 }
 
@@ -137,10 +125,7 @@ let _comparisonEngine: ComparisonEngine | null = null;
  * re-exported here so `useMemorizationWorkspace` no longer
  * constructs the domain engine directly.
  */
-export function compareWrittenRecall(
-  written: string,
-  expected: string,
-): WrittenRecallResult {
+export function compareWrittenRecall(written: string, expected: string): WrittenRecallResult {
   if (!_comparisonEngine) _comparisonEngine = new ComparisonEngine();
   return _comparisonEngine.compareWrittenRecall(written, expected);
 }

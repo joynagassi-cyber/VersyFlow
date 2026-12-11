@@ -16,9 +16,9 @@ describe('VersyFlow API Tests - Progress Service', () => {
         weeklyTrend: {
           thisWeek: 0,
           lastWeek: 0,
-          changePercentage: 0
+          changePercentage: 0,
         },
-        avgSessionDurationMin: 0
+        avgSessionDurationMin: 0,
       };
 
       expect(stats.totalVerses).toBeGreaterThanOrEqual(0);
@@ -37,7 +37,9 @@ describe('VersyFlow API Tests - Progress Service', () => {
 
         for (let i = 0; i <= today; i++) {
           const checkDay = today - i;
-          const hasActivity = reviewDates.some((date: number) => Math.floor(date / 86400000) === checkDay);
+          const hasActivity = reviewDates.some(
+            (date: number) => Math.floor(date / 86400000) === checkDay,
+          );
 
           if (hasActivity) {
             streak++;
@@ -110,7 +112,18 @@ describe('VersyFlow API Tests - Progress Service', () => {
 
   describe('Mastery index', () => {
     it('should calculate mastery index for record', () => {
-      const calculateMasteryIndex = (record: { fsrsState: { stability: number; difficulty: number; recallProbability: number; lastInterval: number; nextInterval: number; elapsedDays: number; repetitions: number; requestedRetention: number } }) => {
+      const calculateMasteryIndex = (record: {
+        fsrsState: {
+          stability: number;
+          difficulty: number;
+          recallProbability: number;
+          lastInterval: number;
+          nextInterval: number;
+          elapsedDays: number;
+          repetitions: number;
+          requestedRetention: number;
+        };
+      }) => {
         const { fsrsState } = record;
 
         const stabilityScore = Math.min(100, (fsrsState.stability / 30) * 100);
@@ -129,8 +142,8 @@ describe('VersyFlow API Tests - Progress Service', () => {
           nextInterval: 10,
           elapsedDays: 1,
           repetitions: 5,
-          requestedRetention: 0.9
-        }
+          requestedRetention: 0.9,
+        },
       };
 
       const masteryIndex = calculateMasteryIndex(record);
@@ -149,8 +162,10 @@ describe('VersyFlow API Tests - Progress Service', () => {
 
         if (olderStabilities.length === 0) return false;
 
-        const recentAvg = recentStabilities.reduce((a: number, b: number) => a + b, 0) / recentStabilities.length;
-        const olderAvg = olderStabilities.reduce((a: number, b: number) => a + b, 0) / olderStabilities.length;
+        const recentAvg =
+          recentStabilities.reduce((a: number, b: number) => a + b, 0) / recentStabilities.length;
+        const olderAvg =
+          olderStabilities.reduce((a: number, b: number) => a + b, 0) / olderStabilities.length;
 
         return recentAvg < olderAvg * 0.5;
       };

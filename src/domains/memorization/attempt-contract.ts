@@ -37,13 +37,17 @@ export interface AttemptEvidenceV1 {
 
 export function activityFamily(modality?: LearningModality): ActivityFamily | null {
   switch (modality) {
-    case 'discover': return 'anchor';
-    case 'cloze': return 'reconstruct';
+    case 'discover':
+      return 'anchor';
+    case 'cloze':
+      return 'reconstruct';
     case 'flashcard':
     case 'reference-recall':
     case 'review':
       return 'recall';
-    case 'write': return 'verify';
-    default: return null;
+    case 'write':
+      return 'verify';
+    default:
+      return null;
   }
 }

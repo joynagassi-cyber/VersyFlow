@@ -43,9 +43,7 @@ describe('cartes de session', () => {
     fireEvent.click(screen.getByRole('button', { name: 'workspace.flip' }));
     fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
 
-    await waitFor(() =>
-      expect(onRate).toHaveBeenCalledTimes(1),
-    );
+    await waitFor(() => expect(onRate).toHaveBeenCalledTimes(1));
     expect(onRate).toHaveBeenCalledWith(
       Rating.GOOD,
       expect.objectContaining({ modality: 'flashcard' }),

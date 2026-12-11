@@ -19,26 +19,30 @@ import { ComparisonEngine, VerificationResult } from './comparison-engine';
  */
 export class MemorizationFlow {
   private comparisonEngine: ComparisonEngine;
-  
+
   constructor() {
     this.comparisonEngine = new ComparisonEngine();
   }
-  
+
   /**
    * COMPLETE FLOW: From verse selection to FSRS scheduling
    */
-  async completeMemorization(params: {
-    recordId: string;
-    bookId: string;
-    chapterNumber: number;
-    verseNumber: number;
-    translationId: string;
-    verseText: string;
-    referenceDisplay: string;
-    userAnswer?: string;       // If typing mode (future)
-    revealedWordIndices: Set<number>;  // For progressive masking
-    startTime: number;         // Unix ms when session started
-  }, fsrsEngine: IFsrsEngine, storage: IStorage): Promise<{
+  async completeMemorization(
+    params: {
+      recordId: string;
+      bookId: string;
+      chapterNumber: number;
+      verseNumber: number;
+      translationId: string;
+      verseText: string;
+      referenceDisplay: string;
+      userAnswer?: string; // If typing mode (future)
+      revealedWordIndices: Set<number>; // For progressive masking
+      startTime: number; // Unix ms when session started
+    },
+    fsrsEngine: IFsrsEngine,
+    storage: IStorage,
+  ): Promise<{
     success: boolean;
     rating: Rating;
     score: number;
@@ -46,42 +50,49 @@ export class MemorizationFlow {
     verificationResult: VerificationResult;
   }> {
     try {
-      const { 
-        recordId, bookId, chapterNumber, verseNumber, 
-        translationId, verseText, referenceDisplay,
-        userAnswer, revealedWordIndices, startTime 
+      const {
+        recordId,
+        bookId,
+        chapterNumber,
+        verseNumber,
+        translationId,
+        verseText,
+        referenceDisplay,
+        userAnswer,
+        revealedWordIndices,
+        startTime,
       } = params;
-      
+
       // ====== STEP 1: Calculate Progress ======
-      const totalWords = verseText.split(/\s+/).filter(w => w.length > 0).length;
+      const totalWords = verseText.split(/\s+/).filter((w) => w.length > 0).length;
       const wordsRevealed = revealedWordIndices.size;
       const progress = totalWords > 0 ? wordsRevealed / totalWords : 0;
-      
+
       // ====== STEP 2: Get Verification Result ======
       let verificationResult: VerificationResult;
-      
+
       if (userAnswer && userAnswer.trim().length > 0) {
         // User typed full answer
         verificationResult = this.comparisonEngine.compare(userAnswer, verseText);
       } else {
         // Progressive masking mode - calculate from revealed words
         verificationResult = this.calculateProgressiveVerification(
-          verseText, 
+          verseText,
           revealedWordIndices,
-          totalWords
+          totalWords,
         );
       }
-      
+
       // ====== STEP 3: Map Verification to Rating ======
       const rating = this.mapVerificationToRating(verificationResult.score);
-      
+
       // ====== STEP 4: Duration ======
       const durationSeconds = Math.round((Date.now() - startTime) / 1000);
-      
+
       // ====== STEP 5: FSRS Review ======
       const currentState = await fsrsEngine.newState(0);
       const reviewResult = await fsrsEngine.review(currentState, rating);
-      
+
       // ====== STEP 6: Update MemorizationRecord ======
       const updatedRecord = {
         id: recordId,
@@ -91,7 +102,7 @@ export class MemorizationFlow {
         translationId,
         bibleVerseReference: referenceDisplay,
         bibleVerseText: verseText,
-        status: 'in-progress' as const,  // Will transition to 'mastered' later
+        status: 'in-progress' as const, // Will transition to 'mastered' later
         fsrsState: reviewResult.state,
         favorite: false,
         tags: [],
@@ -102,13 +113,10 @@ export class MemorizationFlow {
         totalReviewMinutes: durationSeconds / 60,
         wordPerformance: this.extractWordPerformance(verseText, verificationResult),
       };
-      
+
       // ====== STEP 7: Persist ======
-      await storage.set(
-        `versyflow:user:memorized:${recordId}`,
-        JSON.stringify(updatedRecord)
-      );
-      
+      await storage.set(`versyflow:user:memorized:${recordId}`, JSON.stringify(updatedRecord));
+
       // ====== STEP 8: Emit Events ======
       this.emitMemorizationEvents({
         recordId,
@@ -118,7 +126,7 @@ export class MemorizationFlow {
         nextReviewAt: reviewResult.due.getTime(),
         durationSeconds,
       });
-      
+
       return {
         success: true,
         rating,
@@ -147,25 +155,25 @@ export class MemorizationFlow {
       };
     }
   }
-  
+
   private mapVerificationToRating(score: number): Rating {
     if (score >= 0.95) return Rating.EASY;
-    if (score >= 0.80) return Rating.GOOD;
-    if (score >= 0.60) return Rating.HARD;
+    if (score >= 0.8) return Rating.GOOD;
+    if (score >= 0.6) return Rating.HARD;
     return Rating.AGAIN;
   }
-  
+
   private calculateProgressiveVerification(
     verseText: string,
     revealedIndices: Set<number>,
-    totalWords: number
+    totalWords: number,
   ): VerificationResult {
-    const words = verseText.split(/\s+/).filter(w => w.length > 0);
-    
+    const words = verseText.split(/\s+/).filter((w) => w.length > 0);
+
     // Simulate a "partial recall" based on which words were revealed
     const revealedWords = words.filter((_, i) => revealedIndices.has(i));
     const unrevealedWords = words.filter((_, i) => !revealedIndices.has(i));
-    
+
     return {
       score: revealedWords.length / words.length,
       wordCount: words.length,
@@ -178,20 +186,20 @@ export class MemorizationFlow {
       fragilePortions: [{ start: revealedWords.length, end: words.length, accuracy: 0 }],
     };
   }
-  
+
   private extractWordPerformance(
     verseText: string,
-    verification: VerificationResult
+    verification: VerificationResult,
   ): Array<{ wordIndex: number; word: string; failedRecalls: number }> {
-    const words = verseText.split(/\s+/).filter(w => w.length > 0);
-    
+    const words = verseText.split(/\s+/).filter((w) => w.length > 0);
+
     return verification.missingWords.map((word, i) => ({
       wordIndex: words.indexOf(word),
       word,
       failedRecalls: 1, // Will be incremented over time
     }));
   }
-  
+
   private emitMemorizationEvents(data: {
     recordId: string;
     rating: Rating;
@@ -239,26 +247,29 @@ export class ComparisonEngine {
   compare(userInput: string, expectedVerse: string): VerificationResult {
     const normalizedExpected = this.normalize(expectedVerse);
     const normalizedInput = this.normalize(userInput);
-    
+
     const expectedWords = this.tokenize(normalizedExpected);
     const providedWords = this.tokenize(normalizedInput);
-    
+
     // Alignment
     const alignment = this.alignWords(expectedWords, providedWords);
-    
+
     // Calculate metrics
     const score = this.calculateSimilarityScore(alignment, expectedWords.length);
-    
+
     // Analyze portions
-    const { strongPortions, fragilePortions } = this.analyzePortions(alignment, expectedWords.length);
-    
+    const { strongPortions, fragilePortions } = this.analyzePortions(
+      alignment,
+      expectedWords.length,
+    );
+
     return {
       score,
       wordCount: expectedWords.length,
-      correctWords: alignment.correct.map(c => c.word),
-      missingWords: alignment.missing.map(m => m.word),
-      extraWords: alignment.extra.map(e => e.word),
-      substitutedWords: alignment.substituted.map(s => ({
+      correctWords: alignment.correct.map((c) => c.word),
+      missingWords: alignment.missing.map((m) => m.word),
+      extraWords: alignment.extra.map((e) => e.word),
+      substitutedWords: alignment.substituted.map((s) => ({
         expected: s.expected,
         got: s.got,
       })),
@@ -267,18 +278,19 @@ export class ComparisonEngine {
       fragilePortions,
     };
   }
-  
+
   private normalize(text: string): string {
-    return text.toLowerCase()
+    return text
+      .toLowerCase()
       .trim()
       .replace(/[.,;:'!?"]/g, '')
       .replace(/\s+/g, ' ');
   }
-  
+
   private tokenize(text: string): string[] {
-    return text.split(' ').filter(w => w.length > 0);
+    return text.split(' ').filter((w) => w.length > 0);
   }
-  
+
   private alignWords(expected: string[], provided: string[]): WordAlignment {
     // Simplified alignment using longest common subsequence
     const alignment: WordAlignment = {
@@ -288,10 +300,10 @@ export class ComparisonEngine {
       substituted: [],
       transpositions: [],
     };
-    
+
     const expectedSet = new Set(expected);
     const providedSet = new Set(provided);
-    
+
     for (let i = 0; i < expected.length; i++) {
       if (i < provided.length && expected[i] === provided[i]) {
         alignment.correct.push({ position: i, word: expected[i] });
@@ -299,64 +311,67 @@ export class ComparisonEngine {
         alignment.missing.push({ position: i, word: expected[i] });
       } else {
         // Check if it's a transposition
-        if (i > 0 && provided[i-1] === expected[i] && provided[i] === expected[i-1]) {
-          alignment.transpositions.push({ first: i-1, second: i });
+        if (i > 0 && provided[i - 1] === expected[i] && provided[i] === expected[i - 1]) {
+          alignment.transpositions.push({ first: i - 1, second: i });
           // Already handled in next iteration
         } else {
-          alignment.substituted.push({ 
-            position: i, 
-            expected: expected[i], 
-            got: provided[i] || expected[i] 
+          alignment.substituted.push({
+            position: i,
+            expected: expected[i],
+            got: provided[i] || expected[i],
           });
         }
       }
     }
-    
+
     // Handle extra words at end of provided text
     for (let i = expected.length; i < provided.length; i++) {
       alignment.extra.push({ position: i, word: provided[i] });
     }
-    
+
     return alignment;
   }
-  
+
   private calculateSimilarityScore(alignment: WordAlignment, totalWords: number): number {
     return alignment.correct.length / Math.max(totalWords, 1);
   }
-  
-  private analyzePortions(alignment: WordAlignment, totalWords: number): {
+
+  private analyzePortions(
+    alignment: WordAlignment,
+    totalWords: number,
+  ): {
     strongPortions: Array<{ start: number; end: number; accuracy: number }>;
     fragilePortions: Array<{ start: number; end: number; accuracy: number }>;
   } {
-    const correctPositions = new Set(alignment.correct.map(c => c.position));
+    const correctPositions = new Set(alignment.correct.map((c) => c.position));
     const strongPortions: Array<{ start: number; end: number; accuracy: number }> = [];
     const fragilePortions: Array<{ start: number; end: number; accuracy: number }> = [];
-    
+
     let currentStart = 0;
     let currentCorrect = 0;
-    
+
     for (let i = 0; i <= totalWords; i++) {
       const isCorrect = i < totalWords && correctPositions.has(i);
-      
+
       if (isCorrect) {
         currentCorrect++;
       }
-      
+
       if (!isCorrect || i === totalWords) {
         const length = i - currentStart || 1;
         const accuracy = currentCorrect / length;
-        
+
         if (accuracy >= 0.8) {
           strongPortions.push({ start: currentStart, end: i - 1, accuracy });
         } else if (accuracy < 0.5) {
           fragilePortions.push({ start: currentStart, end: i - 1, accuracy });
         }
-        
+
         currentStart = i;
         currentCorrect = 0;
       }
     }
-    
+
     return { strongPortions, fragilePortions };
   }
 }
@@ -369,25 +384,30 @@ export class ComparisonEngine {
 ```typescript
 // Dans MemorizationSessionScreen:
 function handleMemorizeComplete() {
-  const { currentRecordId, verseText, wordChips, sessionStartTime } = useMemorizationStore.getState();
-  
+  const { currentRecordId, verseText, wordChips, sessionStartTime } =
+    useMemorizationStore.getState();
+
   const revealedWordIndices = new Set(
-    wordChips.map((chip, index) => chip.revealed ? index : -1).filter(i => i !== -1)
+    wordChips.map((chip, index) => (chip.revealed ? index : -1)).filter((i) => i !== -1),
   );
-  
+
   const flow = new MemorizationFlow();
-  const result = await flow.completeMemorization({
-    recordId: currentRecordId!,
-    bookId: params.bookId,
-    chapterNumber: params.chapterNumber,
-    verseNumber: params.verseNumber,
-    translationId: 'lsg',
-    verseText,
-    referenceDisplay: params.reference,
-    revealedWordIndices,
-    startTime: sessionStartTime!,
-  }, fsrsService, storageService);
-  
+  const result = await flow.completeMemorization(
+    {
+      recordId: currentRecordId!,
+      bookId: params.bookId,
+      chapterNumber: params.chapterNumber,
+      verseNumber: params.verseNumber,
+      translationId: 'lsg',
+      verseText,
+      referenceDisplay: params.reference,
+      revealedWordIndices,
+      startTime: sessionStartTime!,
+    },
+    fsrsService,
+    storageService,
+  );
+
   if (result.success) {
     // Navigate to confirmation screen with results
     router.push({
@@ -405,4 +425,4 @@ function handleMemorizeComplete() {
 
 ---
 
-*Ce fichier contient toute la logique métier de la mémorisation. Aucun UI code ne doit être ajouté ici.*
+_Ce fichier contient toute la logique métier de la mémorisation. Aucun UI code ne doit être ajouté ici._

@@ -93,7 +93,11 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
       .mockResolvedValueOnce(undefined);
 
     render(
-      <MemoryRouter initialEntries={['/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg']}>
+      <MemoryRouter
+        initialEntries={[
+          '/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg',
+        ]}
+      >
         <Routes>
           <Route path="/memorization/session" element={<MemorizationSession />} />
         </Routes>
@@ -195,7 +199,11 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
     mocks.getById.mockResolvedValue(existingRecord);
 
     render(
-      <MemoryRouter initialEntries={['/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg']}>
+      <MemoryRouter
+        initialEntries={[
+          '/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg',
+        ]}
+      >
         <Routes>
           <Route path="/memorization/session" element={<MemorizationSession />} />
         </Routes>
@@ -216,9 +224,7 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
       appliedAttempts?: Array<{ attemptId: string; commitToken: string }>;
     };
     expect(upsertPayload.reviewCount).toBe(2);
-    expect(upsertPayload.appliedAttempts?.map((a) => a.attemptId)).toEqual([
-      'att-prior-discover',
-    ]);
+    expect(upsertPayload.appliedAttempts?.map((a) => a.attemptId)).toEqual(['att-prior-discover']);
     expect(upsertPayload.appliedAttempts?.map((a) => a.commitToken)).toEqual([
       'tok-prior-discover',
     ]);
@@ -283,7 +289,11 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
     mocks.getById.mockResolvedValueOnce(staleAtSessionStart);
 
     render(
-      <MemoryRouter initialEntries={['/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg']}>
+      <MemoryRouter
+        initialEntries={[
+          '/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg',
+        ]}
+      >
         <Routes>
           <Route path="/memorization/session" element={<MemorizationSession />} />
         </Routes>
@@ -338,10 +348,17 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
       .mockResolvedValueOnce(undefined);
 
     render(
-      <MemoryRouter initialEntries={['/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg']}>
+      <MemoryRouter
+        initialEntries={[
+          '/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg',
+        ]}
+      >
         <Routes>
           <Route path="/memorization/session" element={<MemorizationSession />} />
-          <Route path="/memorization/confirm" element={<div data-testid="confirm-screen">Confirmé</div>} />
+          <Route
+            path="/memorization/confirm"
+            element={<div data-testid="confirm-screen">Confirmé</div>}
+          />
         </Routes>
       </MemoryRouter>,
     );
@@ -441,7 +458,11 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
       .mockResolvedValueOnce(undefined);
 
     render(
-      <MemoryRouter initialEntries={['/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg']}>
+      <MemoryRouter
+        initialEntries={[
+          '/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg',
+        ]}
+      >
         <Routes>
           <Route path="/memorization/session" element={<MemorizationSession />} />
         </Routes>
@@ -504,7 +525,11 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
       .mockResolvedValueOnce(undefined);
 
     render(
-      <MemoryRouter initialEntries={['/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg']}>
+      <MemoryRouter
+        initialEntries={[
+          '/memorization/session?bookId=joh&chapter=3&verseStart=16&verseEnd=16&translationId=lsg',
+        ]}
+      >
         <Routes>
           <Route path="/memorization/session" element={<MemorizationSession />} />
         </Routes>
@@ -551,11 +576,8 @@ describe('MemorizationSession — visibilité et reprise idempotente d’une err
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
-      verseTexts: [
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
-      ],
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      verseTexts: ["Car Dieu a tant aimé le monde qu'il a donné son Fils unique."],
       status: 'in-progress' as const,
       fsrsState: {
         stability: 9.4,

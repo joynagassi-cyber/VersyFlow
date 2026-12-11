@@ -96,7 +96,6 @@ export const TREAT_PRESETS = {
   },
 };
 
-
 /**
  * Vignettage par **multiplication**, et non par `-vignette` d'ImageMagick 6 :
  * cette dernière compose un halo *blanc* autour de l'image et éclaircit tout
@@ -112,7 +111,9 @@ function buildVignette(src, strength) {
   const edge = Math.round(255 * (1 - strength / 100));
   const hex = `#${edge.toString(16).padStart(2, '0').repeat(3)}`;
   const out = join(tmpdir(), `theme-vig-${process.pid}-${Math.random().toString(36).slice(2)}.png`);
-  execFileSync(BIN, ['-size', `${w}x${h}`, `radial-gradient:white-${hex}`, out], { stdio: 'ignore' });
+  execFileSync(BIN, ['-size', `${w}x${h}`, `radial-gradient:white-${hex}`, out], {
+    stdio: 'ignore',
+  });
   return out;
 }
 
@@ -135,20 +136,39 @@ export function treat(src, dest, { strength = 'standard', format } = {}) {
   execFileSync(
     BIN,
     [
-      src, '-auto-orient',
+      src,
+      '-auto-orient',
       // 1. densité
-      '-level', `${p.blackPoint}%,${p.whitePoint}%`,
-      '-sigmoidal-contrast', `${p.sigmoid},50%`,
+      '-level',
+      `${p.blackPoint}%,${p.whitePoint}%`,
+      '-sigmoidal-contrast',
+      `${p.sigmoid},50%`,
       // 2. chaleur
-      '-channel', 'R', '-evaluate', 'multiply', String(p.warmR), '+channel',
-      '-channel', 'B', '-evaluate', 'multiply', String(p.warmB), '+channel',
+      '-channel',
+      'R',
+      '-evaluate',
+      'multiply',
+      String(p.warmR),
+      '+channel',
+      '-channel',
+      'B',
+      '-evaluate',
+      'multiply',
+      String(p.warmB),
+      '+channel',
       // 3. saturation / luminosité
-      '-modulate', `${p.brightness},${p.saturation},100`,
+      '-modulate',
+      `${p.brightness},${p.saturation},100`,
       // 4. netteté en deux rayons
-      '-unsharp', `0x1.0+${p.microAmount}+0.015`,
-      '-unsharp', `0x0.5+${p.edgeAmount}+0`,
+      '-unsharp',
+      `0x1.0+${p.microAmount}+0.015`,
+      '-unsharp',
+      `0x0.5+${p.edgeAmount}+0`,
       // 5. bords : vignettage multiplicatif (voir buildVignette)
-      vig, '-compose', 'multiply', '-composite',
+      vig,
+      '-compose',
+      'multiply',
+      '-composite',
       ...(ext === 'webp' ? ['-quality', '86', '-define', 'webp:method=6'] : []),
       ...(ext === 'jpg' || ext === 'jpeg' ? ['-quality', '88', '-sampling-factor', '4:2:0'] : []),
       `${ext === 'webp' ? 'webp:' : ext === 'jpg' || ext === 'jpeg' ? 'jpeg:' : ''}${tmp}`,
@@ -168,15 +188,20 @@ export function measure(file) {
   const mean = Number(read(['-format', '%[fx:mean]', 'info:']));
   const std = Number(read(['-format', '%[fx:standard_deviation]', 'info:']));
   const edge = Number(
-    execFileSync(BIN, [file, '-colorspace', 'Gray', '-edge', '1', '-format', '%[fx:mean]', 'info:'], {
-      encoding: 'utf8',
-    }).trim(),
+    execFileSync(
+      BIN,
+      [file, '-colorspace', 'Gray', '-edge', '1', '-format', '%[fx:mean]', 'info:'],
+      {
+        encoding: 'utf8',
+      },
+    ).trim(),
   );
   return { mean, std, edge };
 }
 
 /* ------------------------------ CLI ------------------------------ */
-const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname);
+const isMain =
+  process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname);
 if (isMain) {
   const argv = process.argv.slice(2);
   const arg = (name, fallback) => {
@@ -190,7 +215,9 @@ if (isMain) {
     const i = argv.indexOf('--batch');
     const [srcDir, outDir] = [argv[i + 1], argv[i + 2]];
     if (!srcDir || !outDir) {
-      console.error('usage: --batch <dir-in> <dir-out> [--format landscape|portrait] [--strength ...]');
+      console.error(
+        'usage: --batch <dir-in> <dir-out> [--format landscape|portrait] [--strength ...]',
+      );
       process.exit(2);
     }
     const files = readdirSync(srcDir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
@@ -206,7 +233,9 @@ if (isMain) {
 
   const [src, dest] = argv.filter((a) => !a.startsWith('--') && !a.startsWith('='));
   if (!src || !dest) {
-    console.error('usage: node scripts/themes/theme-treat.mjs <src> <dest> [--strength light|standard|strong]');
+    console.error(
+      'usage: node scripts/themes/theme-treat.mjs <src> <dest> [--strength light|standard|strong]',
+    );
     process.exit(2);
   }
   const before = measure(src);
@@ -214,7 +243,11 @@ if (isMain) {
   const after = measure(dest);
   const pct = (a, b) => `${(((b - a) / a) * 100).toFixed(0)}%`;
   console.log(`${dest}`);
-  console.log(`  contraste (écart-type) : ${before.std.toFixed(3)} -> ${after.std.toFixed(3)}  (${pct(before.std, after.std)})`);
-  console.log(`  netteté   (énergie bords) : ${before.edge.toFixed(4)} -> ${after.edge.toFixed(4)}  (${pct(before.edge, after.edge)})`);
+  console.log(
+    `  contraste (écart-type) : ${before.std.toFixed(3)} -> ${after.std.toFixed(3)}  (${pct(before.std, after.std)})`,
+  );
+  console.log(
+    `  netteté   (énergie bords) : ${before.edge.toFixed(4)} -> ${after.edge.toFixed(4)}  (${pct(before.edge, after.edge)})`,
+  );
   console.log(`  luminosité moyenne : ${before.mean.toFixed(3)} -> ${after.mean.toFixed(3)}`);
 }

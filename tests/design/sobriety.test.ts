@@ -59,7 +59,9 @@ describe('sobriété — une seule couleur d’accent', () => {
   });
 
   it('n’écrit plus de blanc ni de noir en dur dans un composant', () => {
-    const offenders = sources.filter((f) => /\btext-white\b|\bbg-white\b|\bbg-black\b/.test(f.text));
+    const offenders = sources.filter((f) =>
+      /\btext-white\b|\bbg-white\b|\bbg-black\b/.test(f.text),
+    );
     expect(offenders.map((f) => f.path)).toEqual([]);
   });
 

@@ -1,19 +1,7 @@
 import type { CSSProperties } from 'react';
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useOutlet } from 'react-router-dom';
-import {
-  AnimatePresence,
-  motion,
-  useIsPresent,
-  useReducedMotion,
-} from 'motion/react';
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react';
 import { RouteFallback } from '@/components/ui/RouteSkeletons';
 import { PAGE_MOTION } from '@/design/motion-tokens';
 
@@ -63,11 +51,7 @@ export function RouteScene({
       }, PAGE_MOTION.revealDelayMs);
     } else {
       const remaining = shownAt.current
-        ? Math.max(
-            0,
-            PAGE_MOTION.minimumVisibleMs -
-              (performance.now() - shownAt.current),
-          )
+        ? Math.max(0, PAGE_MOTION.minimumVisibleMs - (performance.now() - shownAt.current))
         : 0;
       hideTimer.current = setTimeout(() => {
         if (mounted.current) setLoading(false);
@@ -94,15 +78,9 @@ export function RouteScene({
     if (!root) return;
     const check = () => {
       if (initialSettled.current) return;
-      dataPending.current = !!root.querySelector(
-        '.skeleton,[aria-busy="true"]',
-      );
+      dataPending.current = !!root.querySelector('.skeleton,[aria-busy="true"]');
       setPending(chunkPending.current || dataPending.current);
-      if (
-        !chunkPending.current &&
-        !dataPending.current &&
-        root.textContent?.trim()
-      )
+      if (!chunkPending.current && !dataPending.current && root.textContent?.trim())
         initialSettled.current = true;
     };
     const observer = new MutationObserver(check);
@@ -132,8 +110,7 @@ export function RouteScene({
     const active = document.activeElement;
     if (
       active instanceof HTMLElement &&
-      (root.contains(active) ||
-        active.closest('[role="dialog"],[role="alertdialog"]'))
+      (root.contains(active) || active.closest('[role="dialog"],[role="alertdialog"]'))
     )
       return;
     const target = root.querySelector<HTMLElement>('h1') ?? root;
@@ -157,9 +134,7 @@ export function RouteScene({
         transition={{ duration, ease: PAGE_MOTION.ease }}
         aria-hidden={loading || waiting || undefined}
       >
-        <Suspense fallback={<PendingSignal pending={pending} />}>
-          {children}
-        </Suspense>
+        <Suspense fallback={<PendingSignal pending={pending} />}>{children}</Suspense>
       </motion.div>
       <AnimatePresence initial={false}>
         {loading && (

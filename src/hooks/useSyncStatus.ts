@@ -51,5 +51,12 @@ export function useSyncStatus(): SyncStatus {
       elapsedMs: lastSyncAt ? Date.now() - lastSyncAt : null,
       isReady: phase === 'ready',
     };
-  }, [familyLastSyncAt, profileLastSyncAt, familySyncError, profileSyncError, familyInProgress, profileInProgress]);
+  }, [
+    familyLastSyncAt,
+    profileLastSyncAt,
+    familySyncError,
+    profileSyncError,
+    familyInProgress,
+    profileInProgress,
+  ]);
 }

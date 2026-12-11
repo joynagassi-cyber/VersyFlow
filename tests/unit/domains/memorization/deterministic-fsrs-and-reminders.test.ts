@@ -9,10 +9,7 @@ import {
   sanitizeFsrsState,
 } from '@/domains/fsrs';
 import { ComparisonEngine } from '@/domains/memorization/comparison-engine';
-import {
-  MemorizationSessionEngine,
-  SessionEngine,
-} from '@/domains/memorization/session-engine';
+import { MemorizationSessionEngine, SessionEngine } from '@/domains/memorization/session-engine';
 import {
   LocalMemorizationService,
   mergeWordPerformance,
@@ -101,8 +98,16 @@ describe('Deterministic FSRS-5 Engine & Edge Cases', () => {
     const graduated = (await engine.review(base, Rating.EASY, T0)).state;
     const tNext = T0 + 8 * DAY_MS;
 
-    const relaxed = await engine.review({ ...graduated, requestedRetention: 0.8 }, Rating.GOOD, tNext);
-    const strict = await engine.review({ ...graduated, requestedRetention: 0.95 }, Rating.GOOD, tNext);
+    const relaxed = await engine.review(
+      { ...graduated, requestedRetention: 0.8 },
+      Rating.GOOD,
+      tNext,
+    );
+    const strict = await engine.review(
+      { ...graduated, requestedRetention: 0.95 },
+      Rating.GOOD,
+      tNext,
+    );
 
     expect(strict.scheduledDays).toBeLessThanOrEqual(relaxed.scheduledDays);
   });
@@ -152,11 +157,17 @@ describe('Realistic Non-Mechanical Pedagogy Across All Learning Modes', () => {
   });
 
   it('recommends realistic ratings per mode and builds interval previews', async () => {
-    const lowMask = evaluateLearningAttempt({ modality: 'cloze', accuracy: 1, maskRatio: 0.2 }, 'fr');
+    const lowMask = evaluateLearningAttempt(
+      { modality: 'cloze', accuracy: 1, maskRatio: 0.2 },
+      'fr',
+    );
     expect(lowMask.recommendedRating).toBe(Rating.GOOD);
     expect(lowMask.suggestDeeperMode).toBe(true);
 
-    const highMask = evaluateLearningAttempt({ modality: 'cloze', accuracy: 1, maskRatio: 0.67 }, 'fr');
+    const highMask = evaluateLearningAttempt(
+      { modality: 'cloze', accuracy: 1, maskRatio: 0.67 },
+      'fr',
+    );
     expect(highMask.recommendedRating).toBe(Rating.EASY);
 
     const writeWrongRef = evaluateLearningAttempt(
@@ -209,7 +220,10 @@ describe('Word Occurrences, Punctuation, & Session Re-Rating Determinism', () =>
   const comparison = new ComparisonEngine();
 
   it('handles repeated adjacent words ("Saint, saint, saint") with zero false transpositions', () => {
-    const alignment = comparison.alignWords(['saint', 'saint', 'saint'], ['saint', 'saint', 'saint']);
+    const alignment = comparison.alignWords(
+      ['saint', 'saint', 'saint'],
+      ['saint', 'saint', 'saint'],
+    );
     expect(alignment.transpositions).toEqual([]);
     expect(alignment.correct).toHaveLength(3);
   });
@@ -232,17 +246,13 @@ describe('Word Occurrences, Punctuation, & Session Re-Rating Determinism', () =>
 
   it('tracks distinct wordIndex positions for repeated and punctuated words in SessionEngine', () => {
     const recorded: Array<{ word: string; position: number }> = [];
-    const session = new SessionEngine(
-      'La Parole, et la Parole.',
-      undefined,
-      {
-        recordFailure: (word, position) => recorded.push({ word, position }),
-        getMostForgottenWords: () => [],
-        getFailureRate: () => 0,
-        clear: () => {},
-        getUniqueForgottenCount: () => recorded.length,
-      },
-    );
+    const session = new SessionEngine('La Parole, et la Parole.', undefined, {
+      recordFailure: (word, position) => recorded.push({ word, position }),
+      getMostForgottenWords: () => [],
+      getFailureRate: () => 0,
+      clear: () => {},
+      getUniqueForgottenCount: () => recorded.length,
+    });
     session.startPreview();
     session.revealNextSentence();
     expect(session.getState().wordsRevealed).toBe(5);
@@ -427,7 +437,9 @@ describe('Intelligent Local Push & Humane Spaced Follow-Ups', () => {
       enabled: true,
       preferredTime: '19:00',
       frequency: 2,
-      records: [makeRecord('r1', nowMorning.getTime() - DAY_MS, nowMorning.getTime() - 30 * 60_000)],
+      records: [
+        makeRecord('r1', nowMorning.getTime() - DAY_MS, nowMorning.getTime() - 30 * 60_000),
+      ],
       now: nowMorning,
       locale: 'fr',
     });
@@ -444,7 +456,9 @@ describe('Intelligent Local Push & Humane Spaced Follow-Ups', () => {
       enabled: true,
       preferredTime: '09:30',
       frequency: 2,
-      records: [makeRecord('r1', nowMorning.getTime() - 2 * DAY_MS, nowMorning.getTime() - 5 * DAY_MS)],
+      records: [
+        makeRecord('r1', nowMorning.getTime() - 2 * DAY_MS, nowMorning.getTime() - 5 * DAY_MS),
+      ],
       now: nowMorning,
       locale: 'fr',
     });
@@ -463,7 +477,9 @@ describe('Intelligent Local Push & Humane Spaced Follow-Ups', () => {
       enabled: true,
       preferredTime: '09:30',
       frequency: 1,
-      records: [makeRecord('r1', nowMorning.getTime() - 10 * DAY_MS, nowMorning.getTime() - 15 * DAY_MS)],
+      records: [
+        makeRecord('r1', nowMorning.getTime() - 10 * DAY_MS, nowMorning.getTime() - 15 * DAY_MS),
+      ],
       now: nowMorning,
       locale: 'fr',
     });

@@ -61,9 +61,7 @@ for (const [bookId, chapter] of KEEP) {
 const missing = [];
 const books = full.books.map((book) => {
   const chapters = wanted.get(book.id);
-  const kept = chapters
-    ? book.chapters.filter((c) => chapters.has(c.number))
-    : [];
+  const kept = chapters ? book.chapters.filter((c) => chapters.has(c.number)) : [];
   if (chapters) {
     for (const n of chapters) {
       if (!kept.some((c) => c.number === n)) missing.push(`${book.id} ${n}`);

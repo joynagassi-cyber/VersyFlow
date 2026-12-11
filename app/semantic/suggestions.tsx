@@ -10,7 +10,10 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Compass01Icon as Compass, ChevronRightIcon as ChevronRight } from '@/components/ui/solar-icons';
+import {
+  Compass01Icon as Compass,
+  ChevronRightIcon as ChevronRight,
+} from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { SemanticSuggestionsSkeleton } from '@/components/ui/ScreenSkeletons';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -109,7 +112,11 @@ export default function SemanticSuggestionsScreen() {
                           : t('tree.inBase', 'Présent dans la base')}
                       </span>
                     </span>
-                    <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
+                    <DuoIcon
+                      icon={ChevronRight}
+                      size={20}
+                      className="directional text-text-muted"
+                    />
                   </button>
                 </SectionCard>
               </li>

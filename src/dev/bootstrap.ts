@@ -9,12 +9,7 @@
  * In live mode it does nothing at all.
  */
 
-import {
-  DATA_MODE_STORAGE_KEY,
-  describeDataMode,
-  getDataMode,
-  isMockMode,
-} from './mode';
+import { DATA_MODE_STORAGE_KEY, describeDataMode, getDataMode, isMockMode } from './mode';
 import { ensureMockSeed } from './mock/seed';
 import { mockDb } from './mock/db';
 import { getMockIdentity } from './mock/identity';

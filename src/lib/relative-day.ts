@@ -28,14 +28,9 @@ export function relativeDayLabel(
   now: number = Date.now(),
 ): string {
   const locale = normalizeLocaleCode(language);
-  const diffDays = Math.round(
-    (startOfLocalDay(target) - startOfLocalDay(now)) / DAY_MS,
-  );
+  const diffDays = Math.round((startOfLocalDay(target) - startOfLocalDay(now)) / DAY_MS);
   try {
-    return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(
-      diffDays,
-      'day',
-    );
+    return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(diffDays, 'day');
   } catch {
     // Environnement sans données Intl pour cette langue : repli neutre, jamais
     // une phrase à moitié traduite.

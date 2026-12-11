@@ -49,7 +49,10 @@ export interface LocalIdentity {
 }
 
 export class AuthError extends Error {
-  constructor(message: string, public code?: string) {
+  constructor(
+    message: string,
+    public code?: string,
+  ) {
     super(message);
     this.name = 'AuthError';
   }
@@ -88,10 +91,7 @@ export interface IAuthService {
   }>;
 
   /** Save a local identity (email + display name) without any network call. */
-  identifyLocal(
-    email: string,
-    displayName: string,
-  ): Promise<{ error: AuthError | null }>;
+  identifyLocal(email: string, displayName: string): Promise<{ error: AuthError | null }>;
 
   getLocalIdentity(): LocalIdentity | null;
 

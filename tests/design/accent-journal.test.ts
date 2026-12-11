@@ -26,7 +26,15 @@ const journal = JSON.parse(
   minimum: number | null;
   belowThreshold: number;
   adjustments: { preset: string; pair: string; from: number; to: number; decision: string }[];
-  entries: { preset: string; mode: 'light' | 'dark'; pair: string; fg: string; bg: string; ratio: number; verdict: string }[];
+  entries: {
+    preset: string;
+    mode: 'light' | 'dark';
+    pair: string;
+    fg: string;
+    bg: string;
+    ratio: number;
+    verdict: string;
+  }[];
 };
 
 const css = readFileSync(resolve(root, 'src/styles/tweakcn-presets.css'), 'utf8');

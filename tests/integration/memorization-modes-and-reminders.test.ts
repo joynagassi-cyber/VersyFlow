@@ -8,10 +8,7 @@ import { ReviewQueueService } from '@/services/review-queue-service';
 import { StatsCalculator } from '@/services/stats-calculator';
 import { evaluateAdaptiveAccompaniment } from '@/domains/notifications/adaptive-reminder-engine';
 import { mockDb } from '@/dev/mock/db';
-import {
-  MockMemorizationRepository,
-  MockReviewLogRepository,
-} from '@/dev/mock/repositories';
+import { MockMemorizationRepository, MockReviewLogRepository } from '@/dev/mock/repositories';
 import {
   canonicalizeRecordEndVerse,
   isLegacyPerVersePassageSegment,
@@ -35,12 +32,7 @@ function makeBibleRepo(): ILocalBibleRepository {
     getBooks: async () => [],
     getChapters: async () => [],
     getVerses: async () => [],
-    getVerse: async (
-      translationId: string,
-      bookId: string,
-      chapter: number,
-      verse: number,
-    ) => {
+    getVerse: async (translationId: string, bookId: string, chapter: number, verse: number) => {
       const text = verses[verse];
       if (!text) return null;
       return { translationId, bookId, chapter, verse, text };
@@ -155,11 +147,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     );
 
     // Mode D: ReviewSession (`updateRecordAfterReview`)
-    const reviewStep = await fsrs.review(
-      ratedInPassage!.fsrsState,
-      Rating.GOOD,
-      T0 + 10 * DAY_MS,
-    );
+    const reviewStep = await fsrs.review(ratedInPassage!.fsrsState, Rating.GOOD, T0 + 10 * DAY_MS);
     await service.updateRecordAfterReview(
       afterFlashcard.record.id,
       Rating.GOOD,
@@ -633,7 +621,8 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 28,
       translationId: 'lsg',
       bibleVerseReference: 'Romains 8:28',
-      bibleVerseText: 'Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu.',
+      bibleVerseText:
+        'Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu.',
       status: 'in-progress',
       fsrsState: {
         stability: 16,
@@ -901,8 +890,12 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       () => true,
     );
     expect(restoredRes).toEqual({ added: 3, skipped: 0, failed: false });
-    expect((await service.getMemorizedRecord('joh', 3, 18, 'lsg', PROFILE_ID))?.endVerse).toBeUndefined();
-    expect((await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID))?.favorite).toBe(true);
+    expect(
+      (await service.getMemorizedRecord('joh', 3, 18, 'lsg', PROFILE_ID))?.endVerse,
+    ).toBeUndefined();
+    expect((await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID))?.favorite).toBe(
+      true,
+    );
   });
 
   it('10. Preserves genuine multi-verse passages with a bare numeric bibleVerseReference ("16") across canonicalization, migration, and backup import', async () => {
@@ -1034,7 +1027,8 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const T0 = Date.UTC(2026, 10, 29, 10, 0, 0);
     const v16 = 'Car Dieu a tant aimé le monde qu’il a donné son Fils unique.';
     const v17 = 'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.';
-    const v18 = 'Celui qui croit en lui n’est point jugé; mais celui qui ne croit pas est déjà jugé.';
+    const v18 =
+      'Celui qui croit en lui n’est point jugé; mais celui qui ne croit pas est déjà jugé.';
 
     const makeBaseFsrs = (stability: number, repetitions: number) => ({
       stability,
@@ -1114,8 +1108,18 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     };
 
     // Part A: Pure nested passages 16–18 + 17–18 survive repository migration untouched
-    expect(isLegacyPerVersePassageSegment(nestedPassage16to18, [nestedPassage16to18, nestedPassage17to18])).toBe(false);
-    expect(isLegacyPerVersePassageSegment(nestedPassage17to18, [nestedPassage16to18, nestedPassage17to18])).toBe(false);
+    expect(
+      isLegacyPerVersePassageSegment(nestedPassage16to18, [
+        nestedPassage16to18,
+        nestedPassage17to18,
+      ]),
+    ).toBe(false);
+    expect(
+      isLegacyPerVersePassageSegment(nestedPassage17to18, [
+        nestedPassage16to18,
+        nestedPassage17to18,
+      ]),
+    ).toBe(false);
 
     mockDb.put('memorization_records', nestedPassage16to18);
     mockDb.put('memorization_records', nestedPassage17to18);
@@ -1369,9 +1373,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     // Account A only sees `log_account_A` across every read API (even before Account B migrates!)
     const logsForAViaService = await serviceA.getReviewLogsForRecord(sharedLegacyKey);
     expect(logsForAViaService.map((l) => l.id)).toEqual(['log_account_A']);
-    expect((await logRepo.listByRecord(canonicalIdA)).map((l) => l.id)).toEqual([
-      'log_account_A',
-    ]);
+    expect((await logRepo.listByRecord(canonicalIdA)).map((l) => l.id)).toEqual(['log_account_A']);
     expect((await logRepo.listByRecord(sharedLegacyKey, USER_A)).map((l) => l.id)).toEqual([
       'log_account_A',
     ]);
@@ -1385,9 +1387,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
 
     const logsForBViaService = await serviceB.getReviewLogsForRecord(sharedLegacyKey);
     expect(logsForBViaService.map((l) => l.id)).toEqual(['log_account_B']);
-    expect((await logRepo.listByRecord(canonicalIdB)).map((l) => l.id)).toEqual([
-      'log_account_B',
-    ]);
+    expect((await logRepo.listByRecord(canonicalIdB)).map((l) => l.id)).toEqual(['log_account_B']);
     expect((await logRepo.listByRecord(sharedLegacyKey, USER_B)).map((l) => l.id)).toEqual([
       'log_account_B',
     ]);
@@ -1585,7 +1585,13 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       }),
     ).rejects.toThrow('simulated-journal-failure');
 
-    const afterRollback = await resilientService.getMemorizedRecord('psa', 23, 24, 'lsg', PROFILE_ID);
+    const afterRollback = await resilientService.getMemorizedRecord(
+      'psa',
+      23,
+      24,
+      'lsg',
+      PROFILE_ID,
+    );
     expect(afterRollback?.reviewCount).toBe(1);
     expect(afterRollback?.fsrsState.stability).toBe(stabilityAfterFirst);
 
@@ -1744,8 +1750,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
         endVerse: 18,
         translationId: 'lsg',
         bibleVerseReference: '16',
-        bibleVerseText:
-          "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+        bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
         verseTexts: [
           "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
           'Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde.',
@@ -1800,11 +1805,8 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
-      verseTexts: [
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
-      ],
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      verseTexts: ["Car Dieu a tant aimé le monde qu'il a donné son Fils unique."],
       status: 'in-progress',
       fsrsState: { ...baseFsrs, stability: 3.1, repetitions: 1 },
       favorite: false,
@@ -1835,21 +1837,8 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
 
     // Single-verse lookup (`endVerse === undefined`) strictly returns the single-verse sibling,
     // while passage lookup (`endVerse === 18`) strictly returns the 16-18 passage:
-    const lookupSingle = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
-    const lookupPassage = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-      18,
-    );
+    const lookupSingle = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
+    const lookupPassage = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID, 18);
     expect(lookupSingle?.endVerse).toBeUndefined();
     expect(lookupSingle?.reviewCount).toBe(1);
     expect(lookupPassage?.endVerse).toBe(18);
@@ -1944,21 +1933,8 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     );
     expect(importRes).toEqual({ added: 2, skipped: 0, failed: false });
 
-    const importedPassage = await service.getMemorizedRecord(
-      'rom',
-      8,
-      31,
-      'lsg',
-      PROFILE_ID,
-      33,
-    );
-    const importedSingle = await service.getMemorizedRecord(
-      'rom',
-      8,
-      31,
-      'lsg',
-      PROFILE_ID,
-    );
+    const importedPassage = await service.getMemorizedRecord('rom', 8, 31, 'lsg', PROFILE_ID, 33);
+    const importedSingle = await service.getMemorizedRecord('rom', 8, 31, 'lsg', PROFILE_ID);
     expect(importedPassage?.endVerse).toBe(33);
     expect(importedPassage?.bibleVerseReference).toBe('Romains 8:31-33');
     expect(importedPassage?.bibleVerseText).toBe(romPassageText);
@@ -2044,10 +2020,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     });
 
     releaseAttemptALog();
-    const [resA, resB] = await Promise.allSettled([
-      attemptAPromise,
-      attemptBPromise,
-    ]);
+    const [resA, resB] = await Promise.allSettled([attemptAPromise, attemptBPromise]);
 
     expect(resA.status).toBe('rejected');
     expect(resB.status).toBe('fulfilled');
@@ -2111,10 +2084,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     );
     expect(persistedAfterCD?.reviewCount).toBe(2);
     expect(
-      await concurrentService.getReviewLogsForRecord(
-        persistedAfterCD!.id,
-        PROFILE_ID,
-      ),
+      await concurrentService.getReviewLogsForRecord(persistedAfterCD!.id, PROFILE_ID),
     ).toHaveLength(2);
 
     // (C) Defense-in-depth CAS guard: if an out-of-band repository write advances the record
@@ -2126,10 +2096,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       async () => USER_ID,
       () => memRepo,
       async () => {
-        const liveCurrent = await memRepo.getById(
-          USER_ID,
-          persistedAfterCD!.id,
-        );
+        const liveCurrent = await memRepo.getById(USER_ID, persistedAfterCD!.id);
         await realUpsert(USER_ID, {
           ...liveCurrent!,
           reviewCount: 99,
@@ -2188,21 +2155,11 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       }
       return rawRemove(uid, id);
     };
-    memRepo.compareAndRollback = async (
-      uid,
-      persistedId,
-      expectedWritten,
-      previousRecord,
-    ) => {
+    memRepo.compareAndRollback = async (uid, persistedId, expectedWritten, previousRecord) => {
       if (failRollbackUpsertOrRemove) {
         throw new Error('simulated-rollback-cas-failure');
       }
-      return rawCompareAndRollback(
-        uid,
-        persistedId,
-        expectedWritten,
-        previousRecord,
-      );
+      return rawCompareAndRollback(uid, persistedId, expectedWritten, previousRecord);
     };
 
     const makeServiceInstance = (shouldFailLog: boolean) =>
@@ -2240,10 +2197,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(firstResult.record.reviewCount).toBe(1);
     const upsertsAfterFirst = upsertCalls;
     expect(
-      await serviceInstance1.getReviewLogsForRecord(
-        firstResult.record.id,
-        PROFILE_ID,
-      ),
+      await serviceInstance1.getReviewLogsForRecord(firstResult.record.id, PROFILE_ID),
     ).toHaveLength(1);
 
     // Recreate a brand-new service instance (empty in-memory state!) and replay `durable-attempt-complete-1`:
@@ -2262,15 +2216,10 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       attemptId: 'durable-attempt-complete-1',
     });
     expect(replayedAcrossInstance.record.reviewCount).toBe(1);
-    expect(replayedAcrossInstance.scheduledDays).toBe(
-      firstResult.scheduledDays,
-    );
+    expect(replayedAcrossInstance.scheduledDays).toBe(firstResult.scheduledDays);
     expect(upsertCalls).toBe(upsertsAfterFirst);
     expect(
-      await serviceInstance2.getReviewLogsForRecord(
-        firstResult.record.id,
-        PROFILE_ID,
-      ),
+      await serviceInstance2.getReviewLogsForRecord(firstResult.record.id, PROFILE_ID),
     ).toHaveLength(1);
 
     // Same cross-instance replay guarantee for `updateRecordAfterReview`:
@@ -2324,10 +2273,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(afterReviewReplay?.reviewCount).toBe(2);
     expect(upsertCalls).toBe(upsertsAfterReviewUpdate);
     expect(
-      await serviceInstance3.getReviewLogsForRecord(
-        firstResult.record.id,
-        PROFILE_ID,
-      ),
+      await serviceInstance3.getReviewLogsForRecord(firstResult.record.id, PROFILE_ID),
     ).toHaveLength(2);
 
     // 2. Reprise après échec partiel + recréation du service :
@@ -2372,10 +2318,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     );
     expect(partialRecord?.reviewCount).toBe(1);
     expect(
-      await serviceInstance3.getReviewLogsForRecord(
-        partialRecord!.id,
-        PROFILE_ID,
-      ),
+      await serviceInstance3.getReviewLogsForRecord(partialRecord!.id, PROFILE_ID),
     ).toHaveLength(0);
 
     const upsertsBeforeResume = upsertCalls;
@@ -2397,10 +2340,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(resumed.record.reviewCount).toBe(1);
     expect(upsertCalls).toBe(upsertsBeforeResume);
     expect(
-      await freshResumingInstance.getReviewLogsForRecord(
-        partialRecord!.id,
-        PROFILE_ID,
-      ),
+      await freshResumingInstance.getReviewLogsForRecord(partialRecord!.id, PROFILE_ID),
     ).toHaveLength(1);
 
     // And a subsequent replay across yet another fresh service instance does neither upsert nor second log write:
@@ -2421,10 +2361,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     expect(postResumeReplay.record.reviewCount).toBe(1);
     expect(upsertCalls).toBe(upsertsBeforeResume);
     expect(
-      await postResumeInstance.getReviewLogsForRecord(
-        partialRecord!.id,
-        PROFILE_ID,
-      ),
+      await postResumeInstance.getReviewLogsForRecord(partialRecord!.id, PROFILE_ID),
     ).toHaveLength(1);
   });
 
@@ -2488,18 +2425,10 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     ).rejects.toThrow('create-log-failed-after-intervening-write');
 
     // Rollback MUST NOT have deleted the newly created record or stripped the intervening write!
-    const afterCreateRollback = await service.getMemorizedRecord(
-      'rom',
-      8,
-      28,
-      'lsg',
-      PROFILE_ID,
-    );
+    const afterCreateRollback = await service.getMemorizedRecord('rom', 8, 28, 'lsg', PROFILE_ID);
     expect(afterCreateRollback).not.toBeNull();
     expect(afterCreateRollback?.favorite).toBe(true);
-    expect(afterCreateRollback?.tags).toEqual([
-      'preserved-after-intervening-write',
-    ]);
+    expect(afterCreateRollback?.tags).toEqual(['preserved-after-intervening-write']);
     expect(afterCreateRollback?.reviewCount).toBe(1);
 
     // 2. Existing record where an intervening attempt/write preserves the failed
@@ -2569,10 +2498,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       translationId: 'lsg',
     });
     customInterveningHook = async () => {
-      const current = await customRepoWithoutRevision.getById(
-        USER_ID,
-        customTargetId,
-      );
+      const current = await customRepoWithoutRevision.getById(USER_ID, customTargetId);
       expect(current).not.toBeNull();
       await customRepoWithoutRevision.upsert(USER_ID, {
         ...current!,
@@ -2605,33 +2531,24 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     ).rejects.toThrow('custom-log-failed-after-later-attempt');
 
     expect(removeCalled).toBe(false);
-    const survivingCustom = await customRepoWithoutRevision.getById(
-      USER_ID,
-      customTargetId,
-    );
+    const survivingCustom = await customRepoWithoutRevision.getById(USER_ID, customTargetId);
     expect(survivingCustom).not.toBeNull();
     expect(survivingCustom?.reviewCount).toBe(2);
-    expect(
-      survivingCustom?.appliedAttempts?.map((a) => a.attemptId),
-    ).toEqual(['att-initial-a', 'att-subsequent-b']);
+    expect(survivingCustom?.appliedAttempts?.map((a) => a.attemptId)).toEqual([
+      'att-initial-a',
+      'att-subsequent-b',
+    ]);
 
     // Also verify `updateRecordAfterReview` on an existing record does NOT overwrite
     // a subsequent write that preserved `commitToken`:
     customInterveningHook = async () => {
-      const current = await customRepoWithoutRevision.getById(
-        USER_ID,
-        customTargetId,
-      );
+      const current = await customRepoWithoutRevision.getById(USER_ID, customTargetId);
       await customRepoWithoutRevision.upsert(USER_ID, {
         ...current!,
         reviewCount: 4,
       });
     };
-    const nextFsrs = await fsrs.review(
-      survivingCustom!.fsrsState,
-      Rating.GOOD,
-      T0 + 2 * DAY_MS,
-    );
+    const nextFsrs = await fsrs.review(survivingCustom!.fsrsState, Rating.GOOD, T0 + 2 * DAY_MS);
     await expect(
       customSvc.updateRecordAfterReview(
         customTargetId,
@@ -2649,10 +2566,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       ),
     ).rejects.toThrow('custom-log-failed-after-later-attempt');
 
-    const afterReviewRollback = await customRepoWithoutRevision.getById(
-      USER_ID,
-      customTargetId,
-    );
+    const afterReviewRollback = await customRepoWithoutRevision.getById(USER_ID, customTargetId);
     expect(afterReviewRollback?.reviewCount).toBe(4);
   });
 
@@ -2666,8 +2580,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
       rating: Rating.GOOD,
       modality: 'discover',
       profileId: PROFILE_ID,
@@ -2675,22 +2588,11 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       attemptId: 'att-pre-session',
     });
     expect(first.record.reviewCount).toBe(1);
-    expect(
-      first.record.appliedAttempts?.map((a) => a.attemptId),
-    ).toEqual(['att-pre-session']);
+    expect(first.record.appliedAttempts?.map((a) => a.attemptId)).toEqual(['att-pre-session']);
 
     // Step 2: Run a MemorizationSessionEngine session hydrated with `initialRecords`
-    const sessionEngine = new MemorizationSessionEngine(
-      makeBibleRepo(),
-      fsrs,
-    );
-    const hydrated = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const sessionEngine = new MemorizationSessionEngine(makeBibleRepo(), fsrs);
+    const hydrated = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(hydrated).not.toBeNull();
     await sessionEngine.startPassage(
       {
@@ -2704,15 +2606,10 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       { initialRecords: [hydrated!] },
     );
 
-    const sessionRated = await sessionEngine.rateCurrentVerse(
-      Rating.GOOD,
-      T0 + DAY_MS,
-    );
+    const sessionRated = await sessionEngine.rateCurrentVerse(Rating.GOOD, T0 + DAY_MS);
     expect(sessionRated).not.toBeNull();
     expect(sessionRated!.reviewCount).toBe(2);
-    expect(
-      sessionRated!.appliedAttempts?.map((a) => a.attemptId),
-    ).toEqual(['att-pre-session']);
+    expect(sessionRated!.appliedAttempts?.map((a) => a.attemptId)).toEqual(['att-pre-session']);
 
     // Save through BOTH `service.saveMemorizedRecord` (even with `appliedAttempts` stripped)
     // AND direct `memRepo.upsert` without `appliedAttempts` (matching session screen / workspace paths):
@@ -2731,22 +2628,11 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       reviewCount: 3,
     });
 
-    const afterSession = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const afterSession = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(afterSession?.reviewCount).toBe(3);
-    expect(
-      afterSession?.appliedAttempts?.map((a) => a.attemptId),
-    ).toEqual(['att-pre-session']);
+    expect(afterSession?.appliedAttempts?.map((a) => a.attemptId)).toEqual(['att-pre-session']);
 
-    const logsBeforeReplay = await logRepo.listByRecord(
-      afterSession!.id,
-      USER_ID,
-    );
+    const logsBeforeReplay = await logRepo.listByRecord(afterSession!.id, USER_ID);
     expect(logsBeforeReplay).toHaveLength(1);
 
     // Step 3: Replay `'att-pre-session'` on BOTH the active service AND a brand-new
@@ -2757,8 +2643,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
       rating: Rating.GOOD,
       modality: 'discover',
       profileId: PROFILE_ID,
@@ -2782,8 +2667,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
       rating: Rating.GOOD,
       modality: 'discover',
       profileId: PROFILE_ID,
@@ -2800,9 +2684,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       PROFILE_ID,
     );
     expect(afterReplays?.reviewCount).toBe(3);
-    expect(await logRepo.listByRecord(afterReplays!.id, USER_ID)).toHaveLength(
-      1,
-    );
+    expect(await logRepo.listByRecord(afterReplays!.id, USER_ID)).toHaveLength(1);
   });
 
   it('executes CAS and rollback atomically in compareAndRollback so an intervening write to reviewCount=42 is never deleted or reverted', async () => {
@@ -2827,12 +2709,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     };
 
     let injectPostCheckWrite = true;
-    memRepo.compareAndRollback = async (
-      uid,
-      persistedId,
-      expectedWritten,
-      previousRecord,
-    ) => {
+    memRepo.compareAndRollback = async (uid, persistedId, expectedWritten, previousRecord) => {
       if (injectPostCheckWrite) {
         injectPostCheckWrite = false;
         // Simulate an external read seeing `expectedWritten` (`reviewCount === 1`),
@@ -2847,12 +2724,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
           tags: ['concurrent-42'],
         });
       }
-      return origCompareAndRollback(
-        uid,
-        persistedId,
-        expectedWritten,
-        previousRecord,
-      );
+      return origCompareAndRollback(uid, persistedId, expectedWritten, previousRecord);
     };
 
     const failingCreateSvc = new LocalMemorizationService(
@@ -2891,12 +2763,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     // 2. Existing-record update path (`previousRecord !== null`): an intervening write
     //    bumping `reviewCount` to 84 before `compareAndRollback` MUST NOT be reverted to 42.
     injectPostCheckWrite = true;
-    memRepo.compareAndRollback = async (
-      uid,
-      persistedId,
-      expectedWritten,
-      previousRecord,
-    ) => {
+    memRepo.compareAndRollback = async (uid, persistedId, expectedWritten, previousRecord) => {
       if (injectPostCheckWrite) {
         injectPostCheckWrite = false;
         const observed = await memRepo.getById(uid, persistedId);
@@ -2906,12 +2773,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
           reviewCount: 84,
         });
       }
-      return origCompareAndRollback(
-        uid,
-        persistedId,
-        expectedWritten,
-        previousRecord,
-      );
+      return origCompareAndRollback(uid, persistedId, expectedWritten, previousRecord);
     };
 
     await expect(
@@ -2970,8 +2832,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
       rating: Rating.GOOD,
       modality: 'discover',
       durationMs: 30_000,
@@ -2983,13 +2844,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
 
     // 2. Hydrate MemorizationSessionEngine from initial (reviewCount = 1) and compute
     //    a deferred rating BEFORE the concurrent write lands (`deferred.reviewCount === 2`).
-    const hydrated = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const hydrated = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(hydrated?.reviewCount).toBe(1);
 
     const engine = new MemorizationSessionEngine(makeBibleRepo(), fsrs);
@@ -3015,27 +2870,18 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
       rating: Rating.GOOD,
       modality: 'flashcard',
       durationMs: 60_000,
-      wordObservations: [
-        { wordIndex: 0, word: 'Car', recalled: true, recallTimeMs: 350 },
-      ],
+      wordObservations: [{ wordIndex: 0, word: 'Car', recalled: true, recallTimeMs: 350 }],
       profileId: PROFILE_ID,
       now: T0 + DAY_MS,
       attemptId: 'att-concurrent-2',
     });
     expect(concurrent.record.reviewCount).toBe(2);
     await service.toggleFavorite(concurrent.record.id, true);
-    const beforeDeferredSave = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const beforeDeferredSave = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     await memRepo.upsert(USER_ID, {
       ...beforeDeferredSave!,
       favorite: true,
@@ -3044,35 +2890,24 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
 
     // 4. Now persist the deferred rating (`saveMemorizedRecord`), even as a spread payload:
     //    must detect the concurrent progression and advance to reviewCount = 3 instead of collapsing to 2!
-    const {
-      id: _omitId,
-      learnerProfileId: _omitLp,
-      ...deferredPayload
-    } = deferred!;
+    const { id: _omitId, learnerProfileId: _omitLp, ...deferredPayload } = deferred!;
     void _omitId;
     void _omitLp;
     await service.saveMemorizedRecord(deferredPayload, PROFILE_ID);
 
-    const finalRecord = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const finalRecord = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(finalRecord).not.toBeNull();
     expect(finalRecord!.reviewCount).toBe(3);
     expect(finalRecord!.fsrsState.repetitions).toBe(3);
-    expect(finalRecord!.fsrsState.stability).toBeGreaterThan(
-      concurrent.record.fsrsState.stability,
-    );
+    expect(finalRecord!.fsrsState.stability).toBeGreaterThan(concurrent.record.fsrsState.stability);
     expect(finalRecord!.favorite).toBe(true);
     expect(finalRecord!.tags).toEqual(['soir', 'concurrent']);
     expect(finalRecord!.totalReviewMinutes).toBeCloseTo(1.5, 2);
     expect(finalRecord!.wordPerformance).toHaveLength(1);
-    expect(
-      finalRecord!.appliedAttempts?.map((a) => a.attemptId),
-    ).toEqual(['att-initial-1', 'att-concurrent-2']);
+    expect(finalRecord!.appliedAttempts?.map((a) => a.attemptId)).toEqual([
+      'att-initial-1',
+      'att-concurrent-2',
+    ]);
 
     // 5. Replaying `att-concurrent-2` remains strictly idempotent (`reviewCount` stays 3).
     const replay = await service.recordLearningAttempt({
@@ -3081,8 +2916,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       verseNumber: 16,
       translationId: 'lsg',
       bibleVerseReference: 'Jean 3:16',
-      bibleVerseText:
-        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
+      bibleVerseText: "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.",
       rating: Rating.GOOD,
       modality: 'flashcard',
       profileId: PROFILE_ID,

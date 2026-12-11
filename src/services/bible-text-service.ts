@@ -45,7 +45,7 @@ import {
 } from '@/infrastructure/bible/bible-dataset-cache';
 
 // Static catalogue of the translations shipped with the app.
-// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
 import datasetCatalogJson from '../../data/bible/dataset-catalog.json';
 import shippedDatasetsRaw from '../../public/data/bible/shipped-datasets.json?raw';
 const shippedDatasets = JSON.parse(shippedDatasetsRaw) as { split: string[]; monolithic: string[] };
@@ -98,9 +98,7 @@ const SHIPPED_DATASET_IDS: ReadonlySet<string> = new Set([
  * Les fichiers sont des assets locaux : le mode démo les lit comme n'importe
  * quel autre asset, il n'y a pas de requête tierce à éviter.
  */
-export function findRemoteDatasetEntry(
-  translationId: string,
-): BibleDatasetCatalogEntry | null {
+export function findRemoteDatasetEntry(translationId: string): BibleDatasetCatalogEntry | null {
   return BIBLE_DATASET_CATALOG.find((e) => e.id === translationId) ?? null;
 }
 
@@ -263,9 +261,7 @@ export function hasBundledDataset(translationId: string): boolean {
 }
 
 /** Corpus complet (tableau de livres) ; null quand indisponible. */
-export async function loadTranslationBooks(
-  translationId: string = 'lsg',
-): Promise<LoadResult> {
+export async function loadTranslationBooks(translationId: string = 'lsg'): Promise<LoadResult> {
   const data = await loadTranslationData(translationId);
   return data ? data.books : null;
 }
@@ -367,9 +363,7 @@ export interface TranslationStats {
  * parsait 6,9 Mo de JSON (et cachait le résultat 24 h dans localStorage pour
  * éviter de le refaire).
  */
-export async function getTranslationStats(
-  translationId: string,
-): Promise<TranslationStats | null> {
+export async function getTranslationStats(translationId: string): Promise<TranslationStats | null> {
   if (findRemoteDatasetEntry(translationId) === null) return null;
 
   const index = await loadBibleIndex(translationId);

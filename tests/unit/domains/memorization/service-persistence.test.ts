@@ -6,8 +6,9 @@
 import { MemorizationService } from '@/domains/memorization/service';
 import { LocalStorageAdapter } from '@/infrastructure/storage/local-storage';
 import { Sm2FallbackEngine } from '@/domains/fsrs';
-import { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
-import { FsrsState, Rating as FsrsRating } from '@/domains/fsrs';
+import type { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
+import type { FsrsState } from '@/domains/fsrs';
+import { Rating as FsrsRating } from '@/domains/fsrs';
 
 describe('MemorizationPersistence', () => {
   let service: MemorizationService;
@@ -36,7 +37,16 @@ describe('MemorizationPersistence', () => {
       bibleVerseReference: 'Jean 3:16',
       bibleVerseText: 'Car Dieu a tellement aimé le monde...',
       status: 'in-progress',
-      fsrsState: { stability: 2.5, repetitions: 1, recallProbability: 0.75, difficulty: 5, lastInterval: 0, nextInterval: 1, elapsedDays: 0, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 2.5,
+        repetitions: 1,
+        recallProbability: 0.75,
+        difficulty: 5,
+        lastInterval: 0,
+        nextInterval: 1,
+        elapsedDays: 0,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: Date.now() + 86400000,
       createdAt: Date.now(),
       lastReviewedAt: null,
@@ -68,8 +78,60 @@ describe('MemorizationPersistence', () => {
   it('should retrieve all memorized records', async () => {
     // Arrange - Créer plusieurs records
     const records: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>[] = [
-      { bookId: 'gen', chapterNumber: 1, verseNumber: 1, translationId: 'lsg', bibleVerseReference: 'Genèse 1:1', bibleVerseText: 'Au commencement...', status: 'in-progress', fsrsState: { stability: 2, repetitions: 0, recallProbability: 0.6, difficulty: 5, lastInterval: 0, nextInterval: 1, elapsedDays: 0, requestedRetention: 0.9 }, nextReviewAt: Date.now() + 1000, createdAt: Date.now(), lastReviewedAt: null, reviewCount: 0, totalReviewMinutes: 0, wordPerformance: [], favorite: false, tags: [] },
-      { bookId: 'exo', chapterNumber: 2, verseNumber: 1, translationId: 'lsg', bibleVerseReference: 'Exode 2:1', bibleVerseText: 'Et il arriva...', status: 'new', fsrsState: { stability: 1.5, repetitions: 0, recallProbability: 0.5, difficulty: 5, lastInterval: 0, nextInterval: 1, elapsedDays: 0, requestedRetention: 0.9 }, nextReviewAt: Date.now() + 2000, createdAt: Date.now(), lastReviewedAt: null, reviewCount: 0, totalReviewMinutes: 0, wordPerformance: [], favorite: false, tags: [] },
+      {
+        bookId: 'gen',
+        chapterNumber: 1,
+        verseNumber: 1,
+        translationId: 'lsg',
+        bibleVerseReference: 'Genèse 1:1',
+        bibleVerseText: 'Au commencement...',
+        status: 'in-progress',
+        fsrsState: {
+          stability: 2,
+          repetitions: 0,
+          recallProbability: 0.6,
+          difficulty: 5,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          requestedRetention: 0.9,
+        },
+        nextReviewAt: Date.now() + 1000,
+        createdAt: Date.now(),
+        lastReviewedAt: null,
+        reviewCount: 0,
+        totalReviewMinutes: 0,
+        wordPerformance: [],
+        favorite: false,
+        tags: [],
+      },
+      {
+        bookId: 'exo',
+        chapterNumber: 2,
+        verseNumber: 1,
+        translationId: 'lsg',
+        bibleVerseReference: 'Exode 2:1',
+        bibleVerseText: 'Et il arriva...',
+        status: 'new',
+        fsrsState: {
+          stability: 1.5,
+          repetitions: 0,
+          recallProbability: 0.5,
+          difficulty: 5,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          requestedRetention: 0.9,
+        },
+        nextReviewAt: Date.now() + 2000,
+        createdAt: Date.now(),
+        lastReviewedAt: null,
+        reviewCount: 0,
+        totalReviewMinutes: 0,
+        wordPerformance: [],
+        favorite: false,
+        tags: [],
+      },
     ];
 
     for (const rec of records) {
@@ -179,7 +241,16 @@ describe('MemorizationPersistence', () => {
       bibleVerseReference: 'Jean 3:16',
       bibleVerseText: 'Car Dieu a tellement aimé le monde...',
       status: 'in-progress',
-      fsrsState: { stability: 2.5, repetitions: 1, recallProbability: 0.75, difficulty: 5, lastInterval: 1, nextInterval: 3, elapsedDays: 1, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 2.5,
+        repetitions: 1,
+        recallProbability: 0.75,
+        difficulty: 5,
+        lastInterval: 1,
+        nextInterval: 3,
+        elapsedDays: 1,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: now,
       createdAt: now - 86400000,
       lastReviewedAt: null,
@@ -211,9 +282,9 @@ describe('MemorizationPersistence', () => {
       now + 86400000 * 7,
       [],
       2.5, // stabilityBefore
-      5,   // difficultyBefore
-      3,   // predictedInterval
-      1,   // actualInterval
+      5, // difficultyBefore
+      3, // predictedInterval
+      1, // actualInterval
     );
 
     // Assert
@@ -267,7 +338,7 @@ describe('MemorizationPersistence', () => {
 
     // Assert
     expect(allLogs.length).toBe(2);
-    const logIds = allLogs.map(l => l.memorizationRecordId).sort();
+    const logIds = allLogs.map((l) => l.memorizationRecordId).sort();
     expect(logIds).toEqual([recordId1, recordId2].sort());
   });
 });

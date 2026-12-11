@@ -23,10 +23,12 @@ function makeMockStorage(overrides: Partial<IStorage> = {}): IStorage {
       store.clear();
     }),
     ...overrides,
-  } as unknown as IStorage;
+  };
 }
 
-function makeMockUploadPort(overrides: Partial<ITelemetryUploadPort> = {}): ITelemetryUploadPort & { upload: ReturnType<typeof vi.fn> } {
+function makeMockUploadPort(
+  overrides: Partial<ITelemetryUploadPort> = {},
+): ITelemetryUploadPort & { upload: ReturnType<typeof vi.fn> } {
   const upload = vi.fn(async () => {});
   return {
     upload,
@@ -94,7 +96,8 @@ describe('TelemetryService', () => {
       await service.flush();
 
       expect(uploadPort.upload).toHaveBeenCalledTimes(1);
-      const uploaded = (uploadPort.upload as unknown as { mock: { calls: unknown[][] } }).mock.calls[0][0];
+      const uploaded = (uploadPort.upload as unknown as { mock: { calls: unknown[][] } }).mock
+        .calls[0][0];
       expect(uploaded).toHaveLength(2);
     });
 
@@ -124,7 +127,7 @@ describe('TelemetryService', () => {
     });
 
     it('filters out events older than RETENTION_DAYS (730)', async () => {
-      const oldTime = Date.now() - (800 * 86400000); // 800 days ago
+      const oldTime = Date.now() - 800 * 86400000; // 800 days ago
       const oldEvent = {
         id: 'old',
         event: { eventType: 'old.event', timestamp: oldTime, sessionId: 's1', payload: {} } as any,

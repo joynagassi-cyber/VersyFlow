@@ -48,7 +48,9 @@ export default function SemanticTagsScreen() {
       <div className="flex flex-col gap-4">
         {loading ? (
           <SemanticTagsSkeleton label={t('common.loading', 'Chargement…')} />
-        ) : error ? <LocalReadError onRetry={refresh} /> : entries.length === 0 ? (
+        ) : error ? (
+          <LocalReadError onRetry={refresh} />
+        ) : entries.length === 0 ? (
           <EmptyState
             title={t('tree.noTags', 'Aucun tag personnel pour l’instant')}
             description={t(
@@ -78,13 +80,19 @@ export default function SemanticTagsScreen() {
                         {entry.label}
                       </span>
                       <span className="block truncate text-xs text-text-muted">
-                        {t('tree.versesCount', '{{count}} versets', { count: entry.verseKeys.length })}
+                        {t('tree.versesCount', '{{count}} versets', {
+                          count: entry.verseKeys.length,
+                        })}
                         {entry.verseKeys.length > 0
                           ? ` · ${entry.verseKeys.slice(0, 3).map(formatVerseKey).join(' · ')}`
                           : ''}
                       </span>
                     </span>
-                    <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
+                    <DuoIcon
+                      icon={ChevronRight}
+                      size={20}
+                      className="directional text-text-muted"
+                    />
                   </button>
                 </SectionCard>
               </li>
@@ -99,16 +107,22 @@ export default function SemanticTagsScreen() {
           )}
         </HintNote>
 
-        {!loading && !error && entries.length > 0 && <div className="flex flex-wrap gap-2">
-          <Button className="flex-1" onClick={() => navigate('/semantic/tags/new')}>
-            <DuoIcon icon={PlusSign} size={16} />
-            {t('tree.newTag', 'Nouveau tag')}
-          </Button>
-          <Button variant="outline" className="flex-1" onClick={() => navigate('/semantic/suggestions')}>
-            <DuoIcon icon={Tree} size={16} />
-            {t('tree.suggestions', 'Suggestions')}
-          </Button>
-        </div>}
+        {!loading && !error && entries.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            <Button className="flex-1" onClick={() => navigate('/semantic/tags/new')}>
+              <DuoIcon icon={PlusSign} size={16} />
+              {t('tree.newTag', 'Nouveau tag')}
+            </Button>
+            <Button
+              variant="outline"
+              className="flex-1"
+              onClick={() => navigate('/semantic/suggestions')}
+            >
+              <DuoIcon icon={Tree} size={16} />
+              {t('tree.suggestions', 'Suggestions')}
+            </Button>
+          </div>
+        )}
       </div>
     </FullScreenPage>
   );

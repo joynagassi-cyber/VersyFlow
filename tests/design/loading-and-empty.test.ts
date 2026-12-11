@@ -27,7 +27,9 @@ describe('chargements — la forme du contenu, pas une phrase', () => {
     expect(progress).toContain('<ProgressSkeleton');
     expect(shapes, 'le squelette garde la grille des tuiles').toContain('progress-stat-grid');
     expect(shapes, 'et celle des deux cartes').toContain('progress-detail-grid');
-    expect(shapes, 'le chargement est annoncé').toMatch(/role="status"[\s\S]{0,160}?aria-busy="true"/);
+    expect(shapes, 'le chargement est annoncé').toMatch(
+      /role="status"[\s\S]{0,160}?aria-busy="true"/,
+    );
     expect(shapes, 'le libellé reste lisible par un lecteur d’écran').toContain('sr-only');
   });
 
@@ -40,7 +42,11 @@ describe('chargements — la forme du contenu, pas une phrase', () => {
       'app/family/members.tsx',
       'app/memorization/flashcard.tsx',
       'app/analytics/dashboard.tsx',
-    ].filter((path) => /<section[^>]*role="status"[^>]*>\{t\('common\.loading|progress\.loading'\)\}<\/section>/.test(read(path)));
+    ].filter((path) =>
+      /<section[^>]*role="status"[^>]*>\{t\('common\.loading|progress\.loading'\)\}<\/section>/.test(
+        read(path),
+      ),
+    );
     expect(offenders).toEqual([]);
   });
 });
@@ -55,7 +61,9 @@ describe('états vides — une seule primitive', () => {
 
   it('`LoadingBlock` annonce le chargement et son libellé', () => {
     const text = read('src/components/ui/Skeleton.tsx');
-    expect(text).toMatch(/role="status"[\s\S]{0,120}?aria-live="polite"[\s\S]{0,80}?aria-busy="true"/);
+    expect(text).toMatch(
+      /role="status"[\s\S]{0,120}?aria-live="polite"[\s\S]{0,80}?aria-busy="true"/,
+    );
     expect(text).toContain('<SkeletonScreen />');
   });
 

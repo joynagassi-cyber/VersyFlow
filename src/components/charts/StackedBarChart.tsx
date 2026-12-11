@@ -47,20 +47,27 @@ export function StackedBarChart({
             title={`${segment.label} : ${segment.value}`}
           />
         ))}
-        {visible.length === 0 && <span className="w-full" style={{ backgroundColor: 'var(--bd)' }} />}
+        {visible.length === 0 && (
+          <span className="w-full" style={{ backgroundColor: 'var(--bd)' }} />
+        )}
       </div>
 
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {segments.map((segment) => (
           <li key={segment.key} className="flex items-center gap-1.5 text-2xs text-text-muted">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: segment.color }} />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: segment.color }}
+            />
             <span className="text-text-secondary">{segment.label}</span>
             <span className="font-semibold text-text-primary tabular-nums">{segment.value}</span>
           </li>
         ))}
         {showTotal && (
           <li className="ms-auto text-2xs text-text-muted">
-            {totalLabel ?? 'Total'} <span className="font-bold text-text-primary tabular-nums">{total}</span>
+            {totalLabel ?? 'Total'}{' '}
+            <span className="font-bold text-text-primary tabular-nums">{total}</span>
           </li>
         )}
       </ul>

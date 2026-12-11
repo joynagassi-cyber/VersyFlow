@@ -67,7 +67,7 @@ export class FamilyService {
     // The creator is always the owner with an active membership.
     await this.familyRepository.addMember(family.id, {
       accountId: ownerId,
-      role: 'owner' as FamilyRole,
+      role: 'owner',
       status: 'active',
     });
 
@@ -105,22 +105,21 @@ export class FamilyService {
       throw new Error('Family not found');
     }
 
-    // Create profile if it doesn't exist
+    // Create profile if it doesn't exist (side effect only — the event below
+    // carries `membership.id`, the created profile id is never read).
     const existingProfiles = await this.profileRepository.findByAccountId(accountId);
-    let profileId = existingProfiles[0]?.id;
-    if (!profileId) {
-      const created = await this.profileRepository.create({
+    if (!existingProfiles[0]?.id) {
+      await this.profileRepository.create({
         accountId,
         displayName: defaultDisplayName || '',
         status: 'active',
       });
-      profileId = created.id;
     }
 
     // Add membership (repository stamps id/createdAt/joinedAt + familyId).
     const membership = await this.familyRepository.addMember(inv.familyId, {
       accountId,
-      role: 'member' as FamilyRole,
+      role: 'member',
       status: 'active',
     });
 
@@ -158,7 +157,7 @@ export class FamilyService {
     const family = await this.familyRepository.findById(familyId);
     if (!family) return [];
 
-    const currentMember = members.find(m => m.accountId === currentAccountId);
+    const currentMember = members.find((m) => m.accountId === currentAccountId);
     if (!currentMember) return [];
 
     const isOwnerOrAdmin = currentMember.role === 'owner' || currentMember.role === 'admin';
@@ -217,7 +216,11 @@ export class FamilyService {
     return removed;
   }
 
-  async removeMember(familyId: string, targetAccountId: string, requesterAccountId: string): Promise<boolean> {
+  async removeMember(
+    familyId: string,
+    targetAccountId: string,
+    requesterAccountId: string,
+  ): Promise<boolean> {
     const family = await this.familyRepository.findById(familyId);
     if (!family) return false;
 
@@ -314,9 +317,12 @@ export class FamilyService {
     return this.invitationRepository.expirePastDue();
   }
 
-  private async getOwnMembership(familyId: string, accountId: string): Promise<FamilyMembership | null> {
+  private async getOwnMembership(
+    familyId: string,
+    accountId: string,
+  ): Promise<FamilyMembership | null> {
     const members = await this.familyRepository.getMembers(familyId);
-    return members.find(m => m.accountId === accountId && m.status === 'active') ?? null;
+    return members.find((m) => m.accountId === accountId && m.status === 'active') ?? null;
   }
 
   private generateToken(): string {

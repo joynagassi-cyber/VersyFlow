@@ -103,9 +103,10 @@ export class MockDb {
         this.persist();
       };
       window.addEventListener('pagehide', flushPending);
-      if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') flushPending();
-      });
+      if (typeof document !== 'undefined')
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') flushPending();
+        });
     }
   }
 
@@ -134,8 +135,7 @@ export class MockDb {
       return {
         version: typeof parsed.version === 'number' ? parsed.version : MOCK_DB_VERSION,
         updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
-        activeUserId:
-          typeof parsed.activeUserId === 'string' ? parsed.activeUserId : null,
+        activeUserId: typeof parsed.activeUserId === 'string' ? parsed.activeUserId : null,
         collections,
       };
     } catch {
@@ -214,10 +214,7 @@ export class MockDb {
     }>) {
       if (!extRow || typeof extRow.id !== 'string') continue;
       const current = byRecordId.get(extRow.id);
-      if (
-        !current ||
-        (extRow.writeRevision ?? 0) > (current.writeRevision ?? 0)
-      ) {
+      if (!current || (extRow.writeRevision ?? 0) > (current.writeRevision ?? 0)) {
         byRecordId.set(extRow.id, clone(extRow));
       }
     }
@@ -225,9 +222,7 @@ export class MockDb {
 
     const localLogs = this.state.collections.review_logs as Array<{ id?: string }>;
     const logIds = new Set(
-      localLogs
-        .map((entry) => entry?.id)
-        .filter((id): id is string => typeof id === 'string'),
+      localLogs.map((entry) => entry?.id).filter((id): id is string => typeof id === 'string'),
     );
     for (const extLog of external.collections.review_logs as Array<{ id?: string }>) {
       if (extLog && typeof extLog.id === 'string' && !logIds.has(extLog.id)) {
@@ -294,7 +289,7 @@ export class MockDb {
     const rows = this.state.collections[name] as T[];
     const index = rows.findIndex((r) => r.id === id);
     if (index < 0) return null;
-    const next = { ...rows[index], ...updates } as T;
+    const next = { ...rows[index], ...updates };
     rows[index] = next;
     this.touch();
     return clone(next);

@@ -38,9 +38,7 @@ export const ProgressRing = React.memo(function ProgressRing({
       className={cn('relative inline-flex items-center justify-center', className)}
       style={{ width: size, height: size }}
       role={ariaLabel ? 'img' : undefined}
-      aria-label={
-        ariaLabel ? `${ariaLabel} : ${Math.round(clamped)} %` : undefined
-      }
+      aria-label={ariaLabel ? `${ariaLabel} : ${Math.round(clamped)} %` : undefined}
     >
       <svg width={size} height={size} className="-rotate-90">
         <circle
@@ -62,8 +60,7 @@ export const ProgressRing = React.memo(function ProgressRing({
           strokeLinecap="round"
           className={fillClass}
           style={{
-            transition:
-              'stroke-dashoffset var(--motion-slow, 320ms) var(--ease-standard, ease)',
+            transition: 'stroke-dashoffset var(--motion-slow, 320ms) var(--ease-standard, ease)',
           }}
         />
       </svg>

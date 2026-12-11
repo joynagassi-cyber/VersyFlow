@@ -3,7 +3,12 @@
  * Tests ContentReference, MemorizationTarget, and MemorizationRecord extensions
  */
 
-import { ContentReference, MemorizationTarget, MemorizationTargetType, MemorizationRecord } from '@/domains/memorization/entities';
+import type {
+  ContentReference,
+  MemorizationTarget,
+  MemorizationTargetType,
+  MemorizationRecord,
+} from '@/domains/memorization/entities';
 
 describe('ContentReference', () => {
   it('should create a valid single verse reference', () => {
@@ -137,7 +142,7 @@ describe('MemorizationRecord Extension', () => {
       wordPerformance: [],
       // New optional fields
       targetId: 'target-1',
-      targetType: 'single-verse' as MemorizationTargetType,
+      targetType: 'single-verse',
       endVerse: undefined,
       verseTexts: undefined,
     };
@@ -158,9 +163,9 @@ describe('MemorizationRecord Extension', () => {
       bibleVerseReference: 'Jean 3:16-18',
       bibleVerseText: 'Car Dieu a tant aimé le monde... Ce便是...',
       verseTexts: [
-        'Car Dieu a tant aimé le monde, afin qu\'il a donné son Fils unique...',
+        "Car Dieu a tant aimé le monde, afin qu'il a donné son Fils unique...",
         'afin que quiconque croit en lui ne périsse point...',
-        'mais qu\'il ait la vie éternelle.',
+        "mais qu'il ait la vie éternelle.",
       ],
       status: 'in-progress',
       fsrsState: {
@@ -182,7 +187,7 @@ describe('MemorizationRecord Extension', () => {
       totalReviewMinutes: 5,
       wordPerformance: [],
       targetId: 'target-passage-1',
-      targetType: 'passage' as MemorizationTargetType,
+      targetType: 'passage',
     };
 
     expect(record.targetType).toBe('passage');

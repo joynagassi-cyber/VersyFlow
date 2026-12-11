@@ -53,7 +53,11 @@ export class ProgressService {
     return this.milestoneService.checkAndEmitMilestones();
   }
 
-  async getWeeklyTrend(): Promise<{ thisWeek: number; lastWeek: number; changePercentage: number }> {
+  async getWeeklyTrend(): Promise<{
+    thisWeek: number;
+    lastWeek: number;
+    changePercentage: number;
+  }> {
     return this.statsCalculator.getWeeklyTrend();
   }
 

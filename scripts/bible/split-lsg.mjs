@@ -53,9 +53,7 @@ function shippedManifest(datasetId) {
     monolithic: readdirSync(DATA_DIR)
       .filter(
         (name) =>
-          name.endsWith('.json') &&
-          name !== 'dataset-catalog.json' &&
-          !name.includes('.sample.'),
+          name.endsWith('.json') && name !== 'dataset-catalog.json' && !name.includes('.sample.'),
       )
       .map((name) => name.replace(/\.json$/, '')),
     generatedAt: new Date().toISOString(),

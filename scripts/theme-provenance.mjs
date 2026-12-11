@@ -97,10 +97,18 @@ export function pngMeanColor(buffer) {
       const upLeft = x >= channels ? prev[x - channels] : 0;
       let out;
       switch (filter) {
-        case 0: out = value; break;
-        case 1: out = value + left; break;
-        case 2: out = value + up; break;
-        case 3: out = value + ((left + up) >> 1); break;
+        case 0:
+          out = value;
+          break;
+        case 1:
+          out = value + left;
+          break;
+        case 2:
+          out = value + up;
+          break;
+        case 3:
+          out = value + ((left + up) >> 1);
+          break;
         case 4: {
           const p = left + up - upLeft;
           const pa = Math.abs(p - left);
@@ -109,7 +117,8 @@ export function pngMeanColor(buffer) {
           out = value + (pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft);
           break;
         }
-        default: return null;
+        default:
+          return null;
       }
       line[x] = out & 0xff;
     }
@@ -126,7 +135,10 @@ export function pngMeanColor(buffer) {
   }
 
   if (!count) return null;
-  const hex = (v) => Math.round(v / count).toString(16).padStart(2, '0');
+  const hex = (v) =>
+    Math.round(v / count)
+      .toString(16)
+      .padStart(2, '0');
   return { color: `#${hex(r)}${hex(g)}${hex(b)}`, width, height };
 }
 
@@ -182,7 +194,12 @@ function probe(asset) {
   };
   if (asset.ext === 'png') {
     const mean = pngMeanColor(buffer);
-    return { ...base, width: mean?.width ?? null, height: mean?.height ?? null, meanColor: mean?.color ?? null };
+    return {
+      ...base,
+      width: mean?.width ?? null,
+      height: mean?.height ?? null,
+      meanColor: mean?.color ?? null,
+    };
   }
   try {
     const out = execFileSync('identify', ['-format', '%w %h', asset.file], { encoding: 'utf8' })
@@ -196,81 +213,83 @@ function probe(asset) {
 }
 
 function main() {
-const themes = readCatalog();
-const entries = themes.map((theme) => {
-  const portrait = probe(findAsset(theme.category, theme.id, 'portrait'));
-  const landscape = probe(findAsset(theme.category, theme.id, 'landscape'));
-  return {
-    id: theme.id,
-    category: theme.category,
-    label: theme.label,
-    declaredColor: theme.color,
-    portrait: portrait.present
-      ? portrait
-      : { path: `/themes/${theme.category}/${theme.id}-portrait.webp`, present: false },
-    landscape: landscape.present
-      ? landscape
-      : { path: `/themes/${theme.category}/${theme.id}-landscape.webp`, present: false },
-    measured: portrait.present ? (portrait.meanColor ?? null) : null,
-  };
-});
+  const themes = readCatalog();
+  const entries = themes.map((theme) => {
+    const portrait = probe(findAsset(theme.category, theme.id, 'portrait'));
+    const landscape = probe(findAsset(theme.category, theme.id, 'landscape'));
+    return {
+      id: theme.id,
+      category: theme.category,
+      label: theme.label,
+      declaredColor: theme.color,
+      portrait: portrait.present
+        ? portrait
+        : { path: `/themes/${theme.category}/${theme.id}-portrait.webp`, present: false },
+      landscape: landscape.present
+        ? landscape
+        : { path: `/themes/${theme.category}/${theme.id}-landscape.webp`, present: false },
+      measured: portrait.present ? (portrait.meanColor ?? null) : null,
+    };
+  });
 
-const present = entries.filter((e) => e.portrait.present);
+  const present = entries.filter((e) => e.portrait.present);
 
-// Fichiers présents mais qu'aucun thème du catalogue ne réclame : un visuel
-// orphelin est un fait à déclarer, pas à supprimer en silence.
-const expected = new Set(
-  entries.flatMap((e) => [e.portrait.path.split('/').pop(), e.landscape.path.split('/').pop()]),
-);
-const strays = [];
-for (const category of readdirSync(THEMES_DIR)) {
-  const dir = join(THEMES_DIR, category);
-  try {
-    for (const file of readdirSync(dir)) {
-      if (/\.(png|webp|jpe?g)$/.test(file) && !file.includes('-thumb.') && !expected.has(file)) strays.push(`${category}/${file}`);
+  // Fichiers présents mais qu'aucun thème du catalogue ne réclame : un visuel
+  // orphelin est un fait à déclarer, pas à supprimer en silence.
+  const expected = new Set(
+    entries.flatMap((e) => [e.portrait.path.split('/').pop(), e.landscape.path.split('/').pop()]),
+  );
+  const strays = [];
+  for (const category of readdirSync(THEMES_DIR)) {
+    const dir = join(THEMES_DIR, category);
+    try {
+      for (const file of readdirSync(dir)) {
+        if (/\.(png|webp|jpe?g)$/.test(file) && !file.includes('-thumb.') && !expected.has(file))
+          strays.push(`${category}/${file}`);
+      }
+    } catch {
+      /* pas un dossier */
     }
-  } catch {
-    /* pas un dossier */
+  }
+
+  const missingThemes = entries
+    .filter((e) => !e.portrait.present)
+    .map((e) => `${e.category}/${e.id}`);
+  const manifest = {
+    note: 'Généré par scripts/theme-provenance.mjs — ne pas éditer à la main.',
+    ...PROVENANCE,
+    themes: entries.length,
+    portraitsPresent: present.length,
+    landscapesPresent: entries.filter((e) => e.landscape.present).length,
+    measuredTones: entries.filter((e) => e.measured).length,
+    missingThemes,
+    strays,
+    entries,
+  };
+
+  writeFileSync(OUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(
+    `[theme-provenance] ${entries.length} thèmes · portfolios présents ${manifest.portraitsPresent}` +
+      ` · paysages ${manifest.landscapesPresent} · tonalités mesurées ${manifest.measuredTones}`,
+  );
+  if (missingThemes.length) {
+    console.log(`[theme-provenance] sans visuel : ${missingThemes.join(', ')}`);
+  }
+  if (strays.length) {
+    console.log(
+      `[theme-provenance] visuels orphelins (non réclamés par le catalogue) : ${strays.join(', ')}`,
+    );
+  }
+  console.log(`[theme-provenance] manifeste → ${OUT_PATH}`);
+
+  if (STRICT && present.length !== entries.length) {
+    console.error(
+      `[theme-provenance] --strict : ${entries.length - present.length} portrait(s) manquant(s).`,
+    );
+    process.exit(1);
   }
 }
 
-const missingThemes = entries
-  .filter((e) => !e.portrait.present)
-  .map((e) => `${e.category}/${e.id}`);
-const manifest = {
-  note: 'Généré par scripts/theme-provenance.mjs — ne pas éditer à la main.',
-  ...PROVENANCE,
-  themes: entries.length,
-  portraitsPresent: present.length,
-  landscapesPresent: entries.filter((e) => e.landscape.present).length,
-  measuredTones: entries.filter((e) => e.measured).length,
-  missingThemes,
-  strays,
-  entries,
-};
-
-writeFileSync(OUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(
-  `[theme-provenance] ${entries.length} thèmes · portfolios présents ${manifest.portraitsPresent}` +
-    ` · paysages ${manifest.landscapesPresent} · tonalités mesurées ${manifest.measuredTones}`,
-);
-if (missingThemes.length) {
-  console.log(`[theme-provenance] sans visuel : ${missingThemes.join(', ')}`);
-}
-if (strays.length) {
-  console.log(`[theme-provenance] visuels orphelins (non réclamés par le catalogue) : ${strays.join(', ')}`);
-}
-console.log(`[theme-provenance] manifeste → ${OUT_PATH}`);
-
-if (STRICT && present.length !== entries.length) {
-  console.error(
-    `[theme-provenance] --strict : ${entries.length - present.length} portrait(s) manquant(s).`,
-  );
-  process.exit(1);
-}
-}
-
 // Importé par un test : on n'écrit rien, on n'imprime rien.
-const invokedDirectly =
-  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (invokedDirectly) main();

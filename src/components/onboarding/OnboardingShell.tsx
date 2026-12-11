@@ -70,11 +70,7 @@ export function OnboardingShell({
               onClick={onBack}
               className="touch-target inline-flex min-h-12 items-center gap-2 text-sm text-text-secondary"
             >
-              <DuoIcon
-                icon={ArrowLeft01Icon}
-                size={20}
-                className="directional"
-              />
+              <DuoIcon icon={ArrowLeft01Icon} size={20} className="directional" />
               {backLabel || t('common.back')}
             </button>
           ) : (

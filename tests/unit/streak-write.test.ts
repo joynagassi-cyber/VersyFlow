@@ -59,35 +59,43 @@ function makeFakeMemorizationService(): MemorizationService {
  * `insert` is a vi.fn() so callers can assert call count.
  */
 function makeFakeStreakRepository(db: ReturnType<typeof makeMockDb>): IStreakRepository {
-  const insertSpy = vi.fn(async (record: { userId: string; streakDate: string; versesMemorized: number; reviewsCompleted: number; sessionDurationMinutes: number }) => {
-    await db.writeTransaction(async (tx: any) => {
-      await tx.execute(
-        `INSERT INTO streaks (
+  const insertSpy = vi.fn(
+    async (record: {
+      userId: string;
+      streakDate: string;
+      versesMemorized: number;
+      reviewsCompleted: number;
+      sessionDurationMinutes: number;
+    }) => {
+      await db.writeTransaction(async (tx: any) => {
+        await tx.execute(
+          `INSERT INTO streaks (
           id, user_id, streak_date, verses_memorized, reviews_completed,
           session_duration_minutes, created_at
         ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        [
-          // The real implementation derives a deterministic id via
-          // recordUuid(userId, { bookId: 'streak:<date>', ... }). We use a
-          // stable placeholder here — the test asserts the id is present,
-          // not its exact value, because recordUuid depends on FNV-1a hash
-          // internals.
-          `deterministic-streak-id:${record.userId}:${record.streakDate}`,
-          record.userId,
-          record.streakDate,
-          record.versesMemorized,
-          record.reviewsCompleted,
-          record.sessionDurationMinutes,
-          new Date(record.streakDate + 'T00:00:00.000Z').toISOString(), // ISO timestamp
-        ],
-      );
-    });
-  });
+          [
+            // The real implementation derives a deterministic id via
+            // recordUuid(userId, { bookId: 'streak:<date>', ... }). We use a
+            // stable placeholder here — the test asserts the id is present,
+            // not its exact value, because recordUuid depends on FNV-1a hash
+            // internals.
+            `deterministic-streak-id:${record.userId}:${record.streakDate}`,
+            record.userId,
+            record.streakDate,
+            record.versesMemorized,
+            record.reviewsCompleted,
+            record.sessionDurationMinutes,
+            new Date(record.streakDate + 'T00:00:00.000Z').toISOString(), // ISO timestamp
+          ],
+        );
+      });
+    },
+  );
 
   return {
     insert: insertSpy,
     getForDate: async () => null,
-  } as unknown as IStreakRepository;
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -195,7 +203,12 @@ describe('StreakService', () => {
     });
 
     it('is a no-op when there is no streak repository', async () => {
-      const noRepo = new StreakService(memorizationService, TEST_PROFILE_ID, undefined, userIdResolver);
+      const noRepo = new StreakService(
+        memorizationService,
+        TEST_PROFILE_ID,
+        undefined,
+        userIdResolver,
+      );
       await noRepo.recordDailyStreak();
 
       expect(repo.insert).not.toHaveBeenCalled();
@@ -212,7 +225,12 @@ describe('StreakService', () => {
 
     it('is a no-op when userIdResolver returns null (no session)', async () => {
       userIdResolver.mockResolvedValueOnce(null);
-      const noSession = new StreakService(memorizationService, TEST_PROFILE_ID, repo, userIdResolver);
+      const noSession = new StreakService(
+        memorizationService,
+        TEST_PROFILE_ID,
+        repo,
+        userIdResolver,
+      );
       await noSession.recordDailyStreak();
 
       expect(repo.insert).not.toHaveBeenCalled();

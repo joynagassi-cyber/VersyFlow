@@ -19,17 +19,9 @@ import {
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
-import {
-  HintNote,
-  MemberAvatar,
-  SectionCard,
-  Segmented,
-} from '@/components/family/FamilyKit';
+import { HintNote, MemberAvatar, SectionCard, Segmented } from '@/components/family/FamilyKit';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
-import {
-  useFamilyRoomStore,
-  type SessionMode,
-} from '@/store/family-room-store';
+import { useFamilyRoomStore, type SessionMode } from '@/store/family-room-store';
 import { cn } from '@/lib/utils';
 
 export default function FamilySessionPrepareScreen() {
@@ -144,28 +136,16 @@ function PrepareForm({ room }: { room: ReturnType<typeof useFamilyRoom> }) {
             <FamilyMembersSkeleton label={t('common.loading')} />
           ) : error ? null : members.length === 0 ? (
             <HintNote>
-              {t(
-                'familyPlus.noMembersYet',
-                'Aucun membre chargé : invitez d’abord la famille.',
-              )}
+              {t('familyPlus.noMembersYet', 'Aucun membre chargé : invitez d’abord la famille.')}
             </HintNote>
           ) : (
             <ul className="flex flex-col gap-2">
               {members.map((member) => {
-                const isOnline = selected.some(
-                  (value) => value.accountId === member.accountId,
-                );
+                const isOnline = selected.some((value) => value.accountId === member.accountId);
                 const isMe = member.name === me;
                 return (
-                  <li
-                    key={member.accountId}
-                    className="flex items-center gap-3"
-                  >
-                    <MemberAvatar
-                      name={member.name}
-                      size={32}
-                      muted={!isOnline}
-                    />
+                  <li key={member.accountId} className="flex items-center gap-3">
+                    <MemberAvatar name={member.name} size={32} muted={!isOnline} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-text-primary">
                         {member.name}
@@ -184,22 +164,17 @@ function PrepareForm({ room }: { room: ReturnType<typeof useFamilyRoom> }) {
                       onClick={() => toggle(member.accountId)}
                       disabled={
                         !member.hasProfile ||
-                        members.filter((value) => value.name === member.name)
-                          .length !== 1
+                        members.filter((value) => value.name === member.name).length !== 1
                       }
                       aria-pressed={isOnline}
                       aria-label={`${isOnline ? t('familyPlus.formSelected') : t('familyPlus.formSelect')} · ${member.name}`}
                       className={cn(
                         'flex min-h-12 items-center gap-1 rounded-full px-2.5 py-1 text-2xs font-semibold transition',
-                        isOnline
-                          ? 'bg-primary text-on-primary'
-                          : 'bg-surface-tint text-primary',
+                        isOnline ? 'bg-primary text-on-primary' : 'bg-surface-tint text-primary',
                       )}
                     >
                       <DuoIcon icon={isOnline ? Tick : PlusSign} size={16} />
-                      {isOnline
-                        ? t('familyPlus.formSelected')
-                        : t('familyPlus.formSelect')}
+                      {isOnline ? t('familyPlus.formSelected') : t('familyPlus.formSelect')}
                     </button>
                   </li>
                 );
@@ -218,20 +193,12 @@ function PrepareForm({ room }: { room: ReturnType<typeof useFamilyRoom> }) {
         {error && (
           <div role="alert">
             <p>{t('family.loadFailed')}</p>
-            <Button
-              type="button"
-              variant="outline"
-              className="min-h-12"
-              onClick={reload}
-            >
+            <Button type="button" variant="outline" className="min-h-12" onClick={reload}>
               {t('common.retry')}
             </Button>
           </div>
         )}
-        <p
-          id="session-form-hint"
-          className="text-sm leading-relaxed text-text-secondary"
-        >
+        <p id="session-form-hint" className="text-sm leading-relaxed text-text-secondary">
           {t('familyPlus.sessionFormRequirements')}
         </p>
         {saveError && (

@@ -84,8 +84,12 @@ describe('finition — focus, mouvement, sélection', () => {
 
   it('nomme les durées et les courbes du mouvement', () => {
     for (const token of [
-      '--motion-instant:', '--motion-fast:', '--motion-base:', '--motion-slow:',
-      '--ease-standard:', '--ease-emphasized:',
+      '--motion-instant:',
+      '--motion-fast:',
+      '--motion-base:',
+      '--motion-slow:',
+      '--ease-standard:',
+      '--ease-emphasized:',
     ]) {
       expect(globals).toContain(token);
     }
@@ -117,7 +121,9 @@ describe('finition — échelle typographique', () => {
     expect(globals).toMatch(
       /:is\(h1, h2, h3\)(?::not\([^)]*\))*\s*\{[^}]*font-family:\s*(?:var\(--locale-font,[^)]*\),\s*)?var\(--font-serif[^}]*font-weight:\s*400/,
     );
-    expect(globals).toMatch(/:is\(h1, h2, h3\):not\(\.section-label\):not\(\.stat-label\):not\(\.micro-label\)/);
+    expect(globals).toMatch(
+      /:is\(h1, h2, h3\):not\(\.section-label\):not\(\.stat-label\):not\(\.micro-label\)/,
+    );
   });
 
   it('donne aux chiffres clés une seule recette, tabulaire et accentuée', () => {
@@ -154,7 +160,9 @@ describe('finition — chargement', () => {
   it('ne recopie plus le bloc de chargement dans les écrans', () => {
     // Les commentaires citent la classe historique ; seul le code compte.
     const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-    const pulsing = sources.filter((f) => code(f.text).includes('animate-pulse')).map((f) => f.path);
+    const pulsing = sources
+      .filter((f) => code(f.text).includes('animate-pulse'))
+      .map((f) => f.path);
     expect(pulsing).toEqual([]);
     // Le matériau reste unique (`.skeleton`), mais la FORME descend maintenant
     // d'un fichier dédié — un squelette par écran, calqué sur sa géométrie.
@@ -180,7 +188,9 @@ describe('finition — chargement', () => {
 describe('finition — cibles et noms accessibles', () => {
   it('déclare une cible tactile minimale et l’utilise dans les coquilles', () => {
     expect(globals).toMatch(/--tap-min:\s*40px/);
-    expect(globals).toMatch(/:where\(\.touch-target\)\s*\{[^}]*min-width:\s*var\(--tap-min\)[^}]*min-height:\s*var\(--tap-min\)/);
+    expect(globals).toMatch(
+      /:where\(\.touch-target\)\s*\{[^}]*min-width:\s*var\(--tap-min\)[^}]*min-height:\s*var\(--tap-min\)/,
+    );
     expect(read('src/shells/MobileShell.tsx')).toContain('touch-target');
   });
 
@@ -192,7 +202,9 @@ describe('finition — cibles et noms accessibles', () => {
     expect(read('src/components/ui/dialog.tsx')).toContain("t('common.close', 'Fermer')");
     expect(read('app/analytics/dashboard.tsx')).toMatch(/aria-label=\{t\('analytics\.reload'/);
     expect(read('app/memory/flashcard.tsx')).toMatch(/aria-label=\{t\('memory\.restartReveal'/);
-    expect(read('src/components/memorization/TranslationMenu.tsx')).toContain('aria-expanded={open}');
+    expect(read('src/components/memorization/TranslationMenu.tsx')).toContain(
+      'aria-expanded={open}',
+    );
   });
 
   it('pose l’encre des surfaces d’état sur un jeton dédié', () => {

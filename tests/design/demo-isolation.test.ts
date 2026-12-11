@@ -251,11 +251,17 @@ describe('parcours démo : navigation directe, rechargement, sortie', () => {
   });
 
   it('recharger l’application retrouve l’état de démo (pas la donnée réelle)', async () => {
-    localStorage.setItem('versyflow-profile-storage', '{"state":{"profiles":["reel"]},"version":0}');
+    localStorage.setItem(
+      'versyflow-profile-storage',
+      '{"state":{"profiles":["reel"]},"version":0}',
+    );
 
     const first = await loadScopeModule();
     first.scope.installStorageIsolation();
-    localStorage.setItem('versyflow-profile-storage', '{"state":{"profiles":["demo"]},"version":0}');
+    localStorage.setItem(
+      'versyflow-profile-storage',
+      '{"state":{"profiles":["demo"]},"version":0}',
+    );
 
     // « Rechargement » : nouveaux modules, redirection réinstallée avant lecture.
     vi.resetModules();
@@ -292,7 +298,7 @@ describe('parcours démo : navigation directe, rechargement, sortie', () => {
     const { readFileSync } = await import('node:fs');
     const source = readFileSync('src/main.tsx', 'utf8');
     const firstImport = source.split('\n').find((line) => line.trim().startsWith('import '));
-    expect(firstImport).toContain("@/dev/mock/install-isolation");
+    expect(firstImport).toContain('@/dev/mock/install-isolation');
   });
 
   it('isole aussi l’énumération des notes (MmkvStorage.getAllKeys / listVerseNotes)', async () => {
@@ -375,9 +381,8 @@ describe('parcours démo : navigation directe, rechargement, sortie', () => {
     scope.installStorageIsolation();
 
     const { NotificationService } = await import('@/services/notification-service');
-    const { applyWeeklyPlan, DEFAULT_WEEKLY_PLAN } = await import(
-      '@/services/weekly-reminder-plan'
-    );
+    const { applyWeeklyPlan, DEFAULT_WEEKLY_PLAN } =
+      await import('@/services/weekly-reminder-plan');
 
     const service = new NotificationService();
     const daily = await service.scheduleDailyReminders(

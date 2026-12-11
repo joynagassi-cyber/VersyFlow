@@ -32,13 +32,17 @@ describe('Profile Migration', () => {
   describe('Migration detection', () => {
     it('should detect legacy keys', () => {
       const legacyKeys = ['versyflow:record:joh:3:16:lsg', 'versyflow:reviewlog:abc:123'];
-      const hasLegacy = legacyKeys.some((k) => k.startsWith('versyflow:record:') || k.startsWith('versyflow:reviewlog:'));
+      const hasLegacy = legacyKeys.some(
+        (k) => k.startsWith('versyflow:record:') || k.startsWith('versyflow:reviewlog:'),
+      );
       expect(hasLegacy).toBe(true);
     });
 
     it('should not detect false positives', () => {
       const modernKeys = ['versyflow:prof-1:record:joh:3:16:lsg', 'versyflow:profile:prof-1'];
-      const hasLegacy = modernKeys.some((k) => k.startsWith('versyflow:record:') && !k.includes(':'));
+      const hasLegacy = modernKeys.some(
+        (k) => k.startsWith('versyflow:record:') && !k.includes(':'),
+      );
       expect(hasLegacy).toBe(false);
     });
   });

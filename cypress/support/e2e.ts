@@ -111,16 +111,13 @@ Cypress.Commands.add('completeOnboarding', function () {
   // compte" via the shadcn Button component. Accept either so the
   // command works from the onboarding or the auth surface.
   cy.contains('button', 'Passer', {
-      matchCase: false,
-      timeout: 15_000,
-    })
+    matchCase: false,
+    timeout: 15_000,
+  })
     .then((btn) => btn.click())
     .catch(() => {
-      return cy.contains(
-          'button',
-          'Continuer sans compte',
-          { matchCase: false, timeout: 15_000 },
-        )
+      return cy
+        .contains('button', 'Continuer sans compte', { matchCase: false, timeout: 15_000 })
         .then((btn) => btn.click())
         .catch(() => {
           // Neither onboarding nor auth skip affordance found —

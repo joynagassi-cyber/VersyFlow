@@ -85,8 +85,8 @@ describe('ModeInitials', () => {
   });
 
   it('affiche le texte pour se comparer, puis note en modalité flashcard', async () => {
-    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(
-      () => Promise.resolve(),
+    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(() =>
+      Promise.resolve(),
     );
     const onRecommendNext = vi.fn();
 
@@ -100,9 +100,7 @@ describe('ModeInitials', () => {
     );
 
     expect(container.querySelector('.mem4-init-text')).toBeNull();
-    fireEvent.click(
-      screen.getByRole('button', { name: copy.initialsReveal }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: copy.initialsReveal }));
     expect(container.querySelector('.mem4-init-text')?.textContent).toBe(VERSE);
     expect(onRecommendNext).toHaveBeenCalledWith(1);
 

@@ -3,17 +3,17 @@
 
   <br />
 
-  **Lire, méditer et retenir durablement la Parole — avec douceur, rigueur cognitive et confidentialité totale.**
+**Lire, méditer et retenir durablement la Parole — avec douceur, rigueur cognitive et confidentialité totale.**
 
   <br />
 
-  [![React 18](https://img.shields.io/badge/React-18.3-1f2937?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=ffffff)](https://www.typescriptlang.org/)
-  [![Vite 6](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=ffffff)](https://vite.dev/)
-  [![Capacitor 8](https://img.shields.io/badge/Capacitor-8.5-119EFF?style=flat-square&logo=capacitor&logoColor=ffffff)](https://capacitorjs.com/)
-  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
-  [![FSRS](https://img.shields.io/badge/Algorithme-FSRS-9D4E6D?style=flat-square)](#mémorisation--répétition-espacée-fsrs)
-  [![Licence MIT](https://img.shields.io/badge/Licence-MIT-6B7280?style=flat-square)](LICENSE)
+[![React 18](https://img.shields.io/badge/React-18.3-1f2937?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=ffffff)](https://www.typescriptlang.org/)
+[![Vite 6](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=ffffff)](https://vite.dev/)
+[![Capacitor 8](https://img.shields.io/badge/Capacitor-8.5-119EFF?style=flat-square&logo=capacitor&logoColor=ffffff)](https://capacitorjs.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
+[![FSRS](https://img.shields.io/badge/Algorithme-FSRS-9D4E6D?style=flat-square)](#mémorisation--répétition-espacée-fsrs)
+[![Licence MIT](https://img.shields.io/badge/Licence-MIT-6B7280?style=flat-square)](LICENSE)
 </div>
 
 ---
@@ -29,25 +29,30 @@ Conçue selon une architecture **100 % locale et hors-ligne**, VersyFlow conserv
 ## Fonctionnalités principales
 
 ### Mémorisation & répétition espacée FSRS
+
 - **Verset unique et passages multi-versets** : mémorisation d'un verset isolé ou d'un passage complet avec continuité de progression et suivi fin de la performance mot par mot.
-- **Ateliers variés et progressifs** : découverte guidée, texte à trous (*cloze*), cartes mémoire (*flashcards*), écriture de rappel (*recall writing*), comparaison et révision sémantique.
+- **Ateliers variés et progressifs** : découverte guidée, texte à trous (_cloze_), cartes mémoire (_flashcards_), écriture de rappel (_recall writing_), comparaison et révision sémantique.
 - **Planification FSRS bienveillante** : calcul déterministe des intervalles optimaux (`ts-fsrs` et moteur Rust/WASM dédié), maintien à échéance des passages maîtrisés, et mode **Reprise douce** pour résorber un arriéré sans surcharge.
 - **Suivi clair et honnête** : courbe de rétention, calendrier d'assiduité, historique détaillé des révisions, portions fragiles et jalons de maîtrise.
 
 ### Lecture biblique éditoriale
+
 - **Louis Segond 1910 intégrale embarquée** (domaine public) : **66 livres, 1 189 chapitres et 31 170 versets** vérifiés par sommes de contrôle à chaque build.
 - **Chargement instantané par chapitre** : index structurel léger (~37 Ko) et chapitres chargés à la demande (~4 Ko par chapitre), complétés par la recherche plein texte, les notes personnelles et les collections thématiques.
 
 ### Accompagnement & rappels respectueux
+
 - **Planification hebdomadaire et adaptative** : créneaux de révision et de mémorisation configurables par jour et par heure via `@capacitor/local-notifications`.
 - **Silence post-pratique & heures calmes** : suspension automatique du rappel du jour dès qu'une séance a été accomplie, garde-fou horaire (`07:30 – 21:00`) et gestion stricte du plafond natif de 64 notifications sur iOS et Android.
 
 ### Esthétique éditoriale, thèmes & accessibilité
+
 - **Personnalisation riche et sobre** : **39 thèmes chromatiques** (clair et sombre, thème signature `lara-red`), **24 dégradés** et **46 thèmes photographiques** avec extraction automatique d'accent lisible.
-- **Accessibilité WCAG AA vérifiée** : contraste minimal `4,5:1` contrôlé automatiquement sur chaque paire texte/surface, modes *transparence réduite* et *contraste élevé*, respect de `prefers-reduced-motion`.
+- **Accessibilité WCAG AA vérifiée** : contraste minimal `4,5:1` contrôlé automatiquement sur chaque paire texte/surface, modes _transparence réduite_ et _contraste élevé_, respect de `prefers-reduced-motion`.
 - **Coquilles adaptatives** : navigation mobile dédiée, rail intermédiaire dès `768 px` et coquille bureau dès `1100 px`.
 
 ### Internationalisation mondiale & espace Famille
+
 - **45 langues d'interface** : français, anglais, espagnol, allemand, portugais, arabe (RTL), hébreu (RTL), chinois simplifié/traditionnel, japonais, coréen, hindi, amharique, swahili, twi, yoruba, etc., avec polices dédiées par système d'écriture et formatage CLDR.
 - **Profils & mode Famille locaux** : gestion de plusieurs profils d'apprenants sur l'appareil, défis partagés et sauvegarde/restauration JSON portable validée par schéma (`Zod`).
 
@@ -55,15 +60,15 @@ Conçue selon une architecture **100 % locale et hors-ligne**, VersyFlow conserv
 
 ## Pile technique
 
-| Couche | Technologies |
-|---|---|
-| **Interface & Coquilles** | React 18, TypeScript 5.6, Vite 6, Ionic React Shell, React Router 6 |
-| **Design System** | Tailwind CSS, Radix UI, Vaul, Motion, icônes unifiées Solar (`@solar-icons/react`), polices `@fontsource/*` |
-| **Domaine & État** | Clean Architecture (`domains` · `services` · `infrastructure`), Zustand 5, Zod |
-| **Moteur cognitif** | FSRS (`ts-fsrs` 5 + crate Rust/WASM dans `rust/`) |
+| Couche                      | Technologies                                                                                                          |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Interface & Coquilles**   | React 18, TypeScript 5.6, Vite 6, Ionic React Shell, React Router 6                                                   |
+| **Design System**           | Tailwind CSS, Radix UI, Vaul, Motion, icônes unifiées Solar (`@solar-icons/react`), polices `@fontsource/*`           |
+| **Domaine & État**          | Clean Architecture (`domains` · `services` · `infrastructure`), Zustand 5, Zod                                        |
+| **Moteur cognitif**         | FSRS (`ts-fsrs` 5 + crate Rust/WASM dans `rust/`)                                                                     |
 | **Mobile natif & Stockage** | Capacitor 8 (Android & iOS), `@capacitor-community/sqlite`, `@capacitor/local-notifications`, stockage local isolable |
-| **Internationalisation** | `i18next`, `react-i18next`, `cldr-dates-full`, `cldr-numbers-full` (45 locales) |
-| **Qualité & Tests** | Vitest 3, Testing Library, Playwright, Cypress, ESLint, scripts d'audit statique et visuel |
+| **Internationalisation**    | `i18next`, `react-i18next`, `cldr-dates-full`, `cldr-numbers-full` (45 locales)                                       |
+| **Qualité & Tests**         | Vitest 3, Testing Library, Playwright, Cypress, ESLint, scripts d'audit statique et visuel                            |
 
 ---
 
@@ -101,12 +106,12 @@ VersyFlow/
 
 ## Prérequis
 
-| Outil | Version recommandée | Usage |
-|---|---|---|
-| **Node.js** | `>= 20.x` | Développement, build Web et suites de tests |
-| **npm** | `>= 10.x` | Gestion des dépendances |
-| **Android Studio / JDK 21** | Optionnel | Compilation et exécution Android (`cap:run:android`) |
-| **Xcode** | `>= 15` (macOS, optionnel) | Compilation et exécution iOS (`cap:run:ios`) |
+| Outil                       | Version recommandée        | Usage                                                |
+| --------------------------- | -------------------------- | ---------------------------------------------------- |
+| **Node.js**                 | `>= 20.x`                  | Développement, build Web et suites de tests          |
+| **npm**                     | `>= 10.x`                  | Gestion des dépendances                              |
+| **Android Studio / JDK 21** | Optionnel                  | Compilation et exécution Android (`cap:run:android`) |
+| **Xcode**                   | `>= 15` (macOS, optionnel) | Compilation et exécution iOS (`cap:run:ios`)         |
 
 ---
 
@@ -179,16 +184,16 @@ npm run verify
 
 ## Documentation
 
-| Document | Contenu |
-|---|---|
-| [docs/AUDIT.md](docs/AUDIT.md) | État réel et mesuré du dépôt (routes, corpus biblique, contrats exécutables) |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Journal des décisions d'architecture et de produit (ADR) |
-| [docs/SOURCES.md](docs/SOURCES.md) | Provenance et licences des textes bibliques, polices et visuels |
-| [BUILD-GUIDE.md](BUILD-GUIDE.md) | Guide détaillé de compilation Web, Android et iOS |
-| [docs/37-finition-premium.md](docs/37-finition-premium.md) | Spécification de finition éditoriale, typographique et visuelle |
-| [docs/09-architecture.md](docs/09-architecture.md) | Principes Clean Architecture et séparation des couches |
-| [docs/12-internationalization.md](docs/12-internationalization.md) | Architecture i18n, écritures non latines et prise en charge RTL |
-| [docs/13-fsrs-domain.md](docs/13-fsrs-domain.md) | Modélisation du domaine de répétition espacée FSRS |
+| Document                                                           | Contenu                                                                      |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| [docs/AUDIT.md](docs/AUDIT.md)                                     | État réel et mesuré du dépôt (routes, corpus biblique, contrats exécutables) |
+| [docs/DECISIONS.md](docs/DECISIONS.md)                             | Journal des décisions d'architecture et de produit (ADR)                     |
+| [docs/SOURCES.md](docs/SOURCES.md)                                 | Provenance et licences des textes bibliques, polices et visuels              |
+| [BUILD-GUIDE.md](BUILD-GUIDE.md)                                   | Guide détaillé de compilation Web, Android et iOS                            |
+| [docs/37-finition-premium.md](docs/37-finition-premium.md)         | Spécification de finition éditoriale, typographique et visuelle              |
+| [docs/09-architecture.md](docs/09-architecture.md)                 | Principes Clean Architecture et séparation des couches                       |
+| [docs/12-internationalization.md](docs/12-internationalization.md) | Architecture i18n, écritures non latines et prise en charge RTL              |
+| [docs/13-fsrs-domain.md](docs/13-fsrs-domain.md)                   | Modélisation du domaine de répétition espacée FSRS                           |
 
 ---
 

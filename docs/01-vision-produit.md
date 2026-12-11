@@ -26,27 +26,27 @@ En 3 actions maximum, l'utilisateur choisit un verset, lance une session de mém
 
 ### Personas Secondaires
 
-| Persona | Profil | Besoin principal |
-|---------|--------|-----------------|
-| **Étudiant en théologie** | 20-30 ans, formation sérieuse | Mémorisation académique approfondie |
-| **Chréen non-francophone** | Expatrié, voyageur | Accès dans sa langue + traductions multiples |
-| **Parent** | 30-50 ans, famille | Transmettre la Parole aux enfants |
-| **Chrétien senior** | 60+ ans, lecture régulière | Interface simple, texte lisible, offline total |
+| Persona                    | Profil                        | Besoin principal                               |
+| -------------------------- | ----------------------------- | ---------------------------------------------- |
+| **Étudiant en théologie**  | 20-30 ans, formation sérieuse | Mémorisation académique approfondie            |
+| **Chréen non-francophone** | Expatrié, voyageur            | Accès dans sa langue + traductions multiples   |
+| **Parent**                 | 30-50 ans, famille            | Transmettre la Parole aux enfants              |
+| **Chrétien senior**        | 60+ ans, lecture régulière    | Interface simple, texte lisible, offline total |
 
 ---
 
 ## 3. Différenciation
 
-| Aspect | YouVersion | VersyFlow |
-|--------|-----------|-----------|
-| Lecture biblique | Excellence | Support standard |
-| Versets favoris | Basique | Interface riche + contexte + statut mémorisation |
-| Mémorisation | Quiz très basique | **Cœur du produit** — FSRS avancé avec Rust |
-| Design | Fonctionnel | **Premium rose/frais, distinctif** |
-| Offline-first | Limité | **Total** |
-| Multilingue | Traductions multiples | **Traductions + langues UI indépendantes** |
-| Moteur de révision | Algorithme simple (SM-2 approximatif) | **FSRS (Rust)** — courbe d'oubli scientifique |
-| Modularité | Monolithique | **Architecture modulaire stricte** |
+| Aspect             | YouVersion                            | VersyFlow                                        |
+| ------------------ | ------------------------------------- | ------------------------------------------------ |
+| Lecture biblique   | Excellence                            | Support standard                                 |
+| Versets favoris    | Basique                               | Interface riche + contexte + statut mémorisation |
+| Mémorisation       | Quiz très basique                     | **Cœur du produit** — FSRS avancé avec Rust      |
+| Design             | Fonctionnel                           | **Premium rose/frais, distinctif**               |
+| Offline-first      | Limité                                | **Total**                                        |
+| Multilingue        | Traductions multiples                 | **Traductions + langues UI indépendantes**       |
+| Moteur de révision | Algorithme simple (SM-2 approximatif) | **FSRS (Rust)** — courbe d'oubli scientifique    |
+| Modularité         | Monolithique                          | **Architecture modulaire stricte**               |
 
 ---
 
@@ -56,13 +56,13 @@ En 3 actions maximum, l'utilisateur choisit un verset, lance une session de mém
 
 ### Métriques de Succès MVP
 
-| Métrique | Objectif | Mesure |
-|----------|----------|--------|
-| Taux d'onboarding complété | > 80% | Users who complete language + translation selection |
-| Premier verset mémorisé dans 48h | > 60% | Time from install to first memorization |
-| Session de mémorisation en < 3 clics | 3 clics max | Home → Select verse → Start session |
-| NPS (Net Promoter Score) | > 40 | User survey at day 7 |
-| Crash-free rate | > 99.5% | Session without crash over 3 months |
+| Métrique                             | Objectif    | Mesure                                              |
+| ------------------------------------ | ----------- | --------------------------------------------------- |
+| Taux d'onboarding complété           | > 80%       | Users who complete language + translation selection |
+| Premier verset mémorisé dans 48h     | > 60%       | Time from install to first memorization             |
+| Session de mémorisation en < 3 clics | 3 clics max | Home → Select verse → Start session                 |
+| NPS (Net Promoter Score)             | > 40        | User survey at day 7                                |
+| Crash-free rate                      | > 99.5%     | Session without crash over 3 months                 |
 
 ---
 
@@ -88,12 +88,12 @@ Les éléments suivants NE SONT PAS dans le MVP et seront abordés en V1+ unique
 
 VersyFlow se positionne à l'intersection de trois mondes:
 
-| Monde | Apport de VersyFlow |
-|-------|---------------------|
-| **Outil spirituel** | Méditation profonde, mémorisation au service de la foi |
-| **Outil scientifique** | FSRS, neurosciences de la mémorisation, data-driven |
+| Monde                  | Apport de VersyFlow                                        |
+| ---------------------- | ---------------------------------------------------------- |
+| **Outil spirituel**    | Méditation profonde, mémorisation au service de la foi     |
+| **Outil scientifique** | FSRS, neurosciences de la mémorisation, data-driven        |
 | **Expérience premium** | Design élégant, fluidité native, plaisir d'usage quotidien |
 
 ---
 
-*Document approuvé. Transmis à l'Agent B pour PRD.*
+_Document approuvé. Transmis à l'Agent B pour PRD._

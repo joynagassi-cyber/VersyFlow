@@ -85,8 +85,12 @@ describe('collections officielles Grida (gridaco/grida, Apache-2.0)', () => {
       expect(sha(portrait)).not.toBe(sha(landscape));
       expect(statSync(portrait).size).toBeGreaterThan(8_000);
       expect(statSync(landscape).size).toBeGreaterThan(8_000);
-      expect(themePortraitUrl(theme.id)).toBe(`/themes/${theme.category}/${theme.id}-portrait.webp`);
-      expect(themeLandscapeUrl(theme.id)).toBe(`/themes/${theme.category}/${theme.id}-landscape.webp`);
+      expect(themePortraitUrl(theme.id)).toBe(
+        `/themes/${theme.category}/${theme.id}-portrait.webp`,
+      );
+      expect(themeLandscapeUrl(theme.id)).toBe(
+        `/themes/${theme.category}/${theme.id}-landscape.webp`,
+      );
       expect(themeThumbUrl(theme.id)).toBe(`/themes/${theme.category}/${theme.id}-thumb.webp`);
     }
   });

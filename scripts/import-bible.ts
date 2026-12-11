@@ -25,11 +25,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { cwd } from 'node:process';
 
-import {
-  parseTranslationData,
-  BIBLE_BOOKS,
-  DEFAULT_BIBLE_TRANSLATIONS,
-} from '@/domains/bible';
+import { parseTranslationData, BIBLE_BOOKS, DEFAULT_BIBLE_TRANSLATIONS } from '@/domains/bible';
 
 interface ImportReport {
   translationId: string;
@@ -60,10 +56,7 @@ function readFile(root: string, translationId: string): string {
   return readFileSync(sourcePath, 'utf-8');
 }
 
-export function runImport(
-  translationId: string,
-  root: string = defaultRoot(),
-): ImportReport {
+export function runImport(translationId: string, root: string = defaultRoot()): ImportReport {
   const sourcePath = join(root, 'data', 'bible', `${translationId}.json`);
   const raw = readFile(root, translationId);
   const data: unknown = JSON.parse(raw);

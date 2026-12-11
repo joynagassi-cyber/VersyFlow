@@ -22,7 +22,7 @@ export class FamilyRepositoryLocal implements IFamilyRepository {
   }
 
   async findByOwnerId(ownerId: string): Promise<Family[]> {
-    return Array.from(this.families.values()).filter(f => f.ownerId === ownerId);
+    return Array.from(this.families.values()).filter((f) => f.ownerId === ownerId);
   }
 
   async create(family: Omit<Family, 'id' | 'createdAt'>): Promise<Family> {
@@ -55,7 +55,7 @@ export class FamilyRepositoryLocal implements IFamilyRepository {
   }
 
   async getMembers(familyId: string): Promise<FamilyMembership[]> {
-    return Array.from(this.memberships.values()).filter(m => m.familyId === familyId);
+    return Array.from(this.memberships.values()).filter((m) => m.familyId === familyId);
   }
 
   async addMember(

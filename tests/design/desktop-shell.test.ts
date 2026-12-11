@@ -40,9 +40,7 @@ const channel = (v: number) => {
 function luminance(hex: string): number {
   const n = parseInt(hex.replace('#', ''), 16);
   return (
-    0.2126 * channel((n >> 16) & 255) +
-    0.7152 * channel((n >> 8) & 255) +
-    0.0722 * channel(n & 255)
+    0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255)
   );
 }
 
@@ -74,7 +72,9 @@ describe('coquille bureau — largeur pilotée par une seule variable', () => {
 
   it('déclare les deux états mémorisés à partir de 1024 px', () => {
     expect(css).toMatch(/@media \(min-width: 1024px\)/);
-    expect(css).toMatch(/:root\[data-rail='expanded'\][\s\S]{0,120}--rail:\s*var\(--rail-expanded\)/);
+    expect(css).toMatch(
+      /:root\[data-rail='expanded'\][\s\S]{0,120}--rail:\s*var\(--rail-expanded\)/,
+    );
     expect(css).toMatch(/:root\[data-rail='collapsed'\]\s*\{\s*--rail:\s*var\(--rail-collapsed\)/);
   });
 
@@ -135,7 +135,9 @@ describe('coquille bureau — colonne d’écran', () => {
   });
 
   it('donne une mesure de lecture au-dessus de 1024 px', () => {
-    expect(css).toMatch(/@media \(min-width: 1024px\)[\s\S]{0,400}\.screen-column \{\s*max-width: var\(--reading-wide\)/);
+    expect(css).toMatch(
+      /@media \(min-width: 1024px\)[\s\S]{0,400}\.screen-column \{\s*max-width: var\(--reading-wide\)/,
+    );
     expect(css).toMatch(/\.screen-column-narrow \{\s*max-width: var\(--reading-width\)/);
   });
 
@@ -222,11 +224,7 @@ describe('coquille bureau — couverture des écrans', () => {
   });
 
   it('aucun plafond téléphone ne subsiste hors barre d’onglets', () => {
-    const hits = execSync(
-      "grep -rIl 'max-w-md' --include=*.tsx app src || true",
-    )
-      .toString()
-      .trim();
+    const hits = execSync("grep -rIl 'max-w-md' --include=*.tsx app src || true").toString().trim();
     const files = hits ? hits.split('\n') : [];
     expect(files.filter((f: string) => !f.includes('BottomTabs'))).toEqual([]);
   });

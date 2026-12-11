@@ -25,8 +25,7 @@ import { persist } from 'zustand/middleware';
 export type ChallengeKind = 'passage' | 'collectif' | 'serie';
 export type ChallengeUnit = 'verses' | 'reviews' | 'days';
 export type SessionMode = 'flashcard' | 'writing' | 'masking';
-export type ActivityKind =
-  'challenge-done' | 'level-up' | 'missed' | 'challenge-started';
+export type ActivityKind = 'challenge-done' | 'level-up' | 'missed' | 'challenge-started';
 export type ResetDay = 'monday' | 'sunday' | 'first-of-month';
 
 export interface FamilyChallenge {
@@ -112,37 +111,22 @@ export interface FamilyRoomState {
     >,
   ) => FamilyChallenge;
   joinChallenge: (challengeId: string, participant: string) => void;
-  advanceChallenge: (
-    challengeId: string,
-    participant: string,
-    amount?: number,
-  ) => void;
+  advanceChallenge: (challengeId: string, participant: string, amount?: number) => void;
   completeChallenge: (challengeId: string) => void;
 
   planSession: (
-    input: Pick<
-      FamilySession,
-      'familyId' | 'passage' | 'mode' | 'participants'
-    > & { startNow?: boolean },
+    input: Pick<FamilySession, 'familyId' | 'passage' | 'mode' | 'participants'> & {
+      startNow?: boolean;
+    },
   ) => FamilySession;
   startSession: (sessionId: string) => void;
   endSession: (sessionId: string) => void;
-  recordCards: (
-    sessionId: string,
-    participant: string,
-    known: number,
-    total: number,
-  ) => void;
+  recordCards: (sessionId: string, participant: string, known: number, total: number) => void;
 
-  addActivity: (
-    input: Pick<FamilyActivityEntry, 'familyId' | 'actor' | 'kind' | 'target'>,
-  ) => void;
+  addActivity: (input: Pick<FamilyActivityEntry, 'familyId' | 'actor' | 'kind' | 'target'>) => void;
   react: (activityId: string, reaction: string) => void;
 
-  updateSettings: (
-    familyId: string,
-    patch: Partial<FamilyRoomSettings>,
-  ) => void;
+  updateSettings: (familyId: string, patch: Partial<FamilyRoomSettings>) => void;
   settingsFor: (familyId: string) => FamilyRoomSettings;
 
   /** Efface l'état d'une famille (quitter / réinitialiser). */
@@ -242,10 +226,7 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
               amount <= 0
             )
               return c;
-            const next = Math.min(
-              c.target,
-              (c.progress[participant] ?? 0) + Math.floor(amount),
-            );
+            const next = Math.min(c.target, (c.progress[participant] ?? 0) + Math.floor(amount));
             return { ...c, progress: { ...c.progress, [participant]: next } };
           }),
         })),
@@ -256,9 +237,7 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
           !challenge ||
           challenge.status === 'done' ||
           !challenge.participants.length ||
-          !challenge.participants.every(
-            (p) => (challenge.progress[p] ?? 0) >= challenge.target,
-          )
+          !challenge.participants.every((p) => (challenge.progress[p] ?? 0) >= challenge.target)
         )
           return;
         set((state) => ({
@@ -285,11 +264,9 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
           !input.participants.length ||
           input.participants.some(
             (p) =>
-              !p.name.trim() ||
-              !['online', 'offline', 'invited', 'declined'].includes(p.state),
+              !p.name.trim() || !['online', 'offline', 'invited', 'declined'].includes(p.state),
           ) ||
-          new Set(input.participants.map((p) => p.name)).size !==
-            input.participants.length
+          new Set(input.participants.map((p) => p.name)).size !== input.participants.length
         )
           throw new Error('Invalid session');
         const before = get();
@@ -319,18 +296,14 @@ export const useFamilyRoomStore = create<FamilyRoomState>()(
       startSession: (sessionId) =>
         set((state) => ({
           sessions: state.sessions.map((s) =>
-            s.id === sessionId
-              ? { ...s, startedAt: s.startedAt ?? Date.now() }
-              : s,
+            s.id === sessionId ? { ...s, startedAt: s.startedAt ?? Date.now() } : s,
           ),
         })),
 
       endSession: (sessionId) =>
         set((state) => ({
           sessions: state.sessions.map((s) =>
-            s.id === sessionId && !s.endedAt
-              ? { ...s, endedAt: Date.now() }
-              : s,
+            s.id === sessionId && !s.endedAt ? { ...s, endedAt: Date.now() } : s,
           ),
         })),
 

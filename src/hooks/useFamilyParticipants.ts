@@ -9,14 +9,10 @@ export function useFamilyParticipants(members: FamilyMemberView[]) {
       !!member.name.trim() &&
       members.filter((other) => other.name === member.name).length === 1,
   );
-  const selected = eligible.filter(
-    (member) => !excluded.includes(member.accountId),
-  );
+  const selected = eligible.filter((member) => !excluded.includes(member.accountId));
   const toggle = (id: string) =>
     setExcluded((previous) =>
-      previous.includes(id)
-        ? previous.filter((value) => value !== id)
-        : [...previous, id],
+      previous.includes(id) ? previous.filter((value) => value !== id) : [...previous, id],
     );
   return { eligible, selected, toggle };
 }

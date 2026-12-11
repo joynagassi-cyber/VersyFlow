@@ -3,10 +3,9 @@
  * Run this script to audit and fix all hardcoded color values
  */
 /* Legacy one-off script (déjà exécuté 2026-08) — conservé pour référence. */
-/* eslint-disable @typescript-eslint/no-var-requires, no-dupe-keys */
 
-const fs = require('fs');
-const path = require('path');
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
 // Hardcoded color mappings from the design system
 const COLOR_REPLACEMENTS = {
@@ -117,6 +116,6 @@ for (const result of results) {
 
 console.log(`\nTotal: ${totalIssues} hardcoded color instances across ${results.length} files`);
 console.log('\nTo fix these issues, update each file to:');
-console.log('1. Import { useAppTheme } from \'@/theme/useTheme\'');
+console.log("1. Import { useAppTheme } from '@/theme/useTheme'");
 console.log('2. Destructure colors from useAppTheme()');
 console.log('3. Replace hardcoded colors with colors.tokenName');

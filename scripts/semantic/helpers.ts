@@ -14,7 +14,11 @@ export type ConceptRole = (typeof CONCEPT_ROLES)[number];
 export const CONCEPT_RELATION_TYPES = ['RELATED', 'CONTRASTS', 'SUPPORTS', 'CHILD_OF'] as const;
 export type ConceptRelationType = (typeof CONCEPT_RELATION_TYPES)[number];
 
-export const VERSE_RELATION_TYPES = ['CROSS_REFERENCE', 'SHARED_CONCEPT', 'SAME_COMMUNITY'] as const;
+export const VERSE_RELATION_TYPES = [
+  'CROSS_REFERENCE',
+  'SHARED_CONCEPT',
+  'SAME_COMMUNITY',
+] as const;
 export type VerseRelationType = (typeof VERSE_RELATION_TYPES)[number];
 
 export const CONCEPT_STATUSES = ['unresolved', 'accepted', 'rejected'] as const;
@@ -39,13 +43,16 @@ export function verseKey(bookId: string, chapter: number, verse: number): string
 }
 
 /** Parse a canonical verse key back into its parts, or null if malformed. */
-export function parseVerseKey(key: string): { bookId: string; chapter: number; verse: number } | null {
+export function parseVerseKey(
+  key: string,
+): { bookId: string; chapter: number; verse: number } | null {
   const m = /^([a-z0-9]+):(\d+):(\d+)$/i.exec(String(key).trim());
   if (!m) return null;
   const bookId = m[1].toLowerCase();
   const chapter = Number(m[2]);
   const verse = Number(m[3]);
-  if (!Number.isInteger(chapter) || !Number.isInteger(verse) || chapter < 1 || verse < 1) return null;
+  if (!Number.isInteger(chapter) || !Number.isInteger(verse) || chapter < 1 || verse < 1)
+    return null;
   return { bookId, chapter, verse };
 }
 
@@ -81,7 +88,10 @@ export function fnv1a(input: string): number {
  * stable across runs, which is what idempotency requires.
  */
 export function detUuid(seed: string): string {
-  const f = (suffix: string, len: number) => fnv1a(seed + ':' + suffix).toString(16).padStart(len, '0');
+  const f = (suffix: string, len: number) =>
+    fnv1a(seed + ':' + suffix)
+      .toString(16)
+      .padStart(len, '0');
   const h = f('a', 8) + f('b', 4) + f('c', 4) + f('d', 4) + f('e', 12);
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${h[16]}${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
@@ -116,7 +126,16 @@ export function conceptKey(source: string, label: string): string {
 export function tokens(label: string): string[] {
   return casefold(label)
     .split(/[^a-z0-9'’-]+/i)
-    .filter((t) => t.length > 1 && t !== 'of' && t !== 'la' && t !== 'le' && t !== 'les' && t !== 'un' && t !== 'une');
+    .filter(
+      (t) =>
+        t.length > 1 &&
+        t !== 'of' &&
+        t !== 'la' &&
+        t !== 'le' &&
+        t !== 'les' &&
+        t !== 'un' &&
+        t !== 'une',
+    );
 }
 
 /** Jaccard similarity over word sets, in [0,1]. */

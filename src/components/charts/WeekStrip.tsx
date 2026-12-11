@@ -33,9 +33,15 @@ export function WeekStrip({
         const ratio = value / max;
         const isToday = index === todayIndex;
         return (
-          <div key={`${labels[index]}-${index}`} className="flex flex-1 flex-col items-center gap-1">
+          <div
+            key={`${labels[index]}-${index}`}
+            className="flex flex-1 flex-col items-center gap-1"
+          >
             <div className="flex w-full flex-1 items-end justify-center" style={{ height }}>
-              <span className="relative flex w-2 items-end justify-center rounded-full bg-surface-tint" style={{ height: '100%' }}>
+              <span
+                className="relative flex w-2 items-end justify-center rounded-full bg-surface-tint"
+                style={{ height: '100%' }}
+              >
                 <span
                   className="w-2 rounded-full transition-[height] duration-300 motion-reduce:transition-none"
                   style={{
@@ -49,7 +55,8 @@ export function WeekStrip({
             </div>
             <span
               className={
-                'text-2xs leading-none ' + (isToday ? 'font-bold text-text-primary' : 'text-text-muted')
+                'text-2xs leading-none ' +
+                (isToday ? 'font-bold text-text-primary' : 'text-text-muted')
               }
             >
               {labels[index]}

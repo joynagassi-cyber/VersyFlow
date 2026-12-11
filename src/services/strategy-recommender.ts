@@ -7,7 +7,11 @@ import type { VerificationResult } from '@/domains/memorization/entities';
 import { ExerciseStrategy } from '@/domains/memorization/entities';
 import type { IFatigueDetector } from '@/domains/memorization/fatigue-detector';
 import { FatigueDetector } from '@/services/fatigue-detector';
-import type { IStrategyRecommendor, Recommendation, RecommendationContext } from '@/domains/memorization/strategy-recommender-port';
+import type {
+  IStrategyRecommendor,
+  Recommendation,
+  RecommendationContext,
+} from '@/domains/memorization/strategy-recommender-port';
 import { WordFailureTracker } from '@/services/word-failure-tracker';
 
 export class StrategyRecommendor implements IStrategyRecommendor {
@@ -35,10 +39,17 @@ export class StrategyRecommendor implements IStrategyRecommendor {
   }
 
   private computeRecommendation(context: RecommendationContext): Recommendation {
-    const fatigueLevel = context.fatigueLevel !== undefined
-      ? context.fatigueLevel
-      : this.fatigueDetector.getFatigueLevel();
-    const verification = context.verification || { score: 0.5, correctWords: [], missingWords: [], extraWords: [], substitutedWords: [] };
+    const fatigueLevel =
+      context.fatigueLevel !== undefined
+        ? context.fatigueLevel
+        : this.fatigueDetector.getFatigueLevel();
+    const verification = context.verification || {
+      score: 0.5,
+      correctWords: [],
+      missingWords: [],
+      extraWords: [],
+      substitutedWords: [],
+    };
     const wordFailures = context.wordFailures || [];
 
     // High fatigue → use easier strategy
@@ -64,7 +75,8 @@ export class StrategyRecommendor implements IStrategyRecommendor {
       return {
         strategy: 'incremental-reveal',
         confidence: Math.min(0.8, 1 - verification.score),
-        rationale: 'Plusieurs erreurs détectées — révélation incrémentale pour guider l\'utilisateur',
+        rationale:
+          "Plusieurs erreurs détectées — révélation incrémentale pour guider l'utilisateur",
       };
     }
 
@@ -88,13 +100,17 @@ export class StrategyRecommendor implements IStrategyRecommendor {
   /**
    * Record performance data for future recommendations
    */
-  recordPerformance(recordId: string, verification?: VerificationResult, fatigueLevel?: number): void {
+  recordPerformance(
+    recordId: string,
+    verification?: VerificationResult,
+    fatigueLevel?: number,
+  ): void {
     if (verification) {
       // Track word failures from verification result
-      verification.missingWords.forEach(word => {
+      verification.missingWords.forEach((word) => {
         this.wordFailureTracker.recordFailure(word, 0, Date.now());
       });
-      verification.substitutedWords.forEach(sub => {
+      verification.substitutedWords.forEach((sub) => {
         this.wordFailureTracker.recordFailure(sub.expected, 0, Date.now());
       });
     }
@@ -129,14 +145,17 @@ export class StrategyRecommendor implements IStrategyRecommendor {
    * - high stability (> 5) -> flashcard
    * - very high stability (> 10) -> recall-writing
    */
-  recommendStrategy(wordPerformance: Array<{ word: string; errorCount?: number; totalAttempts?: number }>, avgStability: number): string {
+  recommendStrategy(
+    wordPerformance: Array<{ word: string; errorCount?: number; totalAttempts?: number }>,
+    avgStability: number,
+  ): string {
     if (wordPerformance.length === 0) {
       if (avgStability > 10) return 'recall-writing';
       if (avgStability > 5) return 'flashcard';
       return 'progressive-masking';
     }
 
-    const hasErrors = wordPerformance.some(w => (w.errorCount ?? 0) > 0);
+    const hasErrors = wordPerformance.some((w) => (w.errorCount ?? 0) > 0);
     if (hasErrors) return 'smart-masking';
 
     if (avgStability > 10) return 'recall-writing';
@@ -148,13 +167,15 @@ export class StrategyRecommendor implements IStrategyRecommendor {
    * Calculate a difficulty score (0-1) from word performance data.
    * Returns 0 for empty input, otherwise the average error rate across words.
    */
-  calculateDifficultyScore(wordPerformance: Array<{ word: string; errorCount?: number; totalAttempts?: number }>): number {
+  calculateDifficultyScore(
+    wordPerformance: Array<{ word: string; errorCount?: number; totalAttempts?: number }>,
+  ): number {
     if (wordPerformance.length === 0) return 0;
 
     let totalErrorRate = 0;
     for (const wp of wordPerformance) {
       const errors = wp.errorCount ?? 0;
-      const attempts = wp.totalAttempts ?? (wp.errorCount ?? 0);
+      const attempts = wp.totalAttempts ?? wp.errorCount ?? 0;
       totalErrorRate += attempts > 0 ? errors / attempts : 0;
     }
     return Math.min(1, totalErrorRate / wordPerformance.length);

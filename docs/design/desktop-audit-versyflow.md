@@ -8,38 +8,38 @@ dépôt, pas celles de l'exemple.
 
 ## 1. Constats chiffrés
 
-| # | Constat | Mesure | Commande |
-| --- | --- | --- | --- |
-| 1 | Aucune coquille de bureau : pas de `rail`, pas de `sidebar`, pas de `--rail` | 0 occurrence de `rail`/`--rail` dans `src` | `grep -rn "rail" src app` |
-| 2 | L'interface est une colonne téléphone tendue sur grand écran | `max-w-md` **42** fois (448 px), `max-w-lg/xl/2xl` **0** | `grep -rIo "max-w-md" app src \| wc -l` |
-| 3 | Aucun point de rupture exploité | `md:` **0**, `lg:` **1**, `xl:` **0** | `grep -rIo "lg:" app src \| wc -l` |
-| 4 | Navigation unique mais mobile | barre d'onglets basse `mx-auto max-w-md` → pastille flottante centrée sur 1440 px | `src/components/navigation/BottomTabs.tsx` |
-| 5 | Icônes : deux bibliothèques | **72** fichiers `lucide-react`, **5** fichiers `@hugeicons/*` | `grep -rIl "from 'lucide-react'" app src \| wc -l` |
-| 6 | Couleurs en dur : faible dette | **4** fichiers, **7** occurrences de `#RRGGBB` en `.tsx` | `grep -rIo "#[0-9a-fA-F]\{6\}" app src` |
-| 7 | Jetons existants | **30** variables `--color-*` (clair + sombre), pont Tailwind `bg-surface`, `text-text-muted`… | `grep -o "\-\-color-[a-z0-9-]*" src/styles/globals.css` |
-| 8 | Feuilles modales | **6** `IonModal`, **8** occurrences « Sheet » | `grep -rIo "IonModal" app src \| wc -l` |
-| 9 | En-têtes collants | **6** occurrences de `sticky` | `grep -rIo "sticky" app src \| wc -l` |
-| 10 | Écrans à adapter | **63** fichiers `.tsx` sous `app/` | `find app -name "*.tsx" \| wc -l` |
-| 11 | Tests existants | **111** fichiers de test, `vitest` présent | `find . -name "*.test.ts*" \| wc -l` |
-| 12 | TypeScript | `tsc -p tsconfig.app.json --noEmit` → **0 erreur** | `npx tsc …` |
+| #   | Constat                                                                      | Mesure                                                                                        | Commande                                                |
+| --- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 1   | Aucune coquille de bureau : pas de `rail`, pas de `sidebar`, pas de `--rail` | 0 occurrence de `rail`/`--rail` dans `src`                                                    | `grep -rn "rail" src app`                               |
+| 2   | L'interface est une colonne téléphone tendue sur grand écran                 | `max-w-md` **42** fois (448 px), `max-w-lg/xl/2xl` **0**                                      | `grep -rIo "max-w-md" app src \| wc -l`                 |
+| 3   | Aucun point de rupture exploité                                              | `md:` **0**, `lg:` **1**, `xl:` **0**                                                         | `grep -rIo "lg:" app src \| wc -l`                      |
+| 4   | Navigation unique mais mobile                                                | barre d'onglets basse `mx-auto max-w-md` → pastille flottante centrée sur 1440 px             | `src/components/navigation/BottomTabs.tsx`              |
+| 5   | Icônes : deux bibliothèques                                                  | **72** fichiers `lucide-react`, **5** fichiers `@hugeicons/*`                                 | `grep -rIl "from 'lucide-react'" app src \| wc -l`      |
+| 6   | Couleurs en dur : faible dette                                               | **4** fichiers, **7** occurrences de `#RRGGBB` en `.tsx`                                      | `grep -rIo "#[0-9a-fA-F]\{6\}" app src`                 |
+| 7   | Jetons existants                                                             | **30** variables `--color-*` (clair + sombre), pont Tailwind `bg-surface`, `text-text-muted`… | `grep -o "\-\-color-[a-z0-9-]*" src/styles/globals.css` |
+| 8   | Feuilles modales                                                             | **6** `IonModal`, **8** occurrences « Sheet »                                                 | `grep -rIo "IonModal" app src \| wc -l`                 |
+| 9   | En-têtes collants                                                            | **6** occurrences de `sticky`                                                                 | `grep -rIo "sticky" app src \| wc -l`                   |
+| 10  | Écrans à adapter                                                             | **63** fichiers `.tsx` sous `app/`                                                            | `find app -name "*.tsx" \| wc -l`                       |
+| 11  | Tests existants                                                              | **111** fichiers de test, `vitest` présent                                                    | `find . -name "*.test.ts*" \| wc -l`                    |
+| 12  | TypeScript                                                                   | `tsc -p tsconfig.app.json --noEmit` → **0 erreur**                                            | `npx tsc …`                                             |
 
 ## 2. Ce que le méta-prompt demandait et qui NE s'applique pas
 
-| Demande Einnote | Réalité VersyFlow | Décision |
-| --- | --- | --- |
-| `@phosphor-icons/react` partout | Hugeicons imposé par le commanditaire (`@hugeicons/react@1.1.10`) | **Hugeicons reste** ; Lucide est la dette à résorber (§ 5) |
-| pnpm | `npm ci`/`--ignore-scripts` (build natif) | inchangé |
-| Quill, `@xyflow/react`, `ts-fsrs` éditeur | éditeur de notes absent, versets + mémo | sans objet |
-| 23 palettes + 34 fonds + signatures | 25 presets tweakcn + 15 gradients + 100 thèmes image | le système existant **gagne** |
-| `docs/DESKTOP.md` déjà arbitré | n'existe pas | ce document + `docs/wireframes/desktop-shell.html` |
+| Demande Einnote                           | Réalité VersyFlow                                                 | Décision                                                   |
+| ----------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------- |
+| `@phosphor-icons/react` partout           | Hugeicons imposé par le commanditaire (`@hugeicons/react@1.1.10`) | **Hugeicons reste** ; Lucide est la dette à résorber (§ 5) |
+| pnpm                                      | `npm ci`/`--ignore-scripts` (build natif)                         | inchangé                                                   |
+| Quill, `@xyflow/react`, `ts-fsrs` éditeur | éditeur de notes absent, versets + mémo                           | sans objet                                                 |
+| 23 palettes + 34 fonds + signatures       | 25 presets tweakcn + 15 gradients + 100 thèmes image              | le système existant **gagne**                              |
+| `docs/DESKTOP.md` déjà arbitré            | n'existe pas                                                      | ce document + `docs/wireframes/desktop-shell.html`         |
 
 ## 3. Décisions de mise en page (arbitrées ici)
 
-| Seuil | Navigation | Contenu |
-| --- | --- | --- |
-| < 1024 px | barre d'onglets basse + tiroir hamburger (existant) | colonnes actuelles (`max-w-md`) |
-| ≥ 1024 px | **rail** 264 px, repliable à 88 px | colonne centrée, plafond porté par page |
-| ≥ 1280 px | idem | listes jusqu'à 1060 px, lecture 720 px |
+| Seuil     | Navigation                                          | Contenu                                 |
+| --------- | --------------------------------------------------- | --------------------------------------- |
+| < 1024 px | barre d'onglets basse + tiroir hamburger (existant) | colonnes actuelles (`max-w-md`)         |
+| ≥ 1024 px | **rail** 264 px, repliable à 88 px                  | colonne centrée, plafond porté par page |
+| ≥ 1280 px | idem                                                | listes jusqu'à 1060 px, lecture 720 px  |
 
 - Une **seule** variable pilote la largeur : `--rail` (0 / 88 / 264 px).
   `.app-main { margin-left: var(--rail) }` — rien d'autre ne connaît la largeur.

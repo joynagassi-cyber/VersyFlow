@@ -50,11 +50,15 @@ export function useRouter(): Router {
   return { push, replace, back, dismiss };
 }
 
-export function useLocalSearchParams<T extends Record<string, string | undefined> = Record<string, string | undefined>>(): T {
+export function useLocalSearchParams<
+  T extends Record<string, string | undefined> = Record<string, string | undefined>,
+>(): T {
   const [searchParams] = useSearchParams();
   const params = useParams();
   const result: Record<string, string | undefined> = { ...params };
-  searchParams.forEach((value, key) => { result[key] = value; });
+  searchParams.forEach((value, key) => {
+    result[key] = value;
+  });
   return result as T;
 }
 

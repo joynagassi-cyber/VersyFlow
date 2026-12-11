@@ -28,13 +28,7 @@ export function measuredLayoutFor(path: string, viewport: number) {
 }
 /** Numeric projection of the actual mock DOM. No page text or private values
  * are present in the manifest. Global navigation stays real, outside this box. */
-export function MeasuredRouteSkeleton({
-  path,
-  label,
-}: {
-  path: string;
-  label: string;
-}) {
+export function MeasuredRouteSkeleton({ path, label }: { path: string; label: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState(() =>
     typeof window === 'undefined' ? 390 : window.innerWidth,
@@ -52,11 +46,7 @@ export function MeasuredRouteSkeleton({
     return (
       <div
         key={index}
-        className={
-          surface
-            ? 'measured-skeleton-surface'
-            : 'skeleton measured-skeleton-shape'
-        }
+        className={surface ? 'measured-skeleton-surface' : 'skeleton measured-skeleton-shape'}
         style={{
           left: `${(100 * x) / layout.width}%`,
           top: y,

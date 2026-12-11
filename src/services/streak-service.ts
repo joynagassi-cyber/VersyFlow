@@ -39,7 +39,10 @@ export class StreakService {
       const reviewTimes: number[] = [];
       for (const record of records) {
         if (record.lastReviewedAt) reviewTimes.push(record.lastReviewedAt);
-        const logs = await this.memorizationService.getReviewLogsForRecord(record.id, this.profileId);
+        const logs = await this.memorizationService.getReviewLogsForRecord(
+          record.id,
+          this.profileId,
+        );
         for (const log of logs) {
           reviewTimes.push(log.answeredAt);
         }
@@ -54,7 +57,7 @@ export class StreakService {
 
       for (let i = 0; i <= today; i++) {
         const checkDay = today - i;
-        const hasActivity = reviewTimes.some(ts => Math.floor(ts / 86400000) === checkDay);
+        const hasActivity = reviewTimes.some((ts) => Math.floor(ts / 86400000) === checkDay);
         if (hasActivity) {
           currentStreak++;
         } else {
@@ -152,4 +155,3 @@ export const streakService = {
     }
   },
 };
-

@@ -83,9 +83,9 @@ export const DEFAULT_LANGUAGE = 'fr';
 export const FALLBACK_LANGUAGE = 'en';
 
 /** Direction follows the actual scripts shipped by our locale resources. */
-export const RTL_LANGUAGES = SUPPORTED_LANGUAGES.filter(
-  (language) => language.rtl,
-).map((language) => language.code);
+export const RTL_LANGUAGES = SUPPORTED_LANGUAGES.filter((language) => language.rtl).map(
+  (language) => language.code,
+);
 
 export function isRTL(code: string): boolean {
   return RTL_LANGUAGES.includes(normalizeLocaleCode(code));
@@ -97,23 +97,14 @@ export function normalizeLocaleCode(raw: string | null | undefined): string {
   const lower = raw.trim().toLowerCase().replace(/_/g, '-');
   // Deprecated language aliases still emitted by some devices.
   const parts = lower.split('-');
-  const bare =
-    ({ iw: 'he', in: 'id' } as Record<string, string>)[parts[0]] ?? parts[0];
+  const bare = ({ iw: 'he', in: 'id' } as Record<string, string>)[parts[0]] ?? parts[0];
   if (bare === 'zh') {
     if (parts.includes('hans')) return 'zh';
-    if (
-      parts.includes('hant') ||
-      parts.some((part) => ['tw', 'hk', 'mo'].includes(part))
-    )
+    if (parts.includes('hant') || parts.some((part) => ['tw', 'hk', 'mo'].includes(part)))
       return 'zh-Hant';
     return 'zh';
   }
-  const exact = SUPPORTED_LANGUAGES.find(
-    (language) => language.code.toLowerCase() === lower,
-  );
+  const exact = SUPPORTED_LANGUAGES.find((language) => language.code.toLowerCase() === lower);
   if (exact) return exact.code;
-  return (
-    SUPPORTED_LANGUAGES.find((language) => language.code === bare)?.code ??
-    DEFAULT_LANGUAGE
-  );
+  return SUPPORTED_LANGUAGES.find((language) => language.code === bare)?.code ?? DEFAULT_LANGUAGE;
 }

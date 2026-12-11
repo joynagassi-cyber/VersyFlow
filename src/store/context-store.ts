@@ -48,7 +48,10 @@ export const useContextStore = create<ContextState>()(
         set({
           activeContext: 'family',
           activeFamilyId: familyId,
-          personalSnapshot: { activeProfileId: get().activeLearnerId, activeFamilyId: get().activeFamilyId },
+          personalSnapshot: {
+            activeProfileId: get().activeLearnerId,
+            activeFamilyId: get().activeFamilyId,
+          },
         });
       },
 
@@ -80,7 +83,12 @@ export const useContextStore = create<ContextState>()(
       },
 
       resetContext: () =>
-        set({ activeContext: 'personal', activeFamilyId: null, activeLearnerId: null, personalSnapshot: null }),
+        set({
+          activeContext: 'personal',
+          activeFamilyId: null,
+          activeLearnerId: null,
+          personalSnapshot: null,
+        }),
     }),
     {
       name: 'versyflow-context-storage',

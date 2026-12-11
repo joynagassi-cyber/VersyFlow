@@ -37,4 +37,4 @@ function scanDir(dir) {
 
 const results = scanDir('app');
 console.log('Fixed ' + results.length + ' files with double colon issue');
-results.slice(0, 5).forEach(r => console.log('  ' + r));
+results.slice(0, 5).forEach((r) => console.log('  ' + r));

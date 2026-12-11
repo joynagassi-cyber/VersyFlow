@@ -26,5 +26,8 @@ export function createTranslationComparisonService(
 }
 
 export { TranslationComparisonEngine };
-export type { ITranslationComparisonEngine, BibleReference, TranslationComparisonResult }
-  from '@/capabilities/comparison/translation-comparison';
+export type {
+  ITranslationComparisonEngine,
+  BibleReference,
+  TranslationComparisonResult,
+} from '@/capabilities/comparison/translation-comparison';

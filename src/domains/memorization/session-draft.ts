@@ -55,7 +55,9 @@ export function memorizationDraftKey(params: MemorizationDraftKeyParams): string
     params.chapter,
     params.verseStart,
     params.verseEnd,
-  ].map(part).join(':');
+  ]
+    .map(part)
+    .join(':');
 }
 
 const isFiniteNumber = (value: unknown): value is number =>
@@ -63,9 +65,9 @@ const isFiniteNumber = (value: unknown): value is number =>
 
 const normalizeIndices = (value: unknown): number[] => {
   if (!Array.isArray(value)) return [];
-  return [...new Set(value.filter((index): index is number =>
-    Number.isSafeInteger(index) && index >= 0,
-  ))].sort((a, b) => a - b);
+  return [
+    ...new Set(value.filter((index): index is number => Number.isSafeInteger(index) && index >= 0)),
+  ].sort((a, b) => a - b);
 };
 
 export function parseMemorizationSessionDraft(
@@ -83,29 +85,38 @@ export function parseMemorizationSessionDraft(
       value.chapter !== expected.chapter ||
       value.verseStart !== expected.verseStart ||
       value.verseEnd !== expected.verseEnd
-    ) return null;
+    )
+      return null;
 
     const currentIndex = value.currentIndex;
-    if (!Number.isSafeInteger(currentIndex) ||
-        currentIndex == null ||
-        currentIndex < 0 ||
-        currentIndex >= expected.verseEnd - expected.verseStart + 1) return null;
+    if (
+      !Number.isSafeInteger(currentIndex) ||
+      currentIndex == null ||
+      currentIndex < 0 ||
+      currentIndex >= expected.verseEnd - expected.verseStart + 1
+    )
+      return null;
 
     const pendingAttempts = Array.isArray(value.pendingAttempts)
-      ? value.pendingAttempts.filter((attempt): attempt is PendingSessionDraftV1 => {
-          if (!attempt || typeof attempt !== 'object') return false;
-          return (
-            Number.isSafeInteger(attempt.index) && attempt.index >= 0 &&
-            typeof attempt.attemptId === 'string' && attempt.attemptId.length > 0 &&
-            typeof attempt.commitToken === 'string' && attempt.commitToken.length > 0 &&
-            isFiniteNumber(attempt.rating) &&
-            isFiniteNumber(attempt.answeredAt) &&
-            (attempt.sessionId === null || typeof attempt.sessionId === 'string') &&
-            (attempt.startedAt === null || isFiniteNumber(attempt.startedAt)) &&
-            typeof attempt.recordSaved === 'boolean' &&
-            typeof attempt.logSaved === 'boolean'
-          );
-        }).map((attempt) => ({ ...attempt }))
+      ? value.pendingAttempts
+          .filter((attempt): attempt is PendingSessionDraftV1 => {
+            if (!attempt || typeof attempt !== 'object') return false;
+            return (
+              Number.isSafeInteger(attempt.index) &&
+              attempt.index >= 0 &&
+              typeof attempt.attemptId === 'string' &&
+              attempt.attemptId.length > 0 &&
+              typeof attempt.commitToken === 'string' &&
+              attempt.commitToken.length > 0 &&
+              isFiniteNumber(attempt.rating) &&
+              isFiniteNumber(attempt.answeredAt) &&
+              (attempt.sessionId === null || typeof attempt.sessionId === 'string') &&
+              (attempt.startedAt === null || isFiniteNumber(attempt.startedAt)) &&
+              typeof attempt.recordSaved === 'boolean' &&
+              typeof attempt.logSaved === 'boolean'
+            );
+          })
+          .map((attempt) => ({ ...attempt }))
       : [];
 
     return {
@@ -130,9 +141,7 @@ export function parseMemorizationSessionDraft(
   }
 }
 
-export function stringifyMemorizationSessionDraft(
-  draft: MemorizationSessionDraftV1,
-): string {
+export function stringifyMemorizationSessionDraft(draft: MemorizationSessionDraftV1): string {
   return JSON.stringify({
     ...draft,
     ratedIndices: normalizeIndices(draft.ratedIndices),

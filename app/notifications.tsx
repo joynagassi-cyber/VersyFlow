@@ -210,17 +210,21 @@ export default function NotificationsScreen() {
       setNotifications((prev) => [item, ...prev].slice(0, 30));
     };
     const payloadOf = (ev: DomainEvent): Record<string, unknown> => ev.payload;
+    // `unknown` ne doit jamais être stringifié à l'aveugle : un payload
+    // malformé afficherait « [object Object] » dans la notification.
+    const payloadText = (value: unknown): string =>
+      typeof value === 'string' || typeof value === 'number' ? String(value) : '';
     const onMemorized = (ev: DomainEvent) =>
       toLive(
         'reminder',
         tRef.current('notifications.memorizedTitle', 'Verset memorise'),
-        String(payloadOf(ev).reference ?? ''),
+        payloadText(payloadOf(ev).reference),
       );
     const onReview = (ev: DomainEvent) =>
       toLive(
         'system',
         tRef.current('notifications.reviewDoneTitle', 'Revision terminee'),
-        String(payloadOf(ev).reference ?? ''),
+        payloadText(payloadOf(ev).reference),
       );
     const onMilestone = () =>
       toLive(
@@ -232,7 +236,7 @@ export default function NotificationsScreen() {
       toLive(
         'system',
         tRef.current('notifications.streakLive', 'Serie prolongee'),
-        String(payloadOf(ev).streak ?? ''),
+        payloadText(payloadOf(ev).streak),
       );
     eventBus.on(DomainEventTypes.VERSE_MEMORIZED, onMemorized);
     eventBus.on(DomainEventTypes.REVIEW_COMPLETED, onReview);
@@ -336,7 +340,9 @@ export default function NotificationsScreen() {
             onClick={() => setFilter('all')}
             className={
               'flex-1 rounded-full py-2 text-sm font-medium ' +
-              (filter === 'all' ? 'bg-primary text-on-primary' : 'bg-surface-tint text-text-secondary')
+              (filter === 'all'
+                ? 'bg-primary text-on-primary'
+                : 'bg-surface-tint text-text-secondary')
             }
           >
             {t('notifications.allTab', 'Toutes')} ({notifications.length})
@@ -345,7 +351,9 @@ export default function NotificationsScreen() {
             onClick={() => setFilter('unread')}
             className={
               'flex-1 rounded-full py-2 text-sm font-medium ' +
-              (filter === 'unread' ? 'bg-primary text-on-primary' : 'bg-surface-tint text-text-secondary')
+              (filter === 'unread'
+                ? 'bg-primary text-on-primary'
+                : 'bg-surface-tint text-text-secondary')
             }
           >
             {t('notifications.unreadTab', 'Non lues')} ({unreadCount})

@@ -416,7 +416,7 @@ export default function VerseActionBar({
     if (currentIdx < 0) return;
 
     event.preventDefault();
-    let nextIdx = currentIdx;
+    let nextIdx: number;
     if (event.key === 'Home') {
       nextIdx = 0;
     } else if (event.key === 'End') {

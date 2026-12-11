@@ -1,9 +1,6 @@
 import * as React from 'react';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  RefreshIcon as RefreshCw,
-  Home01Icon as Home,
-} from '@/components/ui/solar-icons';
+import { RefreshIcon as RefreshCw, Home01Icon as Home } from '@/components/ui/solar-icons';
 import { useNavigate } from 'react-router-dom';
 import i18next from 'i18next';
 
@@ -43,7 +40,9 @@ function BoundaryFallback({ onReset }: { onReset: () => void }) {
         <DuoIcon icon={RefreshCw} size={24} />
       </span>
       <div>
-        <h2 className="empty-title">{i18next.t('errorBoundary.title', 'Une erreur est survenue')}</h2>
+        <h2 className="empty-title">
+          {i18next.t('errorBoundary.title', 'Une erreur est survenue')}
+        </h2>
         <p className="mt-1 text-sm text-text-muted">
           {i18next.t('errorBoundary.message', 'Cette page n’a pas pu s’afficher. Réessayez.')}
         </p>

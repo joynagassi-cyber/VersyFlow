@@ -35,7 +35,7 @@ export class MilestoneService {
     const records = await this.memorizationService.getAllMemorized(this.profileId);
 
     const totalMemorized = records.length;
-    const masteredCount = records.filter(r => r.status === 'mastered').length;
+    const masteredCount = records.filter((r) => r.status === 'mastered').length;
 
     const emit = (type: Milestone['type'], totalVerses: number, totalMastered: number) => {
       milestones.push({ type, totalVerses, totalMastered, reachedAt: Date.now() });

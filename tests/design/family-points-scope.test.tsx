@@ -1,8 +1,11 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-const { profile, read } = vi.hoisted(() => ({
+const { profile, read } = vi.hoisted<{
+  profile: { activeProfile: { id: string } | null; isAuthenticated: boolean };
+  read: ReturnType<typeof vi.fn>;
+}>(() => ({
   profile: {
-    activeProfile: { id: 'a' } as { id: string } | null,
+    activeProfile: { id: 'a' },
     isAuthenticated: true,
   },
   read: vi.fn(),
@@ -54,25 +57,18 @@ describe('family points — scope and asynchronous transitions', () => {
   it('includes only the selected family and changes scope immediately', async () => {
     challenge('family-a', 'PRIVATE A');
     challenge('family-b', 'PRIVATE B');
-    const { result, rerender } = renderHook(
-      ({ family }) => useFamilyPoints(family, 'Alice'),
-      { initialProps: { family: 'family-a' } },
-    );
+    const { result, rerender } = renderHook(({ family }) => useFamilyPoints(family, 'Alice'), {
+      initialProps: { family: 'family-a' },
+    });
     await waitFor(() => expect(result.current.available).toBe(true));
-    expect(result.current.challengePoints.map((c) => c.title)).toEqual([
-      'PRIVATE A',
-    ]);
+    expect(result.current.challengePoints.map((c) => c.title)).toEqual(['PRIVATE A']);
     rerender({ family: 'family-b' });
-    expect(result.current.challengePoints.map((c) => c.title)).toEqual([
-      'PRIVATE B',
-    ]);
+    expect(result.current.challengePoints.map((c) => c.title)).toEqual(['PRIVATE B']);
     expect(result.current.total).toBe(50);
   });
   it('never exposes old profile statistics while the new profile is loading', async () => {
     read.mockResolvedValueOnce([{ status: 'mastered' }]);
-    const { result, rerender } = renderHook(() =>
-      useFamilyPoints('family-a', 'Alice'),
-    );
+    const { result, rerender } = renderHook(() => useFamilyPoints('family-a', 'Alice'));
     await waitFor(() => expect(result.current.total).toBe(30));
     let resolve!: (value: unknown[]) => void;
     read.mockImplementationOnce(
@@ -101,9 +97,7 @@ describe('family points — scope and asynchronous transitions', () => {
           }),
       )
       .mockResolvedValueOnce([]);
-    const { result, rerender } = renderHook(() =>
-      useFamilyPoints('family-a', 'Alice'),
-    );
+    const { result, rerender } = renderHook(() => useFamilyPoints('family-a', 'Alice'));
     profile.activeProfile = { id: 'b' };
     rerender();
     await waitFor(() => expect(result.current.available).toBe(true));
@@ -115,9 +109,7 @@ describe('family points — scope and asynchronous transitions', () => {
   });
   it('hides all contributions immediately on signout or profile removal', async () => {
     challenge('family-a');
-    const { result, rerender } = renderHook(() =>
-      useFamilyPoints('family-a', 'Alice'),
-    );
+    const { result, rerender } = renderHook(() => useFamilyPoints('family-a', 'Alice'));
     await waitFor(() => expect(result.current.total).toBe(50));
     profile.isAuthenticated = false;
     rerender();

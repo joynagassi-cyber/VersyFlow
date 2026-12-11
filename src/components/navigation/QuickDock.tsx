@@ -1,9 +1,4 @@
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -89,9 +84,7 @@ export function QuickDock() {
       </div>
 
       <DialogContent aria-describedby={undefined}>
-        <DialogTitle className="mb-5">
-          {t('dock.title', 'Accès rapide')}
-        </DialogTitle>
+        <DialogTitle className="mb-5">{t('dock.title', 'Accès rapide')}</DialogTitle>
         {/* Feature grid */}
         <div className="grid grid-cols-4 gap-3 px-5 pb-6">
           {ACTIONS.map((a) => {

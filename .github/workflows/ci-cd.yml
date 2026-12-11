@@ -130,6 +130,12 @@ jobs:
         if: matrix.check == 'lint'
         run: npm run lint
 
+      # Prettier : le formatage est la seconde griffe du même job — un code
+      # qui passe ESLint mais qui n'est pas formaté ne sort pas non plus.
+      - name: Prettier format check
+        if: matrix.check == 'lint'
+        run: npm run format:check
+
       - name: Vitest (with coverage)
         if: matrix.check == 'tests'
         run: npm run test:coverage
@@ -366,7 +372,7 @@ jobs:
   # ------------------------------------------------------------------
   build-ios-release:
     name: iOS (signed .ipa)
-    runs-on: macos-latest          # Xcode 15 / macOS 14 (billed macOS runner)
+    runs-on: macos-latest # Xcode 15 / macOS 14 (billed macOS runner)
     needs: [quality-gate, build-web, resolve]
     if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
     environment: production

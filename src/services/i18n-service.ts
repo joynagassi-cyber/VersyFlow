@@ -9,7 +9,13 @@
  */
 
 import i18next from 'i18next';
-import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, FALLBACK_LANGUAGE, isRTL, normalizeLocaleCode } from '@/domains/i18n/config';
+import {
+  SUPPORTED_LANGUAGES,
+  DEFAULT_LANGUAGE,
+  FALLBACK_LANGUAGE,
+  isRTL,
+  normalizeLocaleCode,
+} from '@/domains/i18n/config';
 import type { Language } from '@/domains/i18n/config';
 
 export class I18nService {

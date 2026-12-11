@@ -24,7 +24,10 @@ export function BarChart({
   highlightMax = true,
 }: BarChartProps) {
   const max = Math.max(1, ...data.map((point) => point.value));
-  const peak = data.reduce((best, point, index) => (point.value > data[best]?.value ? index : best), 0);
+  const peak = data.reduce(
+    (best, point, index) => (point.value > data[best]?.value ? index : best),
+    0,
+  );
 
   return (
     <div className="flex items-end gap-[3px]" style={{ height }}>
@@ -32,7 +35,10 @@ export function BarChart({
         const ratio = point.value / max;
         const isPeak = highlightMax && index === peak && point.value > 0;
         return (
-          <div key={`${point.label}-${index}`} className="group flex h-full flex-1 flex-col justify-end">
+          <div
+            key={`${point.label}-${index}`}
+            className="group flex h-full flex-1 flex-col justify-end"
+          >
             <span
               className="w-full rounded-t-[3px] transition-[height] duration-300 motion-reduce:transition-none"
               style={{

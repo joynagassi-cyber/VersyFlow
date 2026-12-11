@@ -8,12 +8,7 @@ import { Add01Icon as PlusSign } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
-import {
-  HintNote,
-  MemberRow,
-  SectionCard,
-  StatTile,
-} from '@/components/family/FamilyKit';
+import { HintNote, MemberRow, SectionCard, StatTile } from '@/components/family/FamilyKit';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useFamilyRoomStore } from '@/store/family-room-store';
 
@@ -26,10 +21,7 @@ export default function FamilySessionSummaryScreen() {
   const sessions = useFamilyRoomStore((s) => s.sessions);
 
   const session = useMemo(
-    () =>
-      sessions.find(
-        (s) => !signedOut && s.id === sessionId && s.familyId === familyId,
-      ) ?? null,
+    () => sessions.find((s) => !signedOut && s.id === sessionId && s.familyId === familyId) ?? null,
     [sessions, sessionId, familyId, signedOut],
   );
 
@@ -100,10 +92,7 @@ export default function FamilySessionSummaryScreen() {
           {entries.length === 0 ? (
             <EmptyState
               tone="inline"
-              title={t(
-                'familyPlus.noParticipants',
-                'Aucun participant enregistré',
-              )}
+              title={t('familyPlus.noParticipants', 'Aucun participant enregistré')}
               description={t(
                 'familyPlus.noParticipantsHint',
                 'Les points de cette séance apparaîtront dès qu’un membre aura terminé sa part.',
@@ -129,18 +118,11 @@ export default function FamilySessionSummaryScreen() {
         </SectionCard>
 
         <div className="flex flex-col gap-2">
-          <Button
-            className="w-full"
-            onClick={() => navigate('/family/session/prepare')}
-          >
+          <Button className="w-full" onClick={() => navigate('/family/session/prepare')}>
             <DuoIcon icon={PlusSign} size={16} />
             {t('familyPlus.newSession', 'Nouvelle séance')}
           </Button>
-          <Button
-            variant="ghost"
-            className="w-full"
-            onClick={() => navigate('/family/home')}
-          >
+          <Button variant="ghost" className="w-full" onClick={() => navigate('/family/home')}>
             {t('familyPlus.backToFamily', 'Retour à la famille')}
           </Button>
         </div>

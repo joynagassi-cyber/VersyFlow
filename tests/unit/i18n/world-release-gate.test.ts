@@ -1,11 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import {
-  mkdtempSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -56,10 +50,7 @@ describe('worldwide launch gate', () => {
         reviewedAt: '2026-11-25',
         evidence: 'Synthetic test fixture, not an actual language approval',
       };
-      writeFileSync(
-        join(directory, 'docs/i18n/reviews/en.json'),
-        JSON.stringify(review),
-      );
+      writeFileSync(join(directory, 'docs/i18n/reviews/en.json'), JSON.stringify(review));
       expect(command().status).toBe(0);
       writeFileSync(
         join(directory, 'src/i18n/locales/en.ts'),
@@ -67,9 +58,9 @@ describe('worldwide launch gate', () => {
       );
       const changed = command();
       expect(changed.status).toBe(1);
-      expect(
-        (JSON.parse(changed.stdout) as ReleaseReport).locales[0].reviewEvidence,
-      ).toBe('incomplete-or-stale');
+      expect((JSON.parse(changed.stdout) as ReleaseReport).locales[0].reviewEvidence).toBe(
+        'incomplete-or-stale',
+      );
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

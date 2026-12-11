@@ -10,9 +10,7 @@ import type { UserProfile } from '@/auth';
 import { getAuthService, AuthError } from '@/auth';
 import { useSyncStore, syncService } from '@/store/sync-store';
 import { invalidateSyncUserIdProvider } from '@/infrastructure/repository/mode-repositories';
-import {
-  detachSyncCompletionHandlers,
-} from '@/services/sync-completion-service';
+import { detachSyncCompletionHandlers } from '@/services/sync-completion-service';
 
 interface AuthState {
   user: UserProfile | null;
@@ -44,7 +42,7 @@ interface AuthUserExtras {
   default_translation?: string;
 }
 function extrasOf(user: unknown): AuthUserExtras {
-  return (user ?? {}) as AuthUserExtras;
+  return user ?? {};
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -75,7 +73,10 @@ export const useAuthStore = create<AuthState>()(
           // so this resolves immediately.
           void useSyncStore.getState().runMmkvMigrationOnce();
         } catch (err) {
-          const error = err instanceof AuthError ? err : new AuthError(err instanceof Error ? err.message : 'Failed to sign in');
+          const error =
+            err instanceof AuthError
+              ? err
+              : new AuthError(err instanceof Error ? err.message : 'Failed to sign in');
           set({ error: error.message, isLoading: false });
           throw error;
         }
@@ -88,7 +89,10 @@ export const useAuthStore = create<AuthState>()(
           if (authErr) throw authErr;
           set({ isLoading: false });
         } catch (err) {
-          const error = err instanceof AuthError ? err : new AuthError(err instanceof Error ? err.message : 'Failed to sign up');
+          const error =
+            err instanceof AuthError
+              ? err
+              : new AuthError(err instanceof Error ? err.message : 'Failed to sign up');
           set({ error: error.message, isLoading: false });
           throw error;
         }
@@ -112,8 +116,7 @@ export const useAuthStore = create<AuthState>()(
           // survive into the next session: `dispose()` (when present) closes
           // the storage handles, `detach` stops the lifecycle listeners.
           // Re-attach on the next sign-in.
-          await (syncService as unknown as { dispose?: () => Promise<void> })
-            .dispose?.();
+          await (syncService as unknown as { dispose?: () => Promise<void> }).dispose?.();
           detachSyncCompletionHandlers();
           // Reset the migration flag so the next login re-runs it.
           useSyncStore.getState().invalidateMigration();
@@ -197,6 +200,6 @@ export const useAuthStore = create<AuthState>()(
           await capacitorStorage.delete(key);
         },
       })),
-    }
-  )
+    },
+  ),
 );

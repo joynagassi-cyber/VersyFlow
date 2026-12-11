@@ -80,9 +80,7 @@ describe('intégration au catalogue de thèmes', () => {
     const categories = buildPhotoCategories();
     expect(categories.flatMap((c) => c.themes)).toHaveLength(PHOTO_THEME_COUNT);
     for (const c of categories) expect(c.themes.length).toBeGreaterThan(0);
-    expect(ALL_THEMES).toHaveLength(
-      GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT,
-    );
+    expect(ALL_THEMES).toHaveLength(GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
     expect(THEME_CATEGORIES.map((c) => c.id)).toEqual([
       'grida-studio',
       'grida-matieres',

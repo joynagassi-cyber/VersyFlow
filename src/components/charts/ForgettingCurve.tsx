@@ -28,14 +28,13 @@ export function ForgettingCurve({
       curve: buildForgettingCurve(record, logs, now),
     }))
     .filter((item) => item.curve);
-  const item =
-    available.find((item) => item.record.id === selected) ?? available[0];
+  const item = available.find((item) => item.record.id === selected) ?? available[0];
   const curve = item?.curve;
   const date = (at: number) =>
-    new Date(at).toLocaleDateString(
-      i18n.resolvedLanguage || i18n.language || 'fr',
-      { day: 'numeric', month: 'short' },
-    );
+    new Date(at).toLocaleDateString(i18n.resolvedLanguage || i18n.language || 'fr', {
+      day: 'numeric',
+      month: 'short',
+    });
   return (
     <section
       className="memory-curve"
@@ -61,10 +60,7 @@ export function ForgettingCurve({
               <SelectContent>
                 {available.map(({ record }) => (
                   <SelectItem key={record.id} value={record.id}>
-                    {bibleBookName(
-                      record.bookId,
-                      i18n.resolvedLanguage || i18n.language || 'fr',
-                    )}{' '}
+                    {bibleBookName(record.bookId, i18n.resolvedLanguage || i18n.language || 'fr')}{' '}
                     {record.chapterNumber}:{record.verseNumber}
                   </SelectItem>
                 ))}
@@ -109,18 +105,11 @@ export function ForgettingCurve({
             style={{ minHeight: 170 }}
           >
             {(() => {
-              const x = (at: number) =>
-                45 + ((at - curve.start) / (curve.end - curve.start)) * 650;
+              const x = (at: number) => 45 + ((at - curve.start) / (curve.end - curve.start)) * 650;
               const y = (r: number) => 210 - r * 180;
-              const path = (
-                points: typeof curve.points,
-                key: 'recall' | 'baseline',
-              ) =>
+              const path = (points: typeof curve.points, key: 'recall' | 'baseline') =>
                 points
-                  .map(
-                    (p, i) =>
-                      `${i ? 'L' : 'M'}${x(p.at).toFixed(2)},${y(p[key]).toFixed(2)}`,
-                  )
+                  .map((p, i) => `${i ? 'L' : 'M'}${x(p.at).toFixed(2)},${y(p[key]).toFixed(2)}`)
                   .join(' ');
               return (
                 <>
@@ -134,13 +123,7 @@ export function ForgettingCurve({
                   />
                   {[0, 0.5, 1].map((r) => (
                     <g key={r}>
-                      <line
-                        x1="45"
-                        x2="695"
-                        y1={y(r)}
-                        y2={y(r)}
-                        stroke="var(--bd)"
-                      />
+                      <line x1="45" x2="695" y1={y(r)} y2={y(r)} stroke="var(--bd)" />
                       <text x="2" y={y(r) + 4} fill="var(--mut)" fontSize="12">
                         {r * 100}%
                       </text>
@@ -175,13 +158,7 @@ export function ForgettingCurve({
                   {curve.anchors
                     .filter((a) => a.at >= curve.start && a.recorded)
                     .map((a) => (
-                      <circle
-                        key={a.at}
-                        cx={x(a.at)}
-                        cy={y(1)}
-                        r="4"
-                        fill="var(--acc)"
-                      >
+                      <circle key={a.at} cx={x(a.at)} cy={y(1)} r="4" fill="var(--acc)">
                         <title>
                           {date(a.at)} · {a.rating} · {a.stability.toFixed(1)} j
                         </title>
@@ -198,22 +175,10 @@ export function ForgettingCurve({
                   <text x="45" y="238" fill="var(--mut)" fontSize="12">
                     {date(curve.start)}
                   </text>
-                  <text
-                    x={x(now)}
-                    y="18"
-                    textAnchor="middle"
-                    fill="var(--mut)"
-                    fontSize="12"
-                  >
+                  <text x={x(now)} y="18" textAnchor="middle" fill="var(--mut)" fontSize="12">
                     {t('stats.memoryToday', 'Aujourd’hui')}
                   </text>
-                  <text
-                    x="695"
-                    y="238"
-                    textAnchor="end"
-                    fill="var(--mut)"
-                    fontSize="12"
-                  >
+                  <text x="695" y="238" textAnchor="end" fill="var(--mut)" fontSize="12">
                     {date(curve.end)}
                   </text>
                 </>
@@ -221,20 +186,9 @@ export function ForgettingCurve({
             })()}
           </svg>
           <ul className="memory-legend text-xs text-text-secondary">
-            <li>
-              ━ {t('stats.memoryHistory', 'Estimation selon vos révisions')}
-            </li>
-            <li>
-              ┄{' '}
-              {t('stats.memoryProjection', 'Projection sans nouvelle révision')}
-            </li>
-            <li>
-              ···{' '}
-              {t(
-                'stats.memoryBaseline',
-                'Sans révision depuis le premier point connu',
-              )}
-            </li>
+            <li>━ {t('stats.memoryHistory', 'Estimation selon vos révisions')}</li>
+            <li>┄ {t('stats.memoryProjection', 'Projection sans nouvelle révision')}</li>
+            <li>··· {t('stats.memoryBaseline', 'Sans révision depuis le premier point connu')}</li>
             <li>● {t('stats.memoryReview', 'Révision enregistrée')}</li>
           </ul>
           <p className="mt-3 text-xs text-text-muted">

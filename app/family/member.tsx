@@ -62,9 +62,16 @@ export default function FamilyMemberScreen() {
 
   if (!family) {
     return (
-      <FullScreenPage title={t('familyPlus.memberTitle', 'Membre')} backPath="/family/home" column="wide">
+      <FullScreenPage
+        title={t('familyPlus.memberTitle', 'Membre')}
+        backPath="/family/home"
+        column="wide"
+      >
         <HintNote>
-          {t('familyPlus.noFamilySelected', 'Aucune famille active : choisissez ou créez une famille.')}
+          {t(
+            'familyPlus.noFamilySelected',
+            'Aucune famille active : choisissez ou créez une famille.',
+          )}
         </HintNote>
       </FullScreenPage>
     );
@@ -94,11 +101,7 @@ export default function FamilyMemberScreen() {
   }
 
   return (
-    <FullScreenPage
-      title={member?.name ?? '—'}
-      subtitle={family.name}
-      backPath="/family/members"
-    >
+    <FullScreenPage title={member?.name ?? '—'} subtitle={family.name} backPath="/family/members">
       <div className="space-y-4">
         <SectionCard>
           <MemberRow
@@ -117,12 +120,13 @@ export default function FamilyMemberScreen() {
         </SectionCard>
 
         <div className="grid grid-cols-3 gap-2">
-          <StatTile
-            value={memberChallenges.length}
-            label={t('familyPlus.passages', 'Passages')}
-          />
+          <StatTile value={memberChallenges.length} label={t('familyPlus.passages', 'Passages')} />
           <StatTile value={totalPoints} label={t('familyPlus.points', 'points')} />
-          <StatTile value="—" label={t('familyPlus.streak', 'Série')} hint={t('familyPlus.notMeasured', 'non mesuré')} />
+          <StatTile
+            value="—"
+            label={t('familyPlus.streak', 'Série')}
+            hint={t('familyPlus.notMeasured', 'non mesuré')}
+          />
         </div>
 
         <SectionCard title={t('familyPlus.challengesInCommon', 'Défis en commun')}>
@@ -169,7 +173,11 @@ export default function FamilyMemberScreen() {
         </SectionCard>
 
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" className="flex-1" onClick={() => navigate('/family/leaderboard')}>
+          <Button
+            variant="outline"
+            className="flex-1"
+            onClick={() => navigate('/family/leaderboard')}
+          >
             <DuoIcon icon={Trophy} size={16} />
             {t('familyPlus.leaderboardTitle', 'Classement')}
           </Button>
@@ -180,7 +188,7 @@ export default function FamilyMemberScreen() {
           <Button variant="outline" className="flex-1" onClick={() => navigate('/family/members')}>
             <DuoIcon icon={Users} size={16} />
             {t('familyPlus.members', 'Membres')}
-            <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+            <DuoIcon icon={ArrowRight} size={16} className="directional" />
           </Button>
         </div>
       </div>

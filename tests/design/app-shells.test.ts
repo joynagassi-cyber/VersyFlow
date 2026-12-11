@@ -25,9 +25,7 @@ const root = join(__dirname, '../..');
 const read = (...parts: string[]) => readFileSync(join(root, ...parts), 'utf8');
 
 const SHELL_DIR = join(root, 'src', 'shells');
-const shellFiles = readdirSync(SHELL_DIR).filter((name) =>
-  name.endsWith('.tsx'),
-);
+const shellFiles = readdirSync(SHELL_DIR).filter((name) => name.endsWith('.tsx'));
 
 describe('scaffolding — trois contextes, deux seuils', () => {
   it('réutilise les seuils publiés au lieu d’en inventer de nouveaux', () => {
@@ -43,18 +41,14 @@ describe('scaffolding — trois contextes, deux seuils', () => {
 
   it('nomme les trois contextes attendus', () => {
     const hook = read('src', 'hooks', 'useShell.ts');
-    expect(hook).toMatch(
-      /export type ShellKind = 'mobile' \| 'tablet' \| 'desktop'/,
-    );
+    expect(hook).toMatch(/export type ShellKind = 'mobile' \| 'tablet' \| 'desktop'/);
   });
 });
 
 describe('scaffolding — un seul shell monté', () => {
   it('aiguille MobileShell ou DesktopShell, jamais les deux', () => {
     const appShell = read('src', 'shells', 'AppShell.tsx');
-    expect(appShell).toMatch(
-      /kind === 'mobile' \? <MobileShell \/> : <DesktopShell \/>/,
-    );
+    expect(appShell).toMatch(/kind === 'mobile' \? <MobileShell \/> : <DesktopShell \/>/);
   });
 
   it('garde chaque navigation dans son propre shell', () => {
@@ -85,12 +79,7 @@ describe('scaffolding — un seul shell monté', () => {
   it('ne contient plus de structure dans le layout de route', () => {
     const layout = read('app', '(tabs)', '_layout.tsx');
     expect(layout).toMatch(/<AppShell \/>/);
-    for (const gone of [
-      'DesktopRail',
-      'BottomTabs',
-      'QuickDock',
-      'HamburgerMenu',
-    ]) {
+    for (const gone of ['DesktopRail', 'BottomTabs', 'QuickDock', 'HamburgerMenu']) {
       expect(layout).not.toMatch(new RegExp(gone));
     }
   });
@@ -111,10 +100,9 @@ describe('scaffolding — pas de duplication métier', () => {
     for (const [index, name] of shellFiles.entries()) {
       const source = read('src', 'shells', name);
       for (const pattern of forbidden) {
-        expect(
-          pattern.test(source),
-          `${name} (${shellFiles[index]}) importe ${pattern}`,
-        ).toBe(false);
+        expect(pattern.test(source), `${name} (${shellFiles[index]}) importe ${pattern}`).toBe(
+          false,
+        );
       }
     }
   });
@@ -123,9 +111,7 @@ describe('scaffolding — pas de duplication métier', () => {
     for (const name of ['MobileShell.tsx', 'DesktopShell.tsx']) {
       const source = read('src', 'shells', name);
       expect(source).toMatch(/<RouteContent \/>/);
-      expect(read('src', 'shells', 'RouteContent.tsx')).toContain(
-        'useOutlet()',
-      );
+      expect(read('src', 'shells', 'RouteContent.tsx')).toContain('useOutlet()');
     }
     // Et aucun répertoire d'écrans « desktop » dupliqué n'a été créé.
     const screens = readdirSync(join(root, 'app'));
@@ -185,9 +171,7 @@ describe('laboratoire de prévisualisation — development only', () => {
 
   it('ne synchronise que route, thème et rechargement', () => {
     const session = read('src', 'dev', 'preview-session.ts');
-    const handled = [...session.matchAll(/case '(vf:preview:[a-z]+)'/g)]
-      .map((m) => m[1])
-      .sort();
+    const handled = [...session.matchAll(/case '(vf:preview:[a-z]+)'/g)].map((m) => m[1]).sort();
     // `hello` n'est qu'un accusé de réception (re-demande d'état) : il ne
     // transporte aucune donnée applicative.
     expect(handled).toEqual([

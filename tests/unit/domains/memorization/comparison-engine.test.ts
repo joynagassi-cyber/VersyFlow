@@ -68,9 +68,7 @@ describe('ComparisonEngine', () => {
       const provided = ['hello', 'test'];
       const alignment = engine.alignWords(expected, provided);
 
-      expect(alignment.correct).toEqual([
-        { position: 0, word: 'hello' },
-      ]);
+      expect(alignment.correct).toEqual([{ position: 0, word: 'hello' }]);
       expect(alignment.missing).toEqual([
         { position: 1, word: 'world' },
         { position: 2, word: 'test' },
@@ -85,12 +83,8 @@ describe('ComparisonEngine', () => {
 
       // Position 0: 'hello' === 'hello' → correct
       // Position 1: 'world' != 'test', but 'world' exists in provided → substitution
-      expect(alignment.correct).toEqual([
-        { position: 0, word: 'hello' },
-      ]);
-      expect(alignment.substituted).toEqual([
-        { position: 1, expected: 'world', got: 'test' },
-      ]);
+      expect(alignment.correct).toEqual([{ position: 0, word: 'hello' }]);
+      expect(alignment.substituted).toEqual([{ position: 1, expected: 'world', got: 'test' }]);
       expect(alignment.extra).toEqual([
         { position: 1, word: 'test' },
         { position: 3, word: 'foo' },
@@ -110,9 +104,7 @@ describe('ComparisonEngine', () => {
         { position: 0, word: 'hello' },
         { position: 2, word: 'test' },
       ]);
-      expect(alignment.missing).toEqual([
-        { position: 1, word: 'world' },
-      ]);
+      expect(alignment.missing).toEqual([{ position: 1, word: 'world' }]);
       expect(alignment.substituted).toEqual([]);
     });
 
@@ -164,7 +156,10 @@ describe('ComparisonEngine', () => {
   describe('Analyse des portions', () => {
     it('should identify strong portions', () => {
       const alignment = {
-        correct: [{ position: 0, word: 'hello' }, { position: 1, word: 'world' }],
+        correct: [
+          { position: 0, word: 'hello' },
+          { position: 1, word: 'world' },
+        ],
         missing: [],
         extra: [],
         substituted: [],
@@ -285,7 +280,10 @@ describe('ComparisonEngine', () => {
     });
 
     it('should flag words added by the user as "extra"', () => {
-      const result = engine.compareWrittenRecall('Dieu a tant aimé le monde bien', 'Dieu a tant aimé le monde');
+      const result = engine.compareWrittenRecall(
+        'Dieu a tant aimé le monde bien',
+        'Dieu a tant aimé le monde',
+      );
       const extra = result.wordDiffs.filter((d) => d.type === 'extra');
       expect(extra).toHaveLength(1);
       expect(extra[0].word).toBe('bien');
@@ -343,7 +341,7 @@ describe('ComparisonEngine', () => {
     it('handles the typographic apostrophe (U+2019) from the USFM adapter', () => {
       // The adapter normalises every apostrophe to ’ (U+2019); the user
       // may type the ASCII version. Both must align word-for-word.
-      const result = engine.compareWrittenRecall("l’eternel", "l'eternel");
+      const result = engine.compareWrittenRecall('l’eternel', "l'eternel");
       expect(result.matchScore).toBe(1.0);
       expect(result.wordDiffs).toEqual([
         { word: 'l', type: 'correct', position: 0 },
@@ -360,7 +358,9 @@ describe('ComparisonEngine', () => {
     it('removes French guillemets (« ») and curly quotes as punctuation', () => {
       const normalized = engine.normalize('« L’Éternel » dit');
       expect(normalized).toBe('l éternel dit');
-      expect(engine.compareWrittenRecall('L’Éternel dit', '« L’Éternel » dit').matchScore).toBe(1.0);
+      expect(engine.compareWrittenRecall('L’Éternel dit', '« L’Éternel » dit').matchScore).toBe(
+        1.0,
+      );
     });
   });
 });

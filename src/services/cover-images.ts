@@ -23,16 +23,10 @@ export const LOCAL_COVERS: CoverImage[] = [
 const plain = (value: unknown) => {
   if (typeof value !== 'string') return '';
   return (
-    new DOMParser()
-      .parseFromString(value, 'text/html')
-      .body.textContent?.trim()
-      .slice(0, 240) ?? ''
+    new DOMParser().parseFromString(value, 'text/html').body.textContent?.trim().slice(0, 240) ?? ''
   );
 };
-function safeRemote(
-  value: unknown,
-  kind: 'image' | 'source' | 'license',
-): value is string {
+function safeRemote(value: unknown, kind: 'image' | 'source' | 'license'): value is string {
   if (typeof value !== 'string') return false;
   try {
     const url = new URL(value);
@@ -137,18 +131,14 @@ export async function searchCoverImages(
   if (signal?.aborted) controller.abort();
   const timeout = setTimeout(abort, 12000);
   try {
-    const response = await fetch(
-      `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
-      {
-        signal: controller.signal,
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-      },
-    );
+    const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`, {
+      signal: controller.signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
     if (!response.ok) throw new Error('cover-search');
     const data: unknown = await response.json();
-    if (data && typeof data === 'object' && 'error' in data)
-      throw new Error('cover-api');
+    if (data && typeof data === 'object' && 'error' in data) throw new Error('cover-api');
     return parseCommonsCovers(data);
   } finally {
     clearTimeout(timeout);

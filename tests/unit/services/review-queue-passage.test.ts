@@ -4,7 +4,8 @@
  * Uses direct logic testing to avoid import chain issues
  */
 
-import { MemorizationRecord, MemorizationTargetType } from '@/domains/memorization/entities';
+import type { MemorizationRecord } from '@/domains/memorization/entities';
+import { MemorizationTargetType } from '@/domains/memorization/entities';
 
 describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
   describe('getDueRecords logic for passages', () => {
@@ -47,7 +48,7 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
 
       const records: MemorizationRecord[] = [passageRecord];
       const dueRecords = records.filter(
-        r => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered'
+        (r) => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered',
       );
 
       expect(dueRecords).toHaveLength(1);
@@ -67,7 +68,7 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
         endVerse: 6,
         translationId: 'lsg',
         bibleVerseReference: 'Psaume 23:1-6',
-        bibleVerseText: 'L\'Éternel est mon berger',
+        bibleVerseText: "L'Éternel est mon berger",
         verseTexts: ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'],
         status: 'mastered',
         fsrsState: {
@@ -94,7 +95,7 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
 
       const records: MemorizationRecord[] = [masteredPassage];
       const dueRecords = records.filter(
-        r => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered'
+        (r) => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered',
       );
 
       expect(dueRecords).toHaveLength(0);
@@ -115,7 +116,16 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
         bibleVerseText: 'Stable',
         verseTexts: ['V1', 'V2', 'V3'],
         status: 'in-progress',
-        fsrsState: { stability: 15, difficulty: 2, recallProbability: 0.9, lastInterval: 7, nextInterval: 14, elapsedDays: 1, repetitions: 5, requestedRetention: 0.9 },
+        fsrsState: {
+          stability: 15,
+          difficulty: 2,
+          recallProbability: 0.9,
+          lastInterval: 7,
+          nextInterval: 14,
+          elapsedDays: 1,
+          repetitions: 5,
+          requestedRetention: 0.9,
+        },
         nextReviewAt: now - 86400000,
         createdAt: now - 86400000 * 30,
         lastReviewedAt: now,
@@ -140,7 +150,16 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
         bibleVerseText: 'Urgent',
         verseTexts: ['V1', 'V2', 'V3'],
         status: 'in-progress',
-        fsrsState: { stability: 0.3, difficulty: 8, recallProbability: 0.2, lastInterval: 1, nextInterval: 1, elapsedDays: 1, repetitions: 1, requestedRetention: 0.9 },
+        fsrsState: {
+          stability: 0.3,
+          difficulty: 8,
+          recallProbability: 0.2,
+          lastInterval: 1,
+          nextInterval: 1,
+          elapsedDays: 1,
+          repetitions: 1,
+          requestedRetention: 0.9,
+        },
         nextReviewAt: now - 86400000,
         createdAt: now - 86400000 * 3,
         lastReviewedAt: now - 86400000,
@@ -179,7 +198,16 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
         bibleVerseText: 'Passage 3 versets',
         verseTexts: ['Verset 16', 'Verset 17', 'Verset 18'],
         status: 'in-progress',
-        fsrsState: { stability: 0.8, difficulty: 4, recallProbability: 0.5, lastInterval: 1, nextInterval: 2, elapsedDays: 1, repetitions: 2, requestedRetention: 0.9 },
+        fsrsState: {
+          stability: 0.8,
+          difficulty: 4,
+          recallProbability: 0.5,
+          lastInterval: 1,
+          nextInterval: 2,
+          elapsedDays: 1,
+          repetitions: 2,
+          requestedRetention: 0.9,
+        },
         nextReviewAt: now - 86400000,
         createdAt: now - 86400000 * 3,
         lastReviewedAt: now - 86400000,
@@ -194,7 +222,7 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
 
       const records: MemorizationRecord[] = [passageRecord];
       const dueRecords = records.filter(
-        r => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered'
+        (r) => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered',
       );
 
       // Should be 1 entry, not 3
@@ -215,7 +243,16 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
         bibleVerseReference: 'Jean 3:16',
         bibleVerseText: 'Car Dieu a tant aimé le monde',
         status: 'in-progress',
-        fsrsState: { stability: 3, difficulty: 4, recallProbability: 0.7, lastInterval: 2, nextInterval: 4, elapsedDays: 1, repetitions: 3, requestedRetention: 0.9 },
+        fsrsState: {
+          stability: 3,
+          difficulty: 4,
+          recallProbability: 0.7,
+          lastInterval: 2,
+          nextInterval: 4,
+          elapsedDays: 1,
+          repetitions: 3,
+          requestedRetention: 0.9,
+        },
         nextReviewAt: now - 86400000,
         createdAt: now - 86400000 * 5,
         lastReviewedAt: now,
@@ -238,7 +275,16 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
         bibleVerseText: 'Passage',
         verseTexts: ['V16', 'V17', 'V18'],
         status: 'in-progress',
-        fsrsState: { stability: 1, difficulty: 6, recallProbability: 0.4, lastInterval: 1, nextInterval: 2, elapsedDays: 1, repetitions: 1, requestedRetention: 0.9 },
+        fsrsState: {
+          stability: 1,
+          difficulty: 6,
+          recallProbability: 0.4,
+          lastInterval: 1,
+          nextInterval: 2,
+          elapsedDays: 1,
+          repetitions: 1,
+          requestedRetention: 0.9,
+        },
         nextReviewAt: now - 86400000,
         createdAt: now - 86400000 * 3,
         lastReviewedAt: now - 86400000,
@@ -253,12 +299,12 @@ describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
 
       const records: MemorizationRecord[] = [verseRecord, passageRecord];
       const dueRecords = records.filter(
-        r => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered'
+        (r) => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered',
       );
 
       expect(dueRecords).toHaveLength(2);
-      expect(dueRecords.some(r => r.targetType === 'passage')).toBe(true);
-      expect(dueRecords.some(r => r.targetType === undefined)).toBe(true);
+      expect(dueRecords.some((r) => r.targetType === 'passage')).toBe(true);
+      expect(dueRecords.some((r) => r.targetType === undefined)).toBe(true);
     });
   });
 });

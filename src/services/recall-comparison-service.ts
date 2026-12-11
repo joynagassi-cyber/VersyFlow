@@ -33,10 +33,7 @@ export function getComparisonEngine(): ComparisonEngine {
  * @returns `{ matchScore 0..1, wordCount, wordDiffs }` where each
  *          `wordDiff` is `{ word, type: correct|wrong|missing|extra, position }`
  */
-export function compareWrittenRecall(
-  written: string,
-  expected: string,
-): WrittenRecallResult {
+export function compareWrittenRecall(written: string, expected: string): WrittenRecallResult {
   return getComparisonEngine().compareWrittenRecall(written, expected);
 }
 

@@ -264,7 +264,8 @@ const data = JSON.parse(readFileSync(DATA_PATH, 'utf8'));
 const themes = data.themes;
 if (!Array.isArray(themes) || themes.length === 0) throw new Error('aucun thème dans la source');
 const defaults = themes.filter((t) => t.default);
-if (defaults.length !== 1) throw new Error(`exactement un thème par défaut attendu, trouvé ${defaults.length}`);
+if (defaults.length !== 1)
+  throw new Error(`exactement un thème par défaut attendu, trouvé ${defaults.length}`);
 
 const css = [
   '/*',

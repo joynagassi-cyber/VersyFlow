@@ -1,9 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import VerseActionBar, {
-  resolveVerseImageAttribution,
-} from '@/components/bible/VerseActionBar';
+import VerseActionBar, { resolveVerseImageAttribution } from '@/components/bible/VerseActionBar';
 import { useHighlightStore } from '@/store/highlight-store';
 import * as memFactory from '@/services/memorization-service-factory';
 
@@ -42,9 +40,7 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
     expect(toolbar?.getAttribute('aria-orientation')).toBe('horizontal');
 
     const railActions = Array.from(
-      container.querySelectorAll<HTMLButtonElement>(
-        '.verse-bar-rail > .verse-action-btn',
-      ),
+      container.querySelectorAll<HTMLButtonElement>('.verse-bar-rail > .verse-action-btn'),
     ).map((btn) => btn.getAttribute('data-action'));
 
     expect(railActions).toEqual([
@@ -58,17 +54,13 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
       'share',
     ]);
 
-    const cta = container.querySelector(
-      '.verse-action-btn.verse-bar-cta',
-    ) as HTMLButtonElement;
+    const cta = container.querySelector('.verse-action-btn.verse-bar-cta') as HTMLButtonElement;
     expect(cta).toHaveTextContent(/Mémoriser/i);
     fireEvent.click(cta);
     expect(onMemorize).toHaveBeenCalledTimes(1);
     expect(cta).toHaveTextContent(/Ajouté/i);
 
-    const closeBtn = container.querySelector(
-      '.verse-bar-close',
-    ) as HTMLButtonElement;
+    const closeBtn = container.querySelector('.verse-bar-close') as HTMLButtonElement;
     fireEvent.click(closeBtn);
     expect(onClear).toHaveBeenCalledTimes(1);
   });
@@ -87,9 +79,7 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
       </MemoryRouter>,
     );
 
-    const cta = container.querySelector(
-      '[data-roving-id="memorize"]',
-    ) as HTMLButtonElement;
+    const cta = container.querySelector('[data-roving-id="memorize"]') as HTMLButtonElement;
     const highlightBtn = container.querySelector(
       '[data-roving-id="highlight"]',
     ) as HTMLButtonElement;
@@ -124,17 +114,13 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
       </MemoryRouter>,
     );
 
-    const highlightBtn = container.querySelector(
-      '[data-action="highlight"]',
-    ) as HTMLButtonElement;
+    const highlightBtn = container.querySelector('[data-action="highlight"]') as HTMLButtonElement;
     fireEvent.click(highlightBtn);
 
     const swatches = container.querySelectorAll('.verse-bar-swatches > .hl-swatch');
     expect(swatches).toHaveLength(34);
 
-    const greenSwatch = container.querySelector(
-      '.hl-swatch[data-hl="green"]',
-    ) as HTMLButtonElement;
+    const greenSwatch = container.querySelector('.hl-swatch[data-hl="green"]') as HTMLButtonElement;
     fireEvent.click(greenSwatch);
 
     expect(useHighlightStore.getState().marks['jhn:3:16']).toBe('green');
@@ -162,17 +148,13 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
       </MemoryRouter>,
     );
 
-    const copyBtn = container.querySelector(
-      '[data-action="copy"]',
-    ) as HTMLButtonElement;
+    const copyBtn = container.querySelector('[data-action="copy"]') as HTMLButtonElement;
     act(() => {
       fireEvent.click(copyBtn);
     });
 
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
-    expect(writeText.mock.calls[0][0]).toContain(
-      '« L’Éternel est mon berger. » —',
-    );
+    expect(writeText.mock.calls[0][0]).toContain('« L’Éternel est mon berger. » —');
     expect(writeText.mock.calls[0][0]).toContain('(LSG)');
     expect(screen.getByRole('status')).toHaveTextContent(/copié/i);
   });
@@ -208,29 +190,21 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
       </MemoryRouter>,
     );
 
-    const favBtn = container.querySelector(
-      '[data-action="favorite"]',
-    ) as HTMLButtonElement;
-    await waitFor(() =>
-      expect(favBtn.getAttribute('aria-pressed')).toBe('false'),
-    );
+    const favBtn = container.querySelector('[data-action="favorite"]') as HTMLButtonElement;
+    await waitFor(() => expect(favBtn.getAttribute('aria-pressed')).toBe('false'));
 
     act(() => {
       fireEvent.click(favBtn);
     });
     // Mise à jour optimiste immédiate
     expect(favBtn.getAttribute('aria-pressed')).toBe('true');
-    await waitFor(() =>
-      expect(fakeSvc.toggleFavorite).toHaveBeenCalledTimes(1),
-    );
+    await waitFor(() => expect(fakeSvc.toggleFavorite).toHaveBeenCalledTimes(1));
 
     // Échec asynchrone → retour arrière automatique
     act(() => {
       rejectToggle(new Error('storage failure'));
     });
-    await waitFor(() =>
-      expect(favBtn.getAttribute('aria-pressed')).toBe('false'),
-    );
+    await waitFor(() => expect(favBtn.getAttribute('aria-pressed')).toBe('false'));
   });
 
   it('partage un lien profond sans donnée personnelle et ouvre la modale Image avec mention de licence conditionnelle', async () => {
@@ -252,17 +226,13 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
       </MemoryRouter>,
     );
 
-    const shareBtn = container.querySelector(
-      '[data-action="share"]',
-    ) as HTMLButtonElement;
+    const shareBtn = container.querySelector('[data-action="share"]') as HTMLButtonElement;
     act(() => {
       fireEvent.click(shareBtn);
     });
     await waitFor(() => expect(shareSpy).toHaveBeenCalledTimes(1));
     const sharedPayload = shareSpy.mock.calls[0][0] as { url: string };
-    expect(sharedPayload.url).toContain(
-      '/bible/explorer/mat/4?verse=4&translation=darby',
-    );
+    expect(sharedPayload.url).toContain('/bible/explorer/mat/4?verse=4&translation=darby');
     expect(sharedPayload.url).not.toMatch(/user|email|token/i);
 
     // Vérification licences : LSG libre vs Darby sous licence
@@ -274,13 +244,9 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
     expect(darbyAttr.licenseNotice).toContain('Darby');
 
     // Ouverture de l'aperçu d'image
-    const imageBtn = container.querySelector(
-      '[data-action="image"]',
-    ) as HTMLButtonElement;
+    const imageBtn = container.querySelector('[data-action="image"]') as HTMLButtonElement;
     fireEvent.click(imageBtn);
     expect(document.body.querySelector('.verse-image-card')).not.toBeNull();
-    expect(document.body.querySelector('.verse-image-license')?.textContent).toContain(
-      'Darby',
-    );
+    expect(document.body.querySelector('.verse-image-license')?.textContent).toContain('Darby');
   });
 });

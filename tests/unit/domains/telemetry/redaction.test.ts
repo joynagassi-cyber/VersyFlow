@@ -17,9 +17,33 @@ describe('redact()', () => {
         exerciseType: 'active-recall' as const,
         durationMs: 5000,
         rating: 3,
-        verification: { score: 0.8, correctWords: 4, missingWords: 1, extraWords: 0, substitutedWords: 0 },
-        fsrsBefore: { stability: 1, difficulty: 5, recallProbability: 0.9, lastInterval: 0, nextInterval: 1, elapsedDays: 0, repetitions: 0, requestedRetention: 0.9 },
-        fsrsAfter: { stability: 2, difficulty: 5, recallProbability: 0.95, lastInterval: 1, nextInterval: 3, elapsedDays: 0, repetitions: 1, requestedRetention: 0.9 },
+        verification: {
+          score: 0.8,
+          correctWords: 4,
+          missingWords: 1,
+          extraWords: 0,
+          substitutedWords: 0,
+        },
+        fsrsBefore: {
+          stability: 1,
+          difficulty: 5,
+          recallProbability: 0.9,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          repetitions: 0,
+          requestedRetention: 0.9,
+        },
+        fsrsAfter: {
+          stability: 2,
+          difficulty: 5,
+          recallProbability: 0.95,
+          lastInterval: 1,
+          nextInterval: 3,
+          elapsedDays: 0,
+          repetitions: 1,
+          requestedRetention: 0.9,
+        },
         context: { bookId: 'john', chapterNumber: 3, verseNumber: 16, translationId: 'lsg' },
         bibleVerseText: 'Le Logos était avec Dieu, et le Logos était Dieu.',
         verseText: 'Jésus répondit',
@@ -45,8 +69,22 @@ describe('redact()', () => {
     expect((redacted.payload as any).durationMs).toBe(5000);
     expect((redacted.payload as any).rating).toBe(3);
     expect((redacted.payload as any).exerciseType).toBe('active-recall');
-    expect((redacted.payload as any).context).toEqual({ bookId: 'john', chapterNumber: 3, verseNumber: 16, translationId: 'lsg' });
-    expect((redacted.payload as any).fsrsAfter).toEqual({ stability: 2, difficulty: 5, recallProbability: 0.95, lastInterval: 1, nextInterval: 3, elapsedDays: 0, repetitions: 1, requestedRetention: 0.9 });
+    expect((redacted.payload as any).context).toEqual({
+      bookId: 'john',
+      chapterNumber: 3,
+      verseNumber: 16,
+      translationId: 'lsg',
+    });
+    expect((redacted.payload as any).fsrsAfter).toEqual({
+      stability: 2,
+      difficulty: 5,
+      recallProbability: 0.95,
+      lastInterval: 1,
+      nextInterval: 3,
+      elapsedDays: 0,
+      repetitions: 1,
+      requestedRetention: 0.9,
+    });
   });
 
   it('passes through an event with no sensitive fields unchanged', () => {
@@ -79,9 +117,34 @@ describe('redact()', () => {
         exerciseType: 'cloze-deletion' as const,
         durationMs: 12000,
         rating: 2,
-        verification: { score: 0.5, correctWords: 2, missingWords: 2, extraWords: 0, substitutedWords: 1, verseText: 'L\'Éternel est mon berger' },
-        fsrsBefore: { stability: 1, difficulty: 5, recallProbability: 0.9, lastInterval: 0, nextInterval: 1, elapsedDays: 0, repetitions: 0, requestedRetention: 0.9 },
-        fsrsAfter: { stability: 1.5, difficulty: 5, recallProbability: 0.92, lastInterval: 1, nextInterval: 2, elapsedDays: 0, repetitions: 1, requestedRetention: 0.9 },
+        verification: {
+          score: 0.5,
+          correctWords: 2,
+          missingWords: 2,
+          extraWords: 0,
+          substitutedWords: 1,
+          verseText: "L'Éternel est mon berger",
+        },
+        fsrsBefore: {
+          stability: 1,
+          difficulty: 5,
+          recallProbability: 0.9,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          repetitions: 0,
+          requestedRetention: 0.9,
+        },
+        fsrsAfter: {
+          stability: 1.5,
+          difficulty: 5,
+          recallProbability: 0.92,
+          lastInterval: 1,
+          nextInterval: 2,
+          elapsedDays: 0,
+          repetitions: 1,
+          requestedRetention: 0.9,
+        },
         context: { bookId: 'psa', chapterNumber: 23, verseNumber: 1, translationId: 'lsg' },
       },
     } as unknown as TelemetryEvent;

@@ -24,11 +24,11 @@ import { getFsrsEngine } from '@/services/fsrs-factory';
 import { ProgressService } from '@/services/progress-service';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import type { ProgressStats } from '@/services/stats-calculator';
-import type {
-  MemorizationRecord,
-  ReviewLogEntry,
-} from '@/domains/memorization/entities';
-import { getReviewLogRepository, getSyncUserIdProvider } from '@/infrastructure/repository/mode-repositories';
+import type { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
+import {
+  getReviewLogRepository,
+  getSyncUserIdProvider,
+} from '@/infrastructure/repository/mode-repositories';
 import { formatProgressLabel } from '@/lib/progress-label';
 import { normalizeLocaleCode } from '@/domains/i18n/config';
 
@@ -77,7 +77,9 @@ export default function ReviewCalendarScreen() {
         // portent chaque révision (pas seulement la dernière du verset).
         const userId = await getSyncUserIdProvider().resolveUserId();
         const reviewLogs = userId
-          ? await getReviewLogRepository().listByUser(userId).catch(() => [])
+          ? await getReviewLogRepository()
+              .listByUser(userId)
+              .catch(() => [])
           : [];
         if (cancelled) return;
         setStats(progress);
@@ -215,14 +217,20 @@ export default function ReviewCalendarScreen() {
   };
 
   const changeMonth = (label: string) =>
-    i18n.language === 'fr'
-      ? label.charAt(0).toUpperCase() + label.slice(1)
-      : label;
+    i18n.language === 'fr' ? label.charAt(0).toUpperCase() + label.slice(1) : label;
 
   const legendItems = [
-    { key: 'review', label: t('review.dueSoon', "À réviser"), cls: 'bg-primary' },
-    { key: 'memorized', label: t('reviewCalendar.created', 'Mémorisation ajoutée'), cls: 'bg-primary' },
-    { key: 'today', label: relativeDayLabel(Date.now(), i18n.resolvedLanguage || i18n.language), cls: 'bg-surface-tint ring-2 ring-primary' },
+    { key: 'review', label: t('review.dueSoon', 'À réviser'), cls: 'bg-primary' },
+    {
+      key: 'memorized',
+      label: t('reviewCalendar.created', 'Mémorisation ajoutée'),
+      cls: 'bg-primary',
+    },
+    {
+      key: 'today',
+      label: relativeDayLabel(Date.now(), i18n.resolvedLanguage || i18n.language),
+      cls: 'bg-surface-tint ring-2 ring-primary',
+    },
   ];
 
   // Un compteur non lu affiche « — », jamais « 0 » : « 0 jours de série » et
@@ -252,7 +260,10 @@ export default function ReviewCalendarScreen() {
   ];
 
   return (
-    <FullScreenPage title={t('review.todayReviews', 'Calendrier de révision')} backPath="/review/queue">
+    <FullScreenPage
+      title={t('review.todayReviews', 'Calendrier de révision')}
+      backPath="/review/queue"
+    >
       {/* Month navigation */}
       <div className="mb-4 flex items-center justify-between">
         <button
@@ -262,9 +273,7 @@ export default function ReviewCalendarScreen() {
         >
           <DuoIcon icon={ChevronLeft} size={20} className="directional text-primary" />
         </button>
-        <h2 className="text-lg font-bold text-text-primary">
-          {changeMonth(monthLabel)}
-        </h2>
+        <h2 className="text-lg font-bold text-text-primary">{changeMonth(monthLabel)}</h2>
         <button
           onClick={() => shiftMonth(1)}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-surface shadow-sm"
@@ -289,7 +298,9 @@ export default function ReviewCalendarScreen() {
           if (!date) return <div key={`empty-${i}`} className="aspect-square" />;
           const isToday = date.toDateString() === today.toDateString();
           const due = dueByDay.get(date.toDateString()) ?? 0;
-          const created = records.filter((record) => new Date(record.createdAt).toDateString() === date.toDateString()).length;
+          const created = records.filter(
+            (record) => new Date(record.createdAt).toDateString() === date.toDateString(),
+          ).length;
           const reviewed = (eventsByDay.get(date.toDateString()) ?? []).filter(
             (event) => event.kind === 'review' || event.kind === 'legacy-review',
           ).length;
@@ -312,7 +323,10 @@ export default function ReviewCalendarScreen() {
               </span>
               {created > 0 && <span className="review-calendar-dot" aria-hidden="true" />}
               {reviewed > 0 && (
-                <span className="text-3xs font-semibold leading-none text-text-muted" aria-hidden="true">
+                <span
+                  className="text-3xs font-semibold leading-none text-text-muted"
+                  aria-hidden="true"
+                >
                   {reviewed}
                 </span>
               )}
@@ -343,9 +357,7 @@ export default function ReviewCalendarScreen() {
 
       {/* Month summary */}
       <div className="g2 mt-4 p-5">
-        <h3 className="card-title mb-4">
-          {t('progress.yourProgress', 'Résumé du mois')}
-        </h3>
+        <h3 className="card-title mb-4">{t('progress.yourProgress', 'Résumé du mois')}</h3>
         <div className="flex justify-around">
           {monthSummary.map((item) => (
             <div key={item.label} className="flex flex-col items-center">
@@ -381,17 +393,11 @@ export default function ReviewCalendarScreen() {
                     })}
                     {' · '}
                     {event.kind === 'review'
-                      ? t(
-                          'reviewCalendar.reviewRated',
-                          'Révision notée « {{rating}} »',
-                          {
-                            rating: event.rating
-                              ? RATING_LABELS[event.rating][
-                                  locale.startsWith('fr') ? 'fr' : 'en'
-                                ]
-                              : '—',
-                          },
-                        )
+                      ? t('reviewCalendar.reviewRated', 'Révision notée « {{rating}} »', {
+                          rating: event.rating
+                            ? RATING_LABELS[event.rating][locale.startsWith('fr') ? 'fr' : 'en']
+                            : '—',
+                        })
                       : event.kind === 'legacy-review'
                         ? t(
                             'reviewCalendar.legacyReview',
@@ -408,7 +414,10 @@ export default function ReviewCalendarScreen() {
         )}
       </section>
 
-      <section className="g2 review-timeline" aria-label={t('reviewCalendar.historyTitle', 'Historique récent')}>
+      <section
+        className="g2 review-timeline"
+        aria-label={t('reviewCalendar.historyTitle', 'Historique récent')}
+      >
         <h3>{t('reviewCalendar.historyTitle', 'Historique récent')}</h3>
         {recentReviews.length === 0 ? (
           <p>{t('reviewCalendar.emptyHistory', 'Aucune révision enregistrée pour l’instant.')}</p>
@@ -418,7 +427,9 @@ export default function ReviewCalendarScreen() {
               const record = recordsById.get(log.memorizationRecordId);
               return (
                 <li key={log.id}>
-                  <strong>{record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset')}</strong>
+                  <strong>
+                    {record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset')}
+                  </strong>
                   <span>
                     {new Date(log.answeredAt).toLocaleDateString(locale, {
                       dateStyle: 'medium',

@@ -24,7 +24,7 @@ for (const lang of FILES) {
     const match = line.match(/^( *\w+:\s*')(.+?)('(?:,\s*)?)$/);
     if (match) {
       const prefix = match[1]; // e.g. '    appName: \''
-      const value = match[2];  // e.g. Gaa n'ihu
+      const value = match[2]; // e.g. Gaa n'ihu
       const suffix = match[3]; // e.g. '\,' or '\n'
 
       // If value contains unescaped apostrophes, escape them

@@ -68,7 +68,10 @@ describe('pastille d’état — le signal de l’actif', () => {
   const css = readFileSync('src/styles/globals.css', 'utf8');
 
   const rule = (selector: string): string | null => {
-    const re = new RegExp(`^${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`, 'm');
+    const re = new RegExp(
+      `^${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`,
+      'm',
+    );
     const match = css.match(re);
     return match ? match[1] : null;
   };

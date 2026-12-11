@@ -59,9 +59,7 @@ export function levelFor(points: number): LevelInfo {
  * enregistrement en cours vaut une étape (+10). Les deux ne se cumulent pas
  * pour un même verset : on compte le meilleur des deux.
  */
-export function pointsForRecords(
-  records: Array<{ status?: string; mastered?: boolean }>,
-): number {
+export function pointsForRecords(records: Array<{ status?: string; mastered?: boolean }>): number {
   let total = 0;
   for (const record of records) {
     const mastered = record.mastered === true || record.status === 'mastered';
@@ -94,9 +92,7 @@ export function pointsForChallenge(
   // Pro rata du bonus complet, plafonné à la moitié tant que le défi n'est pas
   // clos : 5/10 sur un objectif de 10 vaut donc 25, et 20/10 reste à 25.
   // (Un 20/10 non plafonné vaudrait 50, soit le bonus d'un défi terminé.)
-  return Math.round(
-    Math.min(FAMILY_POINTS.challenge / 2, FAMILY_POINTS.challenge * ratio),
-  );
+  return Math.round(Math.min(FAMILY_POINTS.challenge / 2, FAMILY_POINTS.challenge * ratio));
 }
 
 /** Applique le plafond quotidien : renvoie les points réellement crédités. */

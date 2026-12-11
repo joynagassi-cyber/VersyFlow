@@ -142,7 +142,6 @@ async function TaskWorkflow({ taskId, agent, withTests = true }) {
 async function HealthMonitorWorkflow({ interval = 30000 }) {
   const vcc = getVCC();
 
-  // eslint-disable-next-line no-constant-condition -- boucle de monitoring volontaire
   while (true) {
     // Collecter les métriques en temps réel
     const metrics = vcc.cell3.collectLiveMetrics();
@@ -156,7 +155,7 @@ async function HealthMonitorWorkflow({ interval = 30000 }) {
     if (criticalGates.violations.length > 0) {
       vcc.cell7.alert({
         type: 'CRITICAL',
-        message: `Violation de gate critique détectée: ${criticalGates.violations.map(v => v.message).join(', ')}`,
+        message: `Violation de gate critique détectée: ${criticalGates.violations.map((v) => v.message).join(', ')}`,
         severity: 'HIGH',
       });
     }
@@ -165,7 +164,7 @@ async function HealthMonitorWorkflow({ interval = 30000 }) {
     vcc.cell3.updateDashboard(metrics);
 
     // Attendre l'intervalle avant la prochaine itération
-    await new Promise(resolve => setTimeout(resolve, interval));
+    await new Promise((resolve) => setTimeout(resolve, interval));
   }
 }
 
@@ -262,7 +261,7 @@ function getVCC() {
     },
     cell6: {
       supervise: (tasks, options) => ({
-        results: tasks.map(t => ({ ...t, status: 'PROGRESSING' })),
+        results: tasks.map((t) => ({ ...t, status: 'PROGRESSING' })),
         timeline: '2026-07-27T10:00:00Z',
       }),
       waitForDependencies: (deps) => Promise.resolve(),
@@ -273,7 +272,7 @@ function getVCC() {
     cell7: {
       readSpecification: (taskId) => console.log(`Reading spec for ${taskId}`),
       verify: ({ results }) => ({
-        allPassed: results.every(r => r.status === 'COMPLETED'),
+        allPassed: results.every((r) => r.status === 'COMPLETED'),
         results,
       }),
       integrate: ({ results }) => ({ merged: true, commitHash: 'abc123' }),
@@ -301,44 +300,50 @@ if (require.main === module) {
   switch (command) {
     case 'sprint':
       {
-      const sprintId = parseInt(processArgs[1]) || 1;
-      SprintWorkflow({ sprintId }).then(result => {
-        console.log('Sprint result:', JSON.stringify(result, null, 2));
-      }).catch(err => {
-        console.error('Sprint failed:', err);
-        process.exit(1);
-      });
+        const sprintId = parseInt(processArgs[1]) || 1;
+        SprintWorkflow({ sprintId })
+          .then((result) => {
+            console.log('Sprint result:', JSON.stringify(result, null, 2));
+          })
+          .catch((err) => {
+            console.error('Sprint failed:', err);
+            process.exit(1);
+          });
       }
       break;
 
     case 'task':
       {
-      const taskId = processArgs[1];
-      const agent = processArgs[2] || 'Anvil';
-      TaskWorkflow({ taskId, agent }).then(result => {
-        console.log('Task result:', JSON.stringify(result, null, 2));
-      }).catch(err => {
-        console.error('Task failed:', err);
-        process.exit(1);
-      });
+        const taskId = processArgs[1];
+        const agent = processArgs[2] || 'Anvil';
+        TaskWorkflow({ taskId, agent })
+          .then((result) => {
+            console.log('Task result:', JSON.stringify(result, null, 2));
+          })
+          .catch((err) => {
+            console.error('Task failed:', err);
+            process.exit(1);
+          });
       }
       break;
 
     case 'monitor':
-      HealthMonitorWorkflow().catch(err => {
+      HealthMonitorWorkflow().catch((err) => {
         console.error('Monitor failed:', err);
       });
       break;
 
     case 'release':
       {
-      const version = processArgs[1] || '1.0.0';
-      ReleaseWorkflow({ version }).then(result => {
-        console.log('Release result:', JSON.stringify(result, null, 2));
-      }).catch(err => {
-        console.error('Release failed:', err);
-        process.exit(1);
-      });
+        const version = processArgs[1] || '1.0.0';
+        ReleaseWorkflow({ version })
+          .then((result) => {
+            console.log('Release result:', JSON.stringify(result, null, 2));
+          })
+          .catch((err) => {
+            console.error('Release failed:', err);
+            process.exit(1);
+          });
       }
       break;
 

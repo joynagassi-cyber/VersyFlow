@@ -85,18 +85,14 @@ export default function SettingsDataScreen() {
                 <li key={v.key}>
                   <HighlightQuote
                     verse={v}
-                    onOpen={() =>
-                      navigate(`/bible/explorer/${v.bookId}/${v.chapter}`)
-                    }
+                    onOpen={() => navigate(`/bible/explorer/${v.bookId}/${v.chapter}`)}
                   />
                 </li>
               ))}
             </ul>
           )}
           {loading && verses.length > 0 && (
-            <p className="mt-2 px-1 text-xs text-text-muted">
-              {t('common.loading')}
-            </p>
+            <p className="mt-2 px-1 text-xs text-text-muted">{t('common.loading')}</p>
           )}
         </section>
 
@@ -153,10 +149,7 @@ function TagsSection() {
   return (
     <section aria-labelledby="tags-heading">
       <header className="px-1">
-        <h2
-          id="tags-heading"
-          className={`${SECTION_TITLE} inline-flex items-center gap-2`}
-        >
+        <h2 id="tags-heading" className={`${SECTION_TITLE} inline-flex items-center gap-2`}>
           <DuoIcon icon={Tag} size={20} className="text-primary" />
           {t('settings.dataSemanticTags', 'Mes tags sémantiques')}
         </h2>
@@ -165,9 +158,7 @@ function TagsSection() {
       {error ? (
         <LocalReadError onRetry={refresh} />
       ) : loading ? (
-        <p className="mt-3 px-1 text-sm text-text-muted">
-          {t('common.loading')}
-        </p>
+        <p className="mt-3 px-1 text-sm text-text-muted">{t('common.loading')}</p>
       ) : entries.length === 0 ? (
         <EmptyState
           tone="inline"
@@ -186,9 +177,7 @@ function TagsSection() {
                 <button
                   type="button"
                   onClick={() =>
-                    navigate(
-                      `/semantic/concept?conceptId=${encodeURIComponent(entry.concept.id)}`,
-                    )
+                    navigate(`/semantic/concept?conceptId=${encodeURIComponent(entry.concept.id)}`)
                   }
                   className="g2 flex min-h-12 w-full items-center gap-3 px-4 py-3 text-start"
                 >
@@ -201,11 +190,7 @@ function TagsSection() {
                       {extra > 0 ? ` · +${extra}` : ''}
                     </span>
                   </span>
-                  <DuoIcon
-                    icon={ChevronRight}
-                    size={20}
-                    className="directional text-text-muted"
-                  />
+                  <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
                 </button>
               </li>
             );

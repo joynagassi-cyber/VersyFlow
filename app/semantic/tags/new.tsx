@@ -14,7 +14,11 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Tag01Icon as Tag, Tick02Icon as Tick, AlertCircleIcon as AlertCircle } from '@/components/ui/solar-icons';
+import {
+  Tag01Icon as Tag,
+  Tick02Icon as Tick,
+  AlertCircleIcon as AlertCircle,
+} from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
@@ -70,7 +74,9 @@ export default function SemanticTagNewScreen() {
       navigate('/semantic/tags', { replace: true });
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : t('errors.unknownError', 'Une erreur inattendue est survenue'),
+        e instanceof Error
+          ? e.message
+          : t('errors.unknownError', 'Une erreur inattendue est survenue'),
       );
     } finally {
       setBusy(false);
@@ -124,7 +130,9 @@ export default function SemanticTagNewScreen() {
                   aria-pressed={active}
                   className={cn(
                     'flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition',
-                    active ? 'border-primary bg-surface-tint text-primary' : 'border-border text-text-muted',
+                    active
+                      ? 'border-primary bg-surface-tint text-primary'
+                      : 'border-border text-text-muted',
                   )}
                 >
                   {active && <DuoIcon icon={Tick} size={16} />}

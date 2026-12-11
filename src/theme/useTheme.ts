@@ -11,15 +11,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useAppearanceStore } from '@/store/appearance-store';
-import {
-  ColorsDark,
-  Typography,
-  Spacing,
-  Radius,
-  Shadows,
-  Nav,
-  getThemeColors,
-} from './tokens';
+import { ColorsDark, Typography, Spacing, Radius, Shadows, Nav, getThemeColors } from './tokens';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -31,12 +23,10 @@ export function useTheme() {
       typeof window !== 'undefined' &&
       !!window.matchMedia?.('(prefers-color-scheme: dark)').matches,
   );
-  const themeMode: ThemeMode =
-    choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
+  const themeMode: ThemeMode = choice === 'system' ? (systemDark ? 'dark' : 'light') : choice;
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (event: MediaQueryListEvent) =>
-      setSystemDark(event.matches);
+    const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);

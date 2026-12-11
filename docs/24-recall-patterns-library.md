@@ -8,6 +8,7 @@
 ## 1. Patterns MVP
 
 ### P-001: Reading Active (Lecture Active)
+
 **Objectif**: Familiarisation avec le texte avant mémorisation
 **Input**: Texte complet du verset
 **Output**: Compréhension du contenu
@@ -19,6 +20,7 @@
 **Critère de rejet**: Jamais comme méthode unique
 
 ### P-002: Progressive Masking (Masquage Progressif)
+
 **Objectif**: Mémorisation mot par mot de gauche à droite
 **Input**: Verset + nombre de mots à cacher
 **Output**: Sequence de taps révélant les mots cachés
@@ -30,6 +32,7 @@
 **Critère de rejet**: Ne jamais utiliser seul — manque d'engagement actif
 
 ### P-003: Free Recall (Rappel Libre)
+
 **Objectif**: Rappeler le verset sans aucun indice
 **Input**: Référence seule ("Jean 3:16")
 **Output**: Texte complet tapé ou dicté
@@ -41,6 +44,7 @@
 **Critère de rejet**: Pas pour apprentissage initial
 
 ### P-004: Full Typing (Saisie Complète)
+
 **Objectif**: Taper le verset complet en mémoire
 **Input**: Zéro indice textuel
 **Output**: Texte identique au verset attendu
@@ -52,6 +56,7 @@
 **Critère de rejet**: Trop frustrant pour débutants
 
 ### P-005: Reference Recall (Rappel par Référence)
+
 **Objectif**: Rappeler un verset après avoir vu sa référence
 **Input**: "Psaume 23:1" (ou "Ps 23:1", "Psaume vingt-trois...")
 **Output**: "L'Éternel est mon berger..."
@@ -63,6 +68,7 @@
 **Critère de rejet**: Trop ambitieux pour débutants
 
 ### P-006: First Letter Recall (Rappel par Première Lettre)
+
 **Objectif**: Compléter en voyant seulement la première lettre de chaque mot
 **Input**: "A c D c l c e l t."
 **Output**: "Au commencement Dieu créa les cieux et la terre."
@@ -74,6 +80,7 @@
 **Critère de rejet**: Pas assez difficile pour la vérification finale
 
 ### P-007: Segment Recall (Rappel par Segments)
+
 **Objectif**: Rappeler segment par segment au lieu du verset complet
 **Input**: Verset découpé en 3-5 segments
 **Output**: Chaque segment complété individuellement
@@ -85,6 +92,7 @@
 **Critère de rejet**: Pas nécessaire pour courts versets (<10 mots)
 
 ### P-008: Cloze Recall (Rappel par Suppression)
+
 **Objectif**: Compléter les trous dans le texte
 **Input**: Verset avec certains mots retirés
 **Output**: Mots manquants
@@ -96,6 +104,7 @@
 **Critère de rejet**: Trop spécifique — ne teste pas la mémorisation globale
 
 ### P-009: Mixed Recall (Rappel Mixte)
+
 **Objectif**: Alterner différents modes dans une même session
 **Input**: Variable selon mode choisi
 **Output**: Variable
@@ -107,6 +116,7 @@
 **Critère de rejet**: Trop complexe pour débutants
 
 ### P-010: Consolidation Recall (Rappel de Consolidation)
+
 **Objectif**: Rappel très espacé pour consolidation à long terme
 **Input**: Référence + index de fragilité (mots oubliés précédemment)
 **Output**: Texte complet ou segmenté selon fragilité
@@ -122,18 +132,21 @@
 ## 2. Combinaisons et Progression
 
 ### Progression Standard
+
 ```
-1. Lecture Active → 2. Progressive Masking → 3. Cloze Recall → 
-4. First Letter → 5. Segment Recall → 6. Mixed Recall → 
+1. Lecture Active → 2. Progressive Masking → 3. Cloze Recall →
+4. First Letter → 5. Segment Recall → 6. Mixed Recall →
 7. Free Recall → 8. Full Typing
 ```
 
 ### Progression Adaptative
+
 Le système ajuste automatiquement:
+
 - Si erreurs fréquentes → reculer d'un niveau
 - Si rapidité élevée → avancer d'un niveau
 - Si frustration détectée → changer de pattern
 
 ---
 
-*Chaque pattern doit être implémenté comme un module indépendant utilisable dans n'importe quel ordre.*
+_Chaque pattern doit être implémenté comme un module indépendant utilisable dans n'importe quel ordre._

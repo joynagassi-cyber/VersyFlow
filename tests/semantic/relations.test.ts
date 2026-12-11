@@ -61,7 +61,7 @@ describe('stage F — relations', () => {
 
     it('honors a custom minConfidence floor', () => {
       const rows = buildSharedConceptRelations({
-        versesByConcept: { 'k': ['a:1:1', 'a:1:2'] },
+        versesByConcept: { k: ['a:1:1', 'a:1:2'] },
         meanConfidenceByConcept: { k: 0.65 },
         minConfidence: 0.7,
       });

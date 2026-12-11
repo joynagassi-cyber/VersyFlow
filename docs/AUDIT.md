@@ -20,12 +20,12 @@ réseau n'est nécessaire pour mémoriser, réviser ou lire.
 
 ## 2. Ce qui a été retiré, et pourquoi
 
-| Retiré | Preuve de la suppression |
-| --- | --- |
-| Service cloud : authentification, base, stockage | `tests/design/no-cloud-backend.test.ts` échoue si le nom réapparaît hors `docs/DECISIONS.md` |
-| Synchronisation hors ligne du même service | même garde-fou |
-| 39 fichiers liés à ce service, 16 tests et scripts | commit `24c8ce2` (`git show --stat`) |
-| `.amazonq/`, `.kiro/`, `graphify-out/` (3 571 fichiers) | décision D6, `docs/DECISIONS.md` |
+| Retiré                                                  | Preuve de la suppression                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Service cloud : authentification, base, stockage        | `tests/design/no-cloud-backend.test.ts` échoue si le nom réapparaît hors `docs/DECISIONS.md` |
+| Synchronisation hors ligne du même service              | même garde-fou                                                                               |
+| 39 fichiers liés à ce service, 16 tests et scripts      | commit `24c8ce2` (`git show --stat`)                                                         |
+| `.amazonq/`, `.kiro/`, `graphify-out/` (3 571 fichiers) | décision D6, `docs/DECISIONS.md`                                                             |
 
 Toutes les fonctionnalités qui passaient par ces services fonctionnent sur le
 stockage local : la mémorisation perd la synchronisation multi-appareils, pas
@@ -37,12 +37,12 @@ Le routeur effectif est `src/main.tsx` (**99 routes** mesurées par
 `node scripts/screen-coverage.mjs`). Quatre doublons ont été supprimés ; les
 anciennes URL restent valides et **redirigent** :
 
-| Ancienne URL | Destination unique | Pourquoi |
-| --- | --- | --- |
-| `/bible/book/:bookId` | `/bible/explorer/:bookId` | troisième implémentation du même parcours |
-| `/bible/chapter/:bookId/:n` (+ query `book`/`chapter`) | `/bible/explorer/:bookId/:n` | autre lecteur, autres paramètres |
-| `/memory/start` | `/memorization/start` | exigeait un `state` de routeur qu'aucun écran ne fournissait |
-| `/family/select-profile` | `/profile/select` | deux sélecteurs pour un seul geste |
+| Ancienne URL                                           | Destination unique           | Pourquoi                                                     |
+| ------------------------------------------------------ | ---------------------------- | ------------------------------------------------------------ |
+| `/bible/book/:bookId`                                  | `/bible/explorer/:bookId`    | troisième implémentation du même parcours                    |
+| `/bible/chapter/:bookId/:n` (+ query `book`/`chapter`) | `/bible/explorer/:bookId/:n` | autre lecteur, autres paramètres                             |
+| `/memory/start`                                        | `/memorization/start`        | exigeait un `state` de routeur qu'aucun écran ne fournissait |
+| `/family/select-profile`                               | `/profile/select`            | deux sélecteurs pour un seul geste                           |
 
 Ce qui reste volontairement distinct : `memorization/*` conduit la session et
 l'atelier de méthode ; `memory/*` porte les deux exercices ciblés
@@ -57,11 +57,11 @@ au lieu de le recopier.
 
 Décisions D2 et D3 (motifs complets dans `docs/DECISIONS.md`).
 
-| Niveau | Fichier | Poids | Chargé quand |
-| --- | --- | --- | --- |
-| Structure | `public/data/bible/lsg/index.json` | 37 Ko | toujours |
-| Chapitre | `public/data/bible/lsg/<book>/<n>.json` (1 189 fichiers) | ~4 Ko | quand il devient visible |
-| Corpus | `data/bible/lsg.json` | 6,9 Mo | recherche, statistiques, export |
+| Niveau    | Fichier                                                  | Poids  | Chargé quand                    |
+| --------- | -------------------------------------------------------- | ------ | ------------------------------- |
+| Structure | `public/data/bible/lsg/index.json`                       | 37 Ko  | toujours                        |
+| Chapitre  | `public/data/bible/lsg/<book>/<n>.json` (1 189 fichiers) | ~4 Ko  | quand il devient visible        |
+| Corpus    | `data/bible/lsg.json`                                    | 6,9 Mo | recherche, statistiques, export |
 
 Ouvrir un chapitre coûte **deux requêtes** (index + chapitre).
 `node scripts/bible/split-lsg.mjs --check` vérifie deux choses, pas une :
@@ -83,22 +83,22 @@ par la couche de lecture contient la même liste de références que
 
 Chaque contrat est un test, pas une consigne.
 
-| Garde-fou | Fichier | Ce qu'il empêche |
-| --- | --- | --- |
-| Aucun emoji dans l'interface | `tests/design/no-emoji.test.ts` | un emoji qui change de dessin selon la plateforme |
-| Aucun service cloud | `tests/design/no-cloud-backend.test.ts` | le retour d'un backend ou d'un secret CI |
-| Une seule bibliothèque d'icônes | `tests/design/solar-glass.test.ts`, `audit-plan` C12 | deux jeux de glyphes |
-| Aucune couleur littérale | `audit-plan` C08 | un blanc/dominante en dur dans un écran |
-| Sobriété de l'accent | `tests/design/sobriety.test.ts` | du blanc et du noir écrits en dur |
-| Clés i18n existantes | `tests/unit/i18n/{parity,keys-exist}.test.ts` | un libellé qui retombe en français ailleurs |
-| Parité des 45 locales | `tests/unit/i18n/parity.test.ts` | une clé primaire manquante dans une langue |
-| Couverture des prototypes | `scripts/screen-coverage.mjs` | un écran de la maquette sans route |
-| Corpus biblique sain et projeté | `scripts/bible/split-lsg.mjs --check` | un verset vide, un doublon, une projection périmée |
-| Index ↔ chapitres cohérents | `tests/unit/bible-corpus-integrity.test.ts` | un `index.json` qui annonce autre chose que les fichiers |
-| Visuels de thèmes complets | `scripts/check-theme-assets.mjs` (CI `data`) | un thème sans visuel, une fausse composition bureau |
-| Méthodes de mémorisation réelles | `tests/unit/capabilities/memory-strategies.test.ts` | une stratégie listée sans action (bras `switch` mort) |
-| Liens ↔ routes effectives | `tests/unit/navigation-routes.test.ts` | un `<Link to>` vers un écran renommé (rebond vers le 404) |
-| Aucune synchronisation promise | `tests/design/family-sync-honesty.test.ts` | un libellé qui annonce un envoi vers un serveur absent |
+| Garde-fou                         | Fichier                                                                              | Ce qu'il empêche                                                                     |
+| --------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Aucun emoji dans l'interface      | `tests/design/no-emoji.test.ts`                                                      | un emoji qui change de dessin selon la plateforme                                    |
+| Aucun service cloud               | `tests/design/no-cloud-backend.test.ts`                                              | le retour d'un backend ou d'un secret CI                                             |
+| Une seule bibliothèque d'icônes   | `tests/design/solar-glass.test.ts`, `audit-plan` C12                                 | deux jeux de glyphes                                                                 |
+| Aucune couleur littérale          | `audit-plan` C08                                                                     | un blanc/dominante en dur dans un écran                                              |
+| Sobriété de l'accent              | `tests/design/sobriety.test.ts`                                                      | du blanc et du noir écrits en dur                                                    |
+| Clés i18n existantes              | `tests/unit/i18n/{parity,keys-exist}.test.ts`                                        | un libellé qui retombe en français ailleurs                                          |
+| Parité des 45 locales             | `tests/unit/i18n/parity.test.ts`                                                     | une clé primaire manquante dans une langue                                           |
+| Couverture des prototypes         | `scripts/screen-coverage.mjs`                                                        | un écran de la maquette sans route                                                   |
+| Corpus biblique sain et projeté   | `scripts/bible/split-lsg.mjs --check`                                                | un verset vide, un doublon, une projection périmée                                   |
+| Index ↔ chapitres cohérents       | `tests/unit/bible-corpus-integrity.test.ts`                                          | un `index.json` qui annonce autre chose que les fichiers                             |
+| Visuels de thèmes complets        | `scripts/check-theme-assets.mjs` (CI `data`)                                         | un thème sans visuel, une fausse composition bureau                                  |
+| Méthodes de mémorisation réelles  | `tests/unit/capabilities/memory-strategies.test.ts`                                  | une stratégie listée sans action (bras `switch` mort)                                |
+| Liens ↔ routes effectives         | `tests/unit/navigation-routes.test.ts`                                               | un `<Link to>` vers un écran renommé (rebond vers le 404)                            |
+| Aucune synchronisation promise    | `tests/design/family-sync-honesty.test.ts`                                           | un libellé qui annonce un envoi vers un serveur absent                               |
 | Un chiffre non mesuré reste « — » | `tests/design/analytics-honesty.test.ts`, `tests/design/home-counts-honesty.test.ts` | un `stats?.x \|\| 0` ou un `?? 0` dans un libellé qui transforme une absence en zéro |
 
 ## 6. Vérifier l'état en trois commandes

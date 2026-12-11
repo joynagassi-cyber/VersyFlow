@@ -102,15 +102,18 @@ export class ComparisonEngine {
     const score = this.calculateSimilarityScore(alignment, expectedWords.length);
 
     // Analyze strong and fragile portions of the verse
-    const { strongPortions, fragilePortions } = this.analyzePortions(alignment, expectedWords.length);
+    const { strongPortions, fragilePortions } = this.analyzePortions(
+      alignment,
+      expectedWords.length,
+    );
 
     return {
       score,
       wordCount: expectedWords.length,
-      correctWords: alignment.correct.map(c => c.word),
-      missingWords: alignment.missing.map(m => m.word),
-      extraWords: alignment.extra.map(e => e.word),
-      substitutedWords: alignment.substituted.map(s => ({
+      correctWords: alignment.correct.map((c) => c.word),
+      missingWords: alignment.missing.map((m) => m.word),
+      extraWords: alignment.extra.map((e) => e.word),
+      substitutedWords: alignment.substituted.map((s) => ({
         expected: s.expected,
         got: s.got,
       })),
@@ -187,9 +190,7 @@ export class ComparisonEngine {
     for (let i = 1; i <= a.length; i++) {
       const cur = [0];
       for (let j = 1; j <= b.length; j++) {
-        cur[j] = a[i - 1] === b[j - 1]
-          ? prev[j - 1] + 1
-          : Math.max(prev[j], cur[j - 1]);
+        cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
       }
       prev.splice(0, prev.length, ...cur);
     }
@@ -223,15 +224,10 @@ export class ComparisonEngine {
     const m = lb.length;
 
     // dp[i][j] = LCS length of la[i..n] × lb[j..m]
-    const dp: number[][] = Array.from({ length: n + 1 }, () =>
-      new Array<number>(m + 1).fill(0),
-    );
+    const dp: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
     for (let i = n - 1; i >= 0; i--) {
       for (let j = m - 1; j >= 0; j--) {
-        dp[i][j] =
-          la[i] === lb[j]
-            ? dp[i + 1][j + 1] + 1
-            : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        dp[i][j] = la[i] === lb[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
       }
     }
 
@@ -289,12 +285,7 @@ export class ComparisonEngine {
     while (k < steps.length) {
       const s = steps[k];
       const next = steps[k + 1];
-      if (
-        s &&
-        s.kind === 'delete' &&
-        next &&
-        next.kind === 'insert'
-      ) {
+      if (s && s.kind === 'delete' && next && next.kind === 'insert') {
         merged.push({ kind: 'substitute', i: s.i, j: next.j });
         k += 2;
       } else {
@@ -336,7 +327,7 @@ export class ComparisonEngine {
    */
   tokenize(text: string): string[] {
     if (!text) return [];
-    return text.split(' ').filter(w => w.length > 0);
+    return text.split(' ').filter((w) => w.length > 0);
   }
 
   /**
@@ -357,8 +348,8 @@ export class ComparisonEngine {
       transpositions: [],
     };
 
-    const expectedLower = expected.map(w => w.toLowerCase());
-    const providedLower = provided.map(w => w.toLowerCase());
+    const expectedLower = expected.map((w) => w.toLowerCase());
+    const providedLower = provided.map((w) => w.toLowerCase());
 
     // Detect true adjacent transpositions (requires distinct swapped tokens)
     for (let i = 0; i < Math.min(expectedLower.length, providedLower.length) - 1; i++) {
@@ -543,11 +534,14 @@ export class ComparisonEngine {
    * Based on the alignment of correct words
    * Public for unit testing.
    */
-  analyzePortions(alignment: WordAlignment, totalWords: number): {
+  analyzePortions(
+    alignment: WordAlignment,
+    totalWords: number,
+  ): {
     strongPortions: Array<{ start: number; end: number; accuracy: number }>;
     fragilePortions: Array<{ start: number; end: number; accuracy: number }>;
   } {
-    const correctPositions = new Set(alignment.correct.map(c => c.position));
+    const correctPositions = new Set(alignment.correct.map((c) => c.position));
     const strongPortions: Array<{ start: number; end: number; accuracy: number }> = [];
     const fragilePortions: Array<{ start: number; end: number; accuracy: number }> = [];
 

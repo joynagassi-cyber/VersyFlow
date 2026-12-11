@@ -61,20 +61,160 @@ const ICON_MAP: Record<string, typeof Star> = {
 // Achievement accent colors map to semantic design tokens (defined in
 // src/styles/globals.css) so achievements adapt to light/dark themes.
 const ACHIEVEMENTS: Achievement[] = [
-  { id: 'first_verse', title: 'Premier pas', description: "Memorisez votre premier verset", icon: 'book', color: 'var(--color-primary)', unlocked: false, progress: 0, requirement: '1 verset', category: 'memorization' },
-  { id: 'ten_verses', title: 'Collectionneur', description: 'Memorisez 10 versets', icon: 'bookmarks', color: 'var(--color-info)', unlocked: false, progress: 0, requirement: '10 versets', category: 'memorization' },
-  { id: 'fifty_verses', title: 'Erudit', description: 'Memorisez 50 versets', icon: 'school', color: 'var(--color-warning)', unlocked: false, progress: 0, requirement: '50 versets', category: 'memorization' },
-  { id: 'hundred_verses', title: "Maitre bibliste", description: 'Memorisez 100 versets', icon: 'trophy', color: 'var(--color-success)', unlocked: false, progress: 0, requirement: '100 versets', category: 'memorization' },
-  { id: 'streak_7', title: 'Hebdomadaire', description: '7 jours de suite', icon: 'flame', color: 'var(--color-accent)', unlocked: false, progress: 0, requirement: '7 jours', category: 'streak' },
-  { id: 'streak_30', title: 'Mensuel', description: '30 jours de suite', icon: 'fire', color: 'var(--color-warning)', unlocked: false, progress: 0, requirement: '30 jours', category: 'streak' },
-  { id: 'streak_100', title: 'Dedie', description: '100 jours de suite', icon: 'star', color: 'var(--color-primary)', unlocked: false, progress: 0, requirement: '100 jours', category: 'streak' },
-  { id: 'first_review', title: 'Revisionne', description: "Revisez votre premier verset", icon: 'refresh', color: 'var(--color-primary-dark)', unlocked: false, progress: 0, requirement: '1 revision', category: 'review' },
-  { id: 'fifty_reviews', title: 'Assidu', description: '50 revisions complétees', icon: 'checkmark-done', color: 'var(--color-success)', unlocked: false, progress: 0, requirement: '50 revisions', category: 'review' },
-  { id: 'hundred_reviews', title: 'Perseverant', description: '100 revisions complétees', icon: 'star', color: 'var(--color-primary)', unlocked: false, progress: 0, requirement: '100 revisions', category: 'review' },
-  { id: 'first_collection', title: 'Organisateur', description: "Creez votre premiere collection", icon: 'folder', color: 'var(--color-info)', unlocked: false, progress: 0, requirement: '1 collection', category: 'collection' },
-  { id: 'five_collections', title: 'Archiviste', description: 'Creez 5 collections', icon: 'folders', color: 'var(--color-info)', unlocked: false, progress: 0, requirement: '5 collections', category: 'collection' },
-  { id: 'patriarch', title: 'Patriarche', description: "Maitrisez tous les Psaumes", icon: 'medal', color: 'var(--color-warning)', unlocked: false, progress: 0, requirement: '150 versets Psaumes', category: 'special' },
-  { id: 'gospel', title: 'Evangéliste', description: "Maitrisez tous les Evangiles", icon: 'globe', color: 'var(--color-primary)', unlocked: false, progress: 0, requirement: '91 versets Evangiles', category: 'special' },
+  {
+    id: 'first_verse',
+    title: 'Premier pas',
+    description: 'Memorisez votre premier verset',
+    icon: 'book',
+    color: 'var(--color-primary)',
+    unlocked: false,
+    progress: 0,
+    requirement: '1 verset',
+    category: 'memorization',
+  },
+  {
+    id: 'ten_verses',
+    title: 'Collectionneur',
+    description: 'Memorisez 10 versets',
+    icon: 'bookmarks',
+    color: 'var(--color-info)',
+    unlocked: false,
+    progress: 0,
+    requirement: '10 versets',
+    category: 'memorization',
+  },
+  {
+    id: 'fifty_verses',
+    title: 'Erudit',
+    description: 'Memorisez 50 versets',
+    icon: 'school',
+    color: 'var(--color-warning)',
+    unlocked: false,
+    progress: 0,
+    requirement: '50 versets',
+    category: 'memorization',
+  },
+  {
+    id: 'hundred_verses',
+    title: 'Maitre bibliste',
+    description: 'Memorisez 100 versets',
+    icon: 'trophy',
+    color: 'var(--color-success)',
+    unlocked: false,
+    progress: 0,
+    requirement: '100 versets',
+    category: 'memorization',
+  },
+  {
+    id: 'streak_7',
+    title: 'Hebdomadaire',
+    description: '7 jours de suite',
+    icon: 'flame',
+    color: 'var(--color-accent)',
+    unlocked: false,
+    progress: 0,
+    requirement: '7 jours',
+    category: 'streak',
+  },
+  {
+    id: 'streak_30',
+    title: 'Mensuel',
+    description: '30 jours de suite',
+    icon: 'fire',
+    color: 'var(--color-warning)',
+    unlocked: false,
+    progress: 0,
+    requirement: '30 jours',
+    category: 'streak',
+  },
+  {
+    id: 'streak_100',
+    title: 'Dedie',
+    description: '100 jours de suite',
+    icon: 'star',
+    color: 'var(--color-primary)',
+    unlocked: false,
+    progress: 0,
+    requirement: '100 jours',
+    category: 'streak',
+  },
+  {
+    id: 'first_review',
+    title: 'Revisionne',
+    description: 'Revisez votre premier verset',
+    icon: 'refresh',
+    color: 'var(--color-primary-dark)',
+    unlocked: false,
+    progress: 0,
+    requirement: '1 revision',
+    category: 'review',
+  },
+  {
+    id: 'fifty_reviews',
+    title: 'Assidu',
+    description: '50 revisions complétees',
+    icon: 'checkmark-done',
+    color: 'var(--color-success)',
+    unlocked: false,
+    progress: 0,
+    requirement: '50 revisions',
+    category: 'review',
+  },
+  {
+    id: 'hundred_reviews',
+    title: 'Perseverant',
+    description: '100 revisions complétees',
+    icon: 'star',
+    color: 'var(--color-primary)',
+    unlocked: false,
+    progress: 0,
+    requirement: '100 revisions',
+    category: 'review',
+  },
+  {
+    id: 'first_collection',
+    title: 'Organisateur',
+    description: 'Creez votre premiere collection',
+    icon: 'folder',
+    color: 'var(--color-info)',
+    unlocked: false,
+    progress: 0,
+    requirement: '1 collection',
+    category: 'collection',
+  },
+  {
+    id: 'five_collections',
+    title: 'Archiviste',
+    description: 'Creez 5 collections',
+    icon: 'folders',
+    color: 'var(--color-info)',
+    unlocked: false,
+    progress: 0,
+    requirement: '5 collections',
+    category: 'collection',
+  },
+  {
+    id: 'patriarch',
+    title: 'Patriarche',
+    description: 'Maitrisez tous les Psaumes',
+    icon: 'medal',
+    color: 'var(--color-warning)',
+    unlocked: false,
+    progress: 0,
+    requirement: '150 versets Psaumes',
+    category: 'special',
+  },
+  {
+    id: 'gospel',
+    title: 'Evangéliste',
+    description: 'Maitrisez tous les Evangiles',
+    icon: 'globe',
+    color: 'var(--color-primary)',
+    unlocked: false,
+    progress: 0,
+    requirement: '91 versets Evangiles',
+    category: 'special',
+  },
 ];
 
 /** 12% translucent tint of a token color, for soft circular backgrounds. */
@@ -180,7 +320,8 @@ export default function AchievementScreen() {
   }, [data]);
 
   const achievements = useMemo(
-    () => ACHIEVEMENTS.map((a) => ({ ...a, ...(derived[a.id] ?? { unlocked: false, progress: 0 }) })),
+    () =>
+      ACHIEVEMENTS.map((a) => ({ ...a, ...(derived[a.id] ?? { unlocked: false, progress: 0 }) })),
     [derived],
   );
 
@@ -217,7 +358,11 @@ export default function AchievementScreen() {
                 'Votre progression n’a pas pu etre lue. Vos donnees sont intactes : reessayez.',
               )}
             </p>
-            <button type="button" className="home-secondary" onClick={() => setAttempt((n) => n + 1)}>
+            <button
+              type="button"
+              className="home-secondary"
+              onClick={() => setAttempt((n) => n + 1)}
+            >
               {t('common.retry', 'Reessayer')}
             </button>
           </section>
@@ -235,141 +380,140 @@ export default function AchievementScreen() {
             onAction={() => navigate('/bible/explorer')}
           />
         ) : (
-        <>
-        {/* Overall */}
-        <div className="g2 flex items-center gap-4 p-5">
-          <ProgressRing value={Math.round(overall)} size={72} />
-          <div className="flex-1">
-            <p className="text-sm font-semibold text-text-primary">
-              {t('achievements.overall', 'Progression globale')}
-            </p>
-            <p className="mt-1 text-xs text-text-muted tabular-nums">
-              {unlockedCount} / {achievements.length} {t('achievements.unlockedOn', 'succes debloques')}
-            </p>
-          </div>
-        </div>
+          <>
+            {/* Overall */}
+            <div className="g2 flex items-center gap-4 p-5">
+              <ProgressRing value={Math.round(overall)} size={72} />
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-text-primary">
+                  {t('achievements.overall', 'Progression globale')}
+                </p>
+                <p className="mt-1 text-xs text-text-muted tabular-nums">
+                  {unlockedCount} / {achievements.length}{' '}
+                  {t('achievements.unlockedOn', 'succes debloques')}
+                </p>
+              </div>
+            </div>
 
-        {/* Filter */}
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => {
-                setSelectedCategory(cat.id);
-                setShowAll(false);
-              }}
-              className={
-                'rounded-full px-3.5 py-1.5 text-sm font-medium ' +
-                (selectedCategory === cat.id
-                  ? 'bg-primary text-on-primary'
-                  : 'bg-surface-tint text-text-secondary')
-              }
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* List */}
-        <div className="space-y-3">
-          {displayed.map((a) => {
-            const Icon = a.unlocked ? ICON_MAP[a.icon] ?? Star : Lock;
-            return (
-              <button
-                key={a.id}
-                onClick={() => setSelectedId(selectedId === a.id ? null : a.id)}
-                className="g2 flex w-full items-center gap-4 p-4 text-start"
-              >
-                <span
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
-                  style={{
-                    color: a.unlocked ? a.color : 'var(--color-text-muted)',
-                    backgroundColor: achievementTint(a.color),
+            {/* Filter */}
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setShowAll(false);
                   }}
+                  className={
+                    'rounded-full px-3.5 py-1.5 text-sm font-medium ' +
+                    (selectedCategory === cat.id
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-surface-tint text-text-secondary')
+                  }
                 >
-                  <DuoIcon icon={Icon} size={24} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span
-                    className="block text-base font-bold"
-                    style={{ color: a.unlocked ? a.color : 'var(--color-text-primary)' }}
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* List */}
+            <div className="space-y-3">
+              {displayed.map((a) => {
+                const Icon = a.unlocked ? (ICON_MAP[a.icon] ?? Star) : Lock;
+                return (
+                  <button
+                    key={a.id}
+                    onClick={() => setSelectedId(selectedId === a.id ? null : a.id)}
+                    className="g2 flex w-full items-center gap-4 p-4 text-start"
                   >
-                    {a.title}
-                  </span>
-                  <span className="text-sm text-text-muted">{a.description}</span>
-                  <span className="mt-2 flex items-center gap-2">
-                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-tint">
+                    <span
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
+                      style={{
+                        color: a.unlocked ? a.color : 'var(--color-text-muted)',
+                        backgroundColor: achievementTint(a.color),
+                      }}
+                    >
+                      <DuoIcon icon={Icon} size={24} />
+                    </span>
+                    <span className="min-w-0 flex-1">
                       <span
-                        className="block h-full rounded-full"
-                        style={{ width: a.progress + '%', backgroundColor: a.color }}
-                      />
+                        className="block text-base font-bold"
+                        style={{ color: a.unlocked ? a.color : 'var(--color-text-primary)' }}
+                      >
+                        {a.title}
+                      </span>
+                      <span className="text-sm text-text-muted">{a.description}</span>
+                      <span className="mt-2 flex items-center gap-2">
+                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-tint">
+                          <span
+                            className="block h-full rounded-full"
+                            style={{ width: a.progress + '%', backgroundColor: a.color }}
+                          />
+                        </span>
+                        <span className="w-10 text-end text-xs text-text-muted">
+                          {a.progress >= 100 ? '100%' : a.progress + '%'}
+                        </span>
+                      </span>
                     </span>
-                    <span className="w-10 text-end text-xs text-text-muted">
-                      {a.progress >= 100 ? '100%' : a.progress + '%'}
-                    </span>
-                  </span>
-                </span>
-                {a.unlocked && (
-                  <span
-                    className="flex h-6 w-6 items-center justify-center rounded-full text-on-status"
-                    style={{ backgroundColor: a.color }}
-                  >
-                    <DuoIcon icon={Check} size={16} />
-                  </span>
+                    {a.unlocked && (
+                      <span
+                        className="flex h-6 w-6 items-center justify-center rounded-full text-on-status"
+                        style={{ backgroundColor: a.color }}
+                      >
+                        <DuoIcon icon={Check} size={16} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selected && (
+              <div
+                className="g2 p-4"
+                style={{ borderColor: achievementTintBorder(selected.color) }}
+              >
+                <p className="text-base font-bold" style={{ color: selected.color }}>
+                  {selected.title}
+                </p>
+                <p className="mt-1 text-sm text-text-secondary">{selected.description}</p>
+                <p className="mt-2 text-xs text-text-muted">
+                  {t('achievements.condition', 'Condition')} : {selected.requirement}
+                </p>
+                {selected.unlocked && selected.unlockedAt && (
+                  <p className="mt-1 text-xs" style={{ color: selected.color }}>
+                    {t('achievements.unlockedAt', 'Debloe')} : {selected.unlockedAt}
+                  </p>
                 )}
-              </button>
-            );
-          })}
-        </div>
-
-        {selected && (
-          <div
-            className="g2 p-4"
-            style={{ borderColor: achievementTintBorder(selected.color) }}
-          >
-            <p className="text-base font-bold" style={{ color: selected.color }}>
-              {selected.title}
-            </p>
-            <p className="mt-1 text-sm text-text-secondary">{selected.description}</p>
-            <p className="mt-2 text-xs text-text-muted">
-              {t('achievements.condition', 'Condition')} : {selected.requirement}
-            </p>
-            {selected.unlocked && selected.unlockedAt && (
-              <p className="mt-1 text-xs" style={{ color: selected.color }}>
-                {t('achievements.unlockedAt', 'Debloe')} : {selected.unlockedAt}
-              </p>
+              </div>
             )}
-          </div>
-        )}
 
-        {filtered.length > 6 && !showAll && (
-          <button
-            onClick={() => setShowAll(true)}
-            className="w-full py-3 text-center text-sm font-semibold text-primary"
-          >
-            {t('achievements.showAll', 'Voir tous les succes')} ({filtered.length})
-          </button>
-        )}
+            {filtered.length > 6 && !showAll && (
+              <button
+                onClick={() => setShowAll(true)}
+                className="w-full py-3 text-center text-sm font-semibold text-primary"
+              >
+                {t('achievements.showAll', 'Voir tous les succes')} ({filtered.length})
+              </button>
+            )}
 
-        {/* Tips */}
-        <div className="g2 p-4">
-          <h2 className="mb-2">
-            {t('achievements.howTo', 'Comment debloquer des succes')}
-          </h2>
-          <div className="space-y-2">
-            {[
-              t('achievements.tip1', 'Memorisez des versets regulierement'),
-              t('achievements.tip2', "Maintenez votre streak quotidien"),
-              t('achievements.tip3', 'Creez des collections thematiques'),
-            ].map((tip, i) => (
-              <p key={i} className="flex items-center gap-2 text-sm text-text-secondary">
-                <DuoIcon icon={CheckCircle2} size={16} className="text-primary" />
-                {tip}
-              </p>
-            ))}
-          </div>
-        </div>
-        </>
+            {/* Tips */}
+            <div className="g2 p-4">
+              <h2 className="mb-2">{t('achievements.howTo', 'Comment debloquer des succes')}</h2>
+              <div className="space-y-2">
+                {[
+                  t('achievements.tip1', 'Memorisez des versets regulierement'),
+                  t('achievements.tip2', 'Maintenez votre streak quotidien'),
+                  t('achievements.tip3', 'Creez des collections thematiques'),
+                ].map((tip, i) => (
+                  <p key={i} className="flex items-center gap-2 text-sm text-text-secondary">
+                    <DuoIcon icon={CheckCircle2} size={16} className="text-primary" />
+                    {tip}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </>
         )}
       </div>
     </FullScreenPage>

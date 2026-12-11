@@ -39,9 +39,7 @@ export default function SettingsSessionScreen() {
         >
           <DuoIcon icon={ArrowLeft} size={20} className="directional text-text-secondary" />
         </button>
-        <h1 className="page-title">
-          {t('settings.sessionConfig', 'Configuration de session')}
-        </h1>
+        <h1 className="page-title">{t('settings.sessionConfig', 'Configuration de session')}</h1>
       </header>
 
       <div className="flex flex-1 flex-col gap-6">
@@ -78,7 +76,9 @@ export default function SettingsSessionScreen() {
           onClick={() => setFocusMode(!focusMode)}
           className={cn(
             'flex items-center gap-4 rounded-2xl border-2 p-4 text-start transition-colors',
-            focusMode ? 'border-primary bg-surface-tint' : 'border-transparent bg-surface shadow-sm',
+            focusMode
+              ? 'border-primary bg-surface-tint'
+              : 'border-transparent bg-surface shadow-sm',
           )}
         >
           <div
@@ -110,7 +110,7 @@ export default function SettingsSessionScreen() {
 
       <div className="mt-6 flex gap-4">
         <Button variant="outline" className="flex-1" onClick={() => goBackSafely(navigate)}>
-          <DuoIcon icon={ArrowLeft} size={16}  className="directional" />
+          <DuoIcon icon={ArrowLeft} size={16} className="directional" />
           {t('common.back')}
         </Button>
       </div>

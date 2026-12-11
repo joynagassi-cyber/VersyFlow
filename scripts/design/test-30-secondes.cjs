@@ -32,37 +32,40 @@ async function createContext(browser, { width = 390, height = 844, themeMode = '
     locale: 'fr',
     colorScheme: themeMode === 'dark' ? 'dark' : 'light',
   });
-  await context.addInitScript((cfg) => {
-    if (!sessionStorage.getItem('__premium_30s_seeded__')) {
-      const entries = {
-        'versyflow-settings-storage': JSON.stringify({
-          uiLanguage: 'fr',
-          bibleTranslation: 'lsg',
-          onboardingCompleted: true,
-        }),
-        'versyflow:onboarding:completed': 'true',
-        'versyflow:ui:language': 'fr',
-        'versyflow:appearance:settings': JSON.stringify({
-          themeMode: cfg.themeMode,
-          bibleVerseLayout: 'auto',
-          bibleContinuous: false,
-          bibleFontFamily: 'literata',
-          bibleFontSize: 19,
-          bibleLineHeight: 1.68,
-          bibleLetterSpacing: 0.01,
-          bibleLineLength: 62,
-          showVerseNumbers: true,
-          motionLevel: 'full',
-          hapticsEnabled: true,
-        }),
-      };
-      for (const [k, v] of Object.entries(entries)) {
-        localStorage.setItem(k, v);
-        localStorage.setItem(`versyflow:mock-scope:v1:${k}`, v);
+  await context.addInitScript(
+    (cfg) => {
+      if (!sessionStorage.getItem('__premium_30s_seeded__')) {
+        const entries = {
+          'versyflow-settings-storage': JSON.stringify({
+            uiLanguage: 'fr',
+            bibleTranslation: 'lsg',
+            onboardingCompleted: true,
+          }),
+          'versyflow:onboarding:completed': 'true',
+          'versyflow:ui:language': 'fr',
+          'versyflow:appearance:settings': JSON.stringify({
+            themeMode: cfg.themeMode,
+            bibleVerseLayout: 'auto',
+            bibleContinuous: false,
+            bibleFontFamily: 'literata',
+            bibleFontSize: 19,
+            bibleLineHeight: 1.68,
+            bibleLetterSpacing: 0.01,
+            bibleLineLength: 62,
+            showVerseNumbers: true,
+            motionLevel: 'full',
+            hapticsEnabled: true,
+          }),
+        };
+        for (const [k, v] of Object.entries(entries)) {
+          localStorage.setItem(k, v);
+          localStorage.setItem(`versyflow:mock-scope:v1:${k}`, v);
+        }
+        sessionStorage.setItem('__premium_30s_seeded__', '1');
       }
-      sessionStorage.setItem('__premium_30s_seeded__', '1');
-    }
-  }, { themeMode });
+    },
+    { themeMode },
+  );
   return context;
 }
 
@@ -88,9 +91,7 @@ async function main() {
     args: chromium.args,
     env: {
       ...process.env,
-      LD_LIBRARY_PATH: ['/tmp/al2023/lib', process.env.LD_LIBRARY_PATH]
-        .filter(Boolean)
-        .join(':'),
+      LD_LIBRARY_PATH: ['/tmp/al2023/lib', process.env.LD_LIBRARY_PATH].filter(Boolean).join(':'),
     },
   });
 
@@ -110,7 +111,9 @@ async function main() {
     const t0 = Date.now();
     await signInIfNeeded(page);
     const homeReadyMs = Date.now() - t0;
-    const blockingDialogs = await page.locator('[role="alertdialog"], [data-blocking-modal]').count();
+    const blockingDialogs = await page
+      .locator('[role="alertdialog"], [data-blocking-modal]')
+      .count();
     criteria.c1_calmImmediateOpen = {
       pass: blockingDialogs === 0 && consoleErrors.length === 0,
       homeReadyMs,
@@ -144,7 +147,8 @@ async function main() {
       probe.remove();
       return {
         isFlowClass: Boolean(flow && !flow.classList.contains('verse-flow-blocks')),
-        isChapterByChapterDefault: document.querySelector('.continuous-reader')?.getAttribute('data-continuous') === 'false',
+        isChapterByChapterDefault:
+          document.querySelector('.continuous-reader')?.getAttribute('data-continuous') === 'false',
         textAlign: cs?.textAlign,
         hyphens: cs?.hyphens,
         fontSynthesis: cs?.fontSynthesis,
@@ -192,7 +196,9 @@ async function main() {
       skeletonNodesObservedOnLocalBibleRead: skeletonSeenOnLocalRead,
     };
     if (!criteria.c3_zeroLoadingFlash.pass) {
-      failures.push(`Critère 3 failed: saw ${skeletonSeenOnLocalRead} skeleton nodes on local Bible read`);
+      failures.push(
+        `Critère 3 failed: saw ${skeletonSeenOnLocalRead} skeleton nodes on local Bible read`,
+      );
     }
 
     // Critère 4 : Jetons ressort Annexe A & niveaux de mouvement sous CPU ×4
@@ -255,7 +261,9 @@ async function main() {
       modeRects,
     };
     if (!criteria.c5_spatialContinuityAcrossModes.pass) {
-      failures.push(`Critère 5 failed: delta top=${maxTopDelta}px left=${maxLeftDelta}px (${JSON.stringify(modeRects)})`);
+      failures.push(
+        `Critère 5 failed: delta top=${maxTopDelta}px left=${maxLeftDelta}px (${JSON.stringify(modeRects)})`,
+      );
     }
 
     criteria.c6_calmFrenchMicrocopy = {
@@ -331,9 +339,7 @@ async function main() {
       {
         pass: report.pass,
         failureCount: report.failureCount,
-        summary: Object.fromEntries(
-          Object.entries(criteria).map(([k, v]) => [k, v.pass]),
-        ),
+        summary: Object.fromEntries(Object.entries(criteria).map(([k, v]) => [k, v.pass])),
         workspaceMaxTopDeltaPx: criteria.c5_spatialContinuityAcrossModes?.maxTopDeltaPx,
       },
       null,

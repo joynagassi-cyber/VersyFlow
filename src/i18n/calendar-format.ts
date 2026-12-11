@@ -17,34 +17,26 @@ const needsFallback = new Map<string, boolean>();
  * Use primary CLDR Gregorian data only in that case; preserve Intl's regional
  * calendar (e.g. Persian) when it is actually supported. All dates stay local.
  */
-export function formatCalendarDate(
-  date: Date,
-  locale: string,
-  style: CalendarDateStyle,
-): string {
+export function formatCalendarDate(date: Date, locale: string, style: CalendarDateStyle): string {
   if (!Number.isFinite(date.getTime())) return '—';
   const code = normalizeLocaleCode(locale);
-  if (style === 'day')
-    return formatLocaleInteger(date.getDate(), code, { useGrouping: false });
+  if (style === 'day') return formatLocaleInteger(date.getDate(), code, { useGrouping: false });
   let fallback = needsFallback.get(code);
   if (fallback === undefined) {
     try {
       const formatter = new Intl.DateTimeFormat(code, { month: 'long' });
       const resolved = formatter.resolvedOptions().locale.toLowerCase();
       const month =
-        formatter
-          .formatToParts(new Date(2026, 10, 25))
-          .find((part) => part.type === 'month')?.value ?? '';
+        formatter.formatToParts(new Date(2026, 10, 25)).find((part) => part.type === 'month')
+          ?.value ?? '';
       fallback =
-        resolved.split('-')[0] !== code.toLowerCase().split('-')[0] ||
-        /^M?\d+$/.test(month.trim());
+        resolved.split('-')[0] !== code.toLowerCase().split('-')[0] || /^M?\d+$/.test(month.trim());
     } catch {
       fallback = true;
     }
     needsFallback.set(code, fallback);
   }
-  if (!fallback)
-    return new Intl.DateTimeFormat(code, OPTIONS[style]).format(date);
+  if (!fallback) return new Intl.DateTimeFormat(code, OPTIONS[style]).format(date);
   return formatCalendarFallback(date, code, style);
 }
 
@@ -72,8 +64,7 @@ export function formatCalendarFallback(
         token.length === 2 ? date.getFullYear() % 100 : date.getFullYear(),
         token.length === 2 ? 2 : 1,
       );
-    if (token[0] === 'd')
-      return number(date.getDate(), token.length === 2 ? 2 : 1);
+    if (token[0] === 'd') return number(date.getDate(), token.length === 2 ? 2 : 1);
     if (token[0] === 'E') return calendar.weekdays[date.getDay()];
     return token.length >= 3
       ? calendar.months[date.getMonth()]

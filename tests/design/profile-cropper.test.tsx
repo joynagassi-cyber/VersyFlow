@@ -14,26 +14,26 @@ let exported: { width: number; height: number } | null = null;
 beforeEach(() => {
   exported = null;
   // jsdom ne calcule aucune mise en page : on fixe la taille du cadre.
-  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.classList.contains('pf-crop-frame') ? FRAME : 0;
-    },
-  );
-  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.classList.contains('pf-crop-frame') ? FRAME : 0;
-    },
-  );
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return this.classList.contains('pf-crop-frame') ? FRAME : 0;
+  });
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return this.classList.contains('pf-crop-frame') ? FRAME : 0;
+  });
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
     drawImage: vi.fn(),
     imageSmoothingQuality: 'low',
   } as unknown as CanvasRenderingContext2D);
-  vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockImplementation(
-    function (this: HTMLCanvasElement) {
-      exported = { width: this.width, height: this.height };
-      return 'data:image/jpeg;base64,ZmFrZQ==';
-    },
-  );
+  vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockImplementation(function (
+    this: HTMLCanvasElement,
+  ) {
+    exported = { width: this.width, height: this.height };
+    return 'data:image/jpeg;base64,ZmFrZQ==';
+  });
 });
 
 afterEach(() => {

@@ -79,7 +79,11 @@ const BAND_LOW = 0.6;
  * is injected and its async results awaited by the caller (`run.ts` is
  * async; tests call the inner `mapDeterministic` directly for sync checks).
  */
-export async function mapVerseRoles(input: MapInput, port: ILlmPort, now: string): Promise<MapResult> {
+export async function mapVerseRoles(
+  input: MapInput,
+  port: ILlmPort,
+  now: string,
+): Promise<MapResult> {
   const active = new Set(input.activeVerses ?? []);
   const rows: MapRow[] = [];
   let llmCalls = 0;

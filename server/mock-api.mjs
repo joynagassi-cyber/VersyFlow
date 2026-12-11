@@ -43,10 +43,7 @@ function argValue(flag, fallback) {
 
 const PORT = Number(argValue('--port', process.env.MOCK_API_PORT || 4000));
 const HOST = argValue('--host', process.env.MOCK_API_HOST || '0.0.0.0');
-const DATA_DIR = path.resolve(
-  ROOT,
-  process.env.MOCK_DATA_DIR || 'data/mock-backend',
-);
+const DATA_DIR = path.resolve(ROOT, process.env.MOCK_DATA_DIR || 'data/mock-backend');
 const EVENTS_FILE = path.join(DATA_DIR, 'events.jsonl');
 const SNAPSHOT_DIR = path.join(DATA_DIR, 'snapshots');
 const MAX_EVENTS_IN_MEMORY = 5000;
@@ -222,7 +219,9 @@ function filteredEvents({ limit = 200, type, order = 'desc' }) {
   let list = events;
   if (type) {
     list = list.filter((event) =>
-      String(event?.type ?? '').toLowerCase().includes(type.toLowerCase()),
+      String(event?.type ?? '')
+        .toLowerCase()
+        .includes(type.toLowerCase()),
     );
   }
   const sorted = [...list].sort((a, b) => Number(b?.at ?? 0) - Number(a?.at ?? 0));
@@ -247,9 +246,7 @@ function summary() {
     events: events.length,
     sessions: sessions.size,
     byType,
-    lastEvent: last
-      ? { type: last.type, at: last.at, sessionId: last.sessionId }
-      : null,
+    lastEvent: last ? { type: last.type, at: last.at, sessionId: last.sessionId } : null,
     snapshots: snapshots.length,
     dataDir: DATA_DIR,
   };

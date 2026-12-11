@@ -25,11 +25,7 @@ import {
   EyeOffIcon,
   RotateCcwIcon as RotateCcw,
 } from '@/components/ui/solar-icons';
-import {
-  buildRatingPreviews,
-  describeMemoryPhase,
-  Rating as FsrsRating,
-} from '@/domains/fsrs';
+import { buildRatingPreviews, describeMemoryPhase, Rating as FsrsRating } from '@/domains/fsrs';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
@@ -75,8 +71,7 @@ function toInitials(text: string): InitialWord[] {
         };
       }
       const letters = Array.from(body);
-      const cue =
-        letters.length <= 2 ? body : (letters[0] ?? '').toUpperCase();
+      const cue = letters.length <= 2 ? body : (letters[0] ?? '').toUpperCase();
       return { cue, tail, elided: false };
     });
 }
@@ -161,11 +156,9 @@ export function ModeInitials({
           ? t('workspace.againReviewToast', 'À revoir dans {{interval}}', {
               interval: previews[value].intervalText,
             })
-          : t(
-              'workspace.nextReviewToast',
-              'Prochaine révision dans {{interval}}',
-              { interval: previews[value].intervalText },
-            ),
+          : t('workspace.nextReviewToast', 'Prochaine révision dans {{interval}}', {
+              interval: previews[value].intervalText,
+            }),
       );
     } catch {
       setFailed(true);
@@ -245,15 +238,11 @@ export function ModeInitials({
                 type="button"
                 aria-label={t(option.key)}
                 disabled={saving}
-                data-recommended={
-                  option.value === FsrsRating.GOOD ? 'true' : undefined
-                }
+                data-recommended={option.value === FsrsRating.GOOD ? 'true' : undefined}
                 onClick={() => void rate(option.value)}
               >
                 <span>{t(option.key)}</span>
-                <small aria-hidden="true">
-                  {previews[option.value].intervalText}
-                </small>
+                <small aria-hidden="true">{previews[option.value].intervalText}</small>
               </button>
             ))}
           </div>
@@ -280,11 +269,7 @@ export function ModeInitials({
         </div>
       )}
 
-      <div
-        role="status"
-        aria-live="polite"
-        className={cn('mem4-toast', Boolean(toast) && 'is-on')}
-      >
+      <div role="status" aria-live="polite" className={cn('mem4-toast', Boolean(toast) && 'is-on')}>
         {toast ?? ''}
       </div>
     </section>

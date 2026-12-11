@@ -13,13 +13,13 @@ gate §53 (`scripts/bible/build-bible.ts`) rejects incomplete archives.
 
 ## License policy (non-negotiable)
 
-| Verdict | Accept? | Rule |
-|---|---|---|
-| Public domain (KJV derivatives, pre-1928 translations, eBible "public domain" rows) | ✅ | — |
-| CC0 | ✅ | — |
-| CC-BY (attribution OK, no NC/S) | ✅ | Record the license version + attribution string in the catalog entry |
-| CC-BY-NC(-SA) / CC-BY-SA | ❌ | Non-commercial or share-alike → excluded (commercial app) |
-| Lockman / SBB / proprietary (NIV, ESV, BSB, NBLH, DHH, KJV-2011, ARA-ARC/NV12, AFA, KOB) | ❌ | Never scraped — see "Excluded" below |
+| Verdict                                                                                  | Accept? | Rule                                                                 |
+| ---------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------- |
+| Public domain (KJV derivatives, pre-1928 translations, eBible "public domain" rows)      | ✅      | —                                                                    |
+| CC0                                                                                      | ✅      | —                                                                    |
+| CC-BY (attribution OK, no NC/S)                                                          | ✅      | Record the license version + attribution string in the catalog entry |
+| CC-BY-NC(-SA) / CC-BY-SA                                                                 | ❌      | Non-commercial or share-alike → excluded (commercial app)            |
+| Lockman / SBB / proprietary (NIV, ESV, BSB, NBLH, DHH, KJV-2011, ARA-ARC/NV12, AFA, KOB) | ❌      | Never scraped — see "Excluded" below                                 |
 
 ## Added in this plan (2 built + 2 pending stubs)
 
@@ -80,28 +80,28 @@ gate §53 (`scripts/bible/build-bible.ts`) rejects incomplete archives.
 
 ## Excluded — and why (audit trail)
 
-| Target | Source | Verdict | Reason |
-|---|---|---|---|
-| `spaNBLH` (NBLH) | eBible detail page | ❌ | "Copyright © 2005 The Lockman Foundation" — no USFM redistribution, no public URL |
-| `spavbl` (Versión Biblia Libre) | eBible detail page | ❌ | CC-BY-SA 4.0 (ShareAlike) — too restrictive for a commercial app |
-| `porTFT` (Tradução para Tradutores, 2018) | eBible detail page | ❌ | "Copyright © 2018 Ellis W. Deibler, Jr." — private copyright |
-| RVR 1960 | not on eBible | ❌ | Spanish RVR-1960 is still under copyright; not freely distributed |
-| ARA (Almeida Rev. e Atualizada) | not on eBible | ❌ | Proprietary (CIP / SBB), not freely distributed |
-| CBOL (CUV) | not on eBible (id `cmnCBOL` not found) | ⚠️ | CUV-1919 text is public domain in some jurisdictions; no verified free USFM source found on eBible this run — revisit later |
-| KOB (Kyodoin) | not on eBible (`jpnKOB` not found) | ❌ | KOB is CC-BY-SA (share-alike) → excluded |
-| SVD (Simplified Vocabulary Bible) | not on eBible | ⚠️ | eBible's `arb`/`araAF`/`araSVD` ids not found; the SVD is historically CC-BY (verify current wording) — revisit later |
-| AFA (Arabic Family Bible) | not on eBible | ❌ | Not freely distributed |
-| YAKU (Hausa) | not on eBible | ❌ | No verified public USFM source found this run |
-| TLA (Swahili) | not on eBible (`swaTLA`/`swa` not found) | ⚠️ | No verified public USFM source found this run |
-| HINDI (1967) | not on eBible (`hin1967` not found) | ⚠️ | No verified public USFM source found this run (existing `hi-irv` covers Hindi) |
-| KRV (1930 Korean) | not on eBible | ⚠️ | No verified public USFM source found this run (existing `ko-1910` covers Korean) |
-| Elberfelder (deuELB) | not on eBible (`deuELB`/`deuelb` not found; only `deuTKW`/`deuELO`/`deu1912`/`deu1951`) | ❌ | Elberfelder is CC-BY-SA → excluded |
-| NIV-PT | paywalled | ❌ | Paywalled |
-| Louis Segond 21 | paywalled (alliance biblique) | ❌ | Paywalled |
-| WEB | `web` + `webu` already built | — | Already in the corpus |
-| Schlatter 1951 | `schlatter1951` already built | — | Already in the corpus |
-| Luther 1912 | `luther1912` already built | — | Already in the corpus |
-| Segond 1910 | `lsg` already built | — | Already in the corpus |
+| Target                                    | Source                                                                                  | Verdict | Reason                                                                                                                      |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `spaNBLH` (NBLH)                          | eBible detail page                                                                      | ❌      | "Copyright © 2005 The Lockman Foundation" — no USFM redistribution, no public URL                                           |
+| `spavbl` (Versión Biblia Libre)           | eBible detail page                                                                      | ❌      | CC-BY-SA 4.0 (ShareAlike) — too restrictive for a commercial app                                                            |
+| `porTFT` (Tradução para Tradutores, 2018) | eBible detail page                                                                      | ❌      | "Copyright © 2018 Ellis W. Deibler, Jr." — private copyright                                                                |
+| RVR 1960                                  | not on eBible                                                                           | ❌      | Spanish RVR-1960 is still under copyright; not freely distributed                                                           |
+| ARA (Almeida Rev. e Atualizada)           | not on eBible                                                                           | ❌      | Proprietary (CIP / SBB), not freely distributed                                                                             |
+| CBOL (CUV)                                | not on eBible (id `cmnCBOL` not found)                                                  | ⚠️      | CUV-1919 text is public domain in some jurisdictions; no verified free USFM source found on eBible this run — revisit later |
+| KOB (Kyodoin)                             | not on eBible (`jpnKOB` not found)                                                      | ❌      | KOB is CC-BY-SA (share-alike) → excluded                                                                                    |
+| SVD (Simplified Vocabulary Bible)         | not on eBible                                                                           | ⚠️      | eBible's `arb`/`araAF`/`araSVD` ids not found; the SVD is historically CC-BY (verify current wording) — revisit later       |
+| AFA (Arabic Family Bible)                 | not on eBible                                                                           | ❌      | Not freely distributed                                                                                                      |
+| YAKU (Hausa)                              | not on eBible                                                                           | ❌      | No verified public USFM source found this run                                                                               |
+| TLA (Swahili)                             | not on eBible (`swaTLA`/`swa` not found)                                                | ⚠️      | No verified public USFM source found this run                                                                               |
+| HINDI (1967)                              | not on eBible (`hin1967` not found)                                                     | ⚠️      | No verified public USFM source found this run (existing `hi-irv` covers Hindi)                                              |
+| KRV (1930 Korean)                         | not on eBible                                                                           | ⚠️      | No verified public USFM source found this run (existing `ko-1910` covers Korean)                                            |
+| Elberfelder (deuELB)                      | not on eBible (`deuELB`/`deuelb` not found; only `deuTKW`/`deuELO`/`deu1912`/`deu1951`) | ❌      | Elberfelder is CC-BY-SA → excluded                                                                                          |
+| NIV-PT                                    | paywalled                                                                               | ❌      | Paywalled                                                                                                                   |
+| Louis Segond 21                           | paywalled (alliance biblique)                                                           | ❌      | Paywalled                                                                                                                   |
+| WEB                                       | `web` + `webu` already built                                                            | —       | Already in the corpus                                                                                                       |
+| Schlatter 1951                            | `schlatter1951` already built                                                           | —       | Already in the corpus                                                                                                       |
+| Luther 1912                               | `luther1912` already built                                                              | —       | Already in the corpus                                                                                                       |
+| Segond 1910                               | `lsg` already built                                                                     | —       | Already in the corpus                                                                                                       |
 
 ## Follow-ups (out of scope for this commit)
 

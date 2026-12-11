@@ -36,7 +36,12 @@ import {
   type CanonExpectation,
   type ValidationReport,
 } from '@/infrastructure/bible/bible-validator';
-import { USFM_TO_VFLOW, EBIBLE_TO_VFLOW, usfmTestament, OLD_TESTAMENT_USFM_CODES } from '@/domains/bible/canon-maps';
+import {
+  USFM_TO_VFLOW,
+  EBIBLE_TO_VFLOW,
+  usfmTestament,
+  OLD_TESTAMENT_USFM_CODES,
+} from '@/domains/bible/canon-maps';
 import type { BibleDatasetManifest } from '@/domains/bible/registry';
 import type { BibleDocument } from '@/domains/bible/document';
 
@@ -92,9 +97,7 @@ export interface IngestionOrchestratorOptions {
    * `completeness` (§53: a NEW_TESTAMENT corpus expects the 27 NT books,
    * not the 66-book canon).
    */
-  expectation:
-    | CanonExpectation
-    | ((manifest: BibleDatasetManifest) => CanonExpectation);
+  expectation: CanonExpectation | ((manifest: BibleDatasetManifest) => CanonExpectation);
   /** Adapter that turns raw content into a `BibleDocument`. Defaults to USFM. */
   adapter?: { parse(content: string): BibleDocument };
   /** Normalizer options (injected codeMap / names / testament, D4). */

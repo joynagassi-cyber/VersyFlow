@@ -119,18 +119,21 @@ function TabButton({ state, label = 'Accueil' }: { state: StateKey; label?: stri
 export function DuotoneLab() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [situation, setSituation] = useState('dl-vA');
-  const current = useMemo(() => VARIANTS.find((v) => v.id === situation) ?? VARIANTS[1], [situation]);
+  const current = useMemo(
+    () => VARIANTS.find((v) => v.id === situation) ?? VARIANTS[1],
+    [situation],
+  );
 
   return (
     <div className="dl-page">
       <div className="dl-head">
         <h1>Boutons duotone — la décision appliquée</h1>
         <p>
-          <strong>A pour l’icône, B pour le contenant, C pour l’onglet mobile actif.</strong> Appliqué
-          dans <code>globals.css</code> ; les composants ne peignent plus leurs couleurs, ils portent
-          seulement les classes <code>nav-item</code> et <code>tab-item</code>. La variante 0 est
-          conservée comme historique : c’est l’état d’avant, celui où le duotone était monochrome et
-          où l’accent basculait au survol.
+          <strong>A pour l’icône, B pour le contenant, C pour l’onglet mobile actif.</strong>{' '}
+          Appliqué dans <code>globals.css</code> ; les composants ne peignent plus leurs couleurs,
+          ils portent seulement les classes <code>nav-item</code> et <code>tab-item</code>. La
+          variante 0 est conservée comme historique : c’est l’état d’avant, celui où le duotone
+          était monochrome et où l’accent basculait au survol.
         </p>
       </div>
 
@@ -142,12 +145,18 @@ export function DuotoneLab() {
           Sombre
         </button>
         <span className="dl-spacer" />
-        <span className="dl-hint">Les états sont figés pour comparer ; le survol réel est en bas.</span>
+        <span className="dl-hint">
+          Les états sont figés pour comparer ; le survol réel est en bas.
+        </span>
       </div>
 
       <div className="dl-theme appearance-preview dl-lab" data-theme={theme}>
         {VARIANTS.map((v) => (
-          <section key={v.id} className={`dl-variant ${v.id}`} data-reco={v.reco ? 'true' : 'false'}>
+          <section
+            key={v.id}
+            className={`dl-variant ${v.id}`}
+            data-reco={v.reco ? 'true' : 'false'}
+          >
             <div className="dl-variant-head">
               <span className="dl-tag">{v.tag}</span>
               <span className="dl-title">{v.title}</span>
@@ -176,19 +185,32 @@ export function DuotoneLab() {
             c’est ici qu’on le voit.
           </p>
           <div className="dl-rail">
-            <button type="button" className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item font-semibold" aria-current="page">
+            <button
+              type="button"
+              className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item font-semibold"
+              aria-current="page"
+            >
               <DuoIcon icon={Home01Icon} size={20} strokeWidth={1.75} />
               <span className="dl-label">Accueil</span>
             </button>
-            <button type="button" className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item">
+            <button
+              type="button"
+              className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item"
+            >
               <DuoIcon icon={BookOpen01Icon} size={20} strokeWidth={1.75} />
               <span className="dl-label">Explorer</span>
             </button>
-            <button type="button" className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item">
+            <button
+              type="button"
+              className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item"
+            >
               <DuoIcon icon={ChartBarLineIcon} size={20} strokeWidth={1.75} />
               <span className="dl-label">Progrès</span>
             </button>
-            <button type="button" className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item">
+            <button
+              type="button"
+              className="group flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-start text-sm font-medium nav-item"
+            >
               <DuoIcon icon={Settings01Icon} size={20} strokeWidth={1.75} />
               <span className="dl-label">Réglages</span>
             </button>
@@ -209,7 +231,10 @@ export function DuotoneLab() {
                 <span className="tab-pill">
                   <DuoIcon icon={Icon} size={23} strokeWidth={1.75} />
                 </span>
-                <span aria-hidden="true" className={`h-1 w-1 rounded-full transition-colors ${active ? 'bg-primary' : 'bg-transparent'}`} />
+                <span
+                  aria-hidden="true"
+                  className={`h-1 w-1 rounded-full transition-colors ${active ? 'bg-primary' : 'bg-transparent'}`}
+                />
                 <span className={`tab-label ${active ? 'is-active' : ''}`}>{label}</span>
               </button>
             ))}
@@ -219,10 +244,16 @@ export function DuotoneLab() {
         <section className="dl-situation dl-live">
           <h2>En situation — taille réelle</h2>
           <p>
-            Variante affichée : <strong>{current.tag} — {current.title}</strong>. Survolez, cliquez :
-            c’est le comportement réel, pas une image.
+            Variante affichée :{' '}
+            <strong>
+              {current.tag} — {current.title}
+            </strong>
+            . Survolez, cliquez : c’est le comportement réel, pas une image.
           </p>
-          <div className="dl-toolbar" style={{ position: 'static', borderBottom: 0, margin: '0 0 12px' }}>
+          <div
+            className="dl-toolbar"
+            style={{ position: 'static', borderBottom: 0, margin: '0 0 12px' }}
+          >
             {VARIANTS.map((v) => (
               <button
                 key={v.id}

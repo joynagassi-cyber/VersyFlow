@@ -40,16 +40,16 @@ portraits, qui sont composés pour un cadre 2:3.
 
 ## 2. Ce qui a été changé
 
-| Levier | Avant | Après |
-| --- | --- | --- |
-| Flou du fond (défaut) | 10 px | **2 px** |
-| Voile utilisateur (défaut) | 100 % | **62 %** |
-| Forme du voile | plat 0,85 → 0,90 | **dégradé 0 → 0,62** (le haut respire) |
-| `background-position` | `center` | `center 38%` (sujet en haut) |
-| `transform: scale` | 1.05 | **1.02** (pas de ré-agrandissement) |
-| Ratio de vignette | 4/3 | **3/2** (celui des fichiers) |
-| Cadrage de vignette | centré | `object-position: center 38%` |
-| `filter: blur(0px)` | composait une couche | `--bg-filter: none` à 0 |
+| Levier                     | Avant                | Après                                  |
+| -------------------------- | -------------------- | -------------------------------------- |
+| Flou du fond (défaut)      | 10 px                | **2 px**                               |
+| Voile utilisateur (défaut) | 100 %                | **62 %**                               |
+| Forme du voile             | plat 0,85 → 0,90     | **dégradé 0 → 0,62** (le haut respire) |
+| `background-position`      | `center`             | `center 38%` (sujet en haut)           |
+| `transform: scale`         | 1.05                 | **1.02** (pas de ré-agrandissement)    |
+| Ratio de vignette          | 4/3                  | **3/2** (celui des fichiers)           |
+| Cadrage de vignette        | centré               | `object-position: center 38%`          |
+| `filter: blur(0px)`        | composait une couche | `--bg-filter: none` à 0                |
 
 ### Pourquoi le contraste du texte n'est pas menacé
 

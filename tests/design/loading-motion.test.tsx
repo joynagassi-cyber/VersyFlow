@@ -6,17 +6,7 @@ import { PAGE_MOTION } from '@/design/motion-tokens';
 vi.mock('motion/react', async () => {
   const React = await import('react');
   const Div = React.forwardRef<HTMLDivElement, any>(
-    (
-      {
-        children,
-        initial: _,
-        animate: __,
-        exit: ___,
-        transition: ____,
-        ...rest
-      },
-      ref,
-    ) => (
+    ({ children, initial: _, animate: __, exit: ___, transition: ____, ...rest }, ref) => (
       <div ref={ref} {...rest}>
         {children}
       </div>

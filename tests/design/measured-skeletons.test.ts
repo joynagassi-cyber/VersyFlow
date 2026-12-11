@@ -3,43 +3,24 @@ import data from '@/design/route-layouts.json';
 import { measuredLayoutFor } from '@/components/ui/MeasuredRouteSkeleton';
 const layouts = data.layouts as Record<
   string,
-  Record<
-    string,
-    { width: number; height: number; shapes: number[][]; surfaces: number[][] }
-  >
+  Record<string, { width: number; height: number; shapes: number[][]; surfaces: number[][] }>
 >;
 describe('géométrie des squelettes mesurés', () => {
   it('mesure chaque route aux quatre largeurs sans substituer le mobile au bureau', () => {
     expect(Object.keys(layouts).length).toBeGreaterThanOrEqual(78);
     for (const [path, variants] of Object.entries(layouts)) {
-      expect(Object.keys(variants), path).toEqual([
-        '320',
-        '390',
-        '768',
-        '1440',
-      ]);
+      expect(Object.keys(variants), path).toEqual(['320', '390', '768', '1440']);
       for (const width of [320, 390, 768, 1440])
-        expect(
-          measuredLayoutFor(path, width)?.sampled,
-          `${path} @ ${width}`,
-        ).toBe(width);
+        expect(measuredLayoutFor(path, width)?.sampled, `${path} @ ${width}`).toBe(width);
     }
   });
   it('ne stocke que des rectangles, jamais un nom ou une valeur de champ', () => {
     const invalid: string[] = [];
     for (const [path, variants] of Object.entries(layouts))
       for (const [width, layout] of Object.entries(variants)) {
-        if (!(layout.width > 0 && layout.height > 0))
-          invalid.push(`${path}@${width}: dimensions`);
-        for (const [index, rect] of [
-          ...layout.shapes,
-          ...layout.surfaces,
-        ].entries()) {
-          if (
-            rect.length !== 5 ||
-            !rect.every(Number.isFinite) ||
-            !(rect[2] > 0 && rect[3] > 0)
-          )
+        if (!(layout.width > 0 && layout.height > 0)) invalid.push(`${path}@${width}: dimensions`);
+        for (const [index, rect] of [...layout.shapes, ...layout.surfaces].entries()) {
+          if (rect.length !== 5 || !rect.every(Number.isFinite) || !(rect[2] > 0 && rect[3] > 0))
             invalid.push(`${path}@${width}: rectangle ${index}`);
         }
       }

@@ -10,7 +10,13 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { I18nService, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, FALLBACK_LANGUAGE, isRTL } from '@/services/i18n-service';
+import {
+  I18nService,
+  SUPPORTED_LANGUAGES,
+  DEFAULT_LANGUAGE,
+  FALLBACK_LANGUAGE,
+  isRTL,
+} from '@/services/i18n-service';
 
 // Mock i18next
 vi.mock('i18next', () => ({
@@ -60,7 +66,11 @@ describe('I18nService', () => {
       expect(i18next.changeLanguage).toHaveBeenCalledWith('en');
     });
 
-    it.each([['zh_TW', 'zh-Hant'], ['fa-IR', 'fa'], ['EN-us', 'en']])('normalizes %s for programmatic selection', (input, expected) => {
+    it.each([
+      ['zh_TW', 'zh-Hant'],
+      ['fa-IR', 'fa'],
+      ['EN-us', 'en'],
+    ])('normalizes %s for programmatic selection', (input, expected) => {
       I18nService.getInstance().setLanguage(input);
       expect(i18next.changeLanguage).toHaveBeenCalledWith(expected);
     });

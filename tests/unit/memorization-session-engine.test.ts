@@ -4,7 +4,11 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { MemorizationSessionEngine, type VerseData, type PassageTargetParams } from '@/domains/memorization/session-engine';
+import {
+  MemorizationSessionEngine,
+  type VerseData,
+  type PassageTargetParams,
+} from '@/domains/memorization/session-engine';
 import type { ILocalBibleRepository, BibleVerseData } from '@/domains/bible/repository-local';
 import type { IFsrsEngine, FsrsState, FsrsReview } from '@/domains/fsrs/engine';
 import { Rating } from '@/domains/fsrs/engine';
@@ -14,10 +18,10 @@ import { Rating } from '@/domains/fsrs/engine';
 // =====================================================================
 
 /** Deterministic FSRS mock */
-function makeMockFsrsEngine(opts?: {
-  newStability?: number;
-  reviewStabilityDelta?: number;
-}): { engine: IFsrsEngine; calls: Array<{ state: FsrsState; rating: Rating }> } {
+function makeMockFsrsEngine(opts?: { newStability?: number; reviewStabilityDelta?: number }): {
+  engine: IFsrsEngine;
+  calls: Array<{ state: FsrsState; rating: Rating }>;
+} {
   const calls: Array<{ state: FsrsState; rating: Rating }> = [];
   const baseState: FsrsState = {
     stability: opts?.newStability ?? 1.0,
@@ -37,16 +41,20 @@ function makeMockFsrsEngine(opts?: {
       review: vi.fn(async (state: FsrsState, rating: Rating) => {
         calls.push({ state, rating });
         return {
-          state: { ...state, stability: state.stability + (opts?.reviewStabilityDelta ?? 2.0), repetitions: state.repetitions + 1 },
+          state: {
+            ...state,
+            stability: state.stability + (opts?.reviewStabilityDelta ?? 2.0),
+            repetitions: state.repetitions + 1,
+          },
           due: new Date(Date.now() + 86400000),
           stability: state.stability + (opts?.reviewStabilityDelta ?? 2.0),
           scheduledDays: 1,
           recurring: true,
-        } as FsrsReview;
+        };
       }),
       explain: vi.fn(() => ({})),
       getDueItems: vi.fn(() => []),
-    } as unknown as IFsrsEngine,
+    },
     calls,
   };
 }
@@ -57,13 +65,15 @@ function makeBibleRepo(dataset: Record<string, BibleVerseData[]>): ILocalBibleRe
     getBooks: vi.fn(async () => []),
     getBook: vi.fn(async () => null),
     getChapter: vi.fn(async () => null),
-    getVerse: vi.fn(async (translationId: string, _bookId: string, _chapter: number, verseNumber: number) => {
-      const verses = dataset[translationId];
-      return verses?.find(v => v.number === verseNumber) ?? null;
-    }),
+    getVerse: vi.fn(
+      async (translationId: string, _bookId: string, _chapter: number, verseNumber: number) => {
+        const verses = dataset[translationId];
+        return verses?.find((v) => v.number === verseNumber) ?? null;
+      },
+    ),
     getChapterVerses: vi.fn(async (translationId: string) => dataset[translationId] ?? []),
     getVerseCount: vi.fn(async () => 0),
-  } as unknown as ILocalBibleRepository;
+  };
 }
 
 const JOH3_LSG: BibleVerseData[] = [
@@ -271,7 +281,7 @@ describe('MemorizationSessionEngine', () => {
     expect(engine2.getRecords()).toHaveLength(2);
 
     // Both translations should have their own records
-    const translations = engine2.getRecords().map(r => r.translationId);
+    const translations = engine2.getRecords().map((r) => r.translationId);
     expect(translations).toContain('lsg');
     expect(translations).toContain('nvs');
   });

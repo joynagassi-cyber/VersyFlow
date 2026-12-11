@@ -4,7 +4,7 @@ const { state, read, t } = vi.hoisted(() => ({
   state: {
     family: { id: 'a', name: 'Family A' },
     user: { userId: 'owner' },
-    profile: null as unknown,
+    profile: null,
   },
   read: vi.fn(),
   t: (key: string, fallback?: string) => fallback || key,
@@ -17,8 +17,7 @@ vi.mock('@/hooks/useActiveProfile', () => ({
   useActiveProfile: () => ({ activeProfile: state.profile }),
 }));
 vi.mock('@/store/auth-store', () => ({
-  useAuthStore: (select: (s: unknown) => unknown) =>
-    select({ user: state.user }),
+  useAuthStore: (select: (s: unknown) => unknown) => select({ user: state.user }),
 }));
 vi.mock('@/store/family-sync-store', () => ({
   useFamilySyncStore: (select: (s: unknown) => unknown) =>
@@ -45,14 +44,10 @@ beforeEach(() => {
 afterEach(cleanup);
 describe('family room — scope, failure and absence', () => {
   it('distinguishes a failed read from an empty response and retries', async () => {
-    read
-      .mockRejectedValueOnce(new Error('private-database-path'))
-      .mockResolvedValueOnce([]);
+    read.mockRejectedValueOnce(new Error('private-database-path')).mockResolvedValueOnce([]);
     const { result } = renderHook(() => useFamilyRoom());
     expect(result.current.loading).toBe(true);
-    await waitFor(() =>
-      expect(result.current.error).toBe('Membres indisponibles'),
-    );
+    await waitFor(() => expect(result.current.error).toBe('Membres indisponibles'));
     expect(result.current.error).not.toContain('private');
     act(() => result.current.reload());
     await waitFor(() => expect(result.current.loading).toBe(false));
@@ -60,9 +55,7 @@ describe('family room — scope, failure and absence', () => {
     expect(read).toHaveBeenCalledTimes(2);
   });
   it('never displays technical account IDs or treats the first member as me', async () => {
-    read.mockResolvedValue([
-      { accountId: 'private-account-id', role: 'member', profile: null },
-    ]);
+    read.mockResolvedValue([{ accountId: 'private-account-id', role: 'member', profile: null }]);
     const { result } = renderHook(() => useFamilyRoom());
     await waitFor(() => expect(result.current.members).toHaveLength(1));
     expect(result.current.members[0].name).toBe('Membre sans nom');
@@ -80,18 +73,12 @@ describe('family room — scope, failure and absence', () => {
     expect(result.current.members).toEqual([]);
     expect(result.current.loading).toBe(true);
     await act(async () => {
-      fresh.resolve([
-        { accountId: 'b', role: 'member', profile: { displayName: 'Current' } },
-      ]);
+      fresh.resolve([{ accountId: 'b', role: 'member', profile: { displayName: 'Current' } }]);
       await fresh.promise;
     });
-    await waitFor(() =>
-      expect(result.current.members[0]?.name).toBe('Current'),
-    );
+    await waitFor(() => expect(result.current.members[0]?.name).toBe('Current'));
     await act(async () => {
-      old.resolve([
-        { accountId: 'a', role: 'member', profile: { displayName: 'Old' } },
-      ]);
+      old.resolve([{ accountId: 'a', role: 'member', profile: { displayName: 'Old' } }]);
       await old.promise;
     });
     expect(result.current.members[0]?.name).toBe('Current');

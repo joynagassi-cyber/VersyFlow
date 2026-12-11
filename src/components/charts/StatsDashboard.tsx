@@ -55,9 +55,7 @@ function WeekStripGhost() {
       {heights.map((height, index) => (
         <div key={index} className="flex flex-1 flex-col items-center gap-1">
           <div className="relative h-14 w-2 rounded-full bg-surface-tint">
-            <Skeleton
-              className={`absolute bottom-0 w-2 rounded-full ${height}`}
-            />
+            <Skeleton className={`absolute bottom-0 w-2 rounded-full ${height}`} />
           </div>
           <Skeleton className="h-2 w-2.5 rounded-sm" />
         </div>
@@ -82,11 +80,7 @@ function DotMatrixGhost() {
           ))}
           {row === 4 &&
             Array.from({ length: 5 }, (_, column) => (
-              <span
-                key={`pad-${column}`}
-                className="h-2.5 w-2.5"
-                aria-hidden="true"
-              />
+              <span key={`pad-${column}`} className="h-2.5 w-2.5" aria-hidden="true" />
             ))}
         </div>
       ))}
@@ -100,14 +94,9 @@ function GroupedBarsGhost() {
     <div className="w-[132px]">
       <div className="flex h-14 items-end gap-2">
         {heights.map((height, index) => (
-          <div
-            key={index}
-            className="flex h-full flex-1 items-end justify-center gap-[3px]"
-          >
+          <div key={index} className="flex h-full flex-1 items-end justify-center gap-[3px]">
             <Skeleton className={`w-1.5 rounded-t-sm ${height}`} />
-            <Skeleton
-              className={`w-1.5 rounded-t-sm ${index % 2 === 0 ? 'h-5' : 'h-3'}`}
-            />
+            <Skeleton className={`w-1.5 rounded-t-sm ${index % 2 === 0 ? 'h-5' : 'h-3'}`} />
           </div>
         ))}
       </div>
@@ -179,15 +168,8 @@ export function StatsDashboard({
   if (data.loading) {
     // Deux silhouettes d’analyse ; synthèse seulement hors de la page compacte.
     return (
-      <div
-        className="stats-grid"
-        role="status"
-        aria-live="polite"
-        aria-busy="true"
-      >
-        <span className="sr-only">
-          {t('stats.loading', 'Calcul des graphiques…')}
-        </span>
+      <div className="stats-grid" role="status" aria-live="polite" aria-busy="true">
+        <span className="sr-only">{t('stats.loading', 'Calcul des graphiques…')}</span>
         {!compact &&
           STAT_CARD_GHOSTS.map((card, index) => (
             <div
@@ -202,9 +184,7 @@ export function StatsDashboard({
               <div className="flex items-center gap-2">
                 <Skeleton className="h-8 w-8 shrink-0 rounded-xl" />
                 <Skeleton className="h-3.5 w-2/5 rounded-full" />
-                {card.chevron && (
-                  <Skeleton className="ms-auto h-4 w-4 shrink-0 rounded-md" />
-                )}
+                {card.chevron && <Skeleton className="ms-auto h-4 w-4 shrink-0 rounded-md" />}
               </div>
               <div className="mt-3 flex items-end justify-between gap-3">
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -230,11 +210,7 @@ export function StatsDashboard({
               <Skeleton className="h-5 w-1/3 rounded-full" />
               <Skeleton className="mt-1.5 h-2.5 w-1/4 rounded-full" />
               <Skeleton
-                className={
-                  wide
-                    ? 'mt-4 h-40 w-full rounded-xl'
-                    : 'mt-4 h-32 w-full rounded-xl'
-                }
+                className={wide ? 'mt-4 h-40 w-full rounded-xl' : 'mt-4 h-32 w-full rounded-xl'}
               />
             </div>
           );
@@ -249,23 +225,15 @@ export function StatsDashboard({
   const yesterdayCount = last7[last7.length - 2]?.count ?? 0;
   const delta = todayCount - yesterdayCount;
 
-  const totalMix =
-    data.mix.again + data.mix.hard + data.mix.good + data.mix.easy;
-  const easePct =
-    totalMix > 0
-      ? Math.round(((data.mix.good + data.mix.easy) / totalMix) * 100)
-      : 0;
+  const totalMix = data.mix.again + data.mix.hard + data.mix.good + data.mix.easy;
+  const easePct = totalMix > 0 ? Math.round(((data.mix.good + data.mix.easy) / totalMix) * 100) : 0;
   const masteredPct =
-    data.totals.verses > 0
-      ? Math.round((data.status.maitrise / data.totals.verses) * 100)
-      : 0;
+    data.totals.verses > 0 ? Math.round((data.status.maitrise / data.totals.verses) * 100) : 0;
   const activeDays = data.perDay.filter((day) => day.count > 0).length;
   const weekTotal = last7.reduce((sum, day) => sum + day.count, 0);
   const prevWeekTotal = prev7.reduce((sum, day) => sum + day.count, 0);
   const weekDelta =
-    prevWeekTotal > 0
-      ? Math.round(((weekTotal - prevWeekTotal) / prevWeekTotal) * 100)
-      : null;
+    prevWeekTotal > 0 ? Math.round(((weekTotal - prevWeekTotal) / prevWeekTotal) * 100) : null;
   const todayIndex = (new Date().getDay() + 6) % 7;
 
   const hasReviews = data.totals.reviews > 0;
@@ -395,9 +363,7 @@ export function StatsDashboard({
               <DotMatrix
                 values={data.perDay.map((day) => day.count)}
                 columns={7}
-                describe={(value, index) =>
-                  `${data.perDay[index]?.date ?? ''} : ${value}`
-                }
+                describe={(value, index) => `${data.perDay[index]?.date ?? ''} : ${value}`}
               />
             }
           />
@@ -496,19 +462,12 @@ export function StatsDashboard({
           ['activity', t('stats.viewActivity', 'Activité')],
           ['library', t('stats.viewLibrary', 'Répertoire')],
         ].map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={view === id}
-            onClick={() => setView(id)}
-          >
+          <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>
             {label}
           </button>
         ))}
       </div>
-      {view === 'memory' && (
-        <ForgettingCurve records={data.records} logs={data.logs} />
-      )}
+      {view === 'memory' && <ForgettingCurve records={data.records} logs={data.logs} />}
       {view === 'activity' && (
         <div
           className="progress-view-switch"
@@ -542,17 +501,13 @@ export function StatsDashboard({
             })}
             summary={t('stats.heatmapSummary', {
               total: data.heatmap.total,
-              defaultValue:
-                '{{total}} révisions au total, case la plus dense à {{max}}.',
+              defaultValue: '{{total}} révisions au total, case la plus dense à {{max}}.',
               max: data.heatmap.max,
             })}
             hasData={data.heatmap.total > 0}
             empty={{
               title: t('stats.noReviews', 'Aucune révision enregistrée'),
-              hint: t(
-                'stats.noReviewsHint',
-                'Vos cases se rempliront dès la première session.',
-              ),
+              hint: t('stats.noReviewsHint', 'Vos cases se rempliront dès la première session.'),
             }}
             wide
           >
@@ -600,10 +555,7 @@ export function StatsDashboard({
         {view === 'activity' && activity === 'week' && (
           <ChartFrame
             title={t('stats.weekdayTitle', 'Activité par jour')}
-            subtitle={t(
-              'stats.weekdaySubtitle',
-              'Où se concentre votre pratique',
-            )}
+            subtitle={t('stats.weekdaySubtitle', 'Où se concentre votre pratique')}
             summary={t(
               'stats.weekdaySummary',
               'Répartition des révisions sur les sept jours de la semaine.',
@@ -649,8 +601,7 @@ export function StatsDashboard({
               mastered: data.status.maitrise,
               learning: data.status.enCours,
               fresh: data.status.nouveau,
-              defaultValue:
-                '{{mastered}} maîtrisés, {{learning}} en cours, {{fresh}} nouveaux.',
+              defaultValue: '{{mastered}} maîtrisés, {{learning}} en cours, {{fresh}} nouveaux.',
             })}
             hasData={data.totals.verses > 0}
             empty={{ title: t('stats.noVerses', 'Aucun verset mémorisé') }}
@@ -703,9 +654,7 @@ export function StatsDashboard({
                       style={{ backgroundColor: row.color }}
                     />
                     <span className="text-text-secondary">{row.label}</span>
-                    <span className="font-bold text-text-primary tabular-nums">
-                      {row.value}
-                    </span>
+                    <span className="font-bold text-text-primary tabular-nums">{row.value}</span>
                   </li>
                 ))}
               </ul>
@@ -749,10 +698,7 @@ export function StatsDashboard({
         {view === 'activity' && (
           <ChartFrame
             title={t('stats.gaugeTitle', 'Régularité sur 30 jours')}
-            subtitle={t(
-              'stats.gaugeSubtitle',
-              'Part des jours avec au moins une révision',
-            )}
+            subtitle={t('stats.gaugeSubtitle', 'Part des jours avec au moins une révision')}
             summary={t('stats.gaugeSummary', {
               pct: data.consistencyPct,
               defaultValue: '{{pct}} % de jours actifs.',
@@ -785,10 +731,7 @@ export function StatsDashboard({
         {view === 'memory' && (
           <ChartFrame
             title={t('stats.mixTitle', 'Facilité des révisions')}
-            subtitle={t(
-              'stats.mixSubtitle',
-              'Répartition des quatre notes FSRS',
-            )}
+            subtitle={t('stats.mixSubtitle', 'Répartition des quatre notes FSRS')}
             summary={t('stats.mixSummary', {
               easy: data.mix.easy,
               good: data.mix.good,
@@ -852,10 +795,7 @@ export function StatsDashboard({
           <ChartFrame
             title={t('stats.streakTitle', 'Régularité de la série')}
             subtitle={t('stats.streakSubtitle', 'Chaque pastille = un jour')}
-            summary={t(
-              'stats.streakSummary',
-              'Matrice des jours actifs sur la fenêtre analysée.',
-            )}
+            summary={t('stats.streakSummary', 'Matrice des jours actifs sur la fenêtre analysée.')}
             hasData={activeDays > 0}
             empty={{
               title: t('stats.noReviews', 'Aucune révision enregistrée'),
@@ -867,9 +807,7 @@ export function StatsDashboard({
                 values={data.perDay.map((day) => day.count)}
                 columns={14}
                 color={COLORS.accent}
-                describe={(value, index) =>
-                  `${data.perDay[index]?.date ?? ''} : ${value}`
-                }
+                describe={(value, index) => `${data.perDay[index]?.date ?? ''} : ${value}`}
               />
               <div className="flex items-center gap-6">
                 <div>

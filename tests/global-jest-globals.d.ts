@@ -30,7 +30,9 @@ declare global {
 
   namespace jest {
     type MockInstance<T = unknown> = vitest.ViMock<T>;
-    function fn<T extends (...args: never[]) => unknown>(implementation?: T): vitest.ViMockInstance<T>;
+    function fn<T extends (...args: never[]) => unknown>(
+      implementation?: T,
+    ): vitest.ViMockInstance<T>;
     function spyOn<T extends object, K extends keyof T>(obj: T, method: K): vitest.SpyInstance;
     function clearAllMocks(): void;
     function resetAllMocks(): void;

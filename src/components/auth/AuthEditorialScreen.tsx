@@ -91,10 +91,7 @@ export function AuthEditorialScreen({
   useEffect(() => {
     if (!isFrench) return;
     let cancelled = false;
-    void Promise.all([
-      loadBibleChapter('lsg', 'psa', 119),
-      loadBibleChapter('lsg', 'mat', 4),
-    ])
+    void Promise.all([loadBibleChapter('lsg', 'psa', 119), loadBibleChapter('lsg', 'mat', 4)])
       .then(([psa119, mat4]) => {
         if (cancelled || !psa119 || !mat4) return;
         const v11 = psa119.verses.find((v) => v.number === 11)?.text;
@@ -257,8 +254,7 @@ export function AuthEditorialScreen({
     <div className="auth-why">
       <h2 className="auth-why-title">{t('onboardingJourney.whyTitle')}</h2>
       <p className="auth-why-copy">
-        <strong>{t('onboardingJourney.whyLead')}</strong>{' '}
-        {t('onboardingJourney.whyBody')}
+        <strong>{t('onboardingJourney.whyLead')}</strong> {t('onboardingJourney.whyBody')}
       </p>
       <div className="auth-chips">
         <span className="auth-chip">{t('onboardingJourney.chipModes')}</span>
@@ -280,9 +276,7 @@ export function AuthEditorialScreen({
       >
         <DuoIcon icon={isDarkActive ? Moon01Icon : Sun01Icon} size={16} />
         <span>
-          {isDarkActive
-            ? t('onboardingJourney.themeDark')
-            : t('onboardingJourney.themeLight')}
+          {isDarkActive ? t('onboardingJourney.themeDark') : t('onboardingJourney.themeLight')}
         </span>
       </button>
 
@@ -577,11 +571,7 @@ export function AuthEditorialScreen({
               </p>
             ) : null}
 
-            <button
-              type="submit"
-              className="auth-submit-btn"
-              disabled={busy}
-            >
+            <button type="submit" className="auth-submit-btn" disabled={busy}>
               {busy ? (
                 <>
                   <span className="auth-spinner" aria-hidden="true" />
@@ -619,4 +609,3 @@ export function AuthEditorialScreen({
 }
 
 export default AuthEditorialScreen;
-

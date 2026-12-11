@@ -16,16 +16,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  FlameIcon as Flame,
-  ChevronRightIcon as ChevronRight,
-} from '@/components/ui/solar-icons';
+import { FlameIcon as Flame, ChevronRightIcon as ChevronRight } from '@/components/ui/solar-icons';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import type {
-  MemorizationRecord,
-  WordPerformance,
-} from '@/domains/memorization/entities';
+import type { MemorizationRecord, WordPerformance } from '@/domains/memorization/entities';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { cn } from '@/lib/utils';
 
@@ -41,16 +35,12 @@ interface FragileWord {
   failRate: number;
 }
 
-function fragileWords(
-  performance: WordPerformance[] | undefined,
-  limit = 12,
-): FragileWord[] {
+function fragileWords(performance: WordPerformance[] | undefined, limit = 12): FragileWord[] {
   if (!performance?.length) return [];
   return performance
     .filter((entry) => entry.failedRecalls > 0)
     .map((entry) => {
-      const total =
-        (entry.totalAttempts ?? 0) || entry.correctRecalls + entry.failedRecalls;
+      const total = (entry.totalAttempts ?? 0) || entry.correctRecalls + entry.failedRecalls;
       return {
         wordIndex: entry.wordIndex,
         word: entry.word,
@@ -70,16 +60,10 @@ export function HeatWordsPanel({ record }: HeatWordsPanelProps) {
   const { activeProfile } = useActiveProfile();
   const profileId = activeProfile?.id ?? 'default';
 
-  const fragile = useMemo(
-    () => fragileWords(record?.wordPerformance),
-    [record?.wordPerformance],
-  );
+  const fragile = useMemo(() => fragileWords(record?.wordPerformance), [record?.wordPerformance]);
 
   const recordId = record?.id ?? null;
-  const persistedAck = useMemo(
-    () => record?.fragileWordsAck ?? [],
-    [record?.fragileWordsAck],
-  );
+  const persistedAck = useMemo(() => record?.fragileWordsAck ?? [], [record?.fragileWordsAck]);
   const [acked, setAcked] = useState<Set<number>>(() => new Set(persistedAck));
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -95,11 +79,7 @@ export function HeatWordsPanel({ record }: HeatWordsPanelProps) {
 
   const persist = async (indices: number[], next: boolean) => {
     try {
-      const ok = await getMemorizationService(profileId).setFragileWordAck(
-        recordId,
-        indices,
-        next,
-      );
+      const ok = await getMemorizationService(profileId).setFragileWordAck(recordId, indices, next);
       if (!ok) throw new Error('ack failed');
     } catch {
       // Un acquittement jamais stocké ne doit pas disparaître en silence.
@@ -140,9 +120,7 @@ export function HeatWordsPanel({ record }: HeatWordsPanelProps) {
         <DuoIcon icon={Flame} size={20} />
         <span className="mem4-heat-title">
           {copy.heatWordsTitle}
-          {visible.length > 0 && (
-            <span className="tabular-nums"> · {visible.length}</span>
-          )}
+          {visible.length > 0 && <span className="tabular-nums"> · {visible.length}</span>}
         </span>
         <DuoIcon
           icon={ChevronRight}
@@ -163,8 +141,8 @@ export function HeatWordsPanel({ record }: HeatWordsPanelProps) {
                 <li key={entry.wordIndex} className="mem4-heat-word">
                   <span className="mem4-heat-word-label">{entry.word}</span>
                   <span className="mem4-heat-rate tabular-nums">
-                    {Math.round(entry.failRate * 100)} % ·{' '}
-                    {entry.failedRecalls}/{entry.totalAttempts}
+                    {Math.round(entry.failRate * 100)} % · {entry.failedRecalls}/
+                    {entry.totalAttempts}
                   </span>
                   <button
                     type="button"

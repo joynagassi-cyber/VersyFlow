@@ -111,13 +111,16 @@ for (const { category, id } of themes) {
       if (ratio >= 1) problems.push(`${label}: ratio ${ratio.toFixed(2)} (portrait attendu < 1)`);
       else okPortrait++;
     } else {
-      if (ratio < 1.5) problems.push(`${label}: ratio ${ratio.toFixed(2)} (paysage 16:9 attendu > 1.5)`);
+      if (ratio < 1.5)
+        problems.push(`${label}: ratio ${ratio.toFixed(2)} (paysage 16:9 attendu > 1.5)`);
       else {
         const portraitFile = ['webp', 'png']
           .map((ext) => join(themesDir, category, `${id}-portrait.${ext}`))
           .find((path) => existsSync(path));
         if (portraitFile && sha(file) === sha(portraitFile)) {
-          problems.push(`${label}: copie provisoire du portrait (pas une vraie composition bureau)`);
+          problems.push(
+            `${label}: copie provisoire du portrait (pas une vraie composition bureau)`,
+          );
         } else okLandscape++;
       }
     }
@@ -128,11 +131,11 @@ const total = themes.length;
 console.log(`Thèmes au catalogue : ${total}`);
 console.log(`Portraits mobiles OK : ${okPortrait}/${total}`);
 console.log(`Compositions bureau OK : ${okLandscape}/${total}`);
-console.log('Dossier : public/themes (versionné depuis le 29/10 : les visuels font partie de la livraison)');
+console.log(
+  'Dossier : public/themes (versionné depuis le 29/10 : les visuels font partie de la livraison)',
+);
 if (knownMissing.length > 0) {
-  console.log(
-    `Sans visuel, assumé : ${knownMissing.join(', ')} (voir docs/IMAGES_QA.md)`,
-  );
+  console.log(`Sans visuel, assumé : ${knownMissing.join(', ')} (voir docs/IMAGES_QA.md)`);
 }
 
 if (problems.length) {

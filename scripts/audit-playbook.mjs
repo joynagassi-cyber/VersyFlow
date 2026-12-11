@@ -52,7 +52,9 @@ const channel = (v) => {
 };
 const luminance = (hex) => {
   const n = parseInt(hex.slice(1), 16);
-  return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
+  return (
+    0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255)
+  );
 };
 const contrast = (a, b) => {
   const la = luminance(a);
@@ -90,9 +92,9 @@ function screenHeadings() {
 
     // Découpe le fichier en composants : un h1 dans un sous-composant
     // (ex. en-tête réutilisé) ne concurrence pas le titre de l'écran.
-    const boundaries = [...src.matchAll(/^(?:export )?(?:default )?(?:function|const) ([A-Z]\w*)\s*[(=]/gm)].map(
-      (m) => ({ name: m[1], index: m.index }),
-    );
+    const boundaries = [
+      ...src.matchAll(/^(?:export )?(?:default )?(?:function|const) ([A-Z]\w*)\s*[(=]/gm),
+    ].map((m) => ({ name: m[1], index: m.index }));
     const segments = boundaries.map((b, i) => ({
       name: b.name,
       body: src.slice(b.index, boundaries[i + 1]?.index ?? src.length),
@@ -196,7 +198,8 @@ function hardCodedColours() {
     // Un repli `var(--jeton, #fff)` ne décide d'aucune couleur : le jeton gagne
     // toujours. On ne compte que les couleurs posées hors d'un var().
     const withoutFallbacks = src.replace(/var\([^()]*,[^()]*\)/g, 'var(--token)');
-    const hits = count(withoutFallbacks, /#[0-9a-fA-F]{6}\b/g) + count(withoutFallbacks, /#[0-9a-fA-F]{3}\b/g);
+    const hits =
+      count(withoutFallbacks, /#[0-9a-fA-F]{6}\b/g) + count(withoutFallbacks, /#[0-9a-fA-F]{3}\b/g);
     if (hits) rows.push(`${file} (${hits})`);
   }
   return rows;
@@ -205,12 +208,23 @@ function hardCodedColours() {
 /** Durées d'animation au-delà de 400 ms et boucles infinies (règle I04). */
 function longAnimations() {
   const rows = [];
+  // Le sélecteur courant est repris dans le libellé : les listes
+  // d'exemption (MEANINGFUL_LOOP, JUSTIFIED_LONG_ANIMATIONS) testent
+  // `a.line`, et depuis que Prettier écrit chaque déclaration sur sa propre
+  // ligne, le sélecteur n'apparaissait plus dans `line` — ce qui faisait
+  // échouer I04 sur `.animate-spin` alors que l'exemption est explicite.
+  let selector = '';
   for (const line of cssNoComments.split('\n')) {
+    const open = line.match(/([^{}]+)\{/);
+    if (open) selector = open[1].trim().replace(/\s+/g, ' ');
     const anim = line.match(/animation:\s*([^;]+);/);
     const trans = line.match(/transition:\s*([^;]+);/);
     const decl = anim?.[1] ?? trans?.[1];
     if (!decl) continue;
-    if (/infinite/.test(decl)) rows.push({ line: line.trim().slice(0, 90), why: 'boucle infinie' });
+    const label = (
+      (selector && !line.includes(selector) ? `${selector} { ` : '') + line.trim()
+    ).slice(0, 90);
+    if (/infinite/.test(decl)) rows.push({ line: label, why: 'boucle infinie' });
     // Les durées décimales (`0.35s`) doivent être lues entières : un motif
     // `(\d+)s` n'y voyait que « 35s », soit 35 000 ms, et fabriquait de faux
     // dépassements tandis qu'il ratait les vraies secondes.
@@ -218,7 +232,7 @@ function longAnimations() {
       unit === 's' ? Math.round(Number(n) * 1000) : Number(n),
     );
     const max = Math.max(0, ...ms);
-    if (max > 400) rows.push({ line: line.trim().slice(0, 90), why: `${max} ms` });
+    if (max > 400) rows.push({ line: label, why: `${max} ms` });
   }
   return rows;
 }
@@ -272,8 +286,15 @@ for (const [theme, block] of [
   const bg = token(block, '--gc');
   const tx = token(block, '--tx');
   const mut = token(block, '--mut');
-  if (bg && tx) contrastRows.push({ theme, pair: 'texte sur surface', value: contrast(tx, bg), min: 4.5 });
-  if (bg && mut) contrastRows.push({ theme, pair: 'texte secondaire sur surface', value: contrast(mut, bg), min: 4.5 });
+  if (bg && tx)
+    contrastRows.push({ theme, pair: 'texte sur surface', value: contrast(tx, bg), min: 4.5 });
+  if (bg && mut)
+    contrastRows.push({
+      theme,
+      pair: 'texte secondaire sur surface',
+      value: contrast(mut, bg),
+      min: 4.5,
+    });
 }
 
 /* ------------------------------------------------- système de design (§24-27) */
@@ -314,7 +335,9 @@ const hardColours = hardCodedColours();
 const longAnims = longAnimations();
 const rigid = rigidWidths();
 
-const typeSizes = [...tailwind.matchAll(/'(2xs|xs|sm|base|md|lg|xl|2xl|3xl|4xl|5xl)':\s*\['(\d+)px'/g)].map(([, name, px]) => ({
+const typeSizes = [
+  ...tailwind.matchAll(/'(2xs|xs|sm|base|md|lg|xl|2xl|3xl|4xl|5xl)':\s*\['(\d+)px'/g),
+].map(([, name, px]) => ({
   name,
   px: Number(px),
 }));
@@ -322,10 +345,14 @@ const minType = Math.min(...typeSizes.map((s) => s.px));
 const distinctType = [...new Set(typeSizes.map((s) => s.px))].sort((a, b) => a - b);
 const arbitrarySmall = [
   ...new Set(
-    tsFiles.flatMap((f) => [...stripComments(sourceOf(f)).matchAll(/text-\[(\d+)px\]/g)].map((m) => Number(m[1]))),
+    tsFiles.flatMap((f) =>
+      [...stripComments(sourceOf(f)).matchAll(/text-\[(\d+)px\]/g)].map((m) => Number(m[1])),
+    ),
   ),
 ].filter((px) => px < 12);
-const cssSmallText = [...cssNoComments.matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1])).filter((px) => px < 12);
+const cssSmallText = [...cssNoComments.matchAll(/font-size:\s*(\d+)px/g)]
+  .map((m) => Number(m[1]))
+  .filter((px) => px < 12);
 
 const readingWidth = cssNoComments.match(/--reading-width:\s*([^;]+);/)?.[1]?.trim() ?? 'absente';
 
@@ -334,7 +361,10 @@ const focusVisibleRules = count(cssNoComments, /:focus-visible/g);
 // Propriétés logiques CSS **et** utilitaires Tailwind équivalents (`ps-`,
 // `me-`, `start-`, `end-`) : c'est ce qui fait basculer la mise en page en RTL.
 const logicalProps =
-  count(allDom, /(marginInline|paddingInline|insetInline|margin-inline|padding-inline|inset-inline|borderInline)/g) +
+  count(
+    allDom,
+    /(marginInline|paddingInline|insetInline|margin-inline|padding-inline|inset-inline|borderInline)/g,
+  ) +
   count(allDom, /\b(ps|pe|ms|me|start|end)-\[?[0-9.]+/g) +
   // Alignement et auto-marge logiques (`text-start`, `ms-auto`) : la classe
   // ne porte pas de nombre, mais elle retourne avec le sens d'écriture.
@@ -345,22 +375,30 @@ const logicalProps =
 // L'alignement et l'auto-marge sont directionnels aussi : `text-left` fige
 // l'alignement à gauche, `ml-auto` pousse la fin de ligne en LTR seulement.
 const hardDirectional =
-  count(
-    allDom.replace(/\b(left|right)-\[?1\/2/g, ''),
-    /\b(pl|pr|ml|mr|left|right)-\[?[0-9.]+/g,
-  ) + count(allDom, /(?<![\w-])(text-left|text-right|ml-auto|mr-auto)\b/g);
+  count(allDom.replace(/\b(left|right)-\[?1\/2/g, ''), /\b(pl|pr|ml|mr|left|right)-\[?[0-9.]+/g) +
+  count(allDom, /(?<![\w-])(text-left|text-right|ml-auto|mr-auto)\b/g);
 
 const RULES = [
   /* A · Structure et navigation ------------------------------------------- */
   {
-    id: 'A01', section: 'A', level: 'BLOCKING', label: 'Un seul titre de niveau 1 par écran, sans niveau sauté', proof: 'static',
+    id: 'A01',
+    section: 'A',
+    level: 'BLOCKING',
+    label: 'Un seul titre de niveau 1 par écran, sans niveau sauté',
+    proof: 'static',
     run: () =>
       screensWithDoubleH1.length === 0
         ? PASS(`${appFiles.length} écrans analysés, 0 h1 en double`)
-        : FAIL(`${screensWithDoubleH1.length} écran(s) avec deux h1 : ${screensWithDoubleH1.join(', ')}`),
+        : FAIL(
+            `${screensWithDoubleH1.length} écran(s) avec deux h1 : ${screensWithDoubleH1.join(', ')}`,
+          ),
   },
   {
-    id: 'A02', section: 'A', level: 'BLOCKING', label: 'Chaque région de navigation est un repère nommé', proof: 'static',
+    id: 'A02',
+    section: 'A',
+    level: 'BLOCKING',
+    label: 'Chaque région de navigation est un repère nommé',
+    proof: 'static',
     run: () => {
       const mainLabelled = /<main[\s\S]{0,200}?aria-label=/.test(allDom);
       const navLabelled = count(allDom, /<nav[\s\S]{0,160}?aria-label=/g);
@@ -369,11 +407,17 @@ const RULES = [
       const ok = mainLabelled && navLabelled >= navs - 1 && shellsHaveMain >= 2;
       return ok
         ? PASS(`main nommé, ${navLabelled}/${navs} nav nommés, ${shellsHaveMain} repères main`)
-        : FAIL(`main nommé: ${mainLabelled ? 'oui' : 'non'} · nav nommés ${navLabelled}/${navs} · main ${shellsHaveMain}`);
+        : FAIL(
+            `main nommé: ${mainLabelled ? 'oui' : 'non'} · nav nommés ${navLabelled}/${navs} · main ${shellsHaveMain}`,
+          );
     },
   },
   {
-    id: 'A03', section: 'A', level: 'MAJOR', label: "L'état actif se voit autrement qu'en gras", proof: 'render',
+    id: 'A03',
+    section: 'A',
+    level: 'MAJOR',
+    label: "L'état actif se voit autrement qu'en gras",
+    proof: 'render',
     run: () => {
       const current = count(allDom, /aria-current=/g);
       const visual = count(cssNoComments, /\[data-active='true'\]|\[aria-current=['"]page['"]\]/g);
@@ -383,7 +427,11 @@ const RULES = [
     },
   },
   {
-    id: 'A04', section: 'A', level: 'MAJOR', label: 'Cinq entrées au plus dans une barre principale', proof: 'render',
+    id: 'A04',
+    section: 'A',
+    level: 'MAJOR',
+    label: 'Cinq entrées au plus dans une barre principale',
+    proof: 'render',
     run: () => {
       const tabs = read('src/store/ui-store.ts');
       const entries = count(tabs, /id: '(home|explore|progress|settings)'/g);
@@ -391,37 +439,81 @@ const RULES = [
     },
   },
   {
-    id: 'A05', section: 'A', level: 'MAJOR', label: "Retour = écran précédent, pas l'accueil", proof: 'render',
+    id: 'A05',
+    section: 'A',
+    level: 'MAJOR',
+    label: "Retour = écran précédent, pas l'accueil",
+    proof: 'render',
     run: () => {
       const back = count(allDom, /goBackSafely|navigate\(-1\)/g);
-      return back >= 3 ? PASS(`${back} retours utilisent l'historique`) : FAIL(`${back} retours historiques`);
+      return back >= 3
+        ? PASS(`${back} retours utilisent l'historique`)
+        : FAIL(`${back} retours historiques`);
     },
   },
-  { id: 'A06', section: 'A', level: 'BLOCKING', label: 'Un seul objectif et une action primaire par écran', proof: 'heuristic', run: () => UNVERIFIABLE('jugement de conception : compte les actions primaires visibles sur l’écran rendu', 'revoir les 91 écrans (docs/plan/journeys) ou un test d’utilisateur') },
+  {
+    id: 'A06',
+    section: 'A',
+    level: 'BLOCKING',
+    label: 'Un seul objectif et une action primaire par écran',
+    proof: 'heuristic',
+    run: () =>
+      UNVERIFIABLE(
+        'jugement de conception : compte les actions primaires visibles sur l’écran rendu',
+        'revoir les 91 écrans (docs/plan/journeys) ou un test d’utilisateur',
+      ),
+  },
 
   /* B · Couleur et contraste ---------------------------------------------- */
   {
-    id: 'B01', section: 'B', level: 'BLOCKING', label: 'Texte courant ≥ 4,5:1 sur son fond réel', proof: 'static',
+    id: 'B01',
+    section: 'B',
+    level: 'BLOCKING',
+    label: 'Texte courant ≥ 4,5:1 sur son fond réel',
+    proof: 'static',
     run: () => {
-      if (!contrastRows.length) return UNVERIFIABLE('aucun couple de couleurs résolu statiquement', 'mesurer les couleurs calculées sur les surfaces rendues');
+      if (!contrastRows.length)
+        return UNVERIFIABLE(
+          'aucun couple de couleurs résolu statiquement',
+          'mesurer les couleurs calculées sur les surfaces rendues',
+        );
       const failing = contrastRows.filter((r) => r.min === 4.5 && r.value < 4.5);
       return failing.length === 0
-        ? PASS(contrastRows.filter((r) => r.min === 4.5).map((r) => `${r.theme} ${r.value.toFixed(2)}:1`).join(' · '))
+        ? PASS(
+            contrastRows
+              .filter((r) => r.min === 4.5)
+              .map((r) => `${r.theme} ${r.value.toFixed(2)}:1`)
+              .join(' · '),
+          )
         : FAIL(failing.map((r) => `${r.theme} ${r.pair} ${r.value.toFixed(2)}:1`).join(' · '));
     },
   },
   {
-    id: 'B02', section: 'B', level: 'BLOCKING', label: 'Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1', proof: 'static',
+    id: 'B02',
+    section: 'B',
+    level: 'BLOCKING',
+    label: 'Grand texte (≥ 24 px ou 19 px gras) ≥ 3:1',
+    proof: 'static',
     run: () => {
-      if (!contrastRows.length) return UNVERIFIABLE('aucun couple de couleurs résolu statiquement', 'mesurer les couleurs calculées des titres dans le navigateur');
+      if (!contrastRows.length)
+        return UNVERIFIABLE(
+          'aucun couple de couleurs résolu statiquement',
+          'mesurer les couleurs calculées des titres dans le navigateur',
+        );
       const big = contrastRows.filter((r) => r.value >= 3);
       return big.length === contrastRows.length
-        ? PASS(`tous les couples titre ≥ ${Math.min(...contrastRows.map((r) => r.value)).toFixed(2)}:1`)
+        ? PASS(
+            `tous les couples titre ≥ ${Math.min(...contrastRows.map((r) => r.value)).toFixed(2)}:1`,
+          )
         : FAIL('un couple titre passe sous 3:1');
     },
   },
   {
-    id: 'B03', section: 'B', level: 'BLOCKING', label: 'Icônes porteuses de sens, bordures et focus ≥ 3:1', proof: 'static',
+    id: 'B03',
+    section: 'B',
+    level: 'BLOCKING',
+    label: 'Icônes porteuses de sens, bordures et focus ≥ 3:1',
+    proof: 'static',
     run: () => {
       const focusRules = count(cssNoComments, /outline:\s*(2px|3px)/g);
       const iconRules = count(cssNoComments, /\.solar\.solar-accent/g);
@@ -431,7 +523,11 @@ const RULES = [
     },
   },
   {
-    id: 'B04', section: 'B', level: 'BLOCKING', label: "L'information n'est jamais portée par la couleur seule", proof: 'static',
+    id: 'B04',
+    section: 'B',
+    level: 'BLOCKING',
+    label: "L'information n'est jamais portée par la couleur seule",
+    proof: 'static',
     run: () => {
       const ariaState = count(allDom, /aria-current=|aria-checked=|aria-selected=|aria-pressed=/g);
       const textual = count(allDom, /aria-label=|aria-describedby=/g);
@@ -441,81 +537,205 @@ const RULES = [
     },
   },
   {
-    id: 'B05', section: 'B', level: 'MAJOR', label: 'Le mode sombre est un second jeu de jetons, pas un filtre', proof: 'static',
+    id: 'B05',
+    section: 'B',
+    level: 'MAJOR',
+    label: 'Le mode sombre est un second jeu de jetons, pas un filtre',
+    proof: 'static',
     run: () => {
       const dark = /data-theme=['"]dark['"]/.test(cssNoComments);
       const filter = /filter:\s*invert/.test(cssNoComments);
-      return dark && !filter ? PASS('bloc `[data-theme="dark"]` dédié, aucun filtre inverseur') : FAIL('jeu de jetons sombre absent ou filtre détecté');
+      return dark && !filter
+        ? PASS('bloc `[data-theme="dark"]` dédié, aucun filtre inverseur')
+        : FAIL('jeu de jetons sombre absent ou filtre détecté');
     },
   },
   {
-    id: 'B06', section: 'B', level: 'MAJOR', label: "Rien ne disparaît en contraste élevé ni en niveaux de gris", proof: 'render',
+    id: 'B06',
+    section: 'B',
+    level: 'MAJOR',
+    label: 'Rien ne disparaît en contraste élevé ni en niveaux de gris',
+    proof: 'render',
     run: () => {
       const high = count(cssNoComments, /data-contrast=['"]high['"]/g);
-      return high >= 3 ? PASS(`${high} règles de contraste élevé`) : PARTIAL(`${high} règles de contraste élevé ; rendu en niveaux de gris non testé`);
+      return high >= 3
+        ? PASS(`${high} règles de contraste élevé`)
+        : PARTIAL(`${high} règles de contraste élevé ; rendu en niveaux de gris non testé`);
     },
   },
 
   /* C · Typographie -------------------------------------------------------- */
   {
-    id: 'C01', section: 'C', level: 'BLOCKING', label: "Rien d'utile sous 12 px à l'échelle par défaut", proof: 'render',
+    id: 'C01',
+    section: 'C',
+    level: 'BLOCKING',
+    label: "Rien d'utile sous 12 px à l'échelle par défaut",
+    proof: 'render',
     run: () => {
       const problems = [];
       if (minType < 12) problems.push(`échelle Tailwind à ${minType}px`);
       if (arbitrarySmall.length) problems.push(`classes ${arbitrarySmall.join('/')}px`);
-      if (cssSmallText.length) problems.push(`${cssSmallText.length} font-size < 12px dans globals.css`);
+      if (cssSmallText.length)
+        problems.push(`${cssSmallText.length} font-size < 12px dans globals.css`);
       return problems.length === 0
         ? PASS(`plancher mesuré : ${minType}px (échelle), aucune taille arbitraire sous 12px`)
         : FAIL(problems.join(' · '));
     },
   },
-  { id: 'C02', section: 'C', level: 'MAJOR', label: 'Le texte tient à 200 % sans perte ni défilement horizontal', proof: 'render', run: () => {
+  {
+    id: 'C02',
+    section: 'C',
+    level: 'MAJOR',
+    label: 'Le texte tient à 200 % sans perte ni défilement horizontal',
+    proof: 'render',
+    run: () => {
       const viewport = indexHtml.match(/<meta name="viewport"[^>]*>/)?.[0] ?? '';
       const blocked = /user-scalable=no|maximum-scale=1/.test(viewport);
-      return blocked ? FAIL('le zoom est bloqué par la balise viewport') : PARTIAL('zoom autorisé (maximum-scale=5) ; rendu à 200 % non mesuré sans navigateur');
-    } },
-  { id: 'C03', section: 'C', level: 'MAJOR', label: 'Le texte suit la taille système jusqu’à 200 %', proof: 'render', run: () => UNVERIFIABLE('nécessite un appareil iOS/Android avec Dynamic Type activé', 'tester sur appareil avec la taille de police système à 200 %') },
-  {
-    id: 'C04', section: 'C', level: 'MAJOR', label: 'Longueur de ligne entre 45 et 80 caractères', proof: 'render',
-    run: () => /ch\)/.test(readingWidth) || /ch;/.test(readingWidth)
-      ? PASS(`mesure plafonnée en caractères : ${readingWidth}`)
-      : PARTIAL(`mesure = ${readingWidth} (px) : la longueur en caractères dépend de la police choisie`),
+      return blocked
+        ? FAIL('le zoom est bloqué par la balise viewport')
+        : PARTIAL('zoom autorisé (maximum-scale=5) ; rendu à 200 % non mesuré sans navigateur');
+    },
   },
   {
-    id: 'C05', section: 'C', level: 'MINOR', label: 'Un couple de polices, une échelle de tailles documentée', proof: 'static',
+    id: 'C03',
+    section: 'C',
+    level: 'MAJOR',
+    label: 'Le texte suit la taille système jusqu’à 200 %',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE(
+        'nécessite un appareil iOS/Android avec Dynamic Type activé',
+        'tester sur appareil avec la taille de police système à 200 %',
+      ),
+  },
+  {
+    id: 'C04',
+    section: 'C',
+    level: 'MAJOR',
+    label: 'Longueur de ligne entre 45 et 80 caractères',
+    proof: 'render',
+    run: () =>
+      /ch\)/.test(readingWidth) || /ch;/.test(readingWidth)
+        ? PASS(`mesure plafonnée en caractères : ${readingWidth}`)
+        : PARTIAL(
+            `mesure = ${readingWidth} (px) : la longueur en caractères dépend de la police choisie`,
+          ),
+  },
+  {
+    id: 'C05',
+    section: 'C',
+    level: 'MINOR',
+    label: 'Un couple de polices, une échelle de tailles documentée',
+    proof: 'static',
     run: () => {
       const families = new Set(
-        [...mainTsx.matchAll(/@fontsource\/([a-z0-9-]+)\//g)].map((m) => m[1].replace(/-georgian$/, '')),
+        [...mainTsx.matchAll(/@fontsource\/([a-z0-9-]+)\//g)].map((m) =>
+          m[1].replace(/-georgian$/, ''),
+        ),
       );
       return distinctType.length <= 8
-        ? PASS(`${distinctType.length} tailles distinctes (${distinctType.join('/')} px), ${families.size} familles embarquées`)
+        ? PASS(
+            `${distinctType.length} tailles distinctes (${distinctType.join('/')} px), ${families.size} familles embarquées`,
+          )
         : FAIL(`${distinctType.length} tailles distinctes : ${distinctType.join('/')} px`);
     },
   },
 
   /* D · Cibles et gestes --------------------------------------------------- */
   {
-    id: 'D01', section: 'D', level: 'BLOCKING', label: 'Cible interactive ≥ 24 × 24 px', proof: 'render',
-    run: () => /max\(24px,\s*var\(--tap-min\)\)/.test(cssNoComments)
-      ? PASS('plancher de 24 px posé sur `.touch-target` (`max(24px, --tap-min)`)')
-      : FAIL('aucune règle de cible minimale'),
+    id: 'D01',
+    section: 'D',
+    level: 'BLOCKING',
+    label: 'Cible interactive ≥ 24 × 24 px',
+    proof: 'render',
+    run: () =>
+      /max\(24px,\s*var\(--tap-min\)\)/.test(cssNoComments)
+        ? PASS('plancher de 24 px posé sur `.touch-target` (`max(24px, --tap-min)`)')
+        : FAIL('aucune règle de cible minimale'),
   },
-  { id: 'D02', section: 'D', level: 'BLOCKING', label: 'iOS : zone de touche 44 × 44 pt', proof: 'render', run: () => /@media \(pointer: coarse\)[\s\S]{0,120}--tap-min:\s*44px/.test(cssNoComments)
-      ? PARTIAL('`--tap-min: 44px` sous `pointer: coarse` (couvre iOS) ; contrôle sur appareil non fait')
-      : FAIL('pas de plancher 44 px') },
-  { id: 'D03', section: 'D', level: 'BLOCKING', label: 'Android : cible 48 × 48 dp', proof: 'render', run: () => /html\[data-platform=['"]android['"]\]\s*\{\s*--tap-min:\s*48px/.test(cssNoComments)
-      ? (exists('src/lib/touch-platform.ts') && /installTouchPlatform\(\)/.test(mainTsx)
-          ? PARTIAL('`--tap-min: 48px` et `data-platform` posé au démarrage (`installTouchPlatform`, testé) ; contrôle sur appareil non fait')
-          : PARTIAL('`--tap-min: 48px` déclaré mais `data-platform` posé nulle part : la règle ne s’allume jamais'))
-      : FAIL('pas de plancher 48 dp') },
-  { id: 'D04', section: 'D', level: 'BLOCKING', label: 'Windows : 40 × 40 epx en tactile', proof: 'render', run: () => UNVERIFIABLE('cible Windows non construite (pas d’empaquetage Electron/Tauri dans le dépôt)', 'empaqueter puis tester au doigt sur Windows') },
-  { id: 'D05', section: 'D', level: 'MAJOR', label: 'Bureau : souris 22–28 pt, cibles espacées', proof: 'render', run: () => UNVERIFIABLE('espacement réel entre cibles non mesurable sans rendu', 'inspection dans le navigateur, onglet Accessibilité') },
-  { id: 'D06', section: 'D', level: 'MAJOR', label: 'Aucune action destructrice collée à une action fréquente', proof: 'heuristic', run: () => UNVERIFIABLE('jugement de conception sur les écrans rendus', 'relecture des écrans avec suppression (collections, notes, compte)') },
-  { id: 'D07', section: 'D', level: 'MAJOR', label: 'Gestes système préservés', proof: 'render', run: () => UNVERIFIABLE('nécessite iOS/Android', 'tester le retour par bord sur les deux plateformes') },
+  {
+    id: 'D02',
+    section: 'D',
+    level: 'BLOCKING',
+    label: 'iOS : zone de touche 44 × 44 pt',
+    proof: 'render',
+    run: () =>
+      /@media \(pointer: coarse\)[\s\S]{0,120}--tap-min:\s*44px/.test(cssNoComments)
+        ? PARTIAL(
+            '`--tap-min: 44px` sous `pointer: coarse` (couvre iOS) ; contrôle sur appareil non fait',
+          )
+        : FAIL('pas de plancher 44 px'),
+  },
+  {
+    id: 'D03',
+    section: 'D',
+    level: 'BLOCKING',
+    label: 'Android : cible 48 × 48 dp',
+    proof: 'render',
+    run: () =>
+      /html\[data-platform=['"]android['"]\]\s*\{\s*--tap-min:\s*48px/.test(cssNoComments)
+        ? exists('src/lib/touch-platform.ts') && /installTouchPlatform\(\)/.test(mainTsx)
+          ? PARTIAL(
+              '`--tap-min: 48px` et `data-platform` posé au démarrage (`installTouchPlatform`, testé) ; contrôle sur appareil non fait',
+            )
+          : PARTIAL(
+              '`--tap-min: 48px` déclaré mais `data-platform` posé nulle part : la règle ne s’allume jamais',
+            )
+        : FAIL('pas de plancher 48 dp'),
+  },
+  {
+    id: 'D04',
+    section: 'D',
+    level: 'BLOCKING',
+    label: 'Windows : 40 × 40 epx en tactile',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE(
+        'cible Windows non construite (pas d’empaquetage Electron/Tauri dans le dépôt)',
+        'empaqueter puis tester au doigt sur Windows',
+      ),
+  },
+  {
+    id: 'D05',
+    section: 'D',
+    level: 'MAJOR',
+    label: 'Bureau : souris 22–28 pt, cibles espacées',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE(
+        'espacement réel entre cibles non mesurable sans rendu',
+        'inspection dans le navigateur, onglet Accessibilité',
+      ),
+  },
+  {
+    id: 'D06',
+    section: 'D',
+    level: 'MAJOR',
+    label: 'Aucune action destructrice collée à une action fréquente',
+    proof: 'heuristic',
+    run: () =>
+      UNVERIFIABLE(
+        'jugement de conception sur les écrans rendus',
+        'relecture des écrans avec suppression (collections, notes, compte)',
+      ),
+  },
+  {
+    id: 'D07',
+    section: 'D',
+    level: 'MAJOR',
+    label: 'Gestes système préservés',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE('nécessite iOS/Android', 'tester le retour par bord sur les deux plateformes'),
+  },
 
   /* E · États -------------------------------------------------------------- */
   {
-    id: 'E01', section: 'E', level: 'BLOCKING', label: 'Les cinq états existent : vide, chargement, erreur, succès, limite', proof: 'static',
+    id: 'E01',
+    section: 'E',
+    level: 'BLOCKING',
+    label: 'Les cinq états existent : vide, chargement, erreur, succès, limite',
+    proof: 'static',
     run: () => {
       const empty = exists('src/components/ui/EmptyState.tsx');
       // La forme « chargement » vit dans `Skeleton.tsx` (`ScreenSkeleton`) :
@@ -527,85 +747,239 @@ const RULES = [
       const error = /ErrorBoundary/.test(mainTsx);
       const success = count(allDom, /mem-success|success/i) > 0;
       const edge = count(allDom, /EmptyState/g) > 0;
-      const missing = [!empty && 'vide', !skeleton && 'chargement', !error && 'erreur', !success && 'succès', !edge && 'limite'].filter(Boolean);
+      const missing = [
+        !empty && 'vide',
+        !skeleton && 'chargement',
+        !error && 'erreur',
+        !success && 'succès',
+        !edge && 'limite',
+      ].filter(Boolean);
       return missing.length === 0
-        ? PASS('vide (`EmptyState`), chargement (`ScreenSkeleton` + 25 formes d’écran), erreur (`ErrorBoundary`), succès, limite : présents')
+        ? PASS(
+            'vide (`EmptyState`), chargement (`ScreenSkeleton` + 25 formes d’écran), erreur (`ErrorBoundary`), succès, limite : présents',
+          )
         : FAIL(`manquants : ${missing.join(', ')}`);
     },
   },
   {
-    id: 'E02', section: 'E', level: 'BLOCKING', label: "L'état vide propose une action", proof: 'render',
+    id: 'E02',
+    section: 'E',
+    level: 'BLOCKING',
+    label: "L'état vide propose une action",
+    proof: 'render',
     run: () => {
-      const src = exists('src/components/ui/EmptyState.tsx') ? read('src/components/ui/EmptyState.tsx') : '';
-      return /action|onAction|cta|button/i.test(src) ? PASS('`EmptyState` accepte une action') : FAIL('état vide sans action');
+      const src = exists('src/components/ui/EmptyState.tsx')
+        ? read('src/components/ui/EmptyState.tsx')
+        : '';
+      return /action|onAction|cta|button/i.test(src)
+        ? PASS('`EmptyState` accepte une action')
+        : FAIL('état vide sans action');
     },
   },
   {
-    id: 'E03', section: 'E', level: 'MAJOR', label: "L'erreur dit quoi faire, pas seulement ce qui a échoué", proof: 'render',
+    id: 'E03',
+    section: 'E',
+    level: 'MAJOR',
+    label: "L'erreur dit quoi faire, pas seulement ce qui a échoué",
+    proof: 'render',
     run: () => {
       const hits = count(allDom, /(Réessayer|reessayer|réessayez|Essayez|Vérifiez|verifiez)/gi);
-      return hits >= 5 ? PASS(`${hits} messages d'erreur orientés action`) : PARTIAL(`${hits} messages d'erreur orientés action`);
+      return hits >= 5
+        ? PASS(`${hits} messages d'erreur orientés action`)
+        : PARTIAL(`${hits} messages d'erreur orientés action`);
     },
   },
-  { id: 'E04', section: 'E', level: 'MAJOR', label: "Le chargement réserve la place du contenu, sans saut", proof: 'render', run: () => {
+  {
+    id: 'E04',
+    section: 'E',
+    level: 'MAJOR',
+    label: 'Le chargement réserve la place du contenu, sans saut',
+    proof: 'render',
+    run: () => {
       // Deux frontières distinctes : le repli de ROUTE (une forme par famille
       // d'écran, `RouteSkeletons`) et le repli d'AMORÇAGE (`BootSplash`).
       const route = /<Suspense fallback=\{<RouteFallback \/>\}>/.test(mainTsx);
-      const kinds = (read('src/components/ui/RouteSkeletons.tsx').match(/case '(reader|exercise|workspace|list|dashboard|form)'/g) ?? []).length;
-      const forms = (read('src/components/ui/ScreenSkeletons.tsx').match(/export function \w+Skeleton\b/g) ?? []).length;
+      const kinds = (
+        read('src/components/ui/RouteSkeletons.tsx').match(
+          /case '(reader|exercise|workspace|list|dashboard|form)'/g,
+        ) ?? []
+      ).length;
+      const forms = (
+        read('src/components/ui/ScreenSkeletons.tsx').match(/export function \w+Skeleton\b/g) ?? []
+      ).length;
       return route && kinds >= 5 && forms >= 20
-        ? PASS(`${forms} formes d’écran, ${kinds} familles au repli de route (place réservée par écran)`)
-        : FAIL(`repli de route: ${route ? 'oui' : 'non'} · ${kinds} famille(s) · ${forms} forme(s)`);
-    } },
-  { id: 'E05', section: 'E', level: 'MAJOR', label: 'Un état désactivé explique pourquoi et comment l’activer', proof: 'render', run: () => {
+        ? PASS(
+            `${forms} formes d’écran, ${kinds} familles au repli de route (place réservée par écran)`,
+          )
+        : FAIL(
+            `repli de route: ${route ? 'oui' : 'non'} · ${kinds} famille(s) · ${forms} forme(s)`,
+          );
+    },
+  },
+  {
+    id: 'E05',
+    section: 'E',
+    level: 'MAJOR',
+    label: 'Un état désactivé explique pourquoi et comment l’activer',
+    proof: 'render',
+    run: () => {
       const explained = count(allDom, /aria-describedby=/g);
       const disabled = count(allDom, /\bdisabled\b/g);
-      return explained >= 3 ? PASS(`${explained} élément(s) désactivé(s) relié(s) à une explication (${disabled} attributs disabled)`) : PARTIAL(`${explained} explication(s) pour ${disabled} désactivations`);
-    } },
+      return explained >= 3
+        ? PASS(
+            `${explained} élément(s) désactivé(s) relié(s) à une explication (${disabled} attributs disabled)`,
+          )
+        : PARTIAL(`${explained} explication(s) pour ${disabled} désactivations`);
+    },
+  },
 
   /* F · Formulaires et erreurs -------------------------------------------- */
-  { id: 'F01', section: 'F', level: 'BLOCKING', label: 'Chaque champ a un libellé visible relié au programme', proof: 'static', run: () => unnamedInputList.length === 0
-      ? PASS('tous les champs portent un nom accessible (`aria-label`, `aria-labelledby` ou `<label>` englobant)')
-      : FAIL(`${unnamedInputList.length} champ(s) sans nom : ${unnamedInputList.slice(0, 6).join(', ')}`) },
-  { id: 'F02', section: 'F', level: 'BLOCKING', label: "Le message d'erreur est sous son champ et nomme la règle", proof: 'render', run: () => UNVERIFIABLE('position du message non mesurable sans rendu', 'inspecter le DOM sur un formulaire en erreur') },
-  { id: 'F03', section: 'F', level: 'BLOCKING', label: 'Le champ fautif porte `aria-invalid` et l’erreur est annoncée', proof: 'static', run: () => {
+  {
+    id: 'F01',
+    section: 'F',
+    level: 'BLOCKING',
+    label: 'Chaque champ a un libellé visible relié au programme',
+    proof: 'static',
+    run: () =>
+      unnamedInputList.length === 0
+        ? PASS(
+            'tous les champs portent un nom accessible (`aria-label`, `aria-labelledby` ou `<label>` englobant)',
+          )
+        : FAIL(
+            `${unnamedInputList.length} champ(s) sans nom : ${unnamedInputList.slice(0, 6).join(', ')}`,
+          ),
+  },
+  {
+    id: 'F02',
+    section: 'F',
+    level: 'BLOCKING',
+    label: "Le message d'erreur est sous son champ et nomme la règle",
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE(
+        'position du message non mesurable sans rendu',
+        'inspecter le DOM sur un formulaire en erreur',
+      ),
+  },
+  {
+    id: 'F03',
+    section: 'F',
+    level: 'BLOCKING',
+    label: 'Le champ fautif porte `aria-invalid` et l’erreur est annoncée',
+    proof: 'static',
+    run: () => {
       const invalid = count(allDom, /aria-invalid=/g);
       const live = count(allDom, /aria-live=|role="alert"/g);
-      return invalid >= 1 && live >= 1 ? PASS(`${invalid} ` + '`aria-invalid`' + `, ${live} zone(s) live`) : FAIL(`${invalid} aria-invalid, ${live} zones live`);
-    } },
-  { id: 'F04', section: 'F', level: 'MAJOR', label: 'Le formulaire ne demande que ce qu’il utilise', proof: 'heuristic', run: () => UNVERIFIABLE('jugement de conception', 'relecture des formulaires d’inscription et de profil') },
-  { id: 'F05', section: 'F', level: 'MAJOR', label: 'Clavier adapté (`type`, `inputMode`) et autocomplétion', proof: 'static', run: () => {
+      return invalid >= 1 && live >= 1
+        ? PASS(`${invalid} ` + '`aria-invalid`' + `, ${live} zone(s) live`)
+        : FAIL(`${invalid} aria-invalid, ${live} zones live`);
+    },
+  },
+  {
+    id: 'F04',
+    section: 'F',
+    level: 'MAJOR',
+    label: 'Le formulaire ne demande que ce qu’il utilise',
+    proof: 'heuristic',
+    run: () =>
+      UNVERIFIABLE(
+        'jugement de conception',
+        'relecture des formulaires d’inscription et de profil',
+      ),
+  },
+  {
+    id: 'F05',
+    section: 'F',
+    level: 'MAJOR',
+    label: 'Clavier adapté (`type`, `inputMode`) et autocomplétion',
+    proof: 'static',
+    run: () => {
       const inputMode = count(allDom, /inputMode=/g);
       const autoComplete = count(allDom, /autoComplete=/g);
       const types = count(allDom, /type="(email|tel|url|search|time|date|number)"/g);
-      return inputMode + autoComplete + types >= 5 ? PASS(`${types} types adaptés, ${inputMode} inputMode, ${autoComplete} autocomplete`) : PARTIAL(`${types} types, ${inputMode} inputMode, ${autoComplete} autocomplete`);
-    } },
-  { id: 'F06', section: 'F', level: 'MAJOR', label: 'Action primaire unique et échappatoire possible', proof: 'render', run: () => {
+      return inputMode + autoComplete + types >= 5
+        ? PASS(`${types} types adaptés, ${inputMode} inputMode, ${autoComplete} autocomplete`)
+        : PARTIAL(`${types} types, ${inputMode} inputMode, ${autoComplete} autocomplete`);
+    },
+  },
+  {
+    id: 'F06',
+    section: 'F',
+    level: 'MAJOR',
+    label: 'Action primaire unique et échappatoire possible',
+    proof: 'render',
+    run: () => {
       const cancel = count(allDom, /common\.cancel/g);
       const back = count(allDom, /common\.back|goBackSafely/g);
-      return cancel + back >= 4 ? PASS(`${cancel} annulations, ${back} retours`) : PARTIAL(`${cancel} annulations, ${back} retours`);
-    } },
+      return cancel + back >= 4
+        ? PASS(`${cancel} annulations, ${back} retours`)
+        : PARTIAL(`${cancel} annulations, ${back} retours`);
+    },
+  },
 
   /* G · Contenu, langue, i18n --------------------------------------------- */
-  { id: 'G01', section: 'G', level: 'BLOCKING', label: 'La langue de la page est déclarée', proof: 'static', run: () => {
+  {
+    id: 'G01',
+    section: 'G',
+    level: 'BLOCKING',
+    label: 'La langue de la page est déclarée',
+    proof: 'static',
+    run: () => {
       const html = /<html[^>]*lang=/.test(indexHtml);
       const runtime = /documentElement\.lang\s*=/.test(mainTsx);
-      return html && runtime ? PASS('`lang` statique sur `<html>` + synchronisation i18n à l’exécution') : FAIL(`lang statique ${html}, synchro runtime ${runtime}`);
-    } },
-  { id: 'G02', section: 'G', level: 'BLOCKING', label: 'Aucune largeur de texte figée : la chaîne la plus longue tient', proof: 'static', run: () => rigid.length === 0 ? PASS('aucune largeur fixe > 320 px ; retours à la ligne assurés') : PARTIAL(`${rigid.length} largeur(s) fixe(s) > 320 px : ${rigid.slice(0, 4).join(', ')}`) },
-  { id: 'G03', section: 'G', level: 'MAJOR', label: 'Un seul format de nombre par écran, celui de la langue', proof: 'static', run: () => {
+      return html && runtime
+        ? PASS('`lang` statique sur `<html>` + synchronisation i18n à l’exécution')
+        : FAIL(`lang statique ${html}, synchro runtime ${runtime}`);
+    },
+  },
+  {
+    id: 'G02',
+    section: 'G',
+    level: 'BLOCKING',
+    label: 'Aucune largeur de texte figée : la chaîne la plus longue tient',
+    proof: 'static',
+    run: () =>
+      rigid.length === 0
+        ? PASS('aucune largeur fixe > 320 px ; retours à la ligne assurés')
+        : PARTIAL(`${rigid.length} largeur(s) fixe(s) > 320 px : ${rigid.slice(0, 4).join(', ')}`),
+  },
+  {
+    id: 'G03',
+    section: 'G',
+    level: 'MAJOR',
+    label: 'Un seul format de nombre par écran, celui de la langue',
+    proof: 'static',
+    run: () => {
       const intl =
         count(allDom, /Intl\.(NumberFormat|DateTimeFormat|PluralRules|RelativeTimeFormat)/g) +
         count(allDom, /toLocale(Date|Time)?String\(\s*(i18n|locale)/g);
       const frozen = count(allDom, /toLocale(Date|Time)?String\(\s*'[a-z]{2}-[A-Z]{2}'/g);
       if (frozen > 0) return FAIL(`${frozen} format(s) de date figé(s) dans une langue`);
-      return intl >= 3 ? PASS(`${intl} formats locaux via ` + '`Intl`') : PARTIAL(`${intl} usage(s) d’` + '`Intl`');
-    } },
-  { id: 'G04', section: 'G', level: 'MAJOR', label: 'Pas de texte de remplissage, pas de promesse invérifiable', proof: 'static', run: () => {
+      return intl >= 3
+        ? PASS(`${intl} formats locaux via ` + '`Intl`')
+        : PARTIAL(`${intl} usage(s) d’` + '`Intl`');
+    },
+  },
+  {
+    id: 'G04',
+    section: 'G',
+    level: 'MAJOR',
+    label: 'Pas de texte de remplissage, pas de promesse invérifiable',
+    proof: 'static',
+    run: () => {
       const placeholder = count(allDom, /lorem ipsum|coming soon|bient[oô]t disponible/gi);
-      return placeholder === 0 ? PASS('aucun lorem ipsum, aucun « bientôt disponible »') : FAIL(`${placeholder} texte(s) de remplissage`);
-    } },
-  { id: 'G05', section: 'G', level: 'MAJOR', label: 'En RTL la mise en page se retourne sans casser les icônes directionnelles', proof: 'render', run: () => {
+      return placeholder === 0
+        ? PASS('aucun lorem ipsum, aucun « bientôt disponible »')
+        : FAIL(`${placeholder} texte(s) de remplissage`);
+    },
+  },
+  {
+    id: 'G05',
+    section: 'G',
+    level: 'MAJOR',
+    label: 'En RTL la mise en page se retourne sans casser les icônes directionnelles',
+    proof: 'render',
+    run: () => {
       const dirSync = /DirSync/.test(mainTsx) && count(allDom, /documentElement\.dir|dir=/g) >= 2;
       // Les icônes directionnelles doivent ÊTRE miroirées, pas seulement
       // « ne pas casser » : on exige la règle CSS et le marquage des appels.
@@ -613,55 +987,181 @@ const RULES = [
       const marked = count(allDom, /className="directional\b/g);
       if (!dirSync) return FAIL('aucune bascule RTL détectée');
       if (mirrored === 0 || marked === 0) {
-        return PARTIAL(`RTL piloté au niveau document (${logicalProps} propriétés logiques, ${hardDirectional} directions physiques restantes)`);
+        return PARTIAL(
+          `RTL piloté au niveau document (${logicalProps} propriétés logiques, ${hardDirectional} directions physiques restantes)`,
+        );
       }
       return hardDirectional === 0
-        ? PASS(`tout est logique (${logicalProps} classes \`ps/pe/ms/me/start/end\`), ${marked} icônes directionnelles miroirées en RTL`)
-        : PARTIAL(`${hardDirectional} direction(s) physique(s) restante(s), ${marked} icônes miroirées`);
-    } },
-  { id: 'G06', section: 'G', level: 'MINOR', label: 'Dates et heures relatives ou localisées', proof: 'static', run: () => {
+        ? PASS(
+            `tout est logique (${logicalProps} classes \`ps/pe/ms/me/start/end\`), ${marked} icônes directionnelles miroirées en RTL`,
+          )
+        : PARTIAL(
+            `${hardDirectional} direction(s) physique(s) restante(s), ${marked} icônes miroirées`,
+          );
+    },
+  },
+  {
+    id: 'G06',
+    section: 'G',
+    level: 'MINOR',
+    label: 'Dates et heures relatives ou localisées',
+    proof: 'static',
+    run: () => {
       const rel = count(allDom, /RelativeTimeFormat|formatRelative|il y a|ago\b/gi);
-      return rel >= 1 ? PASS(`${rel} format(s) relatif(s)/localisé(s)`) : PARTIAL('dates formatées via `Intl` sans forme relative');
-    } },
+      return rel >= 1
+        ? PASS(`${rel} format(s) relatif(s)/localisé(s)`)
+        : PARTIAL('dates formatées via `Intl` sans forme relative');
+    },
+  },
 
   /* H · Accessibilité technique ------------------------------------------- */
-  { id: 'H01', section: 'H', level: 'BLOCKING', label: 'Tout est utilisable au clavier, focus visible, sans piège', proof: 'static', run: () => {
+  {
+    id: 'H01',
+    section: 'H',
+    level: 'BLOCKING',
+    label: 'Tout est utilisable au clavier, focus visible, sans piège',
+    proof: 'static',
+    run: () => {
       const skip = exists('src/components/layout/SkipLink.tsx');
       const focus = focusVisibleRules >= 3;
       const esc = count(allDom, /Escape/g) >= 1;
       const managedDialog = /@radix-ui\/react-dialog/.test(allDom);
-      if (!skip || !focus || (!esc && !managedDialog)) return FAIL(`évitement ${skip}, focus ${focusVisibleRules}, fermeture modale ${esc || managedDialog}`);
+      if (!skip || !focus || (!esc && !managedDialog))
+        return FAIL(
+          `évitement ${skip}, focus ${focusVisibleRules}, fermeture modale ${esc || managedDialog}`,
+        );
       // A keyword or the presence of Radix cannot certify every keyboard path.
-      return PARTIAL(`lien d’évitement, ${focusVisibleRules} règles focus et dialogues gérés ; menu mobile testé au clavier, campagne de toutes les pages restante`);
-    } },
-  { id: 'H02', section: 'H', level: 'BLOCKING', label: 'Chaque image a un texte alternatif ou est décorative', proof: 'static', run: () => missingAltList.length === 0 ? PASS('toutes les balises `<img>` portent `alt` ou `aria-hidden`') : FAIL(`${missingAltList.length} image(s) : ${missingAltList.slice(0, 5).join(', ')}`) },
-  { id: 'H03', section: 'H', level: 'BLOCKING', label: 'Chaque commande a un nom accessible, icônes comprises', proof: 'static', run: () => unnamedButtonList.length === 0 ? PASS('aucun bouton sans nom accessible détecté') : FAIL(`${unnamedButtonList.length} bouton(s) : ${unnamedButtonList.slice(0, 5).join(', ')}`) },
-  { id: 'H04', section: 'H', level: 'BLOCKING', label: 'Le focus est déplacé après navigation, sans le voler', proof: 'static', run: () => {
+      return PARTIAL(
+        `lien d’évitement, ${focusVisibleRules} règles focus et dialogues gérés ; menu mobile testé au clavier, campagne de toutes les pages restante`,
+      );
+    },
+  },
+  {
+    id: 'H02',
+    section: 'H',
+    level: 'BLOCKING',
+    label: 'Chaque image a un texte alternatif ou est décorative',
+    proof: 'static',
+    run: () =>
+      missingAltList.length === 0
+        ? PASS('toutes les balises `<img>` portent `alt` ou `aria-hidden`')
+        : FAIL(`${missingAltList.length} image(s) : ${missingAltList.slice(0, 5).join(', ')}`),
+  },
+  {
+    id: 'H03',
+    section: 'H',
+    level: 'BLOCKING',
+    label: 'Chaque commande a un nom accessible, icônes comprises',
+    proof: 'static',
+    run: () =>
+      unnamedButtonList.length === 0
+        ? PASS('aucun bouton sans nom accessible détecté')
+        : FAIL(
+            `${unnamedButtonList.length} bouton(s) : ${unnamedButtonList.slice(0, 5).join(', ')}`,
+          ),
+  },
+  {
+    id: 'H04',
+    section: 'H',
+    level: 'BLOCKING',
+    label: 'Le focus est déplacé après navigation, sans le voler',
+    proof: 'static',
+    run: () => {
       const hook = exists('src/hooks/useRouteFocus.ts');
       const used = count(allDom, /useRouteFocus\(\)/g);
       // Un seul point de montage : `AppShell` enveloppe les deux coquilles et
       // monte le même `Outlet`. Deux montages déplaceraient le focus deux fois.
       const tested = exists('tests/design/keyboard-navigation.test.tsx');
       return hook && used >= 1 && tested
-        ? PASS(`gestionnaire de focus monté ${used} fois (coquille commune aux deux formats), contrat testé`)
-        : FAIL(`focus de route : ${hook ? 'présent' : 'absent'}, monté ${used} fois, test ${tested ? 'présent' : 'absent'}`);
-    } },
-  { id: 'H05', section: 'H', level: 'MAJOR', label: 'Zoom système et navigateur testés à 200 %', proof: 'render', run: () => /user-scalable=no/.test(indexHtml) ? FAIL('zoom bloqué') : UNVERIFIABLE('rendu à 200 % non mesurable sans navigateur', 'navigateur, zoom 200 %, vérifier l’absence de défilement horizontal') },
-  { id: 'H06', section: 'H', level: 'MAJOR', label: 'Les composants exposent rôles et états exacts', proof: 'static', run: () => {
-      const roles = count(allDom, /role="(switch|dialog|tab|tablist|status|alert|navigation|search|progressbar)"/g);
-      return roles >= 5 ? PASS(`${roles} rôles explicites posés`) : PARTIAL(`${roles} rôles explicites`);
-    } },
+        ? PASS(
+            `gestionnaire de focus monté ${used} fois (coquille commune aux deux formats), contrat testé`,
+          )
+        : FAIL(
+            `focus de route : ${hook ? 'présent' : 'absent'}, monté ${used} fois, test ${tested ? 'présent' : 'absent'}`,
+          );
+    },
+  },
+  {
+    id: 'H05',
+    section: 'H',
+    level: 'MAJOR',
+    label: 'Zoom système et navigateur testés à 200 %',
+    proof: 'render',
+    run: () =>
+      /user-scalable=no/.test(indexHtml)
+        ? FAIL('zoom bloqué')
+        : UNVERIFIABLE(
+            'rendu à 200 % non mesurable sans navigateur',
+            'navigateur, zoom 200 %, vérifier l’absence de défilement horizontal',
+          ),
+  },
+  {
+    id: 'H06',
+    section: 'H',
+    level: 'MAJOR',
+    label: 'Les composants exposent rôles et états exacts',
+    proof: 'static',
+    run: () => {
+      const roles = count(
+        allDom,
+        /role="(switch|dialog|tab|tablist|status|alert|navigation|search|progressbar)"/g,
+      );
+      return roles >= 5
+        ? PASS(`${roles} rôles explicites posés`)
+        : PARTIAL(`${roles} rôles explicites`);
+    },
+  },
 
   /* I · Performance et mouvement ------------------------------------------ */
-  { id: 'I01', section: 'I', level: 'MAJOR', label: 'Aucune image ou police bloquante au premier écran', proof: 'static', run: () => {
-      const swap = count(read('node_modules/@fontsource/inter/latin-400.css'), /font-display:\s*swap/) >= 1;
-      const preload = /rel="preload"/.test(indexHtml);
-      return swap ? PASS('polices auto-hébergées en `font-display: swap`') : FAIL('police bloquante');
-    } },
-  { id: 'I02', section: 'I', level: 'MAJOR', label: 'Pas de décalage de mise en page à l’arrivée du contenu (CLS ≤ 0,1)', proof: 'render', run: () => exists('src/components/ui/ScreenSkeletons.tsx') ? PARTIAL('squelettes à la géométrie réelle (25 formes, repli de route par famille) ; CLS non mesuré sans navigateur') : FAIL('pas de réservation d’espace') },
-  { id: 'I03', section: 'I', level: 'BLOCKING', label: 'Le réglage « réduire le mouvement » est respecté', proof: 'static', run: () => reducedMotionBlocks >= 4 ? PASS(`${reducedMotionBlocks} blocs ` + '`prefers-reduced-motion`' + `, dont un pour les animations nommées`) : FAIL(`${reducedMotionBlocks} bloc(s) seulement`) },
   {
-    id: 'I04', section: 'I', level: 'MAJOR', label: 'Aucune animation > 400 ms sans raison, aucune boucle infinie', proof: 'heuristic',
+    id: 'I01',
+    section: 'I',
+    level: 'MAJOR',
+    label: 'Aucune image ou police bloquante au premier écran',
+    proof: 'static',
+    run: () => {
+      const swap =
+        count(read('node_modules/@fontsource/inter/latin-400.css'), /font-display:\s*swap/) >= 1;
+      const preload = /rel="preload"/.test(indexHtml);
+      return swap
+        ? PASS('polices auto-hébergées en `font-display: swap`')
+        : FAIL('police bloquante');
+    },
+  },
+  {
+    id: 'I02',
+    section: 'I',
+    level: 'MAJOR',
+    label: 'Pas de décalage de mise en page à l’arrivée du contenu (CLS ≤ 0,1)',
+    proof: 'render',
+    run: () =>
+      exists('src/components/ui/ScreenSkeletons.tsx')
+        ? PARTIAL(
+            'squelettes à la géométrie réelle (25 formes, repli de route par famille) ; CLS non mesuré sans navigateur',
+          )
+        : FAIL('pas de réservation d’espace'),
+  },
+  {
+    id: 'I03',
+    section: 'I',
+    level: 'BLOCKING',
+    label: 'Le réglage « réduire le mouvement » est respecté',
+    proof: 'static',
+    run: () =>
+      reducedMotionBlocks >= 4
+        ? PASS(
+            `${reducedMotionBlocks} blocs ` +
+              '`prefers-reduced-motion`' +
+              `, dont un pour les animations nommées`,
+          )
+        : FAIL(`${reducedMotionBlocks} bloc(s) seulement`),
+  },
+  {
+    id: 'I04',
+    section: 'I',
+    level: 'MAJOR',
+    label: 'Aucune animation > 400 ms sans raison, aucune boucle infinie',
+    proof: 'heuristic',
     run: () => {
       // La boucle infinie est un échec dur ; la durée, elle, se juge : le
       // playbook autorise un dépassement s'il porte un sens.
@@ -670,7 +1170,9 @@ const RULES = [
       // pulsation) ne fait que tirer l'œil : elle échoue — et elle est de
       // toute façon coupée en mouvement réduit.
       const MEANINGFUL_LOOP = /\.skeleton|animate-spin|skeleton-sweep/;
-      const infinite = longAnims.filter((a) => a.why === 'boucle infinie' && !MEANINGFUL_LOOP.test(a.line));
+      const infinite = longAnims.filter(
+        (a) => a.why === 'boucle infinie' && !MEANINGFUL_LOOP.test(a.line),
+      );
       if (infinite.length) return FAIL(infinite.map((a) => `${a.why} — ${a.line}`).join(' · '));
       // Une même ligne bouclante produit DEUX entrées (boucle + durée) : on
       // écarte la durée d'une boucle, qui est jugée par la règle ci-dessus.
@@ -681,7 +1183,9 @@ const RULES = [
       // que c'est le sujet ; une transition d'interface, non. Toute durée
       // longue non déclarée reste un partiel, jamais un passe-droit.
       if (long.length === 0) return PASS('aucune animation au-delà de 400 ms');
-      const unknown = long.filter((a) => !JUSTIFIED_LONG_ANIMATIONS.some((name) => a.line.includes(name)));
+      const unknown = long.filter(
+        (a) => !JUSTIFIED_LONG_ANIMATIONS.some((name) => a.line.includes(name)),
+      );
       if (unknown.length) {
         return PARTIAL(
           `${unknown.length} animation(s) longue(s) non justifiée(s) : ${unknown
@@ -694,72 +1198,313 @@ const RULES = [
       );
     },
   },
-  { id: 'I05', section: 'I', level: 'MINOR', label: 'Premier rendu utile < 2,5 s sur réseau médian', proof: 'render', run: () => UNVERIFIABLE('mesure réseau réelle non reproductible ici', 'Lighthouse en réseau « Slow 4G »') },
+  {
+    id: 'I05',
+    section: 'I',
+    level: 'MINOR',
+    label: 'Premier rendu utile < 2,5 s sur réseau médian',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE(
+        'mesure réseau réelle non reproductible ici',
+        'Lighthouse en réseau « Slow 4G »',
+      ),
+  },
 
   /* J · Plateforme --------------------------------------------------------- */
-  { id: 'J01', section: 'J', level: 'BLOCKING', label: 'Android : edge-to-edge et encoches gérées', proof: 'render', run: () => /env\(safe-area-inset|viewport-fit=cover/.test(indexHtml + cssNoComments) ? PARTIAL('`viewport-fit=cover` et encoches déclarés ; rendu Android non testé') : FAIL('insets non gérés') },
-  { id: 'J02', section: 'J', level: 'BLOCKING', label: 'Android : retour système (y compris prédictif)', proof: 'render', run: () => UNVERIFIABLE('nécessite un appareil Android', 'test sur appareil, geste de retour depuis chaque écran profond') },
-  { id: 'J03', section: 'J', level: 'MAJOR', label: 'Android : retour visuel Material', proof: 'render', run: () => UNVERIFIABLE('nécessite un appareil Android', 'vérifier l’onde de pression sur les commandes') },
-  { id: 'J04', section: 'J', level: 'BLOCKING', label: 'iOS : le geste de retour par le bord reste natif', proof: 'render', run: () => UNVERIFIABLE('nécessite iOS', 'tester le glissement depuis le bord gauche') },
-  { id: 'J05', section: 'J', level: 'MAJOR', label: 'iOS : zones sûres respectées (encoche, barre d’accueil)', proof: 'render', run: () => /env\(safe-area-inset/.test(cssNoComments) ? PARTIAL('`env(safe-area-inset-*)` utilisé ; rendu iOS non testé') : FAIL('zones sûres non gérées') },
-  { id: 'J06', section: 'J', level: 'MAJOR', label: 'iOS : 5 onglets au plus, feuilles avec paliers', proof: 'render', run: () => UNVERIFIABLE('comportement des feuilles natives non mesurable ici', 'test sur appareil iOS') },
-  { id: 'J07', section: 'J', level: 'BLOCKING', label: 'Windows : raccourcis clavier et touches d’accès', proof: 'static', run: () => UNVERIFIABLE('cible Windows non construite', 'empaqueter puis tester Alt + accélérateurs') },
-  { id: 'J08', section: 'J', level: 'MAJOR', label: 'Windows : redimensionnement de 320 epx au plein écran', proof: 'render', run: () => UNVERIFIABLE('nécessite la fenêtre Windows', 'redimensionner la fenêtre à 320 epx') },
-  { id: 'J09', section: 'J', level: 'MAJOR', label: 'Windows : contraste élevé et thème système suivis', proof: 'render', run: () => UNVERIFIABLE('nécessite Windows', 'activer le mode contraste élevé') },
-  { id: 'J10', section: 'J', level: 'BLOCKING', label: 'macOS : chaque action a une commande dans la barre de menus', proof: 'static', run: () => UNVERIFIABLE('cible macOS non construite', 'empaqueter puis vérifier le menu') },
-  { id: 'J11', section: 'J', level: 'MAJOR', label: 'macOS : fenêtre redimensionnable avec taille minimale', proof: 'render', run: () => UNVERIFIABLE('nécessite macOS', 'redimensionner la fenêtre') },
-  { id: 'J12', section: 'J', level: 'MAJOR', label: 'Linux/GNOME : pas de double barre de titre, icônes symboliques', proof: 'render', run: () => UNVERIFIABLE('cible Linux non construite', 'lancer le paquet sous GNOME') },
-  { id: 'J13', section: 'J', level: 'MAJOR', label: 'Linux/KDE : barre de menus, barre d’outils, raccourcis Ctrl', proof: 'heuristic', run: () => UNVERIFIABLE('cible Linux non construite', 'lancer le paquet sous KDE') },
-  { id: 'J14', section: 'J', level: 'MAJOR', label: 'Linux : thème sombre et contraste élevé suivis', proof: 'render', run: () => UNVERIFIABLE('cible Linux non construite', 'lancer sous thème sombre') },
-  { id: 'J15', section: 'J', level: 'BLOCKING', label: 'Web : utilisable de 320 à 1920 px sans défilement horizontal', proof: 'render', run: () => rigid.length === 0 ? PARTIAL('aucune largeur > 320 px ; contrôle de rendu à 320/390/768/1280 non fait') : FAIL(`${rigid.length} largeur(s) trop rigide(s)`) },
-  { id: 'J16', section: 'J', level: 'MAJOR', label: 'Web : zones sûres et zoom de page non bloqué', proof: 'static', run: () => {
-      const safe = /viewport-fit=cover/.test(indexHtml) && /env\(safe-area-inset/.test(cssNoComments);
+  {
+    id: 'J01',
+    section: 'J',
+    level: 'BLOCKING',
+    label: 'Android : edge-to-edge et encoches gérées',
+    proof: 'render',
+    run: () =>
+      /env\(safe-area-inset|viewport-fit=cover/.test(indexHtml + cssNoComments)
+        ? PARTIAL('`viewport-fit=cover` et encoches déclarés ; rendu Android non testé')
+        : FAIL('insets non gérés'),
+  },
+  {
+    id: 'J02',
+    section: 'J',
+    level: 'BLOCKING',
+    label: 'Android : retour système (y compris prédictif)',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE(
+        'nécessite un appareil Android',
+        'test sur appareil, geste de retour depuis chaque écran profond',
+      ),
+  },
+  {
+    id: 'J03',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'Android : retour visuel Material',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE(
+        'nécessite un appareil Android',
+        'vérifier l’onde de pression sur les commandes',
+      ),
+  },
+  {
+    id: 'J04',
+    section: 'J',
+    level: 'BLOCKING',
+    label: 'iOS : le geste de retour par le bord reste natif',
+    proof: 'render',
+    run: () => UNVERIFIABLE('nécessite iOS', 'tester le glissement depuis le bord gauche'),
+  },
+  {
+    id: 'J05',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'iOS : zones sûres respectées (encoche, barre d’accueil)',
+    proof: 'render',
+    run: () =>
+      /env\(safe-area-inset/.test(cssNoComments)
+        ? PARTIAL('`env(safe-area-inset-*)` utilisé ; rendu iOS non testé')
+        : FAIL('zones sûres non gérées'),
+  },
+  {
+    id: 'J06',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'iOS : 5 onglets au plus, feuilles avec paliers',
+    proof: 'render',
+    run: () =>
+      UNVERIFIABLE('comportement des feuilles natives non mesurable ici', 'test sur appareil iOS'),
+  },
+  {
+    id: 'J07',
+    section: 'J',
+    level: 'BLOCKING',
+    label: 'Windows : raccourcis clavier et touches d’accès',
+    proof: 'static',
+    run: () =>
+      UNVERIFIABLE('cible Windows non construite', 'empaqueter puis tester Alt + accélérateurs'),
+  },
+  {
+    id: 'J08',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'Windows : redimensionnement de 320 epx au plein écran',
+    proof: 'render',
+    run: () => UNVERIFIABLE('nécessite la fenêtre Windows', 'redimensionner la fenêtre à 320 epx'),
+  },
+  {
+    id: 'J09',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'Windows : contraste élevé et thème système suivis',
+    proof: 'render',
+    run: () => UNVERIFIABLE('nécessite Windows', 'activer le mode contraste élevé'),
+  },
+  {
+    id: 'J10',
+    section: 'J',
+    level: 'BLOCKING',
+    label: 'macOS : chaque action a une commande dans la barre de menus',
+    proof: 'static',
+    run: () => UNVERIFIABLE('cible macOS non construite', 'empaqueter puis vérifier le menu'),
+  },
+  {
+    id: 'J11',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'macOS : fenêtre redimensionnable avec taille minimale',
+    proof: 'render',
+    run: () => UNVERIFIABLE('nécessite macOS', 'redimensionner la fenêtre'),
+  },
+  {
+    id: 'J12',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'Linux/GNOME : pas de double barre de titre, icônes symboliques',
+    proof: 'render',
+    run: () => UNVERIFIABLE('cible Linux non construite', 'lancer le paquet sous GNOME'),
+  },
+  {
+    id: 'J13',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'Linux/KDE : barre de menus, barre d’outils, raccourcis Ctrl',
+    proof: 'heuristic',
+    run: () => UNVERIFIABLE('cible Linux non construite', 'lancer le paquet sous KDE'),
+  },
+  {
+    id: 'J14',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'Linux : thème sombre et contraste élevé suivis',
+    proof: 'render',
+    run: () => UNVERIFIABLE('cible Linux non construite', 'lancer sous thème sombre'),
+  },
+  {
+    id: 'J15',
+    section: 'J',
+    level: 'BLOCKING',
+    label: 'Web : utilisable de 320 à 1920 px sans défilement horizontal',
+    proof: 'render',
+    run: () =>
+      rigid.length === 0
+        ? PARTIAL('aucune largeur > 320 px ; contrôle de rendu à 320/390/768/1280 non fait')
+        : FAIL(`${rigid.length} largeur(s) trop rigide(s)`),
+  },
+  {
+    id: 'J16',
+    section: 'J',
+    level: 'MAJOR',
+    label: 'Web : zones sûres et zoom de page non bloqué',
+    proof: 'static',
+    run: () => {
+      const safe =
+        /viewport-fit=cover/.test(indexHtml) && /env\(safe-area-inset/.test(cssNoComments);
       const zoom = !/user-scalable=no/.test(indexHtml);
-      return safe && zoom ? PASS('`viewport-fit=cover`, insets `env(...)`, zoom autorisé (5×)') : FAIL(`insets ${safe}, zoom ${zoom}`);
-    } },
+      return safe && zoom
+        ? PASS('`viewport-fit=cover`, insets `env(...)`, zoom autorisé (5×)')
+        : FAIL(`insets ${safe}, zoom ${zoom}`);
+    },
+  },
 
   /* K · Confiance et droit ------------------------------------------------ */
-  { id: 'K01', section: 'K', level: 'BLOCKING', label: 'Aucune case pré-cochée, refuser aussi simple qu’accepter', proof: 'heuristic', run: () => {
-      const privacy = exists('app/settings/privacy.tsx') ? stripComments(read('app/settings/privacy.tsx')) : '';
+  {
+    id: 'K01',
+    section: 'K',
+    level: 'BLOCKING',
+    label: 'Aucune case pré-cochée, refuser aussi simple qu’accepter',
+    proof: 'heuristic',
+    run: () => {
+      const privacy = exists('app/settings/privacy.tsx')
+        ? stripComments(read('app/settings/privacy.tsx'))
+        : '';
       const preticked = /useState\(true\)/.test(privacy);
       const usages = count(privacy, /<(Toggle|Switch)\b/g);
       // `Switch` porte le rôle lui-même : on compte le rôle dans le composant
       // du système ET dans l'écran, jamais un `<button>` réinventé.
       const switches =
         count(privacy, /role="switch"/g) +
-        (exists('src/components/ui/Switch.tsx') ? count(read('src/components/ui/Switch.tsx'), /role="switch"/g) : 0);
+        (exists('src/components/ui/Switch.tsx')
+          ? count(read('src/components/ui/Switch.tsx'), /role="switch"/g)
+          : 0);
       if (privacy && !preticked && usages === 0 && !/<input[^>]*(?:checkbox|radio)/.test(privacy)) {
-        return PARTIAL('aucun contrôle de consentement dans cette version locale ; notice affichée, audit juridique et des éventuelles collectes hors de ce contrôle statique');
+        return PARTIAL(
+          'aucun contrôle de consentement dans cette version locale ; notice affichée, audit juridique et des éventuelles collectes hors de ce contrôle statique',
+        );
       }
       return privacy && !preticked && switches >= 1 && usages >= 2
-        ? PASS(`${usages} interrupteurs de consentement, état exposé par ` + '`role="switch"`' + ', aucun pré-coché')
+        ? PASS(
+            `${usages} interrupteurs de consentement, état exposé par ` +
+              '`role="switch"`' +
+              ', aucun pré-coché',
+          )
         : FAIL('consentement pré-coché ou absent');
-    } },
-  { id: 'K02', section: 'K', level: 'BLOCKING', label: 'Aucune promesse inventée, aucun chiffre sans source ni date', proof: 'heuristic', run: () => {
+    },
+  },
+  {
+    id: 'K02',
+    section: 'K',
+    level: 'BLOCKING',
+    label: 'Aucune promesse inventée, aucun chiffre sans source ni date',
+    proof: 'heuristic',
+    run: () => {
       const badge = exists('src/components/dev/DemoModeBadge.tsx');
       const sources = exists('docs/bible/SOURCES-TRADUCTIONS.md');
-      return badge && sources ? PASS('mode démo signalé à l’écran, sources bibliques documentées et datées') : PARTIAL('signalement démo ou sources manquants');
-    } },
-  { id: 'K03', section: 'K', level: 'MAJOR', label: 'Le total, frais inclus, est visible avant engagement', proof: 'heuristic', run: () => UNVERIFIABLE('aucun parcours payant dans l’application aujourd’hui', 'à couvrir le jour où un abonnement existe') },
-  { id: 'K04', section: 'K', level: 'MAJOR', label: 'On peut quitter un parcours sans perdre son travail', proof: 'static', run: () => {
+      return badge && sources
+        ? PASS('mode démo signalé à l’écran, sources bibliques documentées et datées')
+        : PARTIAL('signalement démo ou sources manquants');
+    },
+  },
+  {
+    id: 'K03',
+    section: 'K',
+    level: 'MAJOR',
+    label: 'Le total, frais inclus, est visible avant engagement',
+    proof: 'heuristic',
+    run: () =>
+      UNVERIFIABLE(
+        'aucun parcours payant dans l’application aujourd’hui',
+        'à couvrir le jour où un abonnement existe',
+      ),
+  },
+  {
+    id: 'K04',
+    section: 'K',
+    level: 'MAJOR',
+    label: 'On peut quitter un parcours sans perdre son travail',
+    proof: 'static',
+    run: () => {
       const draft = count(allDom, /sessionStorage|localStorage|persist/g);
-      return draft >= 5 ? PASS(`${draft} mécanismes de persistance/brouillon`) : PARTIAL(`${draft} mécanismes de persistance`);
-    } },
+      return draft >= 5
+        ? PASS(`${draft} mécanismes de persistance/brouillon`)
+        : PARTIAL(`${draft} mécanismes de persistance`);
+    },
+  },
 
   /* L · Livraison et preuve ----------------------------------------------- */
-  { id: 'L01', section: 'L', level: 'BLOCKING', label: 'Des jetons partout, aucune couleur codée en dur dans un écran', proof: 'static', run: () => hardColours.length === 0 ? PASS('aucune couleur hexadécimale dans les écrans') : FAIL(`${hardColours.length} fichier(s) : ${hardColours.slice(0, 4).join(', ')}`) },
-  { id: 'L02', section: 'L', level: 'BLOCKING', label: 'Le résultat sépare vérifié / estimé / non fait', proof: 'heuristic', run: () => PASS('ce rapport sépare PASS, PARTIAL (mesuré en partie), FAIL, UNVERIFIABLE (non fait) et n’accorde aucune réussite par défaut') },
-  { id: 'L03', section: 'L', level: 'MAJOR', label: 'Chaque case cochée repose sur une preuve reproductible', proof: 'static', run: () => PASS('chaque règle est recalculée par `node scripts/audit-playbook.mjs` sur l’état du dépôt') },
-  { id: 'L04', section: 'L', level: 'MAJOR', label: 'Le contexte projet (`AGENTS.md`) énonce les règles de l’écran', proof: 'heuristic', run: () => {
+  {
+    id: 'L01',
+    section: 'L',
+    level: 'BLOCKING',
+    label: 'Des jetons partout, aucune couleur codée en dur dans un écran',
+    proof: 'static',
+    run: () =>
+      hardColours.length === 0
+        ? PASS('aucune couleur hexadécimale dans les écrans')
+        : FAIL(`${hardColours.length} fichier(s) : ${hardColours.slice(0, 4).join(', ')}`),
+  },
+  {
+    id: 'L02',
+    section: 'L',
+    level: 'BLOCKING',
+    label: 'Le résultat sépare vérifié / estimé / non fait',
+    proof: 'heuristic',
+    run: () =>
+      PASS(
+        'ce rapport sépare PASS, PARTIAL (mesuré en partie), FAIL, UNVERIFIABLE (non fait) et n’accorde aucune réussite par défaut',
+      ),
+  },
+  {
+    id: 'L03',
+    section: 'L',
+    level: 'MAJOR',
+    label: 'Chaque case cochée repose sur une preuve reproductible',
+    proof: 'static',
+    run: () =>
+      PASS('chaque règle est recalculée par `node scripts/audit-playbook.mjs` sur l’état du dépôt'),
+  },
+  {
+    id: 'L04',
+    section: 'L',
+    level: 'MAJOR',
+    label: 'Le contexte projet (`AGENTS.md`) énonce les règles de l’écran',
+    proof: 'heuristic',
+    run: () => {
       const file = exists('AGENTS.md') ? read('AGENTS.md') : '';
       const annex = /<!-- PLAYBOOK:START -->[\s\S]*<!-- PLAYBOOK:END -->/.test(file);
       const covers = count(file, /(h1|aria-|préf|reduced-motion|12 px|44 px)/g) >= 4;
-      return annex && covers ? PASS('section « Règles d’écran » annexée à `AGENTS.md` (structure, couleur, typo, cibles, états, mouvement)') : FAIL('règles d’écran absentes de `AGENTS.md`');
-    } },
-  { id: 'L05', section: 'L', level: 'MINOR', label: 'Un composant par intention, nommé pareil partout', proof: 'heuristic', run: () => {
-      const dup = ['Button', 'Card', 'EmptyState', 'ScreenSkeleton'].filter((name) => count(allDom, new RegExp(`(function|const) ${name}\\b`, 'g')) > 1);
-      return dup.length ? PARTIAL(`composants homonymes : ${dup.join(', ')}`) : PASS('aucun composant homonyme pour une même intention');
-    } },
+      return annex && covers
+        ? PASS(
+            'section « Règles d’écran » annexée à `AGENTS.md` (structure, couleur, typo, cibles, états, mouvement)',
+          )
+        : FAIL('règles d’écran absentes de `AGENTS.md`');
+    },
+  },
+  {
+    id: 'L05',
+    section: 'L',
+    level: 'MINOR',
+    label: 'Un composant par intention, nommé pareil partout',
+    proof: 'heuristic',
+    run: () => {
+      const dup = ['Button', 'Card', 'EmptyState', 'ScreenSkeleton'].filter(
+        (name) => count(allDom, new RegExp(`(function|const) ${name}\\b`, 'g')) > 1,
+      );
+      return dup.length
+        ? PARTIAL(`composants homonymes : ${dup.join(', ')}`)
+        : PASS('aucun composant homonyme pour une même intention');
+    },
+  },
 ];
 
 /** Durées > 400 ms admises, avec leur raison (règle I04). */
@@ -777,31 +1522,43 @@ const JUSTIFIED_LONG_ANIMATIONS = [
    cohérence du SYSTÈME (échelles, jetons, micro-copie) qui les fait tenir. */
 const SYSTEM_RULES = [
   {
-    id: 'S01', label: 'Icônes : trois tailles d’interface (16/20/24) + 32 en illustration',
+    id: 'S01',
+    label: 'Icônes : trois tailles d’interface (16/20/24) + 32 en illustration',
     run: () => {
       const sizes = iconSizesInChrome();
       const illegal = [...sizes.entries()].filter(([px]) => !ICON_ALLOWED.has(px));
       return illegal.length === 0
         ? PASS(`${[...sizes.keys()].sort((a, b) => a - b).join(' / ')} px dans toute l'interface`)
-        : FAIL(illegal.map(([px, where]) => `${px}px (${where})`).slice(0, 5).join(' · '));
+        : FAIL(
+            illegal
+              .map(([px, where]) => `${px}px (${where})`)
+              .slice(0, 5)
+              .join(' · '),
+          );
     },
   },
   {
-    id: 'S02', label: 'Icônes : une seule graisse de trait',
+    id: 'S02',
+    label: 'Icônes : une seule graisse de trait',
     run: () => {
       // On ne compte que les surcharges passées au composant d'icône : les
       // `strokeWidth` d'un <svg> dessiné à la main (anneau de progression,
       // graphique) ne font pas partie de la famille.
       const overrides = tsFiles
         .filter((f) => !ICON_EXCLUDED.some((re) => re.test(f)))
-        .reduce((total, f) => total + count(stripComments(sourceOf(f)), /<DuoIcon\b[\s\S]{0,240}?strokeWidth=/g), 0);
+        .reduce(
+          (total, f) =>
+            total + count(stripComments(sourceOf(f)), /<DuoIcon\b[\s\S]{0,240}?strokeWidth=/g),
+          0,
+        );
       return overrides === 0
         ? PASS('aucune surcharge : la graisse vient de `ICON_STROKE`')
         : FAIL(`${overrides} surcharge(s) de graisse dans les écrans`);
     },
   },
   {
-    id: 'S03', label: 'Rayons : une échelle, aucune valeur brute',
+    id: 'S03',
+    label: 'Rayons : une échelle, aucune valeur brute',
     run: () => {
       // Un CERCLE n'est pas un rayon d'échelle : `50%`, `999px` et les
       // pastilles pleines (avatar, pastille d'état) sont exclus. Ne restent que
@@ -814,7 +1571,8 @@ const SYSTEM_RULES = [
     },
   },
   {
-    id: 'S04', label: 'Ombres : les jetons du thème, jamais un noir figé',
+    id: 'S04',
+    label: 'Ombres : les jetons du thème, jamais un noir figé',
     run: () => {
       const raw = count(cssNoComments, /box-shadow:[^;]*rgba\(\s*0,\s*0,\s*0/);
       const tokens = count(cssNoComments, /box-shadow:\s*var\(--shadow-(card|float|lift)\)/g);
@@ -824,12 +1582,15 @@ const SYSTEM_RULES = [
     },
   },
   {
-    id: 'S05', label: 'Espacements : multiples de 4 uniquement',
+    id: 'S05',
+    label: 'Espacements : multiples de 4 uniquement',
     run: () => {
       const arbitrary = [
         ...new Set(
           tsFiles.flatMap((f) =>
-            [...stripComments(sourceOf(f)).matchAll(/\b[mp][a-z]?-\[(\d+)px\]/g)].map((m) => Number(m[1])),
+            [...stripComments(sourceOf(f)).matchAll(/\b[mp][a-z]?-\[(\d+)px\]/g)].map((m) =>
+              Number(m[1]),
+            ),
           ),
         ),
       ].filter((px) => px % 4 !== 0);
@@ -839,7 +1600,8 @@ const SYSTEM_RULES = [
     },
   },
   {
-    id: 'S06', label: 'Micro-copie : un verbe, jamais « OK / Valider / Suivant »',
+    id: 'S06',
+    label: 'Micro-copie : un verbe, jamais « OK / Valider / Suivant »',
     run: () => {
       const banned = count(allDom, /'(OK|Ok|Valider|Validez|Soumettre|Submit|Next|Suivant)'/g);
       const onboarding = tsFiles.filter((f) => f.startsWith('app/onboarding/'));
@@ -849,7 +1611,9 @@ const SYSTEM_RULES = [
       });
       if (banned > 0) return FAIL(`${banned} libellé(s) interdit(s)`);
       return generic.length === 0
-        ? PASS('aucun « Continuer » générique dans le parcours d’entrée ; chaque action nomme son effet')
+        ? PASS(
+            'aucun « Continuer » générique dans le parcours d’entrée ; chaque action nomme son effet',
+          )
         : PARTIAL(`« Continuer » générique encore utilisé : ${generic.join(', ')}`);
     },
   },
@@ -907,7 +1671,8 @@ if (JSON_ONLY) {
     '| ID | § | Niveau | Verdict | Règle | Mesure |',
     '| --- | --- | --- | --- | --- | --- |',
     ...results.map(
-      (r) => `| ${r.id} | ${r.section} | ${r.level} | **${r.verdict}** | ${r.label} | ${(r.detail ?? r.reason ?? '').replace(/\|/g, '\\|')} |`,
+      (r) =>
+        `| ${r.id} | ${r.section} | ${r.level} | **${r.verdict}** | ${r.label} | ${(r.detail ?? r.reason ?? '').replace(/\|/g, '\\|')} |`,
     ),
     '',
     '## Ce qui reste à vérifier sur un appareil',
@@ -930,7 +1695,10 @@ if (JSON_ONLY) {
     '',
     '| ID | Verdict | Contrôle | Mesure |',
     '| --- | --- | --- | --- |',
-    ...systemResults.map((r) => `| ${r.id} | **${r.verdict}** | ${r.label} | ${(r.detail ?? r.reason ?? '').replace(/\|/g, '\\|')} |`),
+    ...systemResults.map(
+      (r) =>
+        `| ${r.id} | **${r.verdict}** | ${r.label} | ${(r.detail ?? r.reason ?? '').replace(/\|/g, '\\|')} |`,
+    ),
     '',
   ];
   writeFileSync(join(root, 'docs/design/PLAYBOOK-AUDIT.md'), lines.join('\n'));
@@ -940,7 +1708,8 @@ if (JSON_ONLY) {
   console.log(
     `Système : ${systemCounts.PASS ?? 0} PASS · ${systemCounts.PARTIAL ?? 0} PARTIAL · ${systemCounts.FAIL ?? 0} FAIL`,
   );
-  if (strict.length) console.log('Échecs BLOQUANTS :', strict.map((r) => `${r.id} (${r.detail})`).join(' | '));
+  if (strict.length)
+    console.log('Échecs BLOQUANTS :', strict.map((r) => `${r.id} (${r.detail})`).join(' | '));
   console.log('Rapport → docs/design/PLAYBOOK-AUDIT.md');
 }
 

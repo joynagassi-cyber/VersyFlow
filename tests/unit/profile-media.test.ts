@@ -99,9 +99,7 @@ describe('stockage des images de profil', () => {
     expect(localStorage.getItem('versyflow:profile:avatar')).toBe(AVATAR);
 
     await media.writeProfileMedia('cover', 'local', COVER);
-    expect(
-      JSON.parse(localStorage.getItem('versyflow:profile:cover:local')!),
-    ).toEqual(COVER);
+    expect(JSON.parse(localStorage.getItem('versyflow:profile:cover:local')!)).toEqual(COVER);
 
     expect(await media.readProfileMedia<string>('avatar', 'local')).toBe(AVATAR);
     expect(await media.readProfileMedia('cover', 'local')).toEqual(COVER);
@@ -113,10 +111,7 @@ describe('stockage des images de profil', () => {
   it('déplace une image héritée de localStorage vers IndexedDB', async () => {
     const factory = fakeIndexedDb();
     vi.stubGlobal('indexedDB', factory);
-    localStorage.setItem(
-      'versyflow:profile:cover:local',
-      JSON.stringify(COVER),
-    );
+    localStorage.setItem('versyflow:profile:cover:local', JSON.stringify(COVER));
     const media = await loadService();
 
     expect(await media.readProfileMedia('cover', 'local')).toEqual(COVER);
@@ -139,18 +134,14 @@ describe('stockage des images de profil', () => {
 
     await media.writeProfileMedia('avatar', 'amina', AVATAR);
     await media.writeProfileMedia('avatar', 'amina', 'data:image/jpeg;base64,DDDD');
-    expect(await media.readProfileMedia('avatar', 'amina')).toBe(
-      'data:image/jpeg;base64,DDDD',
-    );
+    expect(await media.readProfileMedia('avatar', 'amina')).toBe('data:image/jpeg;base64,DDDD');
   });
 
   it('signale un stockage saturé au lieu de perdre l’ancienne image', async () => {
     vi.stubGlobal('indexedDB', fakeIndexedDb({ failPut: true }));
     const media = await loadService();
 
-    await expect(
-      media.writeProfileMedia('cover', 'local', COVER),
-    ).rejects.toBeTruthy();
+    await expect(media.writeProfileMedia('cover', 'local', COVER)).rejects.toBeTruthy();
     expect(await media.readProfileMedia('cover', 'local')).toBeNull();
   });
 });

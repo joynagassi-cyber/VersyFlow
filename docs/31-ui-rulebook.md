@@ -8,6 +8,7 @@
 ## 1. Règles des Composants
 
 ### UC-1: Pure Functional Components
+
 Les composants doivent être des fonctions pures qui reçoivent des props et rendent du JSX.
 
 ```typescript
@@ -24,6 +25,7 @@ function Button() {
 ```
 
 ### UC-2: Props Minimalism
+
 Ne recevoir que les props nécessaires. Eviter le prop drilling.
 
 ```typescript
@@ -39,13 +41,14 @@ interface ButtonProps {
 interface BadButtonProps {
   onPress: () => void;
   title: string;
-  color: string;     // Should be from tokens
-  fontSize: number;  // Should be from tokens
+  color: string; // Should be from tokens
+  fontSize: number; // Should be from tokens
   borderRadius: number; // Should be from tokens
 }
 ```
 
 ### UC-3: No Business Logic
+
 AUCUNE logique métier dans un composant.
 
 ```typescript
@@ -70,6 +73,7 @@ function SessionScreen() {
 ## 2. Règles des Écrans
 
 ### UE-1: Navigation Declarative
+
 Toujours utiliser Expo Router pour la navigation.
 
 ```typescript
@@ -86,6 +90,7 @@ import { NavigationContainer } from '@react-navigation/native';
 ```
 
 ### UE-2: Écran → Store Only via Hooks
+
 Les écrans ne communiquent avec le store QUE via des hooks custom.
 
 ```typescript
@@ -108,6 +113,7 @@ function SettingsScreen() {
 ```
 
 ### UE-3: Screen Structure Standard
+
 Chaque écran doit suivre une structure cohérente.
 
 ```typescript
@@ -116,12 +122,12 @@ function MyScreen() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <HeaderBar title="Title" onBack={() => router.back()} />
-      
+
       {/* Content - ScrollView if needed */}
       <ScrollView contentContainerStyle={styles.scrollContent}>
         {/* Main content */}
       </ScrollView>
-      
+
       {/* Footer Actions - fixed at bottom if needed */}
       <View style={styles.footer}>
         <ButtonPrimary title="Action" onPress={handleAction} />
@@ -136,6 +142,7 @@ function MyScreen() {
 ## 3. Règles d'Accessibilité
 
 ### UA-1: Accessible Labels
+
 Tous les boutons et éléments interactifs doivent avoir des labels accessibles.
 
 ```typescript
@@ -154,11 +161,14 @@ Tous les boutons et éléments interactifs doivent avoir des labels accessibles.
 ```
 
 ### UA-2: Color Contrast
+
 Respecter WCAG 2.1 AA minimum:
+
 - Texte normal: contraste ≥ 4.5:1
 - Texte large (≥ 18pt): contraste ≥ 3:1
 
 ### UA-3: Dynamic Type
+
 Supporter le scaling dynamique jusqu'à 200%.
 
 ```typescript
@@ -176,6 +186,7 @@ Supporter le scaling dynamique jusqu'à 200%.
 ## 4. Règles de Design System
 
 ### DS-1: Tokens Uniquement
+
 Toujours utiliser les tokens du design system. Jamais de valeurs hardcoded.
 
 ```typescript
@@ -192,12 +203,13 @@ const styles = StyleSheet.create({
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFF0F6', // Hardcoded token
-    padding: 16,                 // Hardcoded spacing
+    padding: 16, // Hardcoded spacing
   },
 });
 ```
 
 ### DS-2: Shadows System
+
 Utiliser les shadows définis dans les tokens.
 
 ```typescript
@@ -218,6 +230,7 @@ shadowOffset: { width: 0, height: 4 }, // Not from tokens
 ## 5. Règles d'Animations
 
 ### AN-1: Reanimated pour Animations Complexes
+
 Utiliser react-native-reanimated pour toutes les animations complexes.
 
 ```typescript
@@ -233,6 +246,7 @@ useEffect(() => {
 ```
 
 ### AN-2: Respect Reduced Motion
+
 Toujours respecter les préférences utilisateur.
 
 ```typescript
@@ -241,11 +255,11 @@ import { useReducedMotion } from 'react-native-reanimated';
 
 function MyComponent() {
   const shouldReduce = useReducedMotion();
-  
+
   if (shouldReduce) {
     return <SimpleView />;
   }
-  
+
   return <AnimatedView {...otherProps} />;
 }
 
@@ -257,6 +271,7 @@ function MyComponent() {
 ## 6. Règles de Performance
 
 ### PR-1: Memoization
+
 Toumer memoiser les composants lourds.
 
 ```typescript
@@ -272,14 +287,15 @@ export function HeavyList({ items }: { items: Item[] }) {
 ```
 
 ### PR-2: Virtualisation
+
 Toujours virtualiser les listes > 20 items.
 
 ```typescript
 // ✅ CORRECT — FlashList pour grandes listes
 import { FlashList } from '@shopify/flash-list';
 
-<FlashList 
-  data={verses} 
+<FlashList
+  data={verses}
   renderItem={renderItem}
   estimatedItemSize={80}
 />
@@ -290,4 +306,4 @@ import { FlashList } from '@shopify/flash-list';
 
 ---
 
-*Ce rulebook complète docs/06-design-system.md et docs/08-ui-screens.md. Il s'applique à TOUS les écrans et composants.*
+_Ce rulebook complète docs/06-design-system.md et docs/08-ui-screens.md. Il s'applique à TOUS les écrans et composants._

@@ -51,12 +51,12 @@ deleted legacy workflows (`build.yml`, `build-apk.yml`, `build-apk-simple.yml`,
 **DAG rule:** both Android jobs `needs: [quality-gate, build-web]` — an APK is
 only built when every gate (typecheck, lint, tests+coverage) passes.
 
-| Job | Trigger | Secrets needed | Output |
-|-----|---------|----------------|--------|
-| quality-gate | every push to main/develop, every PR to main, dispatch | none | typecheck / lint / coverage artifact |
-| build-web | gates pass | VITE_* (empty on PRs is fine) | `web-build-www` artifact |
-| build-android | PR, main/develop push, dispatch (not `build_release=true`) | none | debug APK (14d) |
-| build-android-release | push to main, dispatch `build_release=true` | KEYSTORE, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD | signed APK (30d) |
+| Job                   | Trigger                                                    | Secrets needed                                       | Output                               |
+| --------------------- | ---------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------ |
+| quality-gate          | every push to main/develop, every PR to main, dispatch     | none                                                 | typecheck / lint / coverage artifact |
+| build-web             | gates pass                                                 | VITE_* (empty on PRs is fine)                        | `web-build-www` artifact             |
+| build-android         | PR, main/develop push, dispatch (not `build_release=true`) | none                                                 | debug APK (14d)                      |
+| build-android-release | push to main, dispatch `build_release=true`                | KEYSTORE, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD | signed APK (30d)                     |
 
 The release-consuming job (`build-android-release`) declares
 `environment: production` — create the
@@ -67,23 +67,23 @@ releases behind required reviewers.
 
 Full creation recipes: `.github/secrets-checklist.md`.
 
-| Secret | Consumed by | Status / note |
-|--------|-------------|---------------|
-| `KEYSTORE` | build-android-release | base64 of `keystore/release.keystore` (never committed) |
-| `KEYSTORE_PASSWORD` | build-android-release | `-storepass` value |
-| `KEY_ALIAS` | build-android-release | `-alias` value (convention: `versyflow-release-key`) |
-| `KEY_PASSWORD` | build-android-release | `-keypass` value |
+| Secret              | Consumed by           | Status / note                                           |
+| ------------------- | --------------------- | ------------------------------------------------------- |
+| `KEYSTORE`          | build-android-release | base64 of `keystore/release.keystore` (never committed) |
+| `KEYSTORE_PASSWORD` | build-android-release | `-storepass` value                                      |
+| `KEY_ALIAS`         | build-android-release | `-alias` value (convention: `versyflow-release-key`)    |
+| `KEY_PASSWORD`      | build-android-release | `-keypass` value                                        |
 
 PRs run with empty `VITE_*` values by design (safe placeholder config); only
 main-branch builds get the real values.
 
 ## 3. How to trigger each pipeline
 
-| What you do | What runs |
-|-------------|-----------|
-| Push to `develop` | quality-gate → build-web → build-android (debug APK) |
-| Open/update a PR targeting `main` | quality-gate → build-web → build-android (debug APK) |
-| Push to `main` | quality-gate → build-web → build-android **and** build-android-release (signed APK) |
+| What you do                       | What runs                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Push to `develop`                 | quality-gate → build-web → build-android (debug APK)                                                               |
+| Open/update a PR targeting `main` | quality-gate → build-web → build-android (debug APK)                                                               |
+| Push to `main`                    | quality-gate → build-web → build-android **and** build-android-release (signed APK)                                |
 | `workflow_dispatch` (Actions tab) | gates + web build always; toggle `build_release` for the signed APK; optional `version` label on the artifact name |
 
 Note: `build-android` is excluded when dispatch has `build_release=true`
@@ -109,8 +109,8 @@ Note: `build-android` is excluded when dispatch has `build_release=true`
          with: { name: web-build-www, path: www }
        - run: npx cap sync ios
        - run: cd ios && xcodebuild -workspace VersyFlow.xcworkspace
-             -scheme VersyFlow -configuration Debug -sdk iphonesimulator
-             -derivedDataPath build build
+           -scheme VersyFlow -configuration Debug -sdk iphonesimulator
+           -derivedDataPath build build
        - uses: actions/upload-artifact@v4
          with:
            name: versyflow-debug-${{ github.sha }}.zip
@@ -129,15 +129,15 @@ Note: `build-android` is excluded when dispatch has `build_release=true`
 
 ## 5. Troubleshooting guide
 
-| Symptom | Cause | Fix |
-|---------|-------|-----|
-| `::error::KEYSTORE secret ... is missing` before the build | One of the 4 keystore secrets unset (fail-fast pre-check) | Create the secret, re-run (the job fails fast, before Gradle) |
+| Symptom                                                            | Cause                                                                                                               | Fix                                                                                                                                                                                                               |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `::error::KEYSTORE secret ... is missing` before the build         | One of the 4 keystore secrets unset (fail-fast pre-check)                                                           | Create the secret, re-run (the job fails fast, before Gradle)                                                                                                                                                     |
 | Release job fails: "APK is signed with the Android DEBUG keystore" | `RELEASE_*` properties never reached Gradle (keystore not decoded / password wrong / `RELEASE_STORE_FILE` path off) | Check `KEYSTORE_PASSWORD`/`KEY_ALIAS` match the keystore; the workflow decodes to `keystore/release.keystore` relative to the repo root, `RELEASE_STORE_FILE=../../keystore/release.keystore` from `android/app/` |
-| `cap sync android` fails / `www/` empty | `web-build-www` artifact missing | `build-web` must succeed first; the job downloads it into `./www` before syncing |
-| Android build: SDK / build-tools errors | Missing build tools on the runner | The job installs Build-Tools 35 + Platform 35 via `android-actions/setup-android@v3`; ensure `android/` tree is committed (it is part of the repo) |
-| Coverage artifact empty | `tests` check must run `npm run test:coverage` (it does) | If you changed it back to `npm test`, restore `test:coverage` — `vitest run` alone writes no `coverage/` dir |
-| `npm ci` fails: "lockfile out of date" | `package-lock.json` not committed / out of sync | `npm install` locally, commit the updated lockfile |
-| Concurrent runs pile up | Concurrency group | `concurrency: ci-${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true` — newer push cancels the older one |
+| `cap sync android` fails / `www/` empty                            | `web-build-www` artifact missing                                                                                    | `build-web` must succeed first; the job downloads it into `./www` before syncing                                                                                                                                  |
+| Android build: SDK / build-tools errors                            | Missing build tools on the runner                                                                                   | The job installs Build-Tools 35 + Platform 35 via `android-actions/setup-android@v3`; ensure `android/` tree is committed (it is part of the repo)                                                                |
+| Coverage artifact empty                                            | `tests` check must run `npm run test:coverage` (it does)                                                            | If you changed it back to `npm test`, restore `test:coverage` — `vitest run` alone writes no `coverage/` dir                                                                                                      |
+| `npm ci` fails: "lockfile out of date"                             | `package-lock.json` not committed / out of sync                                                                     | `npm install` locally, commit the updated lockfile                                                                                                                                                                |
+| Concurrent runs pile up                                            | Concurrency group                                                                                                   | `concurrency: ci-${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true` — newer push cancels the older one                                                                                     |
 
 ## 6. Verify the pipeline works
 

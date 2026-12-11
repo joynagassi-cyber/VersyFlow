@@ -51,8 +51,7 @@ import {
 import { eventBus, DomainEventTypes } from '@/services/events-service';
 import { MemorizationSessionSkeleton } from '@/components/ui/ScreenSkeletons';
 
-const resolveUserId = async (): Promise<string | null> =>
-  getSyncUserIdProvider().resolveUserId();
+const resolveUserId = async (): Promise<string | null> => getSyncUserIdProvider().resolveUserId();
 
 function pickFreshestRecord(
   repoCandidate: MemorizationRecord | null,
@@ -142,8 +141,7 @@ export default function MemorizationSession() {
   const verseEndParam = parseInt(params.get('verseEnd') ?? '0', 10);
   const refParam = params.get('reference') ?? '';
   const translationId =
-    params.get('translationId') ??
-    (useSettingsStore.getState().bibleTranslation || 'lsg');
+    params.get('translationId') ?? (useSettingsStore.getState().bibleTranslation || 'lsg');
   const learnerProfileId = params.get('learnerProfileId') || activeProfile?.id || 'default';
 
   const initParsed = refParam && !bookIdParam ? parseReference(refParam) : null;
@@ -301,16 +299,14 @@ export default function MemorizationSession() {
       if (!state.recordSaved) {
         await withRecordMutationLock(`${userId}:${canonicalId}`, async () => {
           const engineSnapshot =
-            typeof (engine as { captureVerseSnapshot?: unknown })
-              .captureVerseSnapshot === 'function'
+            typeof (engine as { captureVerseSnapshot?: unknown }).captureVerseSnapshot ===
+            'function'
               ? engine.captureVerseSnapshot()
               : null;
 
           try {
             const repoCandidate =
-              typeof repo.getById === 'function'
-                ? await repo.getById(userId, canonicalId)
-                : null;
+              typeof repo.getById === 'function' ? await repo.getById(userId, canonicalId) : null;
             const serviceCandidate =
               typeof service.getMemorizedRecord === 'function'
                 ? await service.getMemorizedRecord(
@@ -345,26 +341,20 @@ export default function MemorizationSession() {
               computed = state.computedRecord;
             } else {
               if (
-                typeof (engine as { syncCurrentVerseRecord?: unknown })
-                  .syncCurrentVerseRecord === 'function'
+                typeof (engine as { syncCurrentVerseRecord?: unknown }).syncCurrentVerseRecord ===
+                'function'
               ) {
                 engine.syncCurrentVerseRecord(effectivePrior);
               } else if (
                 effectivePrior &&
-                typeof (engine as { syncRecord?: unknown }).syncRecord ===
-                  'function'
+                typeof (engine as { syncRecord?: unknown }).syncRecord === 'function'
               ) {
                 engine.syncRecord(effectivePrior);
               }
 
-              computed = await engine.rateCurrentVerse(
-                state.rating,
-                state.answeredAt,
-              );
+              computed = await engine.rateCurrentVerse(state.rating, state.answeredAt);
               if (!computed) {
-                throw new Error(
-                  '[MemorizationSession] rating computation failed',
-                );
+                throw new Error('[MemorizationSession] rating computation failed');
               }
               state.hasComputed = true;
               state.computedBase = effectivePrior;
@@ -373,34 +363,22 @@ export default function MemorizationSession() {
 
             if (typeof repo.getById === 'function') {
               const postComputeLive = await repo.getById(userId, canonicalId);
-              const freshestPostCompute = pickFreshestRecord(
-                postComputeLive,
-                effectivePrior,
-              );
+              const freshestPostCompute = pickFreshestRecord(postComputeLive, effectivePrior);
               if (
                 freshestPostCompute &&
-                !areOptionalRecordsEquivalent(
-                  freshestPostCompute,
-                  state.computedBase,
-                )
+                !areOptionalRecordsEquivalent(freshestPostCompute, state.computedBase)
               ) {
                 liveExisting = freshestPostCompute;
                 effectivePrior = freshestPostCompute;
                 if (
-                  typeof (engine as { syncCurrentVerseRecord?: unknown })
-                    .syncCurrentVerseRecord === 'function'
-                ) {
-                  engine.syncCurrentVerseRecord(freshestPostCompute);
-                } else if (
-                  typeof (engine as { syncRecord?: unknown }).syncRecord ===
+                  typeof (engine as { syncCurrentVerseRecord?: unknown }).syncCurrentVerseRecord ===
                   'function'
                 ) {
+                  engine.syncCurrentVerseRecord(freshestPostCompute);
+                } else if (typeof (engine as { syncRecord?: unknown }).syncRecord === 'function') {
                   engine.syncRecord(freshestPostCompute);
                 }
-                const recomputed = await engine.rateCurrentVerse(
-                  state.rating,
-                  state.answeredAt,
-                );
+                const recomputed = await engine.rateCurrentVerse(state.rating, state.answeredAt);
                 if (recomputed) {
                   computed = recomputed;
                   state.hasComputed = true;
@@ -414,8 +392,7 @@ export default function MemorizationSession() {
               effectivePrior?.bibleVerseReference &&
               effectivePrior.bibleVerseReference.includes(':')
                 ? effectivePrior.bibleVerseReference
-                : computed.bibleVerseReference &&
-                    computed.bibleVerseReference.includes(':')
+                : computed.bibleVerseReference && computed.bibleVerseReference.includes(':')
                   ? computed.bibleVerseReference
                   : `${bibleBookName(computed.bookId, lang)} ${computed.chapterNumber}:${computed.verseNumber}`;
 
@@ -434,11 +411,8 @@ export default function MemorizationSession() {
                 ? effectivePrior.totalReviewMinutes
                 : computed.totalReviewMinutes;
             const persistedWordPerf =
-              effectivePrior !== null
-                ? effectivePrior.wordPerformance
-                : computed.wordPerformance;
-            const persistedCreatedAt =
-              effectivePrior?.createdAt ?? computed.createdAt;
+              effectivePrior !== null ? effectivePrior.wordPerformance : computed.wordPerformance;
+            const persistedCreatedAt = effectivePrior?.createdAt ?? computed.createdAt;
 
             await repo.upsert(userId, {
               bookId: computed.bookId,
@@ -476,14 +450,10 @@ export default function MemorizationSession() {
               ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
             };
             if (
-              typeof (engine as { commitVerseRecord?: unknown })
-                .commitVerseRecord === 'function'
+              typeof (engine as { commitVerseRecord?: unknown }).commitVerseRecord === 'function'
             ) {
               engine.commitVerseRecord(finalPersisted);
-            } else if (
-              typeof (engine as { syncRecord?: unknown }).syncRecord ===
-              'function'
-            ) {
+            } else if (typeof (engine as { syncRecord?: unknown }).syncRecord === 'function') {
               engine.syncRecord(finalPersisted);
             }
 
@@ -504,8 +474,8 @@ export default function MemorizationSession() {
           } catch (err) {
             if (
               engineSnapshot &&
-              typeof (engine as { restoreVerseSnapshot?: unknown })
-                .restoreVerseSnapshot === 'function'
+              typeof (engine as { restoreVerseSnapshot?: unknown }).restoreVerseSnapshot ===
+                'function'
             ) {
               engine.restoreVerseSnapshot(engineSnapshot);
             }
@@ -514,10 +484,7 @@ export default function MemorizationSession() {
         });
       }
 
-      if (
-        typeof (service as { saveReviewLog?: unknown }).saveReviewLog ===
-        'function'
-      ) {
+      if (typeof (service as { saveReviewLog?: unknown }).saveReviewLog === 'function') {
         if (!state.logSaved && state.logEntry) {
           // Never swallow review_log write failures: surface `saveError` and allow idempotent retry
           await service.saveReviewLog(state.logEntry, learnerProfileId);
@@ -562,9 +529,16 @@ export default function MemorizationSession() {
 
   if (loading) {
     return (
-      <FullScreenPage title={t('session.memorizing', 'Mémorisation')} backPath="/tabs/home" showBack={false} column="narrow">
+      <FullScreenPage
+        title={t('session.memorizing', 'Mémorisation')}
+        backPath="/tabs/home"
+        showBack={false}
+        column="narrow"
+      >
         <div className="flex w-full flex-col items-center justify-center py-10">
-          <MemorizationSessionSkeleton label={t('session.startingPassage', 'Démarrage du passage...')} />
+          <MemorizationSessionSkeleton
+            label={t('session.startingPassage', 'Démarrage du passage...')}
+          />
           <p className="mt-3 text-sm text-text-tertiary">
             {t('session.startingPassage', 'Démarrage du passage...')}
           </p>
@@ -575,10 +549,24 @@ export default function MemorizationSession() {
 
   if (error) {
     return (
-      <FullScreenPage title={t('session.memorizing', 'Mémorisation')} backPath="/tabs/home" column="narrow">
+      <FullScreenPage
+        title={t('session.memorizing', 'Mémorisation')}
+        backPath="/tabs/home"
+        column="narrow"
+      >
         <div className="flex flex-col items-center py-16 text-center">
-          <p role="alert" className="text-base text-text-secondary">{t('practice.passageUnavailableHint')}</p>
-          <Button className="mt-6 min-h-12" variant="secondary" onClick={() => bookId && chapter && verseStart ? setAttempt(value => value + 1) : navigate('/bible/explorer')}>
+          <p role="alert" className="text-base text-text-secondary">
+            {t('practice.passageUnavailableHint')}
+          </p>
+          <Button
+            className="mt-6 min-h-12"
+            variant="secondary"
+            onClick={() =>
+              bookId && chapter && verseStart
+                ? setAttempt((value) => value + 1)
+                : navigate('/bible/explorer')
+            }
+          >
             {t(bookId && chapter && verseStart ? 'common.retry' : 'editorial.choosePassage')}
           </Button>
         </div>
@@ -612,10 +600,7 @@ export default function MemorizationSession() {
 
   const rateVerse = async (rating: Rating) => {
     let pendingState = pendingRatingRef.current.get(currentIndex);
-    if (
-      !pendingState ||
-      (!pendingState.recordSaved && pendingState.rating !== rating)
-    ) {
+    if (!pendingState || (!pendingState.recordSaved && pendingState.rating !== rating)) {
       pendingState = {
         rating,
         answeredAt: Date.now(),
@@ -632,9 +617,7 @@ export default function MemorizationSession() {
 
     await persistPendingRating(pendingState);
     pendingRatingRef.current.delete(currentIndex);
-    setLastScheduledDays(
-      pendingState.persistedRecord?.fsrsState.nextInterval ?? 0,
-    );
+    setLastScheduledDays(pendingState.persistedRecord?.fsrsState.nextInterval ?? 0);
     setRated(true);
     refresh();
   };

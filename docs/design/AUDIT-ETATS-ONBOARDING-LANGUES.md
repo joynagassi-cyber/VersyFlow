@@ -8,15 +8,16 @@ Cette campagne complète l’audit des rendus initiaux, sans clore artificiellem
 
 Script : `scripts/design/audit-onboarding.cjs`. Résultats et captures : `validation/onboarding-states/`.
 
-| Configuration | Parcours | États et contrôles |
-|---|---|---|
-| FR, 390 px, clair | identité locale fictive → langue → Bible → profil → rythme → explication FSRS → rappel → prêt → accueil | réussis |
-| EN, 1440 px, sombre | même parcours | réussis |
-| AR, 320 px, sombre, RTL | même parcours | réussis |
+| Configuration           | Parcours                                                                                                | États et contrôles |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- | ------------------ |
+| FR, 390 px, clair       | identité locale fictive → langue → Bible → profil → rythme → explication FSRS → rappel → prêt → accueil | réussis            |
+| EN, 1440 px, sombre     | même parcours                                                                                           | réussis            |
+| AR, 320 px, sombre, RTL | même parcours                                                                                           | réussis            |
 
 Les comptes `example.test` et mots de passe fictifs appartiennent uniquement aux contextes navigateur jetables. L’implémentation d’authentification actuelle est locale (`MockAuthService`) : aucun serveur d’authentification ni envoi d’e-mail réel n’est certifié ici.
 
 Pour chaque parcours :
+
 - huit rendus d’étapes inspectés : un h1, pas de débordement documentaire, captures et chemin réellement résolu ;
 - recherche de langue sans résultat, puis restauration de la liste ;
 - traduction effectivement sélectionnée ;
@@ -33,12 +34,15 @@ Les captures sont des vues de navigateur sans clavier virtuel réel. Permissions
 ## 2. Comparaison : défauts corrigés dans les états de données
 
 ### Erreur technique sans reprise
+
 L’écran affichait directement `Error.message` dans une petite ligne italique, sans action de reprise. Il annonce désormais une erreur localisée dans le contexte de la version concernée (`role=alert`) avec un bouton de réessai d’au moins 48 px. Le détail technique n’est pas rendu comme texte utilisateur. Les traductions existantes de `common.error` et `common.retry` sont réutilisées.
 
 ### Réponse tardive appliquée à une nouvelle référence
+
 Un chargement lancé pour un verset pouvait terminer après la sélection d’une nouvelle référence et remplacer son texte. Une génération de requêtes invalide désormais les réponses de la référence/groupe précédents, ainsi que celles d’un écran démonté. La requête n’est pas forcément annulée au réseau : c’est son application à l’écran qui est rejetée.
 
 `tests/design/comparison-data-states.test.tsx` exerce réellement les promesses de service contrôlées :
+
 1. échec → alerte sans fuite du message technique → réessai → texte chargé ;
 2. attente → corpus chargé sans le verset demandé → état indisponible, pas erreur réseau ;
 3. nouvelle référence résolue avant l’ancienne → l’ancienne réponse ne remplace pas le texte actuel.
@@ -48,11 +52,13 @@ Ces trois preuves sont des tests de composant, pas des simulations réseau sur t
 ## 3. Localisation : défaut de chargement corrigé, dette rendue visible
 
 ### Clés imbriquées ignorées
+
 `buildResources()` ne chargeait que `namespace.clé = chaîne`. Les objets plus profonds, notamment `settings.backupScreen.*` et `settings.verseBar.*`, existaient dans les fichiers mais n’entraient jamais dans i18next. Des valeurs de repli dans le code masquaient ce défaut, parfois dans la mauvaise langue.
 
 `flattenNamespaces()` parcourt maintenant récursivement les seules familles explicitement déclarées. Les chaînes deviennent des clés pointées compatibles avec `keySeparator:false` ; tableaux, nombres et objets absents sont ignorés. Les ressources imbriquées de sauvegarde et de barre de verset sont testées depuis les vrais dictionnaires.
 
 ### Corrections ciblées
+
 - neuf clés littérales manquantes ajoutées en FR/EN/AR : réglages Bible, mode concentration, premier verset sélectionné, échec d’action et aide de navigation ;
 - clé française manquante de l’accueil ajoutée ;
 - cinq libellés de compte français utilisaient `{{plural}}`, variable que leurs appels ne fournissaient pas : variantes i18next `_one` / `_other` ajoutées ;
@@ -60,6 +66,7 @@ Ces trois preuves sont des tests de composant, pas des simulations réseau sur t
 - **45 libellés `setup` arabes**, plus l’explication du rappel Web, ajoutés après constat visuel d’un onboarding RTL mêlant de longues descriptions anglaises. Les captures finales sont régénérées. Il s’agit d’une correction linguistique initiale, pas d’une relecture éditoriale par un locuteur natif.
 
 ### Résultat structurel sur les 45 langues
+
 Rapport reproductible : `AUDIT-RESSOURCES-LANGUES.md` ; données détaillées : `validation/locale-resources/results.json` ; commande : `node scripts/design/audit-locale-resources.cjs`.
 
 - Référence anglaise : **1 932 clés** exposées par les namespaces actifs.

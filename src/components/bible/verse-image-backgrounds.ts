@@ -125,12 +125,7 @@ export function resolveBackgroundPreviewUrl(
   return bg.landscapeUrl ?? bg.portraitUrl ?? bg.thumbUrl ?? null;
 }
 
-const ACCEPTED_MIME_TYPES = new Set([
-  'image/jpeg',
-  'image/jpg',
-  'image/png',
-  'image/webp',
-]);
+const ACCEPTED_MIME_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 function readFileAsDataUrl(file: File): Promise<string> {

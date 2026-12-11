@@ -4,7 +4,7 @@
  * See docs/13-fsrs-domain.md section "Fallback SM-2 en JS"
  */
 
-import type { IFsrsEngine, FsrsState, FsrsReview} from '.';
+import type { IFsrsEngine, FsrsState, FsrsReview } from '.';
 import { Rating, DEFAULT_FSRS_STATE } from '.';
 
 export class Sm2FallbackEngine implements IFsrsEngine {
@@ -26,13 +26,15 @@ export class Sm2FallbackEngine implements IFsrsEngine {
           : Date.now();
     // Classic SM-2 algorithm (simpler but functional fallback)
     const currentDifficulty = Number.isFinite(state.difficulty) ? state.difficulty : 5;
-    const currentInterval = Number.isFinite(state.lastInterval) && state.lastInterval > 0 ? state.lastInterval : 1;
+    const currentInterval =
+      Number.isFinite(state.lastInterval) && state.lastInterval > 0 ? state.lastInterval : 1;
     const safeRating = Math.min(4, Math.max(1, Math.round(Number.isFinite(rating) ? rating : 3)));
 
     // Update difficulty: harder ratings increase difficulty
-    const newDifficulty = Math.max(0, Math.min(10,
-      currentDifficulty - 1.3 + (4 - safeRating) * 0.5
-    ));
+    const newDifficulty = Math.max(
+      0,
+      Math.min(10, currentDifficulty - 1.3 + (4 - safeRating) * 0.5),
+    );
 
     // Calculate new interval based on rating
     let newInterval: number;
@@ -54,10 +56,16 @@ export class Sm2FallbackEngine implements IFsrsEngine {
     }
 
     // Calculate new stability (approximate)
-    const stabilityMultiplier = safeRating === Rating.EASY ? 3.0 :
-      safeRating === Rating.GOOD ? 2.5 :
-      safeRating === Rating.HARD ? 1.0 : 0.1;
-    const baseStability = Number.isFinite(state.stability) && state.stability > 0 ? state.stability : 1;
+    const stabilityMultiplier =
+      safeRating === Rating.EASY
+        ? 3.0
+        : safeRating === Rating.GOOD
+          ? 2.5
+          : safeRating === Rating.HARD
+            ? 1.0
+            : 0.1;
+    const baseStability =
+      Number.isFinite(state.stability) && state.stability > 0 ? state.stability : 1;
     const newStability = Math.max(0.1, baseStability * stabilityMultiplier);
     const dueMs = nowMs + newInterval * 86400000;
 
@@ -97,8 +105,6 @@ export class Sm2FallbackEngine implements IFsrsEngine {
   getDueItems(states: FsrsState[], now: Date): string[] {
     // In real implementation, each state would have an ID
     // For now, return IDs of states where nextReviewAt <= now
-    return states
-      .filter(s => s.elapsedDays >= s.nextInterval)
-      .map(() => 'placeholder'); // Real IDs come from MemorizationRecord
+    return states.filter((s) => s.elapsedDays >= s.nextInterval).map(() => 'placeholder'); // Real IDs come from MemorizationRecord
   }
 }

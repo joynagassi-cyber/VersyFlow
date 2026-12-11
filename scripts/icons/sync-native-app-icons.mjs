@@ -37,7 +37,9 @@ function parseAppIconsCatalog() {
     });
   }
   if (entries.length !== 33) {
-    throw new Error(`Expected 33 APP_ICONS entries in src/theme/app-icons.ts, parsed ${entries.length}`);
+    throw new Error(
+      `Expected 33 APP_ICONS entries in src/theme/app-icons.ts, parsed ${entries.length}`,
+    );
   }
   return entries;
 }
@@ -92,7 +94,9 @@ function decodePngRgba(buffer) {
   const colorType = buffer[25];
   const interlace = buffer[28];
   if (bitDepth !== 8 || ![2, 6].includes(colorType) || interlace !== 0) {
-    throw new Error(`Unsupported PNG format bitDepth=${bitDepth} colorType=${colorType} interlace=${interlace}`);
+    throw new Error(
+      `Unsupported PNG format bitDepth=${bitDepth} colorType=${colorType} interlace=${interlace}`,
+    );
   }
   const channels = colorType === 6 ? 4 : 3;
   const idat = [];
@@ -330,7 +334,10 @@ const expectedPlist = buildIosInfoPlist(entries);
 
 if (CHECK_ONLY) {
   const issues = [];
-  if (!existsSync(androidManifestPath) || readFileSync(androidManifestPath, 'utf8') !== expectedManifest) {
+  if (
+    !existsSync(androidManifestPath) ||
+    readFileSync(androidManifestPath, 'utf8') !== expectedManifest
+  ) {
     issues.push('android/app/src/main/AndroidManifest.xml is out of sync with APP_ICONS');
   }
   if (!existsSync(iosInfoPlistPath) || readFileSync(iosInfoPlistPath, 'utf8') !== expectedPlist) {
@@ -349,7 +356,9 @@ if (CHECK_ONLY) {
     console.error(issues.join('\n'));
     process.exit(1);
   }
-  console.log(`icons:check OK — 33 Android <activity-alias> + drawables and 33 iOS bundle icons verified.`);
+  console.log(
+    `icons:check OK — 33 Android <activity-alias> + drawables and 33 iOS bundle icons verified.`,
+  );
   process.exit(0);
 }
 
@@ -365,12 +374,23 @@ for (const entry of entries) {
 
   // Android 256×256 launcher icon
   const androidRgba = resizeAreaAverage(decoded, 256);
-  writeFileSync(join(androidDrawableDir, `${entry.drawableName}.png`), encodePngRgba(256, androidRgba));
+  writeFileSync(
+    join(androidDrawableDir, `${entry.drawableName}.png`),
+    encodePngRgba(256, androidRgba),
+  );
 
   // iOS @2x (120×120) and @3x (180×180) home-screen icons
   const iosBase = entry.iosIconName ?? 'AppIconPrimary';
-  writeFileSync(join(iosAltDir, `${iosBase}@2x.png`), encodePngRgba(120, resizeAreaAverage(decoded, 120)));
-  writeFileSync(join(iosAltDir, `${iosBase}@3x.png`), encodePngRgba(180, resizeAreaAverage(decoded, 180)));
+  writeFileSync(
+    join(iosAltDir, `${iosBase}@2x.png`),
+    encodePngRgba(120, resizeAreaAverage(decoded, 120)),
+  );
+  writeFileSync(
+    join(iosAltDir, `${iosBase}@3x.png`),
+    encodePngRgba(180, resizeAreaAverage(decoded, 180)),
+  );
 }
 
-console.log(`Synchronized 33 Android launcher icons & <activity-alias> entries + 33 iOS CFBundleIcons bundles.`);
+console.log(
+  `Synchronized 33 Android launcher icons & <activity-alias> entries + 33 iOS CFBundleIcons bundles.`,
+);

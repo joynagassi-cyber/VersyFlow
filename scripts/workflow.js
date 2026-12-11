@@ -37,7 +37,7 @@ try {
       console.log('  task <id> [agent] — Exécuter une tâche (ex: task S1-01 Anvil)');
       console.log('  monitor           — Lancer le monitor de santé continu');
       console.log('  release <ver>     — Préparer la release (ex: release 0.1.0)');
-      console.log('  status            — Afficher l\'état actuel du backlog');
+      console.log("  status            — Afficher l'état actuel du backlog");
       break;
 
     case 'status':
@@ -52,6 +52,6 @@ try {
       process.exit(1);
   }
 } catch (error) {
-  console.error('\n❌ Erreur d\'exécution du workflow:', error.message);
+  console.error("\n❌ Erreur d'exécution du workflow:", error.message);
   process.exit(1);
 }

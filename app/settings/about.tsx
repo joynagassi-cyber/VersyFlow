@@ -3,10 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { AppIcon } from '@/components/brand/AppIcon';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  ExternalLinkIcon,
-  ChevronRightIcon,
-} from '@/components/ui/solar-icons';
+import { ExternalLinkIcon, ChevronRightIcon } from '@/components/ui/solar-icons';
 import { version } from '../../package.json';
 
 /** Factual product information; no placeholder support URLs or false test alerts. */
@@ -14,10 +11,7 @@ export default function AboutScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   return (
-    <FullScreenPage
-      title={t('settings.about', 'À propos')}
-      backPath="/tabs/settings"
-    >
+    <FullScreenPage title={t('settings.about', 'À propos')} backPath="/tabs/settings">
       <div className="screen-column-narrow space-y-8 py-4">
         <header className="flex items-center gap-5 border-b border-border pb-8">
           <AppIcon size={64} rounded alt="VersyFlow" />
@@ -29,9 +23,7 @@ export default function AboutScreen() {
           </div>
         </header>
         <section>
-          <h2 className="mb-3 font-serif text-xl">
-            {t('settingsPolish.mission')}
-          </h2>
+          <h2 className="mb-3 font-serif text-xl">{t('settingsPolish.mission')}</h2>
           <p className="max-w-prose text-base leading-relaxed text-text-secondary">
             {t(
               'settings.aboutDescription',
@@ -40,9 +32,7 @@ export default function AboutScreen() {
           </p>
         </section>
         <section className="border-t border-border pt-6">
-          <h2 className="mb-3 font-serif text-xl">
-            {t('settingsPolish.onThisDevice')}
-          </h2>
+          <h2 className="mb-3 font-serif text-xl">{t('settingsPolish.onThisDevice')}</h2>
           <p className="max-w-prose text-base leading-relaxed text-text-secondary">
             {t('settingsPolish.localData')}
           </p>
@@ -67,11 +57,7 @@ export default function AboutScreen() {
             onClick={() => navigate('/settings/privacy')}
           >
             <span>{t('settings.privacy', 'Confidentialité & données')}</span>
-            <DuoIcon
-              icon={ChevronRightIcon}
-              size={20}
-              className="directional"
-            />
+            <DuoIcon icon={ChevronRightIcon} size={20} className="directional" />
           </button>
           <button
             type="button"
@@ -79,18 +65,11 @@ export default function AboutScreen() {
             onClick={() => navigate('/settings/reminders')}
           >
             <span>{t('settings.reminders', 'Rappels & notifications')}</span>
-            <DuoIcon
-              icon={ChevronRightIcon}
-              size={20}
-              className="directional"
-            />
+            <DuoIcon icon={ChevronRightIcon} size={20} className="directional" />
           </button>
         </nav>
         <p className="text-sm leading-relaxed text-text-secondary">
-          {t(
-            'settings.creditMission',
-            'Développé avec amour pour la gloire de Dieu',
-          )}
+          {t('settings.creditMission', 'Développé avec amour pour la gloire de Dieu')}
         </p>
       </div>
     </FullScreenPage>

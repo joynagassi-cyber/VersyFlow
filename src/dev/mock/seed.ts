@@ -111,7 +111,7 @@ export const SEED_VERSES: SeedVerseDefinition[] = [
     reference: 'Romains 8:28',
     text:
       'Nous savons, du reste, que toutes choses concourent au bien de ceux qui ' +
-      "aiment Dieu, de ceux qui sont appelés selon son dessein.",
+      'aiment Dieu, de ceux qui sont appelés selon son dessein.',
     translationId: 'lsg',
     status: 'new',
     dueInDays: 0,
@@ -128,7 +128,7 @@ export const SEED_VERSES: SeedVerseDefinition[] = [
     reference: 'Ésaïe 40:31',
     text:
       "Mais ceux qui se confient en l'Éternel renouvellent leur force. Ils " +
-      "prennent le vol comme les aigles ; ils courent, et ne se lassent point.",
+      'prennent le vol comme les aigles ; ils courent, et ne se lassent point.',
     translationId: 'lsg',
     status: 'in-progress',
     dueInDays: -3,
@@ -163,8 +163,7 @@ export const SEED_VERSES: SeedVerseDefinition[] = [
     chapterNumber: 11,
     verseNumber: 28,
     reference: 'Matthieu 11:28',
-    text:
-      'Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.',
+    text: 'Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.',
     translationId: 'lsg',
     status: 'mastered',
     dueInDays: 30,
@@ -234,8 +233,7 @@ export function buildSeedRecords(userId: string, profileId: string): Memorizatio
       favorite: verse.favorite ?? false,
       tags: verse.tags ?? [],
       createdAt: base - (verse.lastReviewedDaysAgo + 7) * DAY,
-      lastReviewedAt:
-        verse.reviewCount > 0 ? base - verse.lastReviewedDaysAgo * DAY : null,
+      lastReviewedAt: verse.reviewCount > 0 ? base - verse.lastReviewedDaysAgo * DAY : null,
       nextReviewAt: base + verse.dueInDays * DAY,
       reviewCount: verse.reviewCount,
       totalReviewMinutes: verse.totalReviewMinutes ?? 0,
@@ -425,8 +423,7 @@ export function seedMockDatabase(options: SeedOptions = {}): SeedResult {
   const identity = getMockIdentity();
   const userId = options.userId ?? identity.id;
   const existing = mockDb.counts();
-  const hasData =
-    existing.memorization_records > 0 || existing.learner_profiles > 0;
+  const hasData = existing.memorization_records > 0 || existing.learner_profiles > 0;
 
   const profiles = buildSeedProfiles(userId);
   const profileId = profiles[0].id;
@@ -545,7 +542,7 @@ export function reassignMockOwner(fromUserId: string, toUserId: string): number 
     const next = rows.map((row) => {
       if (row[field] !== fromUserId) return row;
       touched = true;
-      return { ...row, [field]: toUserId } as T;
+      return { ...row, [field]: toUserId };
     });
     if (touched) {
       mockDb.replace(collection, next);

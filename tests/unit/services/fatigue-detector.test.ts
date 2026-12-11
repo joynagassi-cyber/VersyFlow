@@ -18,10 +18,14 @@ describe('FatigueDetector', () => {
       const todayReviews = 0;
       const recentErrorRate = 0.1;
       const sessionDuration = 5; // minutes
-      
+
       // Act
-      const fatigueLevel = detector.calculateFatigueLevel(todayReviews, recentErrorRate, sessionDuration);
-      
+      const fatigueLevel = detector.calculateFatigueLevel(
+        todayReviews,
+        recentErrorRate,
+        sessionDuration,
+      );
+
       // Assert
       expect(fatigueLevel).toBeLessThan(0.3);
     });
@@ -31,10 +35,14 @@ describe('FatigueDetector', () => {
       const todayReviews = 50;
       const recentErrorRate = 0.6;
       const sessionDuration = 120; // 2 hours
-      
+
       // Act
-      const fatigueLevel = detector.calculateFatigueLevel(todayReviews, recentErrorRate, sessionDuration);
-      
+      const fatigueLevel = detector.calculateFatigueLevel(
+        todayReviews,
+        recentErrorRate,
+        sessionDuration,
+      );
+
       // Assert
       expect(fatigueLevel).toBeGreaterThan(0.7);
     });
@@ -44,10 +52,14 @@ describe('FatigueDetector', () => {
       const todayReviews = 20;
       const recentErrorRate = 0.3;
       const sessionDuration = 30; // 30 minutes
-      
+
       // Act
-      const fatigueLevel = detector.calculateFatigueLevel(todayReviews, recentErrorRate, sessionDuration);
-      
+      const fatigueLevel = detector.calculateFatigueLevel(
+        todayReviews,
+        recentErrorRate,
+        sessionDuration,
+      );
+
       // Assert
       expect(fatigueLevel).toBeGreaterThan(0.3);
       expect(fatigueLevel).toBeLessThan(0.7);

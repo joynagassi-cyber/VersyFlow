@@ -1,26 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  RotateCcwIcon as RotateCcw,
-  ScaleIcon as Scale,
-} from '@/components/ui/solar-icons';
+import { RotateCcwIcon as RotateCcw, ScaleIcon as Scale } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { RatingBar } from '@/components/ui/RatingBar';
 import { useLocalSearchParams } from '@/hooks/useIonicNavigation';
 import { useMemoryCapability } from '@/capabilities/memory/store';
-import {
-  compareWrittenRecall,
-  getComparisonEngine,
-} from '@/services/recall-comparison-service';
+import { compareWrittenRecall, getComparisonEngine } from '@/services/recall-comparison-service';
 import type { WrittenRecallResult } from '@/services/recall-comparison-service';
 import type { WordOccurrenceDiagnostic } from '@/domains/memorization/comparison-engine';
-import {
-  Rating as FsrsRating,
-  buildRatingPreviews,
-  evaluateLearningAttempt,
-} from '@/domains/fsrs';
+import { Rating as FsrsRating, buildRatingPreviews, evaluateLearningAttempt } from '@/domains/fsrs';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import type { LocalMemorizationService } from '@/services/local-memorization-service';
 import { notifyPracticeCompleted } from '@/services/notification-service';
@@ -65,9 +55,7 @@ export default function RecallWritingScreen() {
   const chapter = Number(params.chapter ?? 0);
   const verseNum = Number(params.verseNumber ?? 0);
   const translationId =
-    (params.translationId as string) ||
-    useSettingsStore.getState().bibleTranslation ||
-    'lsg';
+    (params.translationId as string) || useSettingsStore.getState().bibleTranslation || 'lsg';
 
   useEffect(() => {
     const verse = (params.verse as string) ?? expectedVerse;
@@ -243,9 +231,7 @@ export default function RecallWritingScreen() {
               <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">
                 {t('recallWriting.matchScore', 'Similarite')}
               </span>
-              <span className="stat-value text-3xl">
-                {Math.round(result.matchScore * 100)}%
-              </span>
+              <span className="stat-value text-3xl">{Math.round(result.matchScore * 100)}%</span>
             </div>
 
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">

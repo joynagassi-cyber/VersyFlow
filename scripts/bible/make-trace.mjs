@@ -21,22 +21,22 @@ src = src.replace(
       _probe = after;
     }
     console.error('CLEANED:', JSON.stringify(_probe));
-  }`
+  }`,
 );
 
 src = src.replace('process.exit(1)', 'console.error("exit"); process.exit(0)');
 // prevent writing output
 src = src.replace(
-  'writeFileSync(outPath, JSON.stringify(output, null, 1), \'utf8\');',
-  '/* skip write */'
+  "writeFileSync(outPath, JSON.stringify(output, null, 1), 'utf8');",
+  '/* skip write */',
 );
 src = src.replace(
   "if (!translationId || !sourceDir || !outPath) {\n  console.error('usage: usfm2json.mjs --translation <id> --source <dir> --out <file>');\n  process.exit(0)\n}",
-  ''
+  '',
 );
 src = src.replace(
-  'const outPath = opt(\'out\');',
-  "const outPath = 'data/bible/normalized/lsg.json';"
+  "const outPath = opt('out');",
+  "const outPath = 'data/bible/normalized/lsg.json';",
 );
 
 const { writeFileSync } = await import('node:fs');

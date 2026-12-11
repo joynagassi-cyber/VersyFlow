@@ -38,6 +38,8 @@ describe('onglet Glass (glassmorphisme)', () => {
   });
   it('utilise une surface opaque lorsque la transparence est réduite', () => {
     const css = readFileSync('src/styles/globals.css', 'utf8');
-    expect(css).toMatch(/data-transparency='reduced'\] :is\(\.g1,\.g2,\.g3\)[\s\S]*?background: var\(--gc\)/);
+    expect(css).toMatch(
+      /data-transparency='reduced'\] :is\(\.g1,\.g2,\.g3\)[\s\S]*?background: var\(--gc\)/,
+    );
   });
 });

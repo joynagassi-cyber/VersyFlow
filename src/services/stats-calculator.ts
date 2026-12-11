@@ -35,7 +35,11 @@ export class StatsCalculator {
   /**
    * Calculate the weekly trend of verses memorized
    */
-  async getWeeklyTrend(): Promise<{ thisWeek: number; lastWeek: number; changePercentage: number }> {
+  async getWeeklyTrend(): Promise<{
+    thisWeek: number;
+    lastWeek: number;
+    changePercentage: number;
+  }> {
     try {
       const records = await this.memorizationService.getAllMemorized(this.profileId);
       const today = Math.floor(Date.now() / 86400000);
@@ -44,19 +48,18 @@ export class StatsCalculator {
       const lastWeekStart = today - 14;
       const lastWeekEnd = today - 8;
 
-      const thisWeekCount = records.filter(r => {
+      const thisWeekCount = records.filter((r) => {
         const day = Math.floor(r.createdAt / 86400000);
         return day >= thisWeekStart && day <= thisWeekEnd;
       }).length;
 
-      const lastWeekCount = records.filter(r => {
+      const lastWeekCount = records.filter((r) => {
         const day = Math.floor(r.createdAt / 86400000);
         return day >= lastWeekStart && day <= lastWeekEnd;
       }).length;
 
-      const changePercentage = lastWeekCount > 0
-        ? ((thisWeekCount - lastWeekCount) / lastWeekCount) * 100
-        : 0;
+      const changePercentage =
+        lastWeekCount > 0 ? ((thisWeekCount - lastWeekCount) / lastWeekCount) * 100 : 0;
 
       return {
         thisWeek: thisWeekCount,
@@ -111,8 +114,8 @@ export class StatsCalculator {
       const logs = await this.memorizationService.getReviewLogsForRecord(recordId, this.profileId);
       if (logs.length < 5) return false;
 
-      const recentStabilities = logs.slice(-5).map(log => log.stabilityAfter);
-      const olderStabilities = logs.slice(-10, -5).map(log => log.stabilityAfter);
+      const recentStabilities = logs.slice(-5).map((log) => log.stabilityAfter);
+      const olderStabilities = logs.slice(-10, -5).map((log) => log.stabilityAfter);
 
       if (olderStabilities.length === 0) return false;
 
@@ -165,11 +168,13 @@ export class StatsCalculator {
   async getStats(streakCount: number): Promise<ProgressStats> {
     const records = await this.memorizationService.getAllMemorized(this.profileId);
     const totalVerses = records.length;
-    const masteredVerses = records.filter(r => r.status === 'mastered').length;
+    const masteredVerses = records.filter((r) => r.status === 'mastered').length;
     const inProgressVerses = totalVerses - masteredVerses;
 
     const now = Date.now();
-    const dueForReview = records.filter(r => r.nextReviewAt !== null && r.nextReviewAt <= now).length;
+    const dueForReview = records.filter(
+      (r) => r.nextReviewAt !== null && r.nextReviewAt <= now,
+    ).length;
 
     const weeklyTrend = await this.getWeeklyTrend();
 
@@ -179,7 +184,8 @@ export class StatsCalculator {
       totalMinutes += record.totalReviewMinutes || 0;
       totalReviews += record.reviewCount || 0;
     }
-    const avgSessionDuration = totalReviews > 0 ? Math.round((totalMinutes / totalReviews) * 10) / 10 : 0;
+    const avgSessionDuration =
+      totalReviews > 0 ? Math.round((totalMinutes / totalReviews) * 10) / 10 : 0;
 
     return {
       totalVerses,

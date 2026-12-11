@@ -42,9 +42,7 @@ describe('nouvel accueil — maquette sans données fictives', () => {
   it('ouvre le bon atelier et donne accès à l’ancien accueil déplacé', () => {
     render(<HomeScreen />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    fireEvent.click(
-      screen.getByRole('button', { name: 'homeDesign.practicePassage' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'homeDesign.practicePassage' }));
     expect(navigate).toHaveBeenCalledWith(
       '/memorization/workspace?bookId=gen&chapter=3&verse=17&translationId=lsg',
     );
@@ -60,9 +58,7 @@ describe('nouvel accueil — maquette sans données fictives', () => {
       retry,
     });
     render(<HomeScreen />);
-    fireEvent.click(
-      screen.getByRole('button', { name: 'editorial.choosePassage' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'editorial.choosePassage' }));
     expect(navigate).toHaveBeenCalledWith('/bible/explorer');
     expect(screen.getByText('homeDesign.upToDate')).toBeTruthy();
   });
@@ -101,9 +97,7 @@ describe('nouvel accueil — maquette sans données fictives', () => {
     });
     render(<HomeScreen />);
     expect(screen.getByText('Due verse')).toBeTruthy();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'homeDesign.practicePassage' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'homeDesign.practicePassage' }));
     expect(navigate).toHaveBeenCalledWith(expect.stringContaining('verse=15&'));
   });
   it('calendrier : semaine du lundi au dimanche, décompte par membre sans fausse révision', () => {
@@ -122,9 +116,7 @@ describe('nouvel accueil — maquette sans données fictives', () => {
     );
     const days = screen.getAllByRole('listitem');
     expect(days).toHaveLength(7);
-    const today = days.find(
-      (day) => day.getAttribute('aria-current') === 'date',
-    )!;
+    const today = days.find((day) => day.getAttribute('aria-current') === 'date')!;
     expect(today.getAttribute('aria-label')).toContain('"count":2');
     expect(days[0].textContent).toContain('23');
     expect(days[6].textContent).toContain('29');

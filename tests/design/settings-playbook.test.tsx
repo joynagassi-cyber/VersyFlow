@@ -1,11 +1,4 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 const { changeLanguage, navigate } = vi.hoisted(() => ({
@@ -18,8 +11,7 @@ vi.mock('react-router-dom', async () => ({
 }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, fallback?: unknown) =>
-      typeof fallback === 'string' ? fallback : key,
+    t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key),
     i18n: { language: 'fr', resolvedLanguage: 'fr', changeLanguage },
   }),
 }));
@@ -49,8 +41,7 @@ beforeEach(() => {
     removeEventListener: vi.fn(),
   }));
 });
-const show = (element: React.ReactNode) =>
-  render(<MemoryRouter>{element}</MemoryRouter>);
+const show = (element: React.ReactNode) => render(<MemoryRouter>{element}</MemoryRouter>);
 describe('réglages — application du playbook', () => {
   it('un seul raccourci ouvre toute l’apparence, y compris sans image active', () => {
     show(<BackgroundPanel />);
@@ -62,9 +53,10 @@ describe('réglages — application du playbook', () => {
     show(<Appearance />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     fireEvent.click(
-      within(
-        screen.getByRole('heading', { name: 'Mode' }).closest('section')!,
-      ).getByRole('button', { name: 'Sombre' }),
+      within(screen.getByRole('heading', { name: 'Mode' }).closest('section')!).getByRole(
+        'button',
+        { name: 'Sombre' },
+      ),
     );
     expect(useAppearanceStore.getState().themeMode).toBe('dark');
     expect(screen.getByText('settingsPolish.previewVerse')).toBeTruthy();
@@ -72,9 +64,7 @@ describe('réglages — application du playbook', () => {
   it('applique les changements directement, sans un second bouton Appliquer trompeur', () => {
     show(<Appearance />);
     expect(screen.queryByRole('button', { name: 'Appliquer' })).toBeNull();
-    expect(screen.getByRole('status').textContent).toContain(
-      'settingsPolish.liveAppearance',
-    );
+    expect(screen.getByRole('status').textContent).toContain('settingsPolish.liveAppearance');
     fireEvent.click(screen.getByRole('button', { name: 'Émeraude' }));
     expect(useAppearanceStore.getState().presetId).toBe('emerald');
     expect(useAppearanceStore.getState().backgroundType).toBe('none');
@@ -88,13 +78,8 @@ describe('réglages — application du playbook', () => {
     fireEvent.click(screen.getByRole('button', { name: /Quartz/ }));
     expect(useAppearanceStore.getState().presetId).toBe('quartz-deco');
     fireEvent.change(query, { target: { value: '' } });
-    expect(screen.getByRole('button', { name: /Quartz/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    fireEvent.click(
-      screen.getByRole('button', { name: 'practicePolish.allThemes' }),
-    );
+    expect(screen.getByRole('button', { name: /Quartz/ })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'practicePolish.allThemes' }));
     expect(screen.getByRole('button', { name: /Rêverie/ })).toBeTruthy();
   });
   it('les fonds sobres choisissent vraiment le mode et retirent les images', () => {
@@ -140,23 +125,19 @@ describe('réglages — application du playbook', () => {
       target: { value: 'en' },
     });
     fireEvent.click(screen.getByRole('radio'));
-    await waitFor(() =>
-      expect(useSettingsStore.getState().uiLanguage).toBe('en'),
-    );
+    await waitFor(() => expect(useSettingsStore.getState().uiLanguage).toBe('en'));
     expect(changeLanguage).toHaveBeenCalledWith('en');
   });
   it('la navigation mobile utilise des poignées nommées et un catalogue complet', () => {
     show(<Navigation />);
     expect(screen.queryByRole('switch')).toBeNull();
     expect(screen.getByRole('searchbox')).toBeTruthy();
-    expect(screen.getAllByRole('button',{name:'settingsPolish.movePage'})[0]).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'settingsPolish.movePage' })[0]).toBeTruthy();
   });
   it('la confidentialité ne propose pas des consentements sans effet', () => {
     show(<Privacy />);
     expect(screen.queryByRole('switch')).toBeNull();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'settingsPolish.backup' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'settingsPolish.backup' }));
     expect(navigate).toHaveBeenCalledWith('/settings/backup');
   });
   it('À propos n’annonce pas une fausse notification et renvoie vers le vrai dépôt', () => {

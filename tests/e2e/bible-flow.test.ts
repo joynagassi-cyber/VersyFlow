@@ -16,14 +16,14 @@ describe('VersyFlow E2E - Bible & Content Flow', () => {
   describe('Bible books', () => {
     it('should have Old Testament books', () => {
       const oldTestamentBooks = ['gen', 'exo', 'psa', 'isa', 'job'];
-      oldTestamentBooks.forEach(book => {
+      oldTestamentBooks.forEach((book) => {
         expect(book.length).toBe(3);
       });
     });
 
     it('should have New Testament books', () => {
       const newTestamentBooks = ['mat', 'mrk', 'jhn', 'act', 'rom', 'rev'];
-      newTestamentBooks.forEach(book => {
+      newTestamentBooks.forEach((book) => {
         expect(book.length).toBe(3);
       });
     });
@@ -61,7 +61,7 @@ describe('VersyFlow E2E - Bible & Content Flow', () => {
           return {
             book: match[1],
             chapter: parseInt(match[2]),
-            verse: parseInt(match[3])
+            verse: parseInt(match[3]),
           };
         }
         return null;

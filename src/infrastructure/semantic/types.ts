@@ -23,7 +23,11 @@ export type ConceptRole = (typeof CONCEPT_ROLE)[number];
 export const CONCEPT_RELATION_TYPES = ['RELATED', 'CONTRASTS', 'SUPPORTS', 'CHILD_OF'] as const;
 export type ConceptRelationType = (typeof CONCEPT_RELATION_TYPES)[number];
 
-export const VERSE_RELATION_TYPES = ['CROSS_REFERENCE', 'SHARED_CONCEPT', 'SAME_COMMUNITY'] as const;
+export const VERSE_RELATION_TYPES = [
+  'CROSS_REFERENCE',
+  'SHARED_CONCEPT',
+  'SAME_COMMUNITY',
+] as const;
 export type VerseRelationType = (typeof VERSE_RELATION_TYPES)[number];
 
 export const CONCEPT_STATUS = ['unresolved', 'accepted', 'rejected'] as const;

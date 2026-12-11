@@ -207,9 +207,7 @@ export default function ReviewHistoryScreen() {
 
   const filteredItems = useMemo(
     () =>
-      selectedVerseId === 'all'
-        ? items
-        : items.filter((item) => item.recordId === selectedVerseId),
+      selectedVerseId === 'all' ? items : items.filter((item) => item.recordId === selectedVerseId),
     [items, selectedVerseId],
   );
 
@@ -350,11 +348,7 @@ export default function ReviewHistoryScreen() {
               <div>
                 <p className="stat-value text-2xl">{items.length}</p>
                 <p className="mt-0.5 text-xs text-text-muted">
-                  {formatProgressLabel(
-                    t('history.sessionsCount', 'Séances'),
-                    items.length,
-                    locale,
-                  )}
+                  {formatProgressLabel(t('history.sessionsCount', 'Séances'), items.length, locale)}
                 </p>
               </div>
               <div>
@@ -432,10 +426,7 @@ export default function ReviewHistoryScreen() {
                   const Icon = cfg.Icon;
                   const delta = entry.stabilityAfter - entry.stabilityBefore;
                   return (
-                    <li
-                      key={entry.id}
-                      className="relative rounded-2xl bg-surface p-4 shadow-sm"
-                    >
+                    <li key={entry.id} className="relative rounded-2xl bg-surface p-4 shadow-sm">
                       <span
                         aria-hidden="true"
                         className="absolute -start-[21px] top-5 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background"
@@ -483,7 +474,7 @@ export default function ReviewHistoryScreen() {
                             <DuoIcon icon={TrendingUp} size={16} className="text-primary" />
                             {t('history.stability', 'Stabilité FSRS')} :{' '}
                             <strong>{entry.stabilityBefore.toFixed(1)}j</strong>
-                            <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+                            <DuoIcon icon={ArrowRight} size={16} className="directional" />
                             <strong>{entry.stabilityAfter.toFixed(1)}j</strong>
                             {delta !== 0 && (
                               <span className={delta > 0 ? 'text-success' : 'text-error'}>
@@ -509,11 +500,7 @@ export default function ReviewHistoryScreen() {
         <StatsDashboard profileId={profileId} />
 
         <div className="flex flex-col gap-2 pt-2 sm:flex-row">
-          <Button
-            variant="outline"
-            className="flex-1"
-            onClick={() => navigate('/review/calendar')}
-          >
+          <Button variant="outline" className="flex-1" onClick={() => navigate('/review/calendar')}>
             <DuoIcon icon={CalendarClock} size={16} />
             {t('review.todayReviews', 'Calendrier de révision')}
           </Button>

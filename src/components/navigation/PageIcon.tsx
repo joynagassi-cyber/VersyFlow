@@ -52,9 +52,7 @@ export function PageIcon({
 }) {
   return (
     <DuoIcon
-      icon={
-        ROUTE_ICONS[path] ?? ICONS[group as keyof typeof ICONS] ?? Layers01Icon
-      }
+      icon={ROUTE_ICONS[path] ?? ICONS[group as keyof typeof ICONS] ?? Layers01Icon}
       size={size}
     />
   );

@@ -20,16 +20,12 @@ describe('copie du récit d’accueil', () => {
     for (const language of ['ar', 'hi', 'sw', 'yo', 'zh-Hant']) {
       const wc = welcomeCopy(language);
       expect(wc('welcomeStory.whyTitle'), language).toBe(en.welcomeStory.whyTitle);
-      expect(wc('welcomeStory.whyTitle'), language).not.toBe(
-        fr.welcomeStory.whyTitle,
-      );
+      expect(wc('welcomeStory.whyTitle'), language).not.toBe(fr.welcomeStory.whyTitle);
     }
   });
 
   it('résout les clés imbriquées et rend une chaîne vide si la clé manque', () => {
-    expect(welcomeCopy('fr')('welcomeStory.demo.verse5')).toBe(
-      fr.welcomeStory.demo.verse5,
-    );
+    expect(welcomeCopy('fr')('welcomeStory.demo.verse5')).toBe(fr.welcomeStory.demo.verse5);
     expect(welcomeCopy('fr')('welcomeStory.introuvable')).toBe('');
   });
 
@@ -39,12 +35,7 @@ describe('copie du récit d’accueil', () => {
       ['en', en],
     ] as const) {
       const wc = welcomeCopy(language);
-      for (const stage of [
-        'demoTitle',
-        'revealTitle',
-        'maskTitle',
-        'writeTitle',
-      ]) {
+      for (const stage of ['demoTitle', 'revealTitle', 'maskTitle', 'writeTitle']) {
         expect(wc(`welcomeStory.${stage}`), `${language} ${stage}`).toBe(
           (catalog.welcomeStory as unknown as Record<string, string>)[stage],
         );

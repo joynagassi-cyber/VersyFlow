@@ -39,9 +39,7 @@ export default function SignupScreen() {
       }
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : t('auth.signupError', 'Inscription impossible'),
+        err instanceof Error ? err.message : t('auth.signupError', 'Inscription impossible'),
       );
     } finally {
       setBusy(false);
@@ -57,9 +55,7 @@ export default function SignupScreen() {
         submitLabel={t('onboardingJourney.createAccount')}
         busy={busy}
         error={error}
-        statusMessage={
-          confirmation ? t('onboardingJourney.confirmEmail') : null
-        }
+        statusMessage={confirmation ? t('onboardingJourney.confirmEmail') : null}
         onSubmitCredentials={handleSubmit}
       />
     </FullScreenPage>

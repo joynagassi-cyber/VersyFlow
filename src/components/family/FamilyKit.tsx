@@ -128,7 +128,11 @@ export function ProgressBar({
     >
       <div
         className="h-full rounded-full bg-primary transition-[width]"
-        style={{ width: `${pct}%`, transitionDuration: 'var(--motion-slow)', transitionTimingFunction: 'var(--ease-standard)' }}
+        style={{
+          width: `${pct}%`,
+          transitionDuration: 'var(--motion-slow)',
+          transitionTimingFunction: 'var(--ease-standard)',
+        }}
       />
     </div>
   );
@@ -147,11 +151,7 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   return (
-    <div
-      className="flex gap-1 rounded-full bg-surface-tint p-1"
-      role="group"
-      aria-label={label}
-    >
+    <div className="flex gap-1 rounded-full bg-surface-tint p-1" role="group" aria-label={label}>
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -205,7 +205,11 @@ export function InfoRow({
     return <div className="flex items-center gap-3 py-2">{content}</div>;
   }
   return (
-    <button type="button" onClick={onClick} className="flex w-full items-center gap-3 py-2 text-start">
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-3 py-2 text-start"
+    >
       {content}
     </button>
   );
@@ -236,10 +240,25 @@ export function HintNote({ children }: { children: ReactNode }) {
 const FAMILY_SECTIONS = [
   { to: '/family/home', key: 'familyPlus.overview', fallback: "Vue d'ensemble", icon: Home01Icon },
   { to: '/family/members', key: 'family.members', fallback: 'Membres', icon: UserMultiple02Icon },
-  { to: '/family/challenges', key: 'familyPlus.challengesTitle', fallback: 'Défis', icon: ChampionIcon },
+  {
+    to: '/family/challenges',
+    key: 'familyPlus.challengesTitle',
+    fallback: 'Défis',
+    icon: ChampionIcon,
+  },
   { to: '/family/points', key: 'familyPlus.pointsTitle', fallback: 'Points', icon: FireIcon },
-  { to: '/family/activity', key: 'familyPlus.activityTitle', fallback: 'Activité', icon: Time04Icon },
-  { to: '/family/settings', key: 'familyPlus.familySettingsTitle', fallback: 'Réglages', icon: Settings01Icon },
+  {
+    to: '/family/activity',
+    key: 'familyPlus.activityTitle',
+    fallback: 'Activité',
+    icon: Time04Icon,
+  },
+  {
+    to: '/family/settings',
+    key: 'familyPlus.familySettingsTitle',
+    fallback: 'Réglages',
+    icon: Settings01Icon,
+  },
 ] as const;
 
 /**
@@ -379,12 +398,7 @@ export function MemberRow({
         </span>
         {meta && <span className="mt-0.5 block truncate text-xs text-text-muted">{meta}</span>}
         {bar && (
-          <ProgressBar
-            className="mt-2"
-            value={bar.value}
-            max={bar.max}
-            label={bar.label ?? name}
-          />
+          <ProgressBar className="mt-2" value={bar.value} max={bar.max} label={bar.label ?? name} />
         )}
       </span>
       {trailing}

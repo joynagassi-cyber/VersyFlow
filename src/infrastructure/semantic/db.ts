@@ -55,10 +55,10 @@ function assertNoOrphanFk(
   driver: StructuralDriver,
   table: string,
   col: string,
-  refTable: string
+  refTable: string,
 ): { name: string; passed: boolean; detail: string } {
   const q = driver.prepare(
-    `select count(*) as c from ${table} where ${col} is not null and ${col} != '' and not exists (select 1 from ${refTable} p where p.id = ${table}.${col})`
+    `select count(*) as c from ${table} where ${col} is not null and ${col} != '' and not exists (select 1 from ${refTable} p where p.id = ${table}.${col})`,
   );
   const row = q.get() as { c: number };
   const orphans = row?.c ?? 0;
@@ -71,7 +71,7 @@ function assertNoOrphanFk(
 
 function assertConfidenceInRange(driver: StructuralDriver, table: string): CheckResult {
   const q = driver.prepare(
-    `select count(*) as c from ${table} where confidence is null or confidence < 0.0 or confidence > 1.0`
+    `select count(*) as c from ${table} where confidence is null or confidence < 0.0 or confidence > 1.0`,
   );
   const row = q.get() as { c: number };
   const bad = row?.c ?? 0;
@@ -84,7 +84,7 @@ function assertConfidenceInRange(driver: StructuralDriver, table: string): Check
 
 function assertNoSelfLoops(driver: StructuralDriver, table: string): CheckResult {
   const q = driver.prepare(
-    `select count(*) as c from ${table} where from_concept_id = to_concept_id or from_verse_id = to_verse_id`
+    `select count(*) as c from ${table} where from_concept_id = to_concept_id or from_verse_id = to_verse_id`,
   );
   const row = q.get() as { c: number };
   const bad = row?.c ?? 0;
@@ -110,7 +110,7 @@ function assertUniqueConstraints(driver: StructuralDriver): CheckResult[] {
   ];
   for (const [table, col, label] of expected) {
     const q = driver.prepare(
-      `select count(*) as c from pragma_table_info('${table}') where pk = 1`
+      `select count(*) as c from pragma_table_info('${table}') where pk = 1`,
     );
     const row = q.get() as { c: number };
     out.push({
@@ -152,15 +152,11 @@ function assertCheckConstraintsPresent(driver: StructuralDriver): CheckResult {
   };
 }
 
-function assertNoOrphanConcepts(
-  driver: StructuralDriver,
-  threshold: number
-): CheckResult {
+function assertNoOrphanConcepts(driver: StructuralDriver, threshold: number): CheckResult {
   // An "orphan concept" is one with no concept_relation, no verse_concept and
   // no community referencing it — allowed up to a small ratio so that freshly
   // minted concepts do not fail the gate before stages E/F/G link them.
-  const total = (driver.prepare('select count(*) as c from concepts').get() as { c: number })
-    .c;
+  const total = (driver.prepare('select count(*) as c from concepts').get() as { c: number }).c;
   if (total === 0) {
     return {
       name: 'orphan-concept-ratio',
@@ -169,12 +165,14 @@ function assertNoOrphanConcepts(
     };
   }
   const orphans = (
-    driver.prepare(
-      `select count(*) as c from concepts c
+    driver
+      .prepare(
+        `select count(*) as c from concepts c
        where not exists (select 1 from concept_relations r where r.from_concept_id = c.id or r.to_concept_id = c.id)
          and not exists (select 1 from verse_concepts vc where vc.concept_id = c.id)
-         and not exists (select 1 from communities cm where cm.source_concept_id = c.id)`
-    ).get() as { c: number }
+         and not exists (select 1 from communities cm where cm.source_concept_id = c.id)`,
+      )
+      .get() as { c: number }
   ).c;
   const ratio = orphans / total;
   return {
@@ -190,7 +188,7 @@ function assertNoOrphanConcepts(
  */
 export function validateSemanticDb(
   driver: StructuralDriver,
-  orphanConceptThreshold = 0.2
+  orphanConceptThreshold = 0.2,
 ): ValidationSummary {
   const checks: CheckResult[] = [
     // Orphan FKs

@@ -74,10 +74,7 @@ function fnv1aHex(input: string): string {
     h1 = Math.imul(h1 ^ c, 0x01000193);
     h2 = Math.imul(h2 ^ c, 0x01000193);
   }
-  return (
-    (h1 >>> 0).toString(16).padStart(8, '0') +
-    (h2 >>> 0).toString(16).padStart(8, '0')
-  );
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
 }
 
 /**
@@ -88,7 +85,7 @@ function fnv1aHex(input: string): string {
  */
 export function loadVerseUniverse(
   bibleDir: string,
-  errors: string[]
+  errors: string[],
 ): { datasets: DatasetMeta[]; universe: VerseUniverse } {
   const files = readdirSync(bibleDir)
     .filter((f) => f.endsWith('.json') && f !== 'dataset-catalog.json')
@@ -268,7 +265,11 @@ function toRawRef(v: unknown): RawRef | null {
       const m = /^([A-Za-z0-9]+)\s+(\d+):(\d+)$/.exec(o.ref.trim());
       if (m) return { book: m[1], chapter: Number(m[2]), verse: Number(m[3]) };
     }
-    if (typeof o.book === 'string' && typeof o.chapter === 'number' && typeof o.verse === 'number') {
+    if (
+      typeof o.book === 'string' &&
+      typeof o.chapter === 'number' &&
+      typeof o.verse === 'number'
+    ) {
       return { book: o.book, chapter: o.chapter, verse: o.verse };
     }
   }
@@ -317,12 +318,15 @@ export function importLayer(opts: ImportOptions): ImportResult {
   const edgesFile = join(layerDir, 'edges.json');
   const crossrefsFile = join(baseDir, 'raw', CROSSREFS_FILE);
 
-  const rawTopics: unknown[] =
-    existsSync(topicsFile) ? (readJson<unknown[]>(topicsFile, errors) ?? []) : [];
-  const rawEdges: unknown[] =
-    existsSync(edgesFile) ? (readJson<unknown[]>(edgesFile, errors) ?? []) : [];
-  const rawCrossrefs: unknown[] =
-    existsSync(crossrefsFile) ? (readJson<unknown[]>(crossrefsFile, errors) ?? []) : [];
+  const rawTopics: unknown[] = existsSync(topicsFile)
+    ? (readJson<unknown[]>(topicsFile, errors) ?? [])
+    : [];
+  const rawEdges: unknown[] = existsSync(edgesFile)
+    ? (readJson<unknown[]>(edgesFile, errors) ?? [])
+    : [];
+  const rawCrossrefs: unknown[] = existsSync(crossrefsFile)
+    ? (readJson<unknown[]>(crossrefsFile, errors) ?? [])
+    : [];
 
   const topics: RawTopic[] = [];
   const alignedRefsByTopic: Record<string, AlignedRef[]> = {};
@@ -335,14 +339,19 @@ export function importLayer(opts: ImportOptions): ImportResult {
       continue;
     }
     const o = entry as Record<string, unknown>;
-    const label = typeof o.label === 'string' ? o.label : typeof o.title === 'string' ? o.title : null;
+    const label =
+      typeof o.label === 'string' ? o.label : typeof o.title === 'string' ? o.title : null;
     if (!label) {
       errors.push(`topic #${i} has no label/title; skipped`);
       continue;
     }
     const key = `${source}:${label.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ')}`;
     const rawRefs: RawRef[] = [];
-    const refList = Array.isArray(o.refs) ? o.refs : Array.isArray(o.references) ? o.references : [];
+    const refList = Array.isArray(o.refs)
+      ? o.refs
+      : Array.isArray(o.references)
+        ? o.references
+        : [];
     for (const r of refList) {
       const rr = toRawRef(r);
       if (rr) rawRefs.push(rr);
@@ -364,7 +373,13 @@ export function importLayer(opts: ImportOptions): ImportResult {
     const aligned: AlignedRef[] = [];
     for (const rr of rawRefs) {
       const hit = alignBookId(rr.book);
-      if (hit && Number.isInteger(rr.chapter) && rr.chapter > 0 && Number.isInteger(rr.verse) && rr.verse > 0) {
+      if (
+        hit &&
+        Number.isInteger(rr.chapter) &&
+        rr.chapter > 0 &&
+        Number.isInteger(rr.verse) &&
+        rr.verse > 0
+      ) {
         aligned.push({
           bookId: hit,
           chapter: rr.chapter,
@@ -388,7 +403,8 @@ export function importLayer(opts: ImportOptions): ImportResult {
       continue;
     }
     const o = entry as Record<string, unknown>;
-    const fromKey = typeof o.fromKey === 'string' ? o.fromKey : typeof o.from === 'string' ? o.from : null;
+    const fromKey =
+      typeof o.fromKey === 'string' ? o.fromKey : typeof o.from === 'string' ? o.from : null;
     const toKey = typeof o.toKey === 'string' ? o.toKey : typeof o.to === 'string' ? o.to : null;
     if (!fromKey || !toKey || fromKey === toKey) continue;
     const rel = o.relationType;
@@ -398,8 +414,7 @@ export function importLayer(opts: ImportOptions): ImportResult {
       fromKey,
       toKey,
       relationType,
-      confidence:
-        typeof o.confidence === 'number' ? Math.min(1, Math.max(0, o.confidence)) : 0.5,
+      confidence: typeof o.confidence === 'number' ? Math.min(1, Math.max(0, o.confidence)) : 0.5,
       source: typeof o.source === 'string' ? o.source : source,
     });
   }
@@ -522,7 +537,7 @@ function parseCrossrefToken(token: string): { book: string; chapter: number } | 
  */
 export function alignCrossrefs(
   crossrefs: RawCrossref[],
-  universe: VerseUniverse
+  universe: VerseUniverse,
 ): { aligned: AlignedCrossref[]; unresolved: number } {
   const out: AlignedCrossref[] = [];
   let unresolved = 0;

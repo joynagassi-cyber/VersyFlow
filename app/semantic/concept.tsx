@@ -66,14 +66,10 @@ export default function ConceptView() {
     if (!keys.length) return;
     void (async () => {
       try {
-        const repo = new LocalBibleRepository(
-          await resolveBibleTextSource(translationId),
-        );
+        const repo = new LocalBibleRepository(await resolveBibleTextSource(translationId));
         const rows = await Promise.all(
           keys.slice(0, 12).map(async (key) => {
-            const match = /^([a-z0-9]+):(\d+):(\d+)$/.exec(
-              normalizeVerseKey(key),
-            );
+            const match = /^([a-z0-9]+):(\d+):(\d+)$/.exec(normalizeVerseKey(key));
             if (!match) return [key, ''] as const;
             const verse = await repo.getVerse(
               translationId,
@@ -137,9 +133,7 @@ export default function ConceptView() {
   return (
     <FullScreenPage
       title={displayLabel(concept, lang)}
-      subtitle={
-        concept.description ? concept.description.slice(0, 60) : undefined
-      }
+      subtitle={concept.description ? concept.description.slice(0, 60) : undefined}
     >
       <div className="mx-auto max-w-prose space-y-8 py-6 pb-16">
         {/* Header */}
@@ -162,17 +156,15 @@ export default function ConceptView() {
               {t('semantic.labels', 'Autres langues')}
             </h2>
             <div className="flex flex-wrap gap-2">
-              {Object.entries(concept.labels_by_language ?? {}).map(
-                ([code, label]) => (
-                  <span
-                    key={code}
-                    className="rounded-full bg-surface-elevated px-3 py-1 text-xs font-medium text-text-secondary"
-                  >
-                    <span className="me-1 text-text-muted">{code}</span>
-                    {label}
-                  </span>
-                ),
-              )}
+              {Object.entries(concept.labels_by_language ?? {}).map(([code, label]) => (
+                <span
+                  key={code}
+                  className="rounded-full bg-surface-elevated px-3 py-1 text-xs font-medium text-text-secondary"
+                >
+                  <span className="me-1 text-text-muted">{code}</span>
+                  {label}
+                </span>
+              ))}
             </div>
           </section>
         ) : null}
@@ -192,9 +184,7 @@ export default function ConceptView() {
             </p>
           )}
           {verseKeys.length === 0 ? (
-            <p className="empty-line">
-              {t('semantic.noVerses', 'Aucun verset lié')}
-            </p>
+            <p className="empty-line">{t('semantic.noVerses', 'Aucun verset lié')}</p>
           ) : (
             <div className="flex flex-col gap-2">
               {verseKeys.slice(0, 12).map((key) => {
@@ -202,31 +192,16 @@ export default function ConceptView() {
                 return (
                   <button
                     key={key}
-                    onClick={() =>
-                      navigate(
-                        `/semantic/verse?verseRef=${encodeURIComponent(key)}`,
-                      )
-                    }
+                    onClick={() => navigate(`/semantic/verse?verseRef=${encodeURIComponent(key)}`)}
                     className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                   >
                     <div>
                       <p className="text-sm font-semibold text-text-primary">
-                        {formatVerseKey(
-                          key,
-                          i18n.resolvedLanguage || i18n.language,
-                        )}
+                        {formatVerseKey(key, i18n.resolvedLanguage || i18n.language)}
                       </p>
-                      {text ? (
-                        <p className="line-clamp-2 text-xs text-text-muted">
-                          {text}
-                        </p>
-                      ) : null}
+                      {text ? <p className="line-clamp-2 text-xs text-text-muted">{text}</p> : null}
                     </div>
-                    <DuoIcon
-                      icon={ChevronRight}
-                      size={16}
-                      className="directional text-primary"
-                    />
+                    <DuoIcon icon={ChevronRight} size={16} className="directional text-primary" />
                   </button>
                 );
               })}
@@ -241,34 +216,24 @@ export default function ConceptView() {
             {t('semantic.community', 'Communauté')}
           </h2>
           {communities.length === 0 ? (
-            <p className="empty-line">
-              {t('semantic.noCommunity', 'Aucune communauté')}
-            </p>
+            <p className="empty-line">{t('semantic.noCommunity', 'Aucune communauté')}</p>
           ) : (
             <div className="flex flex-col gap-2">
               {communities.map((c) => (
                 <button
                   key={c.id}
                   onClick={() =>
-                    navigate(
-                      `/semantic/community?communityId=${encodeURIComponent(c.id)}`,
-                    )
+                    navigate(`/semantic/community?communityId=${encodeURIComponent(c.id)}`)
                   }
                   className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-text-primary">
-                      {c.name}
-                    </p>
+                    <p className="text-sm font-semibold text-text-primary">{c.name}</p>
                     {c.description ? (
                       <p className="text-xs text-text-muted">{c.description}</p>
                     ) : null}
                   </div>
-                  <DuoIcon
-                    icon={ChevronRight}
-                    size={16}
-                    className="directional text-primary"
-                  />
+                  <DuoIcon icon={ChevronRight} size={16} className="directional text-primary" />
                 </button>
               ))}
             </div>
@@ -282,27 +247,19 @@ export default function ConceptView() {
             {t('semantic.related', 'Concepts liés')}
           </h2>
           {relations.length === 0 ? (
-            <p className="empty-line">
-              {t('semantic.noRelated', 'Aucun lien direct')}
-            </p>
+            <p className="empty-line">{t('semantic.noRelated', 'Aucun lien direct')}</p>
           ) : (
             <div className="flex flex-col gap-2">
               {relations.map((node) => (
                 <button
                   key={node.concept.id}
                   onClick={() =>
-                    navigate(
-                      `/semantic/concept?conceptId=${encodeURIComponent(node.concept.id)}`,
-                    )
+                    navigate(`/semantic/concept?conceptId=${encodeURIComponent(node.concept.id)}`)
                   }
                   className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div className="flex items-center gap-2">
-                    <DuoIcon
-                      icon={GitBranch}
-                      size={16}
-                      className="text-text-muted"
-                    />
+                    <DuoIcon icon={GitBranch} size={16} className="text-text-muted" />
                     <div>
                       <p className="text-sm font-semibold text-text-primary">
                         {displayLabel(node.concept, lang)}
@@ -314,11 +271,7 @@ export default function ConceptView() {
                       </p>
                     </div>
                   </div>
-                  <DuoIcon
-                    icon={ChevronRight}
-                    size={16}
-                    className="directional text-primary"
-                  />
+                  <DuoIcon icon={ChevronRight} size={16} className="directional text-primary" />
                 </button>
               ))}
             </div>

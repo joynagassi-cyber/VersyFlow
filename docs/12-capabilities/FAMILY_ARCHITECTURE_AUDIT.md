@@ -37,33 +37,41 @@ versyflow:onboarding:completed                  → boolean
 
 ### 1.3 Stores Zustand Existants
 
-| Store | Usage | Impact Family |
-|-------|-------|---------------|
-| `auth-store` | Session utilisateur, userId | **CRITIQUE** — doit intégrer activeProfileId |
-| `settings-store` | Préférences UI, traduction | Faible — reste singleton |
-| `memorization-store` | Session en cours | Moyen — doit filtrer par profile |
-| `review-store` | File de révision | Moyen — doit filtrer par profile |
-| `bible-store` | Navigation Bible | Faible — ne change pas |
+| Store                | Usage                       | Impact Family                                |
+| -------------------- | --------------------------- | -------------------------------------------- |
+| `auth-store`         | Session utilisateur, userId | **CRITIQUE** — doit intégrer activeProfileId |
+| `settings-store`     | Préférences UI, traduction  | Faible — reste singleton                     |
+| `memorization-store` | Session en cours            | Moyen — doit filtrer par profile             |
+| `review-store`       | File de révision            | Moyen — doit filtrer par profile             |
+| `bible-store`        | Navigation Bible            | Faible — ne change pas                       |
 
 ### 1.4 Services Core
 
-| Service | DipEndancies | Impact Family |
-|---------|--------------|---------------|
-| `MemorizationService` | IStorage, IFsrsEngine | **CRITIQUE** — tous les appels doivent passer par profileId |
-| `ProgressService` | MemorizationService, IFsrsEngine | **CRITIQUE** — toutes les métriques doivent être profile-aware |
-| `CloudSyncService` | IStorage, InsForge client | Moyen — doit sync par profile |
-| `TelemetryService` | Insights | Moyen — doit anonymiser par profile |
+| Service               | DipEndancies                     | Impact Family                                                  |
+| --------------------- | -------------------------------- | -------------------------------------------------------------- |
+| `MemorizationService` | IStorage, IFsrsEngine            | **CRITIQUE** — tous les appels doivent passer par profileId    |
+| `ProgressService`     | MemorizationService, IFsrsEngine | **CRITIQUE** — toutes les métriques doivent être profile-aware |
+| `CloudSyncService`    | IStorage, InsForge client        | Moyen — doit sync par profile                                  |
+| `TelemetryService`    | Insights                         | Moyen — doit anonymiser par profile                            |
 
 ### 1.5 Domain Events Actuels
 
 ```typescript
 // src/domains/index.ts — DomainEventTypes
-VERSE_SELECTED, TRANSLATION_CHANGED,
-MEMORIZATION_STARTED, VERSE_MEMORIZED, SESSION_ABANDONED, FAVORITE_TOGGLED,
-REVIEW_SESSION_STARTED, REVIEW_COMPLETED, REVIEW_SESSION_FINISHED,
-STREAK_INCREMENTED, PROGRESS_MILESTONE_REACHED,
-LANGUAGE_CHANGED, PROGRESS_RESET,
-FSRS_ENGINE_FAILURE
+(VERSE_SELECTED,
+  TRANSLATION_CHANGED,
+  MEMORIZATION_STARTED,
+  VERSE_MEMORIZED,
+  SESSION_ABANDONED,
+  FAVORITE_TOGGLED,
+  REVIEW_SESSION_STARTED,
+  REVIEW_COMPLETED,
+  REVIEW_SESSION_FINISHED,
+  STREAK_INCREMENTED,
+  PROGRESS_MILESTONE_REACHED,
+  LANGUAGE_CHANGED,
+  PROGRESS_RESET,
+  FSRS_ENGINE_FAILURE);
 ```
 
 **Événements à ajouter**: 13 nouveaux (cf. section 22 du brief)
@@ -99,25 +107,25 @@ UI (screens)
 
 ### 2.2 Points de Rupture Identifiés
 
-| Fichier | Ligne | Problème | Risque |
-|---------|-------|----------|--------|
-| `src/domains/memorization/service.ts:34` | `versyflow:record:` + recordId | Stockage sans profileId | ⚠️ HIGH — collision entre profils |
-| `src/domains/memorization/service.ts:45` | `versyflow:reviewlog:` + recordId | Logs sans profileId | ⚠️ HIGH — mélange des données |
-| `src/domains/memorization/service.ts:114` | `getMemorizedRecord` | Retourne TOUS les records | ⚠️ HIGH — pas d'isolation |
-| `src/services/progress-service.ts:113` | `getAllMemorized()` | Stats globales | ⚠️ HIGH — streak/analytics mélangés |
-| `src/services/progress-service.ts:392` | `getStats()` | Stats totales | ⚠️ HIGH — pas de séparation par profile |
-| `src/store/auth-store.ts` | Aucune notion de profile | Session uniquement account | 🔴 CRITICAL — pas de profil actif |
+| Fichier                                   | Ligne                             | Problème                   | Risque                                  |
+| ----------------------------------------- | --------------------------------- | -------------------------- | --------------------------------------- |
+| `src/domains/memorization/service.ts:34`  | `versyflow:record:` + recordId    | Stockage sans profileId    | ⚠️ HIGH — collision entre profils       |
+| `src/domains/memorization/service.ts:45`  | `versyflow:reviewlog:` + recordId | Logs sans profileId        | ⚠️ HIGH — mélange des données           |
+| `src/domains/memorization/service.ts:114` | `getMemorizedRecord`              | Retourne TOUS les records  | ⚠️ HIGH — pas d'isolation               |
+| `src/services/progress-service.ts:113`    | `getAllMemorized()`               | Stats globales             | ⚠️ HIGH — streak/analytics mélangés     |
+| `src/services/progress-service.ts:392`    | `getStats()`                      | Stats totales              | ⚠️ HIGH — pas de séparation par profile |
+| `src/store/auth-store.ts`                 | Aucune notion de profile          | Session uniquement account | 🔴 CRITICAL — pas de profil actif       |
 
 ### 2.3 Dépendances UI
 
-| Écran | Store utilisé | Impact |
-|-------|---------------|--------|
-| `app/(tabs)/index.tsx` | MemorizationStore, ReviewStore | Must show profile-contextual data |
-| `app/(tabs)/explore.tsx` | BibleStore | No change |
-| `app/(tabs)/progress.tsx` | ProgressService, MemorizationService | Must filter by profile |
-| `app/(tabs)/settings.tsx` | SettingsStore, AuthStore | Must add profile management |
-| `app/memorization/Session.tsx` | MemorizationStore, MemorizationService | Must use active profile |
-| `app/review/Queue.tsx` | ReviewStore, MemorizationService | Must show profile-specific queue |
+| Écran                          | Store utilisé                          | Impact                            |
+| ------------------------------ | -------------------------------------- | --------------------------------- |
+| `app/(tabs)/index.tsx`         | MemorizationStore, ReviewStore         | Must show profile-contextual data |
+| `app/(tabs)/explore.tsx`       | BibleStore                             | No change                         |
+| `app/(tabs)/progress.tsx`      | ProgressService, MemorizationService   | Must filter by profile            |
+| `app/(tabs)/settings.tsx`      | SettingsStore, AuthStore               | Must add profile management       |
+| `app/memorization/Session.tsx` | MemorizationStore, MemorizationService | Must use active profile           |
+| `app/review/Queue.tsx`         | ReviewStore, MemorizationService       | Must show profile-specific queue  |
 
 ---
 
@@ -320,16 +328,16 @@ tests/api/navigation-api.test.ts         → Must test new routes
 
 ## 6. Règles de Gouvernance à Respecter
 
-| Règle | Statut |
-|-------|--------|
-| Ne pas dupliquer le moteur FSRS | ✅ Respectée — FSRS reste dans `src/domains/fsrs/` |
-| Ne pas dupliquer le moteur de mémorisation | ✅ Respectée — `src/domains/memorization/` inchangé |
-| Ne pas dupliquer ProgressService | ✅ Respectée — méthode signature enrichie, pas de duplication |
-| Ne pas déplacer les fichiers existants | ✅ Respectée — ajout uniquement |
-| Respecter la direction des dépendances | ✅ Respectée — Domain ← Infrastructure, Service ← Domain |
-| Utiliser les interfaces de port | ✅ Respectée — `IStorage` existante, pas de modification |
-| EventBus unique | ✅ Respectée — 13 événements ajoutés au registry existant |
-| Design System existant | ✅ Respectée — tous les nouveaux écrans utilisent les tokens |
+| Règle                                      | Statut                                                        |
+| ------------------------------------------ | ------------------------------------------------------------- |
+| Ne pas dupliquer le moteur FSRS            | ✅ Respectée — FSRS reste dans `src/domains/fsrs/`            |
+| Ne pas dupliquer le moteur de mémorisation | ✅ Respectée — `src/domains/memorization/` inchangé           |
+| Ne pas dupliquer ProgressService           | ✅ Respectée — méthode signature enrichie, pas de duplication |
+| Ne pas déplacer les fichiers existants     | ✅ Respectée — ajout uniquement                               |
+| Respecter la direction des dépendances     | ✅ Respectée — Domain ← Infrastructure, Service ← Domain      |
+| Utiliser les interfaces de port            | ✅ Respectée — `IStorage` existante, pas de modification      |
+| EventBus unique                            | ✅ Respectée — 13 événements ajoutés au registry existant     |
+| Design System existant                     | ✅ Respectée — tous les nouveaux écrans utilisent les tokens  |
 
 ---
 
@@ -352,15 +360,15 @@ CREATE INDEX IF NOT EXISTS idx_memorization_records_profile
 
 ## 8. Résumé Exécutif
 
-| Métrique | Valeur |
-|----------|--------|
-| Fichiers à modifier | ~15 |
-| Nouveaux fichiers | ~25 |
-| Tests existants à adapter | ~8 |
-| Nouveaux tests à créer | ~15 |
-| Domain Events à ajouter | 13 |
-| Tables DB à créer | 5 (profiles, families, memberships, invitations, settings) |
-| Temps estimé | 2-3 sprints (8-12 jours) |
-| Risque majeur | Migration des données existantes (P0) |
+| Métrique                  | Valeur                                                     |
+| ------------------------- | ---------------------------------------------------------- |
+| Fichiers à modifier       | ~15                                                        |
+| Nouveaux fichiers         | ~25                                                        |
+| Tests existants à adapter | ~8                                                         |
+| Nouveaux tests à créer    | ~15                                                        |
+| Domain Events à ajouter   | 13                                                         |
+| Tables DB à créer         | 5 (profiles, families, memberships, invitations, settings) |
+| Temps estimé              | 2-3 sprints (8-12 jours)                                   |
+| Risque majeur             | Migration des données existantes (P0)                      |
 
 **Conclusion**: L'architecture existante est **compatible** avec l'ajout du modèle LearnerProfile. Les changements sont principalement additifs (nouveaux fichiers) et d'adaptation (injection de `learnerProfileId` dans les appels storage). Le moteur FSRS et le domaine Bible restent **totalement intacts**.

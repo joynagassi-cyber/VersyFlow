@@ -4,11 +4,7 @@ import { ALL_THEMES, themeThumbUrl } from '@/theme/theme-catalog';
 import { GRIDA_THEME_COUNT } from '@/theme/grida-themes';
 import { PHOTO_THEME_COUNT } from '@/theme/photo-themes';
 import { SACRED_THEME_COUNT } from '@/theme/sacred-themes';
-import {
-  DARK_GRADIENTS,
-  LIGHT_GRADIENTS,
-  MESH_GRADIENTS,
-} from '@/theme/gradients';
+import { DARK_GRADIENTS, LIGHT_GRADIENTS, MESH_GRADIENTS } from '@/theme/gradients';
 
 describe('onglet Fond', () => {
   const screen = readFileSync('app/settings/appearance.tsx', 'utf8');
@@ -30,9 +26,7 @@ describe('onglet Fond', () => {
     expect(screen).toContain('gradientFilter');
   });
   it('propose des miniatures WebP vérifiées pour les 46 thèmes professionnels (20 Grida + 26 photographies, 0 image manquante)', () => {
-    expect(ALL_THEMES).toHaveLength(
-      GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT,
-    );
+    expect(ALL_THEMES).toHaveLength(GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
     expect(ALL_THEMES).toHaveLength(46);
     for (const theme of ALL_THEMES) {
       const webp = `public${themeThumbUrl(theme.id)}`;

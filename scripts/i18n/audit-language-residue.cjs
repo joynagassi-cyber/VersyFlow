@@ -20,8 +20,30 @@ const vm = require('node:vm');
 const ts = require('typescript');
 
 const NON_LATIN_LOCALES = new Set([
-  'ar', 'zh', 'zh-Hant', 'hi', 'ta', 'te', 'th', 'ru', 'ja', 'ko', 'he',
-  'fa', 'bn', 'ur', 'am', 'ne', 'ps', 'sd', 'ml', 'si', 'km', 'lo', 'my', 'dz',
+  'ar',
+  'zh',
+  'zh-Hant',
+  'hi',
+  'ta',
+  'te',
+  'th',
+  'ru',
+  'ja',
+  'ko',
+  'he',
+  'fa',
+  'bn',
+  'ur',
+  'am',
+  'ne',
+  'ps',
+  'sd',
+  'ml',
+  'si',
+  'km',
+  'lo',
+  'my',
+  'dz',
 ]);
 
 const TECHNICAL_INVARIANT_KEYS = new Set([
@@ -65,33 +87,149 @@ const VERIFIED_FRENCH_COGNATES = {
 // in Latin-script locales that match English.
 const VERIFIED_ENGLISH_COGNATES = {
   fr: new Set([
-    'Bible', 'Amen', 'Version', 'Version {{version}}', 'Versions', 'versions',
-    'Notifications', 'Mode', 'Menu', 'Collections', 'Collection', 'Concepts', 'Concept',
-    'Notes', 'Note', 'Suggestions', 'Style', 'Stats', 'Passage', 'Passages', 'Image',
-    'Documentation', 'Support', 'Session', 'Navigation', 'Accent', 'Substitutions',
-    'Admin', 'Correct', 'Incorrect', 'Auto', 'Local', 'Volume', 'parent', 'Opaque',
-    'Transparent', 'Glass', 'Photos · Nature', 'Nature', 'Badges', 'Indigo', 'Rose',
-    'Violet', '{{count}} participants', 'Participants', 'participants', 'points', 'pts',
-    'Continue', 'Branches', 'Relations', '~{minutes} min',
+    'Bible',
+    'Amen',
+    'Version',
+    'Version {{version}}',
+    'Versions',
+    'versions',
+    'Notifications',
+    'Mode',
+    'Menu',
+    'Collections',
+    'Collection',
+    'Concepts',
+    'Concept',
+    'Notes',
+    'Note',
+    'Suggestions',
+    'Style',
+    'Stats',
+    'Passage',
+    'Passages',
+    'Image',
+    'Documentation',
+    'Support',
+    'Session',
+    'Navigation',
+    'Accent',
+    'Substitutions',
+    'Admin',
+    'Correct',
+    'Incorrect',
+    'Auto',
+    'Local',
+    'Volume',
+    'parent',
+    'Opaque',
+    'Transparent',
+    'Glass',
+    'Photos · Nature',
+    'Nature',
+    'Badges',
+    'Indigo',
+    'Rose',
+    'Violet',
+    '{{count}} participants',
+    'Participants',
+    'participants',
+    'points',
+    'pts',
+    'Continue',
+    'Branches',
+    'Relations',
+    '~{minutes} min',
   ]),
   de: new Set([
-    'Name', 'Version', 'Version {{version}}', 'System', 'Navigation', 'Admin', 'Status',
-    'Text', 'Pause', 'Start', 'Modern', 'Links', 'Support', 'Psalm 119:105',
-    'in {{language}}', '~{minutes} min',
+    'Name',
+    'Version',
+    'Version {{version}}',
+    'System',
+    'Navigation',
+    'Admin',
+    'Status',
+    'Text',
+    'Pause',
+    'Start',
+    'Modern',
+    'Links',
+    'Support',
+    'Psalm 119:105',
+    'in {{language}}',
+    '~{minutes} min',
   ]),
-  es: new Set(['Error', 'Personal', 'Local', 'Admin', 'General', 'Total', 'Normal', 'amen', 'versos', '~{minutes} min']),
-  pt: new Set(['Erro', 'Local', 'Admin', 'Total', 'Normal', 'Status', 'Menu', 'Links', '~{minutes} min']),
+  es: new Set([
+    'Error',
+    'Personal',
+    'Local',
+    'Admin',
+    'General',
+    'Total',
+    'Normal',
+    'amen',
+    'versos',
+    '~{minutes} min',
+  ]),
+  pt: new Set([
+    'Erro',
+    'Local',
+    'Admin',
+    'Total',
+    'Normal',
+    'Status',
+    'Menu',
+    'Links',
+    '~{minutes} min',
+  ]),
   id: new Set(['Modern', 'Data', 'Mode', 'Admin']),
   ms: new Set(['~{minutes} min', 'Data', 'Admin', 'Auto']),
   sw: new Set(['Data']),
   tr: new Set(['Modern']),
-  it: new Set(['in {{language}}', 'Account', 'Admin', 'Menu', 'Font', 'Privacy', 'Online', 'Offline', 'Streak', 'Reset', 'Flashcard', '~{minutes} min']),
-  nl: new Set([
-    'in {{language}}', 'Account', 'Privacy', 'Correct!', 'Correct', 'Incorrect',
-    'Concept', 'Backup', 'Status', 'Menu', 'Start', 'Reset', 'Modern', 'Accent',
-    'Admin', 'Auto', 'Psalm 119:105', 'Psalm 119:105 · KJV', '~{minutes} min',
+  it: new Set([
+    'in {{language}}',
+    'Account',
+    'Admin',
+    'Menu',
+    'Font',
+    'Privacy',
+    'Online',
+    'Offline',
+    'Streak',
+    'Reset',
+    'Flashcard',
+    '~{minutes} min',
   ]),
-  pl: new Set(['Start', 'Status', 'Menu', 'Admin', 'Reset', 'Psalm 119:105', 'Psalm 119:105 · KJV', '~{minutes} min']),
+  nl: new Set([
+    'in {{language}}',
+    'Account',
+    'Privacy',
+    'Correct!',
+    'Correct',
+    'Incorrect',
+    'Concept',
+    'Backup',
+    'Status',
+    'Menu',
+    'Start',
+    'Reset',
+    'Modern',
+    'Accent',
+    'Admin',
+    'Auto',
+    'Psalm 119:105',
+    'Psalm 119:105 · KJV',
+    '~{minutes} min',
+  ]),
+  pl: new Set([
+    'Start',
+    'Status',
+    'Menu',
+    'Admin',
+    'Reset',
+    'Psalm 119:105',
+    'Psalm 119:105 · KJV',
+    '~{minutes} min',
+  ]),
   ku: new Set(['Modern']),
   fil: new Set(['~{minutes} min', 'Profile', 'Account', 'Admin', 'Mode', 'Auto', 'Flashcard']),
   ig: new Set(['~{minutes} min', 'Data']),
@@ -128,7 +266,8 @@ const CORRUPTION_PATTERNS = [
   {
     id: 'tw-wrong-language-bantu-leak',
     locales: new Set(['tw']),
-    regex: /\b(chikumbukiro|kukumbukira|mavesi|kuphunzira|masiku|zapitazo|pitirizani|sungani|chotsani|fufuzani|zosankha|mphotho|chinsinsi|yambani|malizani|onetsetsani|chithunzithunzi|katika|mabadiliko|khethekha|sabata|mulungu|banja|mawu|kuwunika|zidzitsalo|zokonda|baibulo|sankhani|tulukani|lowani|pangani|gawanani|palibe|zonse)\b/iu,
+    regex:
+      /\b(chikumbukiro|kukumbukira|mavesi|kuphunzira|masiku|zapitazo|pitirizani|sungani|chotsani|fufuzani|zosankha|mphotho|chinsinsi|yambani|malizani|onetsetsani|chithunzithunzi|katika|mabadiliko|khethekha|sabata|mulungu|banja|mawu|kuwunika|zidzitsalo|zokonda|baibulo|sankhani|tulukani|lowani|pangani|gawanani|palibe|zonse)\b/iu,
   },
 ];
 
@@ -225,7 +364,10 @@ function auditRepository(rootDir = process.cwd()) {
 
       // 3. Technical invariants vs English-identical candidates
       if (en[key] === value) {
-        if (isTechnicalInvariantKey(key) || !/[A-Za-z]{2,}/.test(value.replace(/\{\{[^}]+\}\}|\{[^{}]+\}/g, ''))) {
+        if (
+          isTechnicalInvariantKey(key) ||
+          !/[A-Za-z]{2,}/.test(value.replace(/\{\{[^}]+\}\}|\{[^{}]+\}/g, ''))
+        ) {
           invariantMatches += 1;
           continue;
         }
@@ -274,11 +416,7 @@ function auditRepository(rootDir = process.cwd()) {
     function visit(node) {
       if (ts.isJsxText(node)) {
         const text = node.getText(ast).replace(/\s+/g, ' ').trim();
-        if (
-          text &&
-          /[A-Za-zÀ-ÿ]{3,}/.test(text) &&
-          !APPROVED_JSX_LITERALS.has(text)
-        ) {
+        if (text && /[A-Za-zÀ-ÿ]{3,}/.test(text) && !APPROVED_JSX_LITERALS.has(text)) {
           const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
           unclassifiedJsxLiterals.push({ file: rel, line, kind: 'JsxText', text });
         }
@@ -290,11 +428,7 @@ function auditRepository(rootDir = process.cwd()) {
         ts.isStringLiteral(node.initializer)
       ) {
         const text = node.initializer.text.trim();
-        if (
-          text &&
-          /[A-Za-zÀ-ÿ]{3,}/.test(text) &&
-          !APPROVED_JSX_LITERALS.has(text)
-        ) {
+        if (text && /[A-Za-zÀ-ÿ]{3,}/.test(text) && !APPROVED_JSX_LITERALS.has(text)) {
           const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
           unclassifiedJsxLiterals.push({
             file: rel,

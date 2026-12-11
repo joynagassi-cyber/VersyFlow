@@ -89,14 +89,10 @@ describe('tableau de bord des statistiques', () => {
     expect(container.querySelectorAll('.stat-card')).toHaveLength(0);
     expect(screen.queryByText('Livres les plus travaillés')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /^Activité$/ }));
-    expect(
-      screen
-        .getByRole('button', { name: /^Activité$/ })
-        .getAttribute('aria-pressed'),
-    ).toBe('true');
-    expect(
-      screen.queryByRole('region', { name: 'Comprendre votre mémoire' }),
-    ).toBeNull();
+    expect(screen.getByRole('button', { name: /^Activité$/ }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    expect(screen.queryByRole('region', { name: 'Comprendre votre mémoire' })).toBeNull();
     expect(container.querySelectorAll('.stats-chart')).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: /^Répertoire$/ }));
     expect(screen.getByText('Livres les plus travaillés')).toBeTruthy();
@@ -111,9 +107,7 @@ describe('tableau de bord des statistiques', () => {
       </MemoryRouter>,
     );
     await waitFor(() =>
-      expect(
-        container.querySelectorAll('.stats-chart').length,
-      ).toBeGreaterThanOrEqual(1),
+      expect(container.querySelectorAll('.stats-chart').length).toBeGreaterThanOrEqual(1),
     );
     // Les graphiques de versets restent dessinés ; les séries vides s'expliquent.
     expect(container.textContent?.length ?? 0).toBeGreaterThan(0);

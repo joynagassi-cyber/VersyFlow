@@ -1,15 +1,8 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { load, t } = vi.hoisted(() => ({
   load: vi.fn(),
-  t: (_key: string, fallback?: unknown) =>
-    typeof fallback === 'string' ? fallback : _key,
+  t: (_key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : _key),
 }));
 vi.mock('@/services/bible-text-service', () => ({
   loadTranslationBooks: load,
@@ -17,9 +10,7 @@ vi.mock('@/services/bible-text-service', () => ({
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t }) }));
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }));
 vi.mock('@/components/layout/FullScreenPage', () => ({
-  FullScreenPage: ({ children }: { children: React.ReactNode }) => (
-    <main>{children}</main>
-  ),
+  FullScreenPage: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
 }));
 import Search from '../../app/search';
 import { useSettingsStore } from '@/store/settings-store';

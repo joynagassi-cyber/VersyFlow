@@ -142,9 +142,7 @@ const now = new Date().toISOString();
 const currentGenerated = existsSync(generatedFile) ? readFileSync(generatedFile, 'utf8') : '';
 
 function existingImportDate(id) {
-  const m = currentGenerated.match(
-    new RegExp(`id: '${id}'[\\s\\S]{0,300}?importedAt: '([^']+)'`),
-  );
+  const m = currentGenerated.match(new RegExp(`id: '${id}'[\\s\\S]{0,300}?importedAt: '([^']+)'`));
   return m ? m[1] : now;
 }
 

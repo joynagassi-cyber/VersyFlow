@@ -18,12 +18,7 @@
  * A future backend only adds another repository adapter.
  */
 
-import type {
-  Community,
-  Concept,
-  NeighborhoodNode,
-  RecallCues,
-} from '@/domains/semantic-memory';
+import type { Community, Concept, NeighborhoodNode, RecallCues } from '@/domains/semantic-memory';
 import { SemanticQueryService } from '@/domains/semantic-memory';
 import type {
   ICommunityRepository,
@@ -125,7 +120,6 @@ export class SemanticService {
   private readonly verseRelationRepo: IVerseRelationRepository;
   private readonly tagRepo: IConceptTagRepository;
 
-
   constructor() {
     // Local-only app: the semantic store is the browser adapter, seeded with
     // the default concept cards.
@@ -202,9 +196,7 @@ export class SemanticService {
   }
 
   /** Index page payload: all communities + a sparse featured-concept list. */
-  async indexView(
-    featuredCount = 12,
-  ): Promise<{
+  async indexView(featuredCount = 12): Promise<{
     communities: Community[];
     featuredConcepts: ConceptWithVerses[];
   }> {
@@ -248,10 +240,7 @@ export class SemanticService {
    * Replaces the N-per-verse `recallCues` loop: one `verse_concepts`
    * read for `bookId:ch:%`, concepts then resolved in bulk.
    */
-  async chapterConcepts(
-    bookId: string,
-    chapter: number,
-  ): Promise<ChapterVerseConcepts> {
+  async chapterConcepts(bookId: string, chapter: number): Promise<ChapterVerseConcepts> {
     return mockChapterVerseConcepts(bookId, chapter);
   }
 
@@ -294,17 +283,13 @@ export class SemanticService {
   }
 
   /** A few representative verse keys inside a community. */
-  private async sampleVerseKeys(
-    community: Community,
-    limit: number,
-  ): Promise<string[]> {
+  private async sampleVerseKeys(community: Community, limit: number): Promise<string[]> {
     const relations = await this.verseRelationRepo.getCrossRefs(limit * 4);
     const keys: string[] = [];
     for (const r of relations) {
       const inCommunity =
         (r.type === 'SAME_COMMUNITY' && r.community_id === community.id) ||
-        (r.type === 'SHARED_CONCEPT' &&
-          community.concept_ids.includes(r.concept_id ?? ''));
+        (r.type === 'SHARED_CONCEPT' && community.concept_ids.includes(r.concept_id ?? ''));
       if (!inCommunity) continue;
       for (const key of [r.verse_a, r.verse_b]) {
         if (!keys.includes(key)) keys.push(key);

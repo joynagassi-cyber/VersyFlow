@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -7,19 +7,37 @@
       (function () {
         try {
           var data = JSON.parse(localStorage.getItem('versyflow:appearance:settings') || '{}');
-          var mode = data.themeMode === 'light' || data.themeMode === 'dark' ? data.themeMode : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          var root = document.documentElement; root.dataset.theme = mode;
+          var mode =
+            data.themeMode === 'light' || data.themeMode === 'dark'
+              ? data.themeMode
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          var root = document.documentElement;
+          root.dataset.theme = mode;
           var values = data.glassSettings || {};
-          function bounded(value, fallback, min, max) { return typeof value === 'number' && isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback; }
+          function bounded(value, fallback, min, max) {
+            return typeof value === 'number' && isFinite(value)
+              ? Math.min(max, Math.max(min, value))
+              : fallback;
+          }
           root.style.setProperty('--bg-blur', bounded(values.bgBlur, 10, 0, 24) + 'px');
           root.style.setProperty('--glass-blur', bounded(values.glassBlur, 22, 0, 40) + 'px');
-          root.style.setProperty('--glass-alpha', String(bounded(values.glassAlpha, 42, 20, 85) / 100));
-          root.style.setProperty('--veil-alpha', String(bounded(values.veilAlpha, 100, 0, 100) / 100));
+          root.style.setProperty(
+            '--glass-alpha',
+            String(bounded(values.glassAlpha, 42, 20, 85) / 100),
+          );
+          root.style.setProperty(
+            '--veil-alpha',
+            String(bounded(values.veilAlpha, 100, 0, 100) / 100),
+          );
           // Barre du navigateur dès le premier paint : sans cela elle restait
           // claire au-dessus d'un écran sombre pendant le chargement.
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', mode === 'dark' ? '#121212' : '#f9f6f7');
-        } catch (_) { document.documentElement.dataset.theme = 'light'; }
+        } catch (_) {
+          document.documentElement.dataset.theme = 'light';
+        }
       })();
     </script>
 
@@ -36,12 +54,15 @@
             localStorage.getItem('versyflow:appearance:settings') ||
             '{}';
           var parsed = JSON.parse(raw);
-          var iconId = typeof parsed.appIconId === 'string' && /^[0-9]{2}-[a-z0-9-]+$/.test(parsed.appIconId)
-            ? parsed.appIconId
-            : '01-rose-origine';
+          var iconId =
+            typeof parsed.appIconId === 'string' && /^[0-9]{2}-[a-z0-9-]+$/.test(parsed.appIconId)
+              ? parsed.appIconId
+              : '01-rose-origine';
           document.documentElement.dataset.appIcon = iconId;
           var href = '/icons/app-icons/' + iconId + '.png';
-          var links = document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']");
+          var links = document.querySelectorAll(
+            "link[rel='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']",
+          );
           for (var i = 0; i < links.length; i++) links[i].setAttribute('href', href);
         } catch (_) {}
       })();
@@ -90,9 +111,20 @@
         color: #292524;
         font-family: system-ui, sans-serif;
       }
-      #boot-splash .boot-wordmark { font: 400 32px/1.2 Georgia, serif; letter-spacing: .04em; }
-      #boot-splash .boot-message { font-size: 14px; line-height: 1.5; }
-      html[data-theme='dark'] #boot-splash { background: #121212; color: #e7e5e4; }
+      #boot-splash .boot-wordmark {
+        font:
+          400 32px/1.2 Georgia,
+          serif;
+        letter-spacing: 0.04em;
+      }
+      #boot-splash .boot-message {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      html[data-theme='dark'] #boot-splash {
+        background: #121212;
+        color: #e7e5e4;
+      }
     </style>
   </head>
   <body>
@@ -120,17 +152,23 @@
         text.textContent = message;
         var retry = document.createElement('button');
         retry.textContent = 'Réessayer';
-        retry.onclick = function () { window.location.reload(); };
+        retry.onclick = function () {
+          window.location.reload();
+        };
         el.append(text, retry);
       }
       window.addEventListener('error', function (event) {
         if (event.message) showBootFailure('Erreur de démarrage : ' + event.message);
       });
       window.addEventListener('unhandledrejection', function () {
-        showBootFailure('Impossible de démarrer VersyFlow. Vérifiez votre connexion puis réessayez.');
+        showBootFailure(
+          'Impossible de démarrer VersyFlow. Vérifiez votre connexion puis réessayez.',
+        );
       });
       setTimeout(function () {
-        showBootFailure('Le démarrage prend trop de temps. Vérifiez votre connexion puis réessayez.');
+        showBootFailure(
+          'Le démarrage prend trop de temps. Vérifiez votre connexion puis réessayez.',
+        );
       }, 20000);
     </script>
     <script type="module" src="/src/main.tsx"></script>

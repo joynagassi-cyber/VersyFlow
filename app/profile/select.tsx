@@ -69,14 +69,16 @@ export default function ProfileSelectionScreen() {
   return (
     <FullScreenPage
       title={t('profile.select', 'Profil')}
-      subtitle={family ? t('familyPlus.membersCount', '{{count}} membres', { count: members.length }) : undefined}
+      subtitle={
+        family
+          ? t('familyPlus.membersCount', '{{count}} membres', { count: members.length })
+          : undefined
+      }
       backPath="/settings"
     >
       <div className="screen-column space-y-4">
         <div className="text-center">
-          <h2 className="page-title">
-            {t('profile.who', "Qui apprend aujourd'hui ?")}
-          </h2>
+          <h2 className="page-title">{t('profile.who', "Qui apprend aujourd'hui ?")}</h2>
           <p className="mt-1 text-sm text-text-muted">
             {t('profile.selectHint', 'Choisis ton profil pour continuer')}
           </p>
@@ -114,7 +116,8 @@ export default function ProfileSelectionScreen() {
                       <span className="min-w-0 flex-1">
                         <span className="card-title block truncate">{profile.displayName}</span>
                         <span className="block truncate text-xs text-text-muted">
-                          {profile.slogan?.trim() || t('familyPlus.noAlias', 'Pas d’alias pour l’instant')}
+                          {profile.slogan?.trim() ||
+                            t('familyPlus.noAlias', 'Pas d’alias pour l’instant')}
                         </span>
                       </span>
                       {active ? (
@@ -123,7 +126,11 @@ export default function ProfileSelectionScreen() {
                           {t('profile.active', 'Actif')}
                         </span>
                       ) : (
-                        <DuoIcon icon={ArrowRight} size={20} className="directional shrink-0 text-text-muted" />
+                        <DuoIcon
+                          icon={ArrowRight}
+                          size={20}
+                          className="directional shrink-0 text-text-muted"
+                        />
                       )}
                     </button>
                   </li>
@@ -140,7 +147,9 @@ export default function ProfileSelectionScreen() {
                 <li key={member.accountId}>
                   <button
                     type="button"
-                    onClick={() => navigate(`/family/member/${encodeURIComponent(member.accountId)}`)}
+                    onClick={() =>
+                      navigate(`/family/member/${encodeURIComponent(member.accountId)}`)
+                    }
                     className="flex w-full items-center gap-3 rounded-2xl border border-border p-3 text-start transition-colors hover:bg-surface-tint"
                   >
                     <MemberAvatar name={member.name} size={44} muted />
@@ -167,9 +176,7 @@ export default function ProfileSelectionScreen() {
           </SectionCard>
         )}
 
-        {loading && (
-          <FamilySelectProfileSkeleton label={t('common.loading', 'Chargement…')} />
-        )}
+        {loading && <FamilySelectProfileSkeleton label={t('common.loading', 'Chargement…')} />}
 
         <HintNote>
           {t(
@@ -204,7 +211,11 @@ export default function ProfileSelectionScreen() {
               >
                 {t('common.cancel', 'Annuler')}
               </Button>
-              <Button variant="default" className="flex-1" onClick={() => fireAndForget(handleCreate(), 'profile:select-create')}>
+              <Button
+                variant="default"
+                className="flex-1"
+                onClick={() => fireAndForget(handleCreate(), 'profile:select-create')}
+              >
                 {t('common.continue', 'Creer')}
               </Button>
             </div>

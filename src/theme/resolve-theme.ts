@@ -18,11 +18,7 @@
  * (`theme-fonts.applyReadingVars`) : c'est un réglage de lecture, pas un thème.
  */
 import { bestTextOn } from './image-accent';
-import {
-  GRADIENTS,
-  gradientSurfaceWash,
-  translucentGradient,
-} from './gradients';
+import { GRADIENTS, gradientSurfaceWash, translucentGradient } from './gradients';
 import { findFixedAccent } from './fixed-accents';
 import { DEFAULT_VENDORED_PRESET_ID } from './vendored-themes';
 import { themeLandscapeUrl, themePortraitUrl } from './theme-catalog';
@@ -217,10 +213,8 @@ export function resolveTheme(input: ThemeInput): ThemePlan {
       }
       vars['--app-bg-image'] = gradient.css;
       vars['--glass-gradient'] = translucentGradient(gradient.css);
-      vars['--gradient-wash-light'] =
-        `${gradientSurfaceWash(gradient.css, false)}%`;
-      vars['--gradient-wash-dark'] =
-        `${gradientSurfaceWash(gradient.css, true)}%`;
+      vars['--gradient-wash-light'] = `${gradientSurfaceWash(gradient.css, false)}%`;
+      vars['--gradient-wash-dark'] = `${gradientSurfaceWash(gradient.css, true)}%`;
     }
     return finalize({ attributes, removedAttributes, vars, removedVars });
   }
@@ -291,10 +285,8 @@ export function applyThemePlan(
 ): void {
   for (const key of plan.removedVars) root.style.removeProperty(key);
   for (const key of plan.removedAttributes) root.removeAttribute(key);
-  for (const [key, value] of Object.entries(plan.attributes))
-    root.setAttribute(key, value);
-  for (const [key, value] of Object.entries(plan.vars))
-    root.style.setProperty(key, value);
+  for (const [key, value] of Object.entries(plan.attributes)) root.setAttribute(key, value);
+  for (const [key, value] of Object.entries(plan.vars)) root.style.setProperty(key, value);
 }
 
 /** Applique un plan au document courant (no-op hors navigateur). */
@@ -306,9 +298,7 @@ export function applyThemeToDocument(plan: ThemePlan): void {
   // a forcé une autre police. La mesure est faite avant le prochain rendu.
   const override = root.style.getPropertyValue('--font-sans');
   if (override) root.style.removeProperty('--font-sans');
-  const presetFont = getComputedStyle(root)
-    .getPropertyValue('--font-sans')
-    .trim();
+  const presetFont = getComputedStyle(root).getPropertyValue('--font-sans').trim();
   if (override) root.style.setProperty('--font-sans', override);
   if (presetFont) root.style.setProperty('--theme-font-sans', presetFont);
   else root.style.removeProperty('--theme-font-sans');

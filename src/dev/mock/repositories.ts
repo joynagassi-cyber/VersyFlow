@@ -1017,7 +1017,7 @@ export class MockTelemetryUploadPort implements ITelemetryUploadPort {
         id: randomId('tel_'),
         userId: uid,
         eventType: event.eventType,
-        payload: (event.payload ?? {}) as Record<string, unknown>,
+        payload: event.payload ?? {},
         sessionId: event.sessionId ?? null,
         createdAt: new Date(event.timestamp).toISOString(),
       });

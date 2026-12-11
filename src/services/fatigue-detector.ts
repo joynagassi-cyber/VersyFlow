@@ -58,10 +58,11 @@ export class FatigueDetector implements IFatigueDetector {
    * Check if the user shows signs of fatigue
    */
   isFatigued(fatigueThreshold: number = 0.5): boolean {
-    const recentSignals = this.signals.filter(s => s.timestamp > Date.now() - 300000); // last 5 minutes
+    const recentSignals = this.signals.filter((s) => s.timestamp > Date.now() - 300000); // last 5 minutes
     if (recentSignals.length === 0) return false;
 
-    const avgSeverity = recentSignals.reduce((sum, s) => sum + s.severity, 0) / recentSignals.length;
+    const avgSeverity =
+      recentSignals.reduce((sum, s) => sum + s.severity, 0) / recentSignals.length;
     return avgSeverity >= fatigueThreshold;
   }
 
@@ -75,18 +76,22 @@ export class FatigueDetector implements IFatigueDetector {
   /**
    * Calculate fatigue level from review metrics
    */
-  calculateFatigueLevel(todayReviews: number, recentErrorRate: number, sessionDuration: number): number {
+  calculateFatigueLevel(
+    todayReviews: number,
+    recentErrorRate: number,
+    sessionDuration: number,
+  ): number {
     const reviewFactor = Math.min(1, todayReviews / 50);
     const errorFactor = recentErrorRate;
     const durationFactor = Math.min(1, sessionDuration / 120);
-    return (reviewFactor * 0.3 + errorFactor * 0.4 + durationFactor * 0.3);
+    return reviewFactor * 0.3 + errorFactor * 0.4 + durationFactor * 0.3;
   }
 
   /**
    * Get the current fatigue level (0-1)
    */
   getFatigueLevel(): number {
-    const recentSignals = this.signals.filter(s => s.timestamp > Date.now() - 300000);
+    const recentSignals = this.signals.filter((s) => s.timestamp > Date.now() - 300000);
     if (recentSignals.length === 0) return 0;
     return recentSignals.reduce((sum, s) => sum + s.severity, 0) / recentSignals.length;
   }

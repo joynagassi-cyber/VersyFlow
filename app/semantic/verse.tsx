@@ -60,16 +60,24 @@ export default function VerseView() {
     setVerseText(null);
     setTextUnavailable(false);
     const match = /^([a-z0-9]+):(\d+):(\d+)$/i.exec(normalizeVerseKey(verseRef ?? ''));
-    if (!match) { setTextLoading(false); return; }
+    if (!match) {
+      setTextLoading(false);
+      return;
+    }
     setTextLoading(true);
     void loadBibleChapter(translationId, match[1].toLowerCase(), Number(match[2]))
-      .then(chapter => {
+      .then((chapter) => {
         if (cancelled) return;
-        const text = chapter?.verses.find(verse => verse.number === Number(match[3]))?.text;
+        const text = chapter?.verses.find((verse) => verse.number === Number(match[3]))?.text;
         setVerseText(text ?? null);
         setTextUnavailable(!text);
-      }).catch(() => { if (!cancelled) setTextUnavailable(true); })
-      .finally(() => { if (!cancelled) setTextLoading(false); });
+      })
+      .catch(() => {
+        if (!cancelled) setTextUnavailable(true);
+      })
+      .finally(() => {
+        if (!cancelled) setTextLoading(false);
+      });
     return () => {
       cancelled = true;
     };
@@ -77,7 +85,12 @@ export default function VerseView() {
 
   const lang = i18n.language ?? 'fr';
 
-  if (error) return <FullScreenPage title={t('semantic.title')}><LocalReadError onRetry={retry} /></FullScreenPage>;
+  if (error)
+    return (
+      <FullScreenPage title={t('semantic.title')}>
+        <LocalReadError onRetry={retry} />
+      </FullScreenPage>
+    );
 
   if (loading) {
     return (
@@ -94,7 +107,10 @@ export default function VerseView() {
   const community = cues?.community ?? null;
 
   return (
-    <FullScreenPage title={verseRef ? formatVerseKey(verseRef) : t('semantic.title')} column="narrow">
+    <FullScreenPage
+      title={verseRef ? formatVerseKey(verseRef) : t('semantic.title')}
+      column="narrow"
+    >
       <div className="mx-auto max-w-prose space-y-8 py-6 pb-16">
         {/* Verse text */}
         <div className="mb-8 border-y border-border py-8">
@@ -104,10 +120,17 @@ export default function VerseView() {
               {verseRef ? formatVerseKey(verseRef) : ''}
             </span>
           </div>
-          {textLoading ? <div role="status" aria-busy="true"><span className="sr-only">{t('journey.textLoading')}</span><VerseTextSkeleton paragraphs={1} /></div> : verseText ? (
+          {textLoading ? (
+            <div role="status" aria-busy="true">
+              <span className="sr-only">{t('journey.textLoading')}</span>
+              <VerseTextSkeleton paragraphs={1} />
+            </div>
+          ) : verseText ? (
             <p className="font-serif text-2xl leading-relaxed text-text-primary">{verseText}</p>
           ) : (
-            <p className="text-sm text-text-muted">{t('errors.verseNotFound', 'Verset non disponible')}</p>
+            <p className="text-sm text-text-muted">
+              {t('errors.verseNotFound', 'Verset non disponible')}
+            </p>
           )}
           {textUnavailable && (
             <p role="status" className="mt-2 text-xs text-text-muted">
@@ -117,7 +140,15 @@ export default function VerseView() {
               )}
             </p>
           )}
-          {textUnavailable && <button type="button" className="touch-target mt-4 min-h-12 text-primary underline underline-offset-4" onClick={() => setTextAttempt(n => n + 1)}>{t('common.retry')}</button>}
+          {textUnavailable && (
+            <button
+              type="button"
+              className="touch-target mt-4 min-h-12 text-primary underline underline-offset-4"
+              onClick={() => setTextAttempt((n) => n + 1)}
+            >
+              {t('common.retry')}
+            </button>
+          )}
         </div>
 
         {/* Concepts */}
@@ -133,7 +164,9 @@ export default function VerseView() {
               {concepts.map(({ concept, role }) => (
                 <button
                   key={concept.id}
-                  onClick={() => navigate(`/semantic/concept?conceptId=${encodeURIComponent(concept.id)}`)}
+                  onClick={() =>
+                    navigate(`/semantic/concept?conceptId=${encodeURIComponent(concept.id)}`)
+                  }
                   className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div>
@@ -164,7 +197,9 @@ export default function VerseView() {
               {relatedVerses.slice(0, 10).map((r) => (
                 <button
                   key={`${r.verseKey}-${r.relation.type}`}
-                  onClick={() => navigate(`/semantic/verse?verseRef=${encodeURIComponent(r.verseKey)}`)}
+                  onClick={() =>
+                    navigate(`/semantic/verse?verseRef=${encodeURIComponent(r.verseKey)}`)
+                  }
                   className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div>
@@ -188,7 +223,9 @@ export default function VerseView() {
           </h2>
           {community ? (
             <button
-              onClick={() => navigate(`/semantic/community?communityId=${encodeURIComponent(community.id)}`)}
+              onClick={() =>
+                navigate(`/semantic/community?communityId=${encodeURIComponent(community.id)}`)
+              }
               className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start w-full"
             >
               <div>

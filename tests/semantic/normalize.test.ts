@@ -152,8 +152,20 @@ describe('stage D — normalize', () => {
       ],
       [
         // Torrey→Nave parallel edge: re-keys onto the Humility winner.
-        { fromKey: 'torrey:humbleness', toKey: 'seed:grace', relationType: 'RELATED', confidence: 0.5, source: 'torrey' },
-        { fromKey: 'nave:humility', toKey: 'seed:grace', relationType: 'SUPPORTS', confidence: 0.7, source: 'nave' },
+        {
+          fromKey: 'torrey:humbleness',
+          toKey: 'seed:grace',
+          relationType: 'RELATED',
+          confidence: 0.5,
+          source: 'torrey',
+        },
+        {
+          fromKey: 'nave:humility',
+          toKey: 'seed:grace',
+          relationType: 'SUPPORTS',
+          confidence: 0.7,
+          source: 'nave',
+        },
       ],
     );
 
@@ -178,12 +190,21 @@ describe('stage D — normalize', () => {
   it('keeps original source terms in provenance on every merge', () => {
     const res = dedupConcepts(
       [
-        { key: 'nave:humility', label: 'Humility', labelsByLanguage: { en: 'Humility', fr: 'Humilité' } },
+        {
+          key: 'nave:humility',
+          label: 'Humility',
+          labelsByLanguage: { en: 'Humility', fr: 'Humilité' },
+        },
         { key: 'torrey:humbleness', label: 'Humbleness', labelsByLanguage: { en: 'Humbleness' } },
         { key: 'nave:lowliness', label: 'Lowliness', labelsByLanguage: { en: 'Lowliness' } },
       ],
       [],
-      { provenance: { 'nave:humility': { language: 'en' }, 'torrey:humbleness': { source: 'torrey' } } },
+      {
+        provenance: {
+          'nave:humility': { language: 'en' },
+          'torrey:humbleness': { source: 'torrey' },
+        },
+      },
     );
 
     const prov = res.concepts['nave:humility'].provenance;

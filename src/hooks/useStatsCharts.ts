@@ -71,10 +71,7 @@ const EMPTY: StatsChartData = {
   totals: { verses: 0, mastered: 0, reviews: 0, streak: 0, longestStreak: 0 },
 };
 
-export function useStatsCharts(
-  profileId: string,
-  windowDays = 30,
-): StatsChartData {
+export function useStatsCharts(profileId: string, windowDays = 30): StatsChartData {
   const [data, setData] = useState<StatsChartData>({ ...EMPTY, loading: true });
 
   useEffect(() => {

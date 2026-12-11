@@ -8,7 +8,7 @@
  * Offline-first: mapping is pure and always works offline.
  */
 
-import { IFsrsEngine } from '@/domains/fsrs';
+import type { IFsrsEngine } from '@/domains/fsrs';
 import {
   Rating,
   ReviewRatingButton,

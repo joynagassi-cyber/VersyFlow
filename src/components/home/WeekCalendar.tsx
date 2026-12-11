@@ -43,9 +43,7 @@ export function WeekCalendar({
       <ol className="grid grid-cols-7 gap-1 md:gap-3">
         {days.map((date) => {
           const today = localDayKey(date) === localDayKey(now);
-          const matching = events.filter(
-            (event) => localDayKey(event.at) === localDayKey(date),
-          );
+          const matching = events.filter((event) => localDayKey(event.at) === localDayKey(date));
           const count = family
             ? new Set(matching.map((event) => event.actor)).size
             : matching.length;
@@ -56,9 +54,7 @@ export function WeekCalendar({
               aria-label={`${formatCalendarDate(date, locale, 'dayMonthWeekday')} — ${t(family ? 'homeDesign.memberEvents' : 'homeDesign.reviewEvents', { count })}`}
               className={cn(
                 'flex min-w-0 flex-col items-center gap-2 rounded-xl py-3',
-                today
-                  ? 'bg-text-primary text-background'
-                  : 'text-text-secondary',
+                today ? 'bg-text-primary text-background' : 'text-text-secondary',
               )}
             >
               <span aria-hidden="true" className="text-xs uppercase">
@@ -74,24 +70,16 @@ export function WeekCalendar({
                 {formatCalendarDate(date, locale, 'day')}
               </span>
               <span aria-hidden="true" className="flex h-2 gap-0.5">
-                {Array.from(
-                  { length: Math.min(count, family ? 4 : 1) },
-                  (_, index) => (
-                    <span
-                      key={index}
-                      className="h-1.5 w-1.5 rounded-full bg-current"
-                    />
-                  ),
-                )}
+                {Array.from({ length: Math.min(count, family ? 4 : 1) }, (_, index) => (
+                  <span key={index} className="h-1.5 w-1.5 rounded-full bg-current" />
+                ))}
               </span>
             </li>
           );
         })}
       </ol>
       <p className="mt-3 text-xs leading-relaxed text-text-secondary">
-        {t(
-          family ? 'homeDesign.familyCalendarHint' : 'homeDesign.calendarHint',
-        )}
+        {t(family ? 'homeDesign.familyCalendarHint' : 'homeDesign.calendarHint')}
       </p>
     </section>
   );

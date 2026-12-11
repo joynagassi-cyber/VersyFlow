@@ -12,16 +12,12 @@ import { Rating, TsFsrsEngine } from '@/domains/fsrs';
 import { MemorizationSessionEngine } from '@/domains/memorization/session-engine';
 import { LocalMemorizationService } from '@/services/local-memorization-service';
 import { MOCK_DB_STORAGE_KEY, MockDb, mockDb } from '@/dev/mock/db';
-import {
-  MockMemorizationRepository,
-  MockReviewLogRepository,
-} from '@/dev/mock/repositories';
+import { MockMemorizationRepository, MockReviewLogRepository } from '@/dev/mock/repositories';
 import ModeCards from '@/components/memorization/ModeCards';
 
 const USER_ID = 'usr_workspace_cas_test';
 const PROFILE_ID = 'prf_workspace_cas_test';
-const VERSE_TEXT =
-  "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.";
+const VERSE_TEXT = "Car Dieu a tant aimé le monde qu'il a donné son Fils unique.";
 
 const shared = vi.hoisted(() => ({
   serviceRef: null as LocalMemorizationService | null,
@@ -31,8 +27,7 @@ const shared = vi.hoisted(() => ({
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, fallback?: string) =>
-      typeof fallback === 'string' ? fallback : key,
+    t: (key: string, fallback?: string) => (typeof fallback === 'string' ? fallback : key),
     i18n: { language: 'fr', resolvedLanguage: 'fr' },
   }),
 }));
@@ -47,12 +42,7 @@ vi.mock('@/services/bible-text-service', () => ({
 
 vi.mock('@/domains/bible/repository-local', () => ({
   LocalBibleRepository: class {
-    getVerse(
-      translationId: string,
-      bookId: string,
-      chapter: number,
-      verse: number,
-    ) {
+    getVerse(translationId: string, bookId: string, chapter: number, verse: number) {
       if (bookId === 'joh' && chapter === 3 && verse === 16) {
         return Promise.resolve({
           translationId,
@@ -85,32 +75,29 @@ vi.mock('@/services/streak-service', () => ({
   },
 }));
 
-vi.mock(
-  '@/services/memorization-session-service',
-  async (importOriginal) => {
-    const actual = await importOriginal<Record<string, unknown>>();
-    return {
-      ...actual,
-      createWorkspaceEngine: (
-        repo: ConstructorParameters<typeof MemorizationSessionEngine>[0],
-        fsrs: ConstructorParameters<typeof MemorizationSessionEngine>[1],
-      ) => {
-        const engine = new MemorizationSessionEngine(repo, fsrs);
-        const origRate = engine.rateCurrentVerse.bind(engine);
-        engine.rateCurrentVerse = async (rating, now) => {
-          const computed = await origRate(rating, now);
-          if (shared.onRateCurrentVerse) {
-            const hook = shared.onRateCurrentVerse;
-            shared.onRateCurrentVerse = null;
-            await hook();
-          }
-          return computed;
-        };
-        return engine;
-      },
-    };
-  },
-);
+vi.mock('@/services/memorization-session-service', async (importOriginal) => {
+  const actual = await importOriginal<Record<string, unknown>>();
+  return {
+    ...actual,
+    createWorkspaceEngine: (
+      repo: ConstructorParameters<typeof MemorizationSessionEngine>[0],
+      fsrs: ConstructorParameters<typeof MemorizationSessionEngine>[1],
+    ) => {
+      const engine = new MemorizationSessionEngine(repo, fsrs);
+      const origRate = engine.rateCurrentVerse.bind(engine);
+      engine.rateCurrentVerse = async (rating, now) => {
+        const computed = await origRate(rating, now);
+        if (shared.onRateCurrentVerse) {
+          const hook = shared.onRateCurrentVerse;
+          shared.onRateCurrentVerse = null;
+          await hook();
+        }
+        return computed;
+      };
+      return engine;
+    },
+  };
+});
 
 import { useMemorizationWorkspace } from '@/hooks/useMemorizationWorkspace';
 
@@ -191,9 +178,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
       rating: Rating.GOOD,
       modality: 'flashcard',
       durationMs: 60_000,
-      wordObservations: [
-        { wordIndex: 0, word: 'Car', recalled: true, recallTimeMs: 320 },
-      ],
+      wordObservations: [{ wordIndex: 0, word: 'Car', recalled: true, recallTimeMs: 320 }],
       profileId: PROFILE_ID,
       now: T0 + 86_400_000,
       attemptId: 'att-ws-concurrent-2',
@@ -205,21 +190,13 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
         result.current.rate(Rating.GOOD, {
           modality: 'write',
           durationMs: 45_000,
-          wordObservations: [
-            { wordIndex: 1, word: 'Dieu', recalled: true, recallTimeMs: 410 },
-          ],
+          wordObservations: [{ wordIndex: 1, word: 'Dieu', recalled: true, recallTimeMs: 410 }],
         }),
       ]);
       expect(concurrentOut.record.reviewCount).toBeGreaterThanOrEqual(2);
     });
 
-    const finalRecord = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const finalRecord = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(finalRecord).not.toBeNull();
     expect(finalRecord!.reviewCount).toBe(3);
     expect(finalRecord!.fsrsState.repetitions).toBe(3);
@@ -227,11 +204,9 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     expect(finalRecord!.wordPerformance.map((w) => w.wordIndex)).toEqual([0, 1]);
     expect(finalRecord!.totalReviewMinutes).toBeCloseTo(2.25, 2);
     expect(finalRecord!.appliedAttempts).toHaveLength(3);
-    expect(
-      finalRecord!.appliedAttempts?.some(
-        (a) => a.attemptId === 'att-ws-concurrent-2',
-      ),
-    ).toBe(true);
+    expect(finalRecord!.appliedAttempts?.some((a) => a.attemptId === 'att-ws-concurrent-2')).toBe(
+      true,
+    );
 
     const logs = await logRepo.listByRecord(finalRecord!.id, USER_ID);
     expect(logs).toHaveLength(3);
@@ -261,21 +236,15 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
 
     let computePasses = 0;
     const origGetVerse = shared.fsrsRef!.review.bind(shared.fsrsRef!);
-    vi.spyOn(shared.fsrsRef!, 'review').mockImplementation(
-      async (state, rating, now) => {
-        computePasses += 1;
-        return origGetVerse(state, rating, now);
-      },
-    );
+    vi.spyOn(shared.fsrsRef!, 'review').mockImplementation(async (state, rating, now) => {
+      computePasses += 1;
+      return origGetVerse(state, rating, now);
+    });
 
     // Inject an out-of-band repository mutation mid-computation so `before !== after` triggers CAS retry
     shared.onRateCurrentVerse = async () => {
       const current = await memRepo.getById(USER_ID, seeded.record.id);
-      const concurrentStep = await origGetVerse(
-        current!.fsrsState,
-        Rating.EASY,
-        T0 + 86_400_000,
-      );
+      const concurrentStep = await origGetVerse(current!.fsrsState, Rating.EASY, T0 + 86_400_000);
       await memRepo.upsert(USER_ID, {
         ...current!,
         fsrsState: concurrentStep.state,
@@ -297,13 +266,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
 
     expect(computePasses).toBe(2);
 
-    const finalRecord = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const finalRecord = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(finalRecord).not.toBeNull();
     expect(finalRecord!.reviewCount).toBe(3);
     expect(finalRecord!.fsrsState.repetitions).toBe(3);
@@ -354,22 +317,14 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
           modality: 'cloze',
           maskRatio: 0.6,
           durationMs: 30_000,
-          wordObservations: [
-            { wordIndex: 0, word: 'Car', recalled: true, recallTimeMs: 420 },
-          ],
+          wordObservations: [{ wordIndex: 0, word: 'Car', recalled: true, recallTimeMs: 420 }],
         }),
       ).rejects.toThrow('transient-storage-error');
     });
 
     // Record in repo and hook remains untouched at reviewCount = 1
     expect(result.current.record?.reviewCount).toBe(1);
-    const afterFailedSave = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const afterFailedSave = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(afterFailedSave?.reviewCount).toBe(1);
 
     // 2. While awaiting retry, a concurrent learning attempt + favorite + tags succeed (`reviewCount = 2`)
@@ -383,22 +338,14 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
       rating: Rating.GOOD,
       modality: 'flashcard',
       durationMs: 60_000,
-      wordObservations: [
-        { wordIndex: 1, word: 'Dieu', recalled: false, recallTimeMs: 880 },
-      ],
+      wordObservations: [{ wordIndex: 1, word: 'Dieu', recalled: false, recallTimeMs: 880 }],
       profileId: PROFILE_ID,
       now: T0 + 86_400_000,
       attemptId: 'att-concurrent-during-failure',
     });
     expect(concurrent.record.reviewCount).toBe(2);
     await service.toggleFavorite(concurrent.record.id, true);
-    const afterConcurrent = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const afterConcurrent = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     await origUpsert(USER_ID, {
       ...afterConcurrent!,
       favorite: true,
@@ -410,24 +357,14 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
       await result.current.rate(Rating.GOOD);
     });
 
-    const finalRecord = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const finalRecord = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(finalRecord).not.toBeNull();
     expect(finalRecord!.reviewCount).toBe(3);
     expect(finalRecord!.fsrsState.repetitions).toBe(3);
-    expect(finalRecord!.fsrsState.stability).toBeGreaterThan(
-      concurrent.record.fsrsState.stability,
-    );
+    expect(finalRecord!.fsrsState.stability).toBeGreaterThan(concurrent.record.fsrsState.stability);
     expect(finalRecord!.favorite).toBe(true);
     expect(finalRecord!.tags).toEqual(['pendant-echec']);
-    expect(finalRecord!.lastReviewedAt!).toBeGreaterThanOrEqual(
-      concurrent.record.lastReviewedAt!,
-    );
+    expect(finalRecord!.lastReviewedAt!).toBeGreaterThanOrEqual(concurrent.record.lastReviewedAt!);
     expect(finalRecord!.wordPerformance.map((w) => w.wordIndex)).toEqual([0, 1]);
     expect(finalRecord!.totalReviewMinutes).toBeCloseTo(2, 2);
     expect(result.current.record?.reviewCount).toBe(3);
@@ -437,9 +374,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
 
     // Idempotence preserved for the concurrent attempt token as well
     expect(
-      finalRecord!.appliedAttempts?.some(
-        (a) => a.attemptId === 'att-concurrent-during-failure',
-      ),
+      finalRecord!.appliedAttempts?.some((a) => a.attemptId === 'att-concurrent-during-failure'),
     ).toBe(true);
     expect(finalRecord!.appliedAttempts).toHaveLength(3);
 
@@ -504,13 +439,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
       ).rejects.toThrow('review-log-transient-failure');
     });
 
-    const afterRecordSaved = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const afterRecordSaved = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(afterRecordSaved?.reviewCount).toBe(2);
 
     // 2. Concurrent attempt advances the record to reviewCount = 3 and sets favorite = true
@@ -536,13 +465,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
       await result.current.rate(Rating.GOOD);
     });
 
-    const finalRecord = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const finalRecord = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(finalRecord?.reviewCount).toBe(3);
     expect(finalRecord?.favorite).toBe(true);
     expect(result.current.record?.reviewCount).toBe(3);
@@ -620,9 +543,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     await waitFor(() => {
       expect(getByIdSpy).toHaveBeenCalledTimes(2);
     });
-    expect(screen.getByRole('alert').textContent).toContain(
-      'practice.ratingSaveError',
-    );
+    expect(screen.getByRole('alert').textContent).toContain('practice.ratingSaveError');
     expect(upsertSpy).not.toHaveBeenCalled();
 
     // La fiche stockée est intégralement intacte (reviewCount=1, favorite=true, tags, seed-read-failure)
@@ -637,36 +558,24 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     expect(untouchedRows[0].reviewCount).toBe(1);
     expect(untouchedRows[0].favorite).toBe(true);
     expect(untouchedRows[0].tags).toEqual(['precieux']);
-    expect(
-      untouchedRows[0].appliedAttempts?.map((a) => a.attemptId),
-    ).toEqual(['seed-read-failure']);
+    expect(untouchedRows[0].appliedAttempts?.map((a) => a.attemptId)).toEqual([
+      'seed-read-failure',
+    ]);
 
     // 3e essai après retour du stockage : réussite propre -> reviewCount=2, favorite=true et tokens préservés
     fireEvent.click(goodBtn);
     await waitFor(() => {
       expect(screen.queryByRole('alert')).toBeNull();
-      expect(screen.getByRole('status').textContent).toContain(
-        'rehearsal.ratingSaved',
-      );
+      expect(screen.getByRole('status').textContent).toContain('rehearsal.ratingSaved');
     });
     expect(upsertSpy).toHaveBeenCalledTimes(1);
 
-    const recovered = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const recovered = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(recovered).not.toBeNull();
     expect(recovered!.reviewCount).toBe(2);
     expect(recovered!.favorite).toBe(true);
     expect(recovered!.tags).toEqual(['precieux']);
-    expect(
-      recovered!.appliedAttempts?.some(
-        (a) => a.attemptId === 'seed-read-failure',
-      ),
-    ).toBe(true);
+    expect(recovered!.appliedAttempts?.some((a) => a.attemptId === 'seed-read-failure')).toBe(true);
     expect(recovered!.appliedAttempts).toHaveLength(2);
   });
 
@@ -725,9 +634,9 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     expect(stillUntouched?.reviewCount).toBe(1);
     expect(stillUntouched?.favorite).toBe(true);
     expect(stillUntouched?.tags).toEqual(['intact']);
-    expect(
-      stillUntouched?.appliedAttempts?.map((a) => a.attemptId),
-    ).toEqual(['seed-after-read-error']);
+    expect(stillUntouched?.appliedAttempts?.map((a) => a.attemptId)).toEqual([
+      'seed-after-read-error',
+    ]);
 
     // Nouvel essai après retour du stockage : aucun double comptage, reviewCount passe exactement à 2
     await act(async () => {
@@ -738,21 +647,13 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     });
 
     expect(upsertSpy).toHaveBeenCalledTimes(1);
-    const committed = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const committed = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(committed?.reviewCount).toBe(2);
     expect(committed?.favorite).toBe(true);
     expect(committed?.tags).toEqual(['intact']);
-    expect(
-      committed?.appliedAttempts?.some(
-        (a) => a.attemptId === 'seed-after-read-error',
-      ),
-    ).toBe(true);
+    expect(committed?.appliedAttempts?.some((a) => a.attemptId === 'seed-after-read-error')).toBe(
+      true,
+    );
     expect(committed?.appliedAttempts).toHaveLength(2);
   });
 
@@ -798,50 +699,39 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
       translationId: 'lsg',
       learnerProfileId: PROFILE_ID,
     });
-    const staleComputed = await staleEngine.rateCurrentVerse(
-      Rating.GOOD,
-      T0 + 86_400_000,
-    );
+    const staleComputed = await staleEngine.rateCurrentVerse(Rating.GOOD, T0 + 86_400_000);
     expect(staleComputed).not.toBeNull();
 
     const origGetById = memRepo.getById.bind(memRepo);
     const upsertSpy = vi.spyOn(memRepo, 'upsert');
     let saveReadCall = 0;
-    const getByIdSpy = vi
-      .spyOn(memRepo, 'getById')
-      .mockImplementation(async (uid, recordId) => {
-        saveReadCall += 1;
-        // 1er essai : échec lecture initiale (appel 1)
-        if (saveReadCall === 1) {
-          throw new Error('save-initial-read-failed');
-        }
-        // 2e essai : lecture initiale réussit (appel 2), lecture post-recalcul échoue (appel 3)
-        if (saveReadCall === 3) {
-          throw new Error('save-post-read-failed');
-        }
-        return origGetById(uid, recordId);
-      });
+    const getByIdSpy = vi.spyOn(memRepo, 'getById').mockImplementation(async (uid, recordId) => {
+      saveReadCall += 1;
+      // 1er essai : échec lecture initiale (appel 1)
+      if (saveReadCall === 1) {
+        throw new Error('save-initial-read-failed');
+      }
+      // 2e essai : lecture initiale réussit (appel 2), lecture post-recalcul échoue (appel 3)
+      if (saveReadCall === 3) {
+        throw new Error('save-post-read-failed');
+      }
+      return origGetById(uid, recordId);
+    });
 
-    await expect(
-      service.saveMemorizedRecord(staleComputed!, PROFILE_ID),
-    ).rejects.toThrow('save-initial-read-failed');
+    await expect(service.saveMemorizedRecord(staleComputed!, PROFILE_ID)).rejects.toThrow(
+      'save-initial-read-failed',
+    );
     expect(upsertSpy).not.toHaveBeenCalled();
 
-    await expect(
-      service.saveMemorizedRecord(staleComputed!, PROFILE_ID),
-    ).rejects.toThrow('save-post-read-failed');
+    await expect(service.saveMemorizedRecord(staleComputed!, PROFILE_ID)).rejects.toThrow(
+      'save-post-read-failed',
+    );
     expect(upsertSpy).not.toHaveBeenCalled();
 
     getByIdSpy.mockRestore();
 
     // La fiche existante est demeurée intacte
-    const intact = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const intact = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(intact?.reviewCount).toBe(1);
     expect(intact?.favorite).toBe(true);
 
@@ -849,49 +739,33 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     // un second onglet persiste une révision plus récente directement dans localStorage !
     const origUpsert = memRepo.upsert.bind(memRepo);
     let injectedCrossTabWrite = false;
-    vi.spyOn(memRepo, 'upsert').mockImplementation(
-      async (uid, record, options) => {
-        if (!injectedCrossTabWrite) {
-          injectedCrossTabWrite = true;
-          const otherTabDb = new MockDb();
-          const currentRows = otherTabDb.list<Record<string, unknown>>(
-            'memorization_records',
-          );
-          const existingRow = currentRows.find(
-            (r) => r.id === seeded.record.id,
-          )!;
-          otherTabDb.put('memorization_records', {
-            ...existingRow,
-            id: seeded.record.id,
-            reviewCount: 4,
-            writeRevision: ((existingRow.writeRevision as number) ?? 1) + 10,
-            tags: ['autre-onglet'],
-          });
-          otherTabDb.flush();
-          expect(localStorage.getItem(MOCK_DB_STORAGE_KEY)).toContain(
-            'autre-onglet',
-          );
-        }
-        return origUpsert(uid, record, options);
-      },
-    );
+    vi.spyOn(memRepo, 'upsert').mockImplementation(async (uid, record, options) => {
+      if (!injectedCrossTabWrite) {
+        injectedCrossTabWrite = true;
+        const otherTabDb = new MockDb();
+        const currentRows = otherTabDb.list<Record<string, unknown>>('memorization_records');
+        const existingRow = currentRows.find((r) => r.id === seeded.record.id)!;
+        otherTabDb.put('memorization_records', {
+          ...existingRow,
+          id: seeded.record.id,
+          reviewCount: 4,
+          writeRevision: ((existingRow.writeRevision as number) ?? 1) + 10,
+          tags: ['autre-onglet'],
+        });
+        otherTabDb.flush();
+        expect(localStorage.getItem(MOCK_DB_STORAGE_KEY)).toContain('autre-onglet');
+      }
+      return origUpsert(uid, record, options);
+    });
 
     await service.saveMemorizedRecord(staleComputed!, PROFILE_ID);
 
-    const reconciled = await service.getMemorizedRecord(
-      'joh',
-      3,
-      16,
-      'lsg',
-      PROFILE_ID,
-    );
+    const reconciled = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);
     expect(reconciled?.reviewCount).toBe(5);
     expect(reconciled?.favorite).toBe(true);
     expect(reconciled?.tags).toEqual(['autre-onglet']);
-    expect(
-      reconciled?.appliedAttempts?.some(
-        (a) => a.attemptId === 'seed-save-read-check',
-      ),
-    ).toBe(true);
+    expect(reconciled?.appliedAttempts?.some((a) => a.attemptId === 'seed-save-read-check')).toBe(
+      true,
+    );
   });
 });

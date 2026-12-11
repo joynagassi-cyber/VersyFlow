@@ -85,7 +85,7 @@ describe("catalogue d'icônes d'application (33 variantes) — mobile, navigateu
     expect(manifestLink?.getAttribute('href')).toBe('/manifest.webmanifest');
   });
 
-  it("pilote le pont natif Capacitor sur iOS (setAlternateIconName) et Android (<activity-alias>)", async () => {
+  it('pilote le pont natif Capacitor sur iOS (setAlternateIconName) et Android (<activity-alias>)', async () => {
     const change = vi.fn().mockResolvedValue(undefined);
     const reset = vi.fn().mockResolvedValue(undefined);
     (globalThis as Record<string, unknown>).Capacitor = {
@@ -116,7 +116,7 @@ describe("catalogue d'icônes d'application (33 variantes) — mobile, navigateu
     expect(androidArg.disable).not.toContain('.MainActivityGraveBible');
   });
 
-  it("vérifie les artefacts natifs mobiles réels (AndroidManifest <activity-alias>, AppIconPlugin.kt, iOS Info.plist & AppIconPlugin.swift)", () => {
+  it('vérifie les artefacts natifs mobiles réels (AndroidManifest <activity-alias>, AppIconPlugin.kt, iOS Info.plist & AppIconPlugin.swift)', () => {
     const androidManifest = readFileSync(
       join(root, 'android/app/src/main/AndroidManifest.xml'),
       'utf8',

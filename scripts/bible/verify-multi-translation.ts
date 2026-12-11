@@ -49,7 +49,7 @@ for (const [name, dir] of Object.entries(corpora)) {
   results.push({ name, books, verses });
   console.log(
     `${name}: ${books} books ${books === EXPECTED_BOOKS ? '✓' : '✗ (want ' + EXPECTED_BOOKS + ')'}, ` +
-    `${verses} verses`,
+      `${verses} verses`,
   );
 }
 

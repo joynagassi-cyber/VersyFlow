@@ -52,19 +52,14 @@ function flatten(value, prefix = '', out = {}) {
 
 function placeholders(text) {
   return [
-    ...new Set(
-      [...String(text).matchAll(/{{\s*([^},\s]+)[^}]*}}/g)].map(
-        (match) => match[1],
-      ),
-    ),
+    ...new Set([...String(text).matchAll(/{{\s*([^},\s]+)[^}]*}}/g)].map((match) => match[1])),
   ].sort();
 }
 
 function validate(bundle, source) {
   const problems = [];
   if (!bundle || typeof bundle !== 'object') return ['file illisible'];
-  if (GOLD.has(bundle.locale) || !bundle.locale)
-    problems.push(`langue refusée : ${bundle.locale}`);
+  if (GOLD.has(bundle.locale) || !bundle.locale) problems.push(`langue refusée : ${bundle.locale}`);
   const entries = Array.isArray(bundle.entries) ? bundle.entries : [];
   const seen = new Set();
   for (const entry of entries) {
@@ -78,12 +73,9 @@ function validate(bundle, source) {
       problems.push(`clé inconnue : ${entry.key}`);
       continue;
     }
-    const translation = typeof entry.translation === 'string'
-      ? entry.translation.trim()
-      : '';
+    const translation = typeof entry.translation === 'string' ? entry.translation.trim() : '';
     if (!translation) problems.push(`traduction vide : ${entry.key}`);
-    if (entry.review !== 'approved')
-      problems.push(`non approuvée : ${entry.key}`);
+    if (entry.review !== 'approved') problems.push(`non approuvée : ${entry.key}`);
     if (typeof entry.reviewer !== 'string' || !entry.reviewer.trim())
       problems.push(`relecteur manquant : ${entry.key}`);
     if (
@@ -95,8 +87,7 @@ function validate(bundle, source) {
     }
     const expected = placeholders(source[entry.key]);
     const got = placeholders(translation);
-    if (expected.join('|') !== got.join('|'))
-      problems.push(`variables modifiées : ${entry.key}`);
+    if (expected.join('|') !== got.join('|')) problems.push(`variables modifiées : ${entry.key}`);
   }
   for (const key of Object.keys(source))
     if (!seen.has(key)) problems.push(`clé manquante : ${key}`);
@@ -131,12 +122,8 @@ function main() {
   const files = argv.filter((arg) => arg !== '--write');
   if (!files.length) throw new Error('Aucune file fournie.');
 
-  const { SUPPORTED_LANGUAGES } = moduleExports(
-    path.join(ROOT, 'src/domains/i18n/config.ts'),
-  );
-  const source = flatten(
-    moduleExports(path.join(ROOT, 'src/i18n/locales/en.ts')).en.welcomeStory,
-  );
+  const { SUPPORTED_LANGUAGES } = moduleExports(path.join(ROOT, 'src/domains/i18n/config.ts'));
+  const source = flatten(moduleExports(path.join(ROOT, 'src/i18n/locales/en.ts')).en.welcomeStory);
 
   let applied = 0;
   let complete = 0;
@@ -146,8 +133,7 @@ function main() {
     const problems = validate(bundle, source);
     if (problems.length) {
       console.error(`✗ ${file}`);
-      for (const problem of problems.slice(0, 8))
-        console.error(`    ${problem}`);
+      for (const problem of problems.slice(0, 8)) console.error(`    ${problem}`);
       if (problems.length > 8) console.error(`    … ${problems.length - 8} autres`);
       process.exitCode = 1;
       continue;
@@ -174,24 +160,16 @@ function main() {
       fs.renameSync(temporary, localePath);
     }
     applied += 1;
-    console.log(
-      `${write ? '✓' : '·'} ${code}: ${bundle.entries.length} chaînes relues`,
-    );
+    console.log(`${write ? '✓' : '·'} ${code}: ${bundle.entries.length} chaînes relues`);
 
-    const dictionary = moduleExports(localePath)[
-      EXPORT_ALIASES[code] ?? code
-    ];
+    const dictionary = moduleExports(localePath)[EXPORT_ALIASES[code] ?? code];
     const coverage = flatten(dictionary?.welcomeStory ?? {});
     if (Object.keys(source).every((key) => key in coverage)) complete += 1;
     else pending.push(code);
   }
 
-  const targets = SUPPORTED_LANGUAGES.filter(
-    (language) => !GOLD.has(language.code),
-  ).length;
-  console.log(
-    `\n${applied} file(s) traitée(s)${write ? ' et écrite(s)' : ' (simulation)'}.`,
-  );
+  const targets = SUPPORTED_LANGUAGES.filter((language) => !GOLD.has(language.code)).length;
+  console.log(`\n${applied} file(s) traitée(s)${write ? ' et écrite(s)' : ' (simulation)'}.`);
   if (complete === targets)
     console.log(
       `Les ${targets} langues cibles portent maintenant le récit : l'étape suivante est d'enregistrer « welcomeStory » dans NAMESPACES et de retirer welcome-copy.ts.`,

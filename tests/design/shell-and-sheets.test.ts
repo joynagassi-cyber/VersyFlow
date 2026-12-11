@@ -30,7 +30,7 @@ describe('barre d’onglets', () => {
   it('l’indicateur d’onglet est toujours rendu (aucun saut de 4 px)', () => {
     expect(tabs).not.toMatch(/\{active && <span/);
     expect(tabs).toContain('className="tab-label"');
-    expect(tabs).toContain("pages.slice(0, 5)");
+    expect(tabs).toContain('pages.slice(0, 5)');
   });
 
   it('la navigation a un nom accessible traduit', () => {
@@ -62,7 +62,9 @@ describe('en-tête et tiroir', () => {
       const text = read(path);
       const buttons = text.match(/<button[\s\S]*?<\/button>/g) ?? [];
       for (const button of buttons) {
-        const hasText = /<\/DuoIcon>|>\s*\{t\(|>[A-Za-zÀ-ÿ]/.test(button.replace(/<DuoIcon[\s\S]*?\/>/, ''));
+        const hasText = /<\/DuoIcon>|>\s*\{t\(|>[A-Za-zÀ-ÿ]/.test(
+          button.replace(/<DuoIcon[\s\S]*?\/>/, ''),
+        );
         const labelled = /aria-label=/.test(button);
         expect(labelled || hasText, `${path} : une commande sans nom accessible`).toBe(true);
       }

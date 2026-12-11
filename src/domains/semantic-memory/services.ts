@@ -15,12 +15,7 @@
  *    belongs to.
  */
 
-import type {
-  Community,
-  Concept,
-  VerseConcept,
-  VerseRelation,
-} from './entities';
+import type { Community, Concept, VerseConcept, VerseRelation } from './entities';
 import type {
   ICommunityRepository,
   IConceptRepository,
@@ -74,10 +69,7 @@ export const DEFAULT_NEIGHBORHOOD_DEPTH = 1;
  * Structural (CHILD_OF) and associative (RELATED) only — CONTRASTS and
  * SUPPORTS are intentionally excluded to keep the graph walk focused.
  */
-export const NEIGHBORHOOD_EDGE_TYPES: ReadonlySet<string> = new Set([
-  'CHILD_OF',
-  'RELATED',
-]);
+export const NEIGHBORHOOD_EDGE_TYPES: ReadonlySet<string> = new Set(['CHILD_OF', 'RELATED']);
 
 export class SemanticQueryService {
   constructor(
@@ -127,28 +119,20 @@ export class SemanticQueryService {
       CONTRAST: 2,
       RELATED: 3,
     };
-    concepts.sort(
-      (a, b) =>
-        roleWeight[a.role] - roleWeight[b.role] ||
-        b.confidence - a.confidence,
-    );
+    concepts.sort((a, b) => roleWeight[a.role] - roleWeight[b.role] || b.confidence - a.confidence);
 
     // The community whose members include at least one of the verse's
     // concepts (the "community of the verse", when resolvable).
     const conceptIds = new Set(byConcept.keys());
     const community =
-      communities.find((c) => c.concept_ids.some((id) => conceptIds.has(id))) ??
-      null;
+      communities.find((c) => c.concept_ids.some((id) => conceptIds.has(id))) ?? null;
 
     return {
       verseKey,
       concepts,
       relatedVerses: relatedVerses.map((relation) => ({
         // The "other" side of the edge, relative to the queried verse.
-        verseKey:
-          relation.verse_a === verseKey
-            ? relation.verse_b
-            : relation.verse_a,
+        verseKey: relation.verse_a === verseKey ? relation.verse_b : relation.verse_a,
         relation,
       })),
       community,
@@ -182,10 +166,7 @@ export class SemanticQueryService {
         const edges = await this.conceptRepo.getConceptRelations(id);
         for (const edge of edges) {
           if (!NEIGHBORHOOD_EDGE_TYPES.has(edge.type)) continue;
-          const otherId =
-            edge.from_concept_id === id
-              ? edge.to_concept_id
-              : edge.from_concept_id;
+          const otherId = edge.from_concept_id === id ? edge.to_concept_id : edge.from_concept_id;
           if (visited.has(otherId)) continue;
           visited.add(otherId);
           const neighbor = await this.conceptRepo.getConcept(otherId);

@@ -20,14 +20,15 @@ export {
 export default function HomeScreen() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { status, records, due, logs, activeProfile, retry } =
-    useHomeOverview();
+  const { status, records, due, logs, activeProfile, retry } = useHomeOverview();
   const locale = normalizeLocaleCode(i18n.resolvedLanguage || i18n.language);
   const now = new Date();
   const recent = records.slice(0, 3);
   const passage = due[0] ?? recent[0];
-  const passageFontStyle = useScriptTextFonts(passage?.bibleVerseText ?? '',
-    DEFAULT_BIBLE_TRANSLATIONS.find(item => item.id === passage?.translationId)?.language);
+  const passageFontStyle = useScriptTextFonts(
+    passage?.bibleVerseText ?? '',
+    DEFAULT_BIBLE_TRANSLATIONS.find((item) => item.id === passage?.translationId)?.language,
+  );
   const reviewedToday = new Set(
     logs
       .filter((log) => localDayKey(log.answeredAt) === localDayKey(now))
@@ -49,9 +50,7 @@ export default function HomeScreen() {
             </p>
             <h1 className="display-title mt-2 break-words !font-sans !text-3xl !font-semibold tracking-tight text-text-primary md:text-4xl">
               {t('home.greeting', 'Bonjour')}
-              {activeProfile?.displayName
-                ? `, ${activeProfile.displayName}`
-                : ''}
+              {activeProfile?.displayName ? `, ${activeProfile.displayName}` : ''}
             </h1>
           </div>
           <button
@@ -84,9 +83,7 @@ export default function HomeScreen() {
           />
         ) : (
           <>
-            <WeekCalendar
-              events={logs.map((log) => ({ at: log.answeredAt }))}
-            />
+            <WeekCalendar events={logs.map((log) => ({ at: log.answeredAt }))} />
             <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
               <div className="min-w-0 space-y-7">
                 <section
@@ -101,17 +98,18 @@ export default function HomeScreen() {
                   </h2>
                   {passage ? (
                     <>
-                      <blockquote dir="auto" style={passageFontStyle} className="my-5 max-w-prose font-serif text-2xl leading-snug md:text-4xl">
+                      <blockquote
+                        dir="auto"
+                        style={passageFontStyle}
+                        className="my-5 max-w-prose font-serif text-2xl leading-snug md:text-4xl"
+                      >
                         {passage.bibleVerseText}
                       </blockquote>
                       <p dir="auto" className="mb-6 text-sm opacity-75">
                         {passage.bibleVerseReference ||
                           `${passage.bookId} ${passage.chapterNumber}:${passage.verseNumber}`}
                       </p>
-                      <Button
-                        className="min-h-12 rounded-xl"
-                        onClick={practice}
-                      >
+                      <Button className="min-h-12 rounded-xl" onClick={practice}>
                         {t('homeDesign.practicePassage')}
                       </Button>
                     </>
@@ -166,16 +164,11 @@ export default function HomeScreen() {
                               </span>
                               <span className="mt-1 block text-xs text-text-secondary">
                                 {record.lastReviewedAt
-                                  ? new Date(
-                                      record.lastReviewedAt,
-                                    ).toLocaleDateString(locale)
+                                  ? new Date(record.lastReviewedAt).toLocaleDateString(locale)
                                   : t('homeDesign.notReviewed')}
                               </span>
                             </span>
-                            <span
-                              aria-hidden="true"
-                              className="text-text-secondary"
-                            >
+                            <span aria-hidden="true" className="text-text-secondary">
                               →
                             </span>
                           </button>
@@ -197,9 +190,7 @@ export default function HomeScreen() {
                   <p className="my-4 text-5xl font-semibold tabular-nums text-text-primary">
                     {formatLocaleInteger(due.length, locale)}
                   </p>
-                  <p className="mb-5 text-sm text-text-secondary">
-                    {t('homeDesign.remaining')}
-                  </p>
+                  <p className="mb-5 text-sm text-text-secondary">{t('homeDesign.remaining')}</p>
                   {due.length > 0 ? (
                     <Button
                       variant="outline"
@@ -209,9 +200,7 @@ export default function HomeScreen() {
                       {t('review.startReview')}
                     </Button>
                   ) : (
-                    <p className="text-sm text-text-secondary">
-                      {t('homeDesign.upToDate')}
-                    </p>
+                    <p className="text-sm text-text-secondary">{t('homeDesign.upToDate')}</p>
                   )}
                   <p className="mt-4 border-t border-border pt-4 text-xs text-text-secondary">
                     {t('homeDesign.reviewedToday', { count: reviewedToday })}

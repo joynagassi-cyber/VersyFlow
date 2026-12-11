@@ -23,19 +23,11 @@ import {
 } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
 import { useAuthStore } from '@/store/auth-store';
 import { isMockMode } from '@/dev/mode';
-import {
-  useSettingsStore,
-  type BibleVersionType,
-} from '@/store/settings-store';
+import { useSettingsStore, type BibleVersionType } from '@/store/settings-store';
 import { getTranslationDisplayInfo } from '@/services/bible-translation-names';
 import { fireAndForget } from '@/lib/fire-and-forget';
 
@@ -70,8 +62,7 @@ export default function SettingsScreen() {
     navigate('/auth');
   };
 
-  const displayName =
-    user?.display_name || t('settings.localUser', 'Utilisateur');
+  const displayName = user?.display_name || t('settings.localUser', 'Utilisateur');
   const bibleTranslation = useSettingsStore((s) => s.bibleTranslation);
   const bibleVersionType = useSettingsStore((s) => s.bibleVersionType);
   const setBibleVersionType = useSettingsStore((s) => s.setBibleVersionType);
@@ -82,10 +73,7 @@ export default function SettingsScreen() {
   // New features, and Bottom-nav page toggles.
   const groups: { title: string; items: Row[] }[] = [
     {
-      title: t(
-        'settings.activitiesSection',
-        'Activités & Données personnelles',
-      ),
+      title: t('settings.activitiesSection', 'Activités & Données personnelles'),
       items: [
         {
           label: t('settings.dataRow', 'Mes activités, tags & highlights'),
@@ -194,10 +182,7 @@ export default function SettingsScreen() {
             title: t('settings.devSection', 'Test & Développement'),
             items: [
               {
-                label: t(
-                  'settings.devPanel',
-                  'Panneau de test (mock, données locales)',
-                ),
+                label: t('settings.devPanel', 'Panneau de test (mock, données locales)'),
                 icon: Beaker,
                 to: '/dev',
               },
@@ -208,10 +193,7 @@ export default function SettingsScreen() {
   ];
 
   return (
-    <FullScreenPage
-      title={t('settings.allSettings', 'Tous les réglages')}
-      showBack
-    >
+    <FullScreenPage title={t('settings.allSettings', 'Tous les réglages')} showBack>
       <div className="screen-column space-y-5">
         {/* Profile card — premium avatar (photo → vector illustration fallback) */}
         <button
@@ -229,11 +211,7 @@ export default function SettingsScreen() {
                 : t('settings.localMode', 'Mode local')}
             </span>
           </span>
-          <DuoIcon
-            icon={ChevronRight}
-            size={20}
-            className="directional text-text-muted"
-          />
+          <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
         </button>
 
         {/* Carte Bible — une seule surface large : traduction active,
@@ -250,15 +228,11 @@ export default function SettingsScreen() {
               <DuoIcon icon={BookText} size={24} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="settings-bible-kicker">
-                {t('settings.bibleSection', 'Bible')}
-              </span>
+              <span className="settings-bible-kicker">{t('settings.bibleSection', 'Bible')}</span>
               <span className="settings-bible-name">
                 {translationInfo.abbreviation}
                 {translationInfo.abbreviation !== translationInfo.name && (
-                  <span className="settings-bible-alias">
-                    {' '}· {translationInfo.name}
-                  </span>
+                  <span className="settings-bible-alias"> · {translationInfo.name}</span>
                 )}
               </span>
               <span className="settings-bible-meta">
@@ -296,8 +270,7 @@ export default function SettingsScreen() {
         {groups
           .filter(
             (group) =>
-              !isDesktop ||
-              !group.items.some((item) => item.to === '/settings/navigation'),
+              !isDesktop || !group.items.some((item) => item.to === '/settings/navigation'),
           )
           .map((group, gi) => (
             <div key={gi}>
@@ -315,14 +288,8 @@ export default function SettingsScreen() {
                     }
                   >
                     <span className="flex items-center gap-3">
-                      <DuoIcon
-                        icon={item.icon}
-                        size={20}
-                        className="text-text-muted"
-                      />
-                      <span className="text-base text-text-primary">
-                        {item.label}
-                      </span>
+                      <DuoIcon icon={item.icon} size={20} className="text-text-muted" />
+                      <span className="text-base text-text-primary">{item.label}</span>
                     </span>
                     <DuoIcon
                       icon={ChevronRight}
@@ -360,24 +327,13 @@ export default function SettingsScreen() {
             {t('settings.signOutTitle', 'Deconnexion')}
           </DialogTitle>
           <DialogDescription className="mt-2 text-sm text-text-secondary">
-            {t(
-              'settings.signOutConfirm',
-              'Etes-vous sur de vouloir vous deconnecter ?',
-            )}
+            {t('settings.signOutConfirm', 'Etes-vous sur de vouloir vous deconnecter ?')}
           </DialogDescription>
           <div className="mt-5 flex gap-3">
-            <Button
-              variant="ghost"
-              className="flex-1"
-              onClick={() => setShowConfirm(false)}
-            >
+            <Button variant="ghost" className="flex-1" onClick={() => setShowConfirm(false)}>
               {t('common.cancel', 'Annuler')}
             </Button>
-            <Button
-              variant="destructive"
-              className="flex-1"
-              onClick={handleSignOut}
-            >
+            <Button variant="destructive" className="flex-1" onClick={handleSignOut}>
               {t('settings.signOut', 'Deconnexion')}
             </Button>
           </div>

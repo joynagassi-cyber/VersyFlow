@@ -5,7 +5,12 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { FamilyInvitationService } from '@/domains/family-invitation/service';
-import { generateQRPayload, parseQRPayload, extractTokenFromQR, formatTokenDisplay } from '@/services/qr-generator';
+import {
+  generateQRPayload,
+  parseQRPayload,
+  extractTokenFromQR,
+  formatTokenDisplay,
+} from '@/services/qr-generator';
 
 describe('Family Invitation Service', () => {
   let mockRepo: any;
@@ -16,8 +21,9 @@ describe('Family Invitation Service', () => {
     mockRepo = {
       invitations: new Map(),
       findById: vi.fn(async (id: string) => mockRepo.invitations.get(id) || null),
-      findByToken: vi.fn(async (token: string) =>
-        Array.from(mockRepo.invitations.values()).find((i: any) => i.token === token) || null
+      findByToken: vi.fn(
+        async (token: string) =>
+          Array.from(mockRepo.invitations.values()).find((i: any) => i.token === token) || null,
       ),
       create: vi.fn(async (inv: any) => {
         const id = `inv-${Date.now()}`;
@@ -51,7 +57,7 @@ describe('Family Invitation Service', () => {
     };
 
     mockFamilyRepo = {
-      findById: vi.fn(async (id: string) => id ? { id, ownerId: 'user-1', name: 'Test' } : null),
+      findById: vi.fn(async (id: string) => (id ? { id, ownerId: 'user-1', name: 'Test' } : null)),
     };
 
     service = new FamilyInvitationService(mockRepo, mockFamilyRepo);

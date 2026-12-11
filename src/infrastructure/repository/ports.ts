@@ -10,7 +10,11 @@
  * single composition root (`./index`), never the screens.
  */
 
-import type { MemorizationRecord, MemorizationStatus, ReviewLogEntry } from '@/domains/memorization/entities';
+import type {
+  MemorizationRecord,
+  MemorizationStatus,
+  ReviewLogEntry,
+} from '@/domains/memorization/entities';
 
 export interface MemorizationUpsertOptions {
   /**
@@ -55,9 +59,7 @@ export interface IMemorizationRepository {
     userId: string,
     persistedId: string,
     expectedWritten: MemorizationRecord,
-    previousRecord:
-      | Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>
-      | null,
+    previousRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'> | null,
   ): Promise<boolean>;
   /** Deterministic record id for a verse tuple. */
   computeId(
@@ -101,9 +103,7 @@ export function normalizeEndVerse(
   verseNumber: number,
   endVerse?: number | null,
 ): number | undefined {
-  return typeof endVerse === 'number' &&
-    Number.isFinite(endVerse) &&
-    endVerse > verseNumber
+  return typeof endVerse === 'number' && Number.isFinite(endVerse) && endVerse > verseNumber
     ? endVerse
     : undefined;
 }
@@ -161,8 +161,7 @@ export function isLegacyPerVersePassageSegment(
   }
 
   const singleVerseKey = `${record.bookId}:${record.chapterNumber}:${record.verseNumber}:${record.translationId}`;
-  const hasSingleVerseKey =
-    record.targetId === singleVerseKey || record.id === singleVerseKey;
+  const hasSingleVerseKey = record.targetId === singleVerseKey || record.id === singleVerseKey;
 
   if (Array.isArray(record.verseTexts) && record.verseTexts.length > 1) {
     const nonEmptyTexts = extractNonEmptyVerseTexts(record.verseTexts);
@@ -170,10 +169,7 @@ export function isLegacyPerVersePassageSegment(
 
     if (trimmedBody.length > 0 && nonEmptyTexts.length > 1) {
       // Middle/later verse of a legacy passage session: body matches verseTexts[1..]
-      if (
-        trimmedBody !== nonEmptyTexts[0] &&
-        nonEmptyTexts.slice(1).includes(trimmedBody)
-      ) {
+      if (trimmedBody !== nonEmptyTexts[0] && nonEmptyTexts.slice(1).includes(trimmedBody)) {
         return true;
       }
 
@@ -301,10 +297,7 @@ export function recordUuid(
  */
 export function legacySingleVerseRecordUuid(
   userId: string,
-  record: Pick<
-    MemorizationRecord,
-    'bookId' | 'chapterNumber' | 'verseNumber' | 'translationId'
-  >,
+  record: Pick<MemorizationRecord, 'bookId' | 'chapterNumber' | 'verseNumber' | 'translationId'>,
 ): string {
   const seed = [
     userId,

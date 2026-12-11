@@ -10,7 +10,9 @@ const corpora = {
 };
 
 function countsFor(dir) {
-  const files = readdirSync(dir).filter((f) => f.endsWith('.usfm')).sort();
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.usfm'))
+    .sort();
   const all = files.map((f) => readFileSync(join(dir, f), 'utf-8')).join('\n');
   const doc = USFMAdapter.parse(all);
   const perBook: Record<string, number> = {};
@@ -35,4 +37,7 @@ for (const k of keys) {
   console.log(k.padEnd(6), vals.join(' '), diff ? '  <-- DIFF' : '');
 }
 const tot = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
-console.log('TOTAL', [tot(results.fraLSG_usfm), tot(results.fra_fob_usfm), tot(results.frajnd_usfm)].join(' '));
+console.log(
+  'TOTAL',
+  [tot(results.fraLSG_usfm), tot(results.fra_fob_usfm), tot(results.frajnd_usfm)].join(' '),
+);

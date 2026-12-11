@@ -6,9 +6,17 @@ export function hasCompletedOnboarding(accountId: string | null | undefined): bo
   if (!accountId) return false;
   try {
     const value: unknown = JSON.parse(localStorage.getItem(PREFIX + accountId) || 'null');
-    return !!value && typeof value === 'object' && 'accountId' in value && value.accountId === accountId
-      && 'version' in value && value.version === 2;
-  } catch { return false; }
+    return (
+      !!value &&
+      typeof value === 'object' &&
+      'accountId' in value &&
+      value.accountId === accountId &&
+      'version' in value &&
+      value.version === 2
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function rememberOnboardingCompletion(accountId: string): void {
@@ -28,5 +36,6 @@ export async function completeOnboardingForAccount(accountId: string): Promise<v
 export function restoreOnboardingCompletion(accountId: string | null | undefined): void {
   if (!accountId) return;
   if (useSettingsStore.getState().onboardingCompleted) rememberOnboardingCompletion(accountId);
-  else if (hasCompletedOnboarding(accountId)) useSettingsStore.setState({ onboardingCompleted: true });
+  else if (hasCompletedOnboarding(accountId))
+    useSettingsStore.setState({ onboardingCompleted: true });
 }

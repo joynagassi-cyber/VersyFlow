@@ -92,10 +92,9 @@ describe('USFMAdapter (structural, §50 multi-style)', () => {
   });
 
   it('reports a multi-book corpus (book switches on id)', () => {
-    const two = USFMAdapter.parse([
-      '\\id GEN\n\\c 1\n\\v 1 un\n',
-      '\\id MAT\n\\c 1\n\\v 1 deux\n',
-    ].join(''));
+    const two = USFMAdapter.parse(
+      ['\\id GEN\n\\c 1\n\\v 1 un\n', '\\id MAT\n\\c 1\n\\v 1 deux\n'].join(''),
+    );
     expect(two.books.map((b) => b.id)).toEqual(['GEN', 'MAT']);
   });
 
@@ -104,7 +103,9 @@ describe('USFMAdapter (structural, §50 multi-style)', () => {
     // omits \v 6; arbnav ACT 15 omits \v 26; pesopcb GEN 25 omits \v 8).
     // The adapter rennumbers down so numbering stays consecutive; the
     // validator no longer raises VERSE_GAP on such corpora.
-    const doc = USFMAdapter.parse('\\id EST\n\\c 4\n\\v 1 a\n\\v 2 b\n\\v 3 c\n\\v 4 d\n\\v 5 e\n\\v 7 f\n');
+    const doc = USFMAdapter.parse(
+      '\\id EST\n\\c 4\n\\v 1 a\n\\v 2 b\n\\v 3 c\n\\v 4 d\n\\v 5 e\n\\v 7 f\n',
+    );
     const ch = doc.books[0].chapters[0];
     expect(ch.verses.map((v) => v.number)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(ch.verses[5].text).toBe('f');

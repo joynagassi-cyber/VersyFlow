@@ -4,9 +4,21 @@ import { formatProgressLabel } from '@/lib/progress-label';
 
 describe('Progression premium', () => {
   it('formate les étiquettes sans variables littérales pour 0, 1 et 2', () => {
-    expect([0, 1, 2].map((n) => formatProgressLabel('Maîtrisé{plural}', n, 'fr'))).toEqual(['Maîtrisé', 'Maîtrisé', 'Maîtrisés']);
-    expect([0, 1, 2].map((n) => formatProgressLabel('jours', n, 'fr'))).toEqual(['jour', 'jour', 'jours']);
-    expect([0, 1, 2].map((n) => formatProgressLabel('days', n, 'en'))).toEqual(['days', 'day', 'days']);
+    expect([0, 1, 2].map((n) => formatProgressLabel('Maîtrisé{plural}', n, 'fr'))).toEqual([
+      'Maîtrisé',
+      'Maîtrisé',
+      'Maîtrisés',
+    ]);
+    expect([0, 1, 2].map((n) => formatProgressLabel('jours', n, 'fr'))).toEqual([
+      'jour',
+      'jour',
+      'jours',
+    ]);
+    expect([0, 1, 2].map((n) => formatProgressLabel('days', n, 'en'))).toEqual([
+      'days',
+      'day',
+      'days',
+    ]);
     expect(formatProgressLabel('{count} mastered', 2, 'en')).toBe('2 mastered');
   });
   it('conserve les données du service et distingue une comparaison impossible', () => {

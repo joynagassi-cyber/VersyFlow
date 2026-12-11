@@ -8,9 +8,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  AlertCircleIcon as AlertCircle,
-} from '@/components/ui/solar-icons';
+import { AlertCircleIcon as AlertCircle } from '@/components/ui/solar-icons';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
@@ -100,11 +98,18 @@ export default function ReviewSummaryScreen() {
       {/* §06 / §27 : le bilan global ne prétend pas mesurer cette séance. */}
       <section className="py-8" aria-labelledby="review-overview">
         <p className="section-label">{t('practice.sessionEnd')}</p>
-        <h2 id="review-overview" className="mt-4 font-serif text-2xl">{t('practice.journeyOverview')}</h2>
-        <p className="mt-4 max-w-prose text-base leading-relaxed text-text-secondary">{t('practice.globalStatsHint')}</p>
+        <h2 id="review-overview" className="mt-4 font-serif text-2xl">
+          {t('practice.journeyOverview')}
+        </h2>
+        <p className="mt-4 max-w-prose text-base leading-relaxed text-text-secondary">
+          {t('practice.globalStatsHint')}
+        </p>
         <dl className="my-8 divide-y divide-border border-y border-border">
           {statCards.map((card) => (
-            <div key={card.label} className="flex flex-wrap items-baseline justify-between gap-4 py-5">
+            <div
+              key={card.label}
+              className="flex flex-wrap items-baseline justify-between gap-4 py-5"
+            >
               <dt className="text-base text-text-secondary">{card.label}</dt>
               <dd className="stat-value text-2xl">{card.value}</dd>
             </div>

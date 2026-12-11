@@ -15,8 +15,7 @@ import { defineConfig } from 'cypress';
  */
 export default defineConfig({
   e2e: {
-    baseUrl:
-      process.env.CYPRESS_BASE_URL || 'https://versyflow.onrender.com',
+    baseUrl: process.env.CYPRESS_BASE_URL || 'https://versyflow.onrender.com',
     // TypeScript via tsconfig-paths/register (Cypress 16 ships TS support).
     supportFile: 'cypress/support/e2e.ts',
     specPattern: 'cypress/e2e/**/*.cy.ts',

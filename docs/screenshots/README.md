@@ -40,12 +40,12 @@ Le script :
 
 ## Ce qu'une capture doit montrer
 
-| Largeur | Ce qui doit changer | Ce qui ne doit pas arriver |
-| --- | --- | --- |
-| 390 | barre d'onglets basse, contenu en une colonne | colonne plus large que l'écran, texte coupé |
-| 768 | rail **replié** (72 px) à gauche, barre basse **disparue** | les deux navigations montées en même temps |
-| 1024 | rail **dépliable** (236 px), colonne de lecture centrée | contenu collé au rail, largeur qui saute |
-| 1440 | même coquille, marges qui grandissent | lignes de lecture de 1 400 px |
+| Largeur | Ce qui doit changer                                        | Ce qui ne doit pas arriver                  |
+| ------- | ---------------------------------------------------------- | ------------------------------------------- |
+| 390     | barre d'onglets basse, contenu en une colonne              | colonne plus large que l'écran, texte coupé |
+| 768     | rail **replié** (72 px) à gauche, barre basse **disparue** | les deux navigations montées en même temps  |
+| 1024    | rail **dépliable** (236 px), colonne de lecture centrée    | contenu collé au rail, largeur qui saute    |
+| 1440    | même coquille, marges qui grandissent                      | lignes de lecture de 1 400 px               |
 
 Une fois les captures produites, elles se versionnent dans ce dossier et le
 tableau de `docs/plan/verification-manuelle.md` peut être coché — avec la date et
@@ -56,12 +56,12 @@ la personne, pas seulement la coche.
 Ce qui **est** vérifié automatiquement, et qui remplace une partie du contrôle
 visuel :
 
-| Contrôle | Commande | Ce qu'elle prouve |
-| --- | --- | --- |
-| Jetons et contrastes | `node scripts/audit-plan.mjs` | 390 paires texte/fond ≥ 4,5:1 |
-| Règles UX/UI | `node scripts/audit-playbook.mjs` | 77 règles mesurées dans la source |
-| Mesures de colonne | `npx vitest run tests/design` | une seule mesure de lecture, un seul plafond |
-| Coquilles | `tests/design/app-shells.test.ts` | une seule navigation montée par palier |
+| Contrôle             | Commande                          | Ce qu'elle prouve                            |
+| -------------------- | --------------------------------- | -------------------------------------------- |
+| Jetons et contrastes | `node scripts/audit-plan.mjs`     | 390 paires texte/fond ≥ 4,5:1                |
+| Règles UX/UI         | `node scripts/audit-playbook.mjs` | 77 règles mesurées dans la source            |
+| Mesures de colonne   | `npx vitest run tests/design`     | une seule mesure de lecture, un seul plafond |
+| Coquilles            | `tests/design/app-shells.test.ts` | une seule navigation montée par palier       |
 
 Ce que ces commandes ne remplacent pas : la lisibilité perçue, l'effet réel du
 verre, et le geste sur un appareil. C'est exactement ce que les captures

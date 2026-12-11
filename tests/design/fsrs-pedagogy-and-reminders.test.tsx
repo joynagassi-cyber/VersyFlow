@@ -72,19 +72,13 @@ describe('FSRS non-mechanical pedagogy & intelligent spaced reminders UI', () =>
   });
 
   it('ModeWrite detects repeated-word occurrence misses, displays FSRS intervals, and emits wordObservations', async () => {
-    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(
-      () => Promise.resolve(),
+    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(() =>
+      Promise.resolve(),
     );
     const jean1 =
       'Au commencement était la Parole, et la Parole était avec Dieu, et la Parole était Dieu.';
 
-    render(
-      <ModeWrite
-        text={jean1}
-        referenceLabel="Jean 1:1"
-        onRate={onRate}
-      />,
-    );
+    render(<ModeWrite text={jean1} referenceLabel="Jean 1:1" onRate={onRate} />);
 
     fireEvent.change(screen.getByLabelText('workspace.referenceFromMemory'), {
       target: { value: 'Jean 1:1' },
@@ -120,8 +114,8 @@ describe('FSRS non-mechanical pedagogy & intelligent spaced reminders UI', () =>
   });
 
   it('ModeMask reconciles low-density cloze realistically and sends maskRatio + wordObservations', async () => {
-    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(
-      () => Promise.resolve(),
+    const onRate = vi.fn<(rating: Rating, meta?: WorkspaceRateContext) => Promise<void>>(() =>
+      Promise.resolve(),
     );
     const text = "L'Éternel est mon berger je ne manquerai de rien";
 
@@ -167,19 +161,17 @@ describe('FSRS non-mechanical pedagogy & intelligent spaced reminders UI', () =>
     );
 
     await waitFor(() => {
-      expect(
-        screen.getByText(/Accompagnement intelligent & relances espacées/i),
-      ).toBeTruthy();
+      expect(screen.getByText(/Accompagnement intelligent & relances espacées/i)).toBeTruthy();
     });
     expect(screen.getByText(/Protection sommeil active/i)).toBeTruthy();
     // Honest Web browser limitation note is surfaced when not running on a native device
     expect(
-      screen.getByText(/les notifications en arrière-plan \(navigateur fermé\) nécessitent l’application mobile/i),
+      screen.getByText(
+        /les notifications en arrière-plan \(navigateur fermé\) nécessitent l’application mobile/i,
+      ),
     ).toBeTruthy();
 
-    fireEvent.click(
-      screen.getByRole('button', { name: /Tester un rappel bienveillant/i }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: /Tester un rappel bienveillant/i }));
     await waitFor(() => {
       expect(screen.getByRole('status')).toBeTruthy();
     });

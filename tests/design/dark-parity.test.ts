@@ -42,7 +42,7 @@ const light = bodyOf(LIGHT);
 const dark = bodyOf(DARK);
 /** Bloc commun aux deux modes (sélecteurs listés ensemble). */
 const shared = css.slice(
-  css.indexOf(':root,\n:root[data-theme=\'light\'],\n:root[data-theme=\'dark\'],'),
+  css.indexOf(":root,\n:root[data-theme='light'],\n:root[data-theme='dark'],"),
   css.indexOf(LIGHT),
 );
 
@@ -138,7 +138,9 @@ describe('conformité — même formule, même rôle, dans les deux modes', () =
   it('les surfaces d’accent sont peintes par une règle unique', () => {
     // Une seule règle, sans préfixe de mode : c'est la définition de
     // « conforme ». Les mêmes sélecteurs ne doivent pas exister en double.
-    const base = css.match(/\.mobile-tabs \[aria-current='page'\] > \.bg-primary,\n\.desktop-rail button\.bg-primary,/);
+    const base = css.match(
+      /\.mobile-tabs \[aria-current='page'\] > \.bg-primary,\n\.desktop-rail button\.bg-primary,/,
+    );
     expect(base).not.toBeNull();
     expect(css).not.toMatch(/html\[data-theme='dark'\] \.desktop-rail button\.bg-primary/);
     expect(css).not.toMatch(/html\[data-theme='dark'\] \.mobile-header \.text-primary/);
@@ -209,7 +211,10 @@ describe('contraste des encres de mode', () => {
       ['sombre — secondaire/surface', '#cbb3c0', '#1e1e1e'],
     ] as const;
     for (const [label, fg, bg] of pairs) {
-      expect(contrast(fg, bg), `${label} = ${contrast(fg, bg).toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrast(fg, bg),
+        `${label} = ${contrast(fg, bg).toFixed(2)}:1`,
+      ).toBeGreaterThanOrEqual(4.5);
     }
   });
 
@@ -244,7 +249,10 @@ describe('chrome du navigateur', () => {
 
     // Sur un document sans balise, elle est créée plutôt que silencieusement
     // ignorée : une barre non alignée est un défaut visible sur mobile.
-    const doc = new DOMParser().parseFromString('<html><head></head><body></body></html>', 'text/html');
+    const doc = new DOMParser().parseFromString(
+      '<html><head></head><body></body></html>',
+      'text/html',
+    );
     applyThemeColor('18, 18, 18', doc);
     expect(doc.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#121212');
   });

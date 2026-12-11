@@ -10,10 +10,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  AlertCircleIcon as AlertCircle,
-  Tick02Icon as Tick,
-} from '@/components/ui/solar-icons';
+import { AlertCircleIcon as AlertCircle, Tick02Icon as Tick } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
@@ -55,7 +52,9 @@ export default function FamilyCreateScreen() {
       navigate('/family/profile', { replace: true });
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : t('errors.unknownError', 'Une erreur inattendue est survenue'),
+        e instanceof Error
+          ? e.message
+          : t('errors.unknownError', 'Une erreur inattendue est survenue'),
       );
     } finally {
       setBusy(false);
@@ -105,7 +104,11 @@ export default function FamilyCreateScreen() {
         </SectionCard>
 
         <SectionCard title={t('familyPlus.iconLabel', 'Icône')}>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t('familyPlus.iconLabel', 'Icône')}>
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label={t('familyPlus.iconLabel', 'Icône')}
+          >
             {FAMILY_ICONS.map((entry) => {
               const active = entry.name === icon;
               return (

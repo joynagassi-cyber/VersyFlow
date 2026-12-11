@@ -17,6 +17,7 @@
 ### Détail écran par écran
 
 #### Écran Bienvenue
+
 - Logo VersyFlow animé
 - Tagline "Mémorisation biblique intuitive"
 - Bouton "Commencer"
@@ -24,6 +25,7 @@
 - Option Skip pour retour à l'écran onboarding ultérieur
 
 #### Choix Langue Interface
+
 - Grid de cartes avec drapeaux/noms natifs
 - Groupé par région (Européen, Moyen-Orient, Asie)
 - RTL détecté automatiquement pour l'arabe
@@ -31,6 +33,7 @@
 - Navigation vers écran traduction ou Accueil si déjà configuré
 
 #### Choix Traduction Biblique
+
 - Liste des traductions disponibles
 - LSG sélectionnée par défaut
 - Description de chaque traduction (année, style, accessibilité)
@@ -38,6 +41,7 @@
 - Persistance dans settings.bibleTranslation
 
 ### Cas d'erreur
+
 - Si utilisateur quitte onboarding → onboarding montré à prochain lancement
 - Si langue non disponible → fallback FR puis EN
 - Si traduction non téléchargée → auto-download puis continue
@@ -84,6 +88,7 @@
 10. **Retour Accueil** → le verset passe au statut "En cours"
 
 ### Cas d'erreur
+
 - Session interrompue → progression sauvegardée, reprend au même mot
 - Retour/arrière pendant session → demande confirmation ("Quitter sans mémoriser?")
 
@@ -114,22 +119,26 @@
 ### Détail des états de navigation
 
 **État 1: Liste des Livres**
+
 - 2 sections: Ancien Testament (39 livres), Nouveau Testament (27 livres)
 - Chaque livre: nom + nombre de chapitres
 - Recherche rapide par nom ou abrégé
 
 **État 2: Liste des Chapitres**
+
 - Grille de chapitres avec numéro + nombre de versets
 - Chapitres avec versets déjà mémorisés indicator visuel
 - Filtrage possible par nombre de versets
 
 **État 3: Liste des Versets**
+
 - Verset par verset avec texte complet
 - Indicateur de statut mémorisation en bord gauche
 - Barre de recherche par numéro de verset
 - Option "verset aléatoire"
 
 **État 4: Carte Verset Détaillée**
+
 - Texte complet affiché en grand
 - Référence claire
 - Statut de mémorisation
@@ -166,7 +175,9 @@
 ```
 
 ### Critère d'urgence FSRS
+
 Les versets sont triés par ordre de priorité:
+
 1. **Overdue** (en retard) — date de révision dépassée
 2. **Scheduled** (à jour mais bientôt) — révision prévue dans les 24h
 3. **New** (prochains) — sous les 48h
@@ -182,6 +193,7 @@ Les versets sont triés par ordre de priorité:
 7. **Suivant** → passe au verset suivant dans la file
 
 ### Cas d'erreur
+
 - Session interrompue → progression sauvegardée, reprend au verset suivant
 - Moteur FSRS indisponible → fallback SM-2 en JS (journalisé)
 
@@ -224,6 +236,7 @@ Les versets sont triés par ordre de priorité:
 ```
 
 ### Sous-flow: Réinitialisation progressive
+
 1. Tape "Réinitialiser la progression"
 2. Modal destructive apparaît: "Êtes-vous sûr? Cela supprimera TOUS vos versets mémorisés et historiques de révision."
 3. Champ texte obligatoire: taper "SUPPRIMER" pour confirmer
@@ -235,23 +248,29 @@ Les versets sont triés par ordre de priorité:
 ## 7. Flow: Cas d'Erreur et Reprise
 
 ### Sans connexion internet
+
 → **Behavior**: Rien ne se passe de visible. L'app fonctionne 100% offline. Aucun error message nécessaire.
 
 ### Corruption base de données locale
+
 → **Recovery**: Auto-backup vérifié au démarrage. Si corruption détectée: propose restoration depuis backup.
 
 ### Moteur FSRS indisponible (échec chargement WASM)
+
 → **Fallback**: Algorithme SM-2 simplifié intégré en JS comme fallback temporaire. Logguer l'event.
 
 ### Traduction biblique non trouvée
+
 → **Recovery**: Reset à LSG par défaut. Message utilisateur: "Traduction réinitialisée à LSG".
 
 ### Verset référencé introuvable
+
 → **Recovery**: Toast "Verset non disponible dans cette traduction" + redirect vers liste des chapitres.
 
 ### Erreur de navigation (écran inexistant)
+
 → **Recovery**: Redirection automatique vers Accueil + log d'erreur.
 
 ---
 
-*Document approuvé. Transmis à l'Agent D (UI/Design System) pour spécification des écrans.*
+_Document approuvé. Transmis à l'Agent D (UI/Design System) pour spécification des écrans._

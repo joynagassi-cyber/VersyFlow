@@ -155,7 +155,12 @@ describe('primitives de graphique', () => {
 
   it('les barres portent une infobulle par valeur', () => {
     const { container } = render(
-      <BarChart data={[{ label: 'lun', value: 3 }, { label: 'mar', value: 0 }]} />,
+      <BarChart
+        data={[
+          { label: 'lun', value: 3 },
+          { label: 'mar', value: 0 },
+        ]}
+      />,
     );
     expect(container.querySelectorAll('span[title]')).toHaveLength(2);
   });
@@ -173,7 +178,14 @@ describe('primitives de graphique', () => {
   });
 
   it('la courbe dessine une aire et une ligne', () => {
-    const { container } = render(<AreaChart data={[{ label: 'a', value: 1 }, { label: 'b', value: 4 }]} />);
+    const { container } = render(
+      <AreaChart
+        data={[
+          { label: 'a', value: 1 },
+          { label: 'b', value: 4 },
+        ]}
+      />,
+    );
     expect(container.querySelector('path[fill^="url(#area-"]')).toBeTruthy();
     expect(container.querySelectorAll('path[stroke]').length).toBeGreaterThanOrEqual(1);
   });
@@ -194,7 +206,12 @@ describe('primitives de graphique', () => {
 
   it('le radar exige trois axes et positionne chaque sommet', () => {
     const { container, rerender } = render(
-      <RadarChart axes={[{ label: 'a', value: 1 }, { label: 'b', value: 0.5 }]} />,
+      <RadarChart
+        axes={[
+          { label: 'a', value: 1 },
+          { label: 'b', value: 0.5 },
+        ]}
+      />,
     );
     expect(container.firstChild).toBeNull();
     rerender(
@@ -229,7 +246,14 @@ describe('primitives de graphique', () => {
   });
 
   it('les barres horizontales affichent libellé et valeur', () => {
-    render(<HorizontalBars data={[{ label: 'JOH', value: 7 }, { label: 'PSA', value: 3 }]} />);
+    render(
+      <HorizontalBars
+        data={[
+          { label: 'JOH', value: 7 },
+          { label: 'PSA', value: 3 },
+        ]}
+      />,
+    );
     expect(screen.getByText('JOH')).toBeInTheDocument();
     expect(screen.getByText('7')).toBeInTheDocument();
   });
@@ -243,7 +267,11 @@ describe('primitives de graphique', () => {
 describe('vignettes de synthèse', () => {
   it('la bande hebdomadaire dessine sept barres et nomme la valeur', () => {
     const { container } = render(
-      <WeekStrip values={[0, 3, 1, 0, 5, 2, 4]} labels={['L', 'M', 'M', 'J', 'V', 'S', 'D']} todayIndex={6} />,
+      <WeekStrip
+        values={[0, 3, 1, 0, 5, 2, 4]}
+        labels={['L', 'M', 'M', 'J', 'V', 'S', 'D']}
+        todayIndex={6}
+      />,
     );
     expect(container.querySelectorAll('span[title]')).toHaveLength(7);
     expect(container.textContent).toContain('D');
@@ -259,7 +287,9 @@ describe('vignettes de synthèse', () => {
   });
 
   it('la matrice de points expose une pastille par jour', () => {
-    const { container } = render(<DotMatrix values={Array.from({ length: 14 }, (_, i) => i)} columns={7} />);
+    const { container } = render(
+      <DotMatrix values={Array.from({ length: 14 }, (_, i) => i)} columns={7} />,
+    );
     expect(container.querySelectorAll('span[title]')).toHaveLength(14);
   });
 

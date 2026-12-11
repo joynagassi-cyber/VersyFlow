@@ -1,9 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import {
-  parseBackup,
-  importBackup,
-  MAX_BACKUP_BYTES,
-} from '@/services/backup-service';
+import { parseBackup, importBackup, MAX_BACKUP_BYTES } from '@/services/backup-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 export const sample = {
   bookId: 'joh',
@@ -42,10 +38,7 @@ const record = (verse = 16) =>
 describe('backup — validated additive import', () => {
   it('accepts v1 and legacy arrays, strips foreign ownership and unknown fields', () => {
     const input = { ...record(), userId: 'foreign', unknown: 'ignored' };
-    for (const payload of [
-      [input],
-      { app: 'versyflow', version: 1, records: [input] },
-    ]) {
+    for (const payload of [[input], { app: 'versyflow', version: 1, records: [input] }]) {
       const parsed = parseBackup(JSON.stringify(payload));
       expect(parsed).toEqual([sample]);
     }
@@ -72,9 +65,7 @@ describe('backup — validated additive import', () => {
   });
   it('validates the whole list rather than silently skipping malformed rows', () => {
     expect(() =>
-      parseBackup(
-        JSON.stringify([sample, { bookId: 'joh', translationId: 'lsg' }]),
-      ),
+      parseBackup(JSON.stringify([sample, { bookId: 'joh', translationId: 'lsg' }])),
     ).toThrow();
   });
   it('preserves existing FSRS progress and skips duplicate tuples within a file', async () => {

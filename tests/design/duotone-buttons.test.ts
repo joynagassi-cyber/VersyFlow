@@ -93,8 +93,8 @@ describe('une seule source de vérité', () => {
     // l'autre, et le dernier chargé gagnait.
     expect(rail).not.toMatch(/text-primary'|bg-primary\/10/);
     expect(tabs).not.toMatch(/text-primary'|bg-primary\/12/);
-    expect(rail).toContain("nav-item");
-    expect(tabs).toContain("tab-item");
+    expect(rail).toContain('nav-item');
+    expect(tabs).toContain('tab-item');
   });
 
   it('la règle morte qui promettait l’accent dès le repos a disparu', () => {

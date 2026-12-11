@@ -44,13 +44,41 @@ export const DEFAULT_APP_ICON_ID = '01-rose-origine';
 
 export const APP_ICON_FAMILIES: AppIconFamily[] = [
   { id: 'playful', labelKey: 'settings.iconFamilies.playful', defaultLabel: 'Pop, 3D & Mascotte' },
-  { id: 'engraved', labelKey: 'settings.iconFamilies.engraved', defaultLabel: 'Gravé dans la Création' },
-  { id: 'atelier', labelKey: 'settings.iconFamilies.atelier', defaultLabel: 'Atelier, Pierre & Couture' },
-  { id: 'retroTech', labelKey: 'settings.iconFamilies.retroTech', defaultLabel: 'Rétro, Méca & Cyber-HUD' },
-  { id: 'cosmos', labelKey: 'settings.iconFamilies.cosmos', defaultLabel: 'Cosmos, Lune & Vitrail' },
-  { id: 'sanctuary', labelKey: 'settings.iconFamilies.sanctuary', defaultLabel: 'Trésors, Cire & Arcade' },
-  { id: 'illustrated', labelKey: 'settings.iconFamilies.illustrated', defaultLabel: 'Mondes Illustrés & Papier 3D' },
-  { id: 'seasonal', labelKey: 'settings.iconFamilies.seasonal', defaultLabel: 'Temps Forts & Saisons' },
+  {
+    id: 'engraved',
+    labelKey: 'settings.iconFamilies.engraved',
+    defaultLabel: 'Gravé dans la Création',
+  },
+  {
+    id: 'atelier',
+    labelKey: 'settings.iconFamilies.atelier',
+    defaultLabel: 'Atelier, Pierre & Couture',
+  },
+  {
+    id: 'retroTech',
+    labelKey: 'settings.iconFamilies.retroTech',
+    defaultLabel: 'Rétro, Méca & Cyber-HUD',
+  },
+  {
+    id: 'cosmos',
+    labelKey: 'settings.iconFamilies.cosmos',
+    defaultLabel: 'Cosmos, Lune & Vitrail',
+  },
+  {
+    id: 'sanctuary',
+    labelKey: 'settings.iconFamilies.sanctuary',
+    defaultLabel: 'Trésors, Cire & Arcade',
+  },
+  {
+    id: 'illustrated',
+    labelKey: 'settings.iconFamilies.illustrated',
+    defaultLabel: 'Mondes Illustrés & Papier 3D',
+  },
+  {
+    id: 'seasonal',
+    labelKey: 'settings.iconFamilies.seasonal',
+    defaultLabel: 'Temps Forts & Saisons',
+  },
 ];
 
 export const APP_ICONS: AppIconEntry[] = [
@@ -379,7 +407,11 @@ export function getAppIconUrl(id: string | null | undefined): string {
 }
 
 interface NativeAppIconBridge {
-  change?: (options: { name: string; suppressNotification?: boolean; disable?: string[] }) => Promise<void>;
+  change?: (options: {
+    name: string;
+    suppressNotification?: boolean;
+    disable?: string[];
+  }) => Promise<void>;
   reset?: (options?: { suppressNotification?: boolean; disable?: string[] }) => Promise<void>;
   isSupported?: () => Promise<{ value: boolean }>;
 }
@@ -388,9 +420,7 @@ const NativeAppIcon = registerPlugin<NativeAppIconBridge>('AppIcon');
 
 function buildWebManifestDataUrl(iconHref: string): string {
   const origin =
-    typeof window !== 'undefined' &&
-    window.location?.origin &&
-    window.location.origin !== 'null'
+    typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
       ? window.location.origin
       : '';
   const absoluteIcon = origin && iconHref.startsWith('/') ? `${origin}${iconHref}` : iconHref;
@@ -426,7 +456,11 @@ export async function applyAppIcon(id: string | null | undefined): Promise<void>
 
   if (typeof document !== 'undefined') {
     document.documentElement.dataset.appIcon = entry.id;
-    const selectors = ["link[rel='icon']", "link[rel='shortcut icon']", "link[rel='apple-touch-icon']"];
+    const selectors = [
+      "link[rel='icon']",
+      "link[rel='shortcut icon']",
+      "link[rel='apple-touch-icon']",
+    ];
     const links = document.querySelectorAll<HTMLLinkElement>(selectors.join(', '));
     if (links.length === 0) {
       const link = document.createElement('link');
@@ -464,7 +498,9 @@ export async function applyAppIcon(id: string | null | undefined): Promise<void>
           await bridge.change?.({ name: entry.iosIconName, suppressNotification: false });
         }
       } else if (platform === 'android') {
-        const others = APP_ICONS.filter((item) => item.id !== entry.id).map((item) => item.androidAlias);
+        const others = APP_ICONS.filter((item) => item.id !== entry.id).map(
+          (item) => item.androidAlias,
+        );
         if (entry.id === DEFAULT_APP_ICON_ID && bridge.reset) {
           await bridge.reset({ disable: others });
         } else {

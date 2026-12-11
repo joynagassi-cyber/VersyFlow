@@ -32,9 +32,7 @@ export const ROLE_PERMISSIONS: Record<FamilyRole, FamilyPermission[]> = {
     FamilyPermission.MANAGE_LOCAL_PROFILE,
     FamilyPermission.VIEW_FAMILY_PROGRESS,
   ],
-  [FamilyRole.MEMBER]: [
-    FamilyPermission.VIEW_FAMILY_PROGRESS,
-  ],
+  [FamilyRole.MEMBER]: [FamilyPermission.VIEW_FAMILY_PROGRESS],
 };
 
 export function hasPermission(role: FamilyRole, permission: FamilyPermission): boolean {

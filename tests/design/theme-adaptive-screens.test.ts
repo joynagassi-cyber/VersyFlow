@@ -1,62 +1,62 @@
-  // Coquilles qui possèdent leur titre : un écran « hero » plein écran dont
-  // la feuille fixe elle-même l'échelle (parcours d'accueil, connexion,
-  // barre d'outils d'apparence). Ce n'est pas une permission donnée aux
-  // écrans : c'est une liste NOMMÉE, et le test vérifie juste en dessous que
-  // chaque coquille tire bien sa taille d'un `clamp()` et sa famille de
-  // `--font-serif` — sinon l'exemption ne vaut rien.
-  const SHELL_OWNED: Record<string, string> = {
-    'app/(tabs)/auth/index.tsx': '.onboard-auth h1',
-    'app/(tabs)/auth/login.tsx': '.onboard-auth h1',
-    'app/(tabs)/auth/signup.tsx': '.onboard-auth h1',
-    'src/components/layout/FullScreenPage.tsx': '.full-screen-title h1',
-  };
+// Coquilles qui possèdent leur titre : un écran « hero » plein écran dont
+// la feuille fixe elle-même l'échelle (parcours d'accueil, connexion,
+// barre d'outils d'apparence). Ce n'est pas une permission donnée aux
+// écrans : c'est une liste NOMMÉE, et le test vérifie juste en dessous que
+// chaque coquille tire bien sa taille d'un `clamp()` et sa famille de
+// `--font-serif` — sinon l'exemption ne vaut rien.
+const SHELL_OWNED: Record<string, string> = {
+  'app/(tabs)/auth/index.tsx': '.onboard-auth h1',
+  'app/(tabs)/auth/login.tsx': '.onboard-auth h1',
+  'app/(tabs)/auth/signup.tsx': '.onboard-auth h1',
+  'src/components/layout/FullScreenPage.tsx': '.full-screen-title h1',
+};
 
-  it('les titres d’écran passent par `.page-title` / `.page-title-lg`', () => {
-    const offenders: string[] = [];
-    for (const { path, text } of sources) {
-      const code = stripCodeComments(text);
-      // TOUT `<h1>`, avec ou sans `className` : un titre nu n'échappe plus.
-      for (const m of code.matchAll(/<h1\b([^>]*)>/g)) {
-        if (path.includes('__dev')) continue;
-        const attrs = m[1];
-        const cls = attrs.match(/className="([^"]*)"/)?.[1] ?? '';
+it('les titres d’écran passent par `.page-title` / `.page-title-lg`', () => {
+  const offenders: string[] = [];
+  for (const { path, text } of sources) {
+    const code = stripCodeComments(text);
+    // TOUT `<h1>`, avec ou sans `className` : un titre nu n'échappe plus.
+    for (const m of code.matchAll(/<h1\b([^>]*)>/g)) {
+      if (path.includes('__dev')) continue;
+      const attrs = m[1];
+      const cls = attrs.match(/className="([^"]*)"/)?.[1] ?? '';
 
-        if (/page-title/.test(cls)) continue;
-        // Logotype de l'écran de démarrage.
-        if (path.endsWith('app/splash.tsx')) continue;
-        // Titre « display » de l'onboarding (une fois par écran).
-        if (/\btext-display\b/.test(cls)) continue;
-        // Titre « display » (accueil, profil) : un prénom ou un nom, pas un écran.
-        if (/\bdisplay-title\b/.test(cls)) continue;
-        // Rappel du contexte d'une séance (18 px, tronqué) : pas un titre d'écran.
-        if (/\btruncate\b/.test(cls) && /\btext-lg\b/.test(cls)) continue;
-        // Titre de barre d'outils (16 px, une ligne, jamais dans le corps) :
-        // `toolbar-title` le NOMME au lieu de le laisser anonyme.
-        if (/\btoolbar-title\b/.test(cls)) continue;
-        // Coquille hero nommée : son `<h1>` est stylé par la feuille.
-        if (path in SHELL_OWNED && !cls) continue;
-        // Titre d'un état VIDE (404, liste vide) : `EmptyState` et la page 404
-        // partagent `.empty-title`, une taille d'état et non une échelle de
-        // titre d'écran. Le nommer laisse le titre sortir de l'anonymat que
-        // ce test combat, sans lui imposer l'échelle des pages.
-        if (/\bempty-title\b/.test(cls)) continue;
+      if (/page-title/.test(cls)) continue;
+      // Logotype de l'écran de démarrage.
+      if (path.endsWith('app/splash.tsx')) continue;
+      // Titre « display » de l'onboarding (une fois par écran).
+      if (/\btext-display\b/.test(cls)) continue;
+      // Titre « display » (accueil, profil) : un prénom ou un nom, pas un écran.
+      if (/\bdisplay-title\b/.test(cls)) continue;
+      // Rappel du contexte d'une séance (18 px, tronqué) : pas un titre d'écran.
+      if (/\btruncate\b/.test(cls) && /\btext-lg\b/.test(cls)) continue;
+      // Titre de barre d'outils (16 px, une ligne, jamais dans le corps) :
+      // `toolbar-title` le NOMME au lieu de le laisser anonyme.
+      if (/\btoolbar-title\b/.test(cls)) continue;
+      // Coquille hero nommée : son `<h1>` est stylé par la feuille.
+      if (path in SHELL_OWNED && !cls) continue;
+      // Titre d'un état VIDE (404, liste vide) : `EmptyState` et la page 404
+      // partagent `.empty-title`, une taille d'état et non une échelle de
+      // titre d'écran. Le nommer laisse le titre sortir de l'anonymat que
+      // ce test combat, sans lui imposer l'échelle des pages.
+      if (/\bempty-title\b/.test(cls)) continue;
 
-        offenders.push(`${path}: <h1 ${attrs.trim().slice(0, 60)}>`);
-      }
+      offenders.push(`${path}: <h1 ${attrs.trim().slice(0, 60)}>`);
     }
-    expect(offenders).toEqual([]);
-  });
+  }
+  expect(offenders).toEqual([]);
+});
 
-  it('chaque coquille hero tire son titre de la serif du preset, en `clamp()`', () => {
-    for (const [path, selector] of Object.entries(SHELL_OWNED)) {
-      expect(read(path), path).toContain('<h1');
-      const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const rule = globals.match(new RegExp(`${esc}[^{]*\\{[^}]*\\}`))?.[0] ?? '';
-      expect(rule, `${selector} existe dans la feuille`).not.toBe('');
-      expect(rule, `${selector} est fluide`).toContain('clamp(');
-      expect(rule, `${selector} prend la serif du preset`).toContain('var(--font-serif');
-    }
-  });/**
+it('chaque coquille hero tire son titre de la serif du preset, en `clamp()`', () => {
+  for (const [path, selector] of Object.entries(SHELL_OWNED)) {
+    expect(read(path), path).toContain('<h1');
+    const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rule = globals.match(new RegExp(`${esc}[^{]*\\{[^}]*\\}`))?.[0] ?? '';
+    expect(rule, `${selector} existe dans la feuille`).not.toBe('');
+    expect(rule, `${selector} est fluide`).toContain('clamp(');
+    expect(rule, `${selector} prend la serif du preset`).toContain('var(--font-serif');
+  }
+}); /**
  * Contrat « TOUS LES ÉCRANS SUIVENT LE THÈME ».
  *
  * Les écrans premium (Accueil, Explorer, Progrès, Réglages, Profil, Bible) ont
@@ -156,7 +156,9 @@ describe('thème — les surfaces historiques suivent le fond actif', () => {
   });
 
   it('les tuiles à sélection (`border-2`) ne sont pas repeintes', () => {
-    const rule = globals.slice(globals.indexOf(".app-canvas :is(div,article,section,li,button,a).bg-surface"));
+    const rule = globals.slice(
+      globals.indexOf('.app-canvas :is(div,article,section,li,button,a).bg-surface'),
+    );
     const selectorEnd = rule.indexOf('{');
     expect(rule.slice(0, selectorEnd)).toMatch(/not\(\[class\*='border-'\]\)/);
   });
@@ -179,10 +181,10 @@ describe('thème — typographie', () => {
 
   it('les micro-capitales restent en sans-serif (libellés, pas titres)', () => {
     const rule = globals.slice(globals.indexOf('.section-label,'));
-    expect(rule.slice(0, rule.indexOf('}'))).toMatch(/font-family:\s*(?:var\(--locale-font,[^)]*\),\s*)?var\(--font-sans,\s*Inter\)/);
-    expect(globals).toMatch(
-      /:is\(h1,\s*h2,\s*h3\):not\(\.section-label\):not\(\.stat-label\)/,
+    expect(rule.slice(0, rule.indexOf('}'))).toMatch(
+      /font-family:\s*(?:var\(--locale-font,[^)]*\),\s*)?var\(--font-sans,\s*Inter\)/,
     );
+    expect(globals).toMatch(/:is\(h1,\s*h2,\s*h3\):not\(\.section-label\):not\(\.stat-label\)/);
   });
 });
 
@@ -239,7 +241,10 @@ describe('thème — aucun contrôle décoratif', () => {
           if (ch === quote) quote = null;
           continue;
         }
-        if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+        if (ch === '"' || ch === "'" || ch === '`') {
+          quote = ch;
+          continue;
+        }
         if (ch === '{') depth += 1;
         else if (ch === '}') depth -= 1;
         else if (ch === '>' && depth === 0) break;
@@ -257,7 +262,12 @@ describe('thème — aucun contrôle décoratif', () => {
       for (const { tag, index } of buttonTags(code)) {
         if (/onClick|onSubmit|onPointerDown|type="submit"|type=\{['"]submit/.test(tag)) continue;
         // Both the Radix namespace and our shared alias inject the click handler.
-        if (/<(?:Dialog\.Trigger|DialogTrigger)\s+asChild>\s*$/.test(code.slice(Math.max(0,index-100),index))) continue;
+        if (
+          /<(?:Dialog\.Trigger|DialogTrigger)\s+asChild>\s*$/.test(
+            code.slice(Math.max(0, index - 100), index),
+          )
+        )
+          continue;
         // Un bouton piloté par un parent (`<Field button={…}>`) reste valide.
         if (/disabled|aria-disabled/.test(tag)) continue;
         const line = code.slice(0, index).split('\n').length;

@@ -9,18 +9,19 @@
 
 ## Légende
 
-| Statut | Signification |
-|--------|---------------|
-| ⏳ TODO | Non commencé |
-| 🔨 IN_PROGRESS | En cours |
-| 🚧 BLOCKED | Bloqué (dépendance ou conflit détecté) |
-| ✅ DONE | Terminé et vérifié |
+| Statut         | Signification                          |
+| -------------- | -------------------------------------- |
+| ⏳ TODO        | Non commencé                           |
+| 🔨 IN_PROGRESS | En cours                               |
+| 🚧 BLOCKED     | Bloqué (dépendance ou conflit détecté) |
+| ✅ DONE        | Terminé et vérifié                     |
 
 ---
 
 ## Phase 1: Audit & Fondation (Sprint 0)
 
 ### Tâche 1.1 — Audit Architectural
+
 - **ID**: FAM-AUDIT-001
 - **Titre**: Audit de l'architecture existante
 - **Objectif**: Comprendre l'impact de l'introduction de LearnerProfile sur le code existant
@@ -35,6 +36,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 1.2 — Taskboard
+
 - **ID**: FAM-TASK-001
 - **Titre**: Créer le taskboard de la famille
 - **Objectif**: Décomposer le travail en tâches atomiques avec critères d'acceptation
@@ -53,6 +55,7 @@
 ## Phase 2: Domain Model
 
 ### Tâche 2.1 — Entités LearnerProfile
+
 - **ID**: FAM-DM-001
 - **Titre**: Définir les entités LearnerProfile
 - **Objectif**: Créer les types TypeScript pour LearnerProfile, Family, FamilyMembership, FamilyInvitation
@@ -71,6 +74,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 2.2 — Repository Interfaces
+
 - **ID**: FAM-DM-002
 - **Titre**: Définir les interfaces de repository
 - **Objectif**: Créer les ports (interfaces) pour la persistence des nouvelles entités
@@ -93,6 +97,7 @@
 ## Phase 3: LearnerProfile Capability
 
 ### Tâche 3.1 — Service LearnerProfile
+
 - **ID**: FAM-SVC-001
 - **Titre**: Implémenter le service LearnerProfile
 - **Objectif**: Créer la logique métier pour la gestion des profils (création, sélection, suppression)
@@ -111,6 +116,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 3.2 — Store Zustand Profile
+
 - **ID**: FAM-STORE-001
 - **Titre**: Créer le store Zustand pour les profils
 - **Objectif**: Gérer l'état global des profils et le profil actif
@@ -133,6 +139,7 @@
 ## Phase 4: Storage & Migration
 
 ### Tâche 4.1 — Clés de Storage par Profile
+
 - **ID**: FAM-STOR-001
 - **Titre**: Adapter les clés de storage pour le profile
 - **Objectif**: Préfixer toutes les clés MMKV par `learnerProfileId`
@@ -150,6 +157,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 4.2 — Migration des Données
+
 - **ID**: FAM-MIG-001
 - **Titre**: Implémenter la migration des données existantes
 - **Objectif**: Migrer les MemorizationRecords et ReviewLogs vers le nouveau modèle profile
@@ -172,6 +180,7 @@
 ## Phase 5: Active Learner
 
 ### Tâche 5.1 — Hook useActiveProfile
+
 - **ID**: FAM-HOOK-001
 - **Titre**: Créer le hook useActiveProfile
 - **Objectif**: Fournir le profil actif à travers l'application
@@ -187,6 +196,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 5.2 — Profile Selection Screen
+
 - **ID**: FAM-UI-001
 - **Titre**: Écran de sélection de profil
 - **Objectif**: Permettre à l'utilisateur de choisir son profil actif
@@ -208,6 +218,7 @@
 ## Phase 6: Family Capability
 
 ### Tâche 6.1 — Service Family
+
 - **ID**: FAM-SVC-002
 - **Titre**: Implémenter le service Family
 - **Objectif**: Gestion des familles (création, membres, permissions)
@@ -226,6 +237,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 6.2 — Store Family
+
 - **ID**: FAM-STORE-002
 - **Titre**: Créer le store Zustand Family
 - **Objectif**: Gérer l'état global des familles
@@ -246,6 +258,7 @@
 ## Phase 7: Invitation System
 
 ### Tâche 7.1 — Service Invitation
+
 - **ID**: FAM-SVC-003
 - **Titre**: Implémenter le service FamilyInvitation
 - **Objectif**: Génération et validation des codes d'invitation
@@ -264,6 +277,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 7.2 — QR Code
+
 - **ID**: FAM-QR-001
 - **Titre**: Intégration QR Code pour invitations
 - **Objectif**: Générer et scanner des QR codes d'invitation
@@ -284,6 +298,7 @@
 ## Phase 8: Intégration Moteurs
 
 ### Tâche 8.1 — FSRS Profile-Aware
+
 - **ID**: FAM-INT-001
 - **Titre**: Rendre FSRS profile-aware
 - **Objectif**: Assurer que chaque opération FSRS est isolée par profile
@@ -300,6 +315,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 8.2 — Progress Profile-Aware
+
 - **ID**: FAM-INT-002
 - **Titre**: Rendre ProgressService profile-aware
 - **Objectif**: Toutes les métriques de progression calculées par profile
@@ -316,6 +332,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 8.3 — Comparison Engine Profile-Aware
+
 - **ID**: FAM-INT-003
 - **Titre**: Adapter Comparison Engine au contexte profile
 - **Objectif**: Le Comparison Engine utilise le profile actif
@@ -333,6 +350,7 @@
 ## Phase 9: Événements & Télémétrie
 
 ### Tâche 9.1 — Domain Events Family
+
 - **ID**: FAM-EVT-001
 - **Titre**: Ajouter les événements Family au registry
 - **Objectif**: 13 nouveaux événements dans DomainEventTypes
@@ -359,6 +377,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 9.2 — Telemetry Anonymisé
+
 - **ID**: FAM-TELM-001
 - **Titre**: Anonymisation télémétrie profile
 - **Objectif**: Les données d'apprentissage anonymisées pour l'analytics
@@ -377,6 +396,7 @@
 ## Phase 10: UI & Navigation
 
 ### Tâche 10.1 — Écrans Profile
+
 - **ID**: FAM-UI-002
 - **Titre**: Écrans de gestion des profils
 - **Objectif**: Create, Edit, Delete profiles
@@ -393,6 +413,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 10.2 — Écrans Family
+
 - **ID**: FAM-UI-003
 - **Titre**: Écrans de gestion des familles
 - **Objectif**: Family home, members, invitation
@@ -411,6 +432,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 10.3 — Navigation
+
 - **ID**: FAM-NAV-001
 - **Titre**: Adapter la navigation
 - **Objectif**: Intégrer les nouveaux écrans sans casser la navigation existante
@@ -431,6 +453,7 @@
 ## Phase 11: Permissions & Privacy
 
 ### Tâche 11.1 — Matrice de Permissions
+
 - **ID**: FAM-PERM-001
 - **Titre**: Définir et implémenter les permissions
 - **Objectif**: Politique claire d'accès aux données
@@ -448,6 +471,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 11.2 — Privacy par Profil
+
 - **ID**: FAM-PRIV-001
 - **Titre**: Isolation des données cognitives
 - **Objectif**: Garantir qu'un profile ne voit PAS les données d'un autre
@@ -469,6 +493,7 @@
 ## Phase 12: Tests & Validation
 
 ### Tâche 12.1 — Tests Unitaires
+
 - **ID**: FAM-TEST-001
 - **Titre**: Tests unitaires pour Family & Profile
 - **Objectif**: Couvrir toutes les nouvelles capacités
@@ -485,6 +510,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 12.2 — Tests E2E
+
 - **ID**: FAM-TEST-002
 - **Titre**: Tests E2E pour les flows familiaux
 - **Objectif**: Valider les user journeys complets
@@ -504,6 +530,7 @@
 ## Phase 13: Documentation & Governance
 
 ### Tâche 13.1 — Documentation
+
 - **ID**: FAM-DOC-001
 - **Titre**: Documentation technique et utilisateur
 - **Objectif**: Mettre à jour la documentation projet
@@ -521,6 +548,7 @@
 - **Statut**: ✅ DONE
 
 ### Tâche 13.2 — Audit Final
+
 - **ID**: FAM-AUDIT-002
 - **Titre**: Audit architectural final
 - **Objectif**: Vérifier la conformité aux règles de gouvernance
@@ -540,21 +568,20 @@
 
 ## Récapitulatif par Phase
 
-| Phase | Tâches | Statut | Dépendances critiques |
-|-------|--------|--------|----------------------|
-| 1. Audit & Fondation | 2 | ✅ 2 | — |
-| 2. Domain Model | 2 | ✅ 2 | Tâche 1.2 |
-| 3. LearnerProfile | 2 | ✅ 2 | Tâche 2.1, 2.2 |
-| 4. Storage & Migration | 2 | ✅ 2 | Tâche 3.2 |
-| 5. Active Learner | 2 | ✅ 2 | Tâche 3.2 |
-| 6. Family | 2 | ✅ 2 | Tâche 2.1, 2.2 |
-| 7. Invitation | 2 | ✅ 2 | Tâche 6.1 |
-| 8. Passage Memorization | 14 | ✅ 14 | Tâche 3.1, 8.1 |
-| 9. Intégration Moteurs | 3 | ✅ 3 | Tâche 3.1 |
-| 10. UI & Navigation | 3 | ✅ 3 | Tâches 5.2, 6.2, 7.1, 7.2 |
-| 11. Permissions & Privacy | 2 | ✅ 2 | Tâche 6.1, 4.1 |
-| 12. Tests | 2 | ✅ 2 | Toutes phases précédentes |
-| 13. Documentation | 2 | ✅ 2 | Toutes phases précédentes |
+| Phase                     | Tâches | Statut | Dépendances critiques     |
+| ------------------------- | ------ | ------ | ------------------------- |
+| 1. Audit & Fondation      | 2      | ✅ 2   | —                         |
+| 2. Domain Model           | 2      | ✅ 2   | Tâche 1.2                 |
+| 3. LearnerProfile         | 2      | ✅ 2   | Tâche 2.1, 2.2            |
+| 4. Storage & Migration    | 2      | ✅ 2   | Tâche 3.2                 |
+| 5. Active Learner         | 2      | ✅ 2   | Tâche 3.2                 |
+| 6. Family                 | 2      | ✅ 2   | Tâche 2.1, 2.2            |
+| 7. Invitation             | 2      | ✅ 2   | Tâche 6.1                 |
+| 8. Passage Memorization   | 14     | ✅ 14  | Tâche 3.1, 8.1            |
+| 9. Intégration Moteurs    | 3      | ✅ 3   | Tâche 3.1                 |
+| 10. UI & Navigation       | 3      | ✅ 3   | Tâches 5.2, 6.2, 7.1, 7.2 |
+| 11. Permissions & Privacy | 2      | ✅ 2   | Tâche 6.1, 4.1            |
+| 12. Tests                 | 2      | ✅ 2   | Toutes phases précédentes |
+| 13. Documentation         | 2      | ✅ 2   | Toutes phases précédentes |
 
 **Total**: 42 tâches | **Done**: 42 | **In Progress**: 0 | **TODO**: 0
-

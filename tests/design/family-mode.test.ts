@@ -31,7 +31,8 @@ function familyScreens(): { path: string; text: string }[] {
     for (const entry of readdirSync(join(root, dir))) {
       const rel = `${dir}/${entry}`;
       if (statSync(join(root, rel)).isDirectory()) walk(rel);
-      else if (/\.tsx$/.test(entry)) out.push({ path: relative(root, join(root, rel)), text: read(rel) });
+      else if (/\.tsx$/.test(entry))
+        out.push({ path: relative(root, join(root, rel)), text: read(rel) });
     }
   };
   walk('app/family');
@@ -63,7 +64,7 @@ describe('mode Famille — une section, pas huit pages isolées', () => {
 
   it('la sous-navigation annonce la page courante et vient d’une seule brique', () => {
     expect(kit).toContain('export function FamilySubnav');
-    expect(kit).toContain('aria-current={active ? \'page\' : undefined}');
+    expect(kit).toContain("aria-current={active ? 'page' : undefined}");
     // Les écrans ne réimplémentent pas la barre : aucune `<nav>` de section ailleurs.
     const reimplemented = screens
       .filter(({ path }) => path !== 'src/components/family/FamilyKit.tsx')
@@ -74,7 +75,9 @@ describe('mode Famille — une section, pas huit pages isolées', () => {
   it('le style de la sous-navigation existe et différencie l’onglet actif', () => {
     expect(globals).toMatch(/\.family-subnav\s*\{[\s\S]{0,240}?overflow-x:\s*auto/);
     expect(globals).toMatch(/\.family-subnav-item\s*\{[\s\S]{0,300}?min-height:\s*36px/);
-    expect(globals).toMatch(/\.family-subnav-item\[aria-current='page'\]\s*\{[\s\S]{0,160}?var\(--acc\)/);
+    expect(globals).toMatch(
+      /\.family-subnav-item\[aria-current='page'\]\s*\{[\s\S]{0,160}?var\(--acc\)/,
+    );
   });
 
   it('les héros de valeur passent par `FamilyHero` (plus de conic-gradient inline)', () => {
@@ -94,7 +97,9 @@ describe('mode Famille — une seule écriture par rôle', () => {
   });
 
   it('aucun rayon littéral : les cartes viennent du thème', () => {
-    const literal = screens.filter(({ text }) => /rounded-\[1[0-9]px\]|rounded-\[2[0-9]px\]/.test(stripCodeComments(text)));
+    const literal = screens.filter(({ text }) =>
+      /rounded-\[1[0-9]px\]|rounded-\[2[0-9]px\]/.test(stripCodeComments(text)),
+    );
     expect(literal.map((l) => l.path)).toEqual([]);
   });
 

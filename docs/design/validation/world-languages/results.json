@@ -5,11 +5,7 @@
     "homeTargetResources": true,
     "calendarHeader": "dimanche 29 novembre",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "many",
-      "other"
-    ],
+    "pluralCategories": ["one", "many", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -28,10 +24,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Sunday, November 29",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -50,14 +43,7 @@
     "homeTargetResources": true,
     "calendarHeader": "الأحد، 29 نوفمبر",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "zero",
-      "one",
-      "two",
-      "few",
-      "many",
-      "other"
-    ],
+    "pluralCategories": ["zero", "one", "two", "few", "many", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Arabic",
       "loaded": true
@@ -76,10 +62,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Sonntag, 29. November",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -98,9 +81,7 @@
     "homeTargetResources": true,
     "calendarHeader": "11月29日星期日",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans SC",
       "loaded": true
@@ -119,11 +100,7 @@
     "homeTargetResources": true,
     "calendarHeader": "domingo, 29 de noviembre",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "many",
-      "other"
-    ],
+    "pluralCategories": ["one", "many", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -142,11 +119,7 @@
     "homeTargetResources": true,
     "calendarHeader": "domingo, 29 de novembro",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "many",
-      "other"
-    ],
+    "pluralCategories": ["one", "many", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -165,9 +138,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Minggu, 29 November",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -186,9 +157,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Ahad, 29 November",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -207,10 +176,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Chủ Nhật, 29 tháng 11",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -229,10 +195,7 @@
     "homeTargetResources": true,
     "calendarHeader": "रविवार, 29 नवंबर",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Devanagari",
       "loaded": true
@@ -251,10 +214,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Jumapili, 29 Novemba",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -273,10 +233,7 @@
     "homeTargetResources": true,
     "calendarHeader": "நவம்பர் 29, ஞாயிறு",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Tamil",
       "loaded": true
@@ -295,10 +252,7 @@
     "homeTargetResources": true,
     "calendarHeader": "29 నవంబర్, ఆదివారం",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Telugu",
       "loaded": true
@@ -317,9 +271,7 @@
     "homeTargetResources": true,
     "calendarHeader": "วันอาทิตย์ที่ 29 พฤศจิกายน",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Thai",
       "loaded": true
@@ -338,10 +290,7 @@
     "homeTargetResources": true,
     "calendarHeader": "29 Kasım Pazar",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -360,12 +309,7 @@
     "homeTargetResources": true,
     "calendarHeader": "воскресенье, 29 ноября",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "few",
-      "many",
-      "other"
-    ],
+    "pluralCategories": ["one", "few", "many", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -384,9 +328,7 @@
     "homeTargetResources": true,
     "calendarHeader": "11月29日(日曜日)",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans JP",
       "loaded": true
@@ -405,9 +347,7 @@
     "homeTargetResources": true,
     "calendarHeader": "11월 29일 일요일",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans KR",
       "loaded": true
@@ -426,11 +366,7 @@
     "homeTargetResources": true,
     "calendarHeader": "יום ראשון, 29 בנובמבר",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "two",
-      "other"
-    ],
+    "pluralCategories": ["one", "two", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Hebrew",
       "loaded": true
@@ -449,10 +385,7 @@
     "homeTargetResources": true,
     "calendarHeader": "zondag 29 november",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -471,12 +404,7 @@
     "homeTargetResources": true,
     "calendarHeader": "niedziela, 29 listopada",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "few",
-      "many",
-      "other"
-    ],
+    "pluralCategories": ["one", "few", "many", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -495,11 +423,7 @@
     "homeTargetResources": true,
     "calendarHeader": "domenica 29 novembre",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "many",
-      "other"
-    ],
+    "pluralCategories": ["one", "many", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -518,10 +442,7 @@
     "homeTargetResources": true,
     "calendarHeader": "یکشنبه ۸ آذر",
     "calendarDigits": "arabext",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Arabic",
       "loaded": true
@@ -540,10 +461,7 @@
     "homeTargetResources": true,
     "calendarHeader": "রবিবার ২৯ নভেম্বর",
     "calendarDigits": "beng",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Bengali",
       "loaded": true
@@ -562,10 +480,7 @@
     "homeTargetResources": true,
     "calendarHeader": "اتوار، 29 نومبر",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Arabic",
       "loaded": true
@@ -584,10 +499,7 @@
     "homeTargetResources": true,
     "calendarHeader": "እሑድ፣ ኖቬምበር 29",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Ethiopic",
       "loaded": true
@@ -606,10 +518,7 @@
     "homeTargetResources": true,
     "calendarHeader": "नोभेम्बर २९, आइतबार",
     "calendarDigits": "deva",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Devanagari",
       "loaded": true
@@ -628,10 +537,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Lahadi, Nuwamba 29",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -650,9 +556,7 @@
     "homeTargetResources": true,
     "calendarHeader": "29 Oṣù Bélú, Ọjọ́ Àìkú",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -671,10 +575,7 @@
     "homeTargetResources": true,
     "calendarHeader": "29 mijdar, yekşem",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -693,10 +594,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Azar 8, Sun",
     "calendarDigits": "arabext",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Arabic",
       "loaded": true
@@ -715,10 +613,7 @@
     "homeTargetResources": true,
     "calendarHeader": "نومبر ٢٩, آچر",
     "calendarDigits": "arab",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Arabic",
       "loaded": true
@@ -737,10 +632,7 @@
     "homeTargetResources": true,
     "calendarHeader": "നവംബർ 29, ഞായറാഴ്‌ച",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Malayalam",
       "loaded": true
@@ -759,10 +651,7 @@
     "homeTargetResources": true,
     "calendarHeader": "ඉල් 29 ඉරිදා",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Sinhala",
       "loaded": true
@@ -781,9 +670,7 @@
     "homeTargetResources": true,
     "calendarHeader": "អាទិត្យ 29 វិច្ឆិកា",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Khmer",
       "loaded": true
@@ -802,9 +689,7 @@
     "homeTargetResources": true,
     "calendarHeader": "ວັນອາທິດ 29 ພະຈິກ",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Lao",
       "loaded": true
@@ -823,9 +708,7 @@
     "homeTargetResources": true,
     "calendarHeader": "နိုဝင်ဘာ ၂၉၊ တနင်္ဂနွေ",
     "calendarDigits": "mymr",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans Myanmar",
       "loaded": true
@@ -844,9 +727,7 @@
     "homeTargetResources": true,
     "calendarHeader": "11月29日星期日",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Sans TC",
       "loaded": true
@@ -865,10 +746,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Linggo, Nobyembre 29",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -887,9 +765,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Sọndee, 29 Novemba",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -908,10 +784,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Sun, Obubuo 29",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -930,10 +803,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Axad, Noofeembar 29",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
@@ -952,9 +822,7 @@
     "homeTargetResources": true,
     "calendarHeader": "གཟའ་ཟླ་བ་, སྤྱི་ཟླ་བཅུ་གཅིག་པ་ ཚེ་༢༩",
     "calendarDigits": "tibt",
-    "pluralCategories": [
-      "other"
-    ],
+    "pluralCategories": ["other"],
     "scriptFont": {
       "family": "VersyFlow Noto Serif Tibetan",
       "loaded": true
@@ -973,10 +841,7 @@
     "homeTargetResources": true,
     "calendarHeader": "Pudungwana 29, Sontaha",
     "calendarDigits": "latn",
-    "pluralCategories": [
-      "one",
-      "other"
-    ],
+    "pluralCategories": ["one", "other"],
     "scriptFont": {
       "family": "",
       "loaded": true
