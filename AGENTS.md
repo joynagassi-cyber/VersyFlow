@@ -1,5 +1,22 @@
 # AGENTS.md
 
+<!-- MODERN-WEB:START -->
+## Modern Web Guidance (Google Chrome)
+
+Le standard « web moderne » du projet est porté par le skill installé dans
+`.agents/skills/modern-web-guidance/SKILL.md` (verrouillé par `skills-lock.json`).
+Avant toute tâche HTML/CSS/JS côté client (dialogues, formulaires, a11y,
+performance, couleurs, dates…), chercher puis récupérer la pratique recommandée
+— ne jamais inventer la solution de tête :
+
+```sh
+npx -y modern-web-guidance@latest search "<query de 2-5 mots en anglais>"
+npx -y modern-web-guidance@latest retrieve "<id>"
+```
+
+Mise à jour du skill : `npx -y modern-web-guidance@latest update --agent universal -y`.
+<!-- MODERN-WEB:END -->
+
 <!-- BACKEND:START -->
 ## Backend — aucun
 
