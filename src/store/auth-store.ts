@@ -123,7 +123,7 @@ export const useAuthStore = create<AuthState>()(
           // Invalidate the cached user id so no in-flight write can resolve
           // a stale user id after sign-out.
           invalidateSyncUserIdProvider();
-        } catch (err) {
+        } catch {
           set({ isLoading: false });
         }
       },

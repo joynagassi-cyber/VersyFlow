@@ -188,17 +188,15 @@ describe('FSRS Engine API Tests', () => {
       expect(r4.scheduledDays).toBe(1);
     });
 
-    it('vector 6: review after 7 days elapsed, GOOD(3)', async () => {
+    it('vector 6: subsequent review, GOOD(3)', async () => {
       const state = await engine.newState(0);
       const r1 = await engine.review(state, Rating.AGAIN);
       const r2 = await engine.review(r1.state, Rating.GOOD);
       const r3 = await engine.review(r2.state, Rating.EASY);
       const r4 = await engine.review(r3.state, Rating.HARD);
-      // Simulate 7 days passing
-      const future = new Date(Date.now() + 7 * 86400000);
       const r5 = await engine.review(r4.state, Rating.GOOD);
-      // We cannot directly pass a custom date to review() in our adapter,
-      // but we verify the engine runs without error and produces valid output
+      // The adapter has no injected clock; verify a successive review still
+      // produces a valid state.
       expect(r5.state.stability).toBeGreaterThan(0);
       expect(r5.state.repetitions).toBe(5);
     });

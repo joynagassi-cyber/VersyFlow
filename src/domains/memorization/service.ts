@@ -183,6 +183,7 @@ export class MemorizationService {
    * Get all review logs for a memorization record (profile-scoped)
    */
   async getReviewLogsForRecord(recordId: string, profileId?: string): Promise<ReviewLogEntry[]> {
+    void profileId; // The adapter's key prefix already scopes this service to its profile.
     return this.storageAdapter.getReviewLogs(recordId);
   }
 
@@ -190,6 +191,7 @@ export class MemorizationService {
    * Get all review logs across all records for a profile (profile-scoped)
    */
   async getAllReviewLogs(profileId?: string): Promise<ReviewLogEntry[]> {
+    void profileId; // The adapter's key prefix already scopes this service to its profile.
     return this.storageAdapter.getAllReviewLogs();
   }
 
@@ -203,6 +205,7 @@ export class MemorizationService {
     translationId: string,
     profileId?: string,
   ): Promise<MemorizationRecord | null> {
+    void profileId; // The adapter's key prefix already scopes this service to its profile.
     const recordId = `${bookId}:${chapter}:${verse}:${translationId}`;
     return this.storageAdapter.getRecord(recordId);
   }
@@ -211,6 +214,7 @@ export class MemorizationService {
    * Get all memorized records for a profile (profile-scoped)
    */
   async getAllMemorized(profileId?: string): Promise<MemorizationRecord[]> {
+    void profileId; // The adapter's key prefix already scopes this service to its profile.
     return this.storageAdapter.getAllRecords();
   }
 
@@ -218,6 +222,7 @@ export class MemorizationService {
    * Get all memorized records that are due for review (profile-scoped)
    */
   async getDueRecords(profileId?: string): Promise<MemorizationRecord[]> {
+    void profileId; // The adapter's key prefix already scopes this service to its profile.
     return this.storageAdapter.getDueRecords();
   }
 

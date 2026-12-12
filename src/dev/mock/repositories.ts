@@ -52,6 +52,11 @@ function owner(userId: string | null | undefined): string {
   return userId ?? getMockUserId();
 }
 
+/** Preserve async-method semantics for synchronous mock storage operations. */
+function settlePromiseSynchronously<T>(operation: () => T): Promise<T> {
+  return (async () => await operation())();
+}
+
 /** Mirror a mutation to the local collector (fire-and-forget). */
 export function recordMockMutation(
   collection: string,
@@ -387,137 +392,115 @@ export class MockMemorizationRepository implements IMemorizationRepository {
     });
   }
 
-  async upsert(
+  upsert(
     userId: string,
     record: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
     options?: MemorizationUpsertOptions,
   ): Promise<void> {
-    const uid = owner(userId);
-    const healedRows = this.deduplicateUserRecords(uid);
-    const canonicalEnd = canonicalRecordEndVerse(record, healedRows);
-    const normalizedRef =
-      canonicalEnd === undefined && /^\d+$/.test((record.bibleVerseReference ?? '').trim())
-        ? `${bibleBookName(record.bookId, 'fr')} ${record.chapterNumber}:${record.verseNumber}`
-        : record.bibleVerseReference;
-    const normalizedRecord = {
-      ...record,
-      bibleVerseReference: normalizedRef,
-      endVerse: canonicalEnd,
-      verseTexts:
-        canonicalEnd !== undefined
-          ? record.verseTexts
-          : record.bibleVerseText
-            ? [record.bibleVerseText]
-            : record.verseTexts,
-      targetType: canonicalEnd ? ('passage' as const) : ('single-verse' as const),
-    };
-    const id = recordUuid(uid, normalizedRecord);
-    const existing = healedRows.find((row) => row.id === id);
-    if (options && 'expectedPrior' in options) {
-      if (!areOptionalRecordsEquivalent(existing ?? null, options.expectedPrior ?? null)) {
-        throw new MemorizationRecordCasConflictError(existing ?? null);
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      const healedRows = this.deduplicateUserRecords(uid);
+      const canonicalEnd = canonicalRecordEndVerse(record, healedRows);
+      const normalizedRef =
+        canonicalEnd === undefined && /^\d+$/.test((record.bibleVerseReference ?? '').trim())
+          ? `${bibleBookName(record.bookId, 'fr')} ${record.chapterNumber}:${record.verseNumber}`
+          : record.bibleVerseReference;
+      const normalizedRecord = {
+        ...record,
+        bibleVerseReference: normalizedRef,
+        endVerse: canonicalEnd,
+        verseTexts:
+          canonicalEnd !== undefined
+            ? record.verseTexts
+            : record.bibleVerseText
+              ? [record.bibleVerseText]
+              : record.verseTexts,
+        targetType: canonicalEnd ? ('passage' as const) : ('single-verse' as const),
+      };
+      const id = recordUuid(uid, normalizedRecord);
+      const existing = healedRows.find((row) => row.id === id);
+      if (options && 'expectedPrior' in options) {
+        if (!areOptionalRecordsEquivalent(existing ?? null, options.expectedPrior ?? null)) {
+          throw new MemorizationRecordCasConflictError(existing ?? null);
+        }
       }
-    }
-    const resolvedAppliedAttempts =
-      record.appliedAttempts !== undefined
-        ? record.appliedAttempts.length > 0
-          ? record.appliedAttempts
-          : undefined
-        : existing?.appliedAttempts;
-    const next: StoredRecord = {
-      ...normalizedRecord,
-      id,
-      targetId: canonicalEnd ? normalizedRecord.targetId || id : id,
-      userId: uid,
-      learnerProfileId: existing?.learnerProfileId ?? '',
-      createdAt: existing?.createdAt ?? record.createdAt ?? Date.now(),
-      ...(resolvedAppliedAttempts !== undefined
-        ? { appliedAttempts: resolvedAppliedAttempts }
-        : { appliedAttempts: undefined }),
-      writeRevision: (existing?.writeRevision ?? 0) + 1,
-    };
-    mockDb.put('memorization_records', next);
-    mockDb.removeWhere<StoredRecordAlias>(
-      'memorization_record_aliases',
-      (alias) => alias.userId === uid && alias.legacyId === id,
-    );
-    mockDb.flush();
-    recordMockMutation('memorization_records', existing ? 'update' : 'create', {
-      id,
-      reference: record.bibleVerseReference,
-      status: record.status,
+      const resolvedAppliedAttempts =
+        record.appliedAttempts !== undefined
+          ? record.appliedAttempts.length > 0
+            ? record.appliedAttempts
+            : undefined
+          : existing?.appliedAttempts;
+      const next: StoredRecord = {
+        ...normalizedRecord,
+        id,
+        targetId: canonicalEnd ? normalizedRecord.targetId || id : id,
+        userId: uid,
+        learnerProfileId: existing?.learnerProfileId ?? '',
+        createdAt: existing?.createdAt ?? record.createdAt ?? Date.now(),
+        ...(resolvedAppliedAttempts !== undefined
+          ? { appliedAttempts: resolvedAppliedAttempts }
+          : { appliedAttempts: undefined }),
+        writeRevision: (existing?.writeRevision ?? 0) + 1,
+      };
+      mockDb.put('memorization_records', next);
+      mockDb.removeWhere<StoredRecordAlias>(
+        'memorization_record_aliases',
+        (alias) => alias.userId === uid && alias.legacyId === id,
+      );
+      mockDb.flush();
+      recordMockMutation('memorization_records', existing ? 'update' : 'create', {
+        id,
+        reference: record.bibleVerseReference,
+        status: record.status,
+      });
     });
   }
 
-  async getById(userId: string, recordId: string): Promise<MemorizationRecord | null> {
-    const uid = owner(userId);
-    const rows = this.deduplicateUserRecords(uid);
-    const resolvedId = resolveUserRecordAlias(uid, rows, recordId);
-    return rows.find((row) => row.id === resolvedId && row.userId === uid) ?? null;
+  getById(userId: string, recordId: string): Promise<MemorizationRecord | null> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      const rows = this.deduplicateUserRecords(uid);
+      const resolvedId = resolveUserRecordAlias(uid, rows, recordId);
+      return rows.find((row) => row.id === resolvedId && row.userId === uid) ?? null;
+    });
   }
 
-  async listByUser(userId: string): Promise<MemorizationRecord[]> {
-    const uid = owner(userId);
-    return this.deduplicateUserRecords(uid).sort((a, b) => b.createdAt - a.createdAt);
+  listByUser(userId: string): Promise<MemorizationRecord[]> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      return this.deduplicateUserRecords(uid).sort((a, b) => b.createdAt - a.createdAt);
+    });
   }
 
-  async listDueByUser(userId: string, beforeMs?: number): Promise<MemorizationRecord[]> {
-    const uid = owner(userId);
-    const cutoff = beforeMs ?? Date.now();
-    return this.deduplicateUserRecords(uid)
-      .filter(
-        (row) => row.userId === uid && row.nextReviewAt !== null && row.nextReviewAt <= cutoff,
-      )
-      .sort((a, b) => (a.nextReviewAt ?? 0) - (b.nextReviewAt ?? 0));
+  listDueByUser(userId: string, beforeMs?: number): Promise<MemorizationRecord[]> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      const cutoff = beforeMs ?? Date.now();
+      return this.deduplicateUserRecords(uid)
+        .filter(
+          (row) => row.userId === uid && row.nextReviewAt !== null && row.nextReviewAt <= cutoff,
+        )
+        .sort((a, b) => (a.nextReviewAt ?? 0) - (b.nextReviewAt ?? 0));
+    });
   }
 
-  async listByStatus(
+  listByStatus(
     userId: string,
     status: MemorizationRecord['status'],
   ): Promise<MemorizationRecord[]> {
-    const uid = owner(userId);
-    return this.deduplicateUserRecords(uid).filter(
-      (row) => row.userId === uid && row.status === status,
-    );
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      return this.deduplicateUserRecords(uid).filter(
+        (row) => row.userId === uid && row.status === status,
+      );
+    });
   }
 
-  async remove(userId: string, recordId: string): Promise<void> {
-    const uid = owner(userId);
-    const rows = this.deduplicateUserRecords(uid);
-    const resolvedId = resolveUserRecordAlias(uid, rows, recordId);
-    mockDb.removeWhere<StoredRecord>(
-      'memorization_records',
-      (row) => row.id === resolvedId && row.userId === uid,
-    );
-    mockDb.removeWhere<StoredRecordAlias>(
-      'memorization_record_aliases',
-      (alias) =>
-        alias.userId === uid && (alias.canonicalId === resolvedId || alias.legacyId === recordId),
-    );
-    mockDb.flush();
-    recordMockMutation('memorization_records', 'delete', { id: resolvedId });
-  }
-
-  async compareAndRollback(
-    userId: string,
-    persistedId: string,
-    expectedWritten: MemorizationRecord,
-    previousRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'> | null,
-  ): Promise<boolean> {
-    const uid = owner(userId);
-    const healedRows = this.deduplicateUserRecords(uid);
-    const resolvedId = resolveUserRecordAlias(uid, healedRows, persistedId);
-    const current = healedRows.find((row) => row.id === resolvedId && row.userId === uid) ?? null;
-
-    if (!current) {
-      return previousRecord === null;
-    }
-
-    if (!areRecordsEquivalentForCas(current, expectedWritten)) {
-      return false;
-    }
-
-    if (previousRecord === null) {
+  remove(userId: string, recordId: string): Promise<void> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      const rows = this.deduplicateUserRecords(uid);
+      const resolvedId = resolveUserRecordAlias(uid, rows, recordId);
       mockDb.removeWhere<StoredRecord>(
         'memorization_records',
         (row) => row.id === resolvedId && row.userId === uid,
@@ -525,55 +508,92 @@ export class MockMemorizationRepository implements IMemorizationRepository {
       mockDb.removeWhere<StoredRecordAlias>(
         'memorization_record_aliases',
         (alias) =>
-          alias.userId === uid &&
-          (alias.canonicalId === resolvedId || alias.legacyId === persistedId),
+          alias.userId === uid && (alias.canonicalId === resolvedId || alias.legacyId === recordId),
       );
       mockDb.flush();
       recordMockMutation('memorization_records', 'delete', { id: resolvedId });
-      return true;
-    }
-
-    const canonicalEnd = canonicalRecordEndVerse(previousRecord, healedRows);
-    const normalizedRef =
-      canonicalEnd === undefined && /^\d+$/.test((previousRecord.bibleVerseReference ?? '').trim())
-        ? `${bibleBookName(previousRecord.bookId, 'fr')} ${previousRecord.chapterNumber}:${previousRecord.verseNumber}`
-        : previousRecord.bibleVerseReference;
-    const resolvedAppliedAttempts =
-      previousRecord.appliedAttempts !== undefined
-        ? previousRecord.appliedAttempts.length > 0
-          ? previousRecord.appliedAttempts
-          : undefined
-        : undefined;
-
-    const restored: StoredRecord = {
-      ...previousRecord,
-      bibleVerseReference: normalizedRef,
-      endVerse: canonicalEnd,
-      verseTexts:
-        canonicalEnd !== undefined
-          ? previousRecord.verseTexts
-          : previousRecord.bibleVerseText
-            ? [previousRecord.bibleVerseText]
-            : previousRecord.verseTexts,
-      targetType: canonicalEnd ? ('passage' as const) : ('single-verse' as const),
-      id: resolvedId,
-      targetId: canonicalEnd ? previousRecord.targetId || resolvedId : resolvedId,
-      userId: uid,
-      learnerProfileId: current.learnerProfileId ?? '',
-      createdAt: previousRecord.createdAt ?? current.createdAt ?? Date.now(),
-      ...(resolvedAppliedAttempts !== undefined
-        ? { appliedAttempts: resolvedAppliedAttempts }
-        : { appliedAttempts: undefined }),
-      writeRevision: (current.writeRevision ?? 0) + 1,
-    };
-    mockDb.put('memorization_records', restored);
-    mockDb.flush();
-    recordMockMutation('memorization_records', 'update', {
-      id: resolvedId,
-      reference: restored.bibleVerseReference,
-      status: restored.status,
     });
-    return true;
+  }
+
+  compareAndRollback(
+    userId: string,
+    persistedId: string,
+    expectedWritten: MemorizationRecord,
+    previousRecord: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'> | null,
+  ): Promise<boolean> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      const healedRows = this.deduplicateUserRecords(uid);
+      const resolvedId = resolveUserRecordAlias(uid, healedRows, persistedId);
+      const current = healedRows.find((row) => row.id === resolvedId && row.userId === uid) ?? null;
+
+      if (!current) {
+        return previousRecord === null;
+      }
+
+      if (!areRecordsEquivalentForCas(current, expectedWritten)) {
+        return false;
+      }
+
+      if (previousRecord === null) {
+        mockDb.removeWhere<StoredRecord>(
+          'memorization_records',
+          (row) => row.id === resolvedId && row.userId === uid,
+        );
+        mockDb.removeWhere<StoredRecordAlias>(
+          'memorization_record_aliases',
+          (alias) =>
+            alias.userId === uid &&
+            (alias.canonicalId === resolvedId || alias.legacyId === persistedId),
+        );
+        mockDb.flush();
+        recordMockMutation('memorization_records', 'delete', { id: resolvedId });
+        return true;
+      }
+
+      const canonicalEnd = canonicalRecordEndVerse(previousRecord, healedRows);
+      const normalizedRef =
+        canonicalEnd === undefined &&
+        /^\d+$/.test((previousRecord.bibleVerseReference ?? '').trim())
+          ? `${bibleBookName(previousRecord.bookId, 'fr')} ${previousRecord.chapterNumber}:${previousRecord.verseNumber}`
+          : previousRecord.bibleVerseReference;
+      const resolvedAppliedAttempts =
+        previousRecord.appliedAttempts !== undefined
+          ? previousRecord.appliedAttempts.length > 0
+            ? previousRecord.appliedAttempts
+            : undefined
+          : undefined;
+
+      const restored: StoredRecord = {
+        ...previousRecord,
+        bibleVerseReference: normalizedRef,
+        endVerse: canonicalEnd,
+        verseTexts:
+          canonicalEnd !== undefined
+            ? previousRecord.verseTexts
+            : previousRecord.bibleVerseText
+              ? [previousRecord.bibleVerseText]
+              : previousRecord.verseTexts,
+        targetType: canonicalEnd ? ('passage' as const) : ('single-verse' as const),
+        id: resolvedId,
+        targetId: canonicalEnd ? previousRecord.targetId || resolvedId : resolvedId,
+        userId: uid,
+        learnerProfileId: current.learnerProfileId ?? '',
+        createdAt: previousRecord.createdAt ?? current.createdAt ?? Date.now(),
+        ...(resolvedAppliedAttempts !== undefined
+          ? { appliedAttempts: resolvedAppliedAttempts }
+          : { appliedAttempts: undefined }),
+        writeRevision: (current.writeRevision ?? 0) + 1,
+      };
+      mockDb.put('memorization_records', restored);
+      mockDb.flush();
+      recordMockMutation('memorization_records', 'update', {
+        id: resolvedId,
+        reference: restored.bibleVerseReference,
+        status: restored.status,
+      });
+      return true;
+    });
   }
 }
 
@@ -616,109 +636,120 @@ function buildOwnerEquivalentIds(
 }
 
 export class MockReviewLogRepository implements IReviewLogRepository {
-  async append(userId: string, entry: ReviewLogEntry): Promise<void> {
-    mockDb.syncExternalStorage();
-    const uid = owner(userId);
-    const rows = new MockMemorizationRepository().deduplicateUserRecords(uid);
-    const canonicalRecordId = resolveUserRecordAlias(uid, rows, entry.memorizationRecordId);
-    const id = entry.id || randomId('log_');
-    mockDb.put<StoredReviewLog>('review_logs', {
-      ...entry,
-      id,
-      memorizationRecordId: canonicalRecordId,
-      userId: uid,
-    });
-    mockDb.flush();
-    recordMockMutation('review_logs', 'create', {
-      id,
-      recordId: canonicalRecordId,
-      rating: entry.rating,
+  append(userId: string, entry: ReviewLogEntry): Promise<void> {
+    return settlePromiseSynchronously(() => {
+      mockDb.syncExternalStorage();
+      const uid = owner(userId);
+      const rows = new MockMemorizationRepository().deduplicateUserRecords(uid);
+      const canonicalRecordId = resolveUserRecordAlias(uid, rows, entry.memorizationRecordId);
+      const id = entry.id || randomId('log_');
+      mockDb.put<StoredReviewLog>('review_logs', {
+        ...entry,
+        id,
+        memorizationRecordId: canonicalRecordId,
+        userId: uid,
+      });
+      mockDb.flush();
+      recordMockMutation('review_logs', 'create', {
+        id,
+        recordId: canonicalRecordId,
+        rating: entry.rating,
+      });
     });
   }
 
-  async listByRecord(recordId: string, userId?: string): Promise<ReviewLogEntry[]> {
-    mockDb.syncExternalStorage();
-    const memRepo = new MockMemorizationRepository();
+  listByRecord(recordId: string, userId?: string): Promise<ReviewLogEntry[]> {
+    return settlePromiseSynchronously(() => {
+      mockDb.syncExternalStorage();
+      const memRepo = new MockMemorizationRepository();
 
-    if (typeof userId === 'string' && userId.length > 0) {
-      const scopedUid = owner(userId);
-      const userRecords = memRepo.deduplicateUserRecords(scopedUid);
-      const userAliases = mockDb
-        .list<StoredRecordAlias>('memorization_record_aliases')
-        .filter((alias) => alias.userId === scopedUid);
-      const equivalentIds = buildOwnerEquivalentIds(scopedUid, recordId, userRecords, userAliases);
-      return mockDb
-        .list<StoredReviewLog>('review_logs')
-        .filter((row) => row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId))
-        .sort((a, b) => b.answeredAt - a.answeredAt);
-    }
-
-    const distinctUsers = new Set<string>([
-      ...mockDb.list<StoredRecord>('memorization_records').map((row) => row.userId),
-      ...mockDb.list<StoredReviewLog>('review_logs').map((row) => row.userId),
-    ]);
-    for (const uid of distinctUsers) {
-      memRepo.deduplicateUserRecords(uid);
-    }
-
-    const allRecords = mockDb.list<StoredRecord>('memorization_records');
-    const allAliases = mockDb.list<StoredRecordAlias>('memorization_record_aliases');
-    const allLogs = mockDb.list<StoredReviewLog>('review_logs');
-
-    const exactRecordOwners = new Set(
-      allRecords.filter((row) => row.id === recordId).map((row) => row.userId),
-    );
-    let scopedUid: string | null = null;
-    if (exactRecordOwners.size === 1) {
-      scopedUid = [...exactRecordOwners][0];
-    } else {
-      const candidateOwners = new Set<string>(exactRecordOwners);
-      for (const alias of allAliases) {
-        if (alias.legacyId === recordId || alias.canonicalId === recordId) {
-          candidateOwners.add(alias.userId);
-        }
+      if (typeof userId === 'string' && userId.length > 0) {
+        const scopedUid = owner(userId);
+        const userRecords = memRepo.deduplicateUserRecords(scopedUid);
+        const userAliases = mockDb
+          .list<StoredRecordAlias>('memorization_record_aliases')
+          .filter((alias) => alias.userId === scopedUid);
+        const equivalentIds = buildOwnerEquivalentIds(
+          scopedUid,
+          recordId,
+          userRecords,
+          userAliases,
+        );
+        return mockDb
+          .list<StoredReviewLog>('review_logs')
+          .filter((row) => row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId))
+          .sort((a, b) => b.answeredAt - a.answeredAt);
       }
+
+      const distinctUsers = new Set<string>([
+        ...mockDb.list<StoredRecord>('memorization_records').map((row) => row.userId),
+        ...mockDb.list<StoredReviewLog>('review_logs').map((row) => row.userId),
+      ]);
       for (const uid of distinctUsers) {
-        const userRecords = allRecords.filter((r) => r.userId === uid);
-        for (const row of userRecords) {
-          if (canonicalRecordEndVerse(row, userRecords) !== undefined) continue;
-          if (legacySingleVerseRecordUuid(uid, row) === recordId) {
-            candidateOwners.add(uid);
+        memRepo.deduplicateUserRecords(uid);
+      }
+
+      const allRecords = mockDb.list<StoredRecord>('memorization_records');
+      const allAliases = mockDb.list<StoredRecordAlias>('memorization_record_aliases');
+      const allLogs = mockDb.list<StoredReviewLog>('review_logs');
+
+      const exactRecordOwners = new Set(
+        allRecords.filter((row) => row.id === recordId).map((row) => row.userId),
+      );
+      let scopedUid: string | null = null;
+      if (exactRecordOwners.size === 1) {
+        scopedUid = [...exactRecordOwners][0];
+      } else {
+        const candidateOwners = new Set<string>(exactRecordOwners);
+        for (const alias of allAliases) {
+          if (alias.legacyId === recordId || alias.canonicalId === recordId) {
+            candidateOwners.add(alias.userId);
           }
         }
-      }
-      for (const log of allLogs) {
-        if (log.memorizationRecordId === recordId) {
-          candidateOwners.add(log.userId);
+        for (const uid of distinctUsers) {
+          const userRecords = allRecords.filter((r) => r.userId === uid);
+          for (const row of userRecords) {
+            if (canonicalRecordEndVerse(row, userRecords) !== undefined) continue;
+            if (legacySingleVerseRecordUuid(uid, row) === recordId) {
+              candidateOwners.add(uid);
+            }
+          }
+        }
+        for (const log of allLogs) {
+          if (log.memorizationRecordId === recordId) {
+            candidateOwners.add(log.userId);
+          }
+        }
+        if (candidateOwners.size === 1) {
+          scopedUid = [...candidateOwners][0];
+        } else if (candidateOwners.size > 1) {
+          scopedUid = owner(undefined);
         }
       }
-      if (candidateOwners.size === 1) {
-        scopedUid = [...candidateOwners][0];
-      } else if (candidateOwners.size > 1) {
-        scopedUid = owner(undefined);
+
+      if (!scopedUid) {
+        return [];
       }
-    }
 
-    if (!scopedUid) {
-      return [];
-    }
+      const userRecords = allRecords.filter((row) => row.userId === scopedUid);
+      const userAliases = allAliases.filter((alias) => alias.userId === scopedUid);
+      const equivalentIds = buildOwnerEquivalentIds(scopedUid, recordId, userRecords, userAliases);
 
-    const userRecords = allRecords.filter((row) => row.userId === scopedUid);
-    const userAliases = allAliases.filter((alias) => alias.userId === scopedUid);
-    const equivalentIds = buildOwnerEquivalentIds(scopedUid, recordId, userRecords, userAliases);
-
-    return allLogs
-      .filter((row) => row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId))
-      .sort((a, b) => b.answeredAt - a.answeredAt);
+      return allLogs
+        .filter((row) => row.userId === scopedUid && equivalentIds.has(row.memorizationRecordId))
+        .sort((a, b) => b.answeredAt - a.answeredAt);
+    });
   }
 
-  async listByUser(userId: string): Promise<ReviewLogEntry[]> {
-    const uid = owner(userId);
-    new MockMemorizationRepository().deduplicateUserRecords(uid);
-    return mockDb
-      .list<StoredReviewLog>('review_logs')
-      .filter((row) => row.userId === uid)
-      .sort((a, b) => b.answeredAt - a.answeredAt);
+  listByUser(userId: string): Promise<ReviewLogEntry[]> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      new MockMemorizationRepository().deduplicateUserRecords(uid);
+      return mockDb
+        .list<StoredReviewLog>('review_logs')
+        .filter((row) => row.userId === uid)
+        .sort((a, b) => b.answeredAt - a.answeredAt);
+    });
   }
 }
 
@@ -727,52 +758,60 @@ export class MockReviewLogRepository implements IReviewLogRepository {
 // =====================================================================
 
 export class MockLearnerProfileRepository implements ILearnerProfileRepository {
-  async findById(id: string): Promise<LearnerProfile | null> {
-    return mockDb.list<LearnerProfile>('learner_profiles').find((p) => p.id === id) ?? null;
-  }
-
-  async findByAccountId(accountId: string): Promise<LearnerProfile[]> {
-    const uid = owner(accountId);
-    return mockDb
-      .list<LearnerProfile>('learner_profiles')
-      .filter((p) => p.accountId === uid)
-      .sort((a, b) => b.createdAt - a.createdAt);
-  }
-
-  async create(
-    profile: Omit<LearnerProfile, 'id' | 'createdAt' | 'updatedAt'>,
-  ): Promise<LearnerProfile> {
-    const now = Date.now();
-    const created: LearnerProfile = {
-      ...profile,
-      accountId: owner(profile.accountId),
-      id: randomId('prf_'),
-      createdAt: now,
-      updatedAt: now,
-    };
-    mockDb.put('learner_profiles', created);
-    recordMockMutation('learner_profiles', 'create', {
-      id: created.id,
-      displayName: created.displayName,
+  findById(id: string): Promise<LearnerProfile | null> {
+    return settlePromiseSynchronously(() => {
+      return mockDb.list<LearnerProfile>('learner_profiles').find((p) => p.id === id) ?? null;
     });
-    return created;
   }
 
-  async update(id: string, updates: Partial<LearnerProfile>): Promise<LearnerProfile | null> {
-    const updated = mockDb.patch<LearnerProfile>('learner_profiles', id, {
-      ...updates,
-      updatedAt: Date.now(),
+  findByAccountId(accountId: string): Promise<LearnerProfile[]> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(accountId);
+      return mockDb
+        .list<LearnerProfile>('learner_profiles')
+        .filter((p) => p.accountId === uid)
+        .sort((a, b) => b.createdAt - a.createdAt);
     });
-    if (updated) {
-      recordMockMutation('learner_profiles', 'update', { id });
-    }
-    return updated;
   }
 
-  async delete(id: string): Promise<boolean> {
-    const removed = mockDb.removeWhere<LearnerProfile>('learner_profiles', (p) => p.id === id);
-    if (removed > 0) recordMockMutation('learner_profiles', 'delete', { id });
-    return removed > 0;
+  create(profile: Omit<LearnerProfile, 'id' | 'createdAt' | 'updatedAt'>): Promise<LearnerProfile> {
+    return settlePromiseSynchronously(() => {
+      const now = Date.now();
+      const created: LearnerProfile = {
+        ...profile,
+        accountId: owner(profile.accountId),
+        id: randomId('prf_'),
+        createdAt: now,
+        updatedAt: now,
+      };
+      mockDb.put('learner_profiles', created);
+      recordMockMutation('learner_profiles', 'create', {
+        id: created.id,
+        displayName: created.displayName,
+      });
+      return created;
+    });
+  }
+
+  update(id: string, updates: Partial<LearnerProfile>): Promise<LearnerProfile | null> {
+    return settlePromiseSynchronously(() => {
+      const updated = mockDb.patch<LearnerProfile>('learner_profiles', id, {
+        ...updates,
+        updatedAt: Date.now(),
+      });
+      if (updated) {
+        recordMockMutation('learner_profiles', 'update', { id });
+      }
+      return updated;
+    });
+  }
+
+  delete(id: string): Promise<boolean> {
+    return settlePromiseSynchronously(() => {
+      const removed = mockDb.removeWhere<LearnerProfile>('learner_profiles', (p) => p.id === id);
+      if (removed > 0) recordMockMutation('learner_profiles', 'delete', { id });
+      return removed > 0;
+    });
   }
 }
 
@@ -781,26 +820,34 @@ export class MockLearnerProfileRepository implements ILearnerProfileRepository {
 // =====================================================================
 
 export class MockFamilyRepository implements IFamilyRepository {
-  async findById(id: string): Promise<Family | null> {
-    return mockDb.list<Family>('families').find((f) => f.id === id) ?? null;
+  findById(id: string): Promise<Family | null> {
+    return settlePromiseSynchronously(() => {
+      return mockDb.list<Family>('families').find((f) => f.id === id) ?? null;
+    });
   }
 
-  async findByOwnerId(ownerId: string): Promise<Family[]> {
-    const uid = owner(ownerId);
-    return mockDb.list<Family>('families').filter((f) => f.ownerId === uid);
+  findByOwnerId(ownerId: string): Promise<Family[]> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(ownerId);
+      return mockDb.list<Family>('families').filter((f) => f.ownerId === uid);
+    });
   }
 
-  async create(family: Omit<Family, 'id' | 'createdAt'>): Promise<Family> {
-    const created: Family = { ...family, id: randomId('fam_'), createdAt: Date.now() };
-    mockDb.put('families', created);
-    recordMockMutation('families', 'create', { id: created.id, name: created.name });
-    return created;
+  create(family: Omit<Family, 'id' | 'createdAt'>): Promise<Family> {
+    return settlePromiseSynchronously(() => {
+      const created: Family = { ...family, id: randomId('fam_'), createdAt: Date.now() };
+      mockDb.put('families', created);
+      recordMockMutation('families', 'create', { id: created.id, name: created.name });
+      return created;
+    });
   }
 
-  async update(id: string, updates: Partial<Family>): Promise<Family | null> {
-    const updated = mockDb.patch<Family>('families', id, updates);
-    if (updated) recordMockMutation('families', 'update', { id });
-    return updated;
+  update(id: string, updates: Partial<Family>): Promise<Family | null> {
+    return settlePromiseSynchronously(() => {
+      const updated = mockDb.patch<Family>('families', id, updates);
+      if (updated) recordMockMutation('families', 'update', { id });
+      return updated;
+    });
   }
 
   async delete(id: string, ownerId: string): Promise<boolean> {
@@ -812,105 +859,123 @@ export class MockFamilyRepository implements IFamilyRepository {
     return true;
   }
 
-  async getMembers(familyId: string): Promise<FamilyMembership[]> {
-    return mockDb
-      .list<FamilyMembership>('family_memberships')
-      .filter((m) => m.familyId === familyId);
+  getMembers(familyId: string): Promise<FamilyMembership[]> {
+    return settlePromiseSynchronously(() => {
+      return mockDb
+        .list<FamilyMembership>('family_memberships')
+        .filter((m) => m.familyId === familyId);
+    });
   }
 
-  async addMember(
+  addMember(
     familyId: string,
     membership: Omit<FamilyMembership, 'id' | 'createdAt' | 'joinedAt' | 'familyId'>,
   ): Promise<FamilyMembership> {
-    const now = Date.now();
-    const created: FamilyMembership = {
-      ...membership,
-      id: randomId('mbr_'),
-      familyId,
-      createdAt: now,
-      joinedAt: now,
-    };
-    mockDb.put('family_memberships', created);
-    recordMockMutation('family_memberships', 'create', {
-      id: created.id,
-      familyId,
-      role: created.role,
+    return settlePromiseSynchronously(() => {
+      const now = Date.now();
+      const created: FamilyMembership = {
+        ...membership,
+        id: randomId('mbr_'),
+        familyId,
+        createdAt: now,
+        joinedAt: now,
+      };
+      mockDb.put('family_memberships', created);
+      recordMockMutation('family_memberships', 'create', {
+        id: created.id,
+        familyId,
+        role: created.role,
+      });
+      return created;
     });
-    return created;
   }
 
-  async removeMember(familyId: string, accountId: string): Promise<boolean> {
-    const removed = mockDb.removeWhere<FamilyMembership>(
-      'family_memberships',
-      (m) => m.familyId === familyId && m.accountId === accountId,
-    );
-    if (removed > 0) {
-      recordMockMutation('family_memberships', 'delete', { familyId, accountId });
-    }
-    return removed > 0;
+  removeMember(familyId: string, accountId: string): Promise<boolean> {
+    return settlePromiseSynchronously(() => {
+      const removed = mockDb.removeWhere<FamilyMembership>(
+        'family_memberships',
+        (m) => m.familyId === familyId && m.accountId === accountId,
+      );
+      if (removed > 0) {
+        recordMockMutation('family_memberships', 'delete', { familyId, accountId });
+      }
+      return removed > 0;
+    });
   }
 }
 
 export class MockFamilyInvitationRepository implements IFamilyInvitationRepository {
-  async findById(id: string): Promise<FamilyInvitation | null> {
-    return mockDb.list<FamilyInvitation>('family_invitations').find((i) => i.id === id) ?? null;
+  findById(id: string): Promise<FamilyInvitation | null> {
+    return settlePromiseSynchronously(() => {
+      return mockDb.list<FamilyInvitation>('family_invitations').find((i) => i.id === id) ?? null;
+    });
   }
 
-  async findByToken(token: string): Promise<FamilyInvitation | null> {
-    return (
-      mockDb.list<FamilyInvitation>('family_invitations').find((i) => i.token === token) ?? null
-    );
+  findByToken(token: string): Promise<FamilyInvitation | null> {
+    return settlePromiseSynchronously(() => {
+      return (
+        mockDb.list<FamilyInvitation>('family_invitations').find((i) => i.token === token) ?? null
+      );
+    });
   }
 
-  async create(
+  create(
     invitation: Omit<FamilyInvitation, 'id' | 'createdAt' | 'expiresAt'> & {
       expiresInDays?: number;
     },
   ): Promise<FamilyInvitation> {
-    const now = Date.now();
-    const days = invitation.expiresInDays ?? 7;
-    const created: FamilyInvitation = {
-      id: randomId('inv_'),
-      familyId: invitation.familyId,
-      createdBy: invitation.createdBy,
-      token: invitation.token || randomId('TOK').toUpperCase().slice(0, 12),
-      status: invitation.status ?? 'active',
-      createdAt: now,
-      expiresAt: now + days * 86_400_000,
-    };
-    mockDb.put('family_invitations', created);
-    recordMockMutation('family_invitations', 'create', {
-      id: created.id,
-      token: created.token,
+    return settlePromiseSynchronously(() => {
+      const now = Date.now();
+      const days = invitation.expiresInDays ?? 7;
+      const created: FamilyInvitation = {
+        id: randomId('inv_'),
+        familyId: invitation.familyId,
+        createdBy: invitation.createdBy,
+        token: invitation.token || randomId('TOK').toUpperCase().slice(0, 12),
+        status: invitation.status ?? 'active',
+        createdAt: now,
+        expiresAt: now + days * 86_400_000,
+      };
+      mockDb.put('family_invitations', created);
+      recordMockMutation('family_invitations', 'create', {
+        id: created.id,
+        token: created.token,
+      });
+      return created;
     });
-    return created;
   }
 
-  async markUsed(id: string): Promise<boolean> {
-    const updated = mockDb.patch<FamilyInvitation>('family_invitations', id, {
-      status: 'used',
+  markUsed(id: string): Promise<boolean> {
+    return settlePromiseSynchronously(() => {
+      const updated = mockDb.patch<FamilyInvitation>('family_invitations', id, {
+        status: 'used',
+      });
+      return Boolean(updated);
     });
-    return Boolean(updated);
   }
 
-  async revoke(id: string): Promise<boolean> {
-    const updated = mockDb.patch<FamilyInvitation>('family_invitations', id, {
-      status: 'revoked',
+  revoke(id: string): Promise<boolean> {
+    return settlePromiseSynchronously(() => {
+      const updated = mockDb.patch<FamilyInvitation>('family_invitations', id, {
+        status: 'revoked',
+      });
+      return Boolean(updated);
     });
-    return Boolean(updated);
   }
 
-  async expirePastDue(): Promise<number> {
-    const now = Date.now();
-    const rows = mockDb.list<FamilyInvitation>('family_invitations');
-    let expired = 0;
-    for (const row of rows) {
-      if (row.status === 'active' && row.expiresAt < now) {
-        mockDb.patch<FamilyInvitation>('family_invitations', row.id, { status: 'expired' });
-        expired += 1;
+  expirePastDue(): Promise<number> {
+    return settlePromiseSynchronously(() => {
+      const now = Date.now();
+      const rows = mockDb.list<FamilyInvitation>('family_invitations');
+      let expired = 0;
+      for (const row of rows) {
+        if (row.status === 'active' && row.expiresAt < now) {
+          mockDb.patch<FamilyInvitation>('family_invitations', row.id, { status: 'expired' });
+          expired += 1;
+        }
       }
-    }
-    return expired;
+      return expired;
+    });
   }
 }
 
@@ -929,29 +994,33 @@ export class MockStreakRepository implements IStreakRepository {
     });
   }
 
-  async insert(record: Omit<StreakRecord, 'id' | 'createdAt'>): Promise<void> {
-    const uid = owner(record.userId);
-    const id = this.recordId(uid, record.streakDate);
-    mockDb.put<StreakRecord>('streaks', {
-      ...record,
-      userId: uid,
-      id,
-      createdAt: new Date().toISOString(),
-    });
-    recordMockMutation('streaks', 'create', {
-      id,
-      date: record.streakDate,
-      reviews: record.reviewsCompleted,
+  insert(record: Omit<StreakRecord, 'id' | 'createdAt'>): Promise<void> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(record.userId);
+      const id = this.recordId(uid, record.streakDate);
+      mockDb.put<StreakRecord>('streaks', {
+        ...record,
+        userId: uid,
+        id,
+        createdAt: new Date().toISOString(),
+      });
+      recordMockMutation('streaks', 'create', {
+        id,
+        date: record.streakDate,
+        reviews: record.reviewsCompleted,
+      });
     });
   }
 
-  async getForDate(userId: string, streakDate: string): Promise<StreakRecord | null> {
-    const uid = owner(userId);
-    return (
-      mockDb
-        .list<StreakRecord>('streaks')
-        .find((s) => s.userId === uid && s.streakDate === streakDate) ?? null
-    );
+  getForDate(userId: string, streakDate: string): Promise<StreakRecord | null> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(userId);
+      return (
+        mockDb
+          .list<StreakRecord>('streaks')
+          .find((s) => s.userId === uid && s.streakDate === streakDate) ?? null
+      );
+    });
   }
 }
 
@@ -968,30 +1037,34 @@ interface StoredPreference {
 const FALLBACK_CATALOG = DEFAULT_BIBLE_TRANSLATIONS.map((t) => t.id);
 
 export class MockTranslationPreferenceRepository implements ITranslationPreferenceRepository {
-  async get(): Promise<string | null> {
-    const uid = owner(null);
-    const row = mockDb
-      .list<StoredPreference>('translation_preferences')
-      .find((p) => p.userId === uid);
-    return row?.translationId ?? null;
+  get(): Promise<string | null> {
+    return settlePromiseSynchronously(() => {
+      const uid = owner(null);
+      const row = mockDb
+        .list<StoredPreference>('translation_preferences')
+        .find((p) => p.userId === uid);
+      return row?.translationId ?? null;
+    });
   }
 
-  async set(translationId: string, catalog?: readonly string[]): Promise<void> {
-    const allowed = catalog ?? FALLBACK_CATALOG;
-    if (!allowed.includes(translationId)) {
-      throw new Error(`[mock] Translation inconnue: ${translationId}`);
-    }
-    const uid = owner(null);
-    const existing = mockDb
-      .list<StoredPreference>('translation_preferences')
-      .find((p) => p.userId === uid);
-    const next: StoredPreference = {
-      id: existing?.id ?? stableId('pref_', `${uid}:translation`),
-      userId: uid,
-      translationId,
-    };
-    mockDb.put('translation_preferences', next);
-    recordMockMutation('translation_preferences', 'update', { translationId });
+  set(translationId: string, catalog?: readonly string[]): Promise<void> {
+    return settlePromiseSynchronously(() => {
+      const allowed = catalog ?? FALLBACK_CATALOG;
+      if (!allowed.includes(translationId)) {
+        throw new Error(`[mock] Translation inconnue: ${translationId}`);
+      }
+      const uid = owner(null);
+      const existing = mockDb
+        .list<StoredPreference>('translation_preferences')
+        .find((p) => p.userId === uid);
+      const next: StoredPreference = {
+        id: existing?.id ?? stableId('pref_', `${uid}:translation`),
+        userId: uid,
+        translationId,
+      };
+      mockDb.put('translation_preferences', next);
+      recordMockMutation('translation_preferences', 'update', { translationId });
+    });
   }
 }
 
@@ -1009,22 +1082,24 @@ interface StoredTelemetry {
 }
 
 export class MockTelemetryUploadPort implements ITelemetryUploadPort {
-  async upload(events: TelemetryEvent[]): Promise<void> {
-    if (events.length === 0) return;
-    const uid = owner(null);
-    for (const event of events) {
-      mockDb.put<StoredTelemetry>('telemetry_events', {
-        id: randomId('tel_'),
-        userId: uid,
-        eventType: event.eventType,
-        payload: event.payload ?? {},
-        sessionId: event.sessionId ?? null,
-        createdAt: new Date(event.timestamp).toISOString(),
+  upload(events: TelemetryEvent[]): Promise<void> {
+    return settlePromiseSynchronously(() => {
+      if (events.length === 0) return;
+      const uid = owner(null);
+      for (const event of events) {
+        mockDb.put<StoredTelemetry>('telemetry_events', {
+          id: randomId('tel_'),
+          userId: uid,
+          eventType: event.eventType,
+          payload: event.payload ?? {},
+          sessionId: event.sessionId ?? null,
+          createdAt: new Date(event.timestamp).toISOString(),
+        });
+      }
+      recordTestEvent('telemetry.batch', {
+        count: events.length,
+        types: events.map((e) => e.eventType),
       });
-    }
-    recordTestEvent('telemetry.batch', {
-      count: events.length,
-      types: events.map((e) => e.eventType),
     });
   }
 }

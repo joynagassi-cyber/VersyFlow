@@ -59,9 +59,7 @@ describe('Context Store Switch', () => {
     expect(state.personalSnapshot).toBeNull();
   });
 
-  it('snapshot-save-and-restore invariant: switching then restoring should return to original personal state', () => {
-    const originalState = useContextStore.getState();
-
+  it('snapshot-save-and-restore invariant: returns to personal context after a family switch', () => {
     // Save explicit snapshot
     useContextStore.getState().savePersonalSnapshot('profile-abc', 'family-old');
     expect(useContextStore.getState().personalSnapshot).toEqual({

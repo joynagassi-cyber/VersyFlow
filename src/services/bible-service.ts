@@ -17,36 +17,6 @@ import type { BibleBook } from '@/domains/bible/entities';
 import { parseReference, resolveBookId } from '@/domains/bible';
 
 /**
- * Erreur levée quand une référence Bible n'est pas valide.
- */
-class BibleNotFoundError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'BibleNotFoundError';
-  }
-}
-
-/**
- * Erreur levée quand un chapitre n'est pas trouvé dans un livre.
- */
-class ChapterNotFoundError extends Error {
-  constructor(bookId: string, chapterNumber: number) {
-    super(`Chapitre ${chapterNumber} non trouvé dans le livre ${bookId}`);
-    this.name = 'ChapterNotFoundError';
-  }
-}
-
-/**
- * Erreur levée quand un verset n'est pas trouvé dans un chapitre.
- */
-class VerseNotFoundError extends Error {
-  constructor(bookId: string, chapterNumber: number, verseNumber: number) {
-    super(`Verset ${verseNumber} non trouvé dans le chapitre ${chapterNumber} du livre ${bookId}`);
-    this.name = 'VerseNotFoundError';
-  }
-}
-
-/**
  * Service pour accéder aux données de la Bible.
  */
 export class BibleService {

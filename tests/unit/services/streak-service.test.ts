@@ -9,24 +9,6 @@ import type { MemorizationService } from '@/domains/memorization/service';
 import type { IStreakRepository } from '@/domains/streaks/repository';
 import type { ReviewLogEntry } from '@/domains/memorization/entities';
 
-/** Minimal valid ReviewLogEntry factory (all required fields present). */
-function makeReviewLog(overrides: Partial<ReviewLogEntry> = {}): ReviewLogEntry {
-  return {
-    id: 'log-1',
-    memorizationRecordId: 'rec_1',
-    answeredAt: Date.now(),
-    rating: 'good',
-    actualInterval: null,
-    predictedInterval: 1,
-    stabilityBefore: 1,
-    stabilityAfter: 1,
-    difficultyBefore: 1,
-    difficultyAfter: 1,
-    wordPerformance: [],
-    ...overrides,
-  };
-}
-
 function makeMockMemorizationService(
   overrides: Partial<MemorizationService> = {},
 ): MemorizationService {

@@ -3,7 +3,7 @@
  * Tests active profile management logic
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 interface Profile {
   id: string;
@@ -11,26 +11,6 @@ interface Profile {
 }
 
 describe('useActiveProfile Hook', () => {
-  let mockStore: {
-    activeProfileId: string | null;
-    profiles: Profile[];
-    selectProfile: () => void;
-    addProfile: () => void;
-    removeProfile: () => void;
-    autoSelectIfSingle: () => void;
-  };
-
-  beforeEach(() => {
-    mockStore = {
-      activeProfileId: null,
-      profiles: [],
-      selectProfile: () => {},
-      addProfile: () => {},
-      removeProfile: () => {},
-      autoSelectIfSingle: () => {},
-    };
-  });
-
   it('should return null activeProfile when no profiles exist', () => {
     const profiles: Profile[] = [];
     const activeProfileId: string | null = null;

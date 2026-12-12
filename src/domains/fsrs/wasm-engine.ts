@@ -124,9 +124,10 @@ export class WasmFsrsEngine implements IFsrsEngine {
   }
 
   /**
-   * Explain what each parameter means (for UI tooltips).
+   * Explain the persisted FSRS state (for UI tooltips).
    */
   explain(state: FsrsState, rating: Rating): Record<string, string> {
+    void rating; // Explanations are derived from persisted state, not a new rating.
     const o = this.stringifyState(state);
     const s = this.parseState(o);
     return {

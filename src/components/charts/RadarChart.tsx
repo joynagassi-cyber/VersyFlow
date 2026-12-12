@@ -98,7 +98,7 @@ export function RadarChart({ axes, size = 220, color = 'var(--acc)' }: RadarChar
         </circle>
       ))}
 
-      {outer.map(({ x, y }, index) => {
+      {Array.from(outer.keys(), (index) => {
         const angle = (Math.PI * 2 * index) / axes.length - Math.PI / 2;
         const labelX = center + Math.cos(angle) * (radius + 18);
         const labelY = center + Math.sin(angle) * (radius + 18);

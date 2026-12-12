@@ -84,6 +84,7 @@ export async function mapVerseRoles(
   port: ILlmPort,
   now: string,
 ): Promise<MapResult> {
+  void now; // Retained for caller compatibility; this pass is deterministic.
   const active = new Set(input.activeVerses ?? []);
   const rows: MapRow[] = [];
   let llmCalls = 0;

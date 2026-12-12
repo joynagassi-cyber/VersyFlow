@@ -79,8 +79,8 @@ function fnv1aHex(input: string): string {
 
 /**
  * Read `data/bible/*.json` (excluding the catalog) and build the verse
- * universe.  Books whose ids do not resolve via `alignBookId` are
- * skipped and counted — the 66 canonical ids always resolve; extra
+ * universe. Books whose ids do not resolve via `alignBookId` are
+ * skipped — the 66 canonical ids always resolve; extra
  * Apocrypha ids in some datasets (e.g. 'oth', 'esg') do not.
  */
 export function loadVerseUniverse(
@@ -94,7 +94,6 @@ export function loadVerseUniverse(
   const set = new Set<string>();
   const byChapter: Record<string, string[]> = {};
   const bookSet = new Set<string>();
-  let skippedBooks = 0;
 
   for (const file of files) {
     const path = join(bibleDir, file);
@@ -122,7 +121,6 @@ export function loadVerseUniverse(
     for (const b of books) {
       const bid = alignBookId(b.id);
       if (!bid) {
-        skippedBooks++;
         continue;
       }
       bookSet.add(bid);
@@ -734,7 +732,7 @@ export function buildMinimalSeed(opts: { now?: string; dataset?: string } = {}):
   const dataset = opts.dataset ?? 'web';
 
   const seeded = buildSeedConcepts();
-  const concepts = SEED_TOPICS.map((t, i) => {
+  const concepts = SEED_TOPICS.map((t) => {
     const key = `seed:${t.key}`;
     const id = detUuid(`seed-concept:${key}`);
     const def = seeded.find((s) => s.key === key);

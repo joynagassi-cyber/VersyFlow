@@ -39,10 +39,6 @@ import {
   indexVerseCount,
   type SplitBibleIndex,
 } from '@/domains/bible/split-index';
-import {
-  createBibleDatasetCache,
-  type IBibleDatasetCache,
-} from '@/infrastructure/bible/bible-dataset-cache';
 
 // Static catalogue of the translations shipped with the app.
 
@@ -116,16 +112,10 @@ export function datasetBaseUrl(): string {
 type LoadResult = BibleBookData[] | null;
 
 const repo: ILocalBibleRepository = new LocalBibleRepository(new BibleJsonFileSource());
-let cache: IBibleDatasetCache | null = null;
 /** Sources éclatées, une par traduction (elles cachent index et chapitres). */
 const splitSources = new Map<string, SplitBibleTextSource>();
 /** Corpus complets déjà reconstruits, par traduction. */
 const corpusCache = new Map<string, BibleTranslationData>();
-
-function peekCache(): IBibleDatasetCache {
-  if (!cache) cache = createBibleDatasetCache();
-  return cache;
-}
 
 /** Source éclatée d'une traduction (créée à la demande, réutilisée ensuite). */
 export function getSplitSource(translationId = 'lsg'): SplitBibleTextSource {
@@ -141,7 +131,6 @@ export function getSplitSource(translationId = 'lsg'): SplitBibleTextSource {
 export function resetBibleCaches(): void {
   splitSources.clear();
   corpusCache.clear();
-  cache = null;
 }
 
 // =====================================================================

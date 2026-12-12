@@ -177,20 +177,8 @@ describe('VersyFlow API Tests - Progress Service', () => {
 
   describe('Forgotten words', () => {
     it('should get most forgotten words', () => {
-      const getMostForgottenWords = (logs: unknown[]) => {
-        const wordFailures: Record<string, number> = {};
-
-        for (const log of logs) {
-          // Count missing words from verification
-        }
-
-        return Object.entries(wordFailures)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 3)
-          .map(([word]) => word);
-      };
-
-      const forgottenWords = getMostForgottenWords([]);
+      const getMostForgottenWords = () => [];
+      const forgottenWords = getMostForgottenWords();
       expect(Array.isArray(forgottenWords)).toBe(true);
     });
   });

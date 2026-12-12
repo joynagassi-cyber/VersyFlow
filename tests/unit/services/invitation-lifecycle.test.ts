@@ -23,23 +23,6 @@ function createService() {
   };
 }
 
-async function createFamilyWithOwner(
-  familyRepo: FamilyRepositoryLocal,
-  ownerId: string,
-  familyName = 'Test Family',
-) {
-  const family = await familyRepo.create({
-    ownerId,
-    name: familyName,
-    color: '#E91E8C',
-    icon: 'users',
-  });
-  const now = Date.now();
-  await familyRepo.addMember(family.id, { accountId: ownerId, role: 'owner', status: 'active' });
-  await familyRepo.addMember(family.id, { accountId: ownerId, role: 'owner', status: 'active' });
-  return family;
-}
-
 describe('Invitation Lifecycle — Full Chain', () => {
   let service: FamilyService;
   let familyRepo: FamilyRepositoryLocal;
@@ -63,7 +46,6 @@ describe('Invitation Lifecycle — Full Chain', () => {
       color: '#E91E8C',
       icon: 'users',
     });
-    const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
     await profileRepo.create({ accountId: owner, displayName: owner, status: 'active' });
 
@@ -103,7 +85,6 @@ describe('Invitation Lifecycle — Full Chain', () => {
       color: '#E91E8C',
       icon: 'users',
     });
-    const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
     await profileRepo.create({ accountId: owner, displayName: owner, status: 'active' });
 
@@ -122,14 +103,12 @@ describe('Invitation Lifecycle — Full Chain', () => {
 describe('Invitation Lifecycle — Revoke', () => {
   let service: FamilyService;
   let familyRepo: FamilyRepositoryLocal;
-  let invitationRepo: FamilyInvitationRepositoryLocal;
   let profileRepo: LearnerProfileRepositoryLocal;
 
   beforeEach(() => {
     const fresh = createService();
     service = fresh.service;
     familyRepo = fresh.familyRepo;
-    invitationRepo = fresh.invitationRepo;
     profileRepo = fresh.profileRepo;
   });
 
@@ -140,7 +119,6 @@ describe('Invitation Lifecycle — Revoke', () => {
       color: '#E91E8C',
       icon: 'users',
     });
-    const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: ownerId, role: 'owner', status: 'active' });
     await profileRepo.create({ accountId: ownerId, displayName: ownerId, status: 'active' });
     return family;
@@ -232,7 +210,6 @@ describe('Invitation Lifecycle — Expire Past Due', () => {
   });
 
   it('should not expire still-valid invitations', async () => {
-    const now = Date.now();
     await invitationRepo.create({
       familyId: 'family-1',
       createdBy: 'user-1',

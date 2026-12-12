@@ -93,7 +93,7 @@ describe('Profile Migration', () => {
     it('should transform review logs array key', () => {
       const original = 'versyflow:reviewlogs:abc';
       const profileId = 'prof-1';
-      const transformed = `versyflow:${profileId}:reviewlogs:abc`;
+      const transformed = `versyflow:${profileId}:${original.replace('versyflow:', '')}`;
       expect(transformed).toBe('versyflow:prof-1:reviewlogs:abc');
     });
   });

@@ -38,7 +38,6 @@ describe('Family Service Scoping', () => {
       color: '#E91E8C',
       icon: 'users',
     });
-    const now = Date.now();
     for (const accountId of memberIds) {
       await familyRepo.addMember(family.id, {
         accountId,
@@ -112,7 +111,6 @@ describe('Family Service Scoping', () => {
       color: '#E91E8C',
       icon: 'users',
     });
-    const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
     await familyRepo.addMember(family.id, { accountId: admin, role: 'admin', status: 'active' });
     await familyRepo.addMember(family.id, { accountId: memberC, role: 'member', status: 'active' });
@@ -153,7 +151,6 @@ describe('Family Service Scoping', () => {
       icon: 'users',
     });
 
-    const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
     await familyRepo.addMember(family.id, {
       accountId: suspended,
@@ -177,7 +174,6 @@ describe('Family Service Scoping', () => {
       icon: 'users',
     });
 
-    const now = Date.now();
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
 
     await expect(service.leaveFamily(family.id, owner)).rejects.toThrow(

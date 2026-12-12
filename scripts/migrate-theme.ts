@@ -65,18 +65,6 @@ const COLOR_MAP = {
   '#A0A0A0': 'colors.textMuted',
 };
 
-// Icon background replacements (special case)
-const ICON_BG_MAP = {
-  '#FFE4EE': 'colors.iconBgRose',
-  '#EADCE2': 'colors.iconBgPurple',
-  '#E3F2FD': 'colors.iconBgBlue',
-  '#E8F5E9': 'colors.iconBgGreen',
-  '#FFF3E0': 'colors.iconBgOrange',
-  '#E0F2F1': 'colors.iconBgTeal',
-  '#E8EAF6': 'colors.iconBgIndigo',
-  '#FFEBEE': 'colors.errorLight',
-};
-
 function processFile(filePath) {
   let content = fs.readFileSync(filePath, 'utf8');
   let modified = false;

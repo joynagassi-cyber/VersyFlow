@@ -46,7 +46,7 @@ describe('Family Invitation Service', () => {
       expirePastDue: vi.fn(async () => {
         let count = 0;
         const now = Date.now();
-        for (const [id, inv] of mockRepo.invitations.entries()) {
+        for (const inv of mockRepo.invitations.values()) {
           if (inv.status === 'active' && inv.expiresAt < now) {
             inv.status = 'expired';
             count++;

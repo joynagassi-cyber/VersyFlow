@@ -103,8 +103,7 @@ export class Sm2FallbackEngine implements IFsrsEngine {
   }
 
   getDueItems(states: FsrsState[], now: Date): string[] {
-    // In real implementation, each state would have an ID
-    // For now, return IDs of states where nextReviewAt <= now
+    void now; // Due status is determined by the state intervals below.
     return states.filter((s) => s.elapsedDays >= s.nextInterval).map(() => 'placeholder'); // Real IDs come from MemorizationRecord
   }
 }

@@ -28,13 +28,15 @@ import { mockDb } from '@/dev/mock/db';
 const mocks = vi.hoisted(() => ({
   native: false,
   mock: false,
-  requestPermissions: vi.fn(async () => ({ display: 'granted' })),
-  checkPermissions: vi.fn(async () => ({ display: 'granted' })),
-  getPending: vi.fn(async () => ({
-    notifications: [{ id: 1 }, { id: 101 }, { id: 108 }, { id: 113 }, { id: 999 }],
-  })),
-  cancel: vi.fn(async (_opts?: { notifications: Array<{ id: number }> }) => undefined),
-  schedule: vi.fn(async (_opts?: { notifications: unknown[] }) => ({ notifications: [] })),
+  requestPermissions: vi.fn(() => Promise.resolve({ display: 'granted' })),
+  checkPermissions: vi.fn(() => Promise.resolve({ display: 'granted' })),
+  getPending: vi.fn(() =>
+    Promise.resolve({
+      notifications: [{ id: 1 }, { id: 101 }, { id: 108 }, { id: 113 }, { id: 999 }],
+    }),
+  ),
+  cancel: vi.fn((_opts?: { notifications: Array<{ id: number }> }) => Promise.resolve(undefined)),
+  schedule: vi.fn((_opts?: { notifications: unknown[] }) => Promise.resolve({ notifications: [] })),
 }));
 vi.mock('@/dev/mode', async (importOriginal) => {
   const actual = await importOriginal<{ isMockMode: typeof isMockMode }>();
@@ -473,18 +475,22 @@ describe('planning hebdomadaire', () => {
     };
     let pendingQueue: SimNotif[] = [];
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     await applyWeeklyPlan(
@@ -561,18 +567,22 @@ describe('planning hebdomadaire', () => {
       { id: 999, title: 'OtherPluginB', body: 'foreign-2' },
     ];
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     const { getMemorizationService } = await import('@/services/memorization-service-factory');
@@ -675,18 +685,22 @@ describe('planning hebdomadaire', () => {
       body: `foreign-${i}`,
     }));
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     const twoRecurringSlotsPlan = {
@@ -791,18 +805,22 @@ describe('planning hebdomadaire', () => {
       body: `foreign-${i}`,
     }));
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     const twoMondaySlotsPlan = {
@@ -892,18 +910,22 @@ describe('planning hebdomadaire', () => {
       body: `f-${i}`,
     }));
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     const { getMemorizationService } = await import('@/services/memorization-service-factory');
@@ -997,18 +1019,22 @@ describe('planning hebdomadaire', () => {
     };
     let pendingQueue: SimNotif[] = [];
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     // Cas A : Pratique le lundi 30 nov. 2026 à 08:15, créneaux à 09:30 (`102`) et 20:00 (`112`).
@@ -1598,12 +1624,16 @@ describe('planning hebdomadaire', () => {
       releaseCheckPerm = r;
     });
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: weeklyOnlyQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: weeklyOnlyQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       weeklyOnlyQueue = weeklyOnlyQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
     mocks.checkPermissions.mockImplementation(async () => {
       if (pauseCheckPerm) {
@@ -1613,11 +1643,11 @@ describe('planning hebdomadaire', () => {
       }
       return { display: 'granted' };
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       weeklyOnlyQueue = [...weeklyOnlyQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     const service = new NotificationService();
@@ -1665,18 +1695,22 @@ describe('planning hebdomadaire', () => {
 
     // 1. Préemption synchrone immédiate (pendant `import(...)` / `reconvergenceChain`, avant tout appel natif)
     let pendingQueue: SimNotif[] = [{ id: 999, title: 'Foreign', body: 'keep' }];
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
-    mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
+    mocks.schedule.mockImplementation((opts?: { notifications: unknown[] }) => {
       const incoming = (opts?.notifications ?? []) as SimNotif[];
       const incomingIds = new Set(incoming.map((n) => n.id));
       pendingQueue = [...pendingQueue.filter((n) => !incomingIds.has(n.id)), ...incoming];
-      return { notifications: [] };
+      return Promise.resolve({ notifications: [] });
     });
 
     await applyWeeklyPlan(plan, bodies, {
@@ -1846,14 +1880,18 @@ describe('planning hebdomadaire', () => {
       });
       let interceptFirstSchedule = true;
 
-      mocks.getPending.mockImplementation(async () => ({
-        notifications: [...pendingQueue],
-      }));
+      mocks.getPending.mockImplementation(() =>
+        Promise.resolve({
+          notifications: [...pendingQueue],
+        }),
+      );
       mocks.requestPermissions.mockResolvedValue({ display: 'granted' });
       mocks.checkPermissions.mockResolvedValue({ display: 'granted' });
-      mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+      mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
         const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
         pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+        return Promise.resolve(undefined);
       });
       mocks.schedule.mockImplementation(async (opts?: { notifications: unknown[] }) => {
         const incoming = (opts?.notifications ?? []) as SimNotif[];
@@ -2115,12 +2153,16 @@ describe('planning hebdomadaire', () => {
     type SimNotif = { id: number; schedule?: Record<string, unknown> };
     let pendingQueue: SimNotif[] = [];
 
-    mocks.getPending.mockImplementation(async () => ({
-      notifications: pendingQueue.map((n) => ({ ...n })),
-    }));
-    mocks.cancel.mockImplementation(async (opts?: { notifications: Array<{ id: number }> }) => {
+    mocks.getPending.mockImplementation(() =>
+      Promise.resolve({
+        notifications: pendingQueue.map((n) => ({ ...n })),
+      }),
+    );
+    mocks.cancel.mockImplementation((opts?: { notifications: Array<{ id: number }> }) => {
       const ids = new Set((opts?.notifications ?? []).map((n) => n.id));
       pendingQueue = pendingQueue.filter((n) => !ids.has(n.id));
+
+      return Promise.resolve(undefined);
     });
 
     vi.useFakeTimers();

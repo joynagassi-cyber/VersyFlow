@@ -9,11 +9,9 @@ import { ProgressService } from '@/services/progress-service';
 
 describe('streak-wiring', () => {
   let mockIncrementStreak: ReturnType<typeof vi.fn>;
-  let mockStartCoordinator: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     mockIncrementStreak = vi.fn().mockResolvedValue(true);
-    mockStartCoordinator = vi.fn(() => () => {});
 
     // Mock ProgressService constructor
     vi.spyOn(ProgressService.prototype, 'incrementStreak').mockImplementation(mockIncrementStreak);

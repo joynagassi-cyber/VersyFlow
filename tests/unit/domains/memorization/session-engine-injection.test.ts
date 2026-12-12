@@ -53,7 +53,7 @@ describe('SessionEngine — IWordFailureTracker injection', () => {
   it('SE-002: should forward recordFailure to injected tracker', () => {
     const recorded: Array<{ word: string; position: number }> = [];
     const mockTracker = createMockTracker({
-      recordFailure(word: string, position: number, now: number): void {
+      recordFailure(word: string, position: number): void {
         recorded.push({ word, position });
       },
     });

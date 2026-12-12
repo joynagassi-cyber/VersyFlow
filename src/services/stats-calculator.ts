@@ -134,15 +134,11 @@ export class StatsCalculator {
    */
   async getMostForgottenWords(recordId: string): Promise<string[]> {
     try {
-      const logs = await this.memorizationService.getReviewLogsForRecord(recordId, this.profileId);
-      const wordFailures: Record<string, number> = {};
-      for (const log of logs) {
-        // Full implementation would analyze wordPerformance
-      }
-      return Object.entries(wordFailures)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 3)
-        .map(([word]) => word);
+      // Review logs do not yet expose word-level failure data. Keep the read
+      // for adapter error handling; return no inferred failures until that
+      // contract exists.
+      await this.memorizationService.getReviewLogsForRecord(recordId, this.profileId);
+      return [];
     } catch (error) {
       console.error('[StatsCalculator] getMostForgottenWords failed:', error);
       return [];
