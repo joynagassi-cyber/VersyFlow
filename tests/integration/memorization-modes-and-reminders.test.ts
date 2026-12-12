@@ -28,16 +28,15 @@ function makeBibleRepo(): ILocalBibleRepository {
     18: 'Celui qui croit en lui n’est point jugé.',
   };
   return {
-    getTranslations: async () => [],
-    getBooks: async () => [],
-    getChapters: async () => [],
-    getVerses: async () => [],
-    getVerse: async (translationId: string, bookId: string, chapter: number, verse: number) => {
+    getTranslations: () => Promise.resolve([]),
+    getBooks: () => Promise.resolve([]),
+    getChapters: () => Promise.resolve([]),
+    getVerses: () => Promise.resolve([]),
+    getVerse: (translationId: string, bookId: string, chapter: number, verse: number) => {
       const text = verses[verse];
-      if (!text) return null;
-      return { translationId, bookId, chapter, verse, text };
+      return Promise.resolve(text ? { translationId, bookId, chapter, verse, text } : null);
     },
-    search: async () => [],
+    search: () => Promise.resolve([]),
   } as unknown as ILocalBibleRepository;
 }
 
@@ -56,7 +55,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     service = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
       async (uid, entry) => {
         await logRepo.append(uid, { id: crypto.randomUUID(), ...entry });
@@ -1267,7 +1266,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const serviceA = new LocalMemorizationService(
       fsrs,
       'profile-A',
-      async () => USER_A,
+      () => Promise.resolve(USER_A),
       () => memRepo,
       async (uid, entry) => {
         await logRepo.append(uid, {
@@ -1279,7 +1278,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const serviceB = new LocalMemorizationService(
       fsrs,
       'profile-B',
-      async () => USER_B,
+      () => Promise.resolve(USER_B),
       () => memRepo,
       async (uid, entry) => {
         await logRepo.append(uid, {
@@ -1497,7 +1496,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const resilientService = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
       async (uid, entry) => {
         if (failNextLogWrite) {
@@ -1972,7 +1971,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const concurrentService = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
       async (uid, entry) => {
         logCallIndex += 1;
@@ -2093,7 +2092,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const casService = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
       async () => {
         const liveCurrent = await memRepo.getById(USER_ID, persistedAfterCD!.id);
@@ -2166,7 +2165,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       new LocalMemorizationService(
         fsrs,
         PROFILE_ID,
-        async () => USER_ID,
+        () => Promise.resolve(USER_ID),
         () => memRepo,
         async (uid, entry) => {
           if (shouldFailLog) {
@@ -2284,11 +2283,11 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const failingInstance = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
-      async () => {
+      () => {
         failRollbackUpsertOrRemove = true;
-        throw new Error('journal-failed-and-rollback-blocked');
+        return Promise.reject(new Error('journal-failed-and-rollback-blocked'));
       },
     );
 
@@ -2375,7 +2374,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const creatingService = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
       async (uid, entry) => {
         if (triggerInterveningOnCreate) {
@@ -2444,7 +2443,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
           'bookId' | 'chapterNumber' | 'verseNumber' | 'endVerse' | 'translationId'
         >,
       ) => recordUuid(uid, rec),
-      upsert: async (
+      upsert: (
         uid: string,
         rec: Omit<MemorizationRecord, 'id' | 'learnerProfileId' | 'updatedAt'>,
       ) => {
@@ -2461,13 +2460,15 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
                 : undefined
               : prev?.appliedAttempts,
         });
+        return Promise.resolve();
       },
-      getById: async (_uid: string, id: string) => rawRecords.get(id) ?? null,
-      listByUser: async () => Array.from(rawRecords.values()),
-      listDueByUser: async () => [],
-      remove: async (_uid: string, id: string) => {
+      getById: (_uid: string, id: string) => Promise.resolve(rawRecords.get(id) ?? null),
+      listByUser: () => Promise.resolve(Array.from(rawRecords.values())),
+      listDueByUser: () => Promise.resolve([]),
+      remove: (_uid: string, id: string) => {
         removeCalled = true;
         rawRecords.delete(id);
+        return Promise.resolve();
       },
     };
 
@@ -2475,7 +2476,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const customSvc = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => customRepoWithoutRevision,
       async (uid, entry) => {
         if (customInterveningHook) {
@@ -2655,7 +2656,7 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const coldReloadService = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
       async (uid, entry) => {
         await logRepo.append(uid, { id: crypto.randomUUID(), ...entry });
@@ -2730,11 +2731,9 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
     const failingCreateSvc = new LocalMemorizationService(
       fsrs,
       PROFILE_ID,
-      async () => USER_ID,
+      () => Promise.resolve(USER_ID),
       () => memRepo,
-      async () => {
-        throw new Error('log-write-failed-on-create');
-      },
+      () => Promise.reject(new Error('log-write-failed-on-create')),
     );
 
     await expect(
