@@ -4,7 +4,6 @@
  */
 
 import { SessionEngine } from '@/domains/memorization/session-engine';
-import { MemorizationTargetType } from '@/domains/memorization/entities';
 
 describe('SessionEngine — Passage Support', () => {
   const passageTexts = [

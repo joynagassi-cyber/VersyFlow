@@ -10,7 +10,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { TelemetryService } from '@/services/telemetry-service';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
-import type { ITelemetryUploadPort } from '@/infrastructure/telemetry/upload-adapter';
 import type { TelemetryEvent, StreakIncrementedTelemetry } from '@/domains/telemetry/entities';
 
 const sampleEvent: StreakIncrementedTelemetry = {

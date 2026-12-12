@@ -6,7 +6,7 @@
  * Member B must NOT be able to read learner profile cognitive data of member C.
  */
 
-import type { Family, FamilyMembership, FamilyRole } from '@/domains/family';
+import type { Family, FamilyMembership } from '@/domains/family';
 import type { IFamilyRepository } from '@/domains/family/repository';
 import type { IFamilyInvitationRepository } from '@/domains/family-invitation/repository';
 import type { FamilyInvitation } from '@/domains/family-invitation/entities';

@@ -6,7 +6,6 @@
 import { MemorizationService } from '@/domains/memorization/service';
 import { LocalStorageAdapter } from '@/infrastructure/storage/local-storage';
 import { Sm2FallbackEngine } from '@/domains/fsrs';
-import { ReviewLogEntry } from '@/domains/memorization/entities';
 import { Rating } from '@/domains/fsrs';
 
 describe('Review Log Persistence (Integration)', () => {

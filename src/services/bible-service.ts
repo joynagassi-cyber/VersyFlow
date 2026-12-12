@@ -14,7 +14,7 @@ import { BibleRepository } from '@/domains/bible/repository';
 import type { IBibleRepository } from '@/domains/bible/repository';
 import type { BibleVerse, BibleChapter } from '@/domains/bible/schema';
 import type { BibleBook } from '@/domains/bible/entities';
-import { parseReference, resolveBookId, BOOK_ALIASES } from '@/domains/bible';
+import { parseReference, resolveBookId } from '@/domains/bible';
 
 /**
  * Erreur levée quand une référence Bible n'est pas valide.

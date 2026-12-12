@@ -3,7 +3,7 @@
  * Business logic for family CRUD and member management
  */
 
-import type { Family, FamilyMembership, FamilyRole, MembershipStatus } from './entities';
+import type { Family, FamilyMembership, FamilyRole } from './entities';
 import type { IFamilyRepository } from './repository';
 import { eventBus, DomainEventTypes } from '@/domains';
 import { DEFAULT_FAMILY_ICON } from '@/lib/family-icon';

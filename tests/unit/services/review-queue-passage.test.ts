@@ -5,7 +5,6 @@
  */
 
 import type { MemorizationRecord } from '@/domains/memorization/entities';
-import { MemorizationTargetType } from '@/domains/memorization/entities';
 
 describe('ReviewQueue — Passage Support (Phase 8.6)', () => {
   describe('getDueRecords logic for passages', () => {

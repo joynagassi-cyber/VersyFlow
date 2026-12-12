@@ -23,7 +23,6 @@ import type {
   WordPerformanceSnapshot,
   MemorizationTarget,
 } from './entities';
-import { MemorizationTargetType, ContentReference } from './entities';
 
 const COMMITTED_ATTEMPT_TOKENS_STORAGE_KEY = 'versyflow:memorization:committed-attempt-logs:v1';
 const MAX_STORED_COMMITTED_TOKENS = 4096;

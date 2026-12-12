@@ -29,7 +29,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { alignBookId } from './align';
-import { detUuid, casefold, verseKey } from './helpers';
+import { detUuid, verseKey } from './helpers';
 import type { AlignedRef } from './helpers';
 import { buildSeedConcepts } from './concepts/seed';
 

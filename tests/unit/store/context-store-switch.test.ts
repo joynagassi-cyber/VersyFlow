@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { useContextStore, type AppContext } from '@/store/context-store';
+import { useContextStore } from '@/store/context-store';
 
 // Helper: reset Zustand store between tests to avoid state bleed
 function resetContextStore() {

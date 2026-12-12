@@ -5,17 +5,12 @@
  * InMemoryBibleTextSource and a hand-crafted BibleTranslationRegistry.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
-import { BibleTranslationRegistry, type BibleTranslationManifest } from '@/domains/bible/registry';
-import {
-  LocalBibleRepository,
-  InMemoryBibleTextSource,
-  parseTranslationData,
-} from '@/domains/bible/repository-local';
+import { describe, it, expect } from 'vitest';
+import { BibleTranslationRegistry } from '@/domains/bible/registry';
+import { LocalBibleRepository, InMemoryBibleTextSource } from '@/domains/bible/repository-local';
 import {
   TranslationComparisonEngine,
   type BibleReference,
-  type TranslationComparisonResult,
 } from '@/capabilities/comparison/translation-comparison';
 
 // ─── Fixtures ───────────────────────────────────────────────────────────────

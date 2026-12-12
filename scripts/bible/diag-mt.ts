@@ -1,5 +1,5 @@
 import { USFMAdapter } from '../../src/infrastructure/bible/adapters/usfm-adapter';
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BASE = 'data/bible/raw/fra';

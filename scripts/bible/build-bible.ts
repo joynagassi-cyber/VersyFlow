@@ -22,12 +22,8 @@ import {
   sha256,
   type IngestionResult,
 } from '../../src/infrastructure/bible/bible-ingestion-orchestrator';
-import {
-  validateDocument,
-  type CanonExpectation,
-} from '../../src/infrastructure/bible/bible-validator';
+import { type CanonExpectation } from '../../src/infrastructure/bible/bible-validator';
 import type { BibleDatasetManifest, Completeness } from '../../src/domains/bible/registry';
-import { DEFAULT_BIBLE_TRANSLATIONS } from '../../src/domains/bible/registry';
 
 // ---------------------------------------------------------------------------
 // ISourceProvider implementation (Node fs)

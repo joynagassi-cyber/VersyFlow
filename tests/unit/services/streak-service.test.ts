@@ -2,7 +2,7 @@
  * Tests for StreakService — streak calculation and daily fact recording
  */
 
-import { eventBus, DomainEventTypes } from '@/domains/events';
+import { eventBus } from '@/domains/events';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { StreakService } from '@/services/streak-service';
 import type { MemorizationService } from '@/domains/memorization/service';

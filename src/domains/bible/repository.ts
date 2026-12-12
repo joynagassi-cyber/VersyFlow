@@ -9,7 +9,7 @@
  * See: docs/11-bible-domain.md, docs/21-bible-data-spec.md
  */
 
-import { BibleTranslationSchema, validateBibleData } from './schema';
+import { validateBibleData } from './schema';
 import type { BibleBook } from './entities';
 import type { BibleChapter, BibleVerse } from './schema';
 

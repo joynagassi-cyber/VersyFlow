@@ -4,7 +4,6 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { useSessionSafety } from '@/hooks/useSessionSafety';
 import { useContextStore } from '@/store/context-store';
 import { useMemoryCapability } from '@/capabilities/memory/store';
 

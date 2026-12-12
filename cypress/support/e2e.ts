@@ -95,7 +95,7 @@ Cypress.Commands.add('seedOnboarding', function () {
 });
 
 Cypress.Commands.add('seedOnboardedUser', function (email, name) {
-  this.seedOnboarding();
+  cy.seedOnboarding();
   const identKey = 'versyflow-identity';
   const payload = JSON.stringify({
     state: { email, name, identityType: 'local' },
@@ -110,23 +110,9 @@ Cypress.Commands.add('completeOnboarding', function () {
   // locale). The auth screens use `t('auth.skip')` → "Continuer sans
   // compte" via the shadcn Button component. Accept either so the
   // command works from the onboarding or the auth surface.
-  cy.contains('button', 'Passer', {
-    matchCase: false,
+  cy.contains('button', /^(Passer|Continuer sans compte)$/i, {
     timeout: 15_000,
-  })
-    .then((btn) => btn.click())
-    .catch(() => {
-      return cy
-        .contains('button', 'Continuer sans compte', { matchCase: false, timeout: 15_000 })
-        .then((btn) => btn.click())
-        .catch(() => {
-          // Neither onboarding nor auth skip affordance found —
-          // surface the error so the caller can adjust the spec.
-          throw new Error(
-            'completeOnboarding: no skip affordance (neither "Passer" on onboarding nor "Continuer sans compte" on auth).',
-          );
-        });
-    });
+  }).click();
 });
 
 Cypress.Commands.add('loginFrictionless', function (email, name) {

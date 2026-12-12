@@ -8,7 +8,7 @@
  * 4. No literal keys are rendered at runtime
  */
 
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import i18next from 'i18next';
 import { initI18next } from '@/i18n/i18next-init';
 import { isRTL } from '@/domains/i18n/config';

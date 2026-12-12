@@ -22,6 +22,8 @@ import {
 import { NotificationService, saveAdaptiveReminderSettings } from '@/services/notification-service';
 import { useAppearanceStore } from '@/store/appearance-store';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
+import type { isMockMode } from '@/dev/mode';
+import { mockDb } from '@/dev/mock/db';
 
 const mocks = vi.hoisted(() => ({
   native: false,
@@ -35,7 +37,7 @@ const mocks = vi.hoisted(() => ({
   schedule: vi.fn(async (_opts?: { notifications: unknown[] }) => ({ notifications: [] })),
 }));
 vi.mock('@/dev/mode', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/dev/mode')>();
+  const actual = await importOriginal<{ isMockMode: typeof isMockMode }>();
   return { ...actual, isMockMode: () => mocks.mock };
 });
 vi.mock('@/lib/platform', () => ({ isNativePlatform: () => mocks.native }));
@@ -2101,6 +2103,11 @@ describe('planning hebdomadaire', () => {
   });
 
   it('dans reconcileNativeNotifications, recalcule à l’heure réelle d’exécution et avec l’état de pratique courant (réponse native retardée après le second créneau du même jour, après changement de jour, ou après pratique survenue en vol)', async () => {
+    // Le singleton du mock store peut conserver des pratiques d’autres tests ;
+    // ce scénario doit démarrer sans historique avant de simuler sa pratique ciblée.
+    mockDb.clearCollection('memorization_records');
+    mockDb.clearCollection('memorization_record_aliases');
+    mockDb.clearCollection('review_logs');
     mocks.native = true;
     mocks.mock = false;
     const bodies = { review: 'Révision', memorization: 'Mémorisation' };

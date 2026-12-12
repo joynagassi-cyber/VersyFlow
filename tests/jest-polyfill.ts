@@ -2,7 +2,7 @@
  * Jest → Vitest Polyfill
  * Provides jest globals for tests written for Jest
  */
-import { vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';
+import { vi } from 'vitest';
 
 // Global jest mock
 (globalThis as any).jest = {

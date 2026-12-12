@@ -5,7 +5,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { getFsrsEngine, resetFsrsEngine, isWasmAvailable } from '@/services/fsrs-factory';
 import { TsFsrsEngine } from '@/domains/fsrs/ts-fsrs-engine';
-import { eventBus, DomainEventTypes } from '@/domains/events';
+import { eventBus } from '@/domains/events';
 
 describe('fsrs-factory', () => {
   beforeEach(() => {

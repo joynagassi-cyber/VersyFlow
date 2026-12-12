@@ -215,16 +215,16 @@ function getVCC() {
   return {
     cell1: {
       observe: ({ sprintId }) => console.log(`[Cell1] Observing sprint ${sprintId}`),
-      verifyBacklogCompletion: (version) => true,
+      verifyBacklogCompletion: (_version) => true,
     },
     cell2: {
-      analyze: ({ sprintId }) => ({ tasks: [], violationCount: 0 }),
-      getDependencies: (taskId) => [],
-      validateArchitecture: (files) => ({ violations: [] }),
+      analyze: ({ sprintId: _sprintId }) => ({ tasks: [], violationCount: 0 }),
+      getDependencies: (_taskId) => [],
+      validateArchitecture: (_files) => ({ violations: [] }),
     },
     cell3: {
       prioritize: (tasks) => tasks,
-      runTests: (taskId, agent, options) => ({ passed: true, coverage: 85 }),
+      runTests: (_taskId, _agent, _options) => ({ passed: true, coverage: 85 }),
       qualityGates: {
         check: (criteria) => ({
           passed: criteria.typecheck && criteria.lint && criteria.tests && criteria.architecture,
@@ -242,17 +242,17 @@ function getVCC() {
         coverage: 85,
         architecture: true,
       }),
-      updateDashboard: (metrics) => console.log('[Cell3] Dashboard updated'),
-      runE2ETests: (builds) => ({ passed: true, score: 95 }),
+      updateDashboard: (_metrics) => console.log('[Cell3] Dashboard updated'),
+      runE2ETests: (_builds) => ({ passed: true, score: 95 }),
     },
     cell4: {
       prioritize: (tasks) => tasks,
       decompose: (tasks) => tasks,
-      checkDoR: (taskId) => ({ allCriteriaMet: true }),
+      checkDoR: (_taskId) => ({ allCriteriaMet: true }),
     },
     cell5: {
       assign: (tasks) => tasks,
-      executeTask: (taskId, agent) => ({
+      executeTask: (taskId, _agent) => ({
         files: [`src/${taskId.toLowerCase()}.ts`],
         code: '// Code généré',
       }),
@@ -260,14 +260,14 @@ function getVCC() {
       notifyBlock: (taskId, reason) => console.log(`${taskId} blocked: ${reason}`),
     },
     cell6: {
-      supervise: (tasks, options) => ({
+      supervise: (tasks, _options) => ({
         results: tasks.map((t) => ({ ...t, status: 'PROGRESSING' })),
         timeline: '2026-07-27T10:00:00Z',
       }),
-      waitForDependencies: (deps) => Promise.resolve(),
-      buildAssets: (version, target) => ({ android: 'app.apk', ios: 'app.ipa' }),
-      generateReleaseNotes: (version, builds, results) => ({ version, changelog: '...' }),
-      publishToStores: (notes, builds) => console.log('Released to stores'),
+      waitForDependencies: (_deps) => Promise.resolve(),
+      buildAssets: (_version, _target) => ({ android: 'app.apk', ios: 'app.ipa' }),
+      generateReleaseNotes: (version, _builds, _results) => ({ version, changelog: '...' }),
+      publishToStores: (_notes, _builds) => console.log('Released to stores'),
     },
     cell7: {
       readSpecification: (taskId) => console.log(`Reading spec for ${taskId}`),
@@ -275,12 +275,13 @@ function getVCC() {
         allPassed: results.every((r) => r.status === 'COMPLETED'),
         results,
       }),
-      integrate: ({ results }) => ({ merged: true, commitHash: 'abc123' }),
+      integrate: ({ results: _results }) => ({ merged: true, commitHash: 'abc123' }),
       measure: ({ metrics }) => ({ ...metrics, velocity: 12 }),
-      improve: ({ metrics }) => ({ recommendations: [] }),
+      improve: ({ metrics: _metrics }) => ({ recommendations: [] }),
       updateKanban: (taskId, status) => console.log(`Kanban updated: ${taskId} = ${status}`),
-      alert: ({ type, message, severity }) => console.error(`[ALERT] ${type}: ${message}`),
-      validateI18n: (files) => ({ missingKeys: [], coverage: 100 }),
+      alert: ({ type, message, severity: _severity }) =>
+        console.error(`[ALERT] ${type}: ${message}`),
+      validateI18n: (_files) => ({ missingKeys: [], coverage: 100 }),
     },
   };
 }

@@ -7,7 +7,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { TsFsrsEngine } from '@/domains/fsrs/ts-fsrs-engine';
 import { Rating, type IFsrsEngine, type FsrsState } from '@/domains/fsrs/engine';
 import { getFsrsEngine, resetFsrsEngine, isWasmAvailable } from '@/services/fsrs-factory';
-import { fsrs, createEmptyCard, TypeConvert } from 'ts-fsrs';
+import { TypeConvert } from 'ts-fsrs';
 
 describe('FSRS Engine API Tests', () => {
   let engine: IFsrsEngine;

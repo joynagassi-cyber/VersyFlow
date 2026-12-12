@@ -6,11 +6,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   MemorizationSessionEngine,
-  type VerseData,
   type PassageTargetParams,
 } from '@/domains/memorization/session-engine';
 import type { ILocalBibleRepository, BibleVerseData } from '@/domains/bible/repository-local';
-import type { IFsrsEngine, FsrsState, FsrsReview } from '@/domains/fsrs/engine';
+import type { IFsrsEngine, FsrsState } from '@/domains/fsrs/engine';
 import { Rating } from '@/domains/fsrs/engine';
 
 // =====================================================================

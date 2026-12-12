@@ -4,7 +4,6 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { wireAppTelemetry, unwireAppTelemetry } from '@/services/app-telemetry-wiring';
-import { getTelemetryService } from '@/services/telemetry-service-factory';
 import { TelemetryListener } from '@/services/telemetry-listener';
 
 // Mock dependencies

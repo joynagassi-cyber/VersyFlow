@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { wireStreakCoordinator, unwireStreakCoordinator } from '@/services/streak-wiring';
+import { unwireStreakCoordinator } from '@/services/streak-wiring';
 import { eventBus, DomainEventTypes } from '@/domains/events';
 import { ProgressService } from '@/services/progress-service';
 

@@ -3,7 +3,7 @@
  * Vérifie chaque étape de l'algorithme de comparaison selon docs/22-comparison-engine-spec.md
  */
 
-import { ComparisonEngine, VerificationResult } from '@/domains/memorization/comparison-engine';
+import { ComparisonEngine } from '@/domains/memorization/comparison-engine';
 
 describe('ComparisonEngine', () => {
   let engine: ComparisonEngine;

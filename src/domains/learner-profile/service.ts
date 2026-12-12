@@ -5,7 +5,7 @@
  * and findById.
  */
 
-import type { LearnerProfile, ProfileStatus } from './entities';
+import type { LearnerProfile } from './entities';
 import type { ILearnerProfileRepository } from './repository';
 import { eventBus, DomainEventTypes } from '@/domains/events';
 

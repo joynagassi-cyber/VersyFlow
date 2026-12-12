@@ -51,6 +51,7 @@ export default [
     languageOptions: {
       parserOptions: {
         // tsconfig.eslint.json étend tsconfig.app.json + couvre scripts/**.
+        // Cypress a son propre projet pour isoler ses globals Chai de Vitest.
         project: ['./tsconfig.eslint.json'],
         tsconfigRootDir: import.meta.dirname,
       },
@@ -161,6 +162,18 @@ export default [
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-floating-promises': 'off',
+    },
+  },
+
+  {
+    // Cypress injecte des globals Chai (`expect`) incompatibles avec les
+    // assertions Vitest de l'app. Un projet TypeScript séparé préserve les
+    // types exacts de chaque runner pendant l'analyse typée.
+    files: ['cypress/**/*.ts', 'cypress.config.ts'],
+    languageOptions: {
+      parserOptions: {
+        project: ['./cypress/tsconfig.json'],
+      },
     },
   },
 ];

@@ -11,7 +11,7 @@
  *     over the same driver (never LLM — it is the gate itself).
  */
 
-import { buildSemanticSchemaDdl, splitSqlStatements, SEMANTIC_SCHEMA_VERSION } from './schema';
+import { buildSemanticSchemaDdl, SEMANTIC_SCHEMA_VERSION } from './schema';
 import type { CheckResult, ValidationSummary } from './entities';
 
 /**

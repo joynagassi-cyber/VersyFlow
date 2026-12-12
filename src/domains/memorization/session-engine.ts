@@ -13,12 +13,12 @@ import type {
   MemorizationStatus,
   SessionPhase,
 } from './entities';
-import { DEFAULT_MVP_STRATEGY, attachRatingOrigin, getMaskingConfigForStability } from './entities';
+import { DEFAULT_MVP_STRATEGY, attachRatingOrigin } from './entities';
 import { ComparisonEngine } from './comparison-engine';
 import type { IWordFailureTracker } from './tracker';
 import { Rating } from '@/domains/fsrs';
-import type { ILocalBibleRepository, BibleVerseData } from '@/domains/bible';
-import type { IFsrsEngine, FsrsState, FsrsReview } from '@/domains/fsrs';
+import type { ILocalBibleRepository } from '@/domains/bible';
+import type { IFsrsEngine, FsrsState } from '@/domains/fsrs';
 import type { MemorizationRecord } from './entities';
 import { eventBus, DomainEventTypes } from '@/domains/events';
 

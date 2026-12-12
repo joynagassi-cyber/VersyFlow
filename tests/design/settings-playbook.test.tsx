@@ -24,7 +24,6 @@ import About from '../../app/settings/about';
 import { BackgroundPanel } from '@/components/ui/BackgroundPanel';
 import { useAppearanceStore } from '@/store/appearance-store';
 import { useSettingsStore } from '@/store/settings-store';
-import { useUiStore } from '@/store/ui-store';
 afterEach(cleanup);
 beforeEach(() => {
   vi.clearAllMocks();

@@ -4,7 +4,6 @@
  */
 
 import type { VerificationResult } from '@/domains/memorization/entities';
-import { ExerciseStrategy } from '@/domains/memorization/entities';
 import type { IFatigueDetector } from '@/domains/memorization/fatigue-detector';
 import { FatigueDetector } from '@/services/fatigue-detector';
 import type {

@@ -16,6 +16,6 @@
       "@/*": ["src/*"]
     }
   },
-  "include": ["./e2e/**/*.ts", "./support/**/*.ts"],
+  "include": ["./e2e/**/*.ts", "./support/**/*.ts", "../cypress.config.ts"],
   "exclude": ["node_modules"]
 }
