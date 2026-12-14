@@ -1,6 +1,6 @@
 # Squelettes : correspondances mesurées
 
-Généré depuis `src/design/route-layouts.json`. 78 URL/états, chacun à 320, 390, 768 et 1440 px (hauteur navigateur 1000 px). Ce décompte ne signifie pas 78 écrans source distincts : les alias peuvent partager un écran. État local mock, interface française et typographie par défaut.
+Généré depuis `src/design/route-layouts.json`. Une capture n'est rejouée que si la page mesurée était remplie (densité d'au moins 30 éléments par 1 000 px, `isMeasuredLayoutComplete`) : les 28 états vides, dont `/memorization/session` (5 lignes) et `/semantic/concept` (7), laissent la place à la forme dessinée à la main de `ScreenSkeletons.tsx`. Les nombres ci-dessous restent ceux de la capture. 78 URL/états, chacun à 320, 390, 768 et 1440 px (hauteur navigateur 1000 px). Ce décompte ne signifie pas 78 écrans source distincts : les alias peuvent partager un écran. État local mock, interface française et typographie par défaut.
 
 | URL / état | Lignes et éléments (390) | Surfaces (390) | Hauteur réservée (390) | Largeurs mesurées |
 |---|---:|---:|---:|---|

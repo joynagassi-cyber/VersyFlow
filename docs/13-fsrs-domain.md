@@ -1,282 +1,137 @@
-# VersyFlow — Domaine FSRS (Free Spaced Repetition Scheduler)
+# VersyFlow — Domaine FSRS
 
-## Document généré par Agent H — FSRS
+Ce document décrit le code FSRS réel du dépôt. Il ne décrit pas une intention :
+chaque affirmation ci-dessous se vérifie dans un fichier nommé.
 
----
+## 1. Ce qui tourne
 
-## 1. Qu'est-ce que FSRS?
+Un seul moteur est créé en production : `TsFsrsEngine`
+(`src/domains/fsrs/ts-fsrs-engine.ts`). Il enveloppe la bibliothèque
+`ts-fsrs` 5.4.2 (`fsrs()` avec ses paramètres par défaut, soit
+`request_retention = 0.9`).
 
-FSRS est un algorithme de répétition espacée de dernière génération, développé par OpenSpacedRepetition. Il améliore significativement SM-2 (l'algorithme d'Anki) en utilisant:
+Trois implémentations existent dans `src/domains/fsrs/` :
 
-- Des paramètres de **stabilité** et **difficulté** séparés et indépendants
-- Une optimisation par gradient descend sur données massives (courbe d'oubli réelle)
-- Un modèle mathématique de la probabilité de rappel plus précis
-- La capacité de s'adapter au rythme individuel de chaque utilisateur
+| Fichier | Classe | Statut |
+|---|---|---|
+| `ts-fsrs-engine.ts` | `TsFsrsEngine` | **seul moteur sélectionné** par la fabrique |
+| `wasm-engine.ts` | `WasmFsrsEngine` | présent, exporté, **jamais instancié par la fabrique** |
+| `fallback-engine.ts` | `Sm2FallbackEngine` | présent, **utilisé seulement par des tests** |
 
-Pour VersyFlow, FSRS sera écrit en **Rust**, compilé en **WebAssembly (WASM)**, et appelé via une interface TypeScript abstraite.
+`src/services/fsrs-factory.ts` ne contient aucun choix entre moteurs :
+`getFsrsEngine()` construit `new TsFsrsEngine()`, et `isWasmAvailable()`
+renvoie `true` en dur (commentaire inclus). Il n'y a donc **aucune chaîne de
+repli WASM → SM-2** à l'exécution.
 
----
+Le crate Rust `rust/fsrs-wasm/` (dépendance `fsrs = "6.6"`, `wasm-bindgen`)
+est compilé et versionné sous `src/infrastructure/wasm/fsrs_wasm.js` et
+`fsrs_wasm_bg.wasm`. `WasmFsrsEngine` sait charger cet artefact, mais
+personne ne l'appelle en production.
 
-## 2. Modèles Mathématiques FSRS
+## 2. Le port `IFsrsEngine`
 
-### Paramètres Clés
+Déclaré dans `src/domains/fsrs/engine.ts` :
 
-| Paramètre | Symbole | Plage | Description |
-|-----------|---------|-------|-------------|
-| Stabilité | $s$ | $0 \rightarrow \infty$ | Nombre de jours avant que $P(\text{recall}) = 0.9$. Plus $s$ est grand, plus le verset est stable. |
-| Difficulté | $d$ | $0 \rightarrow 10$ | $0 =$ très facile, $10 =$ très difficile. Détermine la vitesse d'augmentation de stabilité. |
-| Répétitions | $n$ | $0 \rightarrow \infty$ | Nombre total de reviews pour cet élément. |
-| Intervalle | $l$ | $0 \rightarrow \infty$ | Jours entre deux reviews successifs. |
-| Probabilité de rappel | $P$ | $0 \rightarrow 1$ | Chance de se rappeler au moment du rappel (target: 0.9). |
+```ts
+export enum Rating { AGAIN = 1, HARD = 2, GOOD = 3, EASY = 4 }
 
-### Formule de Courbe d'Oubli
-
-La probabilité de rappel après $t$ jours est:
-
-```
-P(retour = t) = (1 + (t / (c1 * s)) ^ c3) ^ (-c2)
-```
-
-Où:
-- $s$ = stabilité actuelle
-- $c1, c2, c3$ = constants apprises par FSRS lors de l'optimisation des poids
-
-### Calcul du Nouvel État
-
-Après chaque révision, FSRS met à jour la stabilité et la difficulté:
-
-```
-nouvelle_difficulté = ancienne_difficulté - c4 * (rating - 1) * (e ^ c5 * (1 -难度)) + noise
-nouvelle_stabilité = function(d, s, rating, elapsed_days)
-```
-
-Les formules exactes dépendent du poids appris ($w_0, w_1, ..., w_{27}$ environ 28 poids).
-
-> Les détails d'implémentation sont dans la crate `fsrs-rs` Rust. L'interface TS ne doit pas exposer ces calculs.
-
----
-
-## 3. Intégration Rust → TypeScript
-
-### Stack Technique
-
-```
-TypeScript App Code (FsrsService)
-    ↓ utilise
-IFsrsEngine (port TypeScript abstrait)
-    ↓ implémenté par
-WasmFsrsEngine
-    ↓ appelle
-@wasm-tool/wasm-bindgen / napi-rs
-    ↓ FFI
-Rust Library (crates.io fsrs v3+)
-    ↓ compile en
-Compiled .wasm module
-```
-
-### Interface TypeScript Abstraite (Port)
-
-```typescript
-export enum Rating {
-  AGAIN = 1,   // Forgot / didn't recall at all
-  HARD = 2,    // Recall with difficulty
-  GOOD = 3,    // Recall correctly and smoothly
-  EASY = 4,    // Recall effortlessly
-}
-
-export interface FsrsState {
-  stability: number;       // Days until P(recall) = 0.9
-  difficulty: number;      // 0-10 scale
-  elapsedDays: number;     // Days since creation or last review
-  repetitions: number;     // Total review count
-  lastInterval?: number;   // Last scheduled interval (days)
-  requestedRetention?: number; // Target retention (default 0.9)
-}
-
-export interface FsrsReview {
-  state: FsrsState;        // Updated state after review
-  due: Date;               // Next review date
-  stability: number;       // New stability
-  difficulty: number;      // New difficulty
-  elapsedDays: number;
-  scheduledDays: number;   // New interval in days
-  recurring: boolean;      // Is this a recurring review item?
-}
-
-export interface IFsrsEngine {
-  /** Create a new FSRS state for a new verse */
-  newState(requestedRetries: number): FsrsState;
-  
-  /** Get the current FSRS state (for display/preview) */
-  currentState(state: FsrsState): FsrsState;
-  
-  /** Process a review rating and return updated state */
-  review(state: FsrsState, rating: Rating): FsrsReview;
-  
-  /** Explain what each parameter means (for UI tooltips) */
+interface IFsrsEngine {
+  newState(requestedRetries: number, now?: Date | number): Promise<FsrsState>;
+  currentState(state: FsrsState, now?: Date | number): FsrsState;
+  review(state: FsrsState, rating: Rating, now?: Date | number): Promise<FsrsReview>;
+  previewRatings?(state: FsrsState, now?: Date | number): Record<Rating, FsrsReview>;
   explain(state: FsrsState, rating: Rating): Record<string, string>;
-  
-  /** Get verses needing review based on nextReviewAt */
   getDueItems(states: FsrsState[], now: Date): string[];
 }
 ```
 
-### Implémentation WASM
+`previewRatings` est optionnel dans le port et implémenté par
+`TsFsrsEngine` : il renvoie les quatre issues d'une révision au même instant,
+ce qui alimente les libellés d'intervalle des boutons de note. L'horloge est
+toujours injectable (`now`), donc les tests ne dépendent pas de l'heure
+courante.
 
-```typescript
-// src/domains/fsrs/rust-engine.ts
-import { IFsrsEngine, FsrsState, FsrsReview, Rating } from './engine';
-import { loadFsrsWasm } from '@/infrastructure/rust/wasm-loader';
+### État réel
 
-export class WasmFsrsEngine implements IFsrsEngine {
-  private wasm: any;
-  private loaded = false;
-  
-  private async ensureLoaded() {
-    if (!this.loaded) {
-      this.wasm = await loadFsrsWasm();
-      this.loaded = true;
-    }
-  }
-  
-  async newState(requestedRetries: number): Promise<FsrsState> {
-    await this.ensureLoaded();
-    const raw = this.wasm.new_state(requestedRetries);
-    return this.parseState(raw);
-  }
-  
-  async review(state: FsrsState, rating: Rating): Promise<FsrsReview> {
-    await this.ensureLoaded();
-    const raw = this.wasm.review(
-      JSON.stringify(state),
-      rating,
-      new Date().toISOString()
-    );
-    return JSON.parse(raw);
-  }
-  
-  // ... other methods
-}
+`FsrsState` porte les champs FSRS-5 réellement manipulés :
+`stability`, `difficulty`, `recallProbability`, `lastInterval`,
+`nextInterval`, `elapsedDays`, `repetitions`, `requestedRetention`, plus les
+champs de cycle de vie `cardState` (0 nouveau, 1 apprentissage, 2 révision,
+3 réapprentissage), `lapses`, `learningSteps`, `lastReviewedAt`, `dueAt`.
+
+`DEFAULT_FSRS_STATE` (`src/domains/fsrs/entities.ts`) vaut stabilité 1,
+difficulté 5, rappel 0.9, intervalle suivant 1 jour. C'est une valeur
+d'amorçage, pas un calcul.
+
+## 3. Normalisation et rappel
+
+`sanitizeFsrsState(raw, nowMs)` accepte un état partiel, ancien, corrompu
+(`NaN`, négatif) ou décalé par une horloge d'appareil, et rend un état valide
+sans jamais lever d'exception :
+
+- `requestedRetention` est borné à **0,70 – 0,97**, sinon 0,9 ;
+- une stabilité absente sur un état déjà révisé est remplacée par
+  `max(0.4, lastInterval || nextInterval)` ;
+- `lastReviewedAt` n'est jamais dans le futur ;
+- un `dueAt` absent est reconstruit depuis `lastReviewedAt + nextInterval`.
+
+`estimateRecall(stability, elapsedDays)` (`retention.ts`) appelle
+`model.forgetting_curve()` de `ts-fsrs` et borne le résultat à `[0, 1]`. Il
+renvoie `null` si la stabilité est inconnue : aucune probabilité n'est
+inventée. Ce n'est pas une mesure : c'est la courbe du modèle.
+
+`explain()` renvoie aujourd'hui trois phrases **en français**, non traduites
+(stabilité, difficulté, probabilité). Ce n'est pas branché à l'i18n.
+
+## 4. Qui appelle le moteur
+
+`getFsrsEngine()` est appelé par les services et les écrans qui ont besoin de
+planifier : file de révision, session de révision, résumé, calendrier,
+session et atelier de mémorisation, progression, analytique, succès, profil,
+barre d'action du verset.
+
+Le calcul d'une révision se fait dans `local-memorization-service.ts` :
+`sanitizeFsrsState` → `review(state, rating, now)` →
+`reconcileModalityReview` (`pedagogy.ts`, qui ajuste le résultat selon la
+modalité d'apprentissage) → écriture de `fsrsState` et de `nextReviewAt`
+(epoch ms) sur l'enregistrement de mémorisation.
+
+La persistance passe par les dépôts (`src/infrastructure/repository/ports.ts`).
+En mode `mock` (défaut, `VITE_DATA_MODE`), ce sont les adaptateurs `Mock*` de
+`src/dev/mock/repositories.ts`. `MmkvStorage` est un adaptateur qui écrit dans
+`localStorage` : aucun module MMKV natif n'est installé.
+
+## 5. Ce qui n'existe pas
+
+- **Aucune optimisation de poids.** Les poids sont ceux de `ts-fsrs`, jamais
+  ajustés sur les données d'un utilisateur.
+- **Aucun `getDueItems` exploitable tel quel.** L'implémentation renvoie des
+  identifiants synthétiques (`item-0`, `item-1`) et non les identifiants des
+  versets. La file réelle est construite par les services de révision, pas par
+  cette méthode.
+- **Aucun affichage « Stabilité estimée / Probabilité » garanti.** Les écrans
+  affichent l'intervalle prévu (`previewRatings`, `formatIntervalHuman`) ; le
+  reste dépend de l'écran.
+- **Aucun calcul FSRS en Rust à l'exécution.** Le crate et son binaire
+  existent, le bridge existe, la fabrique ne les utilise pas.
+
+## 6. Comportement attendu d'une révision
+
+```
+écran de révision / mémorisation
+  → getFsrsEngine()                    (src/services/fsrs-factory.ts)
+  → engine.review(state, rating, now)  (TsFsrsEngine → ts-fsrs)
+  → reconcileModalityReview(...)       (src/domains/fsrs/pedagogy.ts)
+  → { fsrsState, nextReviewAt }        (enregistrement de mémorisation)
+  → affichage de l'intervalle suivant  (pedagogy.formatIntervalHuman)
 ```
 
-### Implémentation Fallback (SM-2 en JS)
-
-```typescript
-// Fallback when WASM fails to load
-class Sm2FallbackEngine implements IFsrsEngine {
-  newState(requestedRetries: number): FsrsState {
-    return {
-      stability: 1,
-      difficulty: 5,
-      elapsedDays: 0,
-      repetitions: 0,
-      requestedRetention: 0.9,
-    };
-  }
-  
-  review(state: FsrsState, rating: Rating): FsrsReview {
-    // Classic SM-2 algorithm (simpler but functional)
-    const { difficulty, lastInterval = 0 } = state;
-    
-    let newDifficulty = Math.max(0, Math.min(10, 
-      difficulty - 1.3 + (4 - rating) * 0.5
-    ));
-    
-    let newInterval: number;
-    if (rating === 1) { // AGAIN
-      newInterval = 1;
-    } else if (lastInterval === 0) {
-      newInterval = 1;
-    } else if (rating === 4) { // EASY
-      newInterval = Math.max(1, Math.round(lastInterval * 3.0));
-    } else { // HARD or GOOD
-      newInterval = Math.max(1, Math.round(lastInterval * 1.5));
-    }
-    
-    return {
-      state: {
-        ...state,
-        difficulty: newDifficulty,
-        stability: newInterval,
-        lastInterval,
-        elapsedDays: newInterval,
-        repetitions: state.repetitions + 1,
-      },
-      due: new Date(Date.now() + newInterval * 86400000),
-      stability: newInterval,
-      difficulty: newDifficulty,
-      elapsedDays: newInterval,
-      scheduledDays: newInterval,
-      recurring: true,
-    };
-  }
-  
-  // ... delegate methods
-}
-```
+Une notation `AGAIN` sur une carte en révision incrémente `lapses` et renvoie
+la carte en réapprentissage ; les intervalles courts (minutes) sont conservés
+quand `scheduled_days` vaut 0. Ce comportement vient de `ts-fsrs`, pas d'un
+code maison.
 
 ---
 
-## 4. Comportement des Révisions
-
-### Workflow Complet
-
-```
-1. Utilisateur voit un verset en mode mémorisation
-2. Utilisateur tape "J'ai mémorisé" ou "J'ai rappelé"
-3. Note enregistrée → FsrsService.review(recordId, rating)
-4. IFsrsEngine.review(state, rating) appelé
-5. WASM calcule new stability, difficulty, interval
-6. Retour FsrsReview avec nouveau state + next due date
-7. MemorizationRecord mis à jour avec nouveau FsrsState
-8. nextReviewAt calculé et persisté en MMKV
-9. Affiché à l'utilisateur: "Prochain rappel: dans X jours"
-```
-
-### Exemple concret
-
-| Étape | Rating | Stabilité | Difficulté | Intervalle suivant |
-|-------|--------|-----------|------------|-------------------|
-| 1 (initial) | — | 1.0 | 5.0 | 1 jour |
-| 2 | GOOD | 3.2 | 4.8 | 3 jours |
-| 3 | GOOD | 5.5 | 4.5 | 7 jours |
-| 4 | HARD | 7.0 | 5.0 | 10 jours |
-| 5 | AGAIN | 3.0 | 5.5 | 1 jour |
-| 6 | GOOD | 5.2 | 5.2 | 4 jours |
-| 7 | GOOD | 8.0 | 4.8 | 10 jours |
-| 8 | EASY | 15.0 | 4.0 | 25 jours |
-
----
-
-## 5. Prédictibilité et Visualisation
-
-### Affichage de la prédiction FSRS
-Lorsqu'un verset est mémorisé, l'app affiche:
-
-> **Prochain rappel**: dans 3 jours
-> **Stabilité estimée**: 3.2 jours
-> **Probabilité de rappel**: 91%
-
-### Explications FSRS pour l'utilisateur
-```typescript
-interface Explanations {
-  stability: string; // "Combien de jours avant que vous oubliiez ~10%"
-  difficulty: string; // "Niveau de difficulté de ce verset"
-  interval: string; // "Quand vous verrez ce verset à nouveau"
-  recallProbability: string; // "Chance de vous en souvenir"
-}
-```
-
----
-
-## 6. Weight Optimization
-
-### Poids initiaux
-FSRS fournit des poids initiaux (defaults) calibrés sur des millions de reviews. Ces poids seront utilisés au démarrage.
-
-### Optimisation future
-Au fur et à mesure que les utilisateurs révisent, FSRS peut apprendre les poids personnalisés de chaque utilisateur. Ce sera une feature V1+ une fois assez de données collectées.
-
----
-
-*Document approuvé. Transmis à l'Agent I pour Folder Structure.*
+*Document aligné sur le code au 14 décembre 2026. Le détail des couches est
+dans `docs/09-architecture.md`.*

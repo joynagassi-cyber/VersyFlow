@@ -31,7 +31,7 @@ Conçue selon une architecture **100 % locale et hors-ligne**, VersyFlow conserv
 ### Mémorisation & répétition espacée FSRS
 - **Verset unique et passages multi-versets** : mémorisation d'un verset isolé ou d'un passage complet avec continuité de progression et suivi fin de la performance mot par mot.
 - **Ateliers variés et progressifs** : découverte guidée, texte à trous (*cloze*), cartes mémoire (*flashcards*), écriture de rappel (*recall writing*), comparaison et révision sémantique.
-- **Planification FSRS bienveillante** : calcul déterministe des intervalles optimaux (`ts-fsrs` et moteur Rust/WASM dédié), maintien à échéance des passages maîtrisés, et mode **Reprise douce** pour résorber un arriéré sans surcharge.
+- **Planification FSRS bienveillante** : calcul déterministe des intervalles optimaux par `ts-fsrs` 5, maintien à échéance des passages maîtrisés, et mode **Reprise douce** pour résorber un arriéré sans surcharge.
 - **Suivi clair et honnête** : courbe de rétention, calendrier d'assiduité, historique détaillé des révisions, portions fragiles et jalons de maîtrise.
 
 ### Lecture biblique éditoriale
@@ -60,7 +60,7 @@ Conçue selon une architecture **100 % locale et hors-ligne**, VersyFlow conserv
 | **Interface & Coquilles** | React 18, TypeScript 5.6, Vite 6, Ionic React Shell, React Router 6 |
 | **Design System** | Tailwind CSS, Radix UI, Vaul, Motion, icônes unifiées Solar (`@solar-icons/react`), polices `@fontsource/*` |
 | **Domaine & État** | Clean Architecture (`domains` · `services` · `infrastructure`), Zustand 5, Zod |
-| **Moteur cognitif** | FSRS (`ts-fsrs` 5 + crate Rust/WASM dans `rust/`) |
+| **Moteur cognitif** | FSRS-5 via `ts-fsrs` 5 (moteur unique instancié). Un crate Rust est présent dans `rust/` et compilé sous `src/infrastructure/wasm/`, mais il n'est pas branché dans l'application |
 | **Mobile natif & Stockage** | Capacitor 8 (Android & iOS), `@capacitor-community/sqlite`, `@capacitor/local-notifications`, stockage local isolable |
 | **Internationalisation** | `i18next`, `react-i18next`, `cldr-dates-full`, `cldr-numbers-full` (45 locales) |
 | **Qualité & Tests** | Vitest 3, Testing Library, Playwright, Cypress, ESLint, scripts d'audit statique et visuel |
@@ -91,7 +91,7 @@ VersyFlow/
 ├── data/bible/                 # Source canonique LSG 1910 (lsg.json)
 ├── public/data/bible/lsg/      # Projection versionnée par chapitre (index.json + 1 189 fichiers)
 ├── android/ & ios/             # Projets natifs Capacitor 8
-├── rust/                       # Noyau FSRS en Rust compilable en WebAssembly
+├── rust/                       # Crate FSRS en Rust (compilé, non branché dans l'app)
 ├── scripts/                    # Audits (plan, playbook, i18n, thèmes, projection biblique)
 ├── tests/                      # Suites unitaires, d'intégration, API, sémantiques, design et e2e
 └── docs/                       # Documentation d'architecture, décisions et audits
