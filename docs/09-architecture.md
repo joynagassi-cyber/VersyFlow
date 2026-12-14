@@ -64,10 +64,10 @@ L'ordre des effets est significatif :
 
 ### Modes de données (`src/dev/mode.ts`)
 
-| Mode | Portée de stockage |
-|---|---|
+| Mode            | Portée de stockage                       |
+| --------------- | ---------------------------------------- |
 | `mock` (défaut) | `versyflow:mock-scope:v1:*`, seed fictif |
-| `live` | clés réelles de l'appareil |
+| `live`          | clés réelles de l'appareil               |
 
 Résolution : `?data=` → `localStorage['versyflow:data-mode']` → `VITE_DATA_MODE`
 → `mock`. Les deux modes restent **100 % locaux**.
@@ -136,15 +136,15 @@ injecté, ce qui rend les tests reproductibles.
 
 ## 6. Infrastructure (`src/infrastructure/`)
 
-| Sous-dossier | Rôle |
-|---|---|
+| Sous-dossier  | Rôle                                                                |
+| ------------- | ------------------------------------------------------------------- |
 | `repository/` | Ports (`ports.ts`) et point de composition (`mode-repositories.ts`) |
-| `storage/` | `IStorage` et adaptateurs |
-| `bible/` | Sources JSON/éclatées, normalisation, validation, cache de datasets |
-| `semantic/` | Schéma et accès du domaine sémantique |
-| `migration/` | Migrations de profils et de cibles |
-| `telemetry/` | Port d'envoi de télémétrie |
-| `wasm/` | Artefact `fsrs_wasm` compilé depuis `rust/fsrs-wasm/` |
+| `storage/`    | `IStorage` et adaptateurs                                           |
+| `bible/`      | Sources JSON/éclatées, normalisation, validation, cache de datasets |
+| `semantic/`   | Schéma et accès du domaine sémantique                               |
+| `migration/`  | Migrations de profils et de cibles                                  |
+| `telemetry/`  | Port d'envoi de télémétrie                                          |
+| `wasm/`       | Artefact `fsrs_wasm` compilé depuis `rust/fsrs-wasm/`               |
 
 ### Dépôts et composition
 
@@ -219,11 +219,11 @@ Source : Louis Segond 1910 (domaine public).
 
 `src/services/bible-text-service.ts` expose trois niveaux :
 
-| Niveau | Fonction | Usage |
-|---|---|---|
-| Structure | `loadBibleIndex` | listes, grille des chapitres, compteurs |
-| Chapitre | `loadBibleChapter` | lecteur |
-| Corpus | `loadTranslationData` / `loadTranslationBooks` | recherche, statistiques, export |
+| Niveau    | Fonction                                       | Usage                                   |
+| --------- | ---------------------------------------------- | --------------------------------------- |
+| Structure | `loadBibleIndex`                               | listes, grille des chapitres, compteurs |
+| Chapitre  | `loadBibleChapter`                             | lecteur                                 |
+| Corpus    | `loadTranslationData` / `loadTranslationBooks` | recherche, statistiques, export         |
 
 La disponibilité réelle est lue dans `public/data/bible/shipped-datasets.json`,
 pas dans le catalogue de souhaits `data/bible/dataset-catalog.json`.
@@ -254,11 +254,11 @@ pas dans le catalogue de souhaits `data/bible/dataset-catalog.json`.
 
 ## 12. Étendre le produit — ce que cela demande vraiment
 
-| But | Étapes réelles |
-|---|---|
+| But                          | Étapes réelles                                                                                                                                                                                                                    |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nouvelle traduction biblique | Ajouter le JSON (`data/bible/<id>.json`), générer la projection éclatée (`node scripts/bible/split-lsg.mjs`), régénérer le catalogue (`npm run bible:catalog`) et `shipped-datasets.json`, puis vérifier (`npm run bible:verify`) |
-| Nouvelle langue d'interface | Créer `src/i18n/locales/<code>.ts`, l'ajouter à `SUPPORTED_LANGUAGES`, faire passer `npm run i18n:audit`, `i18n:audit-residue`, `i18n:check-generated` |
-| Nouveau domaine | Créer `src/domains/<nom>/` (entités + port), implémenter le port dans `src/dev/mock/repositories.ts`, l'exposer dans `mode-repositories.ts`, orchestrer depuis `src/services/` |
+| Nouvelle langue d'interface  | Créer `src/i18n/locales/<code>.ts`, l'ajouter à `SUPPORTED_LANGUAGES`, faire passer `npm run i18n:audit`, `i18n:audit-residue`, `i18n:check-generated`                                                                            |
+| Nouveau domaine              | Créer `src/domains/<nom>/` (entités + port), implémenter le port dans `src/dev/mock/repositories.ts`, l'exposer dans `mode-repositories.ts`, orchestrer depuis `src/services/`                                                    |
 
 Aucun de ces ajouts n'est « zéro code ».
 

@@ -453,7 +453,7 @@ export function AuthEditorialScreen({
               aria-controls={`${carouselId}-slide-${previousSlide + 1}`}
               onClick={() => selectSlide(previousSlide)}
             >
-              <DuoIcon icon={ChevronLeftIcon} size={18} />
+              <DuoIcon icon={ChevronLeftIcon} size={20} />
             </button>
             <button
               type="button"
@@ -462,7 +462,7 @@ export function AuthEditorialScreen({
               aria-controls={`${carouselId}-slide-${nextSlide + 1}`}
               onClick={() => selectSlide(nextSlide)}
             >
-              <DuoIcon icon={ChevronRightIcon} size={18} />
+              <DuoIcon icon={ChevronRightIcon} size={20} />
             </button>
           </div>
 

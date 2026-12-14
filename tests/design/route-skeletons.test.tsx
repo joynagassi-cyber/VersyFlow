@@ -136,9 +136,7 @@ describe('repli de route — monté par le routeur', () => {
         <RouteFallback />
       </MemoryRouter>,
     );
-    expect(
-      container.querySelector('[data-skeleton-route="/tabs/progress"]'),
-    ).not.toBeNull();
+    expect(container.querySelector('[data-skeleton-route="/tabs/progress"]')).not.toBeNull();
     unmount();
   });
 

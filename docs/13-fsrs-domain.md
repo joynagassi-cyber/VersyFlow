@@ -12,11 +12,11 @@ Un seul moteur est créé en production : `TsFsrsEngine`
 
 Trois implémentations existent dans `src/domains/fsrs/` :
 
-| Fichier | Classe | Statut |
-|---|---|---|
-| `ts-fsrs-engine.ts` | `TsFsrsEngine` | **seul moteur sélectionné** par la fabrique |
-| `wasm-engine.ts` | `WasmFsrsEngine` | présent, exporté, **jamais instancié par la fabrique** |
-| `fallback-engine.ts` | `Sm2FallbackEngine` | présent, **utilisé seulement par des tests** |
+| Fichier              | Classe              | Statut                                                 |
+| -------------------- | ------------------- | ------------------------------------------------------ |
+| `ts-fsrs-engine.ts`  | `TsFsrsEngine`      | **seul moteur sélectionné** par la fabrique            |
+| `wasm-engine.ts`     | `WasmFsrsEngine`    | présent, exporté, **jamais instancié par la fabrique** |
+| `fallback-engine.ts` | `Sm2FallbackEngine` | présent, **utilisé seulement par des tests**           |
 
 `src/services/fsrs-factory.ts` ne contient aucun choix entre moteurs :
 `getFsrsEngine()` construit `new TsFsrsEngine()`, et `isWasmAvailable()`
@@ -33,7 +33,12 @@ personne ne l'appelle en production.
 Déclaré dans `src/domains/fsrs/engine.ts` :
 
 ```ts
-export enum Rating { AGAIN = 1, HARD = 2, GOOD = 3, EASY = 4 }
+export enum Rating {
+  AGAIN = 1,
+  HARD = 2,
+  GOOD = 3,
+  EASY = 4,
+}
 
 interface IFsrsEngine {
   newState(requestedRetries: number, now?: Date | number): Promise<FsrsState>;
@@ -133,5 +138,5 @@ code maison.
 
 ---
 
-*Document aligné sur le code au 14 décembre 2026. Le détail des couches est
-dans `docs/09-architecture.md`.*
+_Document aligné sur le code au 14 décembre 2026. Le détail des couches est
+dans `docs/09-architecture.md`._
