@@ -1,5 +1,6 @@
 import {
   MeasuredRouteSkeleton,
+  isMeasuredLayoutComplete,
   measuredLayoutFor,
 } from '@/components/ui/MeasuredRouteSkeleton';
 /**
@@ -234,12 +235,17 @@ export function RouteFallback() {
     pathname === '/tabs/settings' && (tab === 'profile' || tab === 'params')
       ? `${pathname}?tab=${tab}`
       : pathname;
-  if (
-    measuredLayoutFor(
-      measuredPath,
-      typeof window === 'undefined' ? 390 : window.innerWidth,
-    )
-  ) {
+  const measured = measuredLayoutFor(
+    measuredPath,
+    typeof window === 'undefined' ? 390 : window.innerWidth,
+  );
+  // Une capture d'état vide (5 à 20 éléments sur une page pleine) ne réserve
+  // pas la place du contenu : elle est traitée plus bas, après les formes
+  // dessinées à la main. Voir `isMeasuredLayoutComplete`.
+  const measuredComplete = measured
+    ? isMeasuredLayoutComplete(measured.layout)
+    : false;
+  if (measured && measuredComplete) {
     const { key, fallback } = LABELS[skeletonKindFor(pathname)];
     return (
       <MeasuredRouteSkeleton path={measuredPath} label={t(key, fallback)} />
@@ -276,6 +282,14 @@ export function RouteFallback() {
           label={t('reader.loadingPassage', { book: bookName, chapter })}
         />
       </div>
+    );
+  }
+  // Capture pauvre et aucune forme dédiée : elle reste meilleure qu'une forme
+  // de famille qui ne correspond pas à cet écran (`/search`, `/settings/*`).
+  if (measured) {
+    const { key, fallback } = LABELS[skeletonKindFor(pathname)];
+    return (
+      <MeasuredRouteSkeleton path={measuredPath} label={t(key, fallback)} />
     );
   }
   const kind = skeletonKindFor(pathname);
