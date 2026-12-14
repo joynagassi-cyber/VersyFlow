@@ -1,119 +1,135 @@
-# Activités & Données — citations surlignées, tags, icônes
+# Activités & Données — highlights, collections et icônes
 
-Ce document décrit deux corrections livrées ensemble : la page **Activités &
-Données personnelles** (`/settings/data`) et l'**icône de chaque destination**
-des réglages. Il note aussi ce que le code ne fait pas encore.
+Ce document décrit l’écran **Activités & Données personnelles** (`/settings/data`),
+les métadonnées des surlignages, la liste des collections et les libellés du
+bureau. Il met à jour les limites notées après la livraison de la PR #41.
 
-## 1. Ce que montrait la page
+## 1. Sections de la page
 
-Un compteur — « 3 versets en highlight » — et trois liens. La donnée existait
-déjà (`highlight-store` : clé de verset → teinte, 34 couleurs), mais aucun
-écran ne la relisait. Un compteur ne se relit pas.
+| Section                  | Contenu                                  | Ancre                  |
+| ------------------------ | ---------------------------------------- | ---------------------- |
+| **Mes highlights**       | Versets surlignés en citations           | `#highlights-heading`  |
+| **Mes tags sémantiques** | Concepts personnels et leurs références  | `#tags-heading`        |
+| **Collections**          | Collections locales et nombre de versets | `#collections-heading` |
+| **Mes activités**        | Statistiques et historique des révisions | `#activities-heading`  |
 
-## 2. Trois sections, qui ne se confondent pas
+L’état de la démo (`DemoModePanel`) reste en bas : il informe, il ne pilote
+rien. Une section peut être vide ou illisible sans faire disparaître les autres.
+Les erreurs de lecture des collections ne sont pas présentées comme une liste
+vide.
 
-| Section                  | Contenu                                                | Ancre                 |
-| ------------------------ | ------------------------------------------------------ | --------------------- |
-| **Mes highlights**       | chaque verset surligné, en citation                    | `#highlights-heading` |
-| **Mes tags sémantiques** | les concepts posés par l'utilisateur et leurs versets  | `#tags-heading`       |
-| **Mes activités**        | statistiques, historique de révision (écrans de suivi) | `#activities-heading` |
+## 2. Métadonnées des surlignages
 
-L'état de la démo (`DemoModePanel`) passe en bas : il informe, il ne pilote
-rien. Chaque section peut être vide sans que la suivante disparaisse ; les
-états vides expliquent l'action qui remplit la section (« Surligner »,
-« Taguer »).
+Le store conserve toujours `marks` (clé de verset → couleur) afin que le lecteur
+et ses compteurs gardent le même contrat. Le format v3 ajoute `details`, avec
+une entrée par nouveau surlignage :
 
-## 3. Anatomie d'une citation
-
+```ts
+{
+  createdAt: 1700000000000, // millisecondes Unix
+  translationId: 'lsg',
+}
 ```
+
+La barre d’action du lecteur transmet la traduction active lors de la création.
+Changer la couleur d’un surlignage existant ne remet pas sa date à zéro ; le
+retirer efface aussi ses métadonnées. Les formats v1 (tableau de clés) et v2
+(couleurs) restent lisibles.
+
+Les anciennes données v1/v2 ne contiennent ni date ni traduction d’origine. Le
+code ne reconstitue pas ces valeurs à partir de l’ordre des clés. Ces entrées
+restent sans date affichée et leur texte utilise la traduction active, sans la
+présenter comme traduction d’origine. À partir du format v3, la citation relit
+le texte dans la traduction enregistrée. Si ce texte n’est pas livré, la
+référence, la couleur et les actions restent disponibles.
+
+Les éléments horodatés sont triés par date décroissante. Les anciens éléments
+sans date suivent dans l’ordre d’insertion inverse. Les dates sont formatées
+avec `Intl.DateTimeFormat` dans la langue de l’interface.
+
+### Chargement progressif
+
+La page lit 60 citations par lot et propose **Plus** lorsqu’il en reste. Il n’y
+a plus de plafond global. Les textes sont regroupés par traduction, livre et
+chapitre ; un chapitre déjà lu n’est pas relu lors de l’ouverture du lot suivant.
+
+## 3. Anatomie d’une citation
+
+```text
 ┃ Car Dieu a tant aimé le monde qu'il a donné son Fils unique, …
 ┃
-┃ ● Jean 3:16   Or doux                [Ouvrir le verset]
+┃ ● Jean 3:16   Or doux   LSG   Enregistré · date et heure localisées
+┃                         [Ouvrir le verset] [Retirer]
 ```
 
-- **barre verticale** de 4 px, `border-inline-start`, teinte franche
-  (`--hl`) : c'est le surlignage lui-même ;
-- **lavis** très dilué (`--hl-wash` à 62 % de son opacité) pour que la photo
-  ou le dégradé du thème traverse la citation sans nuire au texte ;
-- **texte en serif** (`.bible-text`), donc à la taille de lecture choisie par
-  l'utilisateur, `dir="auto"` (une citation française dans une interface RTL
-  reste lisible) ;
-- **référence écrite** (`formatVerseKey`) + **nom de la teinte** : la couleur
-  n'est jamais la seule information ;
-- **lien « Ouvrir le verset »** vers `/bible/explorer/:bookId/:chapter`.
+- **barre verticale** de 4 px, `border-inline-start`, teinte franche (`--hl`) ;
+- **lavis** translucide (`--hl-wash`) pour laisser traverser le thème ;
+- **texte en serif** (`.bible-text`) et `dir="auto"` ;
+- **référence et nom de couleur**, la couleur n’étant jamais l’unique signal ;
+- **abréviation de la traduction du texte affiché** ;
+- **date** uniquement si elle a été enregistrée ;
+- actions directes **Ouvrir le verset** et **Retirer**.
 
-La couleur vient de `data-hl="<teinte>"`, déjà défini dans `globals.css` :
-aucune valeur hexadécimale n'est écrite dans le composant, et le bloc rend la
-même teinte en clair, en sombre et sur thème image.
+La couleur vient de `data-hl="<teinte>"`, déjà définie dans `globals.css` ;
+aucune valeur hexadécimale n’est écrite dans le composant. Le lavis et la barre
+restent logiques en RTL.
 
-### Lecture du texte
+Les libellés réutilisent des clés existantes, notamment `common.saved`,
+`common.remove`, `semantic.openVerse`, `settingsPolish.more` et les clés de
+couleur. Aucune clé i18n nouvelle n’a été ajoutée ; le contrat de complétude
+des 45 locales reste inchangé.
 
-`useHighlightedVerses` regroupe les clés par chapitre puis appelle
-`loadBibleChapter` **une fois par chapitre** (pas une fois par verset). Les
-alias USFM (`jhn`) sont ramenés aux identifiants du corpus (`joh`) avant
-lecture. Un chapitre absent de la traduction laisse la citation avec sa barre,
-sa référence, sa teinte et son lien : aucune phrase inventée ne remplace le
-texte.
+## 4. Collections
 
-Plafond : 60 clés relues, les plus récentes d'abord (ordre d'insertion de
-`marks`). Aucun bouton « afficher plus » : toutes les citations présentes sont
-montrées.
+La page partage le schéma et le lecteur de stockage avec `/collections`. Chaque
+ligne donne le nom de la collection et le nombre de références (`verses.length`).
+Elle ouvre `/collections?collection=<id>`, qui développe la collection demandée.
+La création et la modification restent sur l’écran Collections.
 
-Le texte est lu dans la **traduction active**, pas dans celle où le verset a
-été surligné : le store ne mémorise pas la traduction d'origine. C'est une
-limite du modèle de données, pas un choix d'affichage.
+La clé reste locale à l’appareil : `versyflow:collections`. Une erreur de JSON
+ou de lecture produit un état réessayable ; elle n’est pas assimilée à « aucune
+collection ».
 
-### Aucune clé i18n nouvelle
+## 5. Icône par destination
 
-Le contrat de complétude (`tests/unit/i18n/structural-completion.test.ts`)
-exige que chaque clé du dictionnaire anglais existe dans les 45 locales. La
-page n'ajoute donc aucune clé : elle réutilise `settings.dataHighlights`,
-`settings.dataHighlightsCount`, `settings.dataSemanticTags`,
-`semantic.myConceptsEmpty`, `semantic.openVerse`, `semantic.title`,
-`common.navBible`, `common.loading`. Un test vérifie que toute clé `t('…')`
-des deux fichiers existe bien dans le dictionnaire anglais. C'est aussi
-pourquoi le nombre de versets d'un tag est écrit en références (deux puis
-`+n`) plutôt qu'en « n versets » : la clé existante `bible.selectionCount`
-n'a pas de forme singulière dans les 45 locales.
+La règle de `tests/design/activity-highlights-and-icons.test.ts` reste en place :
+dans les lignes d’un même écran, deux destinations ne partagent pas d’icône, et
+les rôles communs gardent le même signe d’un écran à l’autre.
 
-## 4. Une icône par destination
+| Destination                  | Icône            | Où                                |
+| ---------------------------- | ---------------- | --------------------------------- |
+| Réglages (`/tabs/settings`)  | `Settings01`     | rail, menu, onglet mobile, hub    |
+| Langue de l’interface        | `Languages`      | onglet + hub                      |
+| Pages visibles & menu        | `LayoutGrid`     | onglet + hub                      |
+| Session de mémorisation      | `Timer01`        | onglet + hub                      |
+| Rappels                      | `Notification01` | onglet + hub                      |
+| Thèmes d’image               | `Image01`        | hub                               |
+| Collections                  | `Layers01`       | hub + section Activités & Données |
+| Activités, tags & highlights | `ListChecks`     | hub                               |
 
-Le curseur (`SlidersHorizontal`) servait à la fois à « Langue de l'interface »
-et à « Ouvrir les réglages complets », et se retrouvait sur l'entrée
-« Réglages » du rail : trois destinations, un seul signe. La grille
-(`LayoutGrid`) servait à « Pages visibles & menu » et à « Session ».
+## 6. En-tête de bureau des réglages
 
-| Destination                  | Icône                     | Où                                                                         |
-| ---------------------------- | ------------------------- | -------------------------------------------------------------------------- |
-| Réglages (`/tabs/settings`)  | `Settings01` (engrenage)  | rail, menu hamburger, barre mobile, ligne « Ouvrir les réglages complets » |
-| Langue de l'interface        | `Languages`               | onglet + hub                                                               |
-| Pages visibles & menu        | `LayoutGrid`              | onglet + hub                                                               |
-| Session de mémorisation      | `Timer01` (chronomètre)   | onglet + hub                                                               |
-| Rappels                      | `Notification01` (cloche) | onglet + hub                                                               |
-| Thèmes d'image               | `Image01`                 | hub                                                                        |
-| Collections                  | `Layers01`                | hub « Données »                                                            |
-| Activités, tags & highlights | `ListChecks`              | hub                                                                        |
+`/settings` conserve **Tous les réglages**. Les sous-pages affichent le titre de
+leur destination (données, langue, session, rappels, apparence, thèmes, navigation,
+à propos, sauvegarde, confidentialité et traductions). Les clés existantes des
+en-têtes sont réutilisées ; une route inconnue sous `/settings` retombe sur le
+libellé du hub.
 
-Règle tenue par `tests/design/activity-highlights-and-icons.test.ts` : dans les
-lignes d'un même écran, deux destinations n'ont jamais la même icône, et les
-rôles communs (langue, session, rappels) portent le même signe d'un écran à
-l'autre.
+## 7. Vérifications
 
-## 5. Vérifications
+- `tests/unit/hooks/use-highlighted-verses.test.tsx` — traduction d’origine,
+  ordre par date, fallback des anciennes données et lot au-delà de 60 ;
+- `tests/design/bible-selection-highlight.test.tsx` — lecture v1/v2/v3,
+  création et retrait des métadonnées ;
+- `tests/design/settings-data-screen.test.tsx` — retrait direct, navigation vers
+  une collection et bouton du lot suivant ;
+- `tests/design/remaining-collections.test.tsx` — ouverture par identifiant ;
+- `tests/unit/hooks/use-local-collections.test.tsx` — lecture, erreur, reprise et
+  mise à jour locale ;
+- `tests/unit/shells/desktop-header-labels.test.ts` — titres des sous-pages ;
+- `tests/design/activity-highlights-and-icons.test.ts` — structure, clés i18n et
+  contrats de design.
 
-- `tests/unit/hooks/use-highlighted-verses.test.tsx` — une lecture par
-  chapitre, normalisation USFM, chapitre absent, ordre (récent d'abord).
-- `tests/design/activity-highlights-and-icons.test.ts` — sections, citation,
-  barre `--hl`, carte des icônes.
-- Captures `artifacts/visuel/phase6/qa32…qa34` (démo, clair, thème image
-  `gri-onde-soie`, mobile 390 px, état vide, huit surlignages).
-- `npm run playbook:audit` : 42 PASS · 10 PARTIAL · 0 FAIL ; système 6 PASS.
-
-## 6. Limites connues
-
-- **Pas d'horodatage** : l'ordre est celui de l'insertion dans `marks`, pas
-  une date. Aucune date n'est affichée.
-- **Pas de suppression sur place** : retirer un surlignage se fait dans le
-  lecteur. La page ne propose pas encore l'action inverse.
-- Les sections **Collections** n'ont pas de liste ici : elles vivent sur
-  `/collections`, accessible depuis l'onglet « Données » de `/tabs/settings`.
+Dans le bac à sable courant, `/tmp/al2023/lib` est absent et aucun Chromium
+système n’est installé. Aucune nouvelle capture n’a donc été produite ; les
+captures qa32–qa34 documentent l’état antérieur, pas ces changements.

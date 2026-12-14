@@ -2,13 +2,12 @@
  * Settings — Activités & Données personnelles.
  *
  * La page répondait « 3 versets en highlight » sans jamais montrer lesquels :
- * un compteur n'est pas une relecture. Elle est réorganisée en trois sections
- * qui ne se confondent pas :
+ * un compteur n'est pas une relecture. La page distingue désormais quatre
+ * sections : highlights, tags, collections et activités.
  *
- *   1. Mes highlights — chaque verset en citation, barre verticale à la
- *      teinte du surlignage, référence et nom de la couleur ;
- *   2. Mes tags — les concepts que l'utilisateur a posés, avec leurs versets ;
- *   3. Mes activités — les écrans de suivi (statistiques, historique).
+ * Les highlights portent leur date et traduction quand ces données existent,
+ * peuvent être retirés ici et se chargent par lots ; les anciens formats ne
+ * reçoivent ni date ni traduction d'origine inventées.
  *
  * Les éléments techniques (état de la démo, données factices) passent en bas
  * de page : ils informent, ils ne pilotent rien.
@@ -26,6 +25,7 @@ import {
   HistoryIcon as History,
   HighlighterIcon as Highlighter,
   Tag01Icon as Tag,
+  Layers01Icon as Layers,
   ChevronRightIcon as ChevronRight,
   ArrowRight01Icon as ArrowRight,
 } from '@/components/ui/solar-icons';
@@ -36,6 +36,8 @@ import { ListItem } from '@/components/ui/ListItem';
 import { LocalReadError } from '@/components/ui/LocalReadError';
 import { HighlightQuote } from '@/components/settings/HighlightQuote';
 import { useHighlightedVerses } from '@/hooks/useHighlightedVerses';
+import { useLocalCollections } from '@/hooks/useLocalCollections';
+import { useHighlightStore } from '@/store/highlight-store';
 import { useMyConcepts } from '@/hooks/useSemanticViews';
 import { formatVerseKey } from '@/hooks/useSemanticTags';
 import { DemoModePanel } from '@/components/dev/DemoModePanel';
@@ -45,7 +47,8 @@ const SECTION_TITLE = 'text-lg font-semibold tracking-tight text-text-primary';
 export default function SettingsDataScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { verses, loading, total } = useHighlightedVerses();
+  const clearHighlight = useHighlightStore((state) => state.clear);
+  const { verses, loading, total, hasMore, showMore } = useHighlightedVerses();
 
   return (
     <FullScreenPage
@@ -86,10 +89,18 @@ export default function SettingsDataScreen() {
                   <HighlightQuote
                     verse={v}
                     onOpen={() => navigate(`/bible/explorer/${v.bookId}/${v.chapter}`)}
+                    onRemove={() => clearHighlight([v.storageKey])}
                   />
                 </li>
               ))}
             </ul>
+          )}
+          {hasMore && (
+            <div className="mt-3 flex justify-center">
+              <Button variant="outline" className="min-h-12" onClick={showMore} disabled={loading}>
+                {t('settingsPolish.more', 'Plus')} ({verses.length}/{total})
+              </Button>
+            </div>
           )}
           {loading && verses.length > 0 && (
             <p className="mt-2 px-1 text-xs text-text-muted">{t('common.loading')}</p>
@@ -97,6 +108,7 @@ export default function SettingsDataScreen() {
         </section>
 
         <TagsSection />
+        <CollectionsSection />
 
         <section aria-labelledby="activities-heading">
           <header className="px-1">
@@ -132,6 +144,70 @@ export default function SettingsDataScreen() {
         <DemoModePanel />
       </div>
     </FullScreenPage>
+  );
+}
+
+function CollectionsSection() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { collections, status, refresh } = useLocalCollections();
+
+  return (
+    <section aria-labelledby="collections-heading">
+      <header className="px-1">
+        <h2 id="collections-heading" className={`${SECTION_TITLE} inline-flex items-center gap-2`}>
+          <DuoIcon icon={Layers} size={20} className="text-primary" />
+          {t('nav.collections', 'Collections')}
+        </h2>
+      </header>
+
+      {status === 'loading' ? (
+        <p className="mt-3 px-1 text-sm text-text-muted">{t('common.loading')}</p>
+      ) : status === 'error' ? (
+        <LocalReadError onRetry={refresh} />
+      ) : collections.length === 0 ? (
+        <>
+          <EmptyState
+            tone="inline"
+            className="mt-3"
+            icon={Layers}
+            title={t('collections.empty', 'Aucune collection')}
+            description={t('collections.emptyHint', 'Créez votre première collection.')}
+          />
+          <Button
+            variant="outline"
+            className="mt-2 min-h-12"
+            onClick={() => navigate('/collections')}
+          >
+            {t('collections.create', 'Créer une collection')}
+          </Button>
+        </>
+      ) : (
+        <ul className="mt-3 flex flex-col gap-2">
+          {collections.map((collection) => (
+            <li key={collection.id}>
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(`/collections?collection=${encodeURIComponent(collection.id)}`)
+                }
+                className="g2 flex min-h-12 w-full items-center gap-3 px-4 py-3 text-start"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block break-words text-sm font-semibold text-text-primary">
+                    {collection.name}
+                  </span>
+                  <span className="mt-1 block text-xs text-text-muted">
+                    {collection.verses.length} {t('collections.verses', 'versets')}
+                  </span>
+                </span>
+                <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 

@@ -25,11 +25,35 @@ import { DuoIcon } from '@/components/ui/DuoIcon';
 import { UserCircleIcon as UserCircle } from '@/components/ui/solar-icons';
 import { useIsDesktop } from '@/hooks/useIsDesktop';
 
-/**
- * Libellé de l'écran courant. On ne traduit que ce qui est stable : les
- * entrées de premier niveau. Les écrans profonds gardent le libellé de leur
- * section (c'est ce qu'on lit dans un fil d'Ariane) ; aucun nom inventé.
- */
+/** Titres exacts des pages de réglages, alignés sur leurs en-têtes visibles. */
+const PAGE_LABELS: { path: string; key: string; fallback: string }[] = [
+  { path: '/settings', key: 'settings.allSettings', fallback: 'Tous les réglages' },
+  { path: '/settings/data', key: 'settings.activitiesSection', fallback: 'Activités & Données' },
+  { path: '/settings/languages', key: 'settings.uiLanguage', fallback: "Langue de l'interface" },
+  {
+    path: '/settings/session',
+    key: 'settings.sessionConfig',
+    fallback: 'Configuration de session',
+  },
+  { path: '/settings/reminders', key: 'settings.reminders', fallback: 'Rappels' },
+  { path: '/settings/appearance', key: 'nav.theme', fallback: 'Thème et apparence' },
+  { path: '/settings/theme-picker', key: 'settings.themeImage', fallback: "Thèmes d'image" },
+  { path: '/settings/navigation', key: 'settings.navigation', fallback: 'Navigation' },
+  { path: '/settings/about', key: 'settings.about', fallback: 'À propos' },
+  { path: '/settings/backup', key: 'settings.backup', fallback: 'Sauvegarde' },
+  {
+    path: '/settings/privacy',
+    key: 'settings.privacyTitle',
+    fallback: 'Données & Confidentialité',
+  },
+  {
+    path: '/settings/available-translations',
+    key: 'settings.availableTranslations',
+    fallback: 'Traductions disponibles',
+  },
+];
+
+/** Les autres routes gardent leur libellé de section, sans inventer de titre. */
 const SECTION_LABELS: { prefix: string; key: string; fallback: string }[] = [
   { prefix: '/tabs/memorization', key: 'shell.memorization', fallback: 'Mémorisation' },
   { prefix: '/tabs/home', key: 'nav.home', fallback: 'Accueil' },
@@ -50,11 +74,18 @@ const SECTION_LABELS: { prefix: string; key: string; fallback: string }[] = [
   { prefix: '/notifications', key: 'notifications.title', fallback: 'Notifications' },
 ];
 
-function labelFor(pathname: string): { key: string; fallback: string } | null {
-  const match = SECTION_LABELS.find(
-    (entry) => pathname === entry.prefix || pathname.startsWith(`${entry.prefix}/`),
+export function labelFor(pathname: string): { key: string; fallback: string } | null {
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const matches = (path: string) =>
+    normalizedPath === path || normalizedPath.startsWith(`${path}/`);
+  const page = PAGE_LABELS.find(
+    (entry) =>
+      normalizedPath === entry.path ||
+      (entry.path !== '/settings' && normalizedPath.startsWith(`${entry.path}/`)),
   );
-  return match ? { key: match.key, fallback: match.fallback } : null;
+  if (page) return { key: page.key, fallback: page.fallback };
+  const section = SECTION_LABELS.find((entry) => matches(entry.prefix));
+  return section ? { key: section.key, fallback: section.fallback } : null;
 }
 
 export function DesktopHeader() {

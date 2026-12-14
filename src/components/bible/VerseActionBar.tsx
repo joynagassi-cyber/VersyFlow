@@ -456,7 +456,7 @@ export default function VerseActionBar({
     if (commonColor === color) {
       clearMarks(verseKeys);
     } else {
-      markVerses(verseKeys, color);
+      markVerses(verseKeys, color, translation);
     }
     setPaletteOpen(false);
     highlightBtnRef.current?.focus();
