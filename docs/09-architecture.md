@@ -1,388 +1,278 @@
 # VersyFlow — Architecture Technique
 
-## Document généré par Agent E — Architecture
+> Ce document décrit le code réel du dépôt. Les compteurs (routes, corpus) sont
+> mesurés dans [AUDIT.md](AUDIT.md) ; en cas d'écart, c'est le code qui fait foi.
 
 ---
 
-## 1. Vue d'ensemble Architecturale
+## 1. Vue d'ensemble
 
-VersyFlow suit une **Architecture en couches séparées** inspirée de Clean Architecture et Hexagonal Architecture, adaptée à React Native + Expo + TypeScript + Rust.
-
-### Principes architecturaux
-
-1. **Les domaines sont autonomes** — Bible, FSRS, i18n sont des modules独立 sans dépendances circulaires
-2. **Les composants UI ne contiennent AUCUNE logique métier** — présentation uniquement
-3. **Le flux de données va toujours vers l'intérieur** — UI → Services → Domaines → Storage
-4. **Inversion de dépendances** — les couches externes dépendent des couches internes via interfaces
-5. **Le moteur FSRS (Rust) est accessible via une interface d'abstraction pure TypeScript**
-
-### Diagramme de haut niveau
+VersyFlow est une **application web (SPA) React 18 + TypeScript + Vite 6**,
+empaquetée pour Android et iOS par **Capacitor 8**. Il n'y a **ni React Native,
+ni Expo, ni backend** : tout s'exécute dans la WebView et toutes les données
+restent sur l'appareil.
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                        UI LAYER                              │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐  │
-│  │  Screens  │  │Components│  │  Hooks   │  │ Navigation │  │
-│  │(Expo Router)│ (React    │  │ (UI glue │  │  (Router)  │  │
-│  │          │  │ Native)  │  │  only)   │  │            │  │
-│  └────┬─────┘  └──────────┘  └──────────┴─  └────────────┘  │
-│       │                                                      │
-├───────┼──────────────────────────────────────────────────────┤
-│       ▼                                                      │
-│                   APPLICATION LAYER                           │
-│  ┌──────────────────────────────────────────────────────┐   │
-│  │              Services (Orchestration)                 │   │
-│  │  BibleService │ FsrsService │ SettingsService        │   │
-│  │  ProgressService │ MemoryStore (Zustand)             │   │
-│  └──────┬─────────────┬──────────────┬─────────────────┘   │
-│         │             │              │                       │
-├─────────┼─────────────┼──────────────┼───────────────────────┤
-│         ▼             ▼              ▼                       │
-│                     DOMAIN LAYER                               │
-│  ┌────────────┐ ┌────────────┐ ┌──────────┐ ┌────────────┐  │
-│  │  Bible     │ │   FSRS     │ │  i18n    │ │ Memoriz-   │  │
-│  │  Domain    │ │  Domain    │ │  Domain  │ │ ation      │  │
-│  │            │ │            │ │          │ │  Domain    │  │
-│  │ entities/  │ │ entities/  │ │ locales/ │ │  entities/ │  │
-│  │ parser.ts  │ │ engine.ts  │ │ config.ts│ │ session.ts │  │
-│  │ translat.  │ │ calculator │ │ direction│ │ validator  │  │
-│  │ repository │ │ index.ts   │ │ index.ts │ │ index.ts   │  │
-│  └────┬───────┘ └────┬───────┘ └──────────┘ └────────────┘  │
-│       │              │                                       │
-├───────┼──────────────┼───────────────────────────────────────┤
-│       ▼              ▼                                       │
-│                INFRASTRUCTURE LAYER                           │
-│  ┌──────────────────┐ ┌──────────────────────────────┐      │
-│  │   Storage Adapters│ │   Rust WASM Bridge           │      │
-│  │  MMKV │ AsyncStorage│ │  WasmLoader │ FallbackSM2  │      │
-│  └──────────────────┘ └──────────────────────────────┘      │
-│  ┌──────────────────┐ ┌──────────────────────────────┐      │
-│  │   Logging/Telemetry│ │   Future: Network/Sync      │      │
-│  └──────────────────┘ └──────────────────────────────┘      │
-└─────────────────────────────────────────────────────────────┘
+React 18 + React Router 6 + Ionic 7 (racine IonApp)
+        ↓
+Screens (app/) + coquilles (src/shells/) + composants (src/components/)
+        ↓
+Hooks (src/hooks/) · Stores Zustand (src/store/) · Capabilities (src/capabilities/)
+        ↓
+Services d'orchestration (src/services/)
+        ↓
+Domaines purs (src/domains/)
+        ↑ ports implémentés par
+Infrastructure (src/infrastructure/) : dépôts, stockage, chargement biblique, bundle WASM
 ```
+
+### Principes réellement appliqués
+
+1. **Domaine sans React** — `src/domains/` ne contient que des types, des règles
+   et, pour certains domaines, un `service.ts` qui orchestre son propre port
+   (`memorization`, `family`, `learner-profile`, `semantic-memory`).
+2. **Inversion de dépendances** — les écrans et services dépendent d'interfaces
+   (`src/infrastructure/repository/ports.ts`, `src/domains/*/repository.ts`),
+   jamais d'un adaptateur concret.
+3. **Un seul point de composition** — `src/infrastructure/repository/mode-repositories.ts`
+   décide quelle implémentation sert chaque port.
+4. **Frontière d'exécution locale** — `src/dev/network-guard.ts` refuse toute
+   requête hors origine avant qu'elle ne parte.
 
 ---
 
-## 2. Couche UI (`app/` + `src/components/`)
+## 2. Démarrage (`src/main.tsx`)
 
-### Responsabilités
+L'ordre des effets est significatif :
 
-- Rendus visuels uniquement
-- Navigation entre écrans
-- Réception d'événements utilisateur (tap, scroll, swipe)
-- Appel de hooks → qui appellent services → qui appellent domaines
+1. `@/dev/mock/install-isolation` — redirige les clés de stockage avant que le
+   moindre store persisté ne soit évalué.
+2. `installNetworkGuard()` — garde réseau.
+3. `installTouchPlatform()` — pose `html[data-platform]` avant le premier rendu
+   (cibles tactiles Android).
+4. `bootStoresPromise` :
+   - amorçage du backend de démonstration (`bootstrapDevBackend`) quand le mode
+     est `mock` ;
+   - `initI18next()` puis application de `dir` / `lang` ;
+   - hydratation de `settings`, `appearance`, `ui` et de `auth` (persist) ;
+   - câblages : synchronisation, télémétrie, séries, rappels.
+5. `Promise.race` entre l'amorçage et un délai de 2 s : l'application rend quand
+   même si l'initialisation traîne (`BootSplash`).
+6. Le routeur déclare ~99 routes, toutes paresseuses sauf la coquille
+   `app/(tabs)/_layout` (la navigation ne doit pas disparaître pendant un
+   chargement). Le repli de `Suspense` suit la famille d'écran (`RouteFallback`).
 
-### Ce qu'elle NE FAIT PAS
+### Modes de données (`src/dev/mode.ts`)
 
-- ❌ Aucune logique métier
-- ❌ Aucune transformation de données
-- ❌ Aucun appel direct au storage
-- ❌ Aucune règle de validation complexe
+| Mode | Portée de stockage |
+|---|---|
+| `mock` (défaut) | `versyflow:mock-scope:v1:*`, seed fictif |
+| `live` | clés réelles de l'appareil |
 
-### Exemple: COMPOSANT CORRECT
-
-```typescript
-// ✅ CORRECT — Composant purement présentational
-function VerseCard({ reference, text, status, onPress }: VerseCardProps) {
-  const statusColor = statusColors[status]; // static mapping
-
-  return (
-    <TouchableOpacity onPress={onPress}>
-      <View style={[styles.card, { borderLeftColor: statusColor }]}>
-        <Text style={styles.reference}>{reference}</Text>
-        <Text style={styles.text}>{text}</Text>
-        <StatusChip status={status} />
-      </View>
-    </TouchableOpacity>
-  );
-}
-```
-
-### Exemple: ANTI-PATTERN (À NE JAMAIS FAIRE)
-
-```typescript
-// ❌ INCORRECT — Logique métier dans le composant
-function VerseCard({ verse }: { verse: BibleVerse }) {
-  const status = calculateMemorizationStatus(verse); // DOMAIN LOGIC!
-  const nextReview = fsrs.predictNextReview(verse.fsrsState); // SERVICE LOGIC!
-
-  return <View>{/* ... */}</View>;
-}
-```
+Résolution : `?data=` → `localStorage['versyflow:data-mode']` → `VITE_DATA_MODE`
+→ `mock`. Les deux modes restent **100 % locaux**.
 
 ---
 
-## 3. Couche Application (`src/services/`)
+## 3. Couche UI (`app/`, `src/shells/`, `src/components/`)
 
-### Responsabilités
+- `app/` : un fichier par route. Aucun accès direct au stockage.
+- `src/shells/` : coquilles responsives (`MobileShell`, `DesktopShell`,
+  `AppShell`, `RouteContent`) et panneau de lecture.
+- `src/components/` : composants partagés, primitives `ui/` (Radix, Vaul,
+  Motion), squelettes d'écran.
 
-- Orchestration de plusieurs domaines
-- Gestion d'état global (Zustand stores)
-- Adaptation des données domaine pour la consommation UI
-- Déclenchement de domain events
+Les écrans consomment l'état par les hooks et les stores. Ils importent aussi
+des **types** de domaine (19 composants) et, pour 11 d'entre eux, des services
+(barre d'action de verset, éditeur de profil, modes de mémorisation). C'est la
+pratique en place ; une règle « zéro import de domaine depuis un composant »
+serait fausse.
 
-### Architecture des Services
+### État
 
-```typescript
-// src/services/bible-service.ts
-import { BibleDomain } from '@/domains/bible';
-import { IStorage } from '@/infrastructure/storage';
-
-export class BibleService {
-  constructor(private storage: IStorage) {}
-
-  async getBookById(bookId: string): Promise<BibleBook> {
-    const cached = await this.storage.get('bible:' + bookId);
-    if (cached) return cached;
-
-    const book = await BibleDomain.loadBook(bookId);
-    await this.storage.set('bible:' + bookId, book);
-    return book;
-  }
-
-  async searchByReference(ref: string): Promise<BibleVerse | null> {
-    return BibleDomain.resolveReference(ref);
-  }
-}
-
-// src/services/fsrs-service.ts
-import { FsrsDomain, IFsrsEngine } from '@/domains/fsrs';
-
-export class FsrsService {
-  constructor(private engine: IFsrsEngine) {}
-
-  scheduleNextReview(record: MemorizationRecord): number {
-    const newState = this.engine.review(record.fsrsState, record.lastRating);
-    record.fsrsState = newState;
-    return newState.nextReviewAt; // unix timestamp
-  }
-}
-```
+- `src/store/` : stores transverses (`settings`, `appearance`, `ui`, `auth`,
+  `bible`, `highlight`…).
+- `src/capabilities/` : état de fonctionnalité (`analytics`, `comparison`,
+  `memory` avec ses stratégies).
 
 ---
 
-## 4. Couche Domaine (`src/domains/`)
+## 4. Couche services (`src/services/`)
 
-### Responsabilités
+Orchestration sans état persistant propre :
 
-- Entités pures (data structures without I/O)
-- Règles de domaine (calculs, validation, parsing)
-- Interfaces de ports (abstractions vers infrastructure)
-- Domain events (communication inter-domaine)
+- `fsrs-factory.ts` — fabrique du moteur FSRS.
+- `bible-text-service.ts` — accès au corpus par niveaux.
+- `review-queue-service.ts`, `learner-profile-service.ts`,
+  `progress-service.ts`, `notification-service.ts`, `backup`…
+- Fabrication des dépôts : les services demandent le port au point de
+  composition, ils ne construisent pas d'adaptateur.
 
-### Structure par domaine
+---
+
+## 5. Domaine (`src/domains/`)
+
+Domaines présents : `analytics`, `bible`, `family`, `family-invitation`, `fsrs`,
+`i18n`, `learner-profile`, `memorization`, `navigation`, `notifications`,
+`progress`, `semantic-memory`, `streaks`, `telemetry`, plus les événements
+(`src/domains/events.ts`).
 
 ```
-src/domains/bible/
-├── entities.ts      → BibleBook, BibleChapter, BibleVerse (types purs)
-├── parser.ts        → ReferenceResolver ("Jean 3:16" → parsed object)
-├── translator.ts    → TranslationRegistry (register/load translations)
-├── repository.ts    → IBibleRepository (interface port)
-└── index.ts         → barrel exports
-
 src/domains/fsrs/
-├── entities.ts      → FsrsState, Rating enum, ReviewLog (types purs)
-├── engine.ts        → IFsrsEngine (interface port)
-├── rust-engine.ts   → WasmFsrsEngine implements IFsrsEngine
-├── fallback-engine.ts → Sm2FallbackEngine implements IFsrsEngine
-├── calculator.ts    → Pure math helpers for FSRS formulas
-└── index.ts         → barrel exports
+├── engine.ts          → IFsrsEngine, Rating, FsrsState, FsrsReview
+├── ts-fsrs-engine.ts  → TsFsrsEngine (moteur utilisé)
+├── wasm-engine.ts     → WasmFsrsEngine (présent, non sélectionné)
+├── fallback-engine.ts → Sm2FallbackEngine (présent, non sélectionné)
+├── entities.ts        → DEFAULT_FSRS_STATE
+├── retention.ts       → estimateRecall (courbe de rétention)
+├── rating.ts          → boutons d'évaluation et conversions
+└── pedagogy.ts        → libellés et recommandations pédagogiques
 ```
 
-### Domain Events
-
-```typescript
-// Event system for cross-domain communication
-interface DomainEvent {
-  type: string;
-  timestamp: number;
-  payload: Record<string, unknown>;
-}
-
-// Examples
-const verseMemorized: DomainEvent = {
-  type: 'verse.memorized',
-  timestamp: Date.now(),
-  payload: { bookId: 'joh', chapter: 3, verse: 16 },
-};
-
-const reviewCompleted: DomainEvent = {
-  type: 'review.completed',
-  timestamp: Date.now(),
-  payload: { recordId: 'xxx', rating: 'good', newStability: 4.2 },
-};
-```
+Le moteur FSRS est déterministe : chaque méthode accepte un instant `now`
+injecté, ce qui rend les tests reproductibles.
 
 ---
 
-## 5. Couche Infrastructure (`src/infrastructure/`)
+## 6. Infrastructure (`src/infrastructure/`)
 
-### Responsabilités
+| Sous-dossier | Rôle |
+|---|---|
+| `repository/` | Ports (`ports.ts`) et point de composition (`mode-repositories.ts`) |
+| `storage/` | `IStorage` et adaptateurs |
+| `bible/` | Sources JSON/éclatées, normalisation, validation, cache de datasets |
+| `semantic/` | Schéma et accès du domaine sémantique |
+| `migration/` | Migrations de profils et de cibles |
+| `telemetry/` | Port d'envoi de télémétrie |
+| `wasm/` | Artefact `fsrs_wasm` compilé depuis `rust/fsrs-wasm/` |
 
-- Implémentations concrètes des ports définis en domaine
-- Persistance (MMKV, AsyncStorage)
-- Intégration externe (WASM Rust loader)
-- Logging et telemetry
+### Dépôts et composition
 
-### Architecture adapter pattern
+`mode-repositories.ts` crée des singletons paresseux et renvoie **toujours les
+adaptateurs locaux** de `src/dev/mock/repositories.ts`, quel que soit le mode :
 
-```
-Domaine définit l'interface (port):
-  interface IStorage { get(key: string): Promise<any>; set(...): Promise<void>; }
+`IMemorizationRepository`, `IReviewLogRepository`, `ITranslationPreferenceRepository`,
+`IFamilyRepository`, `IFamilyInvitationRepository`, `ILearnerProfileRepository`,
+`IStreakRepository`, `ITelemetryUploadPort`.
 
-Infrastructure implémente:
-  class MmkvStorage implements IStorage { /* MMKV concrete */ }
-  class AsyncStorageAdapter implements IStorage { /* AsyncStorage concrete */ }
-
-Service utilise l'interface, pas l'implémentation:
-  class BibleService { constructor(private storage: IStorage) {} }
-
-  // Dependency Injection — swap implementation easily
-  const service = new BibleService(new MmkvStorage());
-```
-
----
-
-## 6. Stratégie de Stockage
-
-### Primaire: MMKV (Performance)
-
-- Settings utilisateur
-- Versets mémorisés + état FSRS
-- Historique révisions
-- Recherche index locale
-
-### Secondaire: AsyncStorage (Fallback premier lancement)
-
-- Préférences temporaires
-- Migration automatique vers MMKV au premier accès
-
-### Base biblique: Fichier JSON statique
-
-- LSG.json dans `data/bible/lsg.json` (~2-5MB compressé)
-- Chargé au premier lancement, stocké en mémoire
-- Accès en lecture seule (pas de modification)
+`ports.ts` porte aussi la logique d'identité et de normalisation : UUID
+déterministe (FNV-1a 64 bits) à partir du tuple
+`user | livre | chapitre | verset | fin | traduction`, plus les règles de
+migration des anciens enregistrements « un verset par ligne ». Ce code est
+aujourd'hui dans le fichier de contrats plutôt que dans un module dédié.
 
 ---
 
-## 7. Intégration Rust (FSRS Engine)
+## 7. Stockage
 
-### Stack d'intégration
+`src/infrastructure/storage/storage-types.ts` définit `IStorage`
+(`get`, `set`, `delete`, `getAllKeys`, `clear`).
 
-```
-TypeScript App (FsrsService)
-    ↓ abstraction
-IFsrsEngine (domain interface)
-    ↓ implementation
-WasmFsrsEngine
-    ↓ bridge
-@wasm-tool/wasm-bindgen
-    ↓ FFI
-Rust Library (fsrs crate)
-    ↓ compile
-.wasm module
-```
+- `MmkvStorage` — **adaptateur utilisé par les stores ; il s'appuie sur
+  `localStorage`**. Malgré son nom, aucun module MMKV natif n'est installé.
+- `LocalStorageAdapter`, `CapacitorStorage`, `AsyncStorageAdapter` — mêmes
+  contrats.
+- Schéma de clés : `versyflow:*` ; en démonstration, tout est préfixé par
+  `versyflow:mock-scope:v1:`.
 
-### Stratégie de chargement
-
-1. WASM module chargé de manière asynchrone au démarrage app
-2. Si WASM succès → WasmFsrsEngine actif
-3. Si WASM échoue → fallback SM-2 JS automatique
-4. Health check à chaque lancement, retry avec backoff exponentiel
-5. Journalisation de l'état du moteur (WASM vs Fallback)
-
-### Interface TypeScript abstraite
-
-```typescript
-export enum Rating {
-  AGAIN = 1,
-  HARD = 2,
-  GOOD = 3,
-  EASY = 4,
-}
-
-export interface FsrsState {
-  stability: number;
-  difficulty: number;
-  recallProbability: number;
-  lastInterval: number;
-  nextInterval: number;
-  elapsedDays: number;
-  repetitions: number;
-}
-
-export interface IFsrsEngine {
-  newState(state: FsrsState | null, requests: number): FsrsState;
-  review(state: FsrsState, rating: Rating): FsrsReview;
-}
-
-export interface FsrsReview {
-  state: FsrsState;
-  due: Date;
-  stability: number;
-  scheduledDays: number;
-}
-```
+Une future persistance native ou distante remplace un adaptateur, pas les
+écrans.
 
 ---
 
-## 8. Offline-First Strategy
+## 8. Moteur FSRS
 
-### Principe fondamental
-
-Toutes les données sont d'abord stockées localement. Aucune opération ne nécessite de réseau.
-
-### Implications architecturales
-
-- 0 dépendance network pour fonctionnalité MVP
-- Structure de données auto-suffisante côté client
-- Future sync layer serait ADDITIVE (couche au-dessus), pas fondamentale
-- Toutes les opérations de read/write sont synchro ou locale-asynchrone (MMKV)
-
-### Pattern de code offline-first
-
-```typescript
-// ✅ CORRECT — Opération 100% locale
-async function memorizeVerse(verse: BibleVerse, rating: Rating) {
-  const newRecord = bibleDomain.createRecord(verse);
-  const fsrsReview = fsrsService.review(newRecord.fsrsState, rating);
-  newRecord.fsrsState = fsrsReview.state;
-  await storage.save('memorized:' + newRecord.id, newRecord);
-  emitEvent('verse.memorized', { id: newRecord.id });
-}
-
-// ❌ INCORRECT — Dépendance réseau dans MVP
-async function memorizeVerse(verse) {
-  await api.post('/memorize', { verseId: verse.id }); // NO NETWORK in MVP
-  await storage.save(...);
-}
+```
+Écrans / services
+    ↓ IFsrsEngine (src/domains/fsrs/engine.ts)
+fsrs-factory.ts → new TsFsrsEngine()
+    ↓
+ts-fsrs 5 (FSRS-5) : createEmptyCard + fsrs().next()
 ```
 
----
+- `TsFsrsEngine` est **le seul moteur instancié**. Il conserve les champs de
+  cycle de vie FSRS-5 (`cardState`, `lapses`, `learningSteps`,
+  `lastReviewedAt`, `dueAt`), normalise les états anciens ou corrompus
+  (`sanitizeFsrsState`) et borne les dates dans le futur.
+- `WasmFsrsEngine` implémente le même port et charge
+  `src/infrastructure/wasm/fsrs_wasm.js`. L'artefact est versionné et
+  **utilisable**, mais la fabrique ne l'appelle pas : aucun basculement
+  WASM → TS n'est câblé.
+- `isWasmAvailable()` renvoie `true` en dur : c'est un test de présence de
+  fichier, pas une instanciation.
+- `Sm2FallbackEngine` existe et est testé ; il n'est pas branché.
 
-## 9. Stratégie d'Extensibilité
-
-### Ajouter une traduction biblique = ZÉRO code change
-
-1. Placer fichier JSON dans `data/bible/{translation-id}.json`
-2. Le registry scanne automatiquement `data/bible/*.json` au runtime
-3. Nouvelle traduction apparaît dans le picker
-
-### Ajouter une langue UI = ZÉRO code change
-
-1. Créer `src/i18n/locales/{code}.json`
-2. Ajouter dans SUPPORTED_LANGUAGES config
-3. RTL détecté automatiquement si nécessaire
-
-### Ajouter un futur domaine = plug-and-play
-
-1. Créer dossier `src/domains/{new-domain}/`
-2. Définir interfaces de ports
-3. Implémenter en infrastructure
-4. Ordonnancer depuis services
-5. Existing code n'est jamais modifié (principe open/closed)
+Conséquence : ne pas décrire le WASM comme moteur principal ni comme repli
+automatique. Les documents `docs/13-fsrs-domain.md` et ce fichier décrivent le
+port ; le code décide.
 
 ---
 
-_Document approuvé. Transmis à l'Agent E pour Data Model._
+## 9. Corpus biblique
+
+Source : Louis Segond 1910 (domaine public).
+
+- `data/bible/lsg.json` — source monolithique canonique.
+- `public/data/bible/lsg/index.json` — structure seule (~37 Ko) : 66 livres,
+  nombre de versets par chapitre.
+- `public/data/bible/lsg/<book>/<chapitre>.json` — un chapitre (~4 Ko).
+
+`src/services/bible-text-service.ts` expose trois niveaux :
+
+| Niveau | Fonction | Usage |
+|---|---|---|
+| Structure | `loadBibleIndex` | listes, grille des chapitres, compteurs |
+| Chapitre | `loadBibleChapter` | lecteur |
+| Corpus | `loadTranslationData` / `loadTranslationBooks` | recherche, statistiques, export |
+
+La disponibilité réelle est lue dans `public/data/bible/shipped-datasets.json`,
+pas dans le catalogue de souhaits `data/bible/dataset-catalog.json`.
+`SplitBibleTextSource` et `BibleJsonFileSource` implémentent la lecture ;
+`parseTranslationData` reste la seule porte d'entrée des datasets.
+
+---
+
+## 10. Internationalisation
+
+- 45 catalogues dans `src/i18n/locales/*.ts`.
+- `SUPPORTED_LANGUAGES` et `isRTL()` dans `src/domains/i18n/config.ts`.
+- `initI18next()` charge les ressources ; `DirSync` applique `dir` et `lang` ;
+  `loadScriptFont()` charge la police de l'écriture à la demande.
+- RTL livrés : arabe, hébreu, persan, ourdou, pachto, sindhi.
+
+---
+
+## 11. Offline et frontières
+
+- Aucune requête réseau applicative : `network-guard.ts` bloque toute requête
+  hors origine.
+- Les assets bibliques, polices et thèmes sont servis depuis le build.
+- Les notifications passent par `@capacitor/local-notifications` ; aucune
+  notification distante n'est en place.
+
+---
+
+## 12. Étendre le produit — ce que cela demande vraiment
+
+| But | Étapes réelles |
+|---|---|
+| Nouvelle traduction biblique | Ajouter le JSON (`data/bible/<id>.json`), générer la projection éclatée (`node scripts/bible/split-lsg.mjs`), régénérer le catalogue (`npm run bible:catalog`) et `shipped-datasets.json`, puis vérifier (`npm run bible:verify`) |
+| Nouvelle langue d'interface | Créer `src/i18n/locales/<code>.ts`, l'ajouter à `SUPPORTED_LANGUAGES`, faire passer `npm run i18n:audit`, `i18n:audit-residue`, `i18n:check-generated` |
+| Nouveau domaine | Créer `src/domains/<nom>/` (entités + port), implémenter le port dans `src/dev/mock/repositories.ts`, l'exposer dans `mode-repositories.ts`, orchestrer depuis `src/services/` |
+
+Aucun de ces ajouts n'est « zéro code ».
+
+---
+
+## 13. Vérifications
+
+```
+npm run typecheck   # types
+npm run lint        # ESLint
+npm test            # Vitest
+npm run verify      # types + lint UI + corpus LSG + tests design + audits
+```
+
+Le contrat d'architecture est aussi vérifié par les audits statiques
+(`scripts/audit-plan.mjs`, `scripts/audit-playbook.mjs`) et par la revue de
+`AI_RULES.md`, qui décrit la pile réelle.

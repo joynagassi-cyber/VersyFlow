@@ -26,6 +26,30 @@ export function measuredLayoutFor(path: string, viewport: number) {
   );
   return { layout: variants[sampled], sampled };
 }
+
+/** Éléments attendus, par 1 000 px de hauteur réservée. */
+const MIN_ELEMENTS_PER_1000_PX = 30;
+
+/**
+ * Une capture n'est fiable que si elle vient d'une page REMPLIE.
+ *
+ * La capture (`scripts/design/capture-skeleton-layouts.cjs`) ne sème aucune
+ * donnée d'apprentissage. Vingt-huit des soixante-dix-huit états ont donc été
+ * mesurés sur un état vide : `/memorization/session` ne garde que 5 lignes,
+ * `/semantic/concept` 7, sur une page de 814 px. Rejouer ces captures comme
+ * squelette donne une page presque blanche, puis un saut de mise en page
+ * quand le contenu arrive — le défaut que le squelette doit empêcher.
+ *
+ * Le seuil est une densité, pas un nombre de lignes : trois éléments pour
+ * 100 px de hauteur. Un état vide tombe entre 11 et 22 sur 1 000 px ; une page
+ * remplie au-dessus de 30 (file de révision 49, lecture d'un chapitre 47).
+ * Une capture trop pauvre n'est pas jetée : l'appelant peut encore s'en servir
+ * s'il n'a aucune forme meilleure à montrer.
+ */
+export function isMeasuredLayoutComplete(layout: MeasuredLayout): boolean {
+  const elements = layout.shapes.length + layout.surfaces.length * 2;
+  return elements * 1000 >= MIN_ELEMENTS_PER_1000_PX * Math.max(layout.height, 480);
+}
 /** Numeric projection of the actual mock DOM. No page text or private values
  * are present in the manifest. Global navigation stays real, outside this box. */
 export function MeasuredRouteSkeleton({ path, label }: { path: string; label: string }) {

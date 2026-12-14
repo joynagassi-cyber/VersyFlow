@@ -117,6 +117,31 @@ describe('repli de route — monté par le routeur', () => {
     unmount();
   });
 
+  it('préfère une forme dessinée à la main quand la capture vient d’un état vide', () => {
+    // `/semantic/concept` mesuré : 7 lignes sur 814 px. Le squelette dédié en
+    // dessine bien davantage ; il doit gagner.
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/semantic/concept']}>
+        <RouteFallback />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector('[data-skeleton-route]')).toBeNull();
+    expect(container.querySelectorAll('.skeleton').length).toBeGreaterThan(15);
+    unmount();
+  });
+
+  it('garde la capture mesurée quand elle vient d’une page remplie', () => {
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/tabs/progress']}>
+        <RouteFallback />
+      </MemoryRouter>,
+    );
+    expect(
+      container.querySelector('[data-skeleton-route="/tabs/progress"]'),
+    ).not.toBeNull();
+    unmount();
+  });
+
   it('annonce l’atelier avec son propre libellé', () => {
     const { container, unmount } = render(
       <MemoryRouter initialEntries={['/memorization/workspace']}>

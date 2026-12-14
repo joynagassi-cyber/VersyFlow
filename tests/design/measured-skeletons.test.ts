@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import data from '@/design/route-layouts.json';
-import { measuredLayoutFor } from '@/components/ui/MeasuredRouteSkeleton';
+import { measuredLayoutFor, isMeasuredLayoutComplete } from '@/components/ui/MeasuredRouteSkeleton';
 const layouts = data.layouts as Record<
   string,
   Record<string, { width: number; height: number; shapes: number[][]; surfaces: number[][] }>
@@ -28,6 +28,20 @@ describe('géométrie des squelettes mesurés', () => {
     // allocations competing with browser audits on constrained CI workers.
     expect(invalid).toEqual([]);
   });
+  it('distingue une capture de page remplie d’une capture d’état vide', () => {
+    // La capture ne sème pas de données : ces états ont été mesurés vides.
+    for (const path of [
+      '/memorization/session',
+      '/memorization/workspace',
+      '/semantic/concept',
+      '/semantic/tree',
+      '/family/members',
+    ])
+      expect(isMeasuredLayoutComplete(layouts[path]['390']), path).toBe(false);
+    for (const path of ['/tabs/home', '/bible/explorer/joh/3', '/review/queue'])
+      expect(isMeasuredLayoutComplete(layouts[path]['390']), path).toBe(true);
+  });
+
   it('couvre les zones complètes des écrans longs plutôt que trois blocs', () => {
     for (const path of [
       '/tabs/home',
