@@ -1,7 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-const { navigate, read } = vi.hoisted(() => ({ navigate: vi.fn(), read: vi.fn() }));
-vi.mock('react-router-dom', () => ({ useNavigate: () => navigate }));
+const { navigate, read, location } = vi.hoisted(() => ({
+  navigate: vi.fn(),
+  read: vi.fn(),
+  location: { search: '' },
+}));
+vi.mock('react-router-dom', () => ({ useNavigate: () => navigate, useLocation: () => location }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('@/hooks/useBibleBooks', () => ({ useBibleBooks: () => ({ byId: new Map() }) }));
 vi.mock('@/services/memorization-service-factory', () => ({
@@ -14,6 +18,7 @@ afterEach(() => {
 });
 beforeEach(() => {
   localStorage.clear();
+  location.search = '';
   vi.clearAllMocks();
   read.mockResolvedValue([]);
 });
@@ -26,6 +31,19 @@ describe('collections — sauvegarde honnête et formulaire', () => {
     expect(localStorage.getItem('versyflow:collections')).toBe('broken-json');
     expect(screen.queryByRole('button', { name: 'collections.create' })).toBeNull();
   });
+  it('ouvre la collection ciblée par le récapitulatif', async () => {
+    localStorage.setItem(
+      'versyflow:collections',
+      JSON.stringify([{ id: 'c-prayer', name: 'Prière', verses: ['Jean 3:16'] }]),
+    );
+    location.search = '?collection=c-prayer';
+    render(<Collections />);
+
+    const collection = await screen.findByRole('button', { name: /Prière/ });
+    expect(collection).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Jean 3:16')).toBeInTheDocument();
+  });
+
   it('crée au clavier, compte les versets réels et refuse les doublons', async () => {
     render(<Collections />);
     fireEvent.click(await screen.findByRole('button', { name: 'collections.create' }));

@@ -42,6 +42,7 @@ vi.mock('@/components/bible/VerseActionBar', () => ({
 
 import {
   parseStoredHighlights,
+  parseStoredHighlightData,
   useHighlightStore,
   HIGHLIGHT_COLOR_IDS,
   DEFAULT_HIGHLIGHT_COLOR,
@@ -54,7 +55,7 @@ import type { SplitBibleIndex } from '@/domains/bible/split-index';
 
 describe('magasin de surlignage', () => {
   beforeEach(() => {
-    useHighlightStore.setState({ marks: {}, keys: [] });
+    useHighlightStore.setState({ marks: {}, keys: [], details: {} });
   });
 
   it('relit l’ancien format (tableau) sans perdre un seul surlignage', () => {
@@ -79,6 +80,36 @@ describe('magasin de surlignage', () => {
     expect(parseStoredHighlights('{"v":2,"marks":{"gen:1:1":"turquoise"}}')).toEqual({
       'gen:1:1': DEFAULT_HIGHLIGHT_COLOR,
     });
+  });
+
+  it('lit les métadonnées v3 et ne fabrique rien pour les formats antérieurs', () => {
+    expect(parseStoredHighlightData('{"v":2,"marks":{"gen:1:1":"gold"}}').details).toEqual(
+      {},
+    );
+    expect(
+      parseStoredHighlightData(
+        '{"v":3,"marks":{"gen:1:1":"gold"},"details":{"gen:1:1":{"createdAt":1700000000000,"translationId":"lsg"},"gen:1:2":{"createdAt":"yesterday","translationId":"bad id"}},"preferredColor":"blue"}',
+      ),
+    ).toEqual({
+      marks: { 'gen:1:1': 'gold' },
+      details: {
+        'gen:1:1': { createdAt: 1700000000000, translationId: 'lsg' },
+      },
+      preferredColor: 'blue',
+    });
+  });
+
+  it('horodate les nouveaux surlignages avec la traduction sélectionnée', () => {
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1700000000000);
+    useHighlightStore.getState().mark(['gen:1:1'], 'green', 'lsg');
+
+    expect(useHighlightStore.getState().details['gen:1:1']).toEqual({
+      createdAt: 1700000000000,
+      translationId: 'lsg',
+    });
+    useHighlightStore.getState().clear(['gen:1:1']);
+    expect(useHighlightStore.getState().details['gen:1:1']).toBeUndefined();
+    now.mockRestore();
   });
 
   it('applique une couleur à plusieurs versets d’un coup', () => {
@@ -169,7 +200,7 @@ async function renderReader() {
 
 describe('sélection multiple à l’écran', () => {
   it('quatre appuis sélectionnent quatre versets ; un second appui retire', async () => {
-    useHighlightStore.setState({ marks: {}, keys: [] });
+    useHighlightStore.setState({ marks: {}, keys: [], details: {} });
     const { host, root } = await renderReader();
     const verses = [...host.querySelectorAll<HTMLElement>('.manuscript-verse')];
     expect(verses).toHaveLength(4);
@@ -235,6 +266,7 @@ describe('contrat visuel — ce que le CSS doit garantir', () => {
     useHighlightStore.setState({
       marks: { 'gen:3:1': 'yellow', 'gen:3:2': 'yellow', 'gen:3:4': 'cyan' },
       keys: ['gen:3:1', 'gen:3:2', 'gen:3:4'],
+      details: {},
     });
     const { host, root } = await renderReader();
     const verses = [...host.querySelectorAll<HTMLElement>('.manuscript-verse')];

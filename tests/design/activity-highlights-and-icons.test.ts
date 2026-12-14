@@ -3,9 +3,8 @@
  *
  * Deux contrats, tenus par la source :
  *   A. la page Activités & Données montre les versets en citation (composant
- *      `HighlightQuote`), séparés en trois sections nommées — highlights,
- *      tags, activités — et le compteur reste affiché (`dataHighlightsCount`,
- *      dont dépend le test d'interpolation i18n) ;
+ *      `HighlightQuote`), les quatre sections nommées, et le compteur reste
+ *      affiché (`dataHighlightsCount`, dont dépend le test d'interpolation i18n) ;
  *   B. aucune icône ne désigne deux destinations : le rail, le menu, l'onglet
  *      Réglages et le hub `/settings` utilisent une icône propre par ligne.
  */
@@ -28,8 +27,13 @@ describe('A — la page Activités & Données montre les versets surlignés', ()
     expect(page).toContain("t('settings.dataHighlightsCount'");
   });
 
-  it('sépare highlights, tags et activités en trois sections nommées', () => {
-    for (const heading of ['highlights-heading', 'tags-heading', 'activities-heading']) {
+  it('sépare highlights, tags, collections et activités en sections nommées', () => {
+    for (const heading of [
+      'highlights-heading',
+      'tags-heading',
+      'collections-heading',
+      'activities-heading',
+    ]) {
       expect(page).toContain(`id="${heading}"`);
       expect(page).toContain(`aria-labelledby="${heading}"`);
     }
@@ -72,6 +76,32 @@ describe('A — la page Activités & Données montre les versets surlignés', ()
     expect(quote).toContain('highlightColorLabel');
     // La référence du verset est écrite, pas sous-entendue par la couleur.
     expect(quote).toContain('formatVerseKey(verse.key)');
+  });
+
+  it('affiche horodatage, traduction, retrait direct et chargement progressif', () => {
+    const quote = read('src/components/settings/HighlightQuote.tsx');
+    const hook = read('src/hooks/useHighlightedVerses.ts');
+    expect(quote).toContain('<time dateTime={timestamp.iso}');
+    expect(quote).toContain('translation.abbreviation');
+    expect(quote).toContain('onRemove');
+    expect(page).toContain('clearHighlight([v.storageKey])');
+    expect(page).toContain('hasMore &&');
+    expect(page).toContain('showMore}');
+    expect(hook).toContain('HIGHLIGHT_PAGE_SIZE = 60');
+    expect(hook).toContain('details[raw]?.translationId ?? activeTranslationId');
+    expect(hook).toContain('hasMore: keys.length < orderedKeys.length');
+  });
+
+  it('liste les collections locales et ouvre la collection ciblée', () => {
+    const hook = read('src/hooks/useLocalCollections.ts');
+    const storage = read('src/services/collection-storage.ts');
+    const route = read('app/collections/index.tsx');
+    expect(page).toContain('useLocalCollections');
+    expect(page).toContain('collections-heading');
+    expect(page).toContain('/collections?collection=');
+    expect(hook).toContain('COLLECTIONS_UPDATED_EVENT');
+    expect(storage).toContain("'versyflow:collections'");
+    expect(route).toContain("new URLSearchParams(location.search).get('collection')");
   });
 
   it('la barre verticale reprend --hl, avec un lavis pour la surface', () => {

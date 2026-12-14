@@ -161,7 +161,7 @@ describe('contraste universel des thèmes et compositions', () => {
 
 describe('VerseActionBar — architecture éditoriale et accessibilité', () => {
   beforeEach(() => {
-    useHighlightStore.setState({ marks: {}, keys: [] });
+    useHighlightStore.setState({ marks: {}, keys: [], details: {} });
   });
 
   it('garantit un contraste WCAG AA (>= 4,5:1) des 34 lavis rgba transparents sur les 78 modes des 39 presets', () => {

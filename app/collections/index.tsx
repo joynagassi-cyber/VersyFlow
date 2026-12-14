@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { z } from 'zod';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -11,27 +10,13 @@ import { getMemorizationService } from '@/services/memorization-service-factory'
 import { parseReference } from '@/domains/bible';
 import { useBibleBooks } from '@/hooks/useBibleBooks';
 import { eventBus, DomainEventTypes } from '@/services/events-service';
+import { readCollections, writeCollections, type Collection } from '@/services/collection-storage';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
-
-const STORAGE_KEY = 'versyflow:collections';
-// Preserve historical metadata and never silently replace malformed storage.
-const CollectionSchema = z
-  .object({
-    id: z.string(),
-    name: z.string(),
-    verses: z.array(z.string()),
-    description: z.string().default(''),
-    verseCount: z.number().default(0),
-    lastUpdated: z.string().default(''),
-    color: z.string().default('var(--color-primary)'),
-    icon: z.enum(['heart', 'musicalNotes', 'book', 'bulb']).default('book'),
-  })
-  .passthrough();
-type Collection = z.infer<typeof CollectionSchema>;
 
 export default function CollectionsScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const { byId } = useBibleBooks();
   const [collections, setCollections] = useState<Collection[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -40,7 +25,9 @@ export default function CollectionsScreen() {
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(() =>
+    new URLSearchParams(location.search).get('collection'),
+  );
   const [favorites, setFavorites] = useState<MemorizationRecord[]>([]);
   const [favoriteStatus, setFavoriteStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [favoriteAttempt, setFavoriteAttempt] = useState(0);
@@ -48,8 +35,7 @@ export default function CollectionsScreen() {
   useEffect(() => {
     setStatus('loading');
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      setCollections(z.array(CollectionSchema).parse(raw ? JSON.parse(raw) : []));
+      setCollections(readCollections());
       setStatus('ready');
     } catch {
       setStatus('error');
@@ -111,7 +97,7 @@ export default function CollectionsScreen() {
     };
     const next = [...collections, collection];
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      writeCollections(next);
       setCollections(next);
       setName('');
       setFormError(null);

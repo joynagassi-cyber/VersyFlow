@@ -10,6 +10,7 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
     useHighlightStore.setState({
       marks: {},
       keys: [],
+      details: {},
       preferredColor: 'gold',
     });
   });
@@ -100,7 +101,7 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
     expect(scrollSpy).toHaveBeenCalled();
   });
 
-  it('applique une couleur parmi les 20 teintes, mémorise preferredColor et referme la palette', () => {
+  it('applique une couleur parmi les 34 teintes, mémorise preferredColor et referme la palette', () => {
     const { container } = render(
       <MemoryRouter>
         <VerseActionBar
@@ -124,6 +125,8 @@ describe('Phase 2 — Barre flottante de sélection (« Capsule »)', () => {
     fireEvent.click(greenSwatch);
 
     expect(useHighlightStore.getState().marks['jhn:3:16']).toBe('green');
+    expect(useHighlightStore.getState().details['jhn:3:16']?.translationId).toBe('lsg');
+    expect(useHighlightStore.getState().details['jhn:3:16']?.createdAt).toEqual(expect.any(Number));
     expect(useHighlightStore.getState().preferredColor).toBe('green');
     expect(container.querySelector('.verse-bar-sw.is-open')).toBeNull();
     expect(document.activeElement).toBe(highlightBtn);
