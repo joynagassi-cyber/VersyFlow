@@ -16,6 +16,7 @@ import {
   recordUuid,
 } from '@/infrastructure/repository/ports';
 import { importBackup, parseBackup } from '@/services/backup-service';
+import { localDateKey } from '@/lib/calendar-day';
 
 const DAY_MS = 86_400_000;
 const USER_ID = 'usr_functional_test';
@@ -110,6 +111,9 @@ describe('Functional regression — PR #22 progression, review logs, mastery due
       modality: 'flashcard',
       now: T0 + DAY_MS,
     });
+    expect(afterFlashcard.record.lastReviewedLocalDate).toBe(localDateKey(T0 + DAY_MS));
+    const savedFlashcardLogs = await logRepo.listByRecord(afterFlashcard.record.id, USER_ID);
+    expect(savedFlashcardLogs[0]?.activityDate).toBe(localDateKey(T0 + DAY_MS));
 
     // Mode C: MemorizationSessionEngine passage (16..18) hydrating existing Jean 3:16
     const existingJ316 = await service.getMemorizedRecord('joh', 3, 16, 'lsg', PROFILE_ID);

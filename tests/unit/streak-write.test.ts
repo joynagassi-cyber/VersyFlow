@@ -13,6 +13,7 @@ import type { MemorizationService } from '@/domains/memorization';
 import type { ReviewLogEntry } from '@/domains/memorization/entities';
 import type { IStreakRepository } from '@/domains/streaks/repository';
 import { eventBus, DomainEventTypes } from '@/domains/events';
+import { addCalendarDays, calendarDateToLocalDate, localDateKey } from '@/lib/calendar-day';
 
 // ---------------------------------------------------------------------------
 // Test double construction helpers
@@ -102,23 +103,15 @@ function makeFakeStreakRepository(db: ReturnType<typeof makeMockDb>): IStreakRep
 // Helpers for deterministic dates
 // ---------------------------------------------------------------------------
 
-/**
- * Freeze the system clock to a fixed ms using vi.setSystemTime.
- * Unlike spying on Date.now() alone, setSystemTime also makes
- * `new Date().toISOString()` return the correct UTC date, which is
- * what StreakService.recordDailyStreak uses to derive streakDate.
- */
+/** Freeze the system clock to a fixed millisecond instant. */
 function freezeDate(nowMs: number): () => void {
   vi.setSystemTime(nowMs);
   return () => vi.useRealTimers();
 }
 
-/**
- * Compute the expected UTC date string for a fixed timestamp.
- * Called AFTER the Date.now spy is active so the result is deterministic.
- */
+/** Compute the device-local civil date for a fixed timestamp. */
 function expectedDate(nowMs: number): string {
-  return new Date(nowMs).toISOString().slice(0, 10);
+  return localDateKey(nowMs);
 }
 
 /**
@@ -133,8 +126,10 @@ function expectedDate(nowMs: number): string {
  * Must be called while Date.now() is frozen.
  */
 function makeReviewTimestamps(streakLength: number): number[] {
-  const ts = Date.now();
-  return Array.from({ length: streakLength }, (_, i) => ts - i * 86_400_000);
+  const today = localDateKey(Date.now());
+  return Array.from({ length: streakLength }, (_, i) =>
+    calendarDateToLocalDate(addCalendarDays(today, -i)).getTime(),
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -250,10 +245,36 @@ describe('StreakService', () => {
       expect(params[5]).toBe(30);
     });
 
-    it('calculates streakDate from today using toISOString().slice(0,10)', async () => {
+    it('calculates streakDate from the device-local date at write time', async () => {
       await service.recordDailyStreak();
       const { params } = db.__executed[0];
       expect(params[2]).toBe(expectedStreakDate);
+    });
+
+    it('snapshots the local date before asynchronous identity resolution', async () => {
+      const previousTimezone = process.env.TZ;
+      try {
+        process.env.TZ = 'America/Los_Angeles';
+        const recordedDate = localDateKey(TEST_NOW_MS);
+        const identity = Promise.withResolvers<string | null>();
+        const delayedService = new StreakService(
+          memorizationService,
+          TEST_PROFILE_ID,
+          repo,
+          () => identity.promise,
+        );
+        const write = delayedService.recordDailyStreak();
+
+        process.env.TZ = 'Pacific/Kiritimati';
+        identity.resolve(TEST_USER_ID);
+        await write;
+
+        expect(recordedDate).toBe('2024-06-14');
+        expect(db.__executed[0].params[2]).toBe(recordedDate);
+      } finally {
+        if (previousTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = previousTimezone;
+      }
     });
   });
 

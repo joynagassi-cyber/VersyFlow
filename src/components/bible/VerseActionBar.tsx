@@ -57,6 +57,7 @@ import { usePrefersReducedMotion } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import { DEFAULT_BIBLE_TRANSLATIONS, DEFAULT_TRANSLATION_ID } from '@/domains/bible/registry';
 import { formatSelectionReference } from '@/lib/verse-selection';
+import { localDateKey } from '@/lib/calendar-day';
 
 export interface VerseActionBarProps {
   bookId: string;
@@ -780,6 +781,7 @@ export default function VerseActionBar({
         const { getFsrsEngine } = await import('@/services/fsrs-factory');
         const fsrs = getFsrsEngine();
         const fsrsState = await fsrs.newState(0);
+        const createdAt = Date.now();
         const initialRecord = {
           bookId,
           chapterNumber: chapter,
@@ -792,7 +794,8 @@ export default function VerseActionBar({
           status: 'new' as const,
           fsrsState,
           nextReviewAt: 0,
-          createdAt: Date.now(),
+          createdAt,
+          createdLocalDate: localDateKey(createdAt),
           lastReviewedAt: null,
           reviewCount: 0,
           totalReviewMinutes: 0,

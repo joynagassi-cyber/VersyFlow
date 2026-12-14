@@ -6,10 +6,12 @@ import {
   canonicalizeRecordEndVerse,
   type CanonicalEndVerseCandidate,
 } from '@/infrastructure/repository/ports';
+import { isCalendarDateKey } from '@/lib/calendar-day';
 
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 const nonnegative = z.number().finite().nonnegative();
 const timestamp = nonnegative.max(8640000000000000);
+const localDateKey = z.string().refine(isCalendarDateKey, 'Invalid local calendar date').optional();
 const integer = nonnegative.int();
 const fsrs = z.object({
   stability: nonnegative,
@@ -45,7 +47,9 @@ const recordSchema = z
     favorite: z.boolean(),
     tags: z.array(z.string().max(1000)).max(200),
     createdAt: timestamp,
+    createdLocalDate: localDateKey,
     lastReviewedAt: timestamp.nullable(),
+    lastReviewedLocalDate: localDateKey,
     nextReviewAt: timestamp.nullable(),
     reviewCount: integer,
     totalReviewMinutes: nonnegative,

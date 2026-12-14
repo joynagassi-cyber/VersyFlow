@@ -24,6 +24,7 @@ import type { AccompanimentSnapshot } from '@/domains/notifications/adaptive-rem
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { StreakService } from '@/services/streak-service';
 import { MilestoneService } from '@/services/milestone-service';
+import { localDateKey } from '@/lib/calendar-day';
 import { eventBus, DomainEventTypes, type DomainEvent } from '@/services/events-service';
 
 interface Notification {
@@ -125,11 +126,13 @@ export default function NotificationsScreen() {
     let cancelled = false;
     const load = async () => {
       setFailed(false);
+      // Share one device-local civil-day snapshot across the asynchronous load.
+      const today = localDateKey(Date.now());
       try {
         const service = getMemorizationService(profileId);
         const items: Notification[] = [];
         const [streak, snap] = await Promise.all([
-          new StreakService(service, profileId).calculateStreak(),
+          new StreakService(service, profileId).calculateStreak(today),
           notificationService.syncIntelligentSchedule({ locale: lang }),
         ]);
 
@@ -139,7 +142,7 @@ export default function NotificationsScreen() {
 
         if (snap.dueCount > 0 && !snap.completedToday) {
           items.push({
-            id: 'adaptive-due-' + new Date().toISOString().slice(0, 10),
+            id: 'adaptive-due-' + today,
             type: 'reminder',
             title: snap.headline,
             message: snap.body,

@@ -163,6 +163,12 @@ function mergeDuplicateBucket(
   });
 
   const winner = sorted[0];
+  const earliestCreatedRecord = bucket.reduce((earliest, record) =>
+    (record.createdAt ?? Number.POSITIVE_INFINITY) <
+    (earliest.createdAt ?? Number.POSITIVE_INFINITY)
+      ? record
+      : earliest,
+  );
   const sameLineage = bucket.every((r) => r.createdAt === bucket[0].createdAt);
   const mergedReviewCount =
     bucket.length > 1 && !sameLineage
@@ -247,6 +253,7 @@ function mergeDuplicateBucket(
     favorite: bucket.some((r) => Boolean(r.favorite)),
     tags: Array.from(new Set(bucket.flatMap((r) => r.tags ?? []))),
     createdAt: Math.min(...bucket.map((r) => r.createdAt || Date.now())),
+    createdLocalDate: earliestCreatedRecord.createdLocalDate,
     reviewCount: mergedReviewCount,
     totalReviewMinutes: Number(
       Math.max(...bucket.map((r) => r.totalReviewMinutes ?? 0)).toFixed(2),
@@ -437,6 +444,9 @@ export class MockMemorizationRepository implements IMemorizationRepository {
         userId: uid,
         learnerProfileId: existing?.learnerProfileId ?? '',
         createdAt: existing?.createdAt ?? record.createdAt ?? Date.now(),
+        createdLocalDate: normalizedRecord.createdLocalDate ?? existing?.createdLocalDate,
+        lastReviewedLocalDate:
+          normalizedRecord.lastReviewedLocalDate ?? existing?.lastReviewedLocalDate,
         ...(resolvedAppliedAttempts !== undefined
           ? { appliedAttempts: resolvedAppliedAttempts }
           : { appliedAttempts: undefined }),

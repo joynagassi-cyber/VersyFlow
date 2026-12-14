@@ -14,6 +14,7 @@ import {
 import type { IFsrsEngine, FsrsState } from '@/domains/fsrs';
 import { Rating as FsrsRating } from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
+import { localDateKey, resolveActivityDate } from '@/lib/calendar-day';
 import { eventBus, DomainEventTypes } from '../events';
 import type {
   MemorizationRecord,
@@ -134,6 +135,10 @@ export class MemorizationService {
                 (review.state.stability > 30 && review.state.repetitions >= 5)
               ? 'mastered'
               : 'in-progress';
+        const activityDate = resolveActivityDate(
+          origin.attemptRecord?.logEntry.activityDate,
+          origin.answeredAt,
+        );
         candidate = {
           ...record,
           status: nextStatus,
@@ -142,7 +147,11 @@ export class MemorizationService {
           tags: existing ? [...existing.tags] : record.tags,
           fragileWordsAck: existing ? existing.fragileWordsAck : record.fragileWordsAck,
           createdAt: existing?.createdAt ?? record.createdAt,
+          createdLocalDate: existing
+            ? (existing.createdLocalDate ?? record.createdLocalDate)
+            : (record.createdLocalDate ?? activityDate),
           lastReviewedAt: effectiveAnsweredAt,
+          lastReviewedLocalDate: activityDate,
           nextReviewAt: review.due.getTime(),
           reviewCount: (existing?.reviewCount ?? 0) + 1,
           totalReviewMinutes: (existing?.totalReviewMinutes ?? 0) + (origin.addedMinutes ?? 0),
@@ -175,7 +184,11 @@ export class MemorizationService {
     // stability and future per-profile adapter instances.
     void profileId;
     const logId = crypto.randomUUID();
-    const fullLog: ReviewLogEntry = { id: logId, ...logEntry };
+    const fullLog: ReviewLogEntry = {
+      id: logId,
+      ...logEntry,
+      activityDate: resolveActivityDate(logEntry.activityDate, logEntry.answeredAt),
+    };
     await this.storageAdapter.saveReviewLog(fullLog);
   }
 
@@ -290,9 +303,11 @@ export class MemorizationService {
             : (previousSnapshot.fsrsState.nextInterval ?? 0);
 
         const nowMs = Date.now();
+        const activityDate = localDateKey(nowMs);
         const reviewLog: Omit<ReviewLogEntry, 'id'> = {
           memorizationRecordId: recordId,
           answeredAt: nowMs,
+          activityDate,
           rating: fsrsRatingToString(rating),
           actualInterval: actualIntervalValue,
           predictedInterval: predictedIntervalValue,
@@ -328,6 +343,7 @@ export class MemorizationService {
           fsrsState: newFsrsState,
           nextReviewAt: newNextReviewAt,
           lastReviewedAt: nowMs,
+          lastReviewedLocalDate: activityDate,
           reviewCount: (recordStr.reviewCount || 0) + 1,
           wordPerformance: wordPerformance ?? previousSnapshot.wordPerformance,
           ...(nextAttempts ? { appliedAttempts: nextAttempts } : {}),
@@ -408,6 +424,7 @@ export class MemorizationService {
       const { rating } = engine.endSession(true);
       const newFsrsState = await this.fsrsEngine.newState(0);
       const review = await this.fsrsEngine.review(newFsrsState, rating);
+      const createdAt = Date.now();
 
       await this.saveMemorizedRecord(
         {
@@ -420,7 +437,8 @@ export class MemorizationService {
           status: isComplete ? 'mastered' : 'in-progress',
           fsrsState: review.state,
           nextReviewAt: review.due.getTime(),
-          createdAt: Date.now(),
+          createdAt,
+          createdLocalDate: localDateKey(createdAt),
           lastReviewedAt: null,
           reviewCount: 0,
           totalReviewMinutes: 0,
@@ -470,6 +488,7 @@ export class MemorizationService {
       const { rating } = engine.endSession(true);
       const newFsrsState = await this.fsrsEngine.newState(0);
       const review = await this.fsrsEngine.review(newFsrsState, rating);
+      const createdAt = Date.now();
 
       const isPassage = target.type === 'passage';
       const recordId = this.generateTargetId(target);
@@ -485,7 +504,8 @@ export class MemorizationService {
         status: isComplete ? 'mastered' : 'in-progress',
         fsrsState: review.state,
         nextReviewAt: review.due.getTime(),
-        createdAt: Date.now(),
+        createdAt,
+        createdLocalDate: localDateKey(createdAt),
         lastReviewedAt: null,
         reviewCount: 0,
         totalReviewMinutes: 0,

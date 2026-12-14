@@ -5,6 +5,7 @@
 
 import type { MemorizationService } from '@/domains/memorization';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
+import { calendarDateOrdinal, localDateKey, resolveActivityDate } from '@/lib/calendar-day';
 
 export interface ProgressStats {
   totalVerses: number;
@@ -42,21 +43,22 @@ export class StatsCalculator {
   }> {
     try {
       const records = await this.memorizationService.getAllMemorized(this.profileId);
-      const today = Math.floor(Date.now() / 86400000);
+      const today = calendarDateOrdinal(localDateKey(Date.now()));
       const thisWeekStart = today - 7;
       const thisWeekEnd = today;
       const lastWeekStart = today - 14;
       const lastWeekEnd = today - 8;
+      const createdDays = records.map((record) =>
+        calendarDateOrdinal(resolveActivityDate(record.createdLocalDate, record.createdAt)),
+      );
 
-      const thisWeekCount = records.filter((r) => {
-        const day = Math.floor(r.createdAt / 86400000);
-        return day >= thisWeekStart && day <= thisWeekEnd;
-      }).length;
+      const thisWeekCount = createdDays.filter(
+        (day) => day >= thisWeekStart && day <= thisWeekEnd,
+      ).length;
 
-      const lastWeekCount = records.filter((r) => {
-        const day = Math.floor(r.createdAt / 86400000);
-        return day >= lastWeekStart && day <= lastWeekEnd;
-      }).length;
+      const lastWeekCount = createdDays.filter(
+        (day) => day >= lastWeekStart && day <= lastWeekEnd,
+      ).length;
 
       const changePercentage =
         lastWeekCount > 0 ? ((thisWeekCount - lastWeekCount) / lastWeekCount) * 100 : 0;

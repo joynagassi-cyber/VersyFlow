@@ -806,6 +806,16 @@ export const ml = {
     confirmEmail:
       'നിങ്ങളുടെ അക്കൗണ്ട് സ്ഥിരീകരിക്കാൻ നിങ്ങളുടെ ഇമെയിൽ പരിശോധിക്കുക, തുടർന്ന് സൈൻ ഇൻ ചെയ്യുക.',
     verseDeckLabel: 'ധ്യാനിക്കാനുള്ള വാക്യങ്ങൾ',
+    carouselRoleDescription: 'കറൂസൽ',
+    carouselSlideRoleDescription: 'സ്ലൈഡ്',
+    carouselSlideLabel: '{{total}}ൽ {{current}}: {{reference}}',
+    carouselControlsLabel: 'വചനങ്ങളുടെ കറൂസൽ നിയന്ത്രണങ്ങൾ',
+    carouselSlidePickerLabel: 'ഒരു വചനം തിരഞ്ഞെടുക്കുക',
+    pauseSlideRotation: 'ഓട്ടോമാറ്റിക് മാറ്റം താൽക്കാലികമായി നിർത്തുക',
+    startSlideRotation: 'ഓട്ടോമാറ്റിക് മാറ്റം പുനരാരംഭിക്കുക',
+    previousVerseSlide: 'മുമ്പത്തെ വചനം കാണിക്കുക',
+    nextVerseSlide: 'അടുത്ത വചനം കാണിക്കുക',
+    showVerseSlide: '{{total}}ൽ {{current}}-ാമത്തെ വചനം കാണിക്കുക: {{reference}}',
     verse1Kicker: 'ഹൃദയത്തിൽ സൂക്ഷിക്കുക',
     verse1Text:
       'നിന്നോടു പാപം ചെയ്യാതിരിക്കേണ്ടതിന് ഞാൻ നിന്റെ വചനം ഹൃദയത്തിൽ സംഗ്രഹിച്ചിരിക്കുന്നു.',

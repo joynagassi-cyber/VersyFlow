@@ -383,7 +383,11 @@ export default function AchievementScreen() {
           <>
             {/* Overall */}
             <div className="g2 flex items-center gap-4 p-5">
-              <ProgressRing value={Math.round(overall)} size={72} />
+              <ProgressRing
+                value={Math.round(overall)}
+                size={72}
+                ariaLabel={t('achievements.overall', 'Progression globale')}
+              />
               <div className="flex-1">
                 <p className="text-sm font-semibold text-text-primary">
                   {t('achievements.overall', 'Progression globale')}

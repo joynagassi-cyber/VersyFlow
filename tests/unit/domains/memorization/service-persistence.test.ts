@@ -9,6 +9,7 @@ import { Sm2FallbackEngine } from '@/domains/fsrs';
 import type { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
 import type { FsrsState } from '@/domains/fsrs';
 import { Rating as FsrsRating } from '@/domains/fsrs';
+import { localDateKey } from '@/lib/calendar-day';
 
 describe('MemorizationPersistence', () => {
   let service: MemorizationService;
@@ -67,6 +68,55 @@ describe('MemorizationPersistence', () => {
     expect(loaded?.id).toBe(recordId);
     expect(loaded?.bibleVerseReference).toBe('Jean 3:16');
     expect(loaded?.status).toBe('in-progress');
+  });
+
+  it('keeps persisted civil-date snapshots unchanged after a device timezone change', async () => {
+    const previousTimezone = process.env.TZ;
+    try {
+      process.env.TZ = 'America/Los_Angeles';
+      const recordedAt = Date.parse('2025-01-01T07:00:00.000Z');
+      const recordedDay = localDateKey(recordedAt);
+      expect(recordedDay).toBe('2024-12-31');
+
+      await service.saveMemorizedRecord({
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 17,
+        translationId: 'lsg',
+        bibleVerseReference: 'Jean 3:17',
+        bibleVerseText: 'Texte de test',
+        status: 'in-progress',
+        fsrsState: {
+          stability: 2,
+          repetitions: 1,
+          recallProbability: 0.75,
+          difficulty: 5,
+          lastInterval: 1,
+          nextInterval: 2,
+          elapsedDays: 0,
+          requestedRetention: 0.9,
+        },
+        favorite: false,
+        tags: [],
+        createdAt: recordedAt,
+        createdLocalDate: recordedDay,
+        lastReviewedAt: recordedAt,
+        lastReviewedLocalDate: recordedDay,
+        nextReviewAt: recordedAt + 86400000,
+        reviewCount: 1,
+        totalReviewMinutes: 0,
+        wordPerformance: [],
+      });
+
+      process.env.TZ = 'Pacific/Kiritimati';
+      expect(localDateKey(recordedAt)).toBe('2025-01-01');
+      const loaded = await service.getMemorizedRecord('joh', 3, 17, 'lsg');
+      expect(loaded?.createdLocalDate).toBe(recordedDay);
+      expect(loaded?.lastReviewedLocalDate).toBe(recordedDay);
+    } finally {
+      if (previousTimezone === undefined) delete process.env.TZ;
+      else process.env.TZ = previousTimezone;
+    }
   });
 
   it('should return null when record does not exist', async () => {
@@ -177,6 +227,7 @@ describe('MemorizationPersistence', () => {
     expect(logs[0]).toHaveProperty('id');
     expect(logs[0]).toHaveProperty('memorizationRecordId', recordId);
     expect(logs[0]).toHaveProperty('answeredAt', now);
+    expect(logs[0]).toHaveProperty('activityDate', localDateKey(now));
     expect(logs[0]).toHaveProperty('rating', 'good');
     expect(logs[0]).toHaveProperty('actualInterval', 1);
     expect(logs[0]).toHaveProperty('predictedInterval', 3);

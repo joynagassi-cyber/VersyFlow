@@ -12,7 +12,7 @@
  * de preset ou de thème image se propage sans retoucher un écran.
  */
 
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -28,6 +28,7 @@ import {
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { cn } from '@/lib/utils';
+import { useScrollFade } from '@/hooks/useScrollFade';
 
 /** Carte de section : titre, action éventuelle, contenu. */
 export function SectionCard({
@@ -271,11 +272,15 @@ export function FamilySubnav({ className }: { className?: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const navRef = useRef<HTMLElement | null>(null);
+  const scrollFade = useScrollFade(navRef);
 
   return (
     <nav
+      ref={navRef}
       aria-label={t('familyPlus.sections', 'Sections de la famille')}
-      className={cn('family-subnav g1', className)}
+      className={cn('family-subnav vf-scroll-fade-x g1', className)}
+      style={scrollFade}
     >
       {FAMILY_SECTIONS.map((section) => {
         const active =

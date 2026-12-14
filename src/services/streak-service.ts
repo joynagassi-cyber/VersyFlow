@@ -10,6 +10,7 @@
 import { eventBus, DomainEventTypes } from '@/domains';
 import type { MemorizationService } from '@/domains/memorization';
 import type { IStreakRepository } from '@/domains/streaks/repository';
+import { addCalendarDays, localDateKey, resolveActivityDate } from '@/lib/calendar-day';
 
 export interface StreakRecordInput {
   /** Verses memorized on the streak day */
@@ -29,40 +30,37 @@ export class StreakService {
   ) {}
 
   /**
-   * Calculate the current streak count (consecutive days with activity)
+   * Calculate the current streak using each activity's persisted civil date.
+   * New writes keep their device-local `YYYY-MM-DD` even after travel; legacy
+   * rows without one fall back to their timestamp interpreted in today's zone.
    */
-  async calculateStreak(): Promise<number> {
+  async calculateStreak(activityDate: string = localDateKey(Date.now())): Promise<number> {
+    const today = resolveActivityDate(activityDate, Date.now());
     try {
       const records = await this.memorizationService.getAllMemorized(this.profileId);
       if (records.length === 0) return 0;
 
-      const reviewTimes: number[] = [];
+      const activeDates = new Set<string>();
       for (const record of records) {
-        if (record.lastReviewedAt) reviewTimes.push(record.lastReviewedAt);
+        if (typeof record.lastReviewedAt === 'number' && Number.isFinite(record.lastReviewedAt)) {
+          activeDates.add(resolveActivityDate(record.lastReviewedLocalDate, record.lastReviewedAt));
+        }
         const logs = await this.memorizationService.getReviewLogsForRecord(
           record.id,
           this.profileId,
         );
         for (const log of logs) {
-          reviewTimes.push(log.answeredAt);
+          activeDates.add(resolveActivityDate(log.activityDate, log.answeredAt));
         }
       }
 
-      if (reviewTimes.length === 0) return 0;
+      if (activeDates.size === 0) return 0;
 
-      reviewTimes.sort((a, b) => a - b);
-
-      const today = Math.floor(Date.now() / 86400000);
+      let checkDate = today;
       let currentStreak = 0;
-
-      for (let i = 0; i <= today; i++) {
-        const checkDay = today - i;
-        const hasActivity = reviewTimes.some((ts) => Math.floor(ts / 86400000) === checkDay);
-        if (hasActivity) {
-          currentStreak++;
-        } else {
-          break;
-        }
+      while (activeDates.has(checkDate)) {
+        currentStreak += 1;
+        checkDate = addCalendarDays(checkDate, -1);
       }
 
       return currentStreak;
@@ -84,11 +82,15 @@ export class StreakService {
    * separately by `calculateStreak()`.
    */
   async incrementStreak(): Promise<boolean> {
+    // Snapshot the civil day before the first await. A midnight or
+    // device-timezone transition while reading activity or resolving identity
+    // must not move this write to a different day.
+    const activityDate = localDateKey(Date.now());
     try {
-      const currentStreak = await this.calculateStreak();
+      const currentStreak = await this.calculateStreak(activityDate);
       if (currentStreak === 0) return false;
 
-      await this.recordDailyStreak({ reviewsCompleted: 1 });
+      await this.recordDailyStreak({ reviewsCompleted: 1 }, activityDate);
 
       const isMilestone = [7, 30, 100].includes(currentStreak);
       eventBus.emit({
@@ -112,19 +114,23 @@ export class StreakService {
   /**
    * Persist today's streak fact through the insertOnly repository.
    * Idempotent: a deterministic (user, day) id means re-writing the same
-   * day is a server upsert no-op.
+   * device-local civil day is a server upsert no-op.
    *
    * The input fields are *facts about today's activity* — distinct from
    * `calculateStreak()` (which returns the consecutive-day count). Callers
    * should pass the actual counts they have on hand, not the streak total.
    */
-  async recordDailyStreak(input?: StreakRecordInput): Promise<void> {
+  async recordDailyStreak(
+    input?: StreakRecordInput,
+    activityDate: string = localDateKey(Date.now()),
+  ): Promise<void> {
     if (!this.streakRepository || !this.userIdResolver) return;
+    // Resolve the default snapshot before awaiting identity/storage work. The
+    // increment path passes its original snapshot through unchanged.
+    const streakDate = resolveActivityDate(activityDate, Date.now());
     const userId = await this.userIdResolver();
     if (!userId) return; // No session — skip the sync write (offline-safe).
 
-    const today = new Date();
-    const streakDate = today.toISOString().slice(0, 10); // 'YYYY-MM-DD'
     await this.streakRepository.insert({
       userId,
       streakDate,

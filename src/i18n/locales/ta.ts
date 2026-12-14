@@ -858,6 +858,16 @@ export const ta = {
     confirmEmail:
       'உங்கள் கணக்கை உறுதிப்படுத்த உங்கள் மின்னஞ்சலைச் சரிபார்த்து, பின்னர் உள்நுழையவும்.',
     verseDeckLabel: 'தியானிக்க வேண்டிய வசனங்கள்',
+    carouselRoleDescription: 'சுழலும் காட்சி',
+    carouselSlideRoleDescription: 'ஸ்லைடு',
+    carouselSlideLabel: '{{total}} இல் {{current}}: {{reference}}',
+    carouselControlsLabel: 'வசனச் சுழலும் காட்சிக் கட்டுப்பாடுகள்',
+    carouselSlidePickerLabel: 'ஒரு வசனத்தைத் தேர்ந்தெடுக்கவும்',
+    pauseSlideRotation: 'தானியங்கி சுழற்சியை இடைநிறுத்து',
+    startSlideRotation: 'தானியங்கி சுழற்சியை மீண்டும் தொடங்கு',
+    previousVerseSlide: 'முந்தைய வசனத்தைக் காட்டு',
+    nextVerseSlide: 'அடுத்த வசனத்தைக் காட்டு',
+    showVerseSlide: '{{total}} இல் {{current}} ஆம் வசனத்தைக் காட்டு: {{reference}}',
     verse1Kicker: 'இதயத்தில் வைத்துக்கொள்ளுங்கள்',
     verse1Text:
       'நான் உமக்கு விரோதமாய்ப் பாவஞ்செய்யாதபடிக்கு உமது வாக்கை என் இருதயத்தில் வைத்து வைத்தேன்.',

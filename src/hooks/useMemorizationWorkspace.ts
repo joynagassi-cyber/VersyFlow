@@ -38,6 +38,7 @@ import {
   resolveBookIdFromText,
 } from '@/services/memorization-session-service';
 import { bibleBookName } from '@/lib/bible-book-name';
+import { localDateKey } from '@/lib/calendar-day';
 import { activityFamily } from '@/domains/memorization/attempt-contract';
 import {
   parsePracticeSelection,
@@ -107,6 +108,7 @@ interface PendingWorkspaceRating {
   sessionId: string | null;
   rating: FsrsRating;
   answeredAt: number;
+  activityDate: string;
   completedAt: number;
   context?: WorkspaceRateContext;
   hasComputed: boolean;
@@ -310,13 +312,15 @@ export function useMemorizationWorkspace(coords: WorkspaceCoords): MemorizationW
         // previous attempt has not saved its record yet AND the rating changed.
         let pendingState = pending.current.get(active.number);
         if (!pendingState || (!pendingState.recordSaved && pendingState.rating !== rating)) {
+          const answeredAt = Date.now();
           pendingState = {
             attemptId: crypto.randomUUID(),
             commitToken: crypto.randomUUID(),
             sessionId: sessionId.current,
             rating,
-            answeredAt: Date.now(),
-            completedAt: Date.now(),
+            answeredAt,
+            activityDate: localDateKey(answeredAt),
+            completedAt: answeredAt,
             context,
             hasComputed: false,
             computedBase: null,
@@ -460,6 +464,7 @@ export function useMemorizationWorkspace(coords: WorkspaceCoords): MemorizationW
             id: state.attemptId,
             memorizationRecordId: effectiveBase?.id ?? computed.id,
             answeredAt: nowMs,
+            activityDate: state.activityDate,
             rating: fsrsRatingToString(state.rating),
             actualInterval:
               effectiveBase?.lastReviewedAt != null
@@ -557,6 +562,7 @@ export function useMemorizationWorkspace(coords: WorkspaceCoords): MemorizationW
               fsrsState: nextFsrsState,
               nextReviewAt,
               lastReviewedAt: nowMs,
+              lastReviewedLocalDate: state.activityDate,
               wordPerformance: mergedWords,
               totalReviewMinutes: Number(
                 ((effectiveBase?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2),
@@ -564,6 +570,9 @@ export function useMemorizationWorkspace(coords: WorkspaceCoords): MemorizationW
               favorite: effectiveBase?.favorite ?? computed.favorite ?? false,
               tags: effectiveBase ? [...effectiveBase.tags] : (computed.tags ?? []),
               createdAt: effectiveBase?.createdAt ?? computed.createdAt,
+              createdLocalDate: effectiveBase
+                ? effectiveBase.createdLocalDate
+                : (computed.createdLocalDate ?? localDateKey(computed.createdAt)),
               ...(mergedAttempts ? { appliedAttempts: mergedAttempts } : {}),
             },
             {

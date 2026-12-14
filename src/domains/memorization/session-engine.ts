@@ -21,6 +21,7 @@ import type { ILocalBibleRepository } from '@/domains/bible';
 import type { IFsrsEngine, FsrsState } from '@/domains/fsrs';
 import type { MemorizationRecord } from './entities';
 import { eventBus, DomainEventTypes } from '@/domains/events';
+import { localDateKey } from '@/lib/calendar-day';
 
 // =====================================================================
 // PassageMemorizationEngine types
@@ -383,7 +384,13 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
       favorite: existingRecord?.favorite ?? false,
       tags: existingRecord?.tags ?? [],
       createdAt: existingRecord?.createdAt ?? nowMs,
+      ...(existingRecord
+        ? existingRecord.createdLocalDate
+          ? { createdLocalDate: existingRecord.createdLocalDate }
+          : {}
+        : { createdLocalDate: localDateKey(nowMs) }),
       lastReviewedAt: nowMs,
+      lastReviewedLocalDate: localDateKey(nowMs),
       nextReviewAt: review.due.getTime(),
       reviewCount: existingRecord ? existingRecord.reviewCount + 1 : 1,
       totalReviewMinutes: existingRecord?.totalReviewMinutes ?? 0,

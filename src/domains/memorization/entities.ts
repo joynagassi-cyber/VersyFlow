@@ -104,8 +104,14 @@ export interface MemorizationRecord {
   /** Creation timestamp (Unix ms) */
   createdAt: number;
 
+  /** Civil date captured in device-local time when the record was created (YYYY-MM-DD). */
+  createdLocalDate?: string;
+
   /** Last review timestamp */
   lastReviewedAt: number | null;
+
+  /** Civil date captured in device-local time when the latest review was recorded. */
+  lastReviewedLocalDate?: string;
 
   /** Next optimal review timestamp */
   nextReviewAt: number | null;
@@ -268,6 +274,8 @@ export function areRecordsEquivalentForCas(
   return (
     current.reviewCount === expectedWritten.reviewCount &&
     current.lastReviewedAt === expectedWritten.lastReviewedAt &&
+    current.lastReviewedLocalDate === expectedWritten.lastReviewedLocalDate &&
+    current.createdLocalDate === expectedWritten.createdLocalDate &&
     current.nextReviewAt === expectedWritten.nextReviewAt &&
     current.status === expectedWritten.status &&
     Boolean(current.favorite) === Boolean(expectedWritten.favorite) &&
@@ -596,6 +604,9 @@ export interface ReviewLogEntry {
 
   /** Timestamp of the review */
   answeredAt: number;
+
+  /** Civil date captured in device-local time when this activity was recorded (YYYY-MM-DD). */
+  activityDate?: string;
 
   /** User's self-assessment rating */
   rating: 'again' | 'hard' | 'good' | 'easy';

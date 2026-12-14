@@ -18,6 +18,7 @@ import type { MemorizationService } from '@/domains/memorization';
 import type { IFsrsEngine } from '@/domains/fsrs';
 import type { ITelemetry } from '@/domains/telemetry/it-telemetry';
 import type { IStreakRepository } from '@/domains/streaks/repository';
+import { localDateKey } from '@/lib/calendar-day';
 
 // ---------------------------------------------------------------------------
 // Deterministic clock
@@ -176,7 +177,7 @@ describe('Streak → Telemetry chain (integration)', () => {
     expect(inserts).toHaveLength(1);
     // Deterministic (user, day) id: one fact per user per day, reviewsCompleted = 1.
     expect(inserts[0].userId).toBe(TEST_USER_ID);
-    expect(inserts[0].streakDate).toBe(new Date(TEST_NOW_MS).toISOString().slice(0, 10));
+    expect(inserts[0].streakDate).toBe(localDateKey(TEST_NOW_MS));
     expect(inserts[0].reviewsCompleted).toBe(1);
   });
 

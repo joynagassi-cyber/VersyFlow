@@ -174,6 +174,12 @@ describe('connexion ≠ inscription', () => {
         </Routes>
       </MemoryRouter>,
     );
+    fireEvent.change(screen.getByLabelText('auth.email'), {
+      target: { value: 'new@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText('onboardingJourney.password'), {
+      target: { value: 'password123' },
+    });
     fireEvent.submit(
       screen.getByRole('button', { name: 'onboardingJourney.createAccount' }).closest('form')!,
     );
@@ -243,7 +249,15 @@ describe('langues sans défilement de catalogue', () => {
     const wave = document.querySelector('svg.auth-wave');
     expect(wave).not.toBeNull();
     expect(wave?.getAttribute('viewBox')).toBe('0 0 100 100');
-    expect(screen.getAllByRole('tab')).toHaveLength(3);
+    expect(
+      screen.getByRole('region', { name: 'onboardingJourney.verseDeckLabel' }),
+    ).toHaveAttribute('aria-roledescription', 'onboardingJourney.carouselRoleDescription');
+    expect(
+      screen.getByRole('group', { name: 'onboardingJourney.carouselSlideLabel' }),
+    ).toBeTruthy();
+    expect(
+      screen.getAllByRole('button', { name: 'onboardingJourney.showVerseSlide' }),
+    ).toHaveLength(3);
 
     const frontVerse = document.querySelector('.auth-card[data-p="0"] .auth-card-verse');
     const wordSpans = [...document.querySelectorAll('.auth-card[data-p="0"] .auth-verse-word')];

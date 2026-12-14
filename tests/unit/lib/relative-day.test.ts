@@ -49,6 +49,20 @@ describe('relativeDayLabel', () => {
     expect(relativeDayLabel(at(2026, 10, 29, 23), 'fr', at(2026, 10, 30, 0))).toBe('hier');
   });
 
+  it('compte les jours locaux sans dérive pendant le passage à l’heure d’été', () => {
+    const previousTimezone = process.env.TZ;
+    process.env.TZ = 'America/New_York';
+    try {
+      const beforeLocalMidnight = Date.parse('2025-03-09T04:59:00.000Z');
+      const afterLocalMidnight = Date.parse('2025-03-09T05:01:00.000Z');
+      expect(calendarDayOffset(afterLocalMidnight, beforeLocalMidnight)).toBe(1);
+      expect(relativeDayLabel(afterLocalMidnight, 'fr', beforeLocalMidnight)).toBe('demain');
+    } finally {
+      if (previousTimezone === undefined) delete process.env.TZ;
+      else process.env.TZ = previousTimezone;
+    }
+  });
+
   it('reste stable sur une langue inconnue de l’environnement', () => {
     expect(() => relativeDayLabel(at(2026, 11, 2), 'xx-unknown', now)).not.toThrow();
   });

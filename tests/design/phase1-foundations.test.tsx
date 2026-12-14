@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { computeScrollFade, useScrollFade } from '@/hooks/useScrollFade';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { ProgressRing } from '@/components/ui/ProgressRing';
 import {
   FOCUS_RING_CLASS,
   prefersReducedMotion,
@@ -10,6 +13,8 @@ import {
   withFocusRing,
 } from '@/lib/motion';
 import { useAppearanceStore } from '@/store/appearance-store';
+
+const globalStyles = readFileSync(join(process.cwd(), 'src/styles/globals.css'), 'utf8');
 
 function ScrollHarness({ fadePx }: { fadePx?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -126,6 +131,8 @@ describe('Phase 1 — Fondations partagées', () => {
 
   describe('1.3 Tooltip en portail', () => {
     it('se monte dans document.body hors du conteneur overflow-x, ignore le tactile et se ferme au scroll/Escape', () => {
+      expect(globalStyles).toMatch(/\.vf-tooltip\s*\{[^}]*pointer-events:\s*auto/);
+      expect(globalStyles).toContain('.vf-tooltip::before');
       vi.useFakeTimers();
       render(
         <div data-testid="clip-rail" style={{ overflowX: 'auto' }}>
@@ -175,6 +182,35 @@ describe('Phase 1 — Fondations partagées', () => {
       // Le scroll masque immédiatement l'infobulle
       act(() => {
         fireEvent.scroll(clipRail);
+      });
+      expect(screen.queryByRole('tooltip')).toBeNull();
+
+      // Le déplacement vers la bulle bénéficie d'une courte zone de transition;
+      // la bulle reste ouverte tant que le pointeur s'y trouve.
+      fireEvent(btn, mouseEnter);
+      act(() => {
+        vi.advanceTimersByTime(220);
+      });
+      const hoverableTip = screen.getByRole('tooltip');
+      fireEvent.pointerLeave(btn);
+      act(() => {
+        vi.advanceTimersByTime(120);
+      });
+      expect(screen.getByRole('tooltip')).toBe(hoverableTip);
+
+      fireEvent.pointerEnter(hoverableTip);
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      expect(screen.getByRole('tooltip')).toBe(hoverableTip);
+
+      fireEvent.pointerLeave(hoverableTip);
+      act(() => {
+        vi.advanceTimersByTime(249);
+      });
+      expect(screen.getByRole('tooltip')).toBe(hoverableTip);
+      act(() => {
+        vi.advanceTimersByTime(1);
       });
       expect(screen.queryByRole('tooltip')).toBeNull();
     });
@@ -249,6 +285,24 @@ describe('Phase 1 — Fondations partagées', () => {
       expect(screen.getByTestId('motion')).toHaveTextContent('reduced');
 
       expect(withFocusRing('btn')).toBe(`${FOCUS_RING_CLASS} btn`);
+    });
+  });
+
+  describe('1.5 Anneau de progression', () => {
+    it('expose une progression native nommée et garde le SVG visuel hors de l’arbre accessible', () => {
+      const { container, rerender } = render(
+        <ProgressRing value={125} ariaLabel="Progression globale" label="100 %" />,
+      );
+
+      const progress = screen.getByRole('progressbar', { name: 'Progression globale' });
+      expect(progress.tagName.toLowerCase()).toBe('progress');
+      expect(progress).toHaveAttribute('value', '100');
+      expect(progress).toHaveAttribute('max', '100');
+      expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+      expect(container.querySelector('.relative')).toHaveAttribute('aria-hidden', 'true');
+
+      rerender(<ProgressRing value={42} label="42 %" />);
+      expect(screen.queryByRole('progressbar')).toBeNull();
     });
   });
 });

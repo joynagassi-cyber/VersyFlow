@@ -7,7 +7,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { StreakService } from '@/services/streak-service';
 import type { MemorizationService } from '@/domains/memorization/service';
 import type { IStreakRepository } from '@/domains/streaks/repository';
-import type { ReviewLogEntry } from '@/domains/memorization/entities';
+import type { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
+import { addCalendarDays, calendarDateToLocalDate, localDateKey } from '@/lib/calendar-day';
 
 function makeMockMemorizationService(
   overrides: Partial<MemorizationService> = {},
@@ -24,6 +25,44 @@ function makeMockRepository(overrides: Partial<IStreakRepository> = {}): IStreak
     insert: vi.fn(async () => {}),
     getForDate: vi.fn(async () => null),
     ...overrides,
+  };
+}
+
+function makeActivityRecord(
+  id: string,
+  timestamp: number,
+  activityDate: string,
+): MemorizationRecord {
+  return {
+    id,
+    learnerProfileId: 'profile-1',
+    bookId: 'joh',
+    chapterNumber: 3,
+    verseNumber: 16,
+    translationId: 'lsg',
+    bibleVerseReference: 'Jean 3:16',
+    bibleVerseText: 'Texte de test',
+    status: 'in-progress',
+    fsrsState: {
+      stability: 1,
+      difficulty: 5,
+      recallProbability: 0.9,
+      lastInterval: 0,
+      nextInterval: 1,
+      elapsedDays: 0,
+      repetitions: 1,
+      requestedRetention: 0.9,
+    },
+    favorite: false,
+    tags: [],
+    createdAt: timestamp,
+    createdLocalDate: activityDate,
+    lastReviewedAt: timestamp,
+    lastReviewedLocalDate: activityDate,
+    nextReviewAt: timestamp + 86_400_000,
+    reviewCount: 1,
+    totalReviewMinutes: 0,
+    wordPerformance: [],
   };
 }
 
@@ -61,15 +100,16 @@ describe('StreakService', () => {
 
     it('calculates streak from recent activity', async () => {
       const now = Date.now();
-      const today = Math.floor(now / 86400000);
+      const today = localDateKey(now);
 
       const record = {
         id: 'rec_1',
-        lastReviewedAt: today * 86400000, // today
+        lastReviewedAt: now,
+        lastReviewedLocalDate: today,
       };
       vi.spyOn(mockMemService, 'getAllMemorized').mockResolvedValue([record as any]);
       vi.spyOn(mockMemService, 'getReviewLogsForRecord').mockResolvedValue([
-        { answeredAt: today * 86400000 } as ReviewLogEntry,
+        { answeredAt: now, activityDate: today } as ReviewLogEntry,
       ]);
 
       const streak = await service.calculateStreak();
@@ -79,13 +119,14 @@ describe('StreakService', () => {
 
     it('breaks streak on gap day', async () => {
       const now = Date.now();
-      const today = Math.floor(now / 86400000);
-      // Activity from 3 days ago, gap yesterday
-      const threeDaysAgo = today - 3;
+      const today = localDateKey(now);
+      // Activity from 3 calendar days ago, gap yesterday
+      const threeDaysAgo = addCalendarDays(today, -3);
 
       const record = {
         id: 'rec_1',
-        lastReviewedAt: threeDaysAgo * 86400000,
+        lastReviewedAt: calendarDateToLocalDate(threeDaysAgo).getTime(),
+        lastReviewedLocalDate: threeDaysAgo,
       };
       vi.spyOn(mockMemService, 'getAllMemorized').mockResolvedValue([record as any]);
       vi.spyOn(mockMemService, 'getReviewLogsForRecord').mockResolvedValue([]);
@@ -93,6 +134,67 @@ describe('StreakService', () => {
       const streak = await service.calculateStreak();
       // Should be 0 because yesterday (today-1) has no activity
       expect(streak).toBe(0);
+    });
+
+    it('keeps a saved activity day when the device timezone changes during travel', async () => {
+      const previousTimezone = process.env.TZ;
+      const now = Date.parse('2025-01-01T07:00:00.000Z');
+      try {
+        process.env.TZ = 'America/Los_Angeles';
+        const recordedDay = localDateKey(now);
+        expect(recordedDay).toBe('2024-12-31');
+
+        process.env.TZ = 'Pacific/Kiritimati';
+        vi.useFakeTimers();
+        vi.setSystemTime(now);
+        expect(localDateKey(now)).toBe('2025-01-01');
+
+        vi.spyOn(mockMemService, 'getAllMemorized').mockResolvedValue([
+          {
+            id: 'rec_travel',
+            lastReviewedAt: now,
+            lastReviewedLocalDate: recordedDay,
+          } as any,
+        ]);
+        vi.spyOn(mockMemService, 'getReviewLogsForRecord').mockResolvedValue([
+          { answeredAt: now, activityDate: recordedDay } as ReviewLogEntry,
+        ]);
+
+        expect(await service.calculateStreak()).toBe(0);
+      } finally {
+        vi.useRealTimers();
+        if (previousTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = previousTimezone;
+      }
+    });
+
+    it('keeps the invocation-day snapshot when activity loading crosses a timezone change', async () => {
+      const previousTimezone = process.env.TZ;
+      vi.useFakeTimers();
+      try {
+        process.env.TZ = 'America/Los_Angeles';
+        const startedAt = Date.parse('2025-01-01T07:00:00.000Z');
+        vi.setSystemTime(startedAt);
+        const recordedDay = localDateKey(startedAt);
+        expect(recordedDay).toBe('2024-12-31');
+
+        let resolveRecords!: (records: MemorizationRecord[]) => void;
+        const recordsPromise = new Promise<MemorizationRecord[]>((resolve) => {
+          resolveRecords = resolve;
+        });
+        vi.spyOn(mockMemService, 'getAllMemorized').mockReturnValue(recordsPromise);
+
+        const pending = service.calculateStreak();
+        process.env.TZ = 'Pacific/Kiritimati';
+        expect(localDateKey(Date.now())).toBe('2025-01-01');
+        resolveRecords([makeActivityRecord('rec_snapshot', startedAt, recordedDay)]);
+
+        expect(await pending).toBe(1);
+      } finally {
+        vi.useRealTimers();
+        if (previousTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = previousTimezone;
+      }
     });
 
     it('handles service error gracefully', async () => {
@@ -111,11 +213,12 @@ describe('StreakService', () => {
 
     it('records daily streak and emits event when streak > 0', async () => {
       const now = Date.now();
-      const today = Math.floor(now / 86400000);
+      const today = localDateKey(now);
 
       const record = {
         id: 'rec_1',
-        lastReviewedAt: today * 86400000,
+        lastReviewedAt: now,
+        lastReviewedLocalDate: today,
       };
       vi.spyOn(mockMemService, 'getAllMemorized').mockResolvedValue([record as any]);
       vi.spyOn(mockMemService, 'getReviewLogsForRecord').mockResolvedValue([]);
@@ -125,13 +228,73 @@ describe('StreakService', () => {
       expect(mockRepo.insert).toHaveBeenCalled();
     });
 
+    it('persists the captured civil date and timestamps the emitted event in order', async () => {
+      const previousTimezone = process.env.TZ;
+      vi.useFakeTimers();
+      const emitSpy = vi.spyOn(eventBus, 'emit');
+      try {
+        process.env.TZ = 'America/Los_Angeles';
+        const startedAt = Date.parse('2025-01-01T07:00:00.000Z');
+        vi.setSystemTime(startedAt);
+        const recordedDay = localDateKey(startedAt);
+        const travelDay = '2025-01-01';
+
+        let resolveRecords!: (records: MemorizationRecord[]) => void;
+        const recordsPromise = new Promise<MemorizationRecord[]>((resolve) => {
+          resolveRecords = resolve;
+        });
+        vi.spyOn(mockMemService, 'getAllMemorized').mockReturnValue(recordsPromise);
+
+        let notifyIdentityWait!: () => void;
+        const identityWaitStarted = new Promise<void>((resolve) => {
+          notifyIdentityWait = resolve;
+        });
+        let resolveIdentity!: (userId: string | null) => void;
+        mockUserIdResolver.mockImplementation(
+          () =>
+            new Promise<string | null>((resolve) => {
+              resolveIdentity = resolve;
+              notifyIdentityWait();
+            }),
+        );
+
+        const pending = service.incrementStreak();
+        process.env.TZ = 'Pacific/Kiritimati';
+        resolveRecords([
+          makeActivityRecord('rec_before-travel', startedAt, recordedDay),
+          makeActivityRecord('rec_after-travel', startedAt, travelDay),
+        ]);
+        await identityWaitStarted;
+
+        // Simulate storage/identity work completing after another local day.
+        const completedAt = startedAt + 6 * 60 * 60 * 1000;
+        vi.setSystemTime(completedAt);
+        resolveIdentity('user-1');
+
+        expect(await pending).toBe(true);
+        expect(mockRepo.insert).toHaveBeenCalledWith(
+          expect.objectContaining({ streakDate: recordedDay }),
+        );
+        const streakEvent = emitSpy.mock.calls.find(
+          ([event]) => event.type === 'progress.streak_incremented',
+        )?.[0];
+        expect(streakEvent?.timestamp).toBe(completedAt);
+      } finally {
+        emitSpy.mockRestore();
+        vi.useRealTimers();
+        if (previousTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = previousTimezone;
+      }
+    });
+
     it('emits STREAK_INCREMENTED domain event', async () => {
       const now = Date.now();
-      const today = Math.floor(now / 86400000);
+      const today = localDateKey(now);
 
       const record = {
         id: 'rec_1',
-        lastReviewedAt: today * 86400000,
+        lastReviewedAt: now,
+        lastReviewedLocalDate: today,
       };
       vi.spyOn(mockMemService, 'getAllMemorized').mockResolvedValue([record as any]);
       vi.spyOn(mockMemService, 'getReviewLogsForRecord').mockResolvedValue([]);
@@ -238,7 +401,7 @@ describe('StreakService', () => {
 
       const callArgs = insertSpy.mock.calls[0][0];
       expect(callArgs.streakDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(callArgs.streakDate).toBe(new Date().toISOString().slice(0, 10));
+      expect(callArgs.streakDate).toBe(localDateKey(Date.now()));
     });
   });
 });

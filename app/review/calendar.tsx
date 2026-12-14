@@ -19,6 +19,7 @@ import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { relativeDayLabel } from '@/lib/relative-day';
+import { localDateKey, resolveActivityDate } from '@/lib/calendar-day';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getFsrsEngine } from '@/services/fsrs-factory';
 import { ProgressService } from '@/services/progress-service';
@@ -88,7 +89,7 @@ export default function ReviewCalendarScreen() {
         const map = new Map<string, number>();
         for (const r of records) {
           if (!r.nextReviewAt) continue;
-          const key = new Date(r.nextReviewAt).toDateString();
+          const key = localDateKey(r.nextReviewAt);
           map.set(key, (map.get(key) ?? 0) + 1);
         }
         setDueByDay(map);
@@ -115,7 +116,7 @@ export default function ReviewCalendarScreen() {
   }, [month]);
 
   const today = new Date();
-  const dayKey = (ts: number) => new Date(ts).toDateString();
+  const dayKey = (ts: number) => localDateKey(ts);
 
   const recordsById = useMemo(
     () => new Map(records.map((record) => [record.id, record])),
@@ -130,8 +131,8 @@ export default function ReviewCalendarScreen() {
   const eventsByDay = useMemo(() => {
     const map = new Map<string, DayEvent[]>();
     const loggedRecordIds = new Set<string>();
-    const push = (ts: number, event: DayEvent) => {
-      const key = dayKey(ts);
+    const push = (ts: number, event: DayEvent, savedDate?: string) => {
+      const key = resolveActivityDate(savedDate, ts);
       const list = map.get(key) ?? [];
       list.push(event);
       map.set(key, list);
@@ -139,44 +140,56 @@ export default function ReviewCalendarScreen() {
     for (const log of logs) {
       loggedRecordIds.add(log.memorizationRecordId);
       const record = recordsById.get(log.memorizationRecordId);
-      push(log.answeredAt, {
-        id: `log-${log.id}`,
-        at: log.answeredAt,
-        kind: 'review',
-        recordId: log.memorizationRecordId,
-        reference: record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset'),
-        rating: log.rating,
-      });
+      push(
+        log.answeredAt,
+        {
+          id: `log-${log.id}`,
+          at: log.answeredAt,
+          kind: 'review',
+          recordId: log.memorizationRecordId,
+          reference: record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset'),
+          rating: log.rating,
+        },
+        log.activityDate,
+      );
     }
     for (const record of records) {
       // Compatibilité descendante : un verset déjà révisé avant l'introduction
       // de `review_logs` conserve sa dernière date connue sans inventer les
       // séances précédentes.
       if (record.reviewCount > 0 && record.lastReviewedAt && !loggedRecordIds.has(record.id)) {
-        push(record.lastReviewedAt, {
-          id: `legacy-${record.id}`,
-          at: record.lastReviewedAt,
-          kind: 'legacy-review',
-          recordId: record.id,
-          reference: record.bibleVerseReference,
-          legacyCount: record.reviewCount,
-        });
+        push(
+          record.lastReviewedAt,
+          {
+            id: `legacy-${record.id}`,
+            at: record.lastReviewedAt,
+            kind: 'legacy-review',
+            recordId: record.id,
+            reference: record.bibleVerseReference,
+            legacyCount: record.reviewCount,
+          },
+          record.lastReviewedLocalDate,
+        );
       }
       if (!record.createdAt) continue;
-      push(record.createdAt, {
-        id: `created-${record.id}`,
-        at: record.createdAt,
-        kind: 'created',
-        recordId: record.id,
-        reference: record.bibleVerseReference,
-      });
+      push(
+        record.createdAt,
+        {
+          id: `created-${record.id}`,
+          at: record.createdAt,
+          kind: 'created',
+          recordId: record.id,
+          reference: record.bibleVerseReference,
+        },
+        record.createdLocalDate,
+      );
     }
     for (const list of map.values()) list.sort((a, b) => b.at - a.at);
     return map;
   }, [logs, records, recordsById, t]);
 
   const locale = normalizeLocaleCode(i18n.resolvedLanguage || i18n.language);
-  const selectedEvents = eventsByDay.get(selectedDay.toDateString()) ?? [];
+  const selectedEvents = eventsByDay.get(dayKey(selectedDay.getTime())) ?? [];
   const recentReviews = useMemo(() => {
     const loggedRecordIds = new Set(logs.map((l) => l.memorizationRecordId));
     const legacyFallback: Array<{
@@ -296,19 +309,20 @@ export default function ReviewCalendarScreen() {
       <div className="grid grid-cols-7 gap-1">
         {daysInMonth.map((date, i) => {
           if (!date) return <div key={`empty-${i}`} className="aspect-square" />;
-          const isToday = date.toDateString() === today.toDateString();
-          const due = dueByDay.get(date.toDateString()) ?? 0;
+          const cellKey = dayKey(date.getTime());
+          const isToday = cellKey === dayKey(today.getTime());
+          const due = dueByDay.get(cellKey) ?? 0;
           const created = records.filter(
-            (record) => new Date(record.createdAt).toDateString() === date.toDateString(),
+            (record) => resolveActivityDate(record.createdLocalDate, record.createdAt) === cellKey,
           ).length;
-          const reviewed = (eventsByDay.get(date.toDateString()) ?? []).filter(
+          const reviewed = (eventsByDay.get(cellKey) ?? []).filter(
             (event) => event.kind === 'review' || event.kind === 'legacy-review',
           ).length;
-          const selected = date.toDateString() === selectedDay.toDateString();
+          const selected = cellKey === dayKey(selectedDay.getTime());
           return (
             <button
               type="button"
-              key={date.toDateString()}
+              key={cellKey}
               onClick={() => setSelectedDay(date)}
               aria-pressed={selected}
               aria-label={`${date.toLocaleDateString(locale, { dateStyle: 'full' })} · ${t('reviewCalendar.createdCount', { count: created, defaultValue: '{{count}} ajout(s)' })} · ${t('reviewCalendar.reviewedCount', { count: reviewed, defaultValue: '{{count}} révision(s)' })} · ${t('reviewCalendar.dueCount', { count: due, defaultValue: '{{count}} à réviser' })}`}

@@ -112,6 +112,7 @@ export function useStatsCharts(profileId: string, windowDays = 30): StatsChartDa
                 memorizationRecordId: entry.memorizationRecordId,
                 stabilityBefore: entry.stabilityBefore,
                 answeredAt: entry.answeredAt,
+                activityDate: entry.activityDate,
                 rating: entry.rating,
                 stabilityAfter: entry.stabilityAfter,
               }));

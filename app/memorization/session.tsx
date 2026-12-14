@@ -1,4 +1,5 @@
 import { goBackSafely } from '@/lib/navigation';
+import { localDateKey } from '@/lib/calendar-day';
 /**
  * Memorization Session Screen
  * Drives a MemorizationSessionEngine from URL params with full deterministic
@@ -91,6 +92,7 @@ function areOptionalRecordsEquivalent(
 interface PendingSessionRating {
   rating: Rating;
   answeredAt: number;
+  activityDate: string;
   hasComputed: boolean;
   computedBase: MemorizationRecord | null;
   computedRecord: MemorizationRecord | null;
@@ -413,6 +415,8 @@ export default function MemorizationSession() {
             const persistedWordPerf =
               effectivePrior !== null ? effectivePrior.wordPerformance : computed.wordPerformance;
             const persistedCreatedAt = effectivePrior?.createdAt ?? computed.createdAt;
+            const persistedCreatedLocalDate =
+              effectivePrior?.createdLocalDate ?? computed.createdLocalDate;
 
             await repo.upsert(userId, {
               bookId: computed.bookId,
@@ -427,7 +431,9 @@ export default function MemorizationSession() {
               fsrsState: computed.fsrsState,
               nextReviewAt: computed.nextReviewAt,
               createdAt: persistedCreatedAt,
+              createdLocalDate: persistedCreatedLocalDate,
               lastReviewedAt: computed.lastReviewedAt,
+              lastReviewedLocalDate: state.activityDate,
               reviewCount: computed.reviewCount,
               totalReviewMinutes: persistedMinutes,
               wordPerformance: persistedWordPerf,
@@ -443,6 +449,8 @@ export default function MemorizationSession() {
               id: canonicalId,
               bibleVerseReference: displayRef,
               createdAt: persistedCreatedAt,
+              createdLocalDate: persistedCreatedLocalDate,
+              lastReviewedLocalDate: state.activityDate,
               totalReviewMinutes: persistedMinutes,
               wordPerformance: persistedWordPerf,
               favorite: persistedFavorite,
@@ -461,6 +469,7 @@ export default function MemorizationSession() {
             state.logEntry = {
               memorizationRecordId: canonicalId,
               answeredAt: state.answeredAt,
+              activityDate: state.activityDate,
               rating: fsrsRatingToString(state.rating),
               actualInterval: computed.fsrsState.elapsedDays ?? null,
               predictedInterval: computed.fsrsState.nextInterval ?? 0,
@@ -601,9 +610,11 @@ export default function MemorizationSession() {
   const rateVerse = async (rating: Rating) => {
     let pendingState = pendingRatingRef.current.get(currentIndex);
     if (!pendingState || (!pendingState.recordSaved && pendingState.rating !== rating)) {
+      const answeredAt = Date.now();
       pendingState = {
         rating,
-        answeredAt: Date.now(),
+        answeredAt,
+        activityDate: localDateKey(answeredAt),
         hasComputed: false,
         computedBase: null,
         computedRecord: null,

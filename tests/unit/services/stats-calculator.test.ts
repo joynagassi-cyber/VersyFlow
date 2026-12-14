@@ -6,6 +6,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { StatsCalculator } from '@/services/stats-calculator';
 import type { MemorizationService } from '@/domains/memorization/service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
+import { localDateKey } from '@/lib/calendar-day';
 
 function makeMockMemorizationService(
   overrides: Partial<MemorizationService> = {},
@@ -85,6 +86,32 @@ describe('StatsCalculator', () => {
 
       const trend = await calculator.getWeeklyTrend();
       expect(trend.lastWeek).toBe(1);
+    });
+
+    it('uses a saved creation date after the device timezone changes', async () => {
+      const previousTimezone = process.env.TZ;
+      const createdAt = Date.parse('2024-12-25T08:30:00.000Z');
+      try {
+        process.env.TZ = 'America/Los_Angeles';
+        const createdLocalDate = localDateKey(createdAt);
+        expect(createdLocalDate).toBe('2024-12-25');
+
+        process.env.TZ = 'Pacific/Honolulu';
+        vi.useFakeTimers();
+        vi.setSystemTime(Date.parse('2025-01-01T12:00:00.000Z'));
+        expect(localDateKey(createdAt)).toBe('2024-12-24');
+        vi.spyOn(mockService, 'getAllMemorized').mockResolvedValue([
+          makeRecord({ createdAt, createdLocalDate }),
+        ]);
+
+        const trend = await calculator.getWeeklyTrend();
+        expect(trend.thisWeek).toBe(1);
+        expect(trend.lastWeek).toBe(0);
+      } finally {
+        vi.useRealTimers();
+        if (previousTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = previousTimezone;
+      }
     });
 
     it('calculates positive changePercentage', async () => {

@@ -62,6 +62,7 @@ import {
   getMemorizationRepository,
   getReviewLogRepository,
 } from '@/infrastructure/repository/mode-repositories';
+import { localDateKey, resolveActivityDate } from '@/lib/calendar-day';
 
 const MS_PER_DAY = 86_400_000;
 const MAX_APPLIED_ATTEMPTS_PER_RECORD = 64;
@@ -613,7 +614,9 @@ export class LocalMemorizationService extends MemorizationService {
       fsrsState: record.fsrsState,
       nextReviewAt: record.nextReviewAt,
       createdAt: record.createdAt,
+      createdLocalDate: record.createdLocalDate,
       lastReviewedAt: record.lastReviewedAt,
+      lastReviewedLocalDate: record.lastReviewedLocalDate,
       reviewCount: record.reviewCount,
       totalReviewMinutes: record.totalReviewMinutes,
       wordPerformance: record.wordPerformance,
@@ -667,6 +670,7 @@ export class LocalMemorizationService extends MemorizationService {
     await this.reviewLogWriter(userId, {
       ...logEntry,
       memorizationRecordId: canonicalRecordId,
+      activityDate: resolveActivityDate(logEntry.activityDate, logEntry.answeredAt),
     });
   }
 
@@ -859,6 +863,10 @@ export class LocalMemorizationService extends MemorizationService {
           if (!areOptionalRecordsEquivalent(existing, origin.priorSnapshot)) {
             recomputedFromLive = true;
             const effectiveAnsweredAt = Math.max(origin.answeredAt, existing?.lastReviewedAt ?? 0);
+            const activityDate = resolveActivityDate(
+              origin.attemptRecord?.logEntry.activityDate,
+              origin.answeredAt,
+            );
             const priorState: FsrsState = existing
               ? existing.fsrsState
               : await this.localFsrsEngine.newState(0, effectiveAnsweredAt);
@@ -914,7 +922,11 @@ export class LocalMemorizationService extends MemorizationService {
               tags: nextTags,
               fragileWordsAck: existing ? existing.fragileWordsAck : record.fragileWordsAck,
               createdAt: nextCreatedAt,
+              createdLocalDate: existing
+                ? (existing.createdLocalDate ?? record.createdLocalDate)
+                : (record.createdLocalDate ?? activityDate),
               lastReviewedAt: effectiveAnsweredAt,
+              lastReviewedLocalDate: activityDate,
               nextReviewAt,
               reviewCount: (existing?.reviewCount ?? 0) + 1,
               totalReviewMinutes: nextMinutes,
@@ -1157,10 +1169,12 @@ export class LocalMemorizationService extends MemorizationService {
           : lockedRecord.wordPerformance;
       const snapshots = (wordPerformance ?? mergedWordPerf ?? []).map(toWordPerformanceSnapshot);
 
+      const activityDate = localDateKey(nowMs);
       const logEntry: ReviewLogWriteEntry = {
         ...(trimmedAttemptId ? { id: trimmedAttemptId } : {}),
         memorizationRecordId: persistedId,
         answeredAt: nowMs,
+        activityDate,
         rating: fsrsRatingToString(rating),
         actualInterval: computedActualInterval,
         predictedInterval: computedPredictedInterval,
@@ -1213,6 +1227,7 @@ export class LocalMemorizationService extends MemorizationService {
         fsrsState: nextFsrsState,
         nextReviewAt: newNextReviewAt,
         lastReviewedAt: nowMs,
+        lastReviewedLocalDate: activityDate,
         reviewCount: (lockedRecord.reviewCount || 0) + 1,
         status: deriveNextStatus(lockedRecord.status, rating, nextFsrsState),
         wordPerformance: mergedWordPerf,
@@ -1402,11 +1417,13 @@ export class LocalMemorizationService extends MemorizationService {
       };
       const nextStatus = deriveNextStatus(existing?.status, params.rating, nextState);
       const targetRecordId = existing?.id ?? canonicalId;
+      const activityDate = localDateKey(nowMs);
 
       const logEntry: ReviewLogWriteEntry = {
         ...(trimmedAttemptId ? { id: trimmedAttemptId } : {}),
         memorizationRecordId: targetRecordId,
         answeredAt: nowMs,
+        activityDate,
         rating: fsrsRatingToString(params.rating),
         actualInterval,
         predictedInterval: reconciled.scheduledDays,
@@ -1468,7 +1485,9 @@ export class LocalMemorizationService extends MemorizationService {
         tags: existing?.tags ?? [],
         fragileWordsAck: existing?.fragileWordsAck ? [...existing.fragileWordsAck] : undefined,
         createdAt: existing?.createdAt ?? nowMs,
+        createdLocalDate: existing ? existing.createdLocalDate : activityDate,
         lastReviewedAt: nowMs,
+        lastReviewedLocalDate: activityDate,
         nextReviewAt: dueMs,
         reviewCount: (existing?.reviewCount ?? 0) + 1,
         totalReviewMinutes: Number(((existing?.totalReviewMinutes ?? 0) + addedMinutes).toFixed(2)),

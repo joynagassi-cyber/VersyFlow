@@ -18,6 +18,7 @@ const TOP_FLIP_THRESHOLD_PX = 48;
 const VIEWPORT_PADDING_PX = 12;
 const ANCHOR_GAP_PX = 8;
 const DEFAULT_HOVER_DELAY_MS = 220;
+const HIDE_HOVER_DELAY_MS = 250;
 
 export interface TooltipProps {
   /** Texte de l'infobulle. Si vide, le rendu reste inerte. */
@@ -80,6 +81,14 @@ export function Tooltip({
   const hide = useCallback(() => {
     clearHoverTimer();
     setCoords(null);
+  }, [clearHoverTimer]);
+
+  const scheduleHide = useCallback(() => {
+    clearHoverTimer();
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      setCoords(null);
+    }, HIDE_HOVER_DELAY_MS);
   }, [clearHoverTimer]);
 
   const measureAndShow = useCallback(
@@ -167,7 +176,15 @@ export function Tooltip({
       (childProps.onPointerLeave as (e: ReactPointerEvent<HTMLElement>) => void)(event);
     }
     pointerDownRef.current = false;
-    hide();
+    scheduleHide();
+  };
+
+  const handleTooltipPointerEnter = () => {
+    clearHoverTimer();
+  };
+
+  const handleTooltipPointerLeave = () => {
+    scheduleHide();
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
@@ -226,6 +243,8 @@ export function Tooltip({
             data-placement={coords.placement}
             data-reduced-motion={reducedMotion ? 'true' : undefined}
             className={cn('vf-tooltip', className)}
+            onPointerEnter={handleTooltipPointerEnter}
+            onPointerLeave={handleTooltipPointerLeave}
             style={{
               left: `${coords.x}px`,
               top: `${coords.y}px`,
