@@ -6,12 +6,12 @@ bureau. Il met à jour les limites notées après la livraison de la PR #41.
 
 ## 1. Sections de la page
 
-| Section | Contenu | Ancre |
-| --- | --- | --- |
-| **Mes highlights** | Versets surlignés en citations | `#highlights-heading` |
-| **Mes tags sémantiques** | Concepts personnels et leurs références | `#tags-heading` |
-| **Collections** | Collections locales et nombre de versets | `#collections-heading` |
-| **Mes activités** | Statistiques et historique des révisions | `#activities-heading` |
+| Section                  | Contenu                                  | Ancre                  |
+| ------------------------ | ---------------------------------------- | ---------------------- |
+| **Mes highlights**       | Versets surlignés en citations           | `#highlights-heading`  |
+| **Mes tags sémantiques** | Concepts personnels et leurs références  | `#tags-heading`        |
+| **Collections**          | Collections locales et nombre de versets | `#collections-heading` |
+| **Mes activités**        | Statistiques et historique des révisions | `#activities-heading`  |
 
 L’état de la démo (`DemoModePanel`) reste en bas : il informe, il ne pilote
 rien. Une section peut être vide ou illisible sans faire disparaître les autres.
@@ -96,16 +96,16 @@ La règle de `tests/design/activity-highlights-and-icons.test.ts` reste en place
 dans les lignes d’un même écran, deux destinations ne partagent pas d’icône, et
 les rôles communs gardent le même signe d’un écran à l’autre.
 
-| Destination | Icône | Où |
-| --- | --- | --- |
-| Réglages (`/tabs/settings`) | `Settings01` | rail, menu, onglet mobile, hub |
-| Langue de l’interface | `Languages` | onglet + hub |
-| Pages visibles & menu | `LayoutGrid` | onglet + hub |
-| Session de mémorisation | `Timer01` | onglet + hub |
-| Rappels | `Notification01` | onglet + hub |
-| Thèmes d’image | `Image01` | hub |
-| Collections | `Layers01` | hub + section Activités & Données |
-| Activités, tags & highlights | `ListChecks` | hub |
+| Destination                  | Icône            | Où                                |
+| ---------------------------- | ---------------- | --------------------------------- |
+| Réglages (`/tabs/settings`)  | `Settings01`     | rail, menu, onglet mobile, hub    |
+| Langue de l’interface        | `Languages`      | onglet + hub                      |
+| Pages visibles & menu        | `LayoutGrid`     | onglet + hub                      |
+| Session de mémorisation      | `Timer01`        | onglet + hub                      |
+| Rappels                      | `Notification01` | onglet + hub                      |
+| Thèmes d’image               | `Image01`        | hub                               |
+| Collections                  | `Layers01`       | hub + section Activités & Données |
+| Activités, tags & highlights | `ListChecks`     | hub                               |
 
 ## 6. En-tête de bureau des réglages
 

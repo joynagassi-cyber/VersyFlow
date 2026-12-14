@@ -85,7 +85,11 @@ function newestFirst(
   details: Record<string, HighlightDetails>,
 ): string[] {
   return Object.keys(marks)
-    .map((key, index) => ({ key, index, createdAt: hasTimestamp(details[key]) ? details[key].createdAt : null }))
+    .map((key, index) => ({
+      key,
+      index,
+      createdAt: hasTimestamp(details[key]) ? details[key].createdAt : null,
+    }))
     .sort((a, b) => {
       if (a.createdAt !== null && b.createdAt !== null) {
         return b.createdAt - a.createdAt || b.index - a.index;
@@ -112,7 +116,9 @@ export function useHighlightedVerses(): {
   const details = useHighlightStore((s) => s.details);
   const activeTranslationId = useSettingsStore((s) => s.bibleTranslation);
   const [visibleCount, setVisibleCount] = useState(HIGHLIGHT_PAGE_SIZE);
-  const [chapterTexts, setChapterTexts] = useState<Record<string, Record<number, string> | null>>({});
+  const [chapterTexts, setChapterTexts] = useState<Record<string, Record<number, string> | null>>(
+    {},
+  );
   const [loading, setLoading] = useState(false);
 
   const total = Object.keys(marks).length;

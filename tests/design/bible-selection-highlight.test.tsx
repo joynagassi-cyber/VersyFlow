@@ -83,9 +83,7 @@ describe('magasin de surlignage', () => {
   });
 
   it('lit les métadonnées v3 et ne fabrique rien pour les formats antérieurs', () => {
-    expect(parseStoredHighlightData('{"v":2,"marks":{"gen:1:1":"gold"}}').details).toEqual(
-      {},
-    );
+    expect(parseStoredHighlightData('{"v":2,"marks":{"gen:1:1":"gold"}}').details).toEqual({});
     expect(
       parseStoredHighlightData(
         '{"v":3,"marks":{"gen:1:1":"gold"},"details":{"gen:1:1":{"createdAt":1700000000000,"translationId":"lsg"},"gen:1:2":{"createdAt":"yesterday","translationId":"bad id"}},"preferredColor":"blue"}',

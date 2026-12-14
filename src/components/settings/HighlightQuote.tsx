@@ -30,7 +30,10 @@ export function highlightColorLabel(
   return key ? translate(key) : color;
 }
 
-function formattedTimestamp(timestamp: number, language: string): { iso: string; label: string } | null {
+function formattedTimestamp(
+  timestamp: number,
+  language: string,
+): { iso: string; label: string } | null {
   const date = new Date(timestamp);
   if (!Number.isFinite(date.getTime())) return null;
   try {
@@ -44,7 +47,9 @@ function formattedTimestamp(timestamp: number, language: string): { iso: string;
   } catch {
     return {
       iso: date.toISOString(),
-      label: new Intl.DateTimeFormat('fr', { dateStyle: 'medium', timeStyle: 'short' }).format(date),
+      label: new Intl.DateTimeFormat('fr', { dateStyle: 'medium', timeStyle: 'short' }).format(
+        date,
+      ),
     };
   }
 }

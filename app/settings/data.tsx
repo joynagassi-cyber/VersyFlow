@@ -155,10 +155,7 @@ function CollectionsSection() {
   return (
     <section aria-labelledby="collections-heading">
       <header className="px-1">
-        <h2
-          id="collections-heading"
-          className={`${SECTION_TITLE} inline-flex items-center gap-2`}
-        >
+        <h2 id="collections-heading" className={`${SECTION_TITLE} inline-flex items-center gap-2`}>
           <DuoIcon icon={Layers} size={20} className="text-primary" />
           {t('nav.collections', 'Collections')}
         </h2>
