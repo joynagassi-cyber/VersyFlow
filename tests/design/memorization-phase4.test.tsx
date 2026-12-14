@@ -47,9 +47,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
 
   it('§4.1 ModeSwitcher affiche 5 onglets égaux, raccourcis 1–5 et indicateur glissant unique', () => {
     const onChange = vi.fn();
-    const { container } = render(
-      <ModeSwitcher active="cards" onChange={onChange} />,
-    );
+    const { container } = render(<ModeSwitcher active="cards" onChange={onChange} />);
     const tabs = container.querySelector('.mem4-tabs') as HTMLElement;
     expect(tabs.style.getPropertyValue('--m')).toBe('2');
     expect(container.querySelectorAll('.mem4-tab-bar')).toHaveLength(1);
@@ -76,9 +74,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
     );
     expect(visibleTopChildren).toHaveLength(3);
     expect(visibleTopChildren[0].getAttribute('role')).toBe('radiogroup');
-    expect(visibleTopChildren[0].getAttribute('aria-description')).toContain(
-      'recommence',
-    );
+    expect(visibleTopChildren[0].getAttribute('aria-description')).toContain('recommence');
     expect(visibleTopChildren[1].classList.contains('mem4-card')).toBe(true);
     expect(visibleTopChildren[2].classList.contains('mem4-dk')).toBe(true);
 
@@ -174,9 +170,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
     fireEvent.click(screen.getByRole('button', { name: 's’élève' }));
     fireEvent.click(screen.getByRole('button', { name: 'Dieu,' }));
 
-    const inputs = container.querySelectorAll<HTMLInputElement>(
-      'input.mem-mask-input',
-    );
+    const inputs = container.querySelectorAll<HTMLInputElement>('input.mem-mask-input');
     expect(inputs).toHaveLength(2);
 
     // Sans accents et en majuscules : doit être accepté !
@@ -195,16 +189,19 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
 
     // Réessayer puis réussir 2/2 -> Passer aux Cartes + FSRS
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
-    const retryInputs = container.querySelectorAll<HTMLInputElement>(
-      'input.mem-mask-input',
-    );
+    const retryInputs = container.querySelectorAll<HTMLInputElement>('input.mem-mask-input');
     fireEvent.change(retryInputs[0], { target: { value: 'seleve' } });
     fireEvent.change(retryInputs[1], { target: { value: 'dieu' } });
     fireEvent.keyDown(retryInputs[1], { key: 'Enter' });
 
     expect(screen.getByText('2 / 2 mots retrouvés')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Bon' }));
-    await waitFor(() => expect(onRate).toHaveBeenCalledWith(Rating.GOOD, expect.objectContaining({ modality: 'cloze' })));
+    await waitFor(() =>
+      expect(onRate).toHaveBeenCalledWith(
+        Rating.GOOD,
+        expect.objectContaining({ modality: 'cloze' }),
+      ),
+    );
 
     fireEvent.click(screen.getByRole('button', { name: /Passer aux Cartes/ }));
     expect(onNextMode).toHaveBeenCalledTimes(1);
@@ -240,9 +237,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
     fireEvent.keyDown(window, { key: ' ' });
     expect(goodBtn).not.toBeDisabled();
     expect(
-      screen.getByText(
-        'Appréciez votre rappel pour planifier la prochaine révision.',
-      ),
+      screen.getByText('Appréciez votre rappel pour planifier la prochaine révision.'),
     ).toBeTruthy();
 
     // Les touches 1 à 4 ne notent JAMAIS la carte (réservées au changement de mode)
@@ -258,9 +253,9 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
         Rating.GOOD,
         expect.objectContaining({ modality: 'flashcard' }),
       );
-      expect(
-        container.querySelector('.mem4-toast')?.textContent,
-      ).toContain('Prochaine révision dans');
+      expect(container.querySelector('.mem4-toast')?.textContent).toContain(
+        'Prochaine révision dans',
+      );
     });
     unmount();
 
@@ -286,11 +281,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
   it('§4.5 ModeWrite : compteur de mots saisis sans indice, vérification texte + référence et alimentation FSRS', async () => {
     const onRate = vi.fn().mockResolvedValue(undefined);
     const { container } = render(
-      <ModeWrite
-        text="Jésus pleura."
-        referenceLabel="Jean 11:35"
-        onRate={onRate}
-      />,
+      <ModeWrite text="Jésus pleura." referenceLabel="Jean 11:35" onRate={onRate} />,
     );
 
     const verifyBtn = screen.getByRole('button', { name: 'Vérifier' });
@@ -309,9 +300,7 @@ describe('Phase 4 — Modes de mémorisation (§4.1–§4.6)', () => {
 
     // Score 100 %, référence exacte, pilule de référence masquée
     expect(container.querySelector('.mem4-score')?.textContent).toContain('100 %');
-    expect(container.querySelector('.mem4-meta')?.textContent).toContain(
-      'Référence exacte',
-    );
+    expect(container.querySelector('.mem4-meta')?.textContent).toContain('Référence exacte');
     expect(container.querySelector('input#mem-write-reference')).toBeNull();
     expect(container.querySelectorAll('.mem4-ok')).toHaveLength(2);
 

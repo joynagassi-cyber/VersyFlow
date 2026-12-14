@@ -38,7 +38,13 @@ export function toRgbTriplet(value: string | null | undefined): string | null {
   const hex = input.match(HEX);
   if (hex) {
     const body = hex[1];
-    const full = body.length === 3 ? body.split('').map((c) => c + c).join('') : body;
+    const full =
+      body.length === 3
+        ? body
+            .split('')
+            .map((c) => c + c)
+            .join('')
+        : body;
     const n = parseInt(full, 16);
     return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
   }

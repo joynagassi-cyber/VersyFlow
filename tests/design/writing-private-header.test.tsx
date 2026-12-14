@@ -10,9 +10,7 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 vi.mock('@/components/layout/FullScreenPage', () => ({
-  FullScreenPage: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
+  FullScreenPage: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 vi.mock('@/components/memorization/TranslationMenu', () => ({
   TranslationMenu: () => <span>LSG</span>,
@@ -41,23 +39,13 @@ afterEach(cleanup);
 describe('écriture de mémoire sans réponse offerte dans l’interface', () => {
   it('cache la référence, le vrai numéro et la comparaison, y compris sur une sélection multiple', () => {
     render(<Workspace />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Genèse 3:15.17',
-    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Genèse 3:15.17');
     fireEvent.click(screen.getByRole('button', { name: 'journey.mode_write' }));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'workspace.writingRecall',
-    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('workspace.writingRecall');
     expect(screen.queryByText(/Genèse/)).toBeNull();
-    expect(
-      screen.queryByRole('button', { name: 'workspace.compare' }),
-    ).toBeNull();
+    expect(screen.queryByRole('button', { name: 'workspace.compare' })).toBeNull();
     expect(screen.queryByText('Texte exact')).toBeNull();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'journey.mode_reveal' }),
-    );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Genèse 3:15.17',
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'journey.mode_reveal' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Genèse 3:15.17');
   });
 });

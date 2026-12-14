@@ -45,8 +45,7 @@ export function ProfileAvatar({ photo, name, size = 64, className }: ProfileAvat
   return (
     <div
       className={
-        'relative shrink-0 overflow-hidden rounded-full ring-2 ring-white/25 ' +
-        (className ?? '')
+        'relative shrink-0 overflow-hidden rounded-full ring-2 ring-white/25 ' + (className ?? '')
       }
       style={{ width: size, height: size }}
       aria-label={name ? `Avatar de ${name}` : 'Avatar'}
@@ -58,7 +57,12 @@ export function ProfileAvatar({ photo, name, size = 64, className }: ProfileAvat
         <>
           {/* L'initiale sert de repli sous l'illustration. */}
           <div className="bg-primary absolute inset-0 flex items-center justify-center">
-            <span className="font-extrabold text-on-status" style={{ fontSize: Math.round(size * 0.4) }}>{initial}</span>
+            <span
+              className="font-extrabold text-on-status"
+              style={{ fontSize: Math.round(size * 0.4) }}
+            >
+              {initial}
+            </span>
           </div>
           {fallback && (
             <img
@@ -66,10 +70,11 @@ export function ProfileAvatar({ photo, name, size = 64, className }: ProfileAvat
               alt={fallback.label}
               title={fallback.label}
               className="absolute inset-0 h-full w-full object-cover"
-              onError={(event) => { event.currentTarget.style.display = 'none'; }}
+              onError={(event) => {
+                event.currentTarget.style.display = 'none';
+              }}
             />
           )}
-
         </>
       )}
     </div>

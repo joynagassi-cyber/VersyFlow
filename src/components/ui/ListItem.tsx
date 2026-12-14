@@ -1,8 +1,6 @@
 import * as React from 'react';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  ChevronRightIcon as ChevronRight,
-} from '@/components/ui/solar-icons';
+import { ChevronRightIcon as ChevronRight } from '@/components/ui/solar-icons';
 import type { Icon as IconSvgElement } from '@solar-icons/react/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -18,10 +16,7 @@ interface ListItemProps {
 }
 
 const baseClasses = (className?: string) =>
-  cn(
-    'flex w-full items-center gap-3 px-4 py-3 text-start',
-    className,
-  );
+  cn('flex w-full items-center gap-3 px-4 py-3 text-start', className);
 
 /** A grouped settings/list row: tinted icon + label + optional value/chevron. */
 export const ListItem = React.memo(function ListItem({
@@ -50,7 +45,11 @@ export const ListItem = React.memo(function ListItem({
       {value && <span className="text-sm text-text-muted">{value}</span>}
       {trailing}
       {showChevron && (
-        <DuoIcon icon={ChevronRight} size={20} className="directional shrink-0 text-text-muted rtl:rotate-180" />
+        <DuoIcon
+          icon={ChevronRight}
+          size={20}
+          className="directional shrink-0 text-text-muted rtl:rotate-180"
+        />
       )}
     </>
   );

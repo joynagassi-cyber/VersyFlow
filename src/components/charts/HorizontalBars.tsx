@@ -20,7 +20,9 @@ export function HorizontalBars({ data, color = 'var(--acc)', suffix }: Horizonta
     <ul className="flex flex-col gap-2">
       {data.map((point) => (
         <li key={point.label} className="flex items-center gap-2">
-          <span className="w-[84px] shrink-0 truncate text-xs font-medium text-text-secondary">{point.label}</span>
+          <span className="w-[84px] shrink-0 truncate text-xs font-medium text-text-secondary">
+            {point.label}
+          </span>
           <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-tint">
             <span
               className="block h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none"

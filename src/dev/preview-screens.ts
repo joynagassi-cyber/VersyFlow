@@ -15,7 +15,14 @@ export interface PreviewScreen {
   /** Route réelle de `src/main.tsx`. */
   path: string;
   label: string;
-  group: 'Parcours principal' | 'Bible' | 'Mémorisation' | 'Progrès' | 'Famille' | 'Sémantique' | 'Réglages';
+  group:
+    | 'Parcours principal'
+    | 'Bible'
+    | 'Mémorisation'
+    | 'Progrès'
+    | 'Famille'
+    | 'Sémantique'
+    | 'Réglages';
   state: PreviewScreenState;
   /** Ce qu'il faut savoir avant de lire le rendu. */
   note?: string;

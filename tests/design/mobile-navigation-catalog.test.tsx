@@ -14,10 +14,7 @@ import { NavigationEditor } from '@/components/navigation/NavigationEditor';
 import { BottomTabs } from '@/components/navigation/BottomTabs';
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (
-      key: string,
-      fallback?: string | { defaultValue: string; page?: string },
-    ) =>
+    t: (key: string, fallback?: string | { defaultValue: string; page?: string }) =>
       typeof fallback === 'string'
         ? fallback
         : typeof fallback === 'object'
@@ -33,9 +30,7 @@ afterEach(() => {
 describe('mobile navigation catalogue', () => {
   it('covers standalone routes and indexes contextual screens without broken links', () => {
     const source = readFileSync('src/main.tsx', 'utf8');
-    const routePaths = [
-      ...source.matchAll(/<Route path="([^"]+)" element=\{<(\w+)/g),
-    ]
+    const routePaths = [...source.matchAll(/<Route path="([^"]+)" element=\{<(\w+)/g)]
       .filter(
         ([, path, component]) =>
           path.startsWith('/') &&
@@ -47,31 +42,20 @@ describe('mobile navigation catalogue', () => {
           !['Navigate', 'BibleLegacyRedirect'].includes(component),
       )
       .map(([, path]) => path);
-    const all = [
-      ...NAVIGATION_PAGES.map((p) => p.path),
-      ...CONTEXTUAL_PAGES.map((p) => p.path),
-    ];
+    const all = [...NAVIGATION_PAGES.map((p) => p.path), ...CONTEXTUAL_PAGES.map((p) => p.path)];
     expect(routePaths.filter((path) => !all.includes(path))).toEqual([]);
-    expect(new Set(NAVIGATION_PAGES.map((p) => p.path)).size).toBe(
-      NAVIGATION_PAGES.length,
-    );
+    expect(new Set(NAVIGATION_PAGES.map((p) => p.path)).size).toBe(NAVIGATION_PAGES.length);
   });
   it('fixes Home/Bible, deduplicates and rejects unknown routes', () => {
     expect(
-      normalizeMobilePaths([
-        '/search',
-        '/tabs/explore',
-        '/tabs/home',
-        '/search',
-        '/bad',
-      ]),
+      normalizeMobilePaths(['/search', '/tabs/explore', '/tabs/home', '/search', '/bad']),
     ).toEqual(['/tabs/home', '/tabs/explore', '/search']);
-    expect(
-      moveMobilePath(DEFAULT_MOBILE_PATHS, '/tabs/home', '/tabs/progress'),
-    ).toEqual(DEFAULT_MOBILE_PATHS);
-    expect(
-      moveMobilePath(DEFAULT_MOBILE_PATHS, '/review/queue', '/tabs/explore'),
-    ).toEqual(DEFAULT_MOBILE_PATHS);
+    expect(moveMobilePath(DEFAULT_MOBILE_PATHS, '/tabs/home', '/tabs/progress')).toEqual(
+      DEFAULT_MOBILE_PATHS,
+    );
+    expect(moveMobilePath(DEFAULT_MOBILE_PATHS, '/review/queue', '/tabs/explore')).toEqual(
+      DEFAULT_MOBILE_PATHS,
+    );
   });
   it('persists order and optional pages', async () => {
     useUiStore.setState({ mobilePaths: DEFAULT_MOBILE_PATHS });
@@ -94,10 +78,9 @@ describe('mobile navigation catalogue', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Déplacer Révisions' }));
     fireEvent.click(screen.getByRole('button', { name: /^Mémoire/ }));
     expect(useUiStore.getState().mobilePaths[2]).toBe('/review/queue');
-    fireEvent.keyDown(
-      screen.getByRole('button', { name: 'Déplacer Révisions' }),
-      { key: 'ArrowDown' },
-    );
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Déplacer Révisions' }), {
+      key: 'ArrowDown',
+    });
     expect(useUiStore.getState().mobilePaths[3]).toBe('/review/queue');
     expect(screen.queryByRole('button', { name: 'Déplacer Bible' })).toBeNull();
   });

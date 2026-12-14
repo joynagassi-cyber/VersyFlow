@@ -42,7 +42,9 @@ describe('E01 — un écran de données montre son chargement, son échec, son v
       it('dit l’échec au lieu de l’avaler', () => {
         // Un `catch` qui ne fait que journaliser laisse l'écran afficher son
         // état par défaut. Il doit poser un état visible.
-        expect(text, 'l’échec pose un état').toMatch(/setFailed|setError|setLoadError|setStatsFailed/);
+        expect(text, 'l’échec pose un état').toMatch(
+          /setFailed|setError|setLoadError|setStatsFailed/,
+        );
         expect(text, 'l’échec est annoncé').toMatch(/role="alert"|role="status"/);
         expect(text, 'l’échec propose une reprise').toMatch(/retry|Reessayer|Réessayer|setAttempt/);
       });

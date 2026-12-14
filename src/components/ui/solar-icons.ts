@@ -104,6 +104,7 @@ export { PaletteIcon as PaletteIcon } from '@solar-icons/react/linear/palette';
 export { ConfettiIcon as PartyPopperIcon } from '@solar-icons/react/linear/confetti';
 export { PenIcon as PenLineIcon } from '@solar-icons/react/linear/pen';
 export { PenIcon as PencilIcon } from '@solar-icons/react/linear/pen';
+export { PauseIcon as PauseIcon } from '@solar-icons/react/linear/pause';
 export { PlayIcon as PlayIcon } from '@solar-icons/react/linear/play';
 export { AddIcon as PlusSignIcon } from '@solar-icons/react/linear/add';
 export { RankingIcon as RankingIcon } from '@solar-icons/react/linear/ranking';

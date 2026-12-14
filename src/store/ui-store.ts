@@ -19,8 +19,7 @@ import {
 import { create } from 'zustand';
 import { MmkvStorage } from '@/infrastructure/storage';
 
-export type TabId =
-  'home' | 'memorization' | 'explore' | 'progress' | 'settings';
+export type TabId = 'home' | 'memorization' | 'explore' | 'progress' | 'settings';
 
 /** État du rail de bureau : replié (icônes seules) ou déployé (264 px). */
 export type RailMode = 'expanded' | 'collapsed';
@@ -115,13 +114,7 @@ export const ALL_TABS: TabDef[] = [
   },
 ];
 
-const DEFAULT_TABS: TabId[] = [
-  'home',
-  'memorization',
-  'explore',
-  'progress',
-  'settings',
-];
+const DEFAULT_TABS: TabId[] = ['home', 'memorization', 'explore', 'progress', 'settings'];
 
 interface UiState {
   mobilePaths: string[];
@@ -173,11 +166,7 @@ export const useUiStore = create<UiState>(() => ({
   },
   moveMobilePath(path, before) {
     useUiStore.setState({
-      mobilePaths: moveMobilePath(
-        useUiStore.getState().mobilePaths,
-        path,
-        before,
-      ),
+      mobilePaths: moveMobilePath(useUiStore.getState().mobilePaths, path, before),
     });
     void uiStorePersist.save();
   },
@@ -192,8 +181,7 @@ export const useUiStore = create<UiState>(() => ({
   },
 
   toggleRail() {
-    const next: RailMode =
-      useUiStore.getState().railMode === 'expanded' ? 'collapsed' : 'expanded';
+    const next: RailMode = useUiStore.getState().railMode === 'expanded' ? 'collapsed' : 'expanded';
     useUiStore.getState().setRailMode(next);
   },
 
@@ -206,11 +194,7 @@ export const useUiStore = create<UiState>(() => ({
 
   setVisibleTab(id, visible) {
     const cur = useUiStore.getState().visibleTabs;
-    const next = visible
-      ? cur.includes(id)
-        ? cur
-        : [...cur, id]
-      : cur.filter((t) => t !== id);
+    const next = visible ? (cur.includes(id) ? cur : [...cur, id]) : cur.filter((t) => t !== id);
     useUiStore.setState({ visibleTabs: normalize(next) });
     void uiStorePersist.save();
   },
@@ -263,9 +247,7 @@ export const uiStorePersist = {
       if (Array.isArray(parsed.mobilePaths)) {
         useUiStore.setState({
           mobilePaths: normalizeMobilePaths(
-            parsed.mobilePaths.filter(
-              (path): path is string => typeof path === 'string',
-            ),
+            parsed.mobilePaths.filter((path): path is string => typeof path === 'string'),
           ),
         });
       }
@@ -291,8 +273,7 @@ export const uiStorePersist = {
     }
   },
   save: async () => {
-    const { mobilePaths, visibleTabs, visibleMenuPaths, railMode } =
-      useUiStore.getState();
+    const { mobilePaths, visibleTabs, visibleMenuPaths, railMode } = useUiStore.getState();
     await storage.set(
       KEY,
       JSON.stringify({

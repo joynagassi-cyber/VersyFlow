@@ -36,7 +36,9 @@ export function DotMatrix({ values, columns = 7, color = 'var(--acc)', describe 
                 className="h-2.5 w-2.5 rounded-full"
                 style={{
                   backgroundColor:
-                    value > 0 ? `color-mix(in srgb, ${color} ${Math.round(intensity * 100)}%, var(--gc))` : 'var(--bd)',
+                    value > 0
+                      ? `color-mix(in srgb, ${color} ${Math.round(intensity * 100)}%, var(--gc))`
+                      : 'var(--bd)',
                 }}
                 title={describe ? describe(value, globalIndex) : `${value}`}
               />

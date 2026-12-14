@@ -1,6 +1,7 @@
 # Progression : vues ciblées et courbe FSRS
 
 ## Livré
+
 - Quatre indicateurs essentiels et synthèse hebdomadaire conservés. Pas de deuxième rangée de six indicateurs redondants dans cet écran.
 - Sélecteur horizontal Mémoire / Activité / Répertoire, boutons natifs avec état aria-pressed et focus visible.
 - Mémoire par défaut : courbe, puis statut et facilité côte à côte au bureau ; empilés au téléphone.
@@ -13,6 +14,7 @@
 - Le bouton de simulation n’affiche plus simultanément des statistiques fictives et une courbe réelle : les analyses sont masquées en simulation. Aucune écriture de données de démonstration.
 
 ## Vérifications exécutées
+
 - Suite design : 105 fichiers, 742 tests réussis avant ajout du dernier cas de corruption/échec.
 - Dernière passe ciblée : 5 fichiers, 55 tests réussis (courbe, tableau monté, noms bibliques et parité/API FSRS).
 - TypeScript, build mock et git diff --check réussis. ESLint ciblé sans erreur (avertissements async sans await du contrat moteur).
@@ -20,4 +22,5 @@
 - Captures : validation/progression-memoire-bureau.png et progression-memoire-mobile.png. Le compte mock utilise les données de démonstration du dépôt, non des observations d’un utilisateur réel.
 
 ## Limites
+
 La probabilité reste une estimation FSRS, pas une mesure cognitive. La référence sans révision est un scénario contrefactuel explicité. Pas de certification globale des dépôts multi-profils, de synchronisation distante ou de déploiement distant. La correction de l’horodatage interne de planification du moteur n’est pas incluse dans ce lot. Le chantier distinct du surlignage et de la barre d’actions du lecteur reste hors périmètre.

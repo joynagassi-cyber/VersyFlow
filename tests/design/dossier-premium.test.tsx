@@ -11,10 +11,7 @@ import {
   resolveVerseLayout,
 } from '@/theme/theme-fonts';
 import { PAGE_MOTION, PREMIUM_SPRINGS } from '@/design/motion-tokens';
-import {
-  formatFrenchTypography,
-  formatScriptureReference,
-} from '@/lib/french-typography';
+import { formatFrenchTypography, formatScriptureReference } from '@/lib/french-typography';
 import { runViewTransition } from '@/lib/view-transition';
 import { triggerHaptic } from '@/lib/haptics';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/Sheet';
@@ -40,9 +37,7 @@ describe('Dossier « Premium » v0.8 — Contrats D1 à D15', () => {
       expect(font.family).toContain('Noto Serif');
       expect(font.subtitle?.length).toBeGreaterThan(10);
     }
-    expect(
-      APPEARANCE_READING_FONTS.some((f) => f.id === 'playfair-display'),
-    ).toBe(false);
+    expect(APPEARANCE_READING_FONTS.some((f) => f.id === 'playfair-display')).toBe(false);
   });
 
   it('D2 & D5 : unifie --font-serif sur la voix de lecture, exprime la taille en rem, la largeur en ch, et plafonne opsz en très grand corps', () => {
@@ -90,10 +85,7 @@ describe('Dossier « Premium » v0.8 — Contrats D1 à D15', () => {
     expect(PREMIUM_SPRINGS.panel.durationMs).toBe(346);
     expect(PREMIUM_SPRINGS.exitFactor).toBe(0.65);
 
-    const css = readFileSync(
-      resolve(process.cwd(), 'src/styles/globals.css'),
-      'utf8',
-    );
+    const css = readFileSync(resolve(process.cwd(), 'src/styles/globals.css'), 'utf8');
     expect(css).toContain('--dur-tap: 221ms;');
     expect(css).toContain('--dur-standard: 331ms;');
     expect(css).toContain('--dur-panel: 346ms;');
@@ -126,17 +118,19 @@ describe('Dossier « Premium » v0.8 — Contrats D1 à D15', () => {
     );
     const buttons = container.querySelectorAll('button[aria-keyshortcuts]');
     expect(buttons).toHaveLength(5);
-    expect(
-      Array.from(buttons).map((b) => b.getAttribute('aria-keyshortcuts')),
-    ).toEqual(['1', '2', '3', '4', '5']);
+    expect(Array.from(buttons).map((b) => b.getAttribute('aria-keyshortcuts'))).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+    ]);
     fireEvent.click(buttons[1]);
     expect(onChange).toHaveBeenCalledWith('mask');
   });
 
   it('D9 : vaul est épinglé en version exacte (sans ^) et enveloppé par Sheet', () => {
-    const pkg = JSON.parse(
-      readFileSync(resolve(process.cwd(), 'package.json'), 'utf8'),
-    );
+    const pkg = JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf8'));
     expect(pkg.dependencies.vaul).toBe('1.1.2');
 
     const { baseElement } = render(
@@ -184,7 +178,9 @@ describe('Dossier « Premium » v0.8 — Contrats D1 à D15', () => {
 
     // Les heures (09:00) et URL ne sont jamais altérées
     expect(formatFrenchTypography('Rappel à 09:00 sur https://versyflow.app')).toContain('09:00');
-    expect(formatFrenchTypography('Rappel à 09:00 sur https://versyflow.app')).toContain('https://versyflow.app');
+    expect(formatFrenchTypography('Rappel à 09:00 sur https://versyflow.app')).toContain(
+      'https://versyflow.app',
+    );
 
     expect(formatScriptureReference('Psaume 23:1')).toBe('Psaume\u00A023:1');
     expect(formatScriptureReference('1 Jean 4:8')).toBe('1\u00A0Jean\u00A04:8');

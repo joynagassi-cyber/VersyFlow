@@ -86,11 +86,7 @@ export class WasmFsrsEngine implements IFsrsEngine {
     const o = raw as Record<string, unknown>;
     const state = this.parseState(o.state);
     const dueMs =
-      o.due instanceof Date
-        ? o.due.getTime()
-        : typeof o.due === 'number'
-          ? o.due
-          : Date.now();
+      o.due instanceof Date ? o.due.getTime() : typeof o.due === 'number' ? o.due : Date.now();
     return {
       state,
       due: new Date(dueMs),
@@ -128,9 +124,10 @@ export class WasmFsrsEngine implements IFsrsEngine {
   }
 
   /**
-   * Explain what each parameter means (for UI tooltips).
+   * Explain the persisted FSRS state (for UI tooltips).
    */
   explain(state: FsrsState, rating: Rating): Record<string, string> {
+    void rating; // Explanations are derived from persisted state, not a new rating.
     const o = this.stringifyState(state);
     const s = this.parseState(o);
     return {

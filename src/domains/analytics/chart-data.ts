@@ -8,30 +8,27 @@
  */
 
 import type { MemorizationRecord } from '@/domains/memorization/entities';
+import {
+  addCalendarDays,
+  calendarDateOrdinal,
+  calendarDateWeekday,
+  localDateKey,
+  resolveActivityDate,
+} from '@/lib/calendar-day';
 
 /** Une entrée minimale de journal de révision — le sous-ensemble utile ici. */
 export interface ReviewLike {
   memorizationRecordId?: string;
   stabilityBefore?: number;
   answeredAt: number;
+  activityDate?: string;
   rating: 'again' | 'hard' | 'good' | 'easy';
   stabilityAfter?: number;
 }
 
-const MS_PER_DAY = 86_400_000;
-
 /** Clé de jour locale `AAAA-MM-JJ` (le fuseau de la personne, pas UTC). */
 export function dayKey(timestamp: number): string {
-  const date = new Date(timestamp);
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
-}
-
-function startOfDay(timestamp: number): number {
-  const date = new Date(timestamp);
-  date.setHours(0, 0, 0, 0);
-  return date.getTime();
+  return localDateKey(timestamp);
 }
 
 /** Série jour par jour sur `days` jours, zéros compris (un trou est une donnée). */
@@ -43,19 +40,23 @@ export function reviewsPerDay(
   const span = Math.max(1, Math.floor(days));
   const counts = new Map<string, number>();
   for (const log of logs) {
-    const key = dayKey(log.answeredAt);
+    const key = resolveActivityDate(log.activityDate, log.answeredAt);
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
-  const end = startOfDay(today);
+  const end = dayKey(today);
   return Array.from({ length: span }, (_, index) => {
-    const timestamp = end - (span - 1 - index) * MS_PER_DAY;
-    const key = dayKey(timestamp);
-    return { date: key, count: counts.get(key) ?? 0 };
+    const date = addCalendarDays(end, index - (span - 1));
+    return { date, count: counts.get(date) ?? 0 };
   });
 }
 
 /** Répartition des quatre notes FSRS. */
-export function ratingMix(logs: readonly ReviewLike[]): { again: number; hard: number; good: number; easy: number } {
+export function ratingMix(logs: readonly ReviewLike[]): {
+  again: number;
+  hard: number;
+  good: number;
+  easy: number;
+} {
   const mix = { again: 0, hard: 0, good: 0, easy: 0 };
   for (const log of logs) {
     if (log.rating in mix) mix[log.rating] += 1;
@@ -79,7 +80,9 @@ export function statusBreakdown(records: readonly Pick<MemorizationRecord, 'stat
 }
 
 /** Total cumulé des révisions : la courbe qui ne redescend jamais. */
-export function cumulativeReviews(perDay: readonly { date: string; count: number }[]): { date: string; total: number }[] {
+export function cumulativeReviews(
+  perDay: readonly { date: string; count: number }[],
+): { date: string; total: number }[] {
   let running = 0;
   return perDay.map(({ date, count }) => {
     running += count;
@@ -90,7 +93,10 @@ export function cumulativeReviews(perDay: readonly { date: string; count: number
 /** Activité par jour de la semaine (0 = dimanche, comme `getDay`). */
 export function weekdayProfile(logs: readonly ReviewLike[]): number[] {
   const buckets = Array.from({ length: 7 }, () => 0);
-  for (const log of logs) buckets[new Date(log.answeredAt).getDay()] += 1;
+  for (const log of logs) {
+    const activityDate = resolveActivityDate(log.activityDate, log.answeredAt);
+    buckets[calendarDateWeekday(activityDate)] += 1;
+  }
   return buckets;
 }
 
@@ -105,10 +111,11 @@ export function heatmapMatrix(
 ): { cells: (number | null)[][]; max: number; total: number } {
   const byDate = new Map(perDay.map((day) => [day.date, day.count]));
   const span = Math.max(1, Math.floor(weeks));
-  const end = new Date(startOfDay(today));
+  const todayKey = dayKey(today);
+  const todayOrdinal = calendarDateOrdinal(todayKey);
   // Ramène la fin à la fin de semaine (dimanche) pour des colonnes pleines.
-  const endWeekday = (end.getDay() + 6) % 7; // 0 = lundi
-  const endAligned = end.getTime() + (6 - endWeekday) * MS_PER_DAY;
+  const endWeekday = (calendarDateWeekday(todayKey) + 6) % 7; // 0 = lundi
+  const endAligned = addCalendarDays(todayKey, 6 - endWeekday);
 
   const cells: (number | null)[][] = [];
   let max = 0;
@@ -116,12 +123,12 @@ export function heatmapMatrix(
   for (let week = 0; week < span; week += 1) {
     const column: (number | null)[] = [];
     for (let weekday = 0; weekday < 7; weekday += 1) {
-      const timestamp = endAligned - (span - 1 - week) * 7 * MS_PER_DAY + weekday * MS_PER_DAY;
-      if (timestamp > startOfDay(today)) {
+      const date = addCalendarDays(endAligned, -(span - 1 - week) * 7 - 6 + weekday);
+      if (calendarDateOrdinal(date) > todayOrdinal) {
         column.push(null);
         continue;
       }
-      const count = byDate.get(dayKey(timestamp)) ?? 0;
+      const count = byDate.get(date) ?? 0;
       max = Math.max(max, count);
       total += count;
       column.push(count);
@@ -140,12 +147,15 @@ export function stabilitySeries(
 ): { label: string; value: number }[] {
   const span = Math.max(1, Math.floor(days));
   const size = Math.max(1, Math.ceil(span / Math.max(1, buckets)));
-  const start = startOfDay(today) - (span - 1) * MS_PER_DAY;
+  const startDate = addCalendarDays(dayKey(today), -(span - 1));
+  const startOrdinal = calendarDateOrdinal(startDate);
   const sums = Array.from({ length: Math.ceil(span / size) }, () => ({ sum: 0, count: 0 }));
 
   for (const log of logs) {
-    if (log.answeredAt < start) continue;
-    const offset = Math.floor((startOfDay(log.answeredAt) - start) / MS_PER_DAY);
+    const activityDate = resolveActivityDate(log.activityDate, log.answeredAt);
+    const ordinal = calendarDateOrdinal(activityDate);
+    if (!Number.isFinite(ordinal)) continue;
+    const offset = ordinal - startOrdinal;
     const bucket = Math.floor(offset / size);
     if (bucket < 0 || bucket >= sums.length) continue;
     sums[bucket].sum += log.stabilityAfter ?? 0;

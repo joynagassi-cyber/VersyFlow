@@ -21,7 +21,7 @@ export function useSmartMask() {
       }
       updateSession({ revealedWordIndices: newSet });
     },
-    [sessionState, updateSession]
+    [sessionState, updateSession],
   );
 
   const setMaskLevel = useCallback(
@@ -40,7 +40,7 @@ export function useSmartMask() {
 
       updateSession({ revealedWordIndices: maskedIndices });
     },
-    [sessionState, updateSession]
+    [sessionState, updateSession],
   );
 
   return {

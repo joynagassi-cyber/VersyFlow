@@ -4,10 +4,7 @@ import { describe, expect, it } from 'vitest';
 import i18next from 'i18next';
 import '@/i18n/plural-rules';
 import { initI18next } from '@/i18n/i18next-init';
-import {
-  formatCalendarDate,
-  formatCalendarFallback,
-} from '@/i18n/calendar-format';
+import { formatCalendarDate, formatCalendarFallback } from '@/i18n/calendar-format';
 import calendarData from '@/i18n/calendar-data.json';
 import { formatLocaleInteger } from '@/i18n/number-format';
 import { SUPPORTED_LANGUAGES } from '@/domains/i18n/config';
@@ -16,14 +13,9 @@ const date = new Date(2026, 10, 25, 12);
 describe('primary CLDR data and international formatting', () => {
   it('is reproducible from the pinned CLDR package', () => {
     expect(() =>
-      execFileSync(process.execPath, [
-        'scripts/i18n/build-calendar-data.cjs',
-        '--check',
-      ]),
+      execFileSync(process.execPath, ['scripts/i18n/build-calendar-data.cjs', '--check']),
     ).not.toThrow();
-    expect(
-      readFileSync('public/locale-licenses/UNICODE-CLDR.txt', 'utf8'),
-    ).toContain('Unicode');
+    expect(readFileSync('public/locale-licenses/UNICODE-CLDR.txt', 'utf8')).toContain('Unicode');
   });
   it.each(SUPPORTED_LANGUAGES.map((language) => language.code))(
     'covers local calendar labels and cardinal rules for %s',
@@ -38,27 +30,17 @@ describe('primary CLDR data and international formatting', () => {
         'weekdayNarrow',
         'day',
       ] as const) {
-        expect(
-          formatCalendarFallback(date, locale, style).length,
-        ).toBeGreaterThan(0);
-        expect(formatCalendarDate(date, locale, style)).not.toMatch(
-          /undefined|Invalid|M11/,
-        );
+        expect(formatCalendarFallback(date, locale, style).length).toBeGreaterThan(0);
+        expect(formatCalendarDate(date, locale, style)).not.toMatch(/undefined|Invalid|M11/);
       }
       const plural = new Intl.PluralRules(locale);
-      expect(plural.resolvedOptions().locale.split('-')[0]).toBe(
-        locale.split('-')[0],
-      );
+      expect(plural.resolvedOptions().locale.split('-')[0]).toBe(locale.split('-')[0]);
       for (const count of [0, 1, 2, 3, 5, 11, 21, 100, 1.5])
-        expect(plural.resolvedOptions().pluralCategories).toContain(
-          plural.select(count),
-        );
+        expect(plural.resolvedOptions().pluralCategories).toContain(plural.select(count));
     },
   );
   it('uses CLDR native digits, grouping and grouping thresholds for integer counts', () => {
-    expect(formatLocaleInteger(2026, 'dz', { useGrouping: false })).toBe(
-      '༢༠༢༦',
-    );
+    expect(formatLocaleInteger(2026, 'dz', { useGrouping: false })).toBe('༢༠༢༦');
     expect(formatLocaleInteger(1234567, 'bn')).toBe('১২,৩৪,৫৬৭');
     expect(formatLocaleInteger(1234567, 'fr')).toBe('1 234 567');
     expect(formatLocaleInteger(1000, 'es')).toBe('1000');
@@ -73,17 +55,13 @@ describe('primary CLDR data and international formatting', () => {
     expect(formatLocaleInteger(Infinity, 'en')).toBe('—');
   });
   it('uses primary Dzongkha month names rather than small-ICU placeholders', () => {
-    expect(formatCalendarFallback(date, 'dz', 'monthYear')).toContain(
-      calendarData.dz.months[10],
-    );
+    expect(formatCalendarFallback(date, 'dz', 'monthYear')).toContain(calendarData.dz.months[10]);
     expect(formatCalendarFallback(date, 'tw', 'monthYear')).toContain('Obubuo');
     expect(calendarData.tw.sourceLocale).toBe('ak');
   });
   it('handles numeric formatting, quoted pattern literals and invalid dates without shifting the day', () => {
     expect(formatCalendarFallback(date, 'fr', 'numeric')).toBe('25/11/2026');
-    expect(formatCalendarFallback(date, 'es', 'monthYear')).toBe(
-      'noviembre de 2026',
-    );
+    expect(formatCalendarFallback(date, 'es', 'monthYear')).toBe('noviembre de 2026');
     expect(formatCalendarDate(new Date(NaN), 'en', 'numeric')).toBe('—');
     expect(formatCalendarFallback(new Date(2026, 0, 1), 'fr', 'day')).toBe('1');
   });
@@ -104,9 +82,7 @@ describe('primary CLDR data and international formatting', () => {
   });
   it('resolves genuine English/French home plural families and target count labels without English fallback', async () => {
     await initI18next();
-    expect(i18next.t('homeDesign.reviewEvents', { lng: 'en', count: 1 })).toBe(
-      '1 recorded review',
-    );
+    expect(i18next.t('homeDesign.reviewEvents', { lng: 'en', count: 1 })).toBe('1 recorded review');
     expect(i18next.t('homeDesign.reviewEvents', { lng: 'en', count: 2 })).toBe(
       '2 recorded reviews',
     );

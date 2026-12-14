@@ -30,6 +30,11 @@ import type {
 import { normalizeLocaleCode } from '@/domains/i18n/config';
 import { formatProgressLabel } from '@/lib/progress-label';
 import { cn } from '@/lib/utils';
+import {
+  calendarDateToLocalDate,
+  calendarDayOffsetFromKey,
+  resolveActivityDate,
+} from '@/lib/calendar-day';
 
 interface HistoryItem {
   id: string;
@@ -37,6 +42,7 @@ interface HistoryItem {
   reference: string;
   verseText: string;
   answeredAt: number;
+  activityDate?: string;
   rating: Rating | 'legacy';
   stabilityBefore: number;
   stabilityAfter: number;
@@ -155,6 +161,7 @@ export default function ReviewHistoryScreen() {
             reference: rec?.bibleVerseReference || t('reviewCalendar.unknownVerse', 'Verset'),
             verseText: rec?.bibleVerseText || '',
             answeredAt: log.answeredAt,
+            activityDate: resolveActivityDate(log.activityDate, log.answeredAt),
             rating: RATING_MAP[log.rating] ?? Rating.AGAIN,
             stabilityBefore: log.stabilityBefore,
             stabilityAfter: log.stabilityAfter,
@@ -173,6 +180,7 @@ export default function ReviewHistoryScreen() {
               reference: rec.bibleVerseReference,
               verseText: rec.bibleVerseText,
               answeredAt: rec.lastReviewedAt,
+              activityDate: resolveActivityDate(rec.lastReviewedLocalDate, rec.lastReviewedAt),
               rating: 'legacy',
               stabilityBefore: rec.fsrsState?.stability ?? 0,
               stabilityAfter: rec.fsrsState?.stability ?? 0,
@@ -207,9 +215,7 @@ export default function ReviewHistoryScreen() {
 
   const filteredItems = useMemo(
     () =>
-      selectedVerseId === 'all'
-        ? items
-        : items.filter((item) => item.recordId === selectedVerseId),
+      selectedVerseId === 'all' ? items : items.filter((item) => item.recordId === selectedVerseId),
     [items, selectedVerseId],
   );
 
@@ -217,16 +223,18 @@ export default function ReviewHistoryScreen() {
     const groups: Array<{ dayKey: string; dayLabel: string; entries: HistoryItem[] }> = [];
     const indexByKey = new Map<string, number>();
 
+    const now = Date.now();
     for (const entry of filteredItems) {
-      const date = new Date(entry.answeredAt);
-      const key = date.toISOString().slice(0, 10);
+      const key = resolveActivityDate(entry.activityDate, entry.answeredAt);
+      const date = calendarDateToLocalDate(key);
       let idx = indexByKey.get(key);
       if (idx === undefined) {
-        const diffDays = Math.floor((Date.now() - entry.answeredAt) / 86_400_000);
+        const daysFromToday = calendarDayOffsetFromKey(key, now);
+        const daysAgo = -daysFromToday;
         const dayLabel =
-          diffDays === 0
+          daysAgo === 0
             ? t('history.today', "Aujourd'hui")
-            : diffDays === 1
+            : daysAgo === 1
               ? t('history.yesterday', 'Hier')
               : date.toLocaleDateString(locale, {
                   weekday: 'long',
@@ -350,11 +358,7 @@ export default function ReviewHistoryScreen() {
               <div>
                 <p className="stat-value text-2xl">{items.length}</p>
                 <p className="mt-0.5 text-xs text-text-muted">
-                  {formatProgressLabel(
-                    t('history.sessionsCount', 'Séances'),
-                    items.length,
-                    locale,
-                  )}
+                  {formatProgressLabel(t('history.sessionsCount', 'Séances'), items.length, locale)}
                 </p>
               </div>
               <div>
@@ -432,10 +436,7 @@ export default function ReviewHistoryScreen() {
                   const Icon = cfg.Icon;
                   const delta = entry.stabilityAfter - entry.stabilityBefore;
                   return (
-                    <li
-                      key={entry.id}
-                      className="relative rounded-2xl bg-surface p-4 shadow-sm"
-                    >
+                    <li key={entry.id} className="relative rounded-2xl bg-surface p-4 shadow-sm">
                       <span
                         aria-hidden="true"
                         className="absolute -start-[21px] top-5 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background"
@@ -483,7 +484,7 @@ export default function ReviewHistoryScreen() {
                             <DuoIcon icon={TrendingUp} size={16} className="text-primary" />
                             {t('history.stability', 'Stabilité FSRS')} :{' '}
                             <strong>{entry.stabilityBefore.toFixed(1)}j</strong>
-                            <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+                            <DuoIcon icon={ArrowRight} size={16} className="directional" />
                             <strong>{entry.stabilityAfter.toFixed(1)}j</strong>
                             {delta !== 0 && (
                               <span className={delta > 0 ? 'text-success' : 'text-error'}>
@@ -509,11 +510,7 @@ export default function ReviewHistoryScreen() {
         <StatsDashboard profileId={profileId} />
 
         <div className="flex flex-col gap-2 pt-2 sm:flex-row">
-          <Button
-            variant="outline"
-            className="flex-1"
-            onClick={() => navigate('/review/calendar')}
-          >
+          <Button variant="outline" className="flex-1" onClick={() => navigate('/review/calendar')}>
             <DuoIcon icon={CalendarClock} size={16} />
             {t('review.todayReviews', 'Calendrier de révision')}
           </Button>

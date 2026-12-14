@@ -24,10 +24,7 @@ import {
 import { EmptyState } from '@/components/ui/EmptyState';
 import { TrophyIcon as Trophy } from '@/components/ui/solar-icons';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
-import {
-  useFamilyRoomStore,
-  type FamilyChallenge,
-} from '@/store/family-room-store';
+import { useFamilyRoomStore, type FamilyChallenge } from '@/store/family-room-store';
 
 type Tab = 'active' | 'soon' | 'done';
 
@@ -35,9 +32,7 @@ const DAY = 86_400_000;
 
 function daysLeft(challenge: FamilyChallenge): number {
   const end = challenge.createdAt + challenge.durationDays * DAY;
-  return Number.isFinite(end)
-    ? Math.max(0, Math.ceil((end - Date.now()) / DAY))
-    : 0;
+  return Number.isFinite(end) ? Math.max(0, Math.ceil((end - Date.now()) / DAY)) : 0;
 }
 
 export default function FamilyChallengesScreen() {
@@ -49,9 +44,7 @@ export default function FamilyChallengesScreen() {
 
   const mine = useMemo(
     () =>
-      family && familyId && !signedOut
-        ? challenges.filter((c) => c.familyId === familyId)
-        : [],
+      family && familyId && !signedOut ? challenges.filter((c) => c.familyId === familyId) : [],
     [challenges, familyId, family, signedOut],
   );
 
@@ -73,9 +66,7 @@ export default function FamilyChallengesScreen() {
     return (
       <FamilyHubPage title={t('familyPlus.challengesTitle', 'Défis d’équipe')}>
         <EmptyState
-          title={
-            signedOut ? t('family.signedInRequired') : t('family.noFamily')
-          }
+          title={signedOut ? t('family.signedInRequired') : t('family.noFamily')}
           description={signedOut ? undefined : t('family.noFamilyHint')}
           actionLabel={
             signedOut
@@ -148,9 +139,7 @@ export default function FamilyChallengesScreen() {
                           ? t('familyPlus.kindCollectif', 'Objectif collectif')
                           : t('familyPlus.kindSerie', 'Série collective')}
                     </p>
-                    <span className="card-title mt-1 block break-words">
-                      {challenge.title}
-                    </span>
+                    <span className="card-title mt-1 block break-words">{challenge.title}</span>
                     <p className="mt-0.5 break-words text-xs text-text-muted">
                       {challenge.passage}
                     </p>
@@ -169,39 +158,22 @@ export default function FamilyChallengesScreen() {
                     <bdi dir="ltr">{collective} %</bdi>
                   </span>
                   <span>
-                    {t(
-                      'familyPlus.participantsCount',
-                      '{{count}} participants',
-                      {
-                        count: participants.length,
-                      },
-                    )}
+                    {t('familyPlus.participantsCount', '{{count}} participants', {
+                      count: participants.length,
+                    })}
                   </span>
                 </div>
-                <ProgressBar
-                  className="mt-1.5"
-                  value={collective}
-                  label={challenge.title}
-                />
+                <ProgressBar className="mt-1.5" value={collective} label={challenge.title} />
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {participants.slice(0, 5).map((name) => (
-                    <MemberAvatar
-                      key={name}
-                      name={name}
-                      size={28}
-                      muted={done === 0}
-                    />
+                    <MemberAvatar key={name} name={name} size={28} muted={done === 0} />
                   ))}
                   <span className="ms-auto text-xs text-text-muted">
-                    {t(
-                      'familyPlus.membersDone',
-                      '{{done}} sur {{total}} ont fini',
-                      {
-                        done,
-                        total: participants.length,
-                      },
-                    )}
+                    {t('familyPlus.membersDone', '{{done}} sur {{total}} ont fini', {
+                      done,
+                      total: participants.length,
+                    })}
                   </span>
                 </div>
               </button>

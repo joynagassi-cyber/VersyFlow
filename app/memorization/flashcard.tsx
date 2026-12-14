@@ -12,11 +12,7 @@ import { FlashcardSkeleton } from '@/components/ui/ScreenSkeletons';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import { notifyPracticeCompleted } from '@/services/notification-service';
 import { streakService } from '@/services/streak-service';
-import {
-  Rating as FsrsRating,
-  buildRatingPreviews,
-  describeMemoryPhase,
-} from '@/domains/fsrs';
+import { Rating as FsrsRating, buildRatingPreviews, describeMemoryPhase } from '@/domains/fsrs';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { useBibleBooks } from '@/hooks/useBibleBooks';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
@@ -29,9 +25,7 @@ export default function FlashcardScreen() {
   const navigate = useNavigate();
   const { byId } = useBibleBooks();
   const [cards, setCards] = useState<MemorizationRecord[]>([]);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(
-    'loading',
-  );
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
   const [position, setPosition] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -135,9 +129,7 @@ export default function FlashcardScreen() {
         modality: 'flashcard',
         attemptId: `${attemptSeedRef.current}:${val}`,
       });
-      setCards((prev) =>
-        prev.map((item, idx) => (idx === position ? updated.record : item)),
-      );
+      setCards((prev) => prev.map((item, idx) => (idx === position ? updated.record : item)));
       setRatedCurrent(true);
       if (streakService && typeof streakService.incrementStreak === 'function') {
         void streakService.incrementStreak().catch(() => {});
@@ -151,10 +143,7 @@ export default function FlashcardScreen() {
   };
 
   return (
-    <FullScreenPage
-      title={t('session.flashcards', 'Flashcards')}
-      backPath="/tabs/home"
-    >
+    <FullScreenPage title={t('session.flashcards', 'Flashcards')} backPath="/tabs/home">
       <div className="mx-auto max-w-prose space-y-8 py-8 pb-16">
         <p className="text-base leading-relaxed text-text-secondary">
           {t('journey.freeRecallHint')}
@@ -242,11 +231,7 @@ export default function FlashcardScreen() {
                   setRatingFailed(false);
                 }}
               >
-                {t(
-                  position === cards.length - 1
-                    ? 'journey.finishPractice'
-                    : 'session.proceed',
-                )}
+                {t(position === cards.length - 1 ? 'journey.finishPractice' : 'session.proceed')}
               </Button>
             )}
           </>

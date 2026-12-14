@@ -30,21 +30,10 @@ import {
 } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
-import {
-  MOCK_COLLECTIONS,
-  mockDb,
-  type MockCollectionName,
-} from '@/dev/mock/db';
-import {
-  seedMockDatabase,
-  SEED_VERSES,
-} from '@/dev/mock/seed';
+import { MOCK_COLLECTIONS, mockDb, type MockCollectionName } from '@/dev/mock/db';
+import { seedMockDatabase, SEED_VERSES } from '@/dev/mock/seed';
 import { getMockIdentity } from '@/dev/mock/identity';
-import {
-  describeDataMode,
-  getDataMode,
-  reloadWithDataMode,
-} from '@/dev/mode';
+import { describeDataMode, getDataMode, reloadWithDataMode } from '@/dev/mode';
 import {
   localBackend,
   recordTestEvent,
@@ -139,20 +128,17 @@ export default function DevPanelScreen() {
     void refreshEvents();
   }, [refreshEvents, stats.sent, stats.health]);
 
-  const withBusy = useCallback(
-    async (label: string, action: () => Promise<void> | void) => {
-      setBusy(label);
-      setNotice(null);
-      try {
-        await action();
-      } catch (error) {
-        setNotice(error instanceof Error ? error.message : 'Action échouée');
-      } finally {
-        setBusy(null);
-      }
-    },
-    [],
-  );
+  const withBusy = useCallback(async (label: string, action: () => Promise<void> | void) => {
+    setBusy(label);
+    setNotice(null);
+    try {
+      await action();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Action échouée');
+    } finally {
+      setBusy(null);
+    }
+  }, []);
 
   const handleSeed = () =>
     withBusy('seed', () => {
@@ -187,13 +173,19 @@ export default function DevPanelScreen() {
   const handleFlush = () =>
     withBusy('flush', async () => {
       const { sent } = await localBackend.flush();
-      setNotice(sent > 0 ? `${sent} événement(s) envoyé(s) à l'API locale.` : 'Aucun événement en file.');
+      setNotice(
+        sent > 0 ? `${sent} événement(s) envoyé(s) à l'API locale.` : 'Aucun événement en file.',
+      );
     });
 
   const handleSnapshot = () =>
     withBusy('snapshot', async () => {
       const ok = await localBackend.pushSnapshot(mockDb.snapshot());
-      setNotice(ok ? 'Instantané envoyé au serveur local.' : "Serveur local injoignable — lancez `npm run mock:server`.");
+      setNotice(
+        ok
+          ? 'Instantané envoyé au serveur local.'
+          : 'Serveur local injoignable — lancez `npm run mock:server`.',
+      );
     });
 
   const handleExport = () =>
@@ -234,7 +226,7 @@ export default function DevPanelScreen() {
       right={
         <Button variant="ghost" size="sm" onClick={() => navigate('/tabs/home')}>
           App
-          <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+          <DuoIcon icon={ArrowRight} size={16} className="directional" />
         </Button>
       }
     >
@@ -257,7 +249,7 @@ export default function DevPanelScreen() {
                 Cinq règles de couleur côte à côte : repos, survol, actif.
               </span>
             </span>
-            <DuoIcon icon={ArrowRight} size={20}  className="directional" />
+            <DuoIcon icon={ArrowRight} size={20} className="directional" />
           </Link>
         )}
 
@@ -277,9 +269,7 @@ export default function DevPanelScreen() {
             <span
               className={cn(
                 'rounded-full px-3 py-1 text-xs font-bold',
-                mode === 'mock'
-                  ? 'bg-primary/10 text-primary'
-                  : 'bg-green-500/10 text-green-600',
+                mode === 'mock' ? 'bg-primary/10 text-primary' : 'bg-green-500/10 text-green-600',
               )}
             >
               {mode.toUpperCase()}
@@ -304,8 +294,8 @@ export default function DevPanelScreen() {
             </Button>
           </div>
           <p className="mt-3 text-2xs text-text-muted">
-            Le changement recharge l'application. Vous pouvez aussi forcer le mode via
-            l'URL : <code className="rounded bg-surface-tint px-1">?data=mock</code> ou{' '}
+            Le changement recharge l'application. Vous pouvez aussi forcer le mode via l'URL :{' '}
+            <code className="rounded bg-surface-tint px-1">?data=mock</code> ou{' '}
             <code className="rounded bg-surface-tint px-1">?data=live</code>.
           </p>
           <Button
@@ -315,7 +305,7 @@ export default function DevPanelScreen() {
             onClick={() => void handleSkipOnboarding()}
             disabled={busy !== null}
           >
-            <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+            <DuoIcon icon={ArrowRight} size={16} className="directional" />
             Sauter l'onboarding et ouvrir l'app
           </Button>
         </DevPanel>
@@ -334,8 +324,8 @@ export default function DevPanelScreen() {
             </p>
             {boot && (
               <p className="text-xs text-text-muted">
-                Seed au démarrage : {boot.seeded ? 'créé' : 'déjà présent'} ·{' '}
-                {boot.records} versets · {boot.reviewLogs} révisions
+                Seed au démarrage : {boot.seeded ? 'créé' : 'déjà présent'} · {boot.records} versets
+                · {boot.reviewLogs} révisions
               </p>
             )}
           </div>
@@ -361,17 +351,26 @@ export default function DevPanelScreen() {
           </div>
           {stats.lastError && (
             <p className="mt-2 rounded-lg bg-error/10 px-3 py-2 text-xs text-error">
-              {stats.lastError} — lancez{' '}
-              <code className="font-bold">npm run mock:server</code> (ou{' '}
+              {stats.lastError} — lancez <code className="font-bold">npm run mock:server</code> (ou{' '}
               <code className="font-bold">npm run dev:mock</code>).
             </p>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" onClick={() => void handleFlush()} disabled={busy !== null}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void handleFlush()}
+              disabled={busy !== null}
+            >
               <DuoIcon icon={Refresh} size={16} />
               Vider la file
             </Button>
-            <Button size="sm" variant="outline" onClick={() => void handleSnapshot()} disabled={busy !== null}>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => void handleSnapshot()}
+              disabled={busy !== null}
+            >
               <DuoIcon icon={Upload} size={16} />
               Envoyer l'instantané
             </Button>
@@ -388,37 +387,46 @@ export default function DevPanelScreen() {
         <DevPanel title="Données locales" icon={Database}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {MOCK_COLLECTIONS.filter((name) => name !== 'test_events').map((name) => (
-              <div
-                key={name}
-                className="rounded-xl bg-surface-tint px-3 py-2"
-              >
+              <div key={name} className="rounded-xl bg-surface-tint px-3 py-2">
                 <p className="text-2xs uppercase tracking-wide text-text-muted">
                   {COLLECTION_LABELS[name]}
                 </p>
-                <p className="text-base font-extrabold text-text-primary">
-                  {counts[name]}
-                </p>
+                <p className="text-base font-extrabold text-text-primary">{counts[name]}</p>
               </div>
             ))}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" onClick={() => void handleSeed()} disabled={busy !== null}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void handleSeed()}
+              disabled={busy !== null}
+            >
               <DuoIcon icon={Refresh} size={16} />
               Re-seeder
             </Button>
-            <Button size="sm" variant="outline" onClick={() => void handleExport()} disabled={busy !== null}>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => void handleExport()}
+              disabled={busy !== null}
+            >
               <DuoIcon icon={Download} size={16} />
               Exporter en JSON
             </Button>
-            <Button size="sm" variant="destructive" onClick={() => void handleReset()} disabled={busy !== null}>
+            <Button
+              size="sm"
+              variant="destructive"
+              onClick={() => void handleReset()}
+              disabled={busy !== null}
+            >
               <DuoIcon icon={Trash} size={16} />
               Tout réinitialiser
             </Button>
           </div>
           <p className="mt-3 text-2xs text-text-muted">
-            {SEED_VERSES.length} versets de démonstration (LSG) sont disponibles dans
-            le seed, dont {SEED_VERSES.filter((v) => v.dueInDays <= 0).length} à
-            réviser aujourd'hui.
+            {SEED_VERSES.length} versets de démonstration (LSG) sont disponibles dans le seed, dont{' '}
+            {SEED_VERSES.filter((v) => v.dueInDays <= 0).length} à réviser aujourd'hui.
           </p>
         </DevPanel>
 

@@ -25,7 +25,12 @@ const insforgeAnonKey = process.env.INSFORGE_ANON_KEY;
 if (insforgeUrl === 'https://wypi8tgf.eu-central.insforge.app') {
   console.log('✓ INSFORGE_URL is correctly set');
 } else {
-  console.error('✗ INSFORGE_URL is not set correctly. Expected:', 'https://wypi8tgf.eu-central.insforge.app', 'Got:', insforgeUrl);
+  console.error(
+    '✗ INSFORGE_URL is not set correctly. Expected:',
+    'https://wypi8tgf.eu-central.insforge.app',
+    'Got:',
+    insforgeUrl,
+  );
   process.exit(1);
 }
 

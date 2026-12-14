@@ -4,12 +4,10 @@ import i18next, { initI18next } from '../../../src/i18n/i18next-init';
 
 describe('legacy catalogue interpolation', () => {
   it('resolves supplied single-brace variables, including localized integers', () => {
-    expect(
-      formatLegacyInterpolation('{count} book{plural}', { count: 2 }, 'en'),
-    ).toBe('2 books');
-    expect(
-      formatLegacyInterpolation('کتاب‌ها: {count}{plural}', { count: 2 }, 'fa'),
-    ).toBe('کتاب‌ها: ۲');
+    expect(formatLegacyInterpolation('{count} book{plural}', { count: 2 }, 'en')).toBe('2 books');
+    expect(formatLegacyInterpolation('کتاب‌ها: {count}{plural}', { count: 2 }, 'fa')).toBe(
+      'کتاب‌ها: ۲',
+    );
     expect(
       formatLegacyInterpolation(
         'Verset {current} / {total} — {reference}',
@@ -22,12 +20,8 @@ describe('legacy catalogue interpolation', () => {
     expect(formatLegacyInterpolation('{count} book{plural}', {}, 'en')).toBe(
       '{count} book{plural}',
     );
-    expect(formatLegacyInterpolation('{word}', { word: '{count}' }, 'en')).toBe(
-      '{count}',
-    );
-    expect(
-      formatLegacyInterpolation('{{count}} {count}', { count: 2 }, 'en'),
-    ).toBe('{{count}} 2');
+    expect(formatLegacyInterpolation('{word}', { word: '{count}' }, 'en')).toBe('{count}');
+    expect(formatLegacyInterpolation('{{count}} {count}', { count: 2 }, 'en')).toBe('{{count}} 2');
     expect(
       formatLegacyInterpolation(
         '{word}',
@@ -38,9 +32,7 @@ describe('legacy catalogue interpolation', () => {
   });
   it('runs in the actual i18next pipeline without breaking double-brace placeholders', async () => {
     await initI18next();
-    expect(i18next.t('bible.bookCount', { lng: 'fa', count: 2 })).toBe(
-      'تعداد کتاب‌ها: ۲',
-    );
+    expect(i18next.t('bible.bookCount', { lng: 'fa', count: 2 })).toBe('تعداد کتاب‌ها: ۲');
     const position = i18next.t('practicePolish.passagePosition', {
       lng: 'am',
       current: 2,

@@ -48,10 +48,8 @@ describe('démarrage de l’application', () => {
 
     document.body.innerHTML = '<div id="root"></div>';
     const uncaught: unknown[] = [];
-    const onError = (event: Event) =>
-      uncaught.push((event as ErrorEvent).error ?? event.type);
-    const onRejection = (event: Event) =>
-      uncaught.push((event as PromiseRejectionEvent).reason);
+    const onError = (event: Event) => uncaught.push((event as ErrorEvent).error ?? event.type);
+    const onRejection = (event: Event) => uncaught.push((event as PromiseRejectionEvent).reason);
     window.addEventListener('error', onError);
     window.addEventListener('unhandledrejection', onRejection);
 
@@ -62,9 +60,7 @@ describe('démarrage de l’application', () => {
       await waitFor(
         () => {
           expect(document.querySelector('ion-app')).not.toBeNull();
-          expect(
-            document.getElementById('root')?.innerHTML.length ?? 0,
-          ).toBeGreaterThan(500);
+          expect(document.getElementById('root')?.innerHTML.length ?? 0).toBeGreaterThan(500);
         },
         { timeout: 12000 },
       );

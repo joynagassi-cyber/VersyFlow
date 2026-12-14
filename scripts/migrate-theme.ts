@@ -3,10 +3,10 @@
  * Converts hardcoded colors to theme tokens across all screens
  */
 /* Legacy one-off script (déjà exécuté 2026-08) — conservé pour référence. */
-/* eslint-disable @typescript-eslint/no-var-requires, no-dupe-keys, prefer-const */
+/* eslint-disable prefer-const */
 
-const fs = require('fs');
-const path = require('path');
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
 // Color replacement map
 const COLOR_MAP = {
@@ -65,18 +65,6 @@ const COLOR_MAP = {
   '#A0A0A0': 'colors.textMuted',
 };
 
-// Icon background replacements (special case)
-const ICON_BG_MAP = {
-  '#FFE4EE': 'colors.iconBgRose',
-  '#EADCE2': 'colors.iconBgPurple',
-  '#E3F2FD': 'colors.iconBgBlue',
-  '#E8F5E9': 'colors.iconBgGreen',
-  '#FFF3E0': 'colors.iconBgOrange',
-  '#E0F2F1': 'colors.iconBgTeal',
-  '#E8EAF6': 'colors.iconBgIndigo',
-  '#FFEBEE': 'colors.errorLight',
-};
-
 function processFile(filePath) {
   let content = fs.readFileSync(filePath, 'utf8');
   let modified = false;
@@ -104,7 +92,7 @@ function processFile(filePath) {
   if (!content.includes('import { useAppTheme }')) {
     content = content.replace(
       /import { (.+) } from ['"]react-native['"];/,
-      'import { $1 } from \'react-native\';\nimport { useAppTheme } from \'@/theme/useTheme\';'
+      "import { $1 } from 'react-native';\nimport { useAppTheme } from '@/theme/useTheme';",
     );
   }
 
@@ -114,7 +102,10 @@ function processFile(filePath) {
     const functionMatch = content.match(/export default function \w+\(\) \{/);
     if (functionMatch) {
       const insertPos = functionMatch.index + functionMatch[0].length;
-      content = content.slice(0, insertPos) + '\n  const { colors, sp, sh, rad } = useAppTheme();' + content.slice(insertPos);
+      content =
+        content.slice(0, insertPos) +
+        '\n  const { colors, sp, sh, rad } = useAppTheme();' +
+        content.slice(insertPos);
     }
   }
 
@@ -129,7 +120,8 @@ function scanDir(dir) {
     const fullPath = path.join(dir, file);
     const stat = fs.statSync(fullPath);
     if (stat.isDirectory()) {
-      if (file === 'node_modules' || file === '.git' || file === '__tests__' || file === '.expo') continue;
+      if (file === 'node_modules' || file === '.git' || file === '__tests__' || file === '.expo')
+        continue;
       results.push(...scanDir(fullPath));
     } else if (file.endsWith('.tsx') || file.endsWith('.ts')) {
       const result = processFile(fullPath);
@@ -153,7 +145,7 @@ for (const r of results) {
   const relPath = r.file.replace(projectRoot + '\\', '').replace(projectRoot + '/', '');
   totalChanges += r.changes.length;
   console.log(`✓ ${relPath}`);
-  r.changes.forEach(c => {
+  r.changes.forEach((c) => {
     console.log(`  ${c.color} → ${c.token} (${c.count})`);
   });
 }

@@ -191,9 +191,7 @@ export function TranslationMenu({
               width: `${pos.width}px`,
             }}
           >
-            <p className="mem4-tr-heading">
-              {t('workspace.chooseTranslation', 'Traduction')}
-            </p>
+            <p className="mem4-tr-heading">{t('workspace.chooseTranslation', 'Traduction')}</p>
             <div className="mem4-tr-list">
               {orderedEntries.map((id) => {
                 const isCurrent = id === translationId;
@@ -210,9 +208,7 @@ export function TranslationMenu({
                     className={`mem4-tr-item${isCurrent ? ' is-active' : ''}`}
                   >
                     <span className="mem4-tr-item-text">
-                      <span className="mem4-tr-item-code">
-                        {bibleTranslationDisplayName(id)}
-                      </span>
+                      <span className="mem4-tr-item-code">{bibleTranslationDisplayName(id)}</span>
                       <span className="mem4-tr-item-sub">
                         {info.name}
                         {info.language ? ` · ${info.language}` : ''}

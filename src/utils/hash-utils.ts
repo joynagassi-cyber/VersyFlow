@@ -6,7 +6,12 @@
  * Create a stable ID for a verse combination.
  * Format: hash of bookId:chapter:verse:translationId
  */
-export function generateVerseId(bookId: string, chapter: number, verse: number, translationId: string): string {
+export function generateVerseId(
+  bookId: string,
+  chapter: number,
+  verse: number,
+  translationId: string,
+): string {
   const input = `${bookId}:${chapter}:${verse}:${translationId}`;
   // Simple hash (djb2 algorithm — sufficient for MVP)
   let hash = 5381;

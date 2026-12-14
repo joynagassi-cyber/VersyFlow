@@ -6,8 +6,8 @@ dans le dépôt.
 
 ## 1. Texte biblique
 
-| Contenu | Version | Source | Licence | Fichier |
-|---|---|---|---|---|
+| Contenu                            | Version                     | Source                                                                                                             | Licence                                                                                                                                                             | Fichier                                                                            |
+| ---------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Bible, Ancien et Nouveau Testament | **Louis Segond 1910** (LSG) | [eBible.org — fraLSG](https://ebible.org/find/details.php?id=fraLSG) (USFM), converti en JSON par `scripts/bible/` | **Domaine public** — « Cette Bible est dans le domaine public. Elle n'est pas protégée par copyright. » ([mention eBible](https://ebible.org/fraLSG/copyright.htm)) | `data/bible/lsg.json` (source), `public/data/bible/lsg/` (projection par chapitre) |
 
 Caractéristiques vérifiées : 66 livres, 1 189 chapitres, 31 170 versets, aucun
@@ -33,17 +33,17 @@ retouche manuelle du fichier.
 Polices livrées avec l'application via `@fontsource` (licence SIL Open Font
 License 1.1, auto-hébergées, aucun appel à Google Fonts) :
 
-| Police | Usage |
-|---|---|
+| Police                                                                                                                                               | Usage                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | EB Garamond, Crimson Pro, Spectral, Lora, Bitter, Merriweather, Libre Baskerville, Source Serif 4, Noto Serif, Noto Serif Georgian, Playfair Display | lecture biblique (familles proposées dans les réglages) |
-| Inter | interface |
-| JetBrains Mono | chiffres, références, code |
+| Inter                                                                                                                                                | interface                                               |
+| JetBrains Mono                                                                                                                                       | chiffres, références, code                              |
 
 ## 3. Icônes
 
-| Contenu | Source | Licence |
-|---|---|---|
-| Jeu d'icônes Solar (duotone) | [`@solar-icons/react`](https://www.npmjs.com/package/@solar-icons/react) | MIT |
+| Contenu                      | Source                                                                   | Licence |
+| ---------------------------- | ------------------------------------------------------------------------ | ------- |
+| Jeu d'icônes Solar (duotone) | [`@solar-icons/react`](https://www.npmjs.com/package/@solar-icons/react) | MIT     |
 
 Une seule bibliothèque d'icônes, exposée par un unique composant
 (`src/components/ui/DuoIcon.tsx`, réexporté par `solar-icons.ts`). Aucune image

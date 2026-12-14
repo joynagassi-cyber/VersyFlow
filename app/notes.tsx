@@ -86,7 +86,11 @@ export default function NotesScreen() {
   };
 
   return (
-    <FullScreenPage title={t('notes.title', 'Notes')} subtitle={t('notes.subtitle', 'Enregistré')} backPath="/tabs/home">
+    <FullScreenPage
+      title={t('notes.title', 'Notes')}
+      subtitle={t('notes.subtitle', 'Enregistré')}
+      backPath="/tabs/home"
+    >
       <div className="flex flex-col gap-4">
         <Segmented<Tab>
           label={t('notes.tabLabel', 'Regroupement')}
@@ -156,7 +160,7 @@ export default function NotesScreen() {
                       >
                         <DuoIcon icon={BookOpen} size={16} />
                         {t('notes.openVerse', 'Ouvrir le chapitre')}
-                        <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+                        <DuoIcon icon={ArrowRight} size={16} className="directional" />
                       </button>
                       <button
                         type="button"

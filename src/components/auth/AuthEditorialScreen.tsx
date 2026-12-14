@@ -15,7 +15,14 @@ import {
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { Moon01Icon, Sun01Icon } from '@/components/ui/solar-icons';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Moon01Icon,
+  PauseIcon,
+  PlayIcon,
+  Sun01Icon,
+} from '@/components/ui/solar-icons';
 import { isDemoMode } from '@/dev/demo-mode';
 import { usePrefersReducedMotion } from '@/lib/motion';
 import { loadBibleChapter } from '@/services/bible-text-service';
@@ -68,6 +75,7 @@ export function AuthEditorialScreen({
 }: AuthEditorialScreenProps) {
   const { t, i18n } = useTranslation();
   const reducedMotion = usePrefersReducedMotion();
+  const carouselId = useId();
   const themeMode = useAppearanceStore((s) => s.themeMode);
   const setThemeMode = useAppearanceStore((s) => s.setThemeMode);
 
@@ -91,10 +99,7 @@ export function AuthEditorialScreen({
   useEffect(() => {
     if (!isFrench) return;
     let cancelled = false;
-    void Promise.all([
-      loadBibleChapter('lsg', 'psa', 119),
-      loadBibleChapter('lsg', 'mat', 4),
-    ])
+    void Promise.all([loadBibleChapter('lsg', 'psa', 119), loadBibleChapter('lsg', 'mat', 4)])
       .then(([psa119, mat4]) => {
         if (cancelled || !psa119 || !mat4) return;
         const v11 = psa119.verses.find((v) => v.number === 11)?.text;
@@ -140,6 +145,7 @@ export function AuthEditorialScreen({
   const [activeSlide, setActiveSlide] = useState(0);
   const [revealKey, setRevealKey] = useState(0);
   const [hasCycled, setHasCycled] = useState(false);
+  const [rotationEnabled, setRotationEnabled] = useState(() => !reducedMotion);
   const [docHidden, setDocHidden] = useState(
     () => typeof document !== 'undefined' && document.hidden,
   );
@@ -147,6 +153,10 @@ export function AuthEditorialScreen({
 
   const vcRef = useRef<HTMLDivElement | null>(null);
   const pointerInteractionRef = useRef(false);
+
+  useEffect(() => {
+    if (reducedMotion) setRotationEnabled(false);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -158,6 +168,7 @@ export function AuthEditorialScreen({
   }, []);
 
   const selectSlide = useCallback((idx: number) => {
+    setRotationEnabled(false);
     setActiveSlide(idx);
     setHasCycled(true);
     setRevealKey((k) => k + 1);
@@ -165,13 +176,13 @@ export function AuthEditorialScreen({
 
   const handleBarAnimationEnd = useCallback(
     (event: AnimationEvent<HTMLSpanElement>) => {
-      if (reducedMotion) return;
+      if (reducedMotion || !rotationEnabled || docHidden || kbdPaused) return;
       if (event.animationName && event.animationName !== 'auth-bar-progress') return;
       setActiveSlide((prev) => (prev + 1) % slides.length);
       setHasCycled(true);
       setRevealKey((k) => k + 1);
     },
-    [reducedMotion, slides.length],
+    [reducedMotion, rotationEnabled, docHidden, kbdPaused, slides.length],
   );
 
   const handleStackFocusCapture = useCallback((event: FocusEvent<HTMLDivElement>) => {
@@ -181,9 +192,11 @@ export function AuthEditorialScreen({
     try {
       if (target.matches(':focus-visible')) {
         setKbdPaused(true);
+        setRotationEnabled(false);
       }
     } catch {
       setKbdPaused(true);
+      setRotationEnabled(false);
     }
   }, []);
 
@@ -223,20 +236,14 @@ export function AuthEditorialScreen({
     e.preventDefault();
     setLocalResetNotice(null);
 
-    if (mode === 'login') {
-      if (!emailValid || !passwordValid) {
-        if (!emailValid) setEmailErrorShown(true);
-        if (!passwordValid) setPasswordErrorShown(true);
-        if (!emailValid) {
-          emailInputRef.current?.focus();
-        } else {
-          passwordInputRef.current?.focus();
-        }
-        return;
+    if (!emailValid || !passwordValid) {
+      if (!emailValid) setEmailErrorShown(true);
+      if (!passwordValid) setPasswordErrorShown(true);
+      if (!emailValid) {
+        emailInputRef.current?.focus();
+      } else {
+        passwordInputRef.current?.focus();
       }
-    } else if (email.trim().length > 0 && !emailValid) {
-      setEmailErrorShown(true);
-      emailInputRef.current?.focus();
       return;
     }
 
@@ -253,12 +260,14 @@ export function AuthEditorialScreen({
     }
   };
 
+  const previousSlide = (activeSlide + slides.length - 1) % slides.length;
+  const nextSlide = (activeSlide + 1) % slides.length;
+
   const whyBlock = (
     <div className="auth-why">
       <h2 className="auth-why-title">{t('onboardingJourney.whyTitle')}</h2>
       <p className="auth-why-copy">
-        <strong>{t('onboardingJourney.whyLead')}</strong>{' '}
-        {t('onboardingJourney.whyBody')}
+        <strong>{t('onboardingJourney.whyLead')}</strong> {t('onboardingJourney.whyBody')}
       </p>
       <div className="auth-chips">
         <span className="auth-chip">{t('onboardingJourney.chipModes')}</span>
@@ -280,9 +289,7 @@ export function AuthEditorialScreen({
       >
         <DuoIcon icon={isDarkActive ? Moon01Icon : Sun01Icon} size={16} />
         <span>
-          {isDarkActive
-            ? t('onboardingJourney.themeDark')
-            : t('onboardingJourney.themeLight')}
+          {isDarkActive ? t('onboardingJourney.themeDark') : t('onboardingJourney.themeLight')}
         </span>
       </button>
 
@@ -312,11 +319,16 @@ export function AuthEditorialScreen({
 
         {/* Carrousel à trois cartes superposées */}
         <div
+          id={carouselId}
           ref={vcRef}
           className="auth-vc"
+          role="region"
+          aria-roledescription={t('onboardingJourney.carouselRoleDescription')}
+          aria-label={t('onboardingJourney.verseDeckLabel')}
           data-doc-hidden={docHidden ? 'true' : undefined}
           data-kbd-paused={kbdPaused ? 'true' : undefined}
           data-reduced-motion={reducedMotion ? 'true' : undefined}
+          data-rotation-enabled={rotationEnabled && !reducedMotion ? 'true' : 'false'}
           onPointerDownCapture={() => {
             pointerInteractionRef.current = true;
             setKbdPaused(false);
@@ -337,8 +349,9 @@ export function AuthEditorialScreen({
         >
           <div
             className="auth-stack"
-            role="group"
-            aria-label={t('onboardingJourney.verseDeckLabel')}
+            aria-live={
+              rotationEnabled && !reducedMotion && !docHidden && !kbdPaused ? 'off' : 'polite'
+            }
           >
             {slides.map((slide, idx) => {
               const pos = (idx - activeSlide + slides.length) % slides.length;
@@ -348,8 +361,16 @@ export function AuthEditorialScreen({
               return (
                 <article
                   key={idx}
+                  id={`${carouselId}-slide-${idx + 1}`}
                   className="auth-card"
                   data-p={pos}
+                  role="group"
+                  aria-roledescription={t('onboardingJourney.carouselSlideRoleDescription')}
+                  aria-label={t('onboardingJourney.carouselSlideLabel', {
+                    current: idx + 1,
+                    total: slides.length,
+                    reference: slide.ref,
+                  })}
                   aria-hidden={isFront ? undefined : 'true'}
                 >
                   <div className="auth-card-kicker">{slide.kicker}</div>
@@ -403,9 +424,52 @@ export function AuthEditorialScreen({
           </div>
 
           <div
+            className="auth-carousel-controls"
+            role="group"
+            aria-label={t('onboardingJourney.carouselControlsLabel')}
+          >
+            {!reducedMotion ? (
+              <button
+                type="button"
+                className="auth-carousel-btn auth-carousel-rotation"
+                aria-label={t(
+                  rotationEnabled
+                    ? 'onboardingJourney.pauseSlideRotation'
+                    : 'onboardingJourney.startSlideRotation',
+                )}
+                aria-controls={carouselId}
+                onClick={() => {
+                  setKbdPaused(false);
+                  setRotationEnabled((enabled) => !enabled);
+                }}
+              >
+                <DuoIcon icon={rotationEnabled ? PauseIcon : PlayIcon} size={16} />
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="auth-carousel-btn"
+              aria-label={t('onboardingJourney.previousVerseSlide')}
+              aria-controls={`${carouselId}-slide-${previousSlide + 1}`}
+              onClick={() => selectSlide(previousSlide)}
+            >
+              <DuoIcon icon={ChevronLeftIcon} size={20} />
+            </button>
+            <button
+              type="button"
+              className="auth-carousel-btn"
+              aria-label={t('onboardingJourney.nextVerseSlide')}
+              aria-controls={`${carouselId}-slide-${nextSlide + 1}`}
+              onClick={() => selectSlide(nextSlide)}
+            >
+              <DuoIcon icon={ChevronRightIcon} size={20} />
+            </button>
+          </div>
+
+          <div
             className="auth-bars"
-            role="tablist"
-            aria-label={t('onboardingJourney.verseDeckLabel')}
+            role="group"
+            aria-label={t('onboardingJourney.carouselSlidePickerLabel')}
           >
             {slides.map((slide, idx) => {
               const isActive = idx === activeSlide;
@@ -413,9 +477,13 @@ export function AuthEditorialScreen({
                 <button
                   key={idx}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={slide.ref}
+                  aria-controls={`${carouselId}-slide-${idx + 1}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  aria-label={t('onboardingJourney.showVerseSlide', {
+                    current: idx + 1,
+                    total: slides.length,
+                    reference: slide.ref,
+                  })}
                   data-active={isActive ? 'true' : 'false'}
                   className="auth-bar-btn"
                   onClick={() => selectSlide(idx)}
@@ -472,9 +540,11 @@ export function AuthEditorialScreen({
                 id={emailId}
                 aria-label={t('auth.email')}
                 className="auth-input"
+                name={mode === 'login' ? 'username' : 'email'}
                 type="email"
                 inputMode="email"
-                autoComplete="email"
+                autoComplete={mode === 'login' ? 'username' : 'email'}
+                required
                 enterKeyHint="next"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -502,8 +572,10 @@ export function AuthEditorialScreen({
                   id={passwordId}
                   aria-label={t('onboardingJourney.password')}
                   className="auth-input auth-input--pw"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                  required
                   enterKeyHint="go"
                   value={password}
                   onChange={(e) => {
@@ -577,11 +649,7 @@ export function AuthEditorialScreen({
               </p>
             ) : null}
 
-            <button
-              type="submit"
-              className="auth-submit-btn"
-              disabled={busy}
-            >
+            <button type="submit" className="auth-submit-btn" disabled={busy}>
               {busy ? (
                 <>
                   <span className="auth-spinner" aria-hidden="true" />
@@ -619,4 +687,3 @@ export function AuthEditorialScreen({
 }
 
 export default AuthEditorialScreen;
-

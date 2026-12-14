@@ -29,30 +29,33 @@ export function useSessionSafety() {
    * Safely switch to family context
    * Shows confirmation if session is active
    */
-  const safeSwitchToFamily = useCallback((familyId: string) => {
-    if (hasActiveSession()) {
-      Alert.alert(
-        t('session.activeSessionTitle'),
-        t('session.activeSessionDescription'),
-        [
-          {
-            text: t('common.cancel'),
-            style: 'cancel',
-          },
-          {
-            text: t('session.saveAndContinue'),
-            onPress: () => {
-              // Session will be preserved by the context store
-              switchToFamily(familyId);
+  const safeSwitchToFamily = useCallback(
+    (familyId: string) => {
+      if (hasActiveSession()) {
+        Alert.alert(
+          t('session.activeSessionTitle'),
+          t('session.activeSessionDescription'),
+          [
+            {
+              text: t('common.cancel'),
+              style: 'cancel',
             },
-          },
-        ],
-        { cancelable: true }
-      );
-    } else {
-      switchToFamily(familyId);
-    }
-  }, [hasActiveSession, switchToFamily, t]);
+            {
+              text: t('session.saveAndContinue'),
+              onPress: () => {
+                // Session will be preserved by the context store
+                switchToFamily(familyId);
+              },
+            },
+          ],
+          { cancelable: true },
+        );
+      } else {
+        switchToFamily(familyId);
+      }
+    },
+    [hasActiveSession, switchToFamily, t],
+  );
 
   /**
    * Safely switch to personal context
@@ -75,7 +78,7 @@ export function useSessionSafety() {
             },
           },
         ],
-        { cancelable: true }
+        { cancelable: true },
       );
     } else {
       switchToPersonal();

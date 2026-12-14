@@ -37,7 +37,7 @@ describe('VersyFlow E2E - Onboarding Flow', () => {
         { name: 'welcome', order: 1 },
         { name: 'language-select', order: 2 },
         { name: 'translation-select', order: 3 },
-        { name: 'fsrs-introduction', order: 4 }
+        { name: 'fsrs-introduction', order: 4 },
       ];
 
       expect(steps).toHaveLength(4);
@@ -52,7 +52,7 @@ describe('VersyFlow E2E - Onboarding Flow', () => {
         completed: true,
         completedAt: Date.now(),
         language: 'fr',
-        translation: 'lsg'
+        translation: 'lsg',
       };
 
       expect(onboardingData.completed).toBe(true);

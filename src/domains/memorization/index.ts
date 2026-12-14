@@ -2,13 +2,8 @@
  * Memorization Domain — Barrel Exports
  */
 
-export {
-  MemorizationService,
-} from './service';
-export {
-  SessionEngine,
-  MemorizationSessionEngine,
-} from './session-engine';
+export { MemorizationService } from './service';
+export { SessionEngine, MemorizationSessionEngine } from './session-engine';
 export {
   DEFAULT_MVP_STRATEGY,
   MEMORIZATION_STATUS_ORDER,
@@ -41,7 +36,11 @@ export type {
 export type { IWordFailureTracker } from './tracker';
 export type { MemorizationStorageAdapter } from './storage-adapter';
 export type { IFatigueDetector } from './fatigue-detector';
-export type { IStrategyRecommendor, Recommendation, RecommendationContext } from './strategy-recommender-port';
+export type {
+  IStrategyRecommendor,
+  Recommendation,
+  RecommendationContext,
+} from './strategy-recommender-port';
 export type { IFsrsEngine } from '../fsrs/engine';
 export { Rating } from '../fsrs/engine';
 export { ComparisonEngine } from './comparison-engine';

@@ -51,17 +51,12 @@ export const RecallFlipCard = forwardRef<HTMLButtonElement, RecallFlipCardProps>
   ) {
     const { t } = useTranslation();
     const parsed = useMemo(() => splitScriptureReference(reference), [reference]);
-    const compactNumbers = Boolean(
-      parsed && (parsed.chapter.length + parsed.verses.length > 4),
-    );
+    const compactNumbers = Boolean(parsed && parsed.chapter.length + parsed.verses.length > 4);
     const isLongVerse = text.length > 230;
 
     const faces = (
       <div className="recall-card-rotor">
-        <div
-          className="recall-card-face mem4-face recall-card-front"
-          aria-hidden={flipped}
-        >
+        <div className="recall-card-face mem4-face recall-card-front" aria-hidden={flipped}>
           <div className="mem4-lab">
             <span>{t('workspace.cardFrontSide', 'Recto')}</span>
             <span>{t('workspace.cardFrontPrompt', 'Retrouvez le texte')}</span>
@@ -91,10 +86,7 @@ export const RecallFlipCard = forwardRef<HTMLButtonElement, RecallFlipCardProps>
           </p>
         </div>
 
-        <div
-          className="recall-card-face mem4-face recall-card-back"
-          aria-hidden={!flipped}
-        >
+        <div className="recall-card-face mem4-face recall-card-back" aria-hidden={!flipped}>
           <div className="mem4-lab">
             <span>{t('workspace.cardBackSide', 'Verso')}</span>
             <span>{translationLabel}</span>
@@ -120,10 +112,7 @@ export const RecallFlipCard = forwardRef<HTMLButtonElement, RecallFlipCardProps>
 
     if (onFlip) {
       return (
-        <div
-          className="recall-card-scene select-none"
-          data-flipped={flipped}
-        >
+        <div className="recall-card-scene select-none" data-flipped={flipped}>
           <button
             ref={ref}
             type="button"

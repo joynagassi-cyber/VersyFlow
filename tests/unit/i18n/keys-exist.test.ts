@@ -21,15 +21,9 @@ import { referencedLocaleKeys } from './key-references';
 const ROOT = path.resolve(__dirname, '../../..');
 
 /** Aplatit les objets imbriqués en clés pointées, comme le fait l'init. */
-function flatten(
-  value: unknown,
-  prefix = '',
-  out = new Set<string>(),
-): Set<string> {
+function flatten(value: unknown, prefix = '', out = new Set<string>()): Set<string> {
   if (value && typeof value === 'object') {
-    for (const [key, child] of Object.entries(
-      value as Record<string, unknown>,
-    )) {
+    for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
       const next = prefix ? `${prefix}.${key}` : key;
       if (child && typeof child === 'object') flatten(child, next, out);
       else out.add(next);
@@ -49,23 +43,17 @@ function usedKeys(): { key: string; file: string }[] {
     for (const entry of fs.readdirSync(path.join(ROOT, dir))) {
       const rel = `${dir}/${entry}`;
       if (fs.statSync(path.join(ROOT, rel)).isDirectory()) {
-        if (
-          !['node_modules', 'dist', '__dev'].includes(entry) &&
-          rel !== 'src/i18n/locales'
-        )
+        if (!['node_modules', 'dist', '__dev'].includes(entry) && rel !== 'src/i18n/locales')
           walk(rel);
       } else if (/\.(tsx?|jsx?)$/.test(entry)) {
         const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-        for (const key of referencedLocaleKeys(src, FR))
-          potentialReferences.add(key);
+        for (const key of referencedLocaleKeys(src, FR)) potentialReferences.add(key);
         // Les deux formes statiques : `t('ns.key')` et la forme à deux arguments
         // `t(item.labelKey ?? 'ns.key')`… n'existent pas ; on retient donc aussi
         // les clés passées par constante (`labelKey: 'nav.home'`) dès qu'elles
         // sont littérales et pointées — sinon supprimer un écran ferait croire
         // que ses clés sont devenues inutiles.
-        for (const m of src.matchAll(
-          /(?:\bt|tFor)\s*\(\s*['"]([a-zA-Z][\w.]*)['"]/g,
-        )) {
+        for (const m of src.matchAll(/(?:\bt|tFor)\s*\(\s*['"]([a-zA-Z][\w.]*)['"]/g)) {
           if (m[1].includes('.')) found.push({ key: m[1], file: rel });
         }
         for (const m of src.matchAll(
@@ -76,8 +64,7 @@ function usedKeys(): { key: string; file: string }[] {
       }
     }
   };
-  for (const dir of ['app', 'src'])
-    if (fs.existsSync(path.join(ROOT, dir))) walk(dir);
+  for (const dir of ['app', 'src']) if (fs.existsSync(path.join(ROOT, dir))) walk(dir);
   return found;
 }
 
@@ -90,18 +77,14 @@ describe('clés i18n — toute clé littérale existe', () => {
 
   it('chaque clé existe en `fr`', () => {
     const missing = [
-      ...new Set(
-        used.filter((u) => !FR.has(u.key)).map((u) => `${u.key} (${u.file})`),
-      ),
+      ...new Set(used.filter((u) => !FR.has(u.key)).map((u) => `${u.key} (${u.file})`)),
     ];
     expect(missing.sort()).toEqual([]);
   });
 
   it('chaque clé existe en `en`', () => {
     const missing = [
-      ...new Set(
-        used.filter((u) => !EN.has(u.key)).map((u) => `${u.key} (${u.file})`),
-      ),
+      ...new Set(used.filter((u) => !EN.has(u.key)).map((u) => `${u.key} (${u.file})`)),
     ];
     expect(missing.sort()).toEqual([]);
   });
@@ -117,13 +100,7 @@ describe('clés i18n — toute clé littérale existe', () => {
 });
 
 describe('collecteur de références de traduction', () => {
-  const keys = new Set([
-    'nav.home',
-    'nav.bible',
-    'mode.flashcard',
-    'mode.writing',
-    'unused.key',
-  ]);
+  const keys = new Set(['nav.home', 'nav.bible', 'mode.flashcard', 'mode.writing', 'unused.key']);
   it('collecte appels, tableaux et propriétés sans compter les commentaires', () => {
     expect(
       [
@@ -135,12 +112,11 @@ describe('collecteur de références de traduction', () => {
     ).toEqual(['mode.writing', 'nav.bible', 'nav.home']);
   });
   it('recense les templates comme références potentielles à un segment', () => {
-    expect([...referencedLocaleKeys('t(`mode.${mode}`)', keys)].sort()).toEqual(
-      ['mode.flashcard', 'mode.writing'],
-    );
-    expect([...referencedLocaleKeys('t(`nav.${mode}.label`)', keys)]).toEqual(
-      [],
-    );
+    expect([...referencedLocaleKeys('t(`mode.${mode}`)', keys)].sort()).toEqual([
+      'mode.flashcard',
+      'mode.writing',
+    ]);
+    expect([...referencedLocaleKeys('t(`nav.${mode}.label`)', keys)]).toEqual([]);
   });
   it('ne transforme pas les templates hors traduction en références', () => {
     expect([
@@ -152,10 +128,7 @@ describe('collecteur de références de traduction', () => {
   });
   it('ignore les chaînes inconnues et les faux appels commentés', () => {
     expect([
-      ...referencedLocaleKeys(
-        `const x = 'unknown.key'; /* t('unused.key') */`,
-        keys,
-      ),
+      ...referencedLocaleKeys(`const x = 'unknown.key'; /* t('unused.key') */`, keys),
     ]).toEqual([]);
   });
 });

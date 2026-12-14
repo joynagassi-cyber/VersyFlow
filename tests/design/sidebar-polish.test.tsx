@@ -45,16 +45,14 @@ describe('sidebar utilisable repliée et dépliée', () => {
     useUiStore.setState({ visibleMenuPaths: ['/collections'] });
     rerender(<DesktopRail />);
     expect(screen.getByRole('button', { name: 'nav.review' })).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: 'nav.collections' }),
-    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'nav.collections' })).toBeTruthy();
   });
   it('ancre les réglages hors du menu défilant, sans dupliquer la destination', () => {
-    const {container}=render(<DesktopRail />);
-    const settings=screen.getByRole('button',{name:'nav.settings'});
+    const { container } = render(<DesktopRail />);
+    const settings = screen.getByRole('button', { name: 'nav.settings' });
     expect(settings.closest('.rail-settings')).toBeTruthy();
     expect(container.querySelector('#desktop-rail-navigation')?.contains(settings)).toBe(false);
-    expect(screen.getAllByRole('button',{name:'nav.settings'})).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'nav.settings' })).toHaveLength(1);
   });
   it('affiche la vraie identité locale au pied, sans utilisateur fictif du modèle', () => {
     useAuthStore.setState({
@@ -65,9 +63,9 @@ describe('sidebar utilisable repliée et dépliée', () => {
       },
     });
     render(<DesktopRail />);
-    expect(
-      screen.getByRole('button', { name: 'nav.profile — Marie Test' }),
-    ).toHaveTextContent('marie@example.test');
+    expect(screen.getByRole('button', { name: 'nav.profile — Marie Test' })).toHaveTextContent(
+      'marie@example.test',
+    );
     expect(screen.queryByText('Nadia Rahman')).toBeNull();
   });
 });

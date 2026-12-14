@@ -8,13 +8,7 @@ import {
 
 describe('Boucle mode complémentaire — chaîne de recommandation', () => {
   it('l’ordre de la boucle est l’échelle pédagogique complète', () => {
-    expect(MODE_LOOP_ORDER).toEqual([
-      'reveal',
-      'mask',
-      'cards',
-      'reference',
-      'write',
-    ]);
+    expect(MODE_LOOP_ORDER).toEqual(['reveal', 'mask', 'cards', 'reference', 'write']);
   });
 
   it('chaîne complète réussie : Révéler → Masquer → Cartes → Référence → Écrire', () => {

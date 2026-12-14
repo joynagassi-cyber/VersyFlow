@@ -7,8 +7,8 @@
 
 ## 1. Ce qu'on voit, et pourquoi
 
-Ressenti de départ : *« on voit juste des duotone en monochrome, et quand on
-s'approche la couleur active prend le contrôle »*.
+Ressenti de départ : _« on voit juste des duotone en monochrome, et quand on
+s'approche la couleur active prend le contrôle »_.
 
 Ce n'est ni un problème de jeu d'icônes, ni une fatalité du duotone. Trois
 faits, vérifiés dans le code :
@@ -52,13 +52,13 @@ laisser les icônes redevenir monochromes en silence.
 
 ## 3. Les cinq règles
 
-| | Règle | Repos | Survol | Actif | Risque |
-| --- | --- | --- | --- | --- | --- |
-| **0** | Aujourd'hui | encre `--mut`, second calque même teinte | bascule vers `--acc` | `--acc` + pastille 10 % | la bascule au survol ; gris sans identité |
-| **A** | **Vrai duotone** | encre `--tx` teintée, masse `--acc` 24 % | pastille 7 %, voile 30 % — **la teinte ne bouge plus** | `--acc-text`, voile 36 %, pastille 11 % | demande un réglage par thème (contraste du voile) |
-| **B** | **Pastille** | encre franche `--tx`, second calque même teinte 26 % | pastille `--acc` 7 % | `--acc-text` + pastille 13 % + filet 34 % | très sobre, parfois trop : peu de « duotone » |
-| **C** | **Remplissage** | creux : `--mut`, voile 10 % | encre remontée, voile 20 % | plein : `--acc-text`, voile 48 % | l'actif crie plus fort que B |
-| **D** | **Deux accents** | `--acc-text` + `--acc2` 42 % | pastille 8 % | `--acc` 55 % + pastille 14 % | sur un preset saturé, deux teintes voisines se disputent |
+|       | Règle            | Repos                                                | Survol                                                 | Actif                                     | Risque                                                   |
+| ----- | ---------------- | ---------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- | -------------------------------------------------------- |
+| **0** | Aujourd'hui      | encre `--mut`, second calque même teinte             | bascule vers `--acc`                                   | `--acc` + pastille 10 %                   | la bascule au survol ; gris sans identité                |
+| **A** | **Vrai duotone** | encre `--tx` teintée, masse `--acc` 24 %             | pastille 7 %, voile 30 % — **la teinte ne bouge plus** | `--acc-text`, voile 36 %, pastille 11 %   | demande un réglage par thème (contraste du voile)        |
+| **B** | **Pastille**     | encre franche `--tx`, second calque même teinte 26 % | pastille `--acc` 7 %                                   | `--acc-text` + pastille 13 % + filet 34 % | très sobre, parfois trop : peu de « duotone »            |
+| **C** | **Remplissage**  | creux : `--mut`, voile 10 %                          | encre remontée, voile 20 %                             | plein : `--acc-text`, voile 48 %          | l'actif crie plus fort que B                             |
+| **D** | **Deux accents** | `--acc-text` + `--acc2` 42 %                         | pastille 8 %                                           | `--acc` 55 % + pastille 14 %              | sur un preset saturé, deux teintes voisines se disputent |
 
 ## 4. Recommandation
 
@@ -80,8 +80,8 @@ laisser les icônes redevenir monochromes en silence.
 
 ```css
 .solar.solar-accent {
-  --solar-secondary-color: var(--acc);      /* le duotone existe enfin */
-  --solar-secondary-opacity: 0.24;          /* masse visible, pas criarde */
+  --solar-secondary-color: var(--acc); /* le duotone existe enfin */
+  --solar-secondary-opacity: 0.24; /* masse visible, pas criarde */
   color: color-mix(in srgb, var(--tx) 82%, var(--mut));
 }
 ```
@@ -91,11 +91,11 @@ la teinte : c'est ce qui supprime la bascule.
 
 ### B — le contenant
 
-| État | Fond | Encre | Filet | Masse |
-| --- | --- | --- | --- | --- |
-| repos | transparent | `--tx` 82 % | — | 24 % |
-| survol / focus | `--acc` 7 % | inchangée | — | 30 % |
-| actif | `--acc` 13 % | `--acc-text` | `--acc` 34 % | 36 % |
+| État           | Fond         | Encre        | Filet        | Masse |
+| -------------- | ------------ | ------------ | ------------ | ----- |
+| repos          | transparent  | `--tx` 82 %  | —            | 24 %  |
+| survol / focus | `--acc` 7 %  | inchangée    | —            | 30 %  |
+| actif          | `--acc` 13 % | `--acc-text` | `--acc` 34 % | 36 %  |
 
 Trois signaux à l'actif, dont deux indépendants de la teinte.
 
@@ -120,10 +120,10 @@ densité du duotone se lit même quand la teinte ne se distingue pas.
 
 ### Mesures
 
-| | Encre au repos | Contraste sur le fond | Avant |
-| --- | --- | --- | --- |
-| thème clair | `#271c2a` | **16,3:1** | 8,2:1 |
-| thème sombre | `#eaeaea` | **14,9:1** | 10,2:1 |
+|              | Encre au repos | Contraste sur le fond | Avant  |
+| ------------ | -------------- | --------------------- | ------ |
+| thème clair  | `#271c2a`      | **16,3:1**            | 8,2:1  |
+| thème sombre | `#eaeaea`      | **14,9:1**            | 10,2:1 |
 
 Aucune valeur figée : tout dérive de `--acc`, `--acc2`, `--acc-text`, `--tx`,
 `--mut`. Les 39 presets et les quatre presets de verre suivent.

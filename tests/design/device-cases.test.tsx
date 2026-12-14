@@ -97,8 +97,12 @@ describe('coques — rendu du laboratoire', () => {
     const frames = [...document.querySelectorAll('iframe')] as HTMLIFrameElement[];
     expect(frames).toHaveLength(2);
 
-    const mobile = frames.find((f) => new URL(f.src, 'http://localhost').searchParams.get('preview') === 'mobile');
-    const desktop = frames.find((f) => new URL(f.src, 'http://localhost').searchParams.get('preview') === 'desktop');
+    const mobile = frames.find(
+      (f) => new URL(f.src, 'http://localhost').searchParams.get('preview') === 'mobile',
+    );
+    const desktop = frames.find(
+      (f) => new URL(f.src, 'http://localhost').searchParams.get('preview') === 'desktop',
+    );
     expect(phone?.contains(mobile!)).toBe(true);
     expect(monitor?.contains(desktop!)).toBe(true);
     // La version mobile n'est pas dans la coque de bureau, et réciproquement.
@@ -146,9 +150,7 @@ describe('coques — rendu du laboratoire', () => {
 
 describe('coques — échelle de projection', () => {
   it('ne dépasse jamais 1 : un petit appareil n’est pas agrandi', () => {
-    expect(
-      fitScale('mobile', 390, 844, { availableWidth: 2000, availableHeight: 2000 }),
-    ).toBe(1);
+    expect(fitScale('mobile', 390, 844, { availableWidth: 2000, availableHeight: 2000 })).toBe(1);
   });
 
   it('se borne à la largeur quand la colonne est étroite', () => {

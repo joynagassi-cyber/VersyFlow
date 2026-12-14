@@ -74,13 +74,29 @@ export const BIBLE_FONTS: BibleFontEntry[] = [
     family: "'Merriweather', 'Noto Serif', Georgia, serif",
   },
   // Legacy / secondary families preserved so existing saved preferences never break:
-  { id: 'eb-garamond', label: 'EB Garamond', family: "'EB Garamond', 'Noto Serif', Georgia, serif" },
-  { id: 'crimson-pro', label: 'Crimson Pro', family: "'Crimson Pro', 'Noto Serif', Georgia, serif" },
-  { id: 'libre-baskerville', label: 'Libre Baskerville', family: "'Libre Baskerville', 'Noto Serif', Georgia, serif" },
+  {
+    id: 'eb-garamond',
+    label: 'EB Garamond',
+    family: "'EB Garamond', 'Noto Serif', Georgia, serif",
+  },
+  {
+    id: 'crimson-pro',
+    label: 'Crimson Pro',
+    family: "'Crimson Pro', 'Noto Serif', Georgia, serif",
+  },
+  {
+    id: 'libre-baskerville',
+    label: 'Libre Baskerville',
+    family: "'Libre Baskerville', 'Noto Serif', Georgia, serif",
+  },
   { id: 'bitter', label: 'Bitter', family: "'Bitter', 'Noto Serif', Georgia, serif" },
   { id: 'noto-serif', label: 'Noto Serif', family: "'Noto Serif', Georgia, serif" },
   // Playfair Display retired from passage choices (§4.1/§4.2: high-contrast display face), kept only for legacy reads:
-  { id: 'playfair-display', label: 'Playfair Display', family: "'Playfair Display', 'Noto Serif', Georgia, serif" },
+  {
+    id: 'playfair-display',
+    label: 'Playfair Display',
+    family: "'Playfair Display', 'Noto Serif', Georgia, serif",
+  },
 ];
 
 export const DEFAULT_BIBLE_FONT_ID = 'source-serif-4';
@@ -101,11 +117,51 @@ export interface ReadingSizeStep {
 }
 
 export const READING_SIZE_STEPS: ReadingSizeStep[] = [
-  { id: 'compact', labelKey: 'settings.sizeStep.compact', defaultLabel: 'Compact', sizePx: 16, sizeRem: 1, lineHeight: 1.58, opsz: 16 },
-  { id: 'confort', labelKey: 'settings.sizeStep.confort', defaultLabel: 'Confort', sizePx: 18, sizeRem: 1.125, lineHeight: 1.64, opsz: 18 },
-  { id: 'lecture', labelKey: 'settings.sizeStep.lecture', defaultLabel: 'Lecture', sizePx: 19, sizeRem: 1.1875, lineHeight: 1.68, opsz: 19 },
-  { id: 'ample', labelKey: 'settings.sizeStep.ample', defaultLabel: 'Ample', sizePx: 21, sizeRem: 1.3125, lineHeight: 1.72, opsz: 21 },
-  { id: 'large', labelKey: 'settings.sizeStep.large', defaultLabel: 'Très grand', sizePx: 24, sizeRem: 1.5, lineHeight: 1.75, opsz: 20 },
+  {
+    id: 'compact',
+    labelKey: 'settings.sizeStep.compact',
+    defaultLabel: 'Compact',
+    sizePx: 16,
+    sizeRem: 1,
+    lineHeight: 1.58,
+    opsz: 16,
+  },
+  {
+    id: 'confort',
+    labelKey: 'settings.sizeStep.confort',
+    defaultLabel: 'Confort',
+    sizePx: 18,
+    sizeRem: 1.125,
+    lineHeight: 1.64,
+    opsz: 18,
+  },
+  {
+    id: 'lecture',
+    labelKey: 'settings.sizeStep.lecture',
+    defaultLabel: 'Lecture',
+    sizePx: 19,
+    sizeRem: 1.1875,
+    lineHeight: 1.68,
+    opsz: 19,
+  },
+  {
+    id: 'ample',
+    labelKey: 'settings.sizeStep.ample',
+    defaultLabel: 'Ample',
+    sizePx: 21,
+    sizeRem: 1.3125,
+    lineHeight: 1.72,
+    opsz: 21,
+  },
+  {
+    id: 'large',
+    labelKey: 'settings.sizeStep.large',
+    defaultLabel: 'Très grand',
+    sizePx: 24,
+    sizeRem: 1.5,
+    lineHeight: 1.75,
+    opsz: 20,
+  },
 ];
 
 export function findNearestSizeStep(sizePx: number): ReadingSizeStep {
@@ -167,7 +223,9 @@ const FONT_MODULES: Record<string, () => Promise<unknown>> = {
 };
 
 export function findBibleFont(id: string | null | undefined): BibleFontEntry {
-  return BIBLE_FONTS.find((f) => f.id === id) ?? BIBLE_FONTS.find((f) => f.id === DEFAULT_BIBLE_FONT_ID)!;
+  return (
+    BIBLE_FONTS.find((f) => f.id === id) ?? BIBLE_FONTS.find((f) => f.id === DEFAULT_BIBLE_FONT_ID)!
+  );
 }
 
 export function loadBibleFont(id: string): Promise<void> {
@@ -217,11 +275,36 @@ export interface UiFontEntry {
 
 export const UI_FONTS: UiFontEntry[] = [
   { id: 'system', label: 'Police du thème', family: '', style: 'Interface système native' },
-  { id: 'playfair-display', label: 'Playfair — Éditorial', family: "'Playfair Display', Georgia, serif", style: 'Élégant, haut de gamme' },
-  { id: 'lora', label: 'Lora — Littéraire', family: "'Lora', Georgia, serif", style: 'Doux et chaleureux' },
-  { id: 'spectral', label: 'Spectral — Raffiné', family: "'Spectral', Georgia, serif", style: 'Fin et précieux' },
-  { id: 'crimson-pro', label: 'Crimson — Classique', family: "'Crimson Pro', Georgia, serif", style: 'Traditionnel et noble' },
-  { id: 'merriweather', label: 'Merriweather — Lecture', family: "'Merriweather', Georgia, serif", style: 'Robuste et lisible' },
+  {
+    id: 'playfair-display',
+    label: 'Playfair — Éditorial',
+    family: "'Playfair Display', Georgia, serif",
+    style: 'Élégant, haut de gamme',
+  },
+  {
+    id: 'lora',
+    label: 'Lora — Littéraire',
+    family: "'Lora', Georgia, serif",
+    style: 'Doux et chaleureux',
+  },
+  {
+    id: 'spectral',
+    label: 'Spectral — Raffiné',
+    family: "'Spectral', Georgia, serif",
+    style: 'Fin et précieux',
+  },
+  {
+    id: 'crimson-pro',
+    label: 'Crimson — Classique',
+    family: "'Crimson Pro', Georgia, serif",
+    style: 'Traditionnel et noble',
+  },
+  {
+    id: 'merriweather',
+    label: 'Merriweather — Lecture',
+    family: "'Merriweather', Georgia, serif",
+    style: 'Robuste et lisible',
+  },
 ];
 
 export function findUiFont(id: string | null | undefined): UiFontEntry {
@@ -234,7 +317,9 @@ export function uiFontFamilyOf(id: string | null | undefined): string | undefine
 }
 
 /** Preserved for theme resolution compatibility; D2 removes the separate UI font picker from Settings. */
-export const APPEARANCE_UI_FONTS = UI_FONTS.filter((font) => ['system', 'lora', 'spectral'].includes(font.id));
+export const APPEARANCE_UI_FONTS = UI_FONTS.filter((font) =>
+  ['system', 'lora', 'spectral'].includes(font.id),
+);
 
 /** D1 — 5 named reading personalities (Playfair Display excluded from body passages). */
 export const READING_PERSONALITIES = BIBLE_FONTS.filter((font) =>

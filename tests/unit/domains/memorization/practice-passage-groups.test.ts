@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  GROUP_MAX_WORDS,
-  splitVerseInOrder,
-} from '@/domains/memorization/practice-passage';
+import { GROUP_MAX_WORDS, splitVerseInOrder } from '@/domains/memorization/practice-passage';
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 const groups = (text: string) => splitVerseInOrder(text);
@@ -64,8 +61,7 @@ describe('sectionnement de la révélation par phrase', () => {
   });
 
   it('conserve exactement les espaces, retours et caractères spéciaux', () => {
-    const text =
-      '  Premier point.   Deuxième phrase, avec  une virgule ; puis la fin.  ';
+    const text = '  Premier point.   Deuxième phrase, avec  une virgule ; puis la fin.  ';
     expect(groups(text).join('')).toBe(text);
   });
 

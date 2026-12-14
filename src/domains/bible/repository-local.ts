@@ -121,9 +121,7 @@ export function parseTranslationData(
   const canonicalOnly = options.canonicalOnly ?? true;
   const result = BibleTranslationDataSchema.safeParse(raw);
   if (!result.success) {
-    const issues = result.error.issues
-      .map((i) => `${i.path.join('.')}: ${i.message}`)
-      .join('; ');
+    const issues = result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
     throw new Error(`Invalid Bible translation dataset: ${issues}`);
   }
   // `safeParse` keeps Zod's tuple type on `books`. Spreading `result.data`
@@ -133,9 +131,7 @@ export function parseTranslationData(
   // The 66-book canon is the source of truth: datasets that carry extra
   // book slots (apocrypha, intro matter…) are trimmed here so every
   // consumer of `parseTranslationData` sees at most the canonical books.
-  const finalBooks = canonicalOnly
-    ? filterCanonicalBooks(normalizedBooks)
-    : normalizedBooks;
+  const finalBooks = canonicalOnly ? filterCanonicalBooks(normalizedBooks) : normalizedBooks;
   return {
     id: result.data.id,
     language: result.data.language,
@@ -238,7 +234,7 @@ export class LocalBibleRepository implements ILocalBibleRepository {
     // (hand-rolled `IBibleTextSource` implementations, raw JSON).
     const data = await this.source.load(translationId);
     const normalized: BibleTranslationData = this.canonicalOnly
-      ? { ...data, books: filterCanonicalBooks(data.books) } as BibleTranslationData
+      ? ({ ...data, books: filterCanonicalBooks(data.books) } as BibleTranslationData)
       : data;
     this.cache.set(translationId, normalized);
     return normalized;

@@ -7,6 +7,7 @@
 ## 1. Stratégie i18n Globale
 
 ### Principe Fondamental
+
 Deux systèmes d'internationalisation **complètement indépendants**:
 
 1. **Langue de l'interface (UILanguage)**: textes de l'application entière
@@ -15,6 +16,7 @@ Deux systèmes d'internationalisation **complètement indépendants**:
 Ces deux choix sont orthogonaux et modifiables à tout moment dans les paramètres.
 
 ### Distinction Critique
+
 - **UI Language** = COMMENT l'utilisateur interagit avec l'app
 - **Bible Translation** = QUEL contenu biblique l'utilisateur voit
 - Ces deux sélectionssont **jamais couplées**
@@ -26,15 +28,16 @@ Ces deux choix sont orthogonaux et modifiables à tout moment dans les paramètr
 
 ### Liste des Langues
 
-| Code | Nom natif | Nom en français | RTL | Priorité |
-|------|-----------|-----------------|-----|----------|
-| fr | Français | French | Non | MUST |
-| en | English | Anglais | Non | MUST |
-| ar | العربية | Arabe | OUI | MUST |
-| de | Deutsch | Allemand | Non | SHOULD |
-| zh | 中文 | Chinois (simplifié) | Non | SHOULD |
+| Code | Nom natif | Nom en français     | RTL | Priorité |
+| ---- | --------- | ------------------- | --- | -------- |
+| fr   | Français  | French              | Non | MUST     |
+| en   | English   | Anglais             | Non | MUST     |
+| ar   | العربية   | Arabe               | OUI | MUST     |
+| de   | Deutsch   | Allemand            | Non | SHOULD   |
+| zh   | 中文      | Chinois (simplifié) | Non | SHOULD   |
 
 ### Nombres de clés de traduction par langue
+
 Environ 150-200 clés de traduction pour le MVP (estimé après specification screens).
 
 ---
@@ -56,6 +59,7 @@ src/i18n/
 ```
 
 ### Exemple de fichier de locale (fr.json)
+
 ```json
 {
   "common": {
@@ -173,6 +177,7 @@ src/i18n/
 ## 4. Hook d'Internationalisation
 
 ### Implémentation useI18n
+
 ```typescript
 // src/i18n/hooks.ts
 import { useState, useEffect, useCallback } from 'react';
@@ -180,17 +185,17 @@ import { I18nService } from './i18n-service';
 
 export function useI18n() {
   const service = I18nService.getInstance();
-  
+
   const t = useCallback((key: string, params?: Record<string, string | number>): string => {
     return service.translate(key, params);
   }, []);
-  
+
   const setLanguage = useCallback((lang: string) => {
     service.setLanguage(lang);
   }, []);
-  
+
   const isRTL = service.isRTL();
-  
+
   return { t, setLanguage, isRTL };
 }
 
@@ -198,6 +203,7 @@ export { I18nService };
 ```
 
 ### Service i18n
+
 ```typescript
 // src/i18n/i18n-service.ts
 import * as frenchLocales from './locales/fr.json';
@@ -211,35 +217,35 @@ const FALLBACK_LANGUAGE = 'en'; // English as global fallback
 export class I18nService {
   private language = 'fr';
   private translations: Record<string, string> = {};
-  
+
   translate(key: string, params?: Record<string, string | number>): string {
     let value = this.getNestedValue(this.translations, key);
-    
+
     // Fallback chain: selected → EN → FR → key itself
     if (!value) {
       value = this.fallbackChain(key);
     }
-    
+
     // Apply parameters: "{count} versets" → "3 versets"
     if (params) {
       Object.entries(params).forEach(([k, v]) => {
         value = value!.replace(`{${k}}`, String(v));
       });
     }
-    
+
     return value;
   }
-  
+
   setLanguage(lang: string): void {
     this.language = lang;
     this.translations = (LOCALES[lang] || LOCALES[FALLBACK_LANGUAGE]) as Record<string, string>;
     // Update app layout direction for RTL
   }
-  
+
   isRTL(): boolean {
     return RTL_LANGUAGES.includes(this.language);
   }
-  
+
   private fallbackChain(key: string): string {
     if (key in (LOCALES[FALLBACK_LANGUAGE] as object)) {
       return this.getNestedValue(LOCALES[FALLBACK_LANGUAGE], key) || key;
@@ -249,12 +255,14 @@ export class I18nService {
     }
     return key; // Final fallback: return the key itself
   }
-  
+
   private getNestedValue(obj: Record<string, unknown>, path: string): string | undefined {
     return path.split('.').reduce((acc, part) => acc?.[part], obj) as string | undefined;
   }
-  
-  static getInstance(): I18nService { /* singleton */ }
+
+  static getInstance(): I18nService {
+    /* singleton */
+  }
 }
 ```
 
@@ -263,15 +271,18 @@ export class I18nService {
 ## 5. Gestion RTL (Right-to-Left)
 
 ### Détection automatique
+
 Quand `language === 'ar'` (ou autre langue RTL), `isRTL()` retourne `true`.
 
 ### Impact sur l'UI
+
 - **Layout direction**: Tout flexbox passe de `row` à `row-reverse`, de `ltr` à `rtl` padding/margin
 - **Navigation push**: Slide from right devient slide from left
 - **Icons**: Certains icons doivent être mirrorés (flèche, bookmark)
 - **Texte**: Direction du texte forcée en RTL
 
 ### Mise en œuvre React Native
+
 ```typescript
 import { I18nManager } from 'react-native';
 import { useI18n } from '@/i18n/hooks';
@@ -286,6 +297,7 @@ useEffect(() => {
 ```
 
 ### Composants RTL-aware
+
 - Tous les composants doivent utiliser `start`/`end` au lieu de `left`/`right`
 - Utiliser Logical Properties CSS-equivalent en RN (marginStart, paddingEnd...)
 
@@ -302,10 +314,11 @@ Le système supporte le `{plural}` dans les chaînes de traduction:
 ```
 
 À l'utilisation:
+
 ```typescript
-t('home.reviewDue', { count: 1, plural: '' })           // "1 verset à réviser"
-t('home.reviewDue', { count: 3, plural: 's' })           // "3 versets à réviser"
-t('home.reviewDue', { count: 0, plural: 's' })           // "0 versets à réviser"
+t('home.reviewDue', { count: 1, plural: '' }); // "1 verset à réviser"
+t('home.reviewDue', { count: 3, plural: 's' }); // "3 versets à réviser"
+t('home.reviewDue', { count: 0, plural: 's' }); // "0 versets à réviser"
 ```
 
 Note: Pour le MVP, la pluralisation est basique (ajout 's'). Les cas complexes seront gérés par `Intl.PluralRules` en V1+.
@@ -315,6 +328,7 @@ Note: Pour le MVP, la pluralisation est basique (ajout 's'). Les cas complexes s
 ## 7. Ajout d'une Nouvelle Langue UI
 
 ### Processus zero-code-change
+
 1. Créer `src/i18n/{code}.json` en copiant `en.json`
 2. Traduire toutes les valeurs (les clés restent identiques)
 3. Ajouter le code dans SUPPORTED_LANGUAGES list dans `config.ts`
@@ -323,4 +337,4 @@ Note: Pour le MVP, la pluralisation est basique (ajout 's'). Les cas complexes s
 
 ---
 
-*Document approuvé. Transmis à l'Agent H pour FSRS Domain.*
+_Document approuvé. Transmis à l'Agent H pour FSRS Domain._

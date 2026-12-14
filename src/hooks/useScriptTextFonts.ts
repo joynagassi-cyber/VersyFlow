@@ -6,17 +6,14 @@ import { textScriptLocales } from '@/i18n/text-script-fonts';
 /** Content-local fallback: never mutate the UI language, direction or root font.
  * Generated faces exclude Latin, so mixed quotes retain the user's Latin font.
  */
-export function useScriptTextFonts(
-  text: string,
-  languageHint?: string,
-): CSSProperties {
+export function useScriptTextFonts(text: string, languageHint?: string): CSSProperties {
   const localesKey = useMemo(
     () => textScriptLocales(text, languageHint).join('|'),
     [text, languageHint],
   );
   useEffect(() => {
     if (!localesKey) return;
-    void Promise.all(localesKey.split('|').map(locale => preloadScriptFont(locale))).catch(
+    void Promise.all(localesKey.split('|').map((locale) => preloadScriptFont(locale))).catch(
       (error) => {
         console.warn('[i18n] Content script font unavailable', error);
       },

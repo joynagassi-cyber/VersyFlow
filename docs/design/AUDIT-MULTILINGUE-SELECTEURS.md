@@ -5,6 +5,7 @@
 La capture montrait le menu natif du système ouvert depuis « Active version language ». Ce contrôle appartenait à `app/comparison/translation.tsx` : il n’était pas couvert par la précédente vérification de la fenêtre « Ajouter une version ».
 
 Il est remplacé par `LanguageChoice`, construit sur les composants Dialog/Input et les icônes du design system déjà présents :
+
 - déclencheur d’au moins 48 px, texte normal et traduit, couleurs du thème ;
 - fenêtre limitée à 480 px de large et 680 px de haut, toujours bornée par le viewport ;
 - recherche visible hors de la zone de défilement, recherche insensible aux accents par code/nom localisé/nom connu ;
@@ -21,11 +22,11 @@ Le dernier `select` natif visible repéré dans les composants produit, celui du
 
 ### Sélecteur de comparaison : 6 cas navigateur
 
-| Largeur | Interface | Thèmes |
-|---|---|---|
-| 320 px | arabe / RTL | clair et sombre |
-| 390 px | français | clair et sombre |
-| 1440 px | anglais | clair et sombre |
+| Largeur | Interface   | Thèmes          |
+| ------- | ----------- | --------------- |
+| 320 px  | arabe / RTL | clair et sombre |
+| 390 px  | français    | clair et sombre |
+| 1440 px | anglais     | clair et sombre |
 
 Chaque cas vérifie : fenêtre entièrement dans le viewport, absence de select natif dans la fenêtre, recherche « anglais », sélection effective, fermeture Échap, retour du focus, recherche vide de résultats et retour au choix automatique. Captures `validation/audit-multilingual/picker-*.png` ; résultats `language-picker.json`. Cette campagne a été rejouée après le dernier build du contrôle.
 
@@ -34,6 +35,7 @@ Chaque cas vérifie : fenêtre entièrement dans le viewport, absence de select 
 `audit-route-matrix.cjs` parcourt 95 URL/scénarios dans trois configurations : 390 FR clair, 1440 EN sombre, 320 AR sombre. Les routes dynamiques sont concrétisées avec un livre/chapitre connu ou un identifiant volontairement absent pour les membres/défis. Un scénario de comparaison contient Jean 3:16. Les trois combinaisons ne constituent pas le produit cartésien de toutes les langues, thèmes et largeurs.
 
 Résultat des contrôles exécutés :
+
 - 0 exception JavaScript relevée ;
 - 0 débordement horizontal documentaire ;
 - 0 clé brute détectée par le motif de clés surveillé ;
@@ -47,6 +49,7 @@ Après correction du Select de courbe mémoire et de la normalisation des langue
 ### États dynamiques Collections : 6 cas navigateur
 
 FR 390 / EN 1440 / AR 320 :
+
 - stockage volontairement corrompu → alerte visible → réessai → données corrompues conservées (pas d’effacement silencieux) ;
 - stockage vide → création avec nom long / arabe → sauvegarde → tentative de doublon → alerte visible.
 
@@ -63,6 +66,7 @@ Aucun débordement documentaire sur ces six cas. Les écritures sont locales au 
 ## Fiabilisation de l’inventaire
 
 Deux scripts supposaient que les attributs `<Route>` tenaient sur une ligne. Depuis le formatage multiligne, ils signalaient à tort des écrans/parcours absents. Ils lisent désormais l’AST JSX avec TypeScript, sans dépendance ajoutée :
+
 - `screen-coverage.mjs` : **60/60 prototypes rattachés** à une destination existante ;
 - `journey-inventory.mjs` : **16/16 parcours rattachés** à routes/fichiers/tests selon ses critères statiques ;
 - 101 chemins déclarés détectés, avant retrait des parents, alias et routes techniques.

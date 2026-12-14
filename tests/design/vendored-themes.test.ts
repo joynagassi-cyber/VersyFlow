@@ -88,7 +88,8 @@ describe('thèmes vendus — intégrité de la génération', () => {
     for (const block of blocks) {
       for (const token of required) {
         const value = tokenIn(block.body, token);
-        if (!value || !HEX.test(value)) missing.push(`${block.name}${block.dark ? ' (sombre)' : ''} → --${token}`);
+        if (!value || !HEX.test(value))
+          missing.push(`${block.name}${block.dark ? ' (sombre)' : ''} → --${token}`);
       }
     }
     expect(missing).toEqual([]);
@@ -117,7 +118,11 @@ describe('thèmes vendus — intégrité de la génération', () => {
       expect(dark, theme.id).toBeDefined();
       // Mêmes valeurs de couleur : seuls l'ordre des lignes peut différer.
       const colors = (body: string) =>
-        [...body.matchAll(/--(?!radius|tracking|spacing|font|shadow)[a-z0-9-]+:\s*(#[0-9a-f]{6});/g)]
+        [
+          ...body.matchAll(
+            /--(?!radius|tracking|spacing|font|shadow)[a-z0-9-]+:\s*(#[0-9a-f]{6});/g,
+          ),
+        ]
           .map((m) => m[0])
           .sort();
       expect(colors(light!.body)).toEqual(colors(dark!.body));
@@ -175,7 +180,10 @@ describe('thèmes vendus — accessibilité', () => {
         const bg = tokenIn(block.body, bgToken);
         if (!fg || !bg) continue;
         const ratio = contrast(fg, bg);
-        if (ratio < TARGET) bad.push(`${block.name}${block.dark ? ' (sombre)' : ''} ${fgToken}/${bgToken} = ${ratio.toFixed(2)}`);
+        if (ratio < TARGET)
+          bad.push(
+            `${block.name}${block.dark ? ' (sombre)' : ''} ${fgToken}/${bgToken} = ${ratio.toFixed(2)}`,
+          );
       }
     }
     expect(bad).toEqual([]);
@@ -190,7 +198,10 @@ describe('thèmes vendus — accessibilité', () => {
         const bg = tokenIn(block.body, surface);
         if (!bg) continue;
         const ratio = contrast(fg, bg);
-        if (ratio < TARGET) bad.push(`${block.name}${block.dark ? ' (sombre)' : ''} muted-foreground/${surface} = ${ratio.toFixed(2)}`);
+        if (ratio < TARGET)
+          bad.push(
+            `${block.name}${block.dark ? ' (sombre)' : ''} muted-foreground/${surface} = ${ratio.toFixed(2)}`,
+          );
       }
     }
     expect(bad).toEqual([]);

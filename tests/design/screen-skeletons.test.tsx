@@ -176,9 +176,13 @@ describe('squelettes — géométrie', () => {
     expect(books.container.querySelectorAll('.bg-surface.p-4').length).toBe(7);
     books.unmount();
 
-    const chapters = render(<BibleExplorerSkeleton label="Chargement des chapitres…" layout="chapters" />);
+    const chapters = render(
+      <BibleExplorerSkeleton label="Chargement des chapitres…" layout="chapters" />,
+    );
     expect(chapters.container.querySelectorAll('.grid.grid-cols-5 > div').length).toBe(25);
-    expect(chapters.container.querySelector('[role="status"]')?.getAttribute('aria-busy')).toBe('true');
+    expect(chapters.container.querySelector('[role="status"]')?.getAttribute('aria-busy')).toBe(
+      'true',
+    );
   });
 
   it('annonce le chargement, masque le décor', () => {
@@ -222,10 +226,19 @@ describe('squelettes — géométrie', () => {
   });
 
   it('le lecteur garde le livre et le chapitre réels au-dessus du texte attendu', () => {
-    const { container, getByText } = render(<BibleReaderSkeleton label="Ouverture de Genèse 3…" bookName="Genèse" chapter={3} translation="LSG" />);
+    const { container, getByText } = render(
+      <BibleReaderSkeleton
+        label="Ouverture de Genèse 3…"
+        bookName="Genèse"
+        chapter={3}
+        translation="LSG"
+      />,
+    );
     expect(getByText('Genèse')).toBeTruthy();
     expect(container.querySelector('.chapter-number')?.textContent).toBe('3');
-    expect(container.querySelectorAll('.verse-text-skeleton-line').length).toBeGreaterThanOrEqual(9);
+    expect(container.querySelectorAll('.verse-text-skeleton-line').length).toBeGreaterThanOrEqual(
+      9,
+    );
     expect(container.querySelector('.bible-card,.reading-card')).toBeNull();
     expect(container.querySelector('.chapter-numeral')).toBeNull();
   });
@@ -364,7 +377,13 @@ describe('squelettes — géométrie', () => {
 
   it('le tableau de bord couvre ses six vignettes et ses trois cadres larges', () => {
     const dash = readFileSync(join(root, 'src/components/charts/StatsDashboard.tsx'), 'utf8');
-    for (const ghost of ['WeekStripGhost', 'RingGhost', 'DotMatrixGhost', 'GroupedBarsGhost', 'StackedBarGhost']) {
+    for (const ghost of [
+      'WeekStripGhost',
+      'RingGhost',
+      'DotMatrixGhost',
+      'GroupedBarsGhost',
+      'StackedBarGhost',
+    ]) {
       expect(dash).toContain(ghost);
     }
     // Les trois `wide` du tableau chargé (heatmap, courbe, série).

@@ -11,7 +11,11 @@
  */
 
 import type { IStorage } from '@/infrastructure/storage/storage-types';
-import type { TelemetryEvent, TelemetryQueueItem, TelemetrySummary } from '@/domains/telemetry/entities';
+import type {
+  TelemetryEvent,
+  TelemetryQueueItem,
+  TelemetrySummary,
+} from '@/domains/telemetry/entities';
 import type { ITelemetry } from '@/domains/telemetry/it-telemetry';
 import type { ITelemetryUploadPort } from '@/infrastructure/telemetry/upload-adapter';
 
@@ -75,7 +79,7 @@ export class TelemetryService implements ITelemetry {
    */
   async flush(): Promise<void> {
     const now = Date.now();
-    this.queue = this.queue.filter(item => now - item.queuedAt <= RETENTION_DAYS * 86400000);
+    this.queue = this.queue.filter((item) => now - item.queuedAt <= RETENTION_DAYS * 86400000);
 
     if (this.uploadPort && this.queue.some((i) => !i.sent)) {
       const unsent = this.queue.filter((i) => !i.sent);
@@ -100,9 +104,8 @@ export class TelemetryService implements ITelemetry {
       eventsByType[item.event.eventType] = (eventsByType[item.event.eventType] || 0) + 1;
     }
 
-    const lastActivity = this.queue.length > 0
-      ? Math.max(...this.queue.map(item => item.event.timestamp))
-      : null;
+    const lastActivity =
+      this.queue.length > 0 ? Math.max(...this.queue.map((item) => item.event.timestamp)) : null;
 
     return {
       totalEvents: this.queue.length,
@@ -154,13 +157,16 @@ export class TelemetryService implements ITelemetry {
 
   private loadQueue(): void {
     try {
-      this.storage.get('versyflow:telemetry:queue').then(str => {
-        if (str) {
-          this.queue = JSON.parse(str) as TelemetryQueueItem[];
-        }
-      }).catch(() => {
-        this.queue = [];
-      });
+      this.storage
+        .get('versyflow:telemetry:queue')
+        .then((str) => {
+          if (str) {
+            this.queue = JSON.parse(str) as TelemetryQueueItem[];
+          }
+        })
+        .catch(() => {
+          this.queue = [];
+        });
     } catch {
       this.queue = [];
     }

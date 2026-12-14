@@ -34,11 +34,13 @@ Priorité : MUST — Le cœur de l'application dépend de cela.
 #### Task 2.11 : Connecter MemorizationService à la persistance réelle
 
 **Files:**
+
 - Modify: `src/services/bible-service.ts` (ajouter retrieval)
 - Modify: `src/domains/memorization/service.ts` (ajouter getMemorizedVerses)
 - Create: `tests/unit/domains/memorization/service.test.ts`
 
 **Interfaces:**
+
 - Consumes: `IStorage` (déjà injecté), `MemorizationRecord` (déjà défini)
 - Produces: `getMemorizedVerse(bookId, chapter, verse) → MemorizationRecord | null`, `getAllMemorized() → MemorizationRecord[]`
 
@@ -133,12 +135,14 @@ git commit -m "feat: implement persistence for memorized records - add save/get/
 #### Task 2.12 : Intégrer FSRS vrai avec fallback
 
 **Files:**
+
 - Create: `src/domains/fsrs/wasm-engine.ts` (WASM bridge)
 - Modify: `src/domains/fsrs/engine.ts` (IFsrsEngine implementation)
 - Modify: `src/domains/memorization/service.ts` (appeler FSRSEngine)
 - Create: `tests/unit/domains/fsrs/wasm-engine.test.ts`
 
 **Interfaces:**
+
 - Consumes: IFsrsEngine (déjà définie), WASM module (à charger)
 - Produces: WasmFsrsEngine implementant IFsrsEngine avec fallback SM-2
 
@@ -154,7 +158,7 @@ describe('WasmFsrsEngine', () => {
     const engine = new WasmFsrsEngine();
     const state = await engine.newState(0);
     const review = await engine.review(state, Rating.GOOD);
-    
+
     expect(review.state.stability).toBeGreaterThan(state.stability);
     expect(review.due).toBeGreaterThan(new Date());
   });
@@ -176,14 +180,14 @@ let wasmInstance: any = null;
 
 export async function initWasm(): Promise<any> {
   if (wasmInstance) return wasmInstance;
-  
+
   try {
     // Tentative de chargement du WASM (production)
     // const response = await fetch('/fsrs.wasm');
     // const bytes = await response.arrayBuffer();
     // wasmInstance = await WebAssembly.instantiate(bytes);
     // return wasmInstance.instance;
-    
+
     // Pour le MVP: simuler le succès du WASM
     console.warn('WASM non disponible, utilisation du fallback SM-2');
     throw new Error('WASM not built yet');
@@ -237,6 +241,7 @@ git commit -m "feat: implement WASM FSRS engine with SM-2 fallback"
 #### Task 2.13 : Connecter l'écran de session au service réel
 
 **Files:**
+
 - Modify: `app/memorization/session.tsx` (appeler MemorizationService)
 - Modify: `src/hooks/useMemorizationSession.ts` (appeler service real)
 
@@ -265,7 +270,12 @@ const completeSession = async (rating: Rating) => {
   );
 
   // Mettre à jour l'état
-  const updatedState = { ...sessionState, rating, completedAt: Date.now(), nextReviewAt: result.nextReviewAt };
+  const updatedState = {
+    ...sessionState,
+    rating,
+    completedAt: Date.now(),
+    nextReviewAt: result.nextReviewAt,
+  };
   setSessionState(updatedState);
 
   return { ...updatedState, service, result };
@@ -314,6 +324,7 @@ Priorité : MUST — Le système de révision est essentiel pour l'expérience u
 #### Task 3.1 : Implémenter le calcul de la file d'attente de révision
 
 **Files:**
+
 - Modify: `src/domains/memorization/service.ts` (ajouter getDueRecords, getUpcomingReviews)
 - Create: `tests/unit/domains/memorization/service.test.ts` (tests getDueRecords)
 
@@ -339,7 +350,7 @@ async getUpcomingReviews(daysAhead: number = 7): Promise<MemorizationRecord[]> {
 ```typescript
 it('should return due records', async () => {
   const service = new MemorizationService(new MmkvStorage(), new Sm2FallbackEngine());
-  
+
   // Créer un record avec nextReviewAt dans le passé
   const recordId = 'test:1:1:test';
   await service.saveMemorizedRecord({
@@ -376,6 +387,7 @@ git commit -m "feat: implement review queue calculation - getDueRecords and getU
 #### Task 3.2 : Connecter ReviewQueueScreen aux données réelles
 
 **Files:**
+
 - Modify: `app/review/queue.tsx` (appeler service réel)
 
 **Step 1: Update the hook/service usage**
@@ -386,11 +398,15 @@ const loadDueReviews = async () => {
   try {
     const service = getMemorizationService();
     const dueRecords = await service.getDueRecords();
-    setReviews(dueRecords.map(r => ({
-      ...r,
-      daysUntil: r.nextReviewAt ? Math.ceil((r.nextReviewAt - Date.now()) / 86400000) : 0,
-    })));
-  } catch (error) { /* handle */ }
+    setReviews(
+      dueRecords.map((r) => ({
+        ...r,
+        daysUntil: r.nextReviewAt ? Math.ceil((r.nextReviewAt - Date.now()) / 86400000) : 0,
+      })),
+    );
+  } catch (error) {
+    /* handle */
+  }
 };
 ```
 
@@ -412,6 +428,7 @@ git commit -m "feat: connect review queue to real service with due dates display
 #### Task 3.3 : Implémenter la mise à jour FSRS après une révision
 
 **Files:**
+
 - Modify: `app/review/session.tsx` (appeler updateRecordAfterReview)
 - Modify: `src/domains/memorization/service.ts` (ajouter le paramètre FsrsState complet)
 
@@ -453,7 +470,7 @@ const handleRating = async (rating: Rating) => {
     reviewState.id,
     rating,
     newFsrsState, // Calculé par le moteur FSRS
-    newNextReviewAt.getTime()
+    newNextReviewAt.getTime(),
   );
   if (result) {
     setCurrentStep('confirm');
@@ -512,6 +529,7 @@ All errors should be resolved. Commit with all fixes.
 #### Task 4.2 : Implémenter les tests unitaires pour les domaines
 
 **Files:**
+
 - Create: `tests/unit/domains/bible/bible-repository.test.ts`
 - Create: `tests/unit/domains/fsrs/fsrs-engine.test.ts`
 - Create: `tests/unit/domains/memorization/session-engine.test.ts`
@@ -569,6 +587,7 @@ Priorité : MUST — Le dépôt doit être release-ready.
 #### Task 5.1 : Configurer le build Expo pour production
 
 **Files:**
+
 - Modify: `app.json` (ajouter les configurations release)
 - Modify: `package.json` (scripts de build)
 

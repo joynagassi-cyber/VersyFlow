@@ -30,10 +30,7 @@ export function isFullMotionAllowed(): boolean {
   return true;
 }
 
-export function runViewTransition(
-  update: () => void,
-  options?: { maxDurationMs?: number },
-): void {
+export function runViewTransition(update: () => void, options?: { maxDurationMs?: number }): void {
   if (typeof document === 'undefined') {
     update();
     return;
@@ -58,9 +55,7 @@ export function runViewTransition(
         /* Déjà terminée */
       }
     }, maxMs);
-    transition.finished
-      .catch(() => undefined)
-      .finally(() => window.clearTimeout(guard));
+    transition.finished.catch(() => undefined).finally(() => window.clearTimeout(guard));
   } catch {
     update();
   }

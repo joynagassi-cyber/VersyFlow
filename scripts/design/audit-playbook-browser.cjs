@@ -28,40 +28,46 @@ const PRIMARY_ROUTES = [
 
 const VIEWPORT_WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 
-async function createSeededContext(browser, { width = 390, height = 844, locale = 'fr', mode = 'light' } = {}) {
+async function createSeededContext(
+  browser,
+  { width = 390, height = 844, locale = 'fr', mode = 'light' } = {},
+) {
   const context = await browser.newContext({
     viewport: { width, height },
     locale,
     reducedMotion: 'reduce',
   });
-  await context.addInitScript((cfg) => {
-    const entries = {
-      'versyflow-settings-storage': JSON.stringify({
-        uiLanguage: cfg.locale,
-        bibleTranslation: 'lsg',
-        onboardingCompleted: true,
-      }),
-      'versyflow:onboarding:completed': 'true',
-      'versyflow:ui:language': cfg.locale,
-      'versyflow:appearance:settings': JSON.stringify({ themeMode: cfg.mode }),
-    };
-    for (const [k, v] of Object.entries(entries)) {
-      localStorage.setItem(`versyflow:mock-scope:v1:${k}`, v);
-    }
-    window.__vfCls = 0;
-    try {
-      const obs = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries()) {
-          if (!entry.hadRecentInput) {
-            window.__vfCls += entry.value;
+  await context.addInitScript(
+    (cfg) => {
+      const entries = {
+        'versyflow-settings-storage': JSON.stringify({
+          uiLanguage: cfg.locale,
+          bibleTranslation: 'lsg',
+          onboardingCompleted: true,
+        }),
+        'versyflow:onboarding:completed': 'true',
+        'versyflow:ui:language': cfg.locale,
+        'versyflow:appearance:settings': JSON.stringify({ themeMode: cfg.mode }),
+      };
+      for (const [k, v] of Object.entries(entries)) {
+        localStorage.setItem(`versyflow:mock-scope:v1:${k}`, v);
+      }
+      window.__vfCls = 0;
+      try {
+        const obs = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput) {
+              window.__vfCls += entry.value;
+            }
           }
-        }
-      });
-      obs.observe({ type: 'layout-shift', buffered: true });
-    } catch {
-      /* unsupported observer */
-    }
-  }, { locale, mode });
+        });
+        obs.observe({ type: 'layout-shift', buffered: true });
+      } catch {
+        /* unsupported observer */
+      }
+    },
+    { locale, mode },
+  );
   return context;
 }
 
@@ -83,9 +89,7 @@ async function main() {
     args: chromium.args,
     env: {
       ...process.env,
-      LD_LIBRARY_PATH: ['/tmp/al2023/lib', process.env.LD_LIBRARY_PATH]
-        .filter(Boolean)
-        .join(':'),
+      LD_LIBRARY_PATH: ['/tmp/al2023/lib', process.env.LD_LIBRARY_PATH].filter(Boolean).join(':'),
     },
   });
 
@@ -98,14 +102,20 @@ async function main() {
   try {
     // 1. C02 (200% font-size zoom at 390px and 1280px) + I02 (CLS <= 0.10)
     for (const width of [390, 1280]) {
-      const ctx = await createSeededContext(browser, { width, height: 900, locale: 'fr', mode: 'light' });
+      const ctx = await createSeededContext(browser, {
+        width,
+        height: 900,
+        locale: 'fr',
+        mode: 'light',
+      });
       const page = await ctx.newPage();
       await signInMockIfNeeded(page);
 
       for (const route of PRIMARY_ROUTES) {
         await page.goto(`${BASE_URL}${route}`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(
-          () => document.querySelector('main, h1') && !document.querySelector('.route-loading-layer'),
+          () =>
+            document.querySelector('main, h1') && !document.querySelector('.route-loading-layer'),
           null,
           { timeout: 12000 },
         );
@@ -128,7 +138,9 @@ async function main() {
         });
         c02Zoom200.push({ route, width, ...zoomCheck });
         if (!zoomCheck.pass) {
-          failures.push(`C02 200% zoom overflow on ${route} @${width}px: +${zoomCheck.overflowPx}px`);
+          failures.push(
+            `C02 200% zoom overflow on ${route} @${width}px: +${zoomCheck.overflowPx}px`,
+          );
         }
       }
       await ctx.close();
@@ -148,7 +160,8 @@ async function main() {
       for (const route of PRIMARY_ROUTES) {
         await page.goto(`${BASE_URL}${route}`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(
-          () => document.querySelector('main, h1') && !document.querySelector('.route-loading-layer'),
+          () =>
+            document.querySelector('main, h1') && !document.querySelector('.route-loading-layer'),
           null,
           { timeout: 12000 },
         );
@@ -171,7 +184,12 @@ async function main() {
 
     // 3. H01: Keyboard Tab focus ring visibility + Escape closes mobile drawer with zero trap
     {
-      const ctx = await createSeededContext(browser, { width: 390, height: 844, locale: 'fr', mode: 'dark' });
+      const ctx = await createSeededContext(browser, {
+        width: 390,
+        height: 844,
+        locale: 'fr',
+        mode: 'dark',
+      });
       const page = await ctx.newPage();
       await signInMockIfNeeded(page);
       await page.goto(`${BASE_URL}/tabs/home`, { waitUntil: 'domcontentloaded' });
@@ -216,7 +234,8 @@ async function main() {
       }
 
       const distinctFocused = new Set(focusedSequence.map((x) => `${x.tag}:${x.text}`)).size;
-      const allVisibleFocus = focusedSequence.length >= 4 && focusedSequence.every((x) => x.hasVisibleFocus);
+      const allVisibleFocus =
+        focusedSequence.length >= 4 && focusedSequence.every((x) => x.hasVisibleFocus);
       const passH01 = distinctFocused >= 4 && allVisibleFocus && dialogOpenedAndDismissed;
 
       h01Keyboard = {
@@ -238,14 +257,27 @@ async function main() {
 
   const report = {
     date: '2026-11-29',
-    scope: 'Emulated Chromium verification for C02 (200% font zoom), H01 (keyboard focus & Escape dismissal), I02 (CLS <= 0.10), and J15 (320..1920px responsive sweep). Physical iOS/Android hardware (D02, D03, J01, J05) and legal review (K01) remain external.',
+    scope:
+      'Emulated Chromium verification for C02 (200% font zoom), H01 (keyboard focus & Escape dismissal), I02 (CLS <= 0.10), and J15 (320..1920px responsive sweep). Physical iOS/Android hardware (D02, D03, J01, J05) and legal review (K01) remain external.',
     failureCount: failures.length,
     failures,
     checks: {
-      C02_zoom200: { cases: c02Zoom200.length, passed: c02Zoom200.filter((x) => x.pass).length, results: c02Zoom200 },
+      C02_zoom200: {
+        cases: c02Zoom200.length,
+        passed: c02Zoom200.filter((x) => x.pass).length,
+        results: c02Zoom200,
+      },
       H01_keyboard: h01Keyboard,
-      I02_cls: { cases: i02Cls.length, passed: i02Cls.filter((x) => x.pass).length, results: i02Cls },
-      J15_viewports: { cases: j15Viewports.length, passed: j15Viewports.filter((x) => x.pass).length, widths: VIEWPORT_WIDTHS },
+      I02_cls: {
+        cases: i02Cls.length,
+        passed: i02Cls.filter((x) => x.pass).length,
+        results: i02Cls,
+      },
+      J15_viewports: {
+        cases: j15Viewports.length,
+        passed: j15Viewports.filter((x) => x.pass).length,
+        widths: VIEWPORT_WIDTHS,
+      },
     },
   };
 

@@ -11,17 +11,19 @@
 Les composants React Native sont des **fonctions pures de rendu**. Ils reçoivent des props en entrée et produisent du JSX en sortie. Toute logique métier doit vivre dans les hooks ou services.
 
 **❌ WRONG — Logic in component:**
+
 ```typescript
 function VerseCard({ verse }: { verse: BibleVerse }) {
   // ❌ Domain logic here!
   const status = memorizationDomain.calculateStatus(verse);
   const nextReview = fsrsEngine.predictNext(verse.fsrsState);
-  
+
   return <View>...</View>;
 }
 ```
 
 **✅ CORRECT — Logic extracted:**
+
 ```typescript
 // Hook contains all business logic
 function useVerseCard(verse: BibleVerse) {
@@ -41,11 +43,13 @@ function VerseCard({ verse, status, nextReview }: VerseCardProps) {
 Tous les textes bibliques proviennent de fichiers JSON chargés dynamiquement. Le code ne contient JAMAIS de verset littéral.
 
 **❌ WRONG:**
+
 ```typescript
-const text = "Au commencement Dieu créa les cieux et la terre.";
+const text = 'Au commencement Dieu créa les cieux et la terre.';
 ```
 
 **✅ CORRECT:**
+
 ```typescript
 // Data-driven loading from registered translation
 const verse = await bibleService.getVerse('gen', 1, 1);
@@ -58,7 +62,7 @@ La langue de l'interface ET la traduction biblique sont deux dimensions orthogon
 
 ```typescript
 interface UserSettings {
-  uiLanguage: string;    // 'fr' — how the APP speaks
+  uiLanguage: string; // 'fr' — how the APP speaks
   bibleTranslation: string; // 'lsg' — which BIBLICAL TEXT to show
   // These two can be ANY combination:
   // FR UI + KJV Bible → Interface française, versets anglais KJV
@@ -117,12 +121,12 @@ Principe ouvert/fermé:
 
 ### PA-9 : Séparation stricte Domaine/UI/Infrastructure
 
-| Couche | Responsabilité | Ne fait PAS |
-|--------|---------------|-------------|
-| Domaine | Règles métier pures, entités, calculs | I/O, React, framework |
-| Application | Orchestration, state management | Logique métier directe |
-| UI | Rendu visuel uniquement | Calculs, règles, transformation |
-| Infrastructure | Stockage, réseau, WASM, logging | Règles métier |
+| Couche         | Responsabilité                        | Ne fait PAS                     |
+| -------------- | ------------------------------------- | ------------------------------- |
+| Domaine        | Règles métier pures, entités, calculs | I/O, React, framework           |
+| Application    | Orchestration, state management       | Logique métier directe          |
+| UI             | Rendu visuel uniquement               | Calculs, règles, transformation |
+| Infrastructure | Stockage, réseau, WASM, logging       | Règles métier                   |
 
 ### PA-10 : Simplicité fonctionnelle
 
@@ -154,15 +158,15 @@ Le design rose/frais premium n'est pas un choix décoratif — il communique le 
 
 ## 3. Contraintes Techniques Non Négociables
 
-| Contrainte | Détail |
-|-----------|--------|
-| TypeScript strict mode | `noImplicitAny: true`, `strict: true` |
-| React Native conventions | Functional components, hooks pattern |
-| Rust FFI safety | Tous les appels WASM wrapped dans try/catch |
-| Expo Updates | Code modifications compatibles OTA where possible |
-| Memory budget | App footprint < 50MB, JS heap < 100MB |
-| Accessibility | WCAG 2.1 AA minimum, VoiceOver/TalkBack labels |
+| Contrainte               | Détail                                            |
+| ------------------------ | ------------------------------------------------- |
+| TypeScript strict mode   | `noImplicitAny: true`, `strict: true`             |
+| React Native conventions | Functional components, hooks pattern              |
+| Rust FFI safety          | Tous les appels WASM wrapped dans try/catch       |
+| Expo Updates             | Code modifications compatibles OTA where possible |
+| Memory budget            | App footprint < 50MB, JS heap < 100MB             |
+| Accessibility            | WCAG 2.1 AA minimum, VoiceOver/TalkBack labels    |
 
 ---
 
-*Document approuvé. Transmis à l'Agent C pour UX Flows.*
+_Document approuvé. Transmis à l'Agent C pour UX Flows._

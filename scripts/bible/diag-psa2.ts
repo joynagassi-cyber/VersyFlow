@@ -27,12 +27,18 @@ function inspect(dir, code, label) {
   } else {
     console.log(`Chapters with gaps (${gaps.length}):`);
     for (const g of gaps.slice(0, 5)) {
-      console.log(`  ch ${g.ch}: ${g.count} verses, max ${g.max}, missing: [${g.missing.slice(0, 8)}${g.missing.length > 8 ? ', ...' : ''}]`);
+      console.log(
+        `  ch ${g.ch}: ${g.count} verses, max ${g.max}, missing: [${g.missing.slice(0, 8)}${g.missing.length > 8 ? ', ...' : ''}]`,
+      );
     }
   }
 }
 
 const BASE = 'data/bible/raw/fra';
-for (const [label, name] of [['fob', 'fra_fob_usfm'], ['lsg', 'fraLSG_usfm'], ['jnd', 'frajnd_usfm']] as const) {
+for (const [label, name] of [
+  ['fob', 'fra_fob_usfm'],
+  ['lsg', 'fraLSG_usfm'],
+  ['jnd', 'frajnd_usfm'],
+] as const) {
   inspect(join(BASE, name), 'PSA', label);
 }

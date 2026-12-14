@@ -53,9 +53,7 @@ export default defineConfig({
           'vendor-zustand': ['zustand'],
           'vendor-i18n': ['i18next', 'react-i18next'],
           'vendor-motion': ['motion/react'],
-          'skeleton-layouts': [
-            resolve(__dirname, 'src/design/route-layouts.json'),
-          ],
+          'skeleton-layouts': [resolve(__dirname, 'src/design/route-layouts.json')],
         },
       },
     },

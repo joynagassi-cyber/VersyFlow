@@ -9,12 +9,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { PlusSignIcon, MinusSignIcon } from '@/components/ui/solar-icons';
 import { hapticTap } from '@/lib/haptics';
@@ -177,10 +172,7 @@ export function ImageCropperDialog({
       );
 
       const outputWidth = Math.max(1, Math.min(maxWidth, Math.round(sourceWidth)));
-      const outputHeight = Math.max(
-        1,
-        Math.round(outputWidth * (sourceHeight / sourceWidth)),
-      );
+      const outputHeight = Math.max(1, Math.round(outputWidth * (sourceHeight / sourceWidth)));
       const canvas = document.createElement('canvas');
       canvas.width = outputWidth;
       canvas.height = outputHeight;

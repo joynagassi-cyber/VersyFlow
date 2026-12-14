@@ -23,9 +23,7 @@ describe('inset surfaces', () => {
       </InsetGroup>,
     );
     expect(container.querySelectorAll('.inset-surface--panel')).toHaveLength(1);
-    expect(container.querySelector('#main-content')).not.toHaveClass(
-      'overflow-y-auto',
-    );
+    expect(container.querySelector('#main-content')).not.toHaveClass('overflow-y-auto');
   });
   it('defines the requested token contract and safe-area clearance centrally', () => {
     const css = readFileSync('src/styles/globals.css', 'utf8');
@@ -41,8 +39,6 @@ describe('inset surfaces', () => {
     ])
       expect(css).toContain(`--${token}:`);
     expect(css).toContain('padding-bottom: var(--nav-clearance)');
-    expect(css).toContain(
-      'bottom: calc(var(--nav-bottom) + env(safe-area-inset-bottom, 0px))',
-    );
+    expect(css).toContain('bottom: calc(var(--nav-bottom) + env(safe-area-inset-bottom, 0px))');
   });
 });

@@ -47,7 +47,10 @@ export function hexToRgb(hex) {
 }
 
 export function rgbToHex([r, g, b]) {
-  const p = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+  const p = (v) =>
+    Math.max(0, Math.min(255, Math.round(v)))
+      .toString(16)
+      .padStart(2, '0');
   return `#${p(r)}${p(g)}${p(b)}`;
 }
 
@@ -219,14 +222,23 @@ if (IS_MAIN) {
     const onPrimary = ensurePair(primary, primaryFg, `${label} / --primary-foreground`);
     if (onPrimary.changed) {
       corrections++;
-      adjustments.push({ preset: label, pair: 'primary-foreground sur primary', from: contrast(primary, primaryFg), to: onPrimary.ratio, note: onPrimary.reason });
+      adjustments.push({
+        preset: label,
+        pair: 'primary-foreground sur primary',
+        from: contrast(primary, primaryFg),
+        to: onPrimary.ratio,
+        note: onPrimary.reason,
+      });
       if (onPrimary.bg.toLowerCase() !== primary.toLowerCase()) {
         nextBody = nextBody.replace(/--primary:\s*#[0-9a-fA-F]{6};/, `--primary: ${onPrimary.bg};`);
         // --ring suit l'accent : un anneau de focus d'une autre couleur que l'action trompe.
         nextBody = nextBody.replace(/--ring:\s*#[0-9a-fA-F]{6};/, `--ring: ${onPrimary.bg};`);
       }
       if (onPrimary.fg !== primaryFg) {
-        nextBody = nextBody.replace(/--primary-foreground:\s*#[0-9a-fA-F]{6};/, `--primary-foreground: ${onPrimary.fg};`);
+        nextBody = nextBody.replace(
+          /--primary-foreground:\s*#[0-9a-fA-F]{6};/,
+          `--primary-foreground: ${onPrimary.fg};`,
+        );
       }
     }
 
@@ -241,7 +253,9 @@ if (IS_MAIN) {
         let bestFix = null;
         for (const dir of [-1, 1]) {
           for (let step = 1; step <= 60; step++) {
-            const candidate = rgbToHex(hslToRgb([h, sat, Math.max(0, Math.min(1, l + dir * 0.01 * step))]));
+            const candidate = rgbToHex(
+              hslToRgb([h, sat, Math.max(0, Math.min(1, l + dir * 0.01 * step))]),
+            );
             const ratios = surfaces.map((surface) => contrast(surface, candidate));
             if (Math.min(...ratios) >= TARGET) {
               if (!bestFix || step < bestFix.step) {
@@ -260,7 +274,10 @@ if (IS_MAIN) {
             to: bestFix.ratio,
             note: `${label} / --muted-foreground : luminosité ajustée de ${bestFix.step} %`,
           });
-          nextBody = nextBody.replace(/--muted-foreground:\s*#[0-9a-fA-F]{6};/, `--muted-foreground: ${bestFix.hex};`);
+          nextBody = nextBody.replace(
+            /--muted-foreground:\s*#[0-9a-fA-F]{6};/,
+            `--muted-foreground: ${bestFix.hex};`,
+          );
         }
       }
     }
@@ -307,7 +324,9 @@ if (IS_MAIN) {
 
   if (CHECK_ONLY) {
     if (updatedCss !== css) {
-      console.error(`[preset-contrast] ${corrections} correction(s) de contraste resteraient à appliquer.`);
+      console.error(
+        `[preset-contrast] ${corrections} correction(s) de contraste resteraient à appliquer.`,
+      );
       process.exit(1);
     }
     console.log('[preset-contrast] tous les presets sont conformes (≥ 4,5:1).');
@@ -349,10 +368,7 @@ if (IS_MAIN) {
     for (const [field, token] of Object.entries(fields)) {
       const value = read(token);
       if (!value) continue;
-      nextLine = nextLine.replace(
-        new RegExp(`(${field}: ')#[0-9a-fA-F]{6}(')`),
-        `$1${value}$2`,
-      );
+      nextLine = nextLine.replace(new RegExp(`(${field}: ')#[0-9a-fA-F]{6}(')`), `$1${value}$2`);
     }
     if (nextLine !== line) {
       ts = ts.slice(0, lineStart) + nextLine + ts.slice(lineEnd);
@@ -363,7 +379,6 @@ if (IS_MAIN) {
     writeFileSync(TS_PATH, ts);
     console.log(`[preset-contrast] ${tsChanged} entrée(s) de PRESETS resynchronisée(s)`);
   }
-
 
   /* ------------------------------------------------------- journal des accents */
 
@@ -455,7 +470,8 @@ if (IS_MAIN) {
       : 'Aucun ajustement nécessaire : toutes les paires passent déjà le seuil.',
     ...(adjustments.length ? ['| --- | --- | --- | --- | --- |'] : []),
     ...adjustments.map(
-      (a) => `| ${a.preset} | ${a.pair} | ${a.from.toFixed(2)}:1 | ${a.to.toFixed(2)}:1 | ${a.note} |`,
+      (a) =>
+        `| ${a.preset} | ${a.pair} | ${a.from.toFixed(2)}:1 | ${a.to.toFixed(2)}:1 | ${a.note} |`,
     ),
     '',
     `Paires texte/surface mesurées sur les 25 presets (clair et sombre) : **${journal.length}**,`,

@@ -6,7 +6,11 @@
  * It supports both automatic and manual sync modes.
  */
 
-import type { MemorizationRecord, ReviewLogEntry, WordPerformance } from '@/domains/memorization/entities';
+import type {
+  MemorizationRecord,
+  ReviewLogEntry,
+  WordPerformance,
+} from '@/domains/memorization/entities';
 import type { FsrsState } from '@/domains/fsrs';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
 import { createClient } from '@insforge/sdk';
@@ -56,16 +60,17 @@ export class CloudSyncService {
   private isConnected: boolean = false;
 
   /** Expose connection state for consumers */
-  get connected(): boolean { return this.isConnected; }
+  get connected(): boolean {
+    return this.isConnected;
+  }
 
   /** Expose auto-sync state for consumers */
-  get autoSyncEnabled(): boolean { return this.autoSync; }
+  get autoSyncEnabled(): boolean {
+    return this.autoSync;
+  }
   private connectRetryTimer: number | null = null;
 
-  constructor(
-    storage: IStorage,
-    autoSync = true,
-  ) {
+  constructor(storage: IStorage, autoSync = true) {
     this.storage = storage;
     this.autoSync = autoSync;
 
@@ -133,7 +138,7 @@ export class CloudSyncService {
     await this.syncRecordsToCloud();
     await this.syncLogsToCloud();
 
-        // Then, fetch latest changes from cloud (download)
+    // Then, fetch latest changes from cloud (download)
     await this.fetchFromCloud();
   }
 
@@ -151,9 +156,7 @@ export class CloudSyncService {
       }
 
       const cloudRecords = await this.fetchAllCloudRecords();
-      const cloudMap = new Map<string, CloudMemorizationRecord>(
-        cloudRecords.map(r => [r.id, r])
-      );
+      const cloudMap = new Map<string, CloudMemorizationRecord>(cloudRecords.map((r) => [r.id, r]));
 
       // Prepare records to upsert
       const recordsToUpsert: CloudMemorizationRecord[] = [];
@@ -163,7 +166,9 @@ export class CloudSyncService {
         const recordToSave: CloudMemorizationRecord = {
           ...localRecord,
           updated_at: Date.now(),
-          ...(cloudRecord && cloudRecord.updated_at > (localRecord.createdat || 0) ? cloudRecord : {}),
+          ...(cloudRecord && cloudRecord.updated_at > (localRecord.createdat || 0)
+            ? cloudRecord
+            : {}),
         };
         recordsToUpsert.push(recordToSave);
       }
@@ -199,9 +204,7 @@ export class CloudSyncService {
 
       // Get cloud logs for comparison
       const cloudLogs = await this.fetchAllCloudLogs();
-      const cloudMap = new Map<string, CloudReviewLogEntry>(
-        cloudLogs.map(l => [l.id, l])
-      );
+      const cloudMap = new Map<string, CloudReviewLogEntry>(cloudLogs.map((l) => [l.id, l]));
 
       // Prepare logs to upsert (avoid duplicates)
       const logsToUpsert: CloudReviewLogEntry[] = [];
@@ -245,7 +248,9 @@ export class CloudSyncService {
       // Fetch records from cloud
       const cloudRecords = await this.fetchAllCloudRecords();
       await this.mergeCloudRecordsToLocal(cloudRecords);
-      logger.debug(`CloudSyncService: Fetched and merged ${cloudRecords.length} records from cloud`);
+      logger.debug(
+        `CloudSyncService: Fetched and merged ${cloudRecords.length} records from cloud`,
+      );
 
       // Fetch logs from cloud
       const cloudLogs = await this.fetchAllCloudLogs();
@@ -271,7 +276,7 @@ export class CloudSyncService {
   private async getAllLocalMemorized(): Promise<MemorizationRecord[]> {
     // Reuse the existing pattern from MemorizationService
     const allKeys = await this.storage.getAllKeys();
-    const recordKeys = allKeys.filter(key => key.startsWith('versyflow:record:'));
+    const recordKeys = allKeys.filter((key) => key.startsWith('versyflow:record:'));
     const records: MemorizationRecord[] = [];
 
     for (const key of recordKeys) {
@@ -284,7 +289,7 @@ export class CloudSyncService {
 
   private async getAllLocalReviewLogs(): Promise<ReviewLogEntry[]> {
     const allKeys = await this.storage.getAllKeys();
-    const logKeys = allKeys.filter(key => key.startsWith('versyflow:reviewlog:'));
+    const logKeys = allKeys.filter((key) => key.startsWith('versyflow:reviewlog:'));
 
     const logs: ReviewLogEntry[] = [];
     for (const key of logKeys) {
@@ -385,9 +390,7 @@ export class CloudSyncService {
   private async mergeCloudRecordsToLocal(cloudRecords: CloudMemorizationRecord[]): Promise<void> {
     // Get current local records for comparison
     const localRecords = await this.getAllLocalMemorized();
-    const localMap = new Map<string, MemorizationRecord>(
-      localRecords.map(r => [r.id, r])
-    );
+    const localMap = new Map<string, MemorizationRecord>(localRecords.map((r) => [r.id, r]));
 
     for (const cloudRecord of cloudRecords) {
       const localRecord = localMap.get(cloudRecord.id);
@@ -402,10 +405,7 @@ export class CloudSyncService {
 
         // Save to local storage
         const recordId = recordToSave.id;
-        await this.storage.set(
-          'versyflow:record:' + recordId,
-          JSON.stringify(recordToSave)
-        );
+        await this.storage.set('versyflow:record:' + recordId, JSON.stringify(recordToSave));
         logger.debug(`CloudSyncService: Merged record ${recordId} from cloud`);
       }
     }

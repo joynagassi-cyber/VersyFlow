@@ -3,19 +3,10 @@ import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useAuthStore } from '@/store/auth-store';
 import { getMemorizationService } from '@/services/memorization-service-factory';
-import {
-  importBackup,
-  parseBackup,
-  MAX_BACKUP_BYTES,
-} from '@/services/backup-service';
+import { importBackup, parseBackup, MAX_BACKUP_BYTES } from '@/services/backup-service';
 import type { BackupRecord } from '@/services/backup-service';
 
 export default function BackupScreen() {
@@ -46,12 +37,8 @@ export default function BackupScreen() {
   const handleExport = async () => {
     if (!owner || !start()) return;
     try {
-      const records = await getMemorizationService().getAllMemorized(
-        undefined,
-        owner,
-      );
-      if (useAuthStore.getState().user?.userId !== owner)
-        throw new Error('owner changed');
+      const records = await getMemorizationService().getAllMemorized(undefined, owner);
+      if (useAuthStore.getState().user?.userId !== owner) throw new Error('owner changed');
       const payload = {
         app: 'versyflow',
         version: 1,
@@ -91,8 +78,7 @@ export default function BackupScreen() {
     try {
       if (file.size > MAX_BACKUP_BYTES) throw new Error('file size');
       const records = parseBackup(await file.text());
-      if (useAuthStore.getState().user?.userId !== owner)
-        throw new Error('owner changed');
+      if (useAuthStore.getState().user?.userId !== owner) throw new Error('owner changed');
       setPreview({ records, owner });
     } catch {
       setStatus({
@@ -110,8 +96,7 @@ export default function BackupScreen() {
       const result = await importBackup(
         preview.records,
         {
-          getAllMemorized: () =>
-            service.getAllMemorized(undefined, preview.owner),
+          getAllMemorized: () => service.getAllMemorized(undefined, preview.owner),
           saveMemorizedRecord: (record) =>
             service.saveMemorizedRecord(record, undefined, preview.owner),
         },
@@ -120,9 +105,7 @@ export default function BackupScreen() {
       setStatus({
         kind: result.failed ? 'error' : 'ok',
         message: t(
-          result.failed
-            ? 'settings.backupScreen.partial'
-            : 'settings.backupScreen.result',
+          result.failed ? 'settings.backupScreen.partial' : 'settings.backupScreen.result',
           { count: result.added, skipped: result.skipped },
         ),
       });
@@ -132,24 +115,15 @@ export default function BackupScreen() {
     }
   };
   return (
-    <FullScreenPage
-      title={t('settings.backup', 'Sauvegarde')}
-      showBack
-      backPath="/tabs/settings"
-    >
+    <FullScreenPage title={t('settings.backup', 'Sauvegarde')} showBack backPath="/tabs/settings">
       <div className="screen-column-narrow space-y-8 py-4">
         <section className="space-y-4" aria-busy={busy}>
-          <h2 className="font-serif text-2xl">
-            {t('settings.backupScreen.title')}
-          </h2>
+          <h2 className="font-serif text-2xl">{t('settings.backupScreen.title')}</h2>
           <p className="text-base leading-relaxed text-text-secondary">
             {t('settings.backupScreen.scope')}
           </p>
           {!owner && (
-            <p
-              id="backup-account-required"
-              className="text-sm text-text-secondary"
-            >
+            <p id="backup-account-required" className="text-sm text-text-secondary">
               {t('settings.backupScreen.accountRequired')}
             </p>
           )}
@@ -186,9 +160,7 @@ export default function BackupScreen() {
             <p
               role={status.kind === 'error' ? 'alert' : 'status'}
               className={
-                status.kind === 'error'
-                  ? 'text-sm text-error'
-                  : 'text-sm text-text-secondary'
+                status.kind === 'error' ? 'text-sm text-error' : 'text-sm text-text-secondary'
               }
             >
               {status.message}
@@ -196,9 +168,7 @@ export default function BackupScreen() {
           )}
         </section>
         <section className="space-y-3 border-t border-border pt-6">
-          <h2 className="font-serif text-2xl">
-            {t('settings.backupScreen.cloud')}
-          </h2>
+          <h2 className="font-serif text-2xl">{t('settings.backupScreen.cloud')}</h2>
           <p className="text-base leading-relaxed text-text-secondary">
             {t('settings.backupScreen.localOnly')}
           </p>
@@ -228,11 +198,7 @@ export default function BackupScreen() {
             {t('settings.backupScreen.preserve')}
           </p>
           <div className="mt-6 flex flex-wrap justify-end gap-3">
-            <Button
-              variant="outline"
-              disabled={busy}
-              onClick={() => setPreview(null)}
-            >
+            <Button variant="outline" disabled={busy} onClick={() => setPreview(null)}>
               {t('common.cancel')}
             </Button>
             <Button

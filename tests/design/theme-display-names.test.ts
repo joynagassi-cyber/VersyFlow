@@ -71,12 +71,14 @@ describe('noms de thèmes', () => {
   it('tient en un ou deux mots, dans les deux langues', () => {
     for (const family of families) {
       for (const entry of family.entries) {
-        expect(words(entry.fr), `${family.label} ${entry.id} fr = « ${entry.fr} »`).toBeLessThanOrEqual(
-          MAX_WORDS,
-        );
-        expect(words(entry.en), `${family.label} ${entry.id} en = « ${entry.en} »`).toBeLessThanOrEqual(
-          MAX_WORDS,
-        );
+        expect(
+          words(entry.fr),
+          `${family.label} ${entry.id} fr = « ${entry.fr} »`,
+        ).toBeLessThanOrEqual(MAX_WORDS);
+        expect(
+          words(entry.en),
+          `${family.label} ${entry.id} en = « ${entry.en} »`,
+        ).toBeLessThanOrEqual(MAX_WORDS);
       }
     }
   });
@@ -130,10 +132,9 @@ describe('cohérence avec les traductions', () => {
       for (const entry of ALL_THEMES) {
         const declared = strings[`theme_${entry.id}`];
         if (declared === undefined) continue;
-        expect(
-          declared,
-          `appearanceEditor.theme_${entry.id} (${language})`,
-        ).toBe(themeDisplayName(entry, language));
+        expect(declared, `appearanceEditor.theme_${entry.id} (${language})`).toBe(
+          themeDisplayName(entry, language),
+        );
       }
       for (const category of THEME_CATEGORIES) {
         const declared = strings[`cat_${category.id}`];

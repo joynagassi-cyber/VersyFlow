@@ -30,10 +30,7 @@ import {
   useMemorizationWorkspace,
   parseWorkspaceReference,
 } from '@/hooks/useMemorizationWorkspace';
-import {
-  ModeSwitcher,
-  type ModeId,
-} from '@/components/memorization/ModeSwitcher';
+import { ModeSwitcher, type ModeId } from '@/components/memorization/ModeSwitcher';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { ModeReveal } from '@/components/memorization/ModeReveal';
 import { ModeMask } from '@/components/memorization/ModeMask';
@@ -58,10 +55,7 @@ function statusTone(
   return workspaceStatusTone({ record, nextReviewAt });
 }
 
-function statusLabel(
-  tone: StatusTone,
-  t: ReturnType<typeof useTranslation>['t'],
-): string {
+function statusLabel(tone: StatusTone, t: ReturnType<typeof useTranslation>['t']): string {
   switch (tone) {
     case 'new':
       return t('workspace.status.new', 'Nouveau');
@@ -72,10 +66,7 @@ function statusLabel(
   }
 }
 
-function formatDue(
-  due: Date | null,
-  t: ReturnType<typeof useTranslation>['t'],
-): string | null {
+function formatDue(due: Date | null, t: ReturnType<typeof useTranslation>['t']): string | null {
   if (!due) return null;
   const days = Math.ceil((due.getTime() - Date.now()) / 86_400_000);
   if (days <= 0) return t('workspace.dueNow', "aujourd'hui");
@@ -111,9 +102,7 @@ export default function MemorizationWorkspace() {
     const verse = verseNumbers?.[0];
     if (!bookId || !chapter || !verse || !verseNumbers) return null;
     const translationId =
-      (params.get('translationId') ??
-        useSettingsStore.getState().bibleTranslation) ||
-      'lsg';
+      (params.get('translationId') ?? useSettingsStore.getState().bibleTranslation) || 'lsg';
     return { bookId, chapter, verse, verseNumbers, translationId };
   }, [params]);
 
@@ -123,9 +112,7 @@ export default function MemorizationWorkspace() {
 
   const initialMode = useMemo<ModeId>(() => {
     const m = params.get('mode');
-    return m === 'mask' || m === 'cards' || m === 'initials' || m === 'write'
-      ? m
-      : 'reveal';
+    return m === 'mask' || m === 'cards' || m === 'initials' || m === 'write' ? m : 'reveal';
   }, [params]);
 
   const [mode, setMode] = useState<ModeId>(initialMode);
@@ -175,14 +162,10 @@ export default function MemorizationWorkspace() {
   }, [mode, switchMode]);
 
   const recommendedNext: ModeId | null = useMemo(() => {
-    if (mode === 'reveal')
-      return lastScore !== null && lastScore >= 0.9 ? 'mask' : null;
-    if (mode === 'mask')
-      return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
-    if (mode === 'cards')
-      return lastScore !== null && lastScore >= 0.9 ? 'initials' : null;
-    if (mode === 'initials')
-      return lastScore !== null && lastScore >= 0.85 ? 'write' : null;
+    if (mode === 'reveal') return lastScore !== null && lastScore >= 0.9 ? 'mask' : null;
+    if (mode === 'mask') return lastScore !== null && lastScore >= 0.9 ? 'cards' : null;
+    if (mode === 'cards') return lastScore !== null && lastScore >= 0.9 ? 'initials' : null;
+    if (mode === 'initials') return lastScore !== null && lastScore >= 0.85 ? 'write' : null;
     return null;
   }, [mode, lastScore]);
 
@@ -207,8 +190,7 @@ export default function MemorizationWorkspace() {
     }
   };
 
-  const { status, referenceLabel, verseText, record, nextReviewAt, rate } =
-    workspace;
+  const { status, referenceLabel, verseText, record, nextReviewAt, rate } = workspace;
 
   const tone = statusTone(record, nextReviewAt);
   const dueLabel = formatDue(nextReviewAt, t);
@@ -255,8 +237,7 @@ export default function MemorizationWorkspace() {
               mode === 'write'
                 ? t('workspace.writingRecall', 'Rappel par écriture')
                 : mode === 'initials'
-                  ? getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language)
-                      .initialsTitle
+                  ? getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language).initialsTitle
                   : workspace.passageReference
             }
             subtitle={subtitleText}
@@ -280,25 +261,16 @@ export default function MemorizationWorkspace() {
               )
             }
             subtitleExtra={
-              <TranslationMenu
-                translationId={coords.translationId}
-                onSelect={changeTranslation}
-              />
+              <TranslationMenu translationId={coords.translationId} onSelect={changeTranslation} />
             }
           />
 
-          <ModeSwitcher
-            active={mode}
-            onChange={switchMode}
-            recommendedNext={recommendedNext}
-          />
+          <ModeSwitcher active={mode} onChange={switchMode} recommendedNext={recommendedNext} />
 
           <div aria-busy={status === 'loading'}>
             {status === 'loading' && (
               <div className="py-4">
-                <WorkspaceSkeleton
-                  label={t('workspace.loading', 'Chargement du verset…')}
-                />
+                <WorkspaceSkeleton label={t('workspace.loading', 'Chargement du verset…')} />
               </div>
             )}
 
@@ -319,9 +291,7 @@ export default function MemorizationWorkspace() {
                       verses={workspace.verses}
                     />
                   )}
-                  {mode === 'mask' && (
-                    <ModeMask key={referenceLabel} {...modeProps} />
-                  )}
+                  {mode === 'mask' && <ModeMask key={referenceLabel} {...modeProps} />}
                   {mode === 'cards' && (
                     <ModeCards
                       key={referenceLabel}
@@ -331,12 +301,8 @@ export default function MemorizationWorkspace() {
                       emptyQueue={params.get('emptyQueue') === '1'}
                     />
                   )}
-                  {mode === 'initials' && (
-                    <ModeInitials key={referenceLabel} {...modeProps} />
-                  )}
-                  {mode === 'write' && (
-                    <ModeWrite key={referenceLabel} {...modeProps} />
-                  )}
+                  {mode === 'initials' && <ModeInitials key={referenceLabel} {...modeProps} />}
+                  {mode === 'write' && <ModeWrite key={referenceLabel} {...modeProps} />}
                 </div>
 
                 <HeatWordsPanel record={record} />
@@ -358,18 +324,12 @@ export default function MemorizationWorkspace() {
                         },
                       )}
                     </p>
-                    <p className="text-sm text-text-secondary">
-                      {t('rehearsal.individualRating')}
-                    </p>
+                    <p className="text-sm text-text-secondary">{t('rehearsal.individualRating')}</p>
                     <div className="flex flex-wrap gap-2">
                       {workspace.verses.map((verse, index) => (
                         <Button
                           key={verse.number}
-                          variant={
-                            workspace.activeVerseIndex === index
-                              ? 'secondary'
-                              : 'ghost'
-                          }
+                          variant={workspace.activeVerseIndex === index ? 'secondary' : 'ghost'}
                           className="min-h-12"
                           aria-pressed={workspace.activeVerseIndex === index}
                           onClick={() => {
@@ -378,8 +338,7 @@ export default function MemorizationWorkspace() {
                           }}
                         >
                           {t('rehearsal.verseNumber', {
-                            number:
-                              mode === 'write' ? index + 1 : verse.number,
+                            number: mode === 'write' ? index + 1 : verse.number,
                           })}
                         </Button>
                       ))}
@@ -411,12 +370,7 @@ function ShellHeader({
   const { t } = useTranslation();
   return (
     <header className="mem4-hd">
-      <button
-        type="button"
-        onClick={onBack}
-        className="mem4-ghost"
-        aria-label={t('common.back')}
-      >
+      <button type="button" onClick={onBack} className="mem4-ghost" aria-label={t('common.back')}>
         <DuoIcon icon={ArrowLeft} size={20} className="directional" />
       </button>
       <div className="min-w-0">

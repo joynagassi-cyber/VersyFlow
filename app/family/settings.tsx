@@ -39,9 +39,7 @@ export default function FamilySettingsScreen() {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { family, members, signedOut } = useFamilyRoom();
-  const settings = useFamilyRoomStore((s) =>
-    family ? s.settingsFor(family.id) : undefined,
-  );
+  const settings = useFamilyRoomStore((s) => (family ? s.settingsFor(family.id) : undefined));
   const updateSettings = useFamilyRoomStore((s) => s.updateSettings);
   const clearFamily = useFamilyRoomStore((s) => s.clearFamily);
   const removeFamily = useFamilySyncStore((s) => s.removeFamily);
@@ -52,11 +50,17 @@ export default function FamilySettingsScreen() {
 
   if (!family) {
     return (
-      <FullScreenPage title={t('familyPlus.familySettingsTitle', 'Réglages Famille')} backPath="/family/home">
+      <FullScreenPage
+        title={t('familyPlus.familySettingsTitle', 'Réglages Famille')}
+        backPath="/family/home"
+      >
         <EmptyState
           icon={Users}
           title={t('familyPlus.noFamilySelected', 'Aucune famille active')}
-          description={t('familyPlus.noFamilySelectedBody', 'Créez une famille ou rejoignez-en une pour régler ses rappels, ses points et sa confidentialité.')}
+          description={t(
+            'familyPlus.noFamilySelectedBody',
+            'Créez une famille ou rejoignez-en une pour régler ses rappels, ses points et sa confidentialité.',
+          )}
           actionLabel={t('familyPlus.chooseFamily', 'Choisir une famille')}
           onAction={() => navigate('/profile/select')}
         />
@@ -81,7 +85,9 @@ export default function FamilySettingsScreen() {
       navigate('/family/presentation', { replace: true });
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : t('errors.unknownError', 'Une erreur inattendue est survenue'),
+        e instanceof Error
+          ? e.message
+          : t('errors.unknownError', 'Une erreur inattendue est survenue'),
       );
     } finally {
       setBusy(false);
@@ -94,11 +100,7 @@ export default function FamilySettingsScreen() {
       subtitle={family.name}
     >
       <SectionCard title={t('familyPlus.familySection', 'Famille')}>
-        <InfoRow
-          label={t('familyPlus.familyNameLabel', 'Nom')}
-          value={family.name}
-          icon={Users}
-        />
+        <InfoRow label={t('familyPlus.familyNameLabel', 'Nom')} value={family.name} icon={Users} />
         <div className="mt-2 flex items-center gap-2">
           {FAMILY_SWATCHES.map((swatch) => (
             <span
@@ -128,7 +130,9 @@ export default function FamilySettingsScreen() {
       </SectionCard>
 
       <SectionCard title={t('familyPlus.leaderboardTitle', 'Classement')}>
-        <p className="mb-2 text-sm text-text-primary">{t('familyPlus.resetLabel', 'Remise à zéro')}</p>
+        <p className="mb-2 text-sm text-text-primary">
+          {t('familyPlus.resetLabel', 'Remise à zéro')}
+        </p>
         <Segmented<ResetDay>
           label={t('familyPlus.resetLabel', 'Remise à zéro')}
           value={current.resetDay}
@@ -178,7 +182,9 @@ export default function FamilySettingsScreen() {
             'Quitter la famille retire votre appartenance sur cet appareil. Les autres membres et leurs données ne sont pas supprimés.',
           )}
         </p>
-        {error && <p className="mt-2 rounded-xl bg-error/10 px-3 py-2 text-sm text-error">{error}</p>}
+        {error && (
+          <p className="mt-2 rounded-xl bg-error/10 px-3 py-2 text-sm text-error">{error}</p>
+        )}
         <Button
           variant="destructive"
           className="mt-3 w-full"

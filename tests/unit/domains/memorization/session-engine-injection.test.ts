@@ -4,8 +4,8 @@
  */
 
 import { SessionEngine } from '@/domains/memorization/session-engine';
-import { IWordFailureTracker } from '@/domains/memorization/tracker';
-import { WordFailure } from '@/services/word-failure-tracker';
+import type { IWordFailureTracker } from '@/domains/memorization/tracker';
+import type { WordFailure } from '@/services/word-failure-tracker';
 
 describe('SessionEngine — IWordFailureTracker injection', () => {
   // Mock tracker implementing IWordFailureTracker
@@ -53,7 +53,7 @@ describe('SessionEngine — IWordFailureTracker injection', () => {
   it('SE-002: should forward recordFailure to injected tracker', () => {
     const recorded: Array<{ word: string; position: number }> = [];
     const mockTracker = createMockTracker({
-      recordFailure(word: string, position: number, now: number): void {
+      recordFailure(word: string, position: number): void {
         recorded.push({ word, position });
       },
     });

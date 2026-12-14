@@ -17,15 +17,16 @@
 **Contexte**: Choisir une technologie UI mobile native cross-platform.
 **Décision**: Utiliser React Native avec Expo SDK 52 et Expo Router pour la navigation fichier-based.
 **Conséquences positives**:
+
 - Écosystème mature et community support
 - OTA updates via Expo Updates
 - TypeScript natif support
 - Expo Router provides file-based routing (Next.js style)
 - Easy to debug with React DevTools
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Apprendre l'API Expo + RN spécifique
 - Bundle size potentially large si libs mal choisies
-**Alternatives rejetées**: Flutter, Native (iOS/Android seul), Web-only
+  **Alternatives rejetées**: Flutter, Native (iOS/Android seul), Web-only
 
 ---
 
@@ -36,14 +37,15 @@
 **Contexte**: Langage de programmation pour le codebase.
 **Décision**: TypeScript strict mode activé (`noImplicitAny`, `strictNullChecks`, `strictFunctionTypes` etc.)
 **Conséquences positives**:
+
 - Détection des bugs avant compilation
 - Meilleure autocompletion IDE
 - Refactoring sécurisé
 - Docs implicites via types
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Courbe d'apprentissage pour nouveaux devs
 - Code plus verbeux
-**Alternatives rejetées**: JavaScript (ES6+ uniquement)
+  **Alternatives rejetées**: JavaScript (ES6+ uniquement)
 
 ---
 
@@ -54,15 +56,16 @@
 **Contexte**: Gestion de l'état global de l'application.
 **Décision**: Zustand au lieu de Redux/MobX/Jotai.
 **Conséquences positives**:
+
 - Minimal boilerplate
 - Pas de Provider nécessaire
 - Types TypeScript natifs excellents
 - Middleware persist pour MMKV intégration future
 - Hooks natifs sans connect()
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Moins d'outils debugging que Redux
 - Pas de action tracking par défaut
-**Alternatives rejetées**: Redux Toolkit (trop lourd pour MVP), MobX (complexité), Jotai (atomic granularité pas nécessaire)
+  **Alternatives rejetées**: Redux Toolkit (trop lourd pour MVP), MobX (complexité), Jotai (atomic granularité pas nécessaire)
 
 ---
 
@@ -73,15 +76,16 @@
 **Contexte**: Intégrer l'algorithme FSRS Rust dans React Native.
 **Décision**: Compiler en WASM via wasm-pack + fallback SM-2 en JavaScript pur si WASM échoue.
 **Conséquences positives**:
+
 - Performance optimale avec Rust/WASM
 - Graceful degradation si WASM non dispo
 - Fallback 100% fonctionnel testé
 - Interface abstraite IFsrsEngine protège contre changement implémentation
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Build complexity (Rust toolchain required)
 - Debugging WASM difficile
 - Performance fallback SM-2 inférieure à WASM
-**Alternatives rejetées**: Pure JS (performances insuffisantes pour millions de datas), Native module Android/iOS (trop complexe maintenance)
+  **Alternatives rejetées**: Pure JS (performances insuffisantes pour millions de datas), Native module Android/iOS (trop complexe maintenance)
 
 ---
 
@@ -92,15 +96,16 @@
 **Contexte**: Architecture logicielle du projet.
 **Décision**: UI Layer → Application Layer (Services/Stores) → Domain Layer → Infrastructure Layer avec dépendances unidirectionnelles strictes.
 **Conséquences positives**:
+
 - Domaines 100% testables sans framework
 - Remplacement infrastructure facile (adapter pattern)
 - Testabilité maximale
 - Clarté responsabilités entre agents
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Plus de fichiers/interfaces à maintenir
 - Courbe d'apprentissage nouveaux développeurs
 - Plus de boilerplate (interfaces pour tout)
-**Alternatives rejetées**: MVC (coupling fort), MVVM (couche viewModel supplémentaire inutile), Feature-folder (impossible avec multi-agent ownership exclusif)
+  **Alternatives rejetées**: MVC (coupling fort), MVVM (couche viewModel supplémentaire inutile), Feature-folder (impossible avec multi-agent ownership exclusif)
 
 ---
 
@@ -111,15 +116,16 @@
 **Contexte**: Stockage local persistant pour données utilisateur.
 **Décision**: MMKV (Monaca Key Value) en tant que storage primary, AsyncStorage en fallback.
 **Conséquences positives**:
+
 - Bien plus rapide que AsyncStorage (native C++ impl)
 - Support encryption natif (future security)
 - API similaire à AsyncStorage
 - < 100KB library size
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Dépendance native nécessite prebuild
 - API limitée (key-value uniquement, pas SQL queries)
 - Aucune transaction supportée
-**Alternatives rejetées**: SQLite (overkill pour MVP, complexité), AsyncStorage seul (trop lent), Realm (binaire heavy, licensing)
+  **Alternatives rejetées**: SQLite (overkill pour MVP, complexité), AsyncStorage seul (trop lent), Realm (binaire heavy, licensing)
 
 ---
 
@@ -130,16 +136,17 @@
 **Contexte**: Navigation entre écrans de l'application.
 **Décision**: Expo Router basé sur les fichiers (file-based routing) au lieu de React Navigation direct.
 **Conséquences positives**:
+
 - URL-like patterns natifs
 - Deep linking built-in
 - Server-side rendering possible (via expo-web)
 - Typed routes avec `typedRoutes: true`
 - Moins de boilerplate navigation
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Moins de contrôle low-level que React Navigation direct
 - Certaines features avancées limitées
 - Custom screen transitions moins flexibles
-**Alternatives rejetées**: React Navigation standalone (boilerplate excessif, pas de typing automatic)
+  **Alternatives rejetées**: React Navigation standalone (boilerplate excessif, pas de typing automatic)
 
 ---
 
@@ -150,15 +157,16 @@
 **Contexte**: Organisation du développement par agents IA spécialisés.
 **Décision**: 6 agents spécialisés avec dossiers exclusifs, pas de partage d'écriture, lecture libre.
 **Conséquences positives**:
+
 - Zéro conflit Git possible (ownership exclusif)
 - Spécialisation par agent maximise qualité
 - Parallélisme naturel entre agents
 - Governance automatique via Guardian audit
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Complexité coordination initiale
 - Communication inter-agents nécessaire
 - Overhead documentation (chaque agent doit lire specs avant coder)
-**Alternatives rejetées**: Agents généralistes (plus de conflits, moins spécialisé), 1 développeur humain (trop lent pour timeline)
+  **Alternatives rejetées**: Agents généralistes (plus de conflits, moins spécialisé), 1 développeur humain (trop lent pour timeline)
 
 ---
 
@@ -169,18 +177,18 @@
 **Contexte**: Internationalisation de l'application complète.
 **Décision**: I18nService singleton avec fallback chain: language courante → EN → FR → key itself.
 **Conséquences positives**:
+
 - Tolerant aux traductions manquantes
 - Pas de crash si clé absente
 - Fallback_EN prioritaire car lingua franca
 - Fallback_FR car doc principale du projet
 - Détection RTL automatique
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Fallback to key itself = texte peu lisible
 - Gestion de 5 fichiers JSON à maintenir synchro
-**Alternatives rejetées**: react-i18next (trop heavy pour MVP), format .arb (Flutter only)
+  **Alternatives rejetées**: react-i18next (trop heavy pour MVP), format .arb (Flutter only)
 
 ---
-
 
 **Date**: 2026-09-11
 **Statut**: ACCEPTED
@@ -190,19 +198,20 @@
 le cloud comme données de projection, pas comme destination de CRUD local.
 **Décision**:
 Conserver `settings.theme` en **lecture seule** côté client :
-  `settings` sur `ps_data__settings`),
-  (POST/PATCH REST ou trigger edge function), et le prochain cycle de
+`settings` sur `ps_data__settings`),
+(POST/PATCH REST ou trigger edge function), et le prochain cycle de
+
 - Aucun `ISettingsRepository` local n'est créé.
-**Conséquences positives**:
+  **Conséquences positives**:
   arbitraire » pour les tables gérées côté cloud (compactor + RLS owner).
 - Pas de divergence entre le thème « local » et le thème « cloud » —
   une seule source de vérité.
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - Une modification de thème n'apparaît localement qu'après un cycle de
   sync (~30–60 s au lieu d'un upsert local instantané).
 - Pas de cache thématique offline persistant : le dernier thème lu est
   mémorisé uniquement via la ligne `settings` déjà synchronisée.
-**Alternatives rejetées**:
+  **Alternatives rejetées**:
   bucket CRUD dédié + une policy d'insertion `user_id = auth.uid()`,
   pour une feature basse fréquence (changement de thème rare) — coût
   de complexité non justifié.
@@ -231,17 +240,18 @@ insoutenable sans un modèle de revenus dédié. Le port `IAiCoachPort`
 injecte un `LlmAiCoachAdapter` **sans toucher à l'UI, au store ni aux
 routes** — seul le binding du port change.
 **Conséquences positives**:
+
 - Zéro coût opérationnel aujourd'hui ; le no-op ne fait aucune requête.
 - Les 9 écrans existants (QuickDock, HamburgerMenu, `/ai-coach`) restent
   en place et peuvent être masqués/affichés par un simple flag.
 - La future intégration LLM est un drop-in (adapter swap via
   `setPort`), pas un refactoring.
-**Conséquences négatives**:
+  **Conséquences négatives**:
 - L'écran `/ai-coach` affiche aujourd'hui « Pas encore assez de
   données » (no-op) — UX décevante pour les curieux.
 - Risque de « feature fantôme » (menu qui mène à un écran vide) si on
   ne masque pas le flag.
-**Alternatives rejetées**:
+  **Alternatives rejetées**:
 - LLM en temps réel par session : coût prohibitif, latence perçue,
   dérive de l'offline-first.
 - Rapport batch quotidien (1 LLM/utilisateur/jour) : mieux mais reste
@@ -252,6 +262,7 @@ routes** — seul le binding du port change.
 **Critère de relance (gate)**:
 Le flag `coach.isEnabled` (settings store ou feature-flag) passe à
 `true` **uniquement** quand :
+
 1. Un adapter LLM concret satisfait `IAiCoachPort` ET
 2. Un modèle de revenus (sponsor/partenaire, ou pack premium) couvre
    le coût token prévu.
@@ -262,5 +273,5 @@ feature est dans le pipeline de données, pas dans l'interface.
 
 ---
 
-*Ce document est maintenu par Guardian et mis à jour à chaque décision architecturale majeure.*
-*Pour proposer une nouvelle décision, ouvrir une PR avec template ADR.*
+_Ce document est maintenu par Guardian et mis à jour à chaque décision architecturale majeure._
+_Pour proposer une nouvelle décision, ouvrir une PR avec template ADR._

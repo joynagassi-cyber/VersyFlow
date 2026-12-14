@@ -2,7 +2,7 @@
 
 > Objectif : qu'un changement de thème (preset tweakcn, clair/sombre, fond
 > dégradé, fond image, transparence réduite, contraste élevé) se voie de la
-> **même** façon sur les 7 écrans premium *et* sur les ~70 écrans « profonds »
+> **même** façon sur les 7 écrans premium _et_ sur les ~70 écrans « profonds »
 > (Bible, révisions, familles, collections, analyse, recherche, onboarding,
 > réglages secondaires…).
 
@@ -12,19 +12,19 @@
 
 L'application avait deux vocabulaires visuels :
 
-| | Écrans premium (Accueil, Explorer, Progrès, Réglages, Profil, Calendrier, Apparence) | Écrans « profonds » (~70) |
-| --- | --- | --- |
-| Carte | `.g1` / `.g2` / `.g3` / `.glass` : fond `--gc`, liseré `--bd`, reflet `--hi`, ombre `--sh`, verre sur fond image | `bg-surface` + `shadow-sm` (ombre Tailwind figée, aucun liseré) |
-| En-tête | pastille de verre flottante | barre pleine collée au bord, titre sans-serif 16 px |
-| Gris discret | `--mut` (suit le thème) | `text-text-muted` = gris **figé** `#98989e` / `#6a5a63` |
-| Texte sur état | `text-on-primary` | `text-[color:var(--on)]`, c'est-à-dire l'encre de l'**accent** posée sur `bg-error` |
+|                | Écrans premium (Accueil, Explorer, Progrès, Réglages, Profil, Calendrier, Apparence)                             | Écrans « profonds » (~70)                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Carte          | `.g1` / `.g2` / `.g3` / `.glass` : fond `--gc`, liseré `--bd`, reflet `--hi`, ombre `--sh`, verre sur fond image | `bg-surface` + `shadow-sm` (ombre Tailwind figée, aucun liseré)                     |
+| En-tête        | pastille de verre flottante                                                                                      | barre pleine collée au bord, titre sans-serif 16 px                                 |
+| Gris discret   | `--mut` (suit le thème)                                                                                          | `text-text-muted` = gris **figé** `#98989e` / `#6a5a63`                             |
+| Texte sur état | `text-on-primary`                                                                                                | `text-[color:var(--on)]`, c'est-à-dire l'encre de l'**accent** posée sur `bg-error` |
 
 Trois ruptures en découlaient :
 
 1. **Preset sombre** — `--color-text-muted` n'était ponté par aucun preset :
    `#6a5a63` sur `#171717` = **2,9:1**, sous le seuil AA.
 2. **Fond image** — `html[data-bg='image']` ne redéfinissait que les jetons de
-   *texte* : `--color-surface` restait blanc opaque. Les cartes premium
+   _texte_ : `--color-surface` restait blanc opaque. Les cartes premium
    devenaient du verre, les cartes historiques restaient des blocs blancs
    posés sur la photo, avec un texte déjà clair en mode sombre.
 3. **Pastilles d'état** — `--on` suit `--primary-foreground`, qui peut être
@@ -36,8 +36,15 @@ Trois ruptures en découlaient :
 ### 2.1 `--on-status`, l'encre des surfaces d'état
 
 ```css
-:root { --on-status: #14100f; }
-.bg-success, .bg-error, .bg-warning, .bg-info { color: var(--on-status); }
+:root {
+  --on-status: #14100f;
+}
+.bg-success,
+.bg-error,
+.bg-warning,
+.bg-info {
+  color: var(--on-status);
+}
 ```
 
 Les quatre couleurs d'état restent claires dans **tous** les presets, en clair
@@ -54,9 +61,21 @@ inversé (`bg-text-primary`), c'est `text-background`.
 
 ```css
 :root[data-preset]:not([data-bg='image']) {
-  --color-text-muted:     color-mix(in srgb, var(--color-text-secondary) 92%, var(--color-text-primary));
-  --color-text-tertiary:  color-mix(in srgb, var(--color-text-secondary) 82%, var(--color-text-primary));
-  --color-text-placeholder: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-background));
+  --color-text-muted: color-mix(
+    in srgb,
+    var(--color-text-secondary) 92%,
+    var(--color-text-primary)
+  );
+  --color-text-tertiary: color-mix(
+    in srgb,
+    var(--color-text-secondary) 82%,
+    var(--color-text-primary)
+  );
+  --color-text-placeholder: color-mix(
+    in srgb,
+    var(--color-text-secondary) 55%,
+    var(--color-background)
+  );
 }
 ```
 
@@ -67,9 +86,13 @@ image garde son propre pont (`var(--mut)`).
 ### 2.3 Matériau commun des cartes historiques
 
 ```css
-.app-canvas :is(div,article,section,li,button,a).bg-surface
-  :is([class~='shadow-sm'],…):not(.g1):not(.g2):not(.g3):not(.glass)
-  :not([class*='border-'])  { border: 1px solid var(--color-border); box-shadow: …(--hi, --sh)… }
+.app-canvas
+  :is(div, article, section, li, button, a).bg-surface
+  :is([class~='shadow-sm'], …):not(.g1):not(.g2):not(.g3):not(.glass)
+  :not([class*='border-']) {
+  border: 1px solid var(--color-border);
+  box-shadow: …(--hi, --sh) …;
+}
 ```
 
 - liseré et ombre **du thème** (plus de `shadow-sm` figé : noir sur noir) ;

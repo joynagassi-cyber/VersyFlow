@@ -55,7 +55,7 @@ const root = join(__dirname, '../..');
 
 /** Installe un `matchMedia` minimal pour une largeur donnée. */
 function setViewportWidth(width: number) {
-  window.matchMedia = ((query: string) => {
+  window.matchMedia = (query: string) => {
     const match = /min-width:\s*(\d+)px/.exec(query);
     const matches = match ? width >= Number(match[1]) : false;
     return {
@@ -67,8 +67,8 @@ function setViewportWidth(width: number) {
       addListener: () => undefined,
       removeListener: () => undefined,
       dispatchEvent: () => false,
-    } as unknown as MediaQueryList;
-  }) as typeof window.matchMedia;
+    };
+  };
 }
 
 let container: HTMLDivElement | null = null;

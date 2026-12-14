@@ -55,7 +55,7 @@ export default function CreateProfileScreen() {
 
         <div className="w-full">
           <label className="mb-2 block text-sm font-semibold text-text-secondary">
-            {t('profile.displayName', 'Nom d\'affichage')}
+            {t('profile.displayName', "Nom d'affichage")}
           </label>
           <Input
             value={displayName}
@@ -65,7 +65,10 @@ export default function CreateProfileScreen() {
           />
           {error && <p className="mt-1 text-sm text-error">{error}</p>}
           <p className="mt-2 text-xs text-text-muted">
-            {t('profile.avatarHint', 'Sans photo, une illustration est choisie automatiquement à partir de votre nom.')}
+            {t(
+              'profile.avatarHint',
+              'Sans photo, une illustration est choisie automatiquement à partir de votre nom.',
+            )}
           </p>
         </div>
 
@@ -82,12 +85,22 @@ export default function CreateProfileScreen() {
             maxLength={SLOGAN_MAX_LENGTH}
           />
           <p className="mt-2 text-xs text-text-muted">
-            {t('profile.sloganHint', 'Optionnel — affiché sous votre nom sur votre profil (60 caractères max).')}
+            {t(
+              'profile.sloganHint',
+              'Optionnel — affiché sous votre nom sur votre profil (60 caractères max).',
+            )}
           </p>
         </div>
 
-        <Button variant="default" className="w-full" onClick={() => fireAndForget(handleCreate(), 'profile:create')} disabled={submitting}>
-          {submitting ? t('common.loading', 'Creation...') : t('profile.createCta', 'Creer mon profil')}
+        <Button
+          variant="default"
+          className="w-full"
+          onClick={() => fireAndForget(handleCreate(), 'profile:create')}
+          disabled={submitting}
+        >
+          {submitting
+            ? t('common.loading', 'Creation...')
+            : t('profile.createCta', 'Creer mon profil')}
         </Button>
       </div>
     </FullScreenPage>

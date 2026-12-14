@@ -36,7 +36,8 @@ const IGNORED_DIRS = new Set([
 ]);
 
 /** Extensions worth scanning (binary assets are skipped). */
-const TEXT_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|json|md|css|scss|html|yml|yaml|toml|gradle|env|example|xml|plist|txt|lock)$/;
+const TEXT_EXT =
+  /\.(ts|tsx|js|jsx|mjs|cjs|json|md|css|scss|html|yml|yaml|toml|gradle|env|example|xml|plist|txt|lock)$/;
 
 /** Files scanned anyway, even without a matching extension. */
 const EXTRA_FILES = new Set(['.env.example', '.env.mock', '.mcp.json', '.gitignore']);

@@ -19,8 +19,7 @@ export function formatLocaleInteger(
   );
   const groups = regional.grouping.split(',');
   const primary = groups[groups.length - 1].length;
-  const secondary =
-    groups.length > 2 ? groups[groups.length - 2].length : primary;
+  const secondary = groups.length > 2 ? groups[groups.length - 2].length : primary;
   if (
     useGrouping &&
     groups.length > 1 &&

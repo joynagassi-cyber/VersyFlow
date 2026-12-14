@@ -31,11 +31,11 @@ catalogue `ALL_THEMES` porté à **120 thèmes** : 100 illustrés + 20 photograp
 
 Pour une scène `{id}` de catégorie `{category}` :
 
-| Fichier | Chemin | Taille |
-| --- | --- | --- |
-| Portrait (mobile, thème appliqué) | `public/themes/{category}/{id}-portrait.webp` | 832 × 1248 |
-| Paysage (bureau, sélecteur) | `public/themes/{category}/{id}-landscape.webp` | 1248 × 832 |
-| Vignette | `public/themes/{category}/{id}-thumb.webp` | 320 px de large |
+| Fichier                           | Chemin                                         | Taille          |
+| --------------------------------- | ---------------------------------------------- | --------------- |
+| Portrait (mobile, thème appliqué) | `public/themes/{category}/{id}-portrait.webp`  | 832 × 1248      |
+| Paysage (bureau, sélecteur)       | `public/themes/{category}/{id}-landscape.webp` | 1248 × 832      |
+| Vignette                          | `public/themes/{category}/{id}-thumb.webp`     | 320 px de large |
 
 - Le format WebP maintient un poids total contenu (~7,1 Mo pour les 60 fichiers WebP réunis,
   chaque visuel restant largement sous la limite de 900 Ko et chaque vignette sous 60 Ko).
@@ -50,33 +50,33 @@ Pour une scène `{id}` de catégorie `{category}` :
 
 Nature (10) — catégorie `photos-nature` :
 
-| id | Nom | Motif | Paysage | Portrait | Vignette |
-| --- | --- | --- | --- | --- | --- |
-| `pho-feuilles` | Feuillages superposés | feuilles épaisses vert vif superposées, arrière-plan sombre | `1248×832` | `832×1248` | `320w` |
-| `pho-aurore` | Aurore boréale | aurore verte au-dessus d'un paysage enneigé nocturne | `1248×832` | `832×1248` | `320w` |
-| `pho-foret-brume` | Forêt brumeuse | sous-bois brumeux et rayons dorés au lever du jour | `1248×832` | `832×1248` | `320w` |
-| `pho-cascade` | Cascade | cascade forestière et rochers sombres | `1248×832` | `832×1248` | `320w` |
-| `pho-dunes` | Dunes au coucher du soleil | ondulations de sable, lumière dorée | `1248×832` | `832×1248` | `320w` |
-| `pho-lac` | Lac de montagne | lac calme alpin, reflets nets | `1248×832` | `832×1248` | `320w` |
-| `pho-vague` | Vague déferlante | écume océanique et marée sur le sable | `1248×832` | `832×1248` | `320w` |
-| `pho-lavande` | Champ de lavande | rangées violettes au crépuscule | `1248×832` | `832×1248` | `320w` |
-| `pho-falaise` | Falaise côtière | falaises atlantiques, océan et brume côtière | `1248×832` | `832×1248` | `320w` |
-| `pho-coquelicots` | Coquelicots | champ rouge en lumière chaude | `1248×832` | `832×1248` | `320w` |
+| id                | Nom                        | Motif                                                       | Paysage    | Portrait   | Vignette |
+| ----------------- | -------------------------- | ----------------------------------------------------------- | ---------- | ---------- | -------- |
+| `pho-feuilles`    | Feuillages superposés      | feuilles épaisses vert vif superposées, arrière-plan sombre | `1248×832` | `832×1248` | `320w`   |
+| `pho-aurore`      | Aurore boréale             | aurore verte au-dessus d'un paysage enneigé nocturne        | `1248×832` | `832×1248` | `320w`   |
+| `pho-foret-brume` | Forêt brumeuse             | sous-bois brumeux et rayons dorés au lever du jour          | `1248×832` | `832×1248` | `320w`   |
+| `pho-cascade`     | Cascade                    | cascade forestière et rochers sombres                       | `1248×832` | `832×1248` | `320w`   |
+| `pho-dunes`       | Dunes au coucher du soleil | ondulations de sable, lumière dorée                         | `1248×832` | `832×1248` | `320w`   |
+| `pho-lac`         | Lac de montagne            | lac calme alpin, reflets nets                               | `1248×832` | `832×1248` | `320w`   |
+| `pho-vague`       | Vague déferlante           | écume océanique et marée sur le sable                       | `1248×832` | `832×1248` | `320w`   |
+| `pho-lavande`     | Champ de lavande           | rangées violettes au crépuscule                             | `1248×832` | `832×1248` | `320w`   |
+| `pho-falaise`     | Falaise côtière            | falaises atlantiques, océan et brume côtière                | `1248×832` | `832×1248` | `320w`   |
+| `pho-coquelicots` | Coquelicots                | champ rouge en lumière chaude                               | `1248×832` | `832×1248` | `320w`   |
 
 Vie & loisirs (10) — catégorie `photos-vie` :
 
-| id | Nom | Motif | Paysage | Portrait | Vignette |
-| --- | --- | --- | --- | --- | --- |
-| `pho-voiture` | Voiture de sport | coupé sport sans emblème visible au coucher du soleil | `1248×832` | `832×1248` | `320w` |
-| `pho-football` | Football | ballon sur pelouse de stade sans marque visible | `1248×832` | `832×1248` | `320w` |
-| `pho-cafe-livre` | Café & livre | tasse fumante et livre ouvert, lumière du matin | `1248×832` | `832×1248` | `320w` |
-| `pho-velo` | Vélo en ville | vélo minimaliste contre mur coloré / allée arborée | `1248×832` | `832×1248` | `320w` |
-| `pho-table` | Table partagée | repas convivial et bois naturel | `1248×832` | `832×1248` | `320w` |
-| `pho-surf` | Surf | houle dorée et silhouette de surfeur au loin | `1248×832` | `832×1248` | `320w` |
-| `pho-randonnee` | Randonnée | sentier verdoyant et sommet à l'horizon | `1248×832` | `832×1248` | `320w` |
-| `pho-cuisine` | Cuisine | ingrédients frais et panier artisanal | `1248×832` | `832×1248` | `320w` |
-| `pho-bibliotheque` | Bibliothèque | étagères boiseries et lumière chaude | `1248×832` | `832×1248` | `320w` |
-| `pho-guitare` | Guitare acoustique | guitare acoustique dans une lumière calme | `1248×832` | `832×1248` | `320w` |
+| id                 | Nom                | Motif                                                 | Paysage    | Portrait   | Vignette |
+| ------------------ | ------------------ | ----------------------------------------------------- | ---------- | ---------- | -------- |
+| `pho-voiture`      | Voiture de sport   | coupé sport sans emblème visible au coucher du soleil | `1248×832` | `832×1248` | `320w`   |
+| `pho-football`     | Football           | ballon sur pelouse de stade sans marque visible       | `1248×832` | `832×1248` | `320w`   |
+| `pho-cafe-livre`   | Café & livre       | tasse fumante et livre ouvert, lumière du matin       | `1248×832` | `832×1248` | `320w`   |
+| `pho-velo`         | Vélo en ville      | vélo minimaliste contre mur coloré / allée arborée    | `1248×832` | `832×1248` | `320w`   |
+| `pho-table`        | Table partagée     | repas convivial et bois naturel                       | `1248×832` | `832×1248` | `320w`   |
+| `pho-surf`         | Surf               | houle dorée et silhouette de surfeur au loin          | `1248×832` | `832×1248` | `320w`   |
+| `pho-randonnee`    | Randonnée          | sentier verdoyant et sommet à l'horizon               | `1248×832` | `832×1248` | `320w`   |
+| `pho-cuisine`      | Cuisine            | ingrédients frais et panier artisanal                 | `1248×832` | `832×1248` | `320w`   |
+| `pho-bibliotheque` | Bibliothèque       | étagères boiseries et lumière chaude                  | `1248×832` | `832×1248` | `320w`   |
+| `pho-guitare`      | Guitare acoustique | guitare acoustique dans une lumière calme             | `1248×832` | `832×1248` | `320w`   |
 
 Les couleurs d'accent de repli sont **toutes reprises** de thèmes existants du
 catalogue (test dédié) : aucun nouveau choix de couleur.
@@ -103,12 +103,12 @@ portrait `< 1024 px` et paysage `>= 1024 px`, persistance `accent = id` et repli
 
 ## 5. État de validation
 
-| Étape | État |
-| --- | --- |
-| Contrat de nommage, formats, tailles | fait et testé |
-| Import automatique + contrôle de synchro (`themes:photos:check`) | fait et testé |
-| Intégration catalogue / URLs / vignettes (`ALL_THEMES = 120`) | fait et testé |
-| **40 visuels générés + 20 vignettes WebP** | **livré et vérifié** (`tests/design/photo-themes.test.ts` : 9/9 OK ; `tests/design` : 392/392) |
-| Provenance (généré, plus Unsplash) | documentée ci-dessus, sources hors dépôt |
-| Traitement | tirage `theme-treat.mjs` (densité, netteté) appliqué aux 40 visuels |
-| Revue visuelle des 40 | planche `docs/artwork/lot-40-planches-reunies.jpg` ; réserves listées ci-dessus |
+| Étape                                                            | État                                                                                           |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Contrat de nommage, formats, tailles                             | fait et testé                                                                                  |
+| Import automatique + contrôle de synchro (`themes:photos:check`) | fait et testé                                                                                  |
+| Intégration catalogue / URLs / vignettes (`ALL_THEMES = 120`)    | fait et testé                                                                                  |
+| **40 visuels générés + 20 vignettes WebP**                       | **livré et vérifié** (`tests/design/photo-themes.test.ts` : 9/9 OK ; `tests/design` : 392/392) |
+| Provenance (généré, plus Unsplash)                               | documentée ci-dessus, sources hors dépôt                                                       |
+| Traitement                                                       | tirage `theme-treat.mjs` (densité, netteté) appliqué aux 40 visuels                            |
+| Revue visuelle des 40                                            | planche `docs/artwork/lot-40-planches-reunies.jpg` ; réserves listées ci-dessus                |

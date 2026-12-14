@@ -23,14 +23,6 @@ function createService() {
   };
 }
 
-async function createFamilyWithOwner(familyRepo: FamilyRepositoryLocal, ownerId: string, familyName = 'Test Family') {
-  const family = await familyRepo.create({ ownerId, name: familyName, color: '#E91E8C', icon: 'users' });
-  const now = Date.now();
-  await familyRepo.addMember(family.id, { accountId: ownerId, role: 'owner', status: 'active' });
-  await familyRepo.addMember(family.id, { accountId: ownerId, role: 'owner', status: 'active' });
-  return family;
-}
-
 describe('Invitation Lifecycle — Full Chain', () => {
   let service: FamilyService;
   let familyRepo: FamilyRepositoryLocal;
@@ -48,8 +40,12 @@ describe('Invitation Lifecycle — Full Chain', () => {
   it('should create invitation, validate token, accept, and mark used', async () => {
     const owner = 'owner-1';
     const newMember = 'new-member-1';
-    const family = await familyRepo.create({ ownerId: owner, name: 'Test Family', color: '#E91E8C', icon: 'users' });
-    const now = Date.now();
+    const family = await familyRepo.create({
+      ownerId: owner,
+      name: 'Test Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
     await profileRepo.create({ accountId: owner, displayName: owner, status: 'active' });
 
@@ -76,13 +72,19 @@ describe('Invitation Lifecycle — Full Chain', () => {
   });
 
   it('should reject invalid token', async () => {
-    await expect(service.acceptInvitation('invalid-token', 'user-1')).rejects.toThrow('Invalid invitation token');
+    await expect(service.acceptInvitation('invalid-token', 'user-1')).rejects.toThrow(
+      'Invalid invitation token',
+    );
   });
 
   it('should reject already-used token', async () => {
     const owner = 'owner-1';
-    const family = await familyRepo.create({ ownerId: owner, name: 'Test Family', color: '#E91E8C', icon: 'users' });
-    const now = Date.now();
+    const family = await familyRepo.create({
+      ownerId: owner,
+      name: 'Test Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
     await familyRepo.addMember(family.id, { accountId: owner, role: 'owner', status: 'active' });
     await profileRepo.create({ accountId: owner, displayName: owner, status: 'active' });
 
@@ -92,27 +94,31 @@ describe('Invitation Lifecycle — Full Chain', () => {
     await service.acceptInvitation(invitation.token, 'user-2');
 
     // Try to accept again
-    await expect(service.acceptInvitation(invitation.token, 'user-3')).rejects.toThrow(/no longer active/i);
+    await expect(service.acceptInvitation(invitation.token, 'user-3')).rejects.toThrow(
+      /no longer active/i,
+    );
   });
 });
 
 describe('Invitation Lifecycle — Revoke', () => {
   let service: FamilyService;
   let familyRepo: FamilyRepositoryLocal;
-  let invitationRepo: FamilyInvitationRepositoryLocal;
   let profileRepo: LearnerProfileRepositoryLocal;
 
   beforeEach(() => {
     const fresh = createService();
     service = fresh.service;
     familyRepo = fresh.familyRepo;
-    invitationRepo = fresh.invitationRepo;
     profileRepo = fresh.profileRepo;
   });
 
   async function setup(ownerId: string) {
-    const family = await familyRepo.create({ ownerId, name: 'Test Family', color: '#E91E8C', icon: 'users' });
-    const now = Date.now();
+    const family = await familyRepo.create({
+      ownerId,
+      name: 'Test Family',
+      color: '#E91E8C',
+      icon: 'users',
+    });
     await familyRepo.addMember(family.id, { accountId: ownerId, role: 'owner', status: 'active' });
     await profileRepo.create({ accountId: ownerId, displayName: ownerId, status: 'active' });
     return family;
@@ -135,7 +141,9 @@ describe('Invitation Lifecycle — Revoke', () => {
     const family = await setup(owner);
     const invitation = await service.createInvitation(family.id, owner);
 
-    await expect(service.revokeInvitation(invitation.id, 'unknown-user')).rejects.toThrow(/not a member/i);
+    await expect(service.revokeInvitation(invitation.id, 'unknown-user')).rejects.toThrow(
+      /not a member/i,
+    );
   });
 
   it('should not allow accepting a revoked invitation', async () => {
@@ -144,7 +152,9 @@ describe('Invitation Lifecycle — Revoke', () => {
     const invitation = await service.createInvitation(family.id, owner);
     await service.revokeInvitation(invitation.id, owner);
 
-    await expect(service.acceptInvitation(invitation.token, 'user-2')).rejects.toThrow(/no longer active/i);
+    await expect(service.acceptInvitation(invitation.token, 'user-2')).rejects.toThrow(
+      /no longer active/i,
+    );
   });
 });
 
@@ -200,7 +210,6 @@ describe('Invitation Lifecycle — Expire Past Due', () => {
   });
 
   it('should not expire still-valid invitations', async () => {
-    const now = Date.now();
     await invitationRepo.create({
       familyId: 'family-1',
       createdBy: 'user-1',

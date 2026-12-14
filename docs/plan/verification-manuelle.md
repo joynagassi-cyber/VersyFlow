@@ -16,10 +16,10 @@ comment noter le résultat.
 
 Deux façons, au choix :
 
-| Voie | Commande | Usage |
-| --- | --- | --- |
-| Aperçu servi (build de production) | `npm run build && npm start` puis `http://localhost:3000` | le plus proche du rendu livré |
-| Développement | `npm run dev` puis `http://localhost:3000` | rechargement à chaud, pour corriger |
+| Voie                               | Commande                                                  | Usage                               |
+| ---------------------------------- | --------------------------------------------------------- | ----------------------------------- |
+| Aperçu servi (build de production) | `npm run build && npm start` puis `http://localhost:3000` | le plus proche du rendu livré       |
+| Développement                      | `npm run dev` puis `http://localhost:3000`                | rechargement à chaud, pour corriger |
 
 Les largeurs de référence du contrat : **390** (mobile), **768** (rail
 apparaît), **1024** (rail dépliable), **1440** (bureau large).
@@ -51,12 +51,12 @@ c'est-à-dire « rien mesuré », jamais « tout va bien ». Code **1** = au moi
 **Procédure** : ouvrir chaque écran, redimensionner à la largeur indiquée,
 constater :
 
-| Largeur | Ce qui doit changer | Ce qui ne doit **pas** arriver |
-| --- | --- | --- |
-| 390 | barre d'onglets basse visible, contenu en une colonne | colonne plus large que l'écran, texte coupé |
-| 768 | **rail de navigation replié** (88 px) à gauche, barre d'onglets **disparue** | les deux navigations visibles en même temps |
-| 1024 | rail **dépliable** (264 px), contenu centré en colonne de lecture | contenu collé au rail, largeur qui saute |
-| 1440 | même coquille que 1024, marges qui grandissent, jamais le texte | lignes de lecture de 1400 px de large |
+| Largeur | Ce qui doit changer                                                          | Ce qui ne doit **pas** arriver              |
+| ------- | ---------------------------------------------------------------------------- | ------------------------------------------- |
+| 390     | barre d'onglets basse visible, contenu en une colonne                        | colonne plus large que l'écran, texte coupé |
+| 768     | **rail de navigation replié** (88 px) à gauche, barre d'onglets **disparue** | les deux navigations visibles en même temps |
+| 1024    | rail **dépliable** (264 px), contenu centré en colonne de lecture            | contenu collé au rail, largeur qui saute    |
+| 1440    | même coquille que 1024, marges qui grandissent, jamais le texte              | lignes de lecture de 1400 px de large       |
 
 **Cocher** : ☐ 390 ☐ 768 ☐ 1024 ☐ 1440
 
@@ -113,14 +113,14 @@ gh api 'repos/<owner>/VersyFlow/contents/data/bible?ref=<sha>' --jq '.[].name'
 
 **Parcours à jouer**, dans cet ordre :
 
-| Étape | Écran | Attendu |
-| --- | --- | --- |
-| 1 | `/bible/explorer` | la liste des livres se remplit depuis la traduction active |
-| 2 | un chapitre, puis un verset | le texte s'affiche, l'action « mémoriser » est proposée |
-| 3 | `/memorization/session` | les mots se révèlent un par un, le compteur avance |
-| 4 | notation (À revoir / Difficile / Bon / Facile) | le rating est **enregistré avant** la navigation |
-| 5 | `/review/queue` | le verset revient avec sa prochaine échéance FSRS |
-| 6 | rechargement de la page (F5) | progression et réglages **conservés** |
+| Étape | Écran                                          | Attendu                                                    |
+| ----- | ---------------------------------------------- | ---------------------------------------------------------- |
+| 1     | `/bible/explorer`                              | la liste des livres se remplit depuis la traduction active |
+| 2     | un chapitre, puis un verset                    | le texte s'affiche, l'action « mémoriser » est proposée    |
+| 3     | `/memorization/session`                        | les mots se révèlent un par un, le compteur avance         |
+| 4     | notation (À revoir / Difficile / Bon / Facile) | le rating est **enregistré avant** la navigation           |
+| 5     | `/review/queue`                                | le verset revient avec sa prochaine échéance FSRS          |
+| 6     | rechargement de la page (F5)                   | progression et réglages **conservés**                      |
 
 **Cocher** : ☐ 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ 6
 
@@ -128,12 +128,12 @@ gh api 'repos/<owner>/VersyFlow/contents/data/bible?ref=<sha>' --jq '.[].name'
 
 ## 5. Journal des résultats
 
-| ID | Ce que ça prouve | État | Date / note |
-| --- | --- | --- | --- |
-| U01 | mise en page aux 4 largeurs | ☐ non vérifié | |
-| U02 | pas de débordement, modales conformes | ☐ non vérifié | |
-| U03 | verre réel + lisibilité | ☐ non vérifié | |
-| U04 | parcours mémorisation / révision sur données réelles | ☐ non vérifié | |
+| ID  | Ce que ça prouve                                     | État          | Date / note |
+| --- | ---------------------------------------------------- | ------------- | ----------- |
+| U01 | mise en page aux 4 largeurs                          | ☐ non vérifié |             |
+| U02 | pas de débordement, modales conformes                | ☐ non vérifié |             |
+| U03 | verre réel + lisibilité                              | ☐ non vérifié |             |
+| U04 | parcours mémorisation / révision sur données réelles | ☐ non vérifié |             |
 
 Quand une ligne est cochée, reporter la mention dans
 `docs/plan/PLAN-INTERFACE-WEB.md` (§ « Définition de fini », ligne 8) et dans
@@ -208,13 +208,13 @@ qui s'applique, pas 48.
 
 Aucune largeur fixe > 320 px n'est déclarée (mesuré). Reste le rendu :
 
-| Largeur | Attendu |
-| --- | --- |
-| 320 | une colonne, texte replié, aucun défilement horizontal |
-| 390 | idem + onglets bas confortables |
-| 768 | rail replié, onglets bas disparus |
-| 1280 | contenu en colonne de lecture, jamais étiré |
-| 1920 | marges qui grandissent, pas la ligne de texte |
+| Largeur | Attendu                                                |
+| ------- | ------------------------------------------------------ |
+| 320     | une colonne, texte replié, aucun défilement horizontal |
+| 390     | idem + onglets bas confortables                        |
+| 768     | rail replié, onglets bas disparus                      |
+| 1280    | contenu en colonne de lecture, jamais étiré            |
+| 1920    | marges qui grandissent, pas la ligne de texte          |
 
 `scripts/visual-check.mjs` fait ces captures et **mesure** le débordement
 (voir §0) : `artifacts/visuel/rapport.md` sert de pièce jointe.
@@ -225,15 +225,15 @@ Aucune largeur fixe > 320 px n'est déclarée (mesuré). Reste le rendu :
 
 ## 7. Journal — points du playbook
 
-| ID | Ce que ça prouve | État | Date / note |
-| --- | --- | --- | --- |
-| C02 | texte à 200 % sans perte | ☐ non vérifié | |
-| D02 | cible iOS 44 pt | ☐ non vérifié | |
-| D03 | cible Android 48 dp | ☐ non vérifié | |
-| I02 | CLS ≤ 0,1 | ☐ non vérifié | |
-| J01 | edge-to-edge Android | ☐ non vérifié | |
-| J05 | zones sûres iOS | ☐ non vérifié | |
-| J15 | 320 → 1920 px | ☐ non vérifié | |
+| ID  | Ce que ça prouve         | État          | Date / note |
+| --- | ------------------------ | ------------- | ----------- |
+| C02 | texte à 200 % sans perte | ☐ non vérifié |             |
+| D02 | cible iOS 44 pt          | ☐ non vérifié |             |
+| D03 | cible Android 48 dp      | ☐ non vérifié |             |
+| I02 | CLS ≤ 0,1                | ☐ non vérifié |             |
+| J01 | edge-to-edge Android     | ☐ non vérifié |             |
+| J05 | zones sûres iOS          | ☐ non vérifié |             |
+| J15 | 320 → 1920 px            | ☐ non vérifié |             |
 
 Tant qu'une ligne reste vide, elle reste **partielle** dans
 `docs/design/PLAYBOOK-AUDIT.md` : un point non mesuré n'est jamais compté

@@ -65,9 +65,7 @@ function parseKey(raw: string): ParsedKey | null {
 
 /** Dernier surlignage d'abord : `marks` conserve l'ordre d'insertion. */
 function newestFirst(marks: Record<string, HighlightColorId>): string[] {
-  return Object.keys(marks)
-    .reverse()
-    .slice(0, MAX_HIGHLIGHT_VERSE_KEYS);
+  return Object.keys(marks).reverse().slice(0, MAX_HIGHLIGHT_VERSE_KEYS);
 }
 
 export function useHighlightedVerses(): {

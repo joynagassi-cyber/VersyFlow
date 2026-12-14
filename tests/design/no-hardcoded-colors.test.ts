@@ -44,7 +44,8 @@ const HEX = /#[0-9a-fA-F]{3,8}\b/g;
  * style, classe utilitaire arbitraire, ou propriété CSS nommée. Une couleur
  * citée dans un libellé traduit (« Blanc pur #FFFFFF ») n'en est pas un.
  */
-const STYLE_CONTEXT = /(style=|className=|\[#|background|backgroundColor|color:|colour|border(?!-)|fill=|stroke=|shadow|gradient)/i;
+const STYLE_CONTEXT =
+  /(style=|className=|\[#|background|backgroundColor|color:|colour|border(?!-)|fill=|stroke=|shadow|gradient)/i;
 /** Une ligne de libellé ou de commentaire cite la couleur sans la peindre. */
 const LABEL_CONTEXT = /(t\(|\bt\(|label|title=|aria-label|comments?\b|\/\/|\/\*)/i;
 

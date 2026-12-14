@@ -28,9 +28,7 @@ describe('jeu de démonstration', () => {
     localStorage.clear();
     seedPreviewStorage();
 
-    const settings = JSON.parse(
-      localStorage.getItem('versyflow-settings-storage') ?? '{}',
-    ) as {
+    const settings = JSON.parse(localStorage.getItem('versyflow-settings-storage') ?? '{}') as {
       onboardingCompleted?: boolean;
       uiLanguage?: string;
     };
@@ -38,9 +36,7 @@ describe('jeu de démonstration', () => {
     expect(settings.uiLanguage).toBe('fr');
     expect(localStorage.getItem('versyflow:onboarding:completed')).toBe('true');
 
-    const profiles = JSON.parse(
-      localStorage.getItem('versyflow-profile-storage') ?? '{}',
-    ) as {
+    const profiles = JSON.parse(localStorage.getItem('versyflow-profile-storage') ?? '{}') as {
       state?: {
         activeProfileId?: string;
         profiles?: { id: string; displayName: string }[];
@@ -49,9 +45,7 @@ describe('jeu de démonstration', () => {
     expect(profiles.state?.activeProfileId).toBe(PREVIEW_PROFILE_ID);
     expect(profiles.state?.profiles?.[0]?.displayName).toBe('Léa');
 
-    const family = JSON.parse(
-      localStorage.getItem('versyflow-family-sync-storage') ?? '{}',
-    ) as {
+    const family = JSON.parse(localStorage.getItem('versyflow-family-sync-storage') ?? '{}') as {
       state?: { activeFamilyId?: string; families?: { name: string }[] };
     };
     expect(family.state?.activeFamilyId).toBe(PREVIEW_FAMILY_ID);
@@ -77,9 +71,7 @@ describe('jeu de démonstration', () => {
     localStorage.clear();
     seedPreviewStorage();
     expect(localStorage.getItem('versyflow-profile-storage')).toBe(first);
-    expect(localStorage.getItem('versyflow-family-sync-storage')).toBe(
-      firstFamily,
-    );
+    expect(localStorage.getItem('versyflow-family-sync-storage')).toBe(firstFamily);
   });
 });
 
@@ -104,13 +96,8 @@ describe('isolation du stockage', () => {
     });
     try {
       // Clé dédiée : on ne teste pas un résidu laissé par un autre test.
-      window.localStorage.setItem(
-        '__vf_isolation_probe__',
-        'ecrit-dans-la-copie',
-      );
-      expect(window.localStorage.getItem('__vf_isolation_probe__')).toBe(
-        'ecrit-dans-la-copie',
-      );
+      window.localStorage.setItem('__vf_isolation_probe__', 'ecrit-dans-la-copie');
+      expect(window.localStorage.getItem('__vf_isolation_probe__')).toBe('ecrit-dans-la-copie');
       // Le vrai stockage n'a rien reçu.
       expect(real.getItem('__vf_isolation_probe__')).toBeNull();
     } finally {
@@ -149,10 +136,7 @@ function previewRouteGuards(source: string): boolean[] {
     ) {
       return hasDevGuard(node.left) || hasDevGuard(node.right);
     }
-    return (
-      ts.isPropertyAccessExpression(node) &&
-      node.getText(ast) === 'import.meta.env.DEV'
-    );
+    return ts.isPropertyAccessExpression(node) && node.getText(ast) === 'import.meta.env.DEV';
   };
   function visit(node: ts.Node): void {
     if (
@@ -171,16 +155,11 @@ function previewRouteGuards(source: string): boolean[] {
       ) {
         let guarded = false;
         let child: ts.Node = node;
-        for (
-          let parent = child.parent;
-          parent;
-          child = parent, parent = parent.parent
-        ) {
+        for (let parent = child.parent; parent; child = parent, parent = parent.parent) {
           if (
             ts.isBinaryExpression(parent) &&
             parent.right === child &&
-            parent.operatorToken.kind ===
-              ts.SyntaxKind.AmpersandAmpersandToken &&
+            parent.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken &&
             hasDevGuard(parent.left)
           )
             guarded = true;
@@ -204,18 +183,14 @@ describe('isolation de production', () => {
   });
 
   it('détecte une route multiligne non gardée ou une fausse garde voisine', () => {
-    expect(
-      previewRouteGuards(`<Route\n path="/__dev/responsive-preview" />`),
-    ).toEqual([false]);
+    expect(previewRouteGuards(`<Route\n path="/__dev/responsive-preview" />`)).toEqual([false]);
     expect(
       previewRouteGuards(
         `<> {import.meta.env.DEV && <Other />} <Route path="/__dev/responsive-preview" /> </>`,
       ),
     ).toEqual([false]);
     expect(
-      previewRouteGuards(
-        `import.meta.env.DEV || <Route path="/__dev/responsive-preview" />`,
-      ),
+      previewRouteGuards(`import.meta.env.DEV || <Route path="/__dev/responsive-preview" />`),
     ).toEqual([false]);
     expect(
       previewRouteGuards(
@@ -246,14 +221,9 @@ describe('isolation de production', () => {
       /const DevLabShortcut = import\.meta\.env\.DEV\s*\?\s*lazy\(\(\) => import\('\.\.\/src\/dev\/lab-shortcut'\)\)\s*:\s*null/,
     );
     // …et rendu sous la même garde.
-    expect(main).toMatch(
-      /import\.meta\.env\.DEV && DevLabShortcut && <DevLabShortcut \/>/,
-    );
+    expect(main).toMatch(/import\.meta\.env\.DEV && DevLabShortcut && <DevLabShortcut \/>/);
     // Garde utile seulement si le composant pointe bien vers le laboratoire.
-    const shortcut = readFileSync(
-      join(root, 'src', 'dev', 'lab-shortcut.tsx'),
-      'utf8',
-    );
+    const shortcut = readFileSync(join(root, 'src', 'dev', 'lab-shortcut.tsx'), 'utf8');
     expect(shortcut).toMatch(/to="\/__dev\/responsive-preview"/);
   });
 });

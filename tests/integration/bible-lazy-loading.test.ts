@@ -29,7 +29,9 @@ beforeAll(() => {
     const url = String(input);
     requested.push(url);
     try {
-      return new Response(readFileSync(resolve(process.cwd(), `public${url}`), 'utf8'), { status: 200 });
+      return new Response(readFileSync(resolve(process.cwd(), `public${url}`), 'utf8'), {
+        status: 200,
+      });
     } catch {
       return new Response('not found', { status: 404 });
     }
@@ -99,10 +101,7 @@ describe('coût du chargement', () => {
     const chapter = await loadBibleChapter('lsg', 'psa', 23);
     expect(chapter?.verses.length).toBe(6);
 
-    expect(requested).toEqual([
-      '/data/bible/lsg/index.json',
-      '/data/bible/lsg/psa/23.json',
-    ]);
+    expect(requested).toEqual(['/data/bible/lsg/index.json', '/data/bible/lsg/psa/23.json']);
     // L'index est mis en cache : le second chapitre ne le redemande pas.
     await loadBibleChapter('lsg', 'psa', 24);
     expect(requested.filter((url) => url.endsWith('index.json'))).toHaveLength(1);

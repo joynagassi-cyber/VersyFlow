@@ -1,5 +1,11 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { clearOnboardingProgress, isOnboardingReady, markOnboardingReady, readOnboardingProgress, saveOnboardingProgress } from '@/onboarding/progress';
+import {
+  clearOnboardingProgress,
+  isOnboardingReady,
+  markOnboardingReady,
+  readOnboardingProgress,
+  saveOnboardingProgress,
+} from '@/onboarding/progress';
 
 describe('reprise de l’onboarding', () => {
   beforeEach(() => localStorage.clear());

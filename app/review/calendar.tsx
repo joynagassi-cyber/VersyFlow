@@ -19,16 +19,17 @@ import FullScreenPage from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { relativeDayLabel } from '@/lib/relative-day';
+import { localDateKey, resolveActivityDate } from '@/lib/calendar-day';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getFsrsEngine } from '@/services/fsrs-factory';
 import { ProgressService } from '@/services/progress-service';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import type { ProgressStats } from '@/services/stats-calculator';
-import type {
-  MemorizationRecord,
-  ReviewLogEntry,
-} from '@/domains/memorization/entities';
-import { getReviewLogRepository, getSyncUserIdProvider } from '@/infrastructure/repository/mode-repositories';
+import type { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
+import {
+  getReviewLogRepository,
+  getSyncUserIdProvider,
+} from '@/infrastructure/repository/mode-repositories';
 import { formatProgressLabel } from '@/lib/progress-label';
 import { normalizeLocaleCode } from '@/domains/i18n/config';
 
@@ -77,7 +78,9 @@ export default function ReviewCalendarScreen() {
         // portent chaque révision (pas seulement la dernière du verset).
         const userId = await getSyncUserIdProvider().resolveUserId();
         const reviewLogs = userId
-          ? await getReviewLogRepository().listByUser(userId).catch(() => [])
+          ? await getReviewLogRepository()
+              .listByUser(userId)
+              .catch(() => [])
           : [];
         if (cancelled) return;
         setStats(progress);
@@ -86,7 +89,7 @@ export default function ReviewCalendarScreen() {
         const map = new Map<string, number>();
         for (const r of records) {
           if (!r.nextReviewAt) continue;
-          const key = new Date(r.nextReviewAt).toDateString();
+          const key = localDateKey(r.nextReviewAt);
           map.set(key, (map.get(key) ?? 0) + 1);
         }
         setDueByDay(map);
@@ -113,7 +116,7 @@ export default function ReviewCalendarScreen() {
   }, [month]);
 
   const today = new Date();
-  const dayKey = (ts: number) => new Date(ts).toDateString();
+  const dayKey = (ts: number) => localDateKey(ts);
 
   const recordsById = useMemo(
     () => new Map(records.map((record) => [record.id, record])),
@@ -128,8 +131,8 @@ export default function ReviewCalendarScreen() {
   const eventsByDay = useMemo(() => {
     const map = new Map<string, DayEvent[]>();
     const loggedRecordIds = new Set<string>();
-    const push = (ts: number, event: DayEvent) => {
-      const key = dayKey(ts);
+    const push = (ts: number, event: DayEvent, savedDate?: string) => {
+      const key = resolveActivityDate(savedDate, ts);
       const list = map.get(key) ?? [];
       list.push(event);
       map.set(key, list);
@@ -137,44 +140,56 @@ export default function ReviewCalendarScreen() {
     for (const log of logs) {
       loggedRecordIds.add(log.memorizationRecordId);
       const record = recordsById.get(log.memorizationRecordId);
-      push(log.answeredAt, {
-        id: `log-${log.id}`,
-        at: log.answeredAt,
-        kind: 'review',
-        recordId: log.memorizationRecordId,
-        reference: record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset'),
-        rating: log.rating,
-      });
+      push(
+        log.answeredAt,
+        {
+          id: `log-${log.id}`,
+          at: log.answeredAt,
+          kind: 'review',
+          recordId: log.memorizationRecordId,
+          reference: record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset'),
+          rating: log.rating,
+        },
+        log.activityDate,
+      );
     }
     for (const record of records) {
       // Compatibilité descendante : un verset déjà révisé avant l'introduction
       // de `review_logs` conserve sa dernière date connue sans inventer les
       // séances précédentes.
       if (record.reviewCount > 0 && record.lastReviewedAt && !loggedRecordIds.has(record.id)) {
-        push(record.lastReviewedAt, {
-          id: `legacy-${record.id}`,
-          at: record.lastReviewedAt,
-          kind: 'legacy-review',
-          recordId: record.id,
-          reference: record.bibleVerseReference,
-          legacyCount: record.reviewCount,
-        });
+        push(
+          record.lastReviewedAt,
+          {
+            id: `legacy-${record.id}`,
+            at: record.lastReviewedAt,
+            kind: 'legacy-review',
+            recordId: record.id,
+            reference: record.bibleVerseReference,
+            legacyCount: record.reviewCount,
+          },
+          record.lastReviewedLocalDate,
+        );
       }
       if (!record.createdAt) continue;
-      push(record.createdAt, {
-        id: `created-${record.id}`,
-        at: record.createdAt,
-        kind: 'created',
-        recordId: record.id,
-        reference: record.bibleVerseReference,
-      });
+      push(
+        record.createdAt,
+        {
+          id: `created-${record.id}`,
+          at: record.createdAt,
+          kind: 'created',
+          recordId: record.id,
+          reference: record.bibleVerseReference,
+        },
+        record.createdLocalDate,
+      );
     }
     for (const list of map.values()) list.sort((a, b) => b.at - a.at);
     return map;
   }, [logs, records, recordsById, t]);
 
   const locale = normalizeLocaleCode(i18n.resolvedLanguage || i18n.language);
-  const selectedEvents = eventsByDay.get(selectedDay.toDateString()) ?? [];
+  const selectedEvents = eventsByDay.get(dayKey(selectedDay.getTime())) ?? [];
   const recentReviews = useMemo(() => {
     const loggedRecordIds = new Set(logs.map((l) => l.memorizationRecordId));
     const legacyFallback: Array<{
@@ -215,14 +230,20 @@ export default function ReviewCalendarScreen() {
   };
 
   const changeMonth = (label: string) =>
-    i18n.language === 'fr'
-      ? label.charAt(0).toUpperCase() + label.slice(1)
-      : label;
+    i18n.language === 'fr' ? label.charAt(0).toUpperCase() + label.slice(1) : label;
 
   const legendItems = [
-    { key: 'review', label: t('review.dueSoon', "À réviser"), cls: 'bg-primary' },
-    { key: 'memorized', label: t('reviewCalendar.created', 'Mémorisation ajoutée'), cls: 'bg-primary' },
-    { key: 'today', label: relativeDayLabel(Date.now(), i18n.resolvedLanguage || i18n.language), cls: 'bg-surface-tint ring-2 ring-primary' },
+    { key: 'review', label: t('review.dueSoon', 'À réviser'), cls: 'bg-primary' },
+    {
+      key: 'memorized',
+      label: t('reviewCalendar.created', 'Mémorisation ajoutée'),
+      cls: 'bg-primary',
+    },
+    {
+      key: 'today',
+      label: relativeDayLabel(Date.now(), i18n.resolvedLanguage || i18n.language),
+      cls: 'bg-surface-tint ring-2 ring-primary',
+    },
   ];
 
   // Un compteur non lu affiche « — », jamais « 0 » : « 0 jours de série » et
@@ -252,7 +273,10 @@ export default function ReviewCalendarScreen() {
   ];
 
   return (
-    <FullScreenPage title={t('review.todayReviews', 'Calendrier de révision')} backPath="/review/queue">
+    <FullScreenPage
+      title={t('review.todayReviews', 'Calendrier de révision')}
+      backPath="/review/queue"
+    >
       {/* Month navigation */}
       <div className="mb-4 flex items-center justify-between">
         <button
@@ -262,9 +286,7 @@ export default function ReviewCalendarScreen() {
         >
           <DuoIcon icon={ChevronLeft} size={20} className="directional text-primary" />
         </button>
-        <h2 className="text-lg font-bold text-text-primary">
-          {changeMonth(monthLabel)}
-        </h2>
+        <h2 className="text-lg font-bold text-text-primary">{changeMonth(monthLabel)}</h2>
         <button
           onClick={() => shiftMonth(1)}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-surface shadow-sm"
@@ -287,17 +309,20 @@ export default function ReviewCalendarScreen() {
       <div className="grid grid-cols-7 gap-1">
         {daysInMonth.map((date, i) => {
           if (!date) return <div key={`empty-${i}`} className="aspect-square" />;
-          const isToday = date.toDateString() === today.toDateString();
-          const due = dueByDay.get(date.toDateString()) ?? 0;
-          const created = records.filter((record) => new Date(record.createdAt).toDateString() === date.toDateString()).length;
-          const reviewed = (eventsByDay.get(date.toDateString()) ?? []).filter(
+          const cellKey = dayKey(date.getTime());
+          const isToday = cellKey === dayKey(today.getTime());
+          const due = dueByDay.get(cellKey) ?? 0;
+          const created = records.filter(
+            (record) => resolveActivityDate(record.createdLocalDate, record.createdAt) === cellKey,
+          ).length;
+          const reviewed = (eventsByDay.get(cellKey) ?? []).filter(
             (event) => event.kind === 'review' || event.kind === 'legacy-review',
           ).length;
-          const selected = date.toDateString() === selectedDay.toDateString();
+          const selected = cellKey === dayKey(selectedDay.getTime());
           return (
             <button
               type="button"
-              key={date.toDateString()}
+              key={cellKey}
               onClick={() => setSelectedDay(date)}
               aria-pressed={selected}
               aria-label={`${date.toLocaleDateString(locale, { dateStyle: 'full' })} · ${t('reviewCalendar.createdCount', { count: created, defaultValue: '{{count}} ajout(s)' })} · ${t('reviewCalendar.reviewedCount', { count: reviewed, defaultValue: '{{count}} révision(s)' })} · ${t('reviewCalendar.dueCount', { count: due, defaultValue: '{{count}} à réviser' })}`}
@@ -312,7 +337,10 @@ export default function ReviewCalendarScreen() {
               </span>
               {created > 0 && <span className="review-calendar-dot" aria-hidden="true" />}
               {reviewed > 0 && (
-                <span className="text-3xs font-semibold leading-none text-text-muted" aria-hidden="true">
+                <span
+                  className="text-3xs font-semibold leading-none text-text-muted"
+                  aria-hidden="true"
+                >
                   {reviewed}
                 </span>
               )}
@@ -343,9 +371,7 @@ export default function ReviewCalendarScreen() {
 
       {/* Month summary */}
       <div className="g2 mt-4 p-5">
-        <h3 className="card-title mb-4">
-          {t('progress.yourProgress', 'Résumé du mois')}
-        </h3>
+        <h3 className="card-title mb-4">{t('progress.yourProgress', 'Résumé du mois')}</h3>
         <div className="flex justify-around">
           {monthSummary.map((item) => (
             <div key={item.label} className="flex flex-col items-center">
@@ -381,17 +407,11 @@ export default function ReviewCalendarScreen() {
                     })}
                     {' · '}
                     {event.kind === 'review'
-                      ? t(
-                          'reviewCalendar.reviewRated',
-                          'Révision notée « {{rating}} »',
-                          {
-                            rating: event.rating
-                              ? RATING_LABELS[event.rating][
-                                  locale.startsWith('fr') ? 'fr' : 'en'
-                                ]
-                              : '—',
-                          },
-                        )
+                      ? t('reviewCalendar.reviewRated', 'Révision notée « {{rating}} »', {
+                          rating: event.rating
+                            ? RATING_LABELS[event.rating][locale.startsWith('fr') ? 'fr' : 'en']
+                            : '—',
+                        })
                       : event.kind === 'legacy-review'
                         ? t(
                             'reviewCalendar.legacyReview',
@@ -408,7 +428,10 @@ export default function ReviewCalendarScreen() {
         )}
       </section>
 
-      <section className="g2 review-timeline" aria-label={t('reviewCalendar.historyTitle', 'Historique récent')}>
+      <section
+        className="g2 review-timeline"
+        aria-label={t('reviewCalendar.historyTitle', 'Historique récent')}
+      >
         <h3>{t('reviewCalendar.historyTitle', 'Historique récent')}</h3>
         {recentReviews.length === 0 ? (
           <p>{t('reviewCalendar.emptyHistory', 'Aucune révision enregistrée pour l’instant.')}</p>
@@ -418,7 +441,9 @@ export default function ReviewCalendarScreen() {
               const record = recordsById.get(log.memorizationRecordId);
               return (
                 <li key={log.id}>
-                  <strong>{record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset')}</strong>
+                  <strong>
+                    {record?.bibleVerseReference ?? t('reviewCalendar.unknownVerse', 'Verset')}
+                  </strong>
                   <span>
                     {new Date(log.answeredAt).toLocaleDateString(locale, {
                       dateStyle: 'medium',

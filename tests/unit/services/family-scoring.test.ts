@@ -34,27 +34,17 @@ describe('family-scoring — barème affiché dans « Points et niveaux »', () 
   it('compte un verset maîtrisé comme un passage, pas comme deux étapes', () => {
     expect(pointsForRecords([])).toBe(0);
     expect(pointsForRecords([{ status: 'learning' }])).toBe(FAMILY_POINTS.step);
-    expect(pointsForRecords([{ status: 'mastered' }])).toBe(
-      FAMILY_POINTS.passage,
-    );
-    expect(pointsForRecords([{ mastered: true }, { status: 'learning' }])).toBe(
-      40,
-    );
+    expect(pointsForRecords([{ status: 'mastered' }])).toBe(FAMILY_POINTS.passage);
+    expect(pointsForRecords([{ mastered: true }, { status: 'learning' }])).toBe(40);
   });
 
   it('crédite le bonus complet d’un défi terminé, la moitié au prorata sinon', () => {
     const progress = { Léa: 5 };
     expect(
-      pointsForChallenge(
-        { status: 'done', participants: ['Léa'], target: 10, progress },
-        'Léa',
-      ),
+      pointsForChallenge({ status: 'done', participants: ['Léa'], target: 10, progress }, 'Léa'),
     ).toBe(FAMILY_POINTS.challenge);
     expect(
-      pointsForChallenge(
-        { status: 'active', participants: ['Léa'], target: 10, progress },
-        'Léa',
-      ),
+      pointsForChallenge({ status: 'active', participants: ['Léa'], target: 10, progress }, 'Léa'),
     ).toBe(25);
     expect(
       pointsForChallenge(
@@ -68,10 +58,7 @@ describe('family-scoring — barème affiché dans « Points et niveaux »', () 
       ),
     ).toBe(25);
     expect(
-      pointsForChallenge(
-        { status: 'active', participants: ['Léa'], target: 0, progress },
-        'Léa',
-      ),
+      pointsForChallenge({ status: 'active', participants: ['Léa'], target: 0, progress }, 'Léa'),
     ).toBe(0);
   });
 
@@ -83,18 +70,8 @@ describe('family-scoring — barème affiché dans « Points et niveaux »', () 
       progress: { Léa: 2, Intrus: 2 },
     };
     expect(pointsForChallenge(c, 'Intrus')).toBe(0);
-    expect(
-      pointsForChallenge(
-        { ...c, status: 'active', progress: { Léa: NaN } },
-        'Léa',
-      ),
-    ).toBe(0);
-    expect(
-      pointsForChallenge(
-        { ...c, status: 'active', progress: { Léa: -2 } },
-        'Léa',
-      ),
-    ).toBe(0);
+    expect(pointsForChallenge({ ...c, status: 'active', progress: { Léa: NaN } }, 'Léa')).toBe(0);
+    expect(pointsForChallenge({ ...c, status: 'active', progress: { Léa: -2 } }, 'Léa')).toBe(0);
   });
 
   it('applique le plafond quotidien sans rendre de points négatifs', () => {

@@ -101,7 +101,10 @@ export default function FamilyInviteScreen() {
         <div className="screen-column">
           <EmptyState
             title={t('family.noFamily', 'Aucune famille active')}
-            description={t('family.noFamilyHint', 'Rejoignez une famille pour inviter des membres.')}
+            description={t(
+              'family.noFamilyHint',
+              'Rejoignez une famille pour inviter des membres.',
+            )}
             actionLabel={t('common.back', 'Retour')}
             onAction={() => navigate('/family/home')}
           />
@@ -133,7 +136,7 @@ export default function FamilyInviteScreen() {
         {/* Code card */}
         <div className="g2 flex flex-col items-center gap-3 p-6">
           <span className="text-sm font-semibold text-text-secondary">
-            {t('family.inviteCode', 'Code d\'invitation')}
+            {t('family.inviteCode', "Code d'invitation")}
           </span>
           {inviteCode ? (
             <div className="flex items-center gap-3">
@@ -146,18 +149,33 @@ export default function FamilyInviteScreen() {
                 className="touch-target rounded-full bg-surface-tint text-primary active:bg-primary/10"
                 aria-label={copied ? t('common.saved', 'Copié') : t('common.copy', 'Copier')}
               >
-                {copied ? <DuoIcon icon={Check} size={20} className="text-success" /> : <DuoIcon icon={Copy} size={20} className="text-primary" />}
+                {copied ? (
+                  <DuoIcon icon={Check} size={20} className="text-success" />
+                ) : (
+                  <DuoIcon icon={Copy} size={20} className="text-primary" />
+                )}
               </button>
             </div>
           ) : (
-            <Button variant="default" onClick={() => fireAndForget(handleGenerateCode(), 'family:generate-code')} disabled={isLoading}>
-              {isLoading ? <DuoIcon icon={Loader2} size={20} className="animate-spin" /> : t('family.generateCode', 'Generer un code')}
+            <Button
+              variant="default"
+              onClick={() => fireAndForget(handleGenerateCode(), 'family:generate-code')}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <DuoIcon icon={Loader2} size={20} className="animate-spin" />
+              ) : (
+                t('family.generateCode', 'Generer un code')
+              )}
             </Button>
           )}
           {generateFailed && (
             <p role="alert" className="flex items-center gap-1.5 text-xs text-error">
               <DuoIcon icon={AlertCircle} size={16} className="text-error" />
-              {t('family.generateFailed', 'Le code n’a pas pu être créé. Réessayez dans un instant.')}
+              {t(
+                'family.generateFailed',
+                'Le code n’a pas pu être créé. Réessayez dans un instant.',
+              )}
             </p>
           )}
           <span className="text-xs text-text-muted">

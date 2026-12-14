@@ -14,7 +14,7 @@ describe('VersyFlow E2E - Collection & Achievement Flow', () => {
         color: '#E91E8C',
         icon: 'folder',
         createdAt: Date.now(),
-        updatedAt: Date.now()
+        updatedAt: Date.now(),
       };
 
       expect(collection.id).toBeDefined();
@@ -44,7 +44,7 @@ describe('VersyFlow E2E - Collection & Achievement Flow', () => {
         { key: 'first_collection', title: 'Organisateur', category: 'collection' },
         { key: 'five_collections', title: 'Archiviste', category: 'collection' },
         { key: 'patriarch', title: 'Patriarche', category: 'special' },
-        { key: 'gospel', title: 'Évangéliste', category: 'special' }
+        { key: 'gospel', title: 'Évangéliste', category: 'special' },
       ];
 
       expect(achievements).toHaveLength(14);
@@ -74,7 +74,7 @@ describe('VersyFlow E2E - Collection & Achievement Flow', () => {
         unlocked: false,
         unlockedAt: null,
         progress: 0,
-        createdAt: Date.now()
+        createdAt: Date.now(),
       };
 
       expect(userAchievement.userId).toBeDefined();
@@ -91,7 +91,7 @@ describe('VersyFlow E2E - Collection & Achievement Flow', () => {
         unlocked: true,
         unlockedAt: Date.now(),
         progress: 1,
-        createdAt: Date.now()
+        createdAt: Date.now(),
       };
 
       expect(userAchievement.unlocked).toBe(true);

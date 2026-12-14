@@ -27,7 +27,9 @@ export class FamilyInvitationRepositoryLocal implements IFamilyInvitationReposit
   }
 
   async create(
-    invitation: Omit<FamilyInvitation, 'id' | 'createdAt' | 'expiresAt'> & { expiresInDays?: number },
+    invitation: Omit<FamilyInvitation, 'id' | 'createdAt' | 'expiresAt'> & {
+      expiresInDays?: number;
+    },
   ): Promise<FamilyInvitation> {
     const id = generateId();
     const now = Date.now();

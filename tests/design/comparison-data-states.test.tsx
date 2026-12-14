@@ -1,11 +1,4 @@
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { load, download } = vi.hoisted(() => ({
@@ -19,13 +12,10 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 vi.mock('@/store/settings-store', () => ({
-  useSettingsStore: (select: (s: unknown) => unknown) =>
-    select({ bibleTranslation: 'lsg' }),
+  useSettingsStore: (select: (s: unknown) => unknown) => select({ bibleTranslation: 'lsg' }),
 }));
 vi.mock('@/services/translation-preference-service', () => ({
-  BIBLE_TRANSLATION_REGISTRY: [
-    { id: 'lsg', name: 'Louis Segond', language: 'fr' },
-  ],
+  BIBLE_TRANSLATION_REGISTRY: [{ id: 'lsg', name: 'Louis Segond', language: 'fr' }],
 }));
 vi.mock('@/services/bible-text-service', () => ({
   loadTranslationData: load,
@@ -33,15 +23,11 @@ vi.mock('@/services/bible-text-service', () => ({
   BIBLE_DATASET_CATALOG: [],
 }));
 vi.mock('@/components/layout/FullScreenPage', () => ({
-  FullScreenPage: ({ children }: { children: React.ReactNode }) => (
-    <main>{children}</main>
-  ),
+  FullScreenPage: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
 }));
 import Comparison from '../../app/comparison/translation';
 const dataset = (text: string, verse = 16) => ({
-  books: [
-    { id: 'joh', chapters: [{ number: 3, verses: [{ number: verse, text }] }] },
-  ],
+  books: [{ id: 'joh', chapters: [{ number: 3, verses: [{ number: verse, text }] }] }],
 });
 function deferred() {
   let resolve!: (v: unknown) => void;
@@ -97,9 +83,7 @@ describe('comparison — real async branches', () => {
     const router = mount();
     await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
     await act(async () => {
-      await router.navigate(
-        '/comparison/translation?bookId=joh&chapter=3&verse=17',
-      );
+      await router.navigate('/comparison/translation?bookId=joh&chapter=3&verse=17');
     });
     await act(async () => {
       fresh.resolve(dataset('Référence actuelle', 17));

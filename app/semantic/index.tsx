@@ -26,10 +26,7 @@ import type { Community } from '@/domains/semantic-memory';
 import type { ConceptWithVerses } from '@/services/semantic-query-service';
 import { formatVerseKey } from '@/hooks/useSemanticTags';
 
-function displayLabel(
-  concept: ConceptWithVerses['concept'],
-  lang: string,
-): string {
+function displayLabel(concept: ConceptWithVerses['concept'], lang: string): string {
   const labels = concept.labels_by_language ?? {};
   const base = lang?.split('-')?.[0];
   return labels[lang] ?? labels[base] ?? concept.canonical_name;
@@ -41,7 +38,12 @@ export default function SemanticIndex() {
   const lang = i18n.language ?? 'fr';
 
   const { data, loading, error, retry } = useSemanticIndex();
-  const { entries: myConcepts, loading: personalLoading, error: personalError, refresh } = useMyConcepts();
+  const {
+    entries: myConcepts,
+    loading: personalLoading,
+    error: personalError,
+    refresh,
+  } = useMyConcepts();
 
   const communities = data?.communities ?? [];
   const featuredConcepts = data?.featuredConcepts ?? [];
@@ -49,10 +51,19 @@ export default function SemanticIndex() {
   return (
     <FullScreenPage title={t('semantic.title', 'Mémoire sémantique')}>
       <div className="mx-auto max-w-prose space-y-8 py-6 pb-16">
-        <p className="max-w-prose text-base leading-relaxed text-text-secondary">{t('journey.semanticIntro')}</p>
+        <p className="max-w-prose text-base leading-relaxed text-text-secondary">
+          {t('journey.semanticIntro')}
+        </p>
         {loading || personalLoading ? (
           <SemanticIndexSkeleton label={t('common.loading', 'Chargement…')} />
-        ) : error || personalError ? <LocalReadError onRetry={() => { retry(); refresh(); }} /> : (
+        ) : error || personalError ? (
+          <LocalReadError
+            onRetry={() => {
+              retry();
+              refresh();
+            }}
+          />
+        ) : (
           <>
             {/* User's personal semantic tree */}
             <section className="mb-6">
@@ -62,7 +73,10 @@ export default function SemanticIndex() {
               </h2>
               {myConcepts.length === 0 ? (
                 <p className="px-1 text-sm text-text-muted">
-                  {t('semantic.myConceptsEmpty', 'Aucun concept tagué pour l’instant. Utilisez l’action « Taguer » sur un verset pour créer le vôtre.')}
+                  {t(
+                    'semantic.myConceptsEmpty',
+                    'Aucun concept tagué pour l’instant. Utilisez l’action « Taguer » sur un verset pour créer le vôtre.',
+                  )}
                 </p>
               ) : (
                 <div className="flex flex-col gap-2">
@@ -70,7 +84,9 @@ export default function SemanticIndex() {
                     <button
                       key={item.concept.id}
                       onClick={() =>
-                        navigate(`/semantic/concept?conceptId=${encodeURIComponent(item.concept.id)}`)
+                        navigate(
+                          `/semantic/concept?conceptId=${encodeURIComponent(item.concept.id)}`,
+                        )
                       }
                       className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-5 text-start"
                     >
@@ -81,13 +97,15 @@ export default function SemanticIndex() {
                         {item.verseKeys.length > 0 ? (
                           <p className="truncate text-xs text-text-muted">
                             {item.verseKeys.slice(0, 3).map(formatVerseKey).join(' · ')}
-                            {item.verseKeys.length > 3
-                              ? ` +${item.verseKeys.length - 3}`
-                              : ''}
+                            {item.verseKeys.length > 3 ? ` +${item.verseKeys.length - 3}` : ''}
                           </p>
                         ) : null}
                       </div>
-                      <DuoIcon icon={ChevronRight} size={20} className="directional shrink-0 text-primary" />
+                      <DuoIcon
+                        icon={ChevronRight}
+                        size={20}
+                        className="directional shrink-0 text-primary"
+                      />
                     </button>
                   ))}
                 </div>
@@ -108,7 +126,9 @@ export default function SemanticIndex() {
                     <button
                       key={item.concept.id}
                       onClick={() =>
-                        navigate(`/semantic/concept?conceptId=${encodeURIComponent(item.concept.id)}`)
+                        navigate(
+                          `/semantic/concept?conceptId=${encodeURIComponent(item.concept.id)}`,
+                        )
                       }
                       className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-5 text-start"
                     >

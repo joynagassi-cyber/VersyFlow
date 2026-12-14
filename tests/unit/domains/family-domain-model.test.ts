@@ -22,7 +22,7 @@ describe('LearnerProfile Domain', () => {
         avatar: '',
         createdAt: Date.now(),
         updatedAt: Date.now(),
-        status: 'active'
+        status: 'active',
       };
 
       expect(profile.id).toBe('prof-001');
@@ -41,7 +41,7 @@ describe('LearnerProfile Domain', () => {
         displayName: 'Bob',
         createdAt: Date.now(),
         updatedAt: Date.now(),
-        status: 'active'
+        status: 'active',
       };
 
       expect((profile as Record<string, unknown>).avatar).toBeUndefined();
@@ -55,7 +55,7 @@ describe('LearnerProfile Domain', () => {
         displayName: 'Charlie',
         createdAt: Date.now(),
         updatedAt: Date.now(),
-        status: 'active'
+        status: 'active',
       };
 
       const updated = { ...original, displayName: 'David', status: 'inactive' };
@@ -98,7 +98,7 @@ describe('Family Domain', () => {
         name: 'The Smiths',
         color: '#4F46E5',
         icon: 'users',
-        createdAt: Date.now()
+        createdAt: Date.now(),
       };
 
       expect(family.id).toBe('fam-001');
@@ -116,7 +116,7 @@ describe('Family Domain', () => {
         name: 'Test',
         color: '#E91E8C',
         icon: 'users',
-        createdAt: Date.now()
+        createdAt: Date.now(),
       };
 
       expect(family.color).toMatch(/^#[0-9A-Fa-f]{6}$/);
@@ -132,7 +132,7 @@ describe('Family Domain', () => {
         role: 'owner',
         status: 'active',
         createdAt: Date.now(),
-        joinedAt: Date.now()
+        joinedAt: Date.now(),
       };
 
       expect(membership.id).toBe('mem-001');
@@ -143,8 +143,24 @@ describe('Family Domain', () => {
     });
 
     it('should accept pending and suspended statuses', () => {
-      const pending = { id: 'm1', familyId: 'f1', accountId: 'a1', role: 'member', status: 'pending', createdAt: Date.now(), joinedAt: Date.now() };
-      const suspended = { id: 'm2', familyId: 'f1', accountId: 'a2', role: 'member', status: 'suspended', createdAt: Date.now(), joinedAt: Date.now() };
+      const pending = {
+        id: 'm1',
+        familyId: 'f1',
+        accountId: 'a1',
+        role: 'member',
+        status: 'pending',
+        createdAt: Date.now(),
+        joinedAt: Date.now(),
+      };
+      const suspended = {
+        id: 'm2',
+        familyId: 'f1',
+        accountId: 'a2',
+        role: 'member',
+        status: 'suspended',
+        createdAt: Date.now(),
+        joinedAt: Date.now(),
+      };
 
       expect(pending.status).toBe('pending');
       expect(suspended.status).toBe('suspended');
@@ -174,7 +190,7 @@ describe('FamilyInvitation Domain', () => {
         token: 'a1b2c3d4e5f6',
         status: 'active',
         expiresAt: now + 604800000,
-        createdAt: now
+        createdAt: now,
       };
 
       expect(invitation.id).toBe('inv-001');
@@ -193,7 +209,7 @@ describe('FamilyInvitation Domain', () => {
         token: 'different-token',
         status: 'active',
         expiresAt: Date.now() + 604800000,
-        createdAt: Date.now()
+        createdAt: Date.now(),
       };
 
       expect(invitation.token).not.toBe(invitation.familyId);
@@ -201,9 +217,33 @@ describe('FamilyInvitation Domain', () => {
 
     it('should accept used, expired, and revoked statuses', () => {
       const now = Date.now();
-      const used = { id: 'i1', familyId: 'f1', createdBy: 'a1', token: 't1', status: 'used', expiresAt: now + 86400000, createdAt: now };
-      const expired = { id: 'i2', familyId: 'f1', createdBy: 'a1', token: 't2', status: 'expired', expiresAt: now - 86400000, createdAt: now - 604800000 };
-      const revoked = { id: 'i3', familyId: 'f1', createdBy: 'a1', token: 't3', status: 'revoked', expiresAt: now + 86400000, createdAt: now };
+      const used = {
+        id: 'i1',
+        familyId: 'f1',
+        createdBy: 'a1',
+        token: 't1',
+        status: 'used',
+        expiresAt: now + 86400000,
+        createdAt: now,
+      };
+      const expired = {
+        id: 'i2',
+        familyId: 'f1',
+        createdBy: 'a1',
+        token: 't2',
+        status: 'expired',
+        expiresAt: now - 86400000,
+        createdAt: now - 604800000,
+      };
+      const revoked = {
+        id: 'i3',
+        familyId: 'f1',
+        createdBy: 'a1',
+        token: 't3',
+        status: 'revoked',
+        expiresAt: now + 86400000,
+        createdAt: now,
+      };
 
       expect(used.status).toBe('used');
       expect(expired.status).toBe('expired');

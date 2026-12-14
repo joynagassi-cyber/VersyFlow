@@ -3,17 +3,15 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { wireStreakCoordinator, unwireStreakCoordinator } from '@/services/streak-wiring';
+import { unwireStreakCoordinator } from '@/services/streak-wiring';
 import { eventBus, DomainEventTypes } from '@/domains/events';
 import { ProgressService } from '@/services/progress-service';
 
 describe('streak-wiring', () => {
   let mockIncrementStreak: ReturnType<typeof vi.fn>;
-  let mockStartCoordinator: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     mockIncrementStreak = vi.fn().mockResolvedValue(true);
-    mockStartCoordinator = vi.fn(() => () => {});
 
     // Mock ProgressService constructor
     vi.spyOn(ProgressService.prototype, 'incrementStreak').mockImplementation(mockIncrementStreak);

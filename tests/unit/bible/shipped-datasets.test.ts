@@ -30,9 +30,10 @@ describe('datasets réellement livrés', () => {
 
   it('le manifeste ne liste que des fichiers présents', () => {
     for (const id of SHIPPED.split) {
-      expect(fs.existsSync(path.join(ROOT, `public/data/bible/${id}/index.json`)), `${id} index`).toBe(
-        true,
-      );
+      expect(
+        fs.existsSync(path.join(ROOT, `public/data/bible/${id}/index.json`)),
+        `${id} index`,
+      ).toBe(true);
     }
     for (const id of SHIPPED.monolithic) {
       expect(fs.existsSync(path.join(ROOT, `data/bible/${id}.json`)), `${id}.json`).toBe(true);
@@ -46,9 +47,7 @@ describe('datasets réellement livrés', () => {
       .readdirSync(path.join(ROOT, 'data/bible'))
       .filter(
         (name) =>
-          name.endsWith('.json') &&
-          name !== 'dataset-catalog.json' &&
-          !name.includes('.sample.'),
+          name.endsWith('.json') && name !== 'dataset-catalog.json' && !name.includes('.sample.'),
       )
       .map((name) => name.replace(/\.json$/, ''));
     expect(new Set(SHIPPED.monolithic)).toEqual(new Set(onDisk));

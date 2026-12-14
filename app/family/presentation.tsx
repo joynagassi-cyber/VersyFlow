@@ -20,9 +20,27 @@ import { Button } from '@/components/ui/button';
 import { SectionCard } from '@/components/family/FamilyKit';
 
 const PILLARS = [
-  { icon: Phone, titleKey: 'familyPlus.pillarOfflineTitle', bodyKey: 'familyPlus.pillarOfflineBody', fallbackTitle: 'Un seul appareil', fallbackBody: 'Hors ligne, sans compte.' },
-  { icon: Users, titleKey: 'familyPlus.pillarPaceTitle', bodyKey: 'familyPlus.pillarPaceBody', fallbackTitle: 'Chacun son rythme', fallbackBody: 'Une courbe de mémoire par personne.' },
-  { icon: Ranking, titleKey: 'familyPlus.pillarRankTitle', bodyKey: 'familyPlus.pillarRankBody', fallbackTitle: 'Classement et défis', fallbackBody: 'Motivez-vous à chaque révision.' },
+  {
+    icon: Phone,
+    titleKey: 'familyPlus.pillarOfflineTitle',
+    bodyKey: 'familyPlus.pillarOfflineBody',
+    fallbackTitle: 'Un seul appareil',
+    fallbackBody: 'Hors ligne, sans compte.',
+  },
+  {
+    icon: Users,
+    titleKey: 'familyPlus.pillarPaceTitle',
+    bodyKey: 'familyPlus.pillarPaceBody',
+    fallbackTitle: 'Chacun son rythme',
+    fallbackBody: 'Une courbe de mémoire par personne.',
+  },
+  {
+    icon: Ranking,
+    titleKey: 'familyPlus.pillarRankTitle',
+    bodyKey: 'familyPlus.pillarRankBody',
+    fallbackTitle: 'Classement et défis',
+    fallbackBody: 'Motivez-vous à chaque révision.',
+  },
 ];
 
 export default function FamilyPresentationScreen() {
@@ -60,7 +78,7 @@ export default function FamilyPresentationScreen() {
         <div className="mt-2 flex flex-col gap-3">
           <Button className="w-full" onClick={() => navigate('/family/create')}>
             {t('familyPlus.createFamilyCta', 'Créer ma famille')}
-            <DuoIcon icon={ArrowRight} size={16}  className="directional" />
+            <DuoIcon icon={ArrowRight} size={16} className="directional" />
           </Button>
           <Button variant="ghost" className="w-full" onClick={() => navigate('/tabs/home')}>
             {t('familyPlus.later', 'Plus tard')}

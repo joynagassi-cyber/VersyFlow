@@ -24,11 +24,7 @@
  * `UNVERIFIED` must NOT be used in production.
  */
 export type LicenseStatus =
-  | 'VERIFIED_FREE'
-  | 'CC-BY-SA'
-  | 'LICENSE_REQUIRED'
-  | 'LEGAL_REVIEW_REQUIRED'
-  | 'UNVERIFIED';
+  'VERIFIED_FREE' | 'CC-BY-SA' | 'LICENSE_REQUIRED' | 'LEGAL_REVIEW_REQUIRED' | 'UNVERIFIED';
 
 export type TextDirection = 'ltr' | 'rtl';
 
@@ -164,9 +160,7 @@ export class BibleTranslationRegistry implements IBibleTranslationRegistry {
     this.defaultId = defaultId;
     if (!this.byId.has(defaultId)) {
       // The default must always be resolvable.
-      throw new Error(
-        `[BibleRegistry] default translation "${defaultId}" is not in the catalogue`,
-      );
+      throw new Error(`[BibleRegistry] default translation "${defaultId}" is not in the catalogue`);
     }
   }
 

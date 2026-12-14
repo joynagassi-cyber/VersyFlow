@@ -141,9 +141,7 @@ describe('stage H — extended checks', () => {
   it('flags an empty community (size 0 or no name)', () => {
     const rows: InMemoryRows = {
       ...cleanRows,
-      communities: [
-        { id: 'm1', name: '', size: 3, coherence: 0.5, source: 'louvain-v1' },
-      ],
+      communities: [{ id: 'm1', name: '', size: 3, coherence: 0.5, source: 'louvain-v1' }],
     };
     const h = runExtendedChecks(opts({ rows }));
     expect(h.violations.some((v) => v.check === 'no_empty_communities')).toBe(true);

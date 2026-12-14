@@ -35,7 +35,14 @@
  *   node scripts/bible/normalize-bible-datasets.mjs --copy-public  # + copie vers public/data/bible
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+  copyFileSync,
+} from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -96,7 +103,9 @@ function normalizeDocument(doc) {
 
 const files = existsSync(DIR)
   ? readdirSync(DIR).filter(
-      (f) => f.endsWith('.json') && f !== 'dataset-catalog.json' &&
+      (f) =>
+        f.endsWith('.json') &&
+        f !== 'dataset-catalog.json' &&
         // Les échantillons sont DÉRIVÉS d'un jeu parent : les reformater ici
         // ferait diverger la sortie de `make-sample.mjs` (indentation + taille).
         !f.endsWith('.sample.json'),

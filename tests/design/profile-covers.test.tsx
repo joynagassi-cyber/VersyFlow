@@ -37,9 +37,7 @@ describe('profile covers', () => {
           pages: {
             a: {
               ...image,
-              imageinfo: [
-                { ...image.imageinfo[0], thumburl: 'javascript:alert(1)' },
-              ],
+              imageinfo: [{ ...image.imageinfo[0], thumburl: 'javascript:alert(1)' }],
             },
           },
         },
@@ -57,18 +55,14 @@ describe('profile covers', () => {
         },
       }),
     ).toEqual([]);
-    expect(
-      validCover({ ...LOCAL_COVERS[0], source: 'javascript:alert(1)' }),
-    ).toBe(false);
+    expect(validCover({ ...LOCAL_COVERS[0], source: 'javascript:alert(1)' })).toBe(false);
     expect(validCover(LOCAL_COVERS[0])).toBe(true);
   });
   it('makes a credential-free cancellable search and reports network failure', async () => {
-    const fetcher = vi
-      .fn()
-      .mockResolvedValue({
-        ok: true,
-        json: async () => ({ query: { pages: { a: image } } }),
-      });
+    const fetcher = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ query: { pages: { a: image } } }),
+    });
     vi.stubGlobal('fetch', fetcher);
     expect(await searchCoverImages('forest')).toHaveLength(1);
     const [url, options] = fetcher.mock.calls[0];

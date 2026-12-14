@@ -1,12 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import {
-  existsSync,
-  mkdtempSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -131,9 +124,7 @@ describe('explicit unreviewed integration safeguards', () => {
   it('refuses an invariant designation for ordinary English words', () => {
     const entry = queue().find((e) => e.key === 'settingsPolish.fixedPage')!;
     expect(
-      dryRun([
-        { ...entry, translation: entry.source, review: 'technical-invariant' },
-      ]).total,
+      dryRun([{ ...entry, translation: entry.source, review: 'technical-invariant' }]).total,
     ).toBe(0);
   });
 });

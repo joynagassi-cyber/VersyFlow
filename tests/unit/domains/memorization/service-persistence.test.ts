@@ -6,8 +6,10 @@
 import { MemorizationService } from '@/domains/memorization/service';
 import { LocalStorageAdapter } from '@/infrastructure/storage/local-storage';
 import { Sm2FallbackEngine } from '@/domains/fsrs';
-import { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
-import { FsrsState, Rating as FsrsRating } from '@/domains/fsrs';
+import type { MemorizationRecord, ReviewLogEntry } from '@/domains/memorization/entities';
+import type { FsrsState } from '@/domains/fsrs';
+import { Rating as FsrsRating } from '@/domains/fsrs';
+import { localDateKey } from '@/lib/calendar-day';
 
 describe('MemorizationPersistence', () => {
   let service: MemorizationService;
@@ -36,7 +38,16 @@ describe('MemorizationPersistence', () => {
       bibleVerseReference: 'Jean 3:16',
       bibleVerseText: 'Car Dieu a tellement aimé le monde...',
       status: 'in-progress',
-      fsrsState: { stability: 2.5, repetitions: 1, recallProbability: 0.75, difficulty: 5, lastInterval: 0, nextInterval: 1, elapsedDays: 0, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 2.5,
+        repetitions: 1,
+        recallProbability: 0.75,
+        difficulty: 5,
+        lastInterval: 0,
+        nextInterval: 1,
+        elapsedDays: 0,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: Date.now() + 86400000,
       createdAt: Date.now(),
       lastReviewedAt: null,
@@ -59,6 +70,55 @@ describe('MemorizationPersistence', () => {
     expect(loaded?.status).toBe('in-progress');
   });
 
+  it('keeps persisted civil-date snapshots unchanged after a device timezone change', async () => {
+    const previousTimezone = process.env.TZ;
+    try {
+      process.env.TZ = 'America/Los_Angeles';
+      const recordedAt = Date.parse('2025-01-01T07:00:00.000Z');
+      const recordedDay = localDateKey(recordedAt);
+      expect(recordedDay).toBe('2024-12-31');
+
+      await service.saveMemorizedRecord({
+        bookId: 'joh',
+        chapterNumber: 3,
+        verseNumber: 17,
+        translationId: 'lsg',
+        bibleVerseReference: 'Jean 3:17',
+        bibleVerseText: 'Texte de test',
+        status: 'in-progress',
+        fsrsState: {
+          stability: 2,
+          repetitions: 1,
+          recallProbability: 0.75,
+          difficulty: 5,
+          lastInterval: 1,
+          nextInterval: 2,
+          elapsedDays: 0,
+          requestedRetention: 0.9,
+        },
+        favorite: false,
+        tags: [],
+        createdAt: recordedAt,
+        createdLocalDate: recordedDay,
+        lastReviewedAt: recordedAt,
+        lastReviewedLocalDate: recordedDay,
+        nextReviewAt: recordedAt + 86400000,
+        reviewCount: 1,
+        totalReviewMinutes: 0,
+        wordPerformance: [],
+      });
+
+      process.env.TZ = 'Pacific/Kiritimati';
+      expect(localDateKey(recordedAt)).toBe('2025-01-01');
+      const loaded = await service.getMemorizedRecord('joh', 3, 17, 'lsg');
+      expect(loaded?.createdLocalDate).toBe(recordedDay);
+      expect(loaded?.lastReviewedLocalDate).toBe(recordedDay);
+    } finally {
+      if (previousTimezone === undefined) delete process.env.TZ;
+      else process.env.TZ = previousTimezone;
+    }
+  });
+
   it('should return null when record does not exist', async () => {
     // Act & Assert
     const result = await service.getMemorizedRecord('nonexistent', 1, 1, 'test');
@@ -68,8 +128,60 @@ describe('MemorizationPersistence', () => {
   it('should retrieve all memorized records', async () => {
     // Arrange - Créer plusieurs records
     const records: Omit<MemorizationRecord, 'id' | 'learnerProfileId'>[] = [
-      { bookId: 'gen', chapterNumber: 1, verseNumber: 1, translationId: 'lsg', bibleVerseReference: 'Genèse 1:1', bibleVerseText: 'Au commencement...', status: 'in-progress', fsrsState: { stability: 2, repetitions: 0, recallProbability: 0.6, difficulty: 5, lastInterval: 0, nextInterval: 1, elapsedDays: 0, requestedRetention: 0.9 }, nextReviewAt: Date.now() + 1000, createdAt: Date.now(), lastReviewedAt: null, reviewCount: 0, totalReviewMinutes: 0, wordPerformance: [], favorite: false, tags: [] },
-      { bookId: 'exo', chapterNumber: 2, verseNumber: 1, translationId: 'lsg', bibleVerseReference: 'Exode 2:1', bibleVerseText: 'Et il arriva...', status: 'new', fsrsState: { stability: 1.5, repetitions: 0, recallProbability: 0.5, difficulty: 5, lastInterval: 0, nextInterval: 1, elapsedDays: 0, requestedRetention: 0.9 }, nextReviewAt: Date.now() + 2000, createdAt: Date.now(), lastReviewedAt: null, reviewCount: 0, totalReviewMinutes: 0, wordPerformance: [], favorite: false, tags: [] },
+      {
+        bookId: 'gen',
+        chapterNumber: 1,
+        verseNumber: 1,
+        translationId: 'lsg',
+        bibleVerseReference: 'Genèse 1:1',
+        bibleVerseText: 'Au commencement...',
+        status: 'in-progress',
+        fsrsState: {
+          stability: 2,
+          repetitions: 0,
+          recallProbability: 0.6,
+          difficulty: 5,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          requestedRetention: 0.9,
+        },
+        nextReviewAt: Date.now() + 1000,
+        createdAt: Date.now(),
+        lastReviewedAt: null,
+        reviewCount: 0,
+        totalReviewMinutes: 0,
+        wordPerformance: [],
+        favorite: false,
+        tags: [],
+      },
+      {
+        bookId: 'exo',
+        chapterNumber: 2,
+        verseNumber: 1,
+        translationId: 'lsg',
+        bibleVerseReference: 'Exode 2:1',
+        bibleVerseText: 'Et il arriva...',
+        status: 'new',
+        fsrsState: {
+          stability: 1.5,
+          repetitions: 0,
+          recallProbability: 0.5,
+          difficulty: 5,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          requestedRetention: 0.9,
+        },
+        nextReviewAt: Date.now() + 2000,
+        createdAt: Date.now(),
+        lastReviewedAt: null,
+        reviewCount: 0,
+        totalReviewMinutes: 0,
+        wordPerformance: [],
+        favorite: false,
+        tags: [],
+      },
     ];
 
     for (const rec of records) {
@@ -115,6 +227,7 @@ describe('MemorizationPersistence', () => {
     expect(logs[0]).toHaveProperty('id');
     expect(logs[0]).toHaveProperty('memorizationRecordId', recordId);
     expect(logs[0]).toHaveProperty('answeredAt', now);
+    expect(logs[0]).toHaveProperty('activityDate', localDateKey(now));
     expect(logs[0]).toHaveProperty('rating', 'good');
     expect(logs[0]).toHaveProperty('actualInterval', 1);
     expect(logs[0]).toHaveProperty('predictedInterval', 3);
@@ -179,7 +292,16 @@ describe('MemorizationPersistence', () => {
       bibleVerseReference: 'Jean 3:16',
       bibleVerseText: 'Car Dieu a tellement aimé le monde...',
       status: 'in-progress',
-      fsrsState: { stability: 2.5, repetitions: 1, recallProbability: 0.75, difficulty: 5, lastInterval: 1, nextInterval: 3, elapsedDays: 1, requestedRetention: 0.9 },
+      fsrsState: {
+        stability: 2.5,
+        repetitions: 1,
+        recallProbability: 0.75,
+        difficulty: 5,
+        lastInterval: 1,
+        nextInterval: 3,
+        elapsedDays: 1,
+        requestedRetention: 0.9,
+      },
       nextReviewAt: now,
       createdAt: now - 86400000,
       lastReviewedAt: null,
@@ -211,9 +333,9 @@ describe('MemorizationPersistence', () => {
       now + 86400000 * 7,
       [],
       2.5, // stabilityBefore
-      5,   // difficultyBefore
-      3,   // predictedInterval
-      1,   // actualInterval
+      5, // difficultyBefore
+      3, // predictedInterval
+      1, // actualInterval
     );
 
     // Assert
@@ -267,7 +389,7 @@ describe('MemorizationPersistence', () => {
 
     // Assert
     expect(allLogs.length).toBe(2);
-    const logIds = allLogs.map(l => l.memorizationRecordId).sort();
+    const logIds = allLogs.map((l) => l.memorizationRecordId).sort();
     expect(logIds).toEqual([recordId1, recordId2].sort());
   });
 });

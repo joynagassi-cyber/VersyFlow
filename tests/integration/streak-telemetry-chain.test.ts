@@ -18,6 +18,7 @@ import type { MemorizationService } from '@/domains/memorization';
 import type { IFsrsEngine } from '@/domains/fsrs';
 import type { ITelemetry } from '@/domains/telemetry/it-telemetry';
 import type { IStreakRepository } from '@/domains/streaks/repository';
+import { localDateKey } from '@/lib/calendar-day';
 
 // ---------------------------------------------------------------------------
 // Deterministic clock
@@ -41,12 +42,10 @@ function makeReviewTimestamps(streakLength: number): number[] {
 function makeFakeMemorizationService(): MemorizationService {
   const reviewTimes = makeReviewTimestamps(3);
   return {
-    getAllMemorized: vi.fn().mockResolvedValue([
-      { id: 'rec-1', lastReviewedAt: reviewTimes[0] },
-    ]),
-    getReviewLogsForRecord: vi.fn().mockResolvedValue(
-      reviewTimes.slice(1).map((ts) => ({ answeredAt: ts })),
-    ),
+    getAllMemorized: vi.fn().mockResolvedValue([{ id: 'rec-1', lastReviewedAt: reviewTimes[0] }]),
+    getReviewLogsForRecord: vi
+      .fn()
+      .mockResolvedValue(reviewTimes.slice(1).map((ts) => ({ answeredAt: ts }))),
   } as unknown as MemorizationService;
 }
 
@@ -60,16 +59,21 @@ function makeTelemetryStub() {
   return {
     calls,
     record,
-  } as unknown as ITelemetry & { calls: Array<{ eventType: string; payload: Record<string, unknown> }>; record: typeof record };
+  } as unknown as ITelemetry & {
+    calls: Array<{ eventType: string; payload: Record<string, unknown> }>;
+    record: typeof record;
+  };
 }
 
 /** insertOnly stub: captures the `insert` record (asserts deterministic id). */
 function makeStreakRepoStub() {
   const inserts: Array<{ userId: string; streakDate: string; reviewsCompleted: number }> = [];
   const repo: IStreakRepository = {
-    insert: vi.fn(async (record: { userId: string; streakDate: string; reviewsCompleted: number }) => {
-      inserts.push(record);
-    }),
+    insert: vi.fn(
+      async (record: { userId: string; streakDate: string; reviewsCompleted: number }) => {
+        inserts.push(record);
+      },
+    ),
     getForDate: vi.fn().mockResolvedValue(null),
   };
   return { repo, inserts };
@@ -98,7 +102,12 @@ function makeFixture() {
   return { progressService, telemetry, inserts, repo, userIdResolver };
 }
 
-function verseMemorizedEvent(): { id: string; type: string; timestamp: number; payload: Record<string, unknown> } {
+function verseMemorizedEvent(): {
+  id: string;
+  type: string;
+  timestamp: number;
+  payload: Record<string, unknown>;
+} {
   return {
     id: 'evt-1',
     type: DomainEventTypes.VERSE_MEMORIZED,
@@ -168,7 +177,7 @@ describe('Streak → Telemetry chain (integration)', () => {
     expect(inserts).toHaveLength(1);
     // Deterministic (user, day) id: one fact per user per day, reviewsCompleted = 1.
     expect(inserts[0].userId).toBe(TEST_USER_ID);
-    expect(inserts[0].streakDate).toBe(new Date(TEST_NOW_MS).toISOString().slice(0, 10));
+    expect(inserts[0].streakDate).toBe(localDateKey(TEST_NOW_MS));
     expect(inserts[0].reviewsCompleted).toBe(1);
   });
 

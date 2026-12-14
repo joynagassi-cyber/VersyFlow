@@ -284,12 +284,12 @@ type ShadowToken = {
 };
 
 export const Shadows: Record<'sm' | 'md' | 'lg' | 'xl' | 'rose' | 'modal', ShadowToken> = {
-  sm:   { css: '0 1px 2px rgba(0,0,0,0.06)' },
-  md:   { css: '0 2px 8px rgba(0,0,0,0.10)' },
-  lg:   { css: '0 4px 16px rgba(0,0,0,0.12)' },
-  xl:   { css: '0 8px 32px rgba(0,0,0,0.14)' },
+  sm: { css: '0 1px 2px rgba(0,0,0,0.06)' },
+  md: { css: '0 2px 8px rgba(0,0,0,0.10)' },
+  lg: { css: '0 4px 16px rgba(0,0,0,0.12)' },
+  xl: { css: '0 8px 32px rgba(0,0,0,0.14)' },
   rose: { css: '0 4px 16px rgba(233,30,140,0.35)' },
-  modal:{ css: '0 -8px 40px rgba(0,0,0,0.18)' },
+  modal: { css: '0 -8px 40px rgba(0,0,0,0.18)' },
 };
 
 /**

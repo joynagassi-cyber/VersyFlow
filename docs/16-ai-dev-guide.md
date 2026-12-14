@@ -13,30 +13,35 @@ VersyFlow utilise l'IA comme partenaire de développement systématique. Ce guid
 ## 2. Règles d'Or pour les Agents IA
 
 ### R-AI-1: Toujours lire AVANT d'écrire
+
 Tout agent IA DOIT lire les fichiers existants pertinents AVANT de proposer une modification. Ne jamais modifier du code que vous n'avez pas lu.
 
 ### R-AI-2: Respecter la séparation des couches
+
 - **Composants UI**: ZÉRO logique métier
 - **Hooks**: ZÉRO logique métier (rediriger vers services)
 - **Services**: orchestrent les domaines
 - **Domaines**: logique métier pure, aucun code React
 
 ### R-AI-3: Suivre les conventions de nommage
-| Élément | Convention | Exemple |
-|---------|------------|---------|
-| Composants | PascalCase | `MemorizationSessionScreen` |
-| Hooks | camelCase + `use` préfixe | `useMemorizationSession` |
-| Services | camelCase + `Service` suffixe | `FsrsService` |
-| Entités domaine | PascalCase | `MemorizationRecord` |
-| Interfaces | préfixe `I` | `IFsrsEngine` |
-| Constantes | UPPER_SNAKE_CASE | `DEFAULT_RETENTION` |
-| Variables/functions | camelCase | `calculateInterval` |
-| Types | PascalCase | `FsrsState`, `Rating` |
+
+| Élément             | Convention                    | Exemple                     |
+| ------------------- | ----------------------------- | --------------------------- |
+| Composants          | PascalCase                    | `MemorizationSessionScreen` |
+| Hooks               | camelCase + `use` préfixe     | `useMemorizationSession`    |
+| Services            | camelCase + `Service` suffixe | `FsrsService`               |
+| Entités domaine     | PascalCase                    | `MemorizationRecord`        |
+| Interfaces          | préfixe `I`                   | `IFsrsEngine`               |
+| Constantes          | UPPER_SNAKE_CASE              | `DEFAULT_RETENTION`         |
+| Variables/functions | camelCase                     | `calculateInterval`         |
+| Types               | PascalCase                    | `FsrsState`, `Rating`       |
 
 ### R-AI-4: Toujours commenter le POURQUOI, pas le QUOI
+
 Les commentaires expliquent le pourquoi d'une décision, jamais ce que fait le code (le code se suffit).
 
 ### R-AI-5: Proposer des modifications incrémentales
+
 Une PR = une responsabilité. Ne pas modifier 3 fichiers dans 3 couches différentes dans la même PR.
 
 ---
@@ -72,12 +77,12 @@ Quand un agent IA intervient sur le code VersyFlow, il DOIT utiliser ce template
 
 ### Mécanismes de garde
 
-| Mécanisme | Comment | Qui exécute |
-|-----------|---------|-------------|
-| ESLint rules | Configuré pour interdire import de domaine dans components/ | CI automatique |
-| Dependency graph check | Script Node vérifie que les imports respectent les règles | Pre-commit hook |
-| Code review checklist | Checklist architecturale dans PR template | Humain |
-| Weekly architecture audit | Script automatique scanne les violations | Agent IA semanal |
+| Mécanisme                 | Comment                                                     | Qui exécute      |
+| ------------------------- | ----------------------------------------------------------- | ---------------- |
+| ESLint rules              | Configuré pour interdire import de domaine dans components/ | CI automatique   |
+| Dependency graph check    | Script Node vérifie que les imports respectent les règles   | Pre-commit hook  |
+| Code review checklist     | Checklist architecturale dans PR template                   | Humain           |
+| Weekly architecture audit | Script automatique scanne les violations                    | Agent IA semanal |
 
 ### Anti-patterns critiques à NE JAMAIS produire
 
@@ -152,14 +157,17 @@ Chaque modification de code DOIT passer cette checklist:
 ### Prompt templates pour actions courantes
 
 **"Refactor ce hook pour extraire la logique FSRS"**
+
 > Analyser `[fichier-hook]`. Extraire toute logique qui appelle FsrsDomain ou calcule intervalles/stabilité/difficulté vers FsrsService. Le hook ne doit contenir QUE de la logique UI (state, event handlers, effect).
 
 **"Add i18n key for [text]"**
+
 > Ajouter une clé i18n pour "[texte visible]" dans toutes les locales de `src/i18n/locales/*.json`. Remplacer le texte hardcodé par `t('key.path')`. Fallback EN si pas de traduction.
 
 **"Create component for [description]"**
+
 > Créer un composant presentational React Native pour "[description]". Le composant ne doit contenir AUCUNE logique métier. Recevoir toutes les données en props. Utiliser les tokens de design.
 
 ---
 
-*Document approuvé. Transmis à l'Agent I pour Workflows Système.*
+_Document approuvé. Transmis à l'Agent I pour Workflows Système._

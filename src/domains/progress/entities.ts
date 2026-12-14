@@ -9,10 +9,10 @@ import type { MemorizationRecord } from '../memorization/entities';
  * Mastery Level computed from FSRS state
  */
 export enum MasteryLevel {
-  IN_PROGRESS_WEAK = 'in-progress-weak',      // stability < 1 day
-  IN_PROGRESS = 'in-progress',               // 1-7 days stability
+  IN_PROGRESS_WEAK = 'in-progress-weak', // stability < 1 day
+  IN_PROGRESS = 'in-progress', // 1-7 days stability
   IN_PROGRESS_STRONG = 'in-progress-strong', // 7-30 days stability
-  MASTERED = 'mastered',                     // > 30 days + 5+ reviews
+  MASTERED = 'mastered', // > 30 days + 5+ reviews
 }
 
 /**

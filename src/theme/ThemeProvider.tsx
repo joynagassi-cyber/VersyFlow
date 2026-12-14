@@ -36,18 +36,17 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
 
-  const value = React.useMemo<ThemeContextType>(() => ({
-    colors: isDark ? ColorsDark : Colors,
-    colorsDark: ColorsDark,
-    isDark,
-    themeMode: isDark ? 'dark' : 'light',
-  }), [isDark]);
-
-  return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
+  const value = React.useMemo<ThemeContextType>(
+    () => ({
+      colors: isDark ? ColorsDark : Colors,
+      colorsDark: ColorsDark,
+      isDark,
+      themeMode: isDark ? 'dark' : 'light',
+    }),
+    [isDark],
   );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export default ThemeProvider;

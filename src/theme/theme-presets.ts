@@ -1,10 +1,7 @@
 /** Identifiant d'accent libre (preset tweakcn ou thème image). */
 export type AccentKey = string;
 
-import {
-  findThemeById as catalogFindThemeById,
-  type ThemeCatalogEntry,
-} from './theme-catalog';
+import { findThemeById as catalogFindThemeById, type ThemeCatalogEntry } from './theme-catalog';
 import { bestTextOn, extractImageAccent } from './image-accent';
 import { useAppearanceStore } from '@/store/appearance-store';
 import {
@@ -16,9 +13,7 @@ import {
   type ThemePlan,
 } from './resolve-theme';
 
-export function findThemeById(
-  id: string | null | undefined,
-): ThemeCatalogEntry | null {
+export function findThemeById(id: string | null | undefined): ThemeCatalogEntry | null {
   return catalogFindThemeById(id);
 }
 
@@ -67,8 +62,7 @@ export function applyAccentPreset(
     const state = useAppearanceStore.getState();
     const dark =
       state.themeMode === 'dark' ||
-      (state.themeMode === 'system' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches);
+      (state.themeMode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     return (
       state.backgroundType === 'image' &&
       state.colorThemeId === colorThemeId &&
@@ -82,12 +76,7 @@ export function applyAccentPreset(
   const applyImageAccent = (values: AccentValues) => {
     if (!isCurrent()) return;
     // Check at write time: an extraction may finish after the user chose a fixed accent.
-    const plan = accentPlan(
-      values,
-      src,
-      isDark,
-      !!useAppearanceStore.getState().fixedAccentId,
-    );
+    const plan = accentPlan(values, src, isDark, !!useAppearanceStore.getState().fixedAccentId);
     applyThemeToDocument(plan);
   };
   applyImageAccent(fallback);

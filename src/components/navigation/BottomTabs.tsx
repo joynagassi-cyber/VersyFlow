@@ -24,14 +24,10 @@ export function BottomTabs() {
     NAVIGATION_PAGES.find((p) => p.path === '/tabs/settings')!,
   ];
   const active = (path: string) =>
-    pathname === path ||
-    (path === '/tabs/explore' && pathname.startsWith('/bible/'));
+    pathname === path || (path === '/tabs/explore' && pathname.startsWith('/bible/'));
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <nav
-        aria-label={t('shell.mainNav', 'Navigation principale')}
-        className="mobile-tabs"
-      >
+      <nav aria-label={t('shell.mainNav', 'Navigation principale')} className="mobile-tabs">
         <div className="mobile-tabs-row">
           {pages.slice(0, 5).map((page) => (
             <button
@@ -42,9 +38,7 @@ export function BottomTabs() {
               aria-current={active(page.path) ? 'page' : undefined}
               onClick={() => navigate(page.path)}
             >
-              <span
-                className={`tab-pill ${active(page.path) ? 'is-active' : ''}`}
-              >
+              <span className={`tab-pill ${active(page.path) ? 'is-active' : ''}`}>
                 <PageIcon group={page.group} path={page.path} size={20} />
               </span>
               <span className="tab-label">{t(page.labelKey, page.label)}</span>
@@ -60,30 +54,21 @@ export function BottomTabs() {
               <span className={`tab-pill ${open ? 'is-active' : ''}`}>
                 <DuoIcon icon={MoreHorizontalIcon} size={20} />
               </span>
-              <span className="tab-label">
-                {t('settingsPolish.more', 'Plus')}
-              </span>
+              <span className="tab-label">{t('settingsPolish.more', 'Plus')}</span>
             </button>
           </Dialog.Trigger>
         </div>
       </nav>
       <Dialog.Portal>
         <Dialog.Overlay className="nav-more-overlay" />
-        <Dialog.Content
-          className="nav-more-panel"
-        >
+        <Dialog.Content className="nav-more-panel">
           <div className="nav-more-heading">
             <Dialog.Title>{t('settingsPolish.more', 'Plus')}</Dialog.Title>
-            <Dialog.Close
-              className="nav-more-close"
-              aria-label={t('common.close', 'Fermer')}
-            >
+            <Dialog.Close className="nav-more-close" aria-label={t('common.close', 'Fermer')}>
               <DuoIcon icon={Cancel01Icon} size={16} />
             </Dialog.Close>
           </div>
-          <Dialog.Description
-            className="sr-only"
-          >
+          <Dialog.Description className="sr-only">
             {t(
               'settingsPolish.moreHint',
               'Vos autres raccourcis et les réglages, toujours à portée de main.',

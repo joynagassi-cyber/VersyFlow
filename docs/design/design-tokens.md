@@ -16,12 +16,12 @@ nécessaire — mais elle est **testée** : `tests/design/theme-tokens.test.ts`
 
 ## 2. Jetons
 
-| Famille | Source | Rôle |
-| --- | --- | --- |
-| `--background`, `--foreground`, `--card`, `--primary`… | 25 presets (`data-preset`) | contrat shadcn consommé par Tailwind |
-| `--primary`, `--ring`, `--accent`, `--tint` | preset **ou** accent d'image | animés via `@property` |
-| `--color-*` (pont) | bloc généré dans `tweakcn-presets.css` | compatibilité avec les ~90 fichiers existants |
-| `--color-on-primary` | `var(--primary-foreground)` | texte posé sur l'accent |
+| Famille                                                | Source                                 | Rôle                                          |
+| ------------------------------------------------------ | -------------------------------------- | --------------------------------------------- |
+| `--background`, `--foreground`, `--card`, `--primary`… | 25 presets (`data-preset`)             | contrat shadcn consommé par Tailwind          |
+| `--primary`, `--ring`, `--accent`, `--tint`            | preset **ou** accent d'image           | animés via `@property`                        |
+| `--color-*` (pont)                                     | bloc généré dans `tweakcn-presets.css` | compatibilité avec les ~90 fichiers existants |
+| `--color-on-primary`                                   | `var(--primary-foreground)`            | texte posé sur l'accent                       |
 
 Le pont est indispensable : les écrans utilisent `bg-surface`, `text-text-muted`,
 `text-on-primary`. Un jeton absent du pont ne suit pas le thème — c'est
@@ -34,9 +34,19 @@ Le socle (`:root`) définit `--primary/--primary-foreground/--ring/--accent/--ti
 ## 3. Animation (0,8 s)
 
 ```css
-@property --primary { syntax: '<color>'; inherits: true; initial-value: #e10677; }
-:root { transition: --primary .8s cubic-bezier(.22,.61,.36,1), /* … */ }
-@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+@property --primary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e10677;
+}
+:root {
+  transition: --primary 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); /* … */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+}
 ```
 
 Quatre jetons enregistrés seulement (`--primary`, `--ring`, `--accent`, `--tint`)
@@ -82,25 +92,25 @@ Preuve dans le CSS construit :
 
 ## 6. Verre et surfaces
 
-| Surface | Recette | Raison |
-| --- | --- | --- |
-| `.surface-glass` | `bg-card/40` + `blur(40px)` + voile `--tint` 22 % en `background-image` | cartes de galerie au-dessus du fond |
-| `.card-glass` | idem, recette historique | cartes du tableau de bord |
-| `.bible-card` | `--reading-surface-alpha` (0,92) | le texte biblique reste lisible |
-| `[data-transparency="reduced"]` / `[data-contrast="high"]` | surfaces **opaques**, `backdrop-filter: none` | le verre est un confort |
+| Surface                                                    | Recette                                                                 | Raison                              |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------- |
+| `.surface-glass`                                           | `bg-card/40` + `blur(40px)` + voile `--tint` 22 % en `background-image` | cartes de galerie au-dessus du fond |
+| `.card-glass`                                              | idem, recette historique                                                | cartes du tableau de bord           |
+| `.bible-card`                                              | `--reading-surface-alpha` (0,92)                                        | le texte biblique reste lisible     |
+| `[data-transparency="reduced"]` / `[data-contrast="high"]` | surfaces **opaques**, `backdrop-filter: none`                           | le verre est un confort             |
 
 Le voile est toujours posé en `background-image`, jamais en `background-color`
 (sinon il écrase la couleur de la carte).
 
 ## 7. Présentation en couches
 
-| # | Couche | Où | État |
-| --- | --- | --- | --- |
-| 1 | Palette | `theme-catalog.ts` (100 thèmes) + 25 presets | existe, testé |
-| 2 | Fond | `data-app-bg` / `--app-bg-image` / `--theme-image` | existe |
-| 3 | Accent | preset, accent VersyFlow, accent d'image (`image-accent.ts`) | existe, testé |
-| 4 | Formes | rayons Tailwind + `.screen-column` | partiel |
-| 5 | Texte | `theme-fonts.ts` (10 polices bibliques, 6 polices UI) | existe |
+| #   | Couche  | Où                                                           | État          |
+| --- | ------- | ------------------------------------------------------------ | ------------- |
+| 1   | Palette | `theme-catalog.ts` (100 thèmes) + 25 presets                 | existe, testé |
+| 2   | Fond    | `data-app-bg` / `--app-bg-image` / `--theme-image`           | existe        |
+| 3   | Accent  | preset, accent VersyFlow, accent d'image (`image-accent.ts`) | existe, testé |
+| 4   | Formes  | rayons Tailwind + `.screen-column`                           | partiel       |
+| 5   | Texte   | `theme-fonts.ts` (10 polices bibliques, 6 polices UI)        | existe        |
 
 Priorité de l'accent (documentée, non modifiée) : **image > couleur libre >
 preset > palette**.

@@ -16,17 +16,9 @@
     },
     "darkAudit": {
       "bg": "rgb(10, 10, 10)",
-      "bgRgb": [
-        10,
-        10,
-        10
-      ],
+      "bgRgb": [10, 10, 10],
       "secColor": "color(srgb 0.905882 0.898039 0.894118)",
-      "secRgb": [
-        231,
-        229,
-        228
-      ]
+      "secRgb": [231, 229, 228]
     },
     "darkSecondaryContrast": 15.77
   },

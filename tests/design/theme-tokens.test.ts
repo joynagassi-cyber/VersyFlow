@@ -179,7 +179,8 @@ describe('jetons — contrastes mesurés', () => {
       if (ratio < worst.ratio) worst = { ratio, where };
       if (ratio < TARGET) failures.push(`${where} = ${ratio.toFixed(2)}:1`);
     }
-    if (failures.length) throw new Error(`${failures.length} paire(s) sous 4,5:1\n${failures.join('\n')}`);
+    if (failures.length)
+      throw new Error(`${failures.length} paire(s) sous 4,5:1\n${failures.join('\n')}`);
     expect(worst.ratio).toBeGreaterThanOrEqual(TARGET);
   });
 });

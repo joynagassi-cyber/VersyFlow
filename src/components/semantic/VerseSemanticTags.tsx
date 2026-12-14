@@ -26,10 +26,7 @@ interface VerseSemanticTagsProps {
   userSource?: boolean;
 }
 
-export default function VerseSemanticTags({
-  concepts,
-  userSource,
-}: VerseSemanticTagsProps) {
+export default function VerseSemanticTags({ concepts, userSource }: VerseSemanticTagsProps) {
   const navigate = useNavigate();
   const { i18n } = useTranslation();
   const lang = i18n.language ?? 'fr';
@@ -46,9 +43,7 @@ export default function VerseSemanticTags({
         return (
           <button
             key={c.id}
-            onClick={() =>
-              navigate(`/semantic/concept?conceptId=${encodeURIComponent(c.id)}`)
-            }
+            onClick={() => navigate(`/semantic/concept?conceptId=${encodeURIComponent(c.id)}`)}
             className={cn(
               'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-transform active:scale-[0.98]',
               personal
@@ -56,7 +51,11 @@ export default function VerseSemanticTags({
                 : 'bg-surface-tint text-primary',
             )}
           >
-            {personal ? <DuoIcon icon={UserRound} size={16} /> : <DuoIcon icon={BrainCircuit} size={16} />}
+            {personal ? (
+              <DuoIcon icon={UserRound} size={16} />
+            ) : (
+              <DuoIcon icon={BrainCircuit} size={16} />
+            )}
             {conceptLabel(c, lang)}
           </button>
         );

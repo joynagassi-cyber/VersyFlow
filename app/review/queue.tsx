@@ -143,7 +143,11 @@ export default function ReviewQueueScreen() {
 
   if (loading) {
     return (
-      <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
+      <FullScreenPage
+        title={t('review.todayReviews', 'Révisions du jour')}
+        backPath="/tabs/home"
+        column="narrow"
+      >
         <ReviewQueueSkeleton label={t('common.loading', 'Chargement des révisions...')} />
       </FullScreenPage>
     );
@@ -151,15 +155,29 @@ export default function ReviewQueueScreen() {
 
   if (failed) {
     return (
-      <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
-        <EmptyState tone="inline" title={t('editorial.reviewError')} description={t('editorial.localErrorHint')} actionLabel={t('common.retry')} onAction={() => void load()} />
+      <FullScreenPage
+        title={t('review.todayReviews', 'Révisions du jour')}
+        backPath="/tabs/home"
+        column="narrow"
+      >
+        <EmptyState
+          tone="inline"
+          title={t('editorial.reviewError')}
+          description={t('editorial.localErrorHint')}
+          actionLabel={t('common.retry')}
+          onAction={() => void load()}
+        />
       </FullScreenPage>
     );
   }
 
   if (totalDue === 0) {
     return (
-      <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
+      <FullScreenPage
+        title={t('review.todayReviews', 'Révisions du jour')}
+        backPath="/tabs/home"
+        column="narrow"
+      >
         <EmptyState
           className="border-0 py-16"
           icon={<DuoIcon icon={CheckCircle} size={32} className="text-success" />}
@@ -176,8 +194,14 @@ export default function ReviewQueueScreen() {
   }
 
   return (
-    <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/tabs/home" column="narrow">
-      <p className="mb-6 max-w-prose text-base leading-relaxed text-text-secondary">{t('editorial.reviewIntro')}</p>
+    <FullScreenPage
+      title={t('review.todayReviews', 'Révisions du jour')}
+      backPath="/tabs/home"
+      column="narrow"
+    >
+      <p className="mb-6 max-w-prose text-base leading-relaxed text-text-secondary">
+        {t('editorial.reviewIntro')}
+      </p>
 
       {gentlePlan.needsGentleMode ? (
         <section className="mb-6 space-y-3 rounded-2xl border border-border bg-surface p-4">
@@ -192,9 +216,7 @@ export default function ReviewQueueScreen() {
           <Button
             className="min-h-12 w-full whitespace-normal"
             onClick={() =>
-              navigate(
-                `/review/session?gentle=1&limit=${gentlePlan.recommendedBatchSize}`,
-              )
+              navigate(`/review/session?gentle=1&limit=${gentlePlan.recommendedBatchSize}`)
             }
           >
             <DuoIcon icon={Play} size={20} />

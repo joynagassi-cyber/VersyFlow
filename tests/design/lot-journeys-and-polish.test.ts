@@ -61,7 +61,9 @@ describe('Lot 2 — Sélecteur de dégradés, mode sombre neutre et garde-fous C
     // déclarer ses triplets dans son propre bloc (surface, fond, verre), et
     // aucun `--glass-rgb` ne doit subsister hors de ces blocs — c'était
     // précisément la valeur figée qui empêchait le verre de suivre un preset.
-    const darkBlock = css.slice(css.indexOf(":root[data-theme='dark'], .appearance-preview[data-theme='dark'] {"));
+    const darkBlock = css.slice(
+      css.indexOf(":root[data-theme='dark'], .appearance-preview[data-theme='dark'] {"),
+    );
     const darkBody = darkBlock.slice(0, darkBlock.indexOf('\n}'));
     expect(darkBody).toContain('--gc-rgb:');
     expect(darkBody).toContain('--bg-rgb:');
@@ -122,7 +124,7 @@ describe('Lot 3A — Onboarding complet et retour arrière sûr', () => {
     const explorer = read('app/bible/explorer.tsx');
     expect(explorer).toContain('FullScreenPage');
     // livres → onglet Bible ; chapitres → livres ; versets → chapitres.
-    expect(explorer).toContain("? `/bible/explorer/${selectedBookId}`");
+    expect(explorer).toContain('? `/bible/explorer/${selectedBookId}`');
     expect(explorer).toContain("? '/bible/explorer'");
     expect(explorer).toContain(": '/tabs/explore'");
   });
@@ -147,15 +149,20 @@ describe('Lot 3B — Couverture profil locale harmonisée et contraste WCAG AA',
 
     expect(bright.motifDataUrl.startsWith('data:image/svg+xml;utf8,')).toBe(true);
     expect(bright.contrastRatio).toBeGreaterThanOrEqual(4.5);
-    expect(wcagContrast(hexToRgb(bright.overlayText), hexToRgb(bright.baseColor))).toBeGreaterThanOrEqual(4.5);
+    expect(
+      wcagContrast(hexToRgb(bright.overlayText), hexToRgb(bright.baseColor)),
+    ).toBeGreaterThanOrEqual(4.5);
 
     expect(dark.motifDataUrl.startsWith('data:image/svg+xml;utf8,')).toBe(true);
     expect(dark.contrastRatio).toBeGreaterThanOrEqual(4.5);
-    expect(wcagContrast(hexToRgb(dark.overlayText), hexToRgb(dark.baseColor))).toBeGreaterThanOrEqual(4.5);
+    expect(
+      wcagContrast(hexToRgb(dark.overlayText), hexToRgb(dark.baseColor)),
+    ).toBeGreaterThanOrEqual(4.5);
   });
 
   it('valide la signature locale et rejette les caches corrompus ou insuffisamment contrastés', () => {
-    const fakePhoto = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const fakePhoto =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
     const spec = deriveProfileCoverFromSamples(
       [[64, 96, 128]],
       `${fakePhoto.length}:${fakePhoto.slice(0, 48)}:${fakePhoto.slice(-48)}`,

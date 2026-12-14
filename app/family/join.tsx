@@ -34,7 +34,7 @@ export default function FamilyJoinScreen() {
       return;
     }
     if (!code.trim()) {
-      setError(t('family.enterCode', 'Entrez le code d\'invitation'));
+      setError(t('family.enterCode', "Entrez le code d'invitation"));
       return;
     }
     setIsLoading(true);
@@ -53,16 +53,14 @@ export default function FamilyJoinScreen() {
   };
 
   return (
-    <FullScreenPage
-      title={t('family.join', 'Rejoindre')}
-      showBack
-      backPath="/family/home"
-    >
+    <FullScreenPage title={t('family.join', 'Rejoindre')} showBack backPath="/family/home">
       <div className="screen-column space-y-6">
         {/* QR scan (placeholder for camera) */}
         <button
           className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-primary/40 bg-surface p-8 active:bg-surface-tint"
-          onClick={() => setError(t('family.scannerDesc', 'Le scanner QR sera disponible prochainement.'))}
+          onClick={() =>
+            setError(t('family.scannerDesc', 'Le scanner QR sera disponible prochainement.'))
+          }
         >
           <DuoIcon icon={ScanLine} size={32} className="text-primary" />
           <span className="text-sm font-semibold text-text-secondary">
@@ -82,7 +80,7 @@ export default function FamilyJoinScreen() {
         {/* Code input */}
         <div className="space-y-2">
           <label className="text-sm font-semibold text-text-secondary">
-            {t('family.inviteCode', 'Code d\'invitation')}
+            {t('family.inviteCode', "Code d'invitation")}
           </label>
           <Input
             value={code}
@@ -98,9 +96,20 @@ export default function FamilyJoinScreen() {
 
         {error && <p className="text-sm text-error">{error}</p>}
 
-        <Button variant="default" className="w-full" onClick={() => fireAndForget(handleJoin(), 'family:join')} disabled={isLoading}>
-          {isLoading ? <DuoIcon icon={Loader2} size={20} className="animate-spin" /> : <DuoIcon icon={LogIn} size={20} />}
-          {isLoading ? t('common.loading', 'Chargement...') : t('family.joinButton', 'Rejoindre la famille')}
+        <Button
+          variant="default"
+          className="w-full"
+          onClick={() => fireAndForget(handleJoin(), 'family:join')}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <DuoIcon icon={Loader2} size={20} className="animate-spin" />
+          ) : (
+            <DuoIcon icon={LogIn} size={20} />
+          )}
+          {isLoading
+            ? t('common.loading', 'Chargement...')
+            : t('family.joinButton', 'Rejoindre la famille')}
         </Button>
       </div>
     </FullScreenPage>

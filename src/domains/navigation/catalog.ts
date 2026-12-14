@@ -381,18 +381,10 @@ export function normalizeMobilePaths(paths: readonly string[]): string[] {
   const known = new Set(NAVIGATION_PAGES.map((page) => page.path));
   return [
     ...FIXED_MOBILE_PATHS,
-    ...new Set(
-      paths.filter(
-        (path) => known.has(path) && !FIXED_MOBILE_PATHS.includes(path),
-      ),
-    ),
+    ...new Set(paths.filter((path) => known.has(path) && !FIXED_MOBILE_PATHS.includes(path))),
   ];
 }
-export function moveMobilePath(
-  paths: readonly string[],
-  path: string,
-  before: string,
-): string[] {
+export function moveMobilePath(paths: readonly string[], path: string, before: string): string[] {
   const normalized = normalizeMobilePaths(paths);
   if (
     FIXED_MOBILE_PATHS.includes(path) ||

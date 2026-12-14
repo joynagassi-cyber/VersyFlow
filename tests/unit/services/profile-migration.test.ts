@@ -32,13 +32,17 @@ describe('Profile Migration', () => {
   describe('Migration detection', () => {
     it('should detect legacy keys', () => {
       const legacyKeys = ['versyflow:record:joh:3:16:lsg', 'versyflow:reviewlog:abc:123'];
-      const hasLegacy = legacyKeys.some((k) => k.startsWith('versyflow:record:') || k.startsWith('versyflow:reviewlog:'));
+      const hasLegacy = legacyKeys.some(
+        (k) => k.startsWith('versyflow:record:') || k.startsWith('versyflow:reviewlog:'),
+      );
       expect(hasLegacy).toBe(true);
     });
 
     it('should not detect false positives', () => {
       const modernKeys = ['versyflow:prof-1:record:joh:3:16:lsg', 'versyflow:profile:prof-1'];
-      const hasLegacy = modernKeys.some((k) => k.startsWith('versyflow:record:') && !k.includes(':'));
+      const hasLegacy = modernKeys.some(
+        (k) => k.startsWith('versyflow:record:') && !k.includes(':'),
+      );
       expect(hasLegacy).toBe(false);
     });
   });
@@ -89,7 +93,7 @@ describe('Profile Migration', () => {
     it('should transform review logs array key', () => {
       const original = 'versyflow:reviewlogs:abc';
       const profileId = 'prof-1';
-      const transformed = `versyflow:${profileId}:reviewlogs:abc`;
+      const transformed = `versyflow:${profileId}:${original.replace('versyflow:', '')}`;
       expect(transformed).toBe('versyflow:prof-1:reviewlogs:abc');
     });
   });

@@ -7,6 +7,7 @@
 ## 1. Workflow: Génération de Documents par Agents
 
 ### Objectif
+
 Générer un document de documentation de manière structurée, en assignant le bon agent au bon document, avec validation de cohérence.
 
 ### Processus
@@ -31,46 +32,50 @@ Générer un document de documentation de manière structurée, en assignant le 
 
 ### Matrice Agent → Document
 
-| Document | Agent | Validation croisée |
-|----------|-------|-------------------|
-| Vision produit | Agent A | Auto |
-| Principes produit | Agent B | Agent A cross-check |
-| PRD | Agent B | Agent A cross-check |
-| User flows | Agent C | Agent B cross-check |
-| Features | Agent B | Agent C cross-check |
-| Design system | Agent D | Agent D auto-review |
-| Design tokens | Agent D | Agent D auto-review |
-| UI screens | Agent D | Agent C cross-check |
-| Architecture | Agent E | Agent E peer-review |
-| Data model | Agent E | Agent E peer-review |
-| Bible domain | Agent F | Agent F auto |
-| i18n | Agent G | Agent G auto |
-| FSRS domain | Agent H | Agent H auto |
-| Folder structure | Agent I | Agent E cross-check |
-| Implementation plan | Agent I | Agent E cross-check |
-| AI dev guide | Agent I | Agent I self-validate |
-| Workflows système | Agent I | Tous agents cross-check |
+| Document            | Agent   | Validation croisée      |
+| ------------------- | ------- | ----------------------- |
+| Vision produit      | Agent A | Auto                    |
+| Principes produit   | Agent B | Agent A cross-check     |
+| PRD                 | Agent B | Agent A cross-check     |
+| User flows          | Agent C | Agent B cross-check     |
+| Features            | Agent B | Agent C cross-check     |
+| Design system       | Agent D | Agent D auto-review     |
+| Design tokens       | Agent D | Agent D auto-review     |
+| UI screens          | Agent D | Agent C cross-check     |
+| Architecture        | Agent E | Agent E peer-review     |
+| Data model          | Agent E | Agent E peer-review     |
+| Bible domain        | Agent F | Agent F auto            |
+| i18n                | Agent G | Agent G auto            |
+| FSRS domain         | Agent H | Agent H auto            |
+| Folder structure    | Agent I | Agent E cross-check     |
+| Implementation plan | Agent I | Agent E cross-check     |
+| AI dev guide        | Agent I | Agent I self-validate   |
+| Workflows système   | Agent I | Tous agents cross-check |
 
 ---
 
 ## 2. Workflow: Validation de Cohérence entre Documents
 
 ### Objectif
+
 Assurer qu'aucune contradiction n'existe entre les documents produits.
 
 ### Vérifications Automatisées
 
 **Check 1: Terminologie cohérente**
+
 - Le terme "FSRS" apparaît de manière identique dans tous les docs
 - Les noms d'entités (MemorizationRecord, FsrsState) identiques partout
 - Les acronymes définis une seule fois puis utilisés uniformément
 
 **Check 2: Scope cohérent**
+
 - Les features listées dans 05-features.md correspondent aux user stories du 03-prd.md
 - Les écrans du 08-ui-screens.md couvrent tous les user flows du 04-user-flows.md
 - Le scope MVP des docs 03, 05, 15 sont alignés
 
 **Check 3: Architecture vs Domaines**
+
 - Les entités définies dans 10-data-model.md correspondent aux domaines de 11 et 13
 - L'architecture de 09-architecture supporte les contraintes de 02-principes
 
@@ -101,6 +106,7 @@ Assurer qu'aucune contradiction n'existe entre les documents produits.
 ## 3. Workflow: Création des Écrans UI à Partir du Design System
 
 ### Objectif
+
 Générer les écrans React Native à partir des specs Design System + UI Screens.
 
 ### Processus
@@ -139,7 +145,7 @@ import { CardVerse } from '@/components/common/CardVerse';
 
 export function MemorizationSessionScreen() {
   const { state, actions } = useMemoorizationSession();
-  
+
   // View ONLY — no business logic
   return (
     <SafeAreaView>
@@ -158,6 +164,7 @@ export function MemorizationSessionScreen() {
 ## 4. Workflow: Intégration FSRS (Rust → App)
 
 ### Objectif
+
 Intégrer le moteur FSRS écrit en Rust dans l'application React Native.
 
 ### Processus
@@ -194,6 +201,7 @@ Afficher telemetry metrics
 ```
 
 ### Points de vigilance
+
 - WASM loading est ASYNCHRONE → pas bloquer le render
 - Fallback DOIT être testé en parallèle pendant dev
 - Les poids FSRS doivent être optimisés avec des données réelles (post-MVP)
@@ -204,6 +212,7 @@ Afficher telemetry metrics
 ## 5. Workflow: Ajout de Nouvelles Langues (i18n)
 
 ### Objectif
+
 Ajouter une nouvelle langue à l'interface sans impact zero sur le code existant.
 
 ### Processus
@@ -232,6 +241,7 @@ Direction du texte correcte?
 ```
 
 ### Règles
+
 - Jamais de texte hardcodé dans le code
 - Toujours utiliser `t('key.path')`
 - Clés de traduction: hiérarchiques (`screen.feature.action`)
@@ -242,6 +252,7 @@ Direction du texte correcte?
 ## 6. Workflow: Ajout de Nouvelles Traductions Bibliques
 
 ### Objectif
+
 Ajouter une nouvelle traduction biblique (ex: KJV, NIV) sans modifier le code existant.
 
 ### Processus
@@ -269,6 +280,7 @@ Noms de livres localisés?
 ```
 
 ### Points de vigilance
+
 - Le format JSON est STANDARDISÉ (cf docs/11-bible-domain.md)
 - Le registry scanne les fichiers à runtime — zero code change
 - Validation du schéma JSON au load (schéma JSON Schema ou zod)
@@ -279,24 +291,26 @@ Noms de livres localisés?
 ## 7. Workflow: Structuration du Projet Expo
 
 ### Objectif
+
 Maintenir la structure de projet propre et cohérente durant tout le développement.
 
 ### Règles d'ajout de fichier
 
-| Type de fichier | Où le créer |
-|-----------------|-------------|
-| Écran (route) | `app/[feature]/[name].tsx` |
-| Composant UI pur | `src/components/[category]/[Name].tsx` |
-| Hook React | `src/hooks/use[Name].ts` |
-| Service métier | `src/services/[name]-service.ts` |
-| Entité domaine | `src/domains/[domain]/entities.ts` |
-| Interface domaine | `src/domains/[domain]/repository.ts` |
-| Infrastructure | `src/infrastructure/[type]/[name].ts` |
-| Utility pure | `src/utils/[name]-utils.ts` |
-| Fichier données | `data/[type]/[name].json` |
-| Code Rust | `rust/src/[name].rs` |
+| Type de fichier   | Où le créer                            |
+| ----------------- | -------------------------------------- |
+| Écran (route)     | `app/[feature]/[name].tsx`             |
+| Composant UI pur  | `src/components/[category]/[Name].tsx` |
+| Hook React        | `src/hooks/use[Name].ts`               |
+| Service métier    | `src/services/[name]-service.ts`       |
+| Entité domaine    | `src/domains/[domain]/entities.ts`     |
+| Interface domaine | `src/domains/[domain]/repository.ts`   |
+| Infrastructure    | `src/infrastructure/[type]/[name].ts`  |
+| Utility pure      | `src/utils/[name]-utils.ts`            |
+| Fichier données   | `data/[type]/[name].json`              |
+| Code Rust         | `rust/src/[name].rs`                   |
 
 ### Règles d'import
+
 ```
 ✅ CORRECT: components ← hooks ← services ← domains
 ❌ FAUX: domains importent depuis services
@@ -309,6 +323,7 @@ Maintenir la structure de projet propre et cohérente durant tout le développem
 ## 8. Workflow: Développement Assisté par IA (AI Dev Loop)
 
 ### Objectif
+
 Maximiser l'efficacité du développement avec des agents IA tout en maintenant la qualité.
 
 ### Loop type
@@ -334,6 +349,7 @@ Maximiser l'efficacité du développement avec des agents IA tout en maintenant 
 ```
 
 ### Règles d'interaction IA
+
 1. Toujours commencer par les tests (TDD)
 2. Toujours lire le code existant avant de modifier
 3. Toujours proposer une modification à la fois
@@ -345,6 +361,7 @@ Maximiser l'efficacité du développement avec des agents IA tout en maintenant 
 ## 9. Workflow: Review et Anti-Dérive Architecture
 
 ### Objectif
+
 Empêcher la dérive architecturale au fil du temps.
 
 ### Mécanisme hebdomadaire
@@ -479,4 +496,4 @@ npm run test:e2e
 
 ---
 
-*Document approuvé. Tous les 17 documents sont complétés.*
+_Document approuvé. Tous les 17 documents sont complétés._

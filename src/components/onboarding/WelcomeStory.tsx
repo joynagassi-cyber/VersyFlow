@@ -42,12 +42,8 @@ const SCENE_DURATIONS = [4200, 5200, 8200, 18000] as const;
 /** Durée d'un mode dans la démonstration. */
 const DEMO_STEP = 3000;
 
-const VERSE =
-  'Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier.';
-const VERSE_PARTS = [
-  'Ta parole est une lampe à mes pieds,',
-  'Et une lumière sur mon sentier.',
-];
+const VERSE = 'Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier.';
+const VERSE_PARTS = ['Ta parole est une lampe à mes pieds,', 'Et une lumière sur mon sentier.'];
 const VERSE_WORDS = VERSE.split(' ');
 const MASKED = new Set([1, 4, 10]);
 
@@ -87,11 +83,7 @@ function useFit(
     const measure = () => {
       const box = node.getBoundingClientRect();
       if (!box.width || !box.height) return;
-      const next = Math.min(
-        maxScale,
-        box.width / designWidth,
-        box.height / designHeight,
-      );
+      const next = Math.min(maxScale, box.width / designWidth, box.height / designHeight);
       setScale(Math.max(0.2, Math.round(next * 1000) / 1000));
     };
     measure();
@@ -109,12 +101,7 @@ function useFit(
 function MemoryCurve({ reviewed }: { reviewed: boolean }) {
   const wc = useWelcomeCopy();
   return (
-    <svg
-      className="wfs-curve"
-      viewBox="0 0 300 150"
-      role="presentation"
-      aria-hidden="true"
-    >
+    <svg className="wfs-curve" viewBox="0 0 300 150" role="presentation" aria-hidden="true">
       <path d="M10 8V138H292" fill="none" stroke="var(--wfs-line)" strokeWidth="1.5" />
       <path className="wfs-c-old" pathLength="1" d="M10 20C60 105 140 130 290 138" />
       <path
@@ -153,9 +140,7 @@ function BibleScreen({ compact = false }: { compact?: boolean }) {
     <div className="wfs-bible">
       <div className="wfs-bible-col">
         <p className="wfs-bible-translation">LSG</p>
-        <h2 className="wfs-bible-book">
-          {wc('welcomeStory.demo.corinthians')}
-        </h2>
+        <h2 className="wfs-bible-book">{wc('welcomeStory.demo.corinthians')}</h2>
         <p className="wfs-bible-chapter">
           {wc('welcomeStory.demo.chapterShort')} <span>10</span>
         </p>
@@ -190,9 +175,7 @@ function BibleScreen({ compact = false }: { compact?: boolean }) {
             <i aria-hidden="true" />
             {wc('welcomeStory.demo.reference52')}
           </span>
-          <span className="wfs-vbar-cta">
-            {wc('welcomeStory.demo.memorize')}
-          </span>
+          <span className="wfs-vbar-cta">{wc('welcomeStory.demo.memorize')}</span>
         </div>
         <div className="wfs-vbar-row">
           <span>{wc('welcomeStory.demo.highlight')}</span>
@@ -224,9 +207,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         </span>
         <div className="wfs-ws-title">
           <strong>
-            {activeMode === 4
-              ? wc('welcomeStory.writeTitle')
-              : wc('welcomeStory.demo.reference')}
+            {activeMode === 4 ? wc('welcomeStory.writeTitle') : wc('welcomeStory.demo.reference')}
           </strong>
           <span className="wfs-ws-sub">
             <span className="wfs-chip">LSG</span>
@@ -243,13 +224,15 @@ function WorkspaceScreen({ stage }: { stage: number }) {
           <span key={mode.key} className={index === activeMode ? 'is-on' : ''}>
             <mode.icon aria-hidden="true" />
             <em>
-              {[
-                wc('welcomeStory.demo.modeReveal'),
-                wc('welcomeStory.demo.modeMask'),
-                wc('welcomeStory.demo.modeCards'),
-                wc('welcomeStory.demo.modeInitials'),
-                wc('welcomeStory.demo.modeWrite'),
-              ][index]}
+              {
+                [
+                  wc('welcomeStory.demo.modeReveal'),
+                  wc('welcomeStory.demo.modeMask'),
+                  wc('welcomeStory.demo.modeCards'),
+                  wc('welcomeStory.demo.modeInitials'),
+                  wc('welcomeStory.demo.modeWrite'),
+                ][index]
+              }
             </em>
           </span>
         ))}
@@ -259,12 +242,8 @@ function WorkspaceScreen({ stage }: { stage: number }) {
       <div className="wfs-view" key={activeMode}>
         {activeMode === 0 && (
           <>
-            <p className="wfs-mode-title">
-              {wc('welcomeStory.revealTitle')}
-            </p>
-            <p className="wfs-mode-hint">
-              {wc('welcomeStory.revealSub')}
-            </p>
+            <p className="wfs-mode-title">{wc('welcomeStory.revealTitle')}</p>
+            <p className="wfs-mode-hint">{wc('welcomeStory.revealSub')}</p>
             <p className="wfs-mode-verse">
               {VERSE_PARTS.map((part, index) => (
                 <span key={part} className={index === 0 ? 'is-shown' : 'is-hidden'}>
@@ -272,20 +251,14 @@ function WorkspaceScreen({ stage }: { stage: number }) {
                 </span>
               ))}
             </p>
-            <span className="wfs-mode-btn">
-              {wc('welcomeStory.demo.revealBlock')}
-            </span>
+            <span className="wfs-mode-btn">{wc('welcomeStory.demo.revealBlock')}</span>
           </>
         )}
 
         {activeMode === 1 && (
           <>
-            <p className="wfs-mode-title">
-              {wc('welcomeStory.maskTitle')}
-            </p>
-            <p className="wfs-mode-hint">
-              {wc('welcomeStory.maskSub')}
-            </p>
+            <p className="wfs-mode-title">{wc('welcomeStory.maskTitle')}</p>
+            <p className="wfs-mode-hint">{wc('welcomeStory.maskSub')}</p>
             <p className="wfs-mode-verse">
               {VERSE_WORDS.map((word, index) =>
                 MASKED.has(index) ? (
@@ -297,20 +270,14 @@ function WorkspaceScreen({ stage }: { stage: number }) {
                 ),
               )}
             </p>
-            <span className="wfs-mode-btn">
-              {wc('welcomeStory.demo.check')}
-            </span>
+            <span className="wfs-mode-btn">{wc('welcomeStory.demo.check')}</span>
           </>
         )}
 
         {activeMode === 2 && (
           <>
-            <p className="wfs-mode-title">
-              {wc('welcomeStory.cardsTitle')}
-            </p>
-            <p className="wfs-mode-hint">
-              {wc('welcomeStory.cardsSub')}
-            </p>
+            <p className="wfs-mode-title">{wc('welcomeStory.cardsTitle')}</p>
+            <p className="wfs-mode-hint">{wc('welcomeStory.cardsSub')}</p>
             <div className="wfs-mini-card">
               <small>{wc('welcomeStory.demo.reference')}</small>
               <span>{VERSE}</span>
@@ -323,38 +290,26 @@ function WorkspaceScreen({ stage }: { stage: number }) {
 
         {activeMode === 3 && (
           <>
-            <p className="wfs-mode-title">
-              {wc('welcomeStory.initialsTitle')}
-            </p>
-            <p className="wfs-mode-hint">
-              {wc('welcomeStory.initialsSub')}
-            </p>
+            <p className="wfs-mode-title">{wc('welcomeStory.initialsTitle')}</p>
+            <p className="wfs-mode-hint">{wc('welcomeStory.initialsSub')}</p>
             <p className="wfs-initials">
               {initials.map((word, index) => (
                 <span key={`${word.cue}-${index}`}>{word.cue}</span>
               ))}
             </p>
-            <span className="wfs-mode-btn">
-              {wc('welcomeStory.demo.revealText')}
-            </span>
+            <span className="wfs-mode-btn">{wc('welcomeStory.demo.revealText')}</span>
           </>
         )}
 
         {activeMode === 4 && (
           <>
-            <p className="wfs-mode-title">
-              {wc('welcomeStory.writeTitle')}
-            </p>
-            <p className="wfs-mode-hint">
-              {wc('welcomeStory.writeSub')}
-            </p>
+            <p className="wfs-mode-title">{wc('welcomeStory.writeTitle')}</p>
+            <p className="wfs-mode-hint">{wc('welcomeStory.writeSub')}</p>
             <div className="wfs-write">
               <span>{VERSE.slice(0, 42)}</span>
               <i aria-hidden="true" />
             </div>
-            <p className="wfs-result">
-              {wc('welcomeStory.demo.result')}
-            </p>
+            <p className="wfs-result">{wc('welcomeStory.demo.result')}</p>
           </>
         )}
       </div>
@@ -426,9 +381,7 @@ function DesktopDevice({ stage }: { stage: number }) {
               <span>{wc('welcomeStory.demo.newSession')}</span>
             </div>
             <div className="wfs-rail-nav">
-              <p className="wfs-rail-group">
-                {wc('welcomeStory.demo.workspace')}
-              </p>
+              <p className="wfs-rail-group">{wc('welcomeStory.demo.workspace')}</p>
               <span>{wc('welcomeStory.demo.railHome')}</span>
               <span>{wc('welcomeStory.demo.railMemorization')}</span>
               <span className={inWorkspace ? '' : 'is-on'}>
@@ -438,9 +391,7 @@ function DesktopDevice({ stage }: { stage: number }) {
               <p className="wfs-rail-group">{wc('welcomeStory.demo.railPractice')}</p>
               <span>{wc('welcomeStory.demo.railRevisions')}</span>
               <span>{wc('welcomeStory.demo.railFamily')}</span>
-              <p className="wfs-rail-group">
-                {wc('welcomeStory.demo.railLibrary')}
-              </p>
+              <p className="wfs-rail-group">{wc('welcomeStory.demo.railLibrary')}</p>
               <span>{wc('welcomeStory.demo.railSemantic')}</span>
               <span>{wc('welcomeStory.demo.railCollections')}</span>
               <span>{wc('welcomeStory.demo.railSearch')}</span>
@@ -469,17 +420,11 @@ function DesktopDevice({ stage }: { stage: number }) {
             </header>
             <div className="wfs-desk-body">
               <main className="wfs-desk-main">
-                {inWorkspace ? (
-                  <WorkspaceScreen stage={stage} />
-                ) : (
-                  <BibleScreen />
-                )}
+                {inWorkspace ? <WorkspaceScreen stage={stage} /> : <BibleScreen />}
               </main>
               <aside className="wfs-desk-panel">
                 <h4>{wc('welcomeStory.demo.comfort')}</h4>
-                <p>
-                  {wc('welcomeStory.demo.comfortBody')}
-                </p>
+                <p>{wc('welcomeStory.demo.comfortBody')}</p>
                 <div className="wfs-panel-row">
                   <span>{wc('welcomeStory.demo.textSize')}</span>
                   <i>−</i>
@@ -505,18 +450,9 @@ function DesktopDevice({ stage }: { stage: number }) {
   );
 }
 
-function StageDevice({
-  stage,
-  variant,
-}: {
-  stage: number;
-  variant: 'phone' | 'desktop';
-}) {
+function StageDevice({ stage, variant }: { stage: number; variant: 'phone' | 'desktop' }) {
   const wide = variant === 'desktop';
-  const [ref, scale] = useFit(
-    wide ? DESK_W : PHONE_W,
-    wide ? DESK_H : PHONE_H,
-  );
+  const [ref, scale] = useFit(wide ? DESK_W : PHONE_W, wide ? DESK_H : PHONE_H);
 
   const width = wide ? DESK_W : PHONE_W;
   const height = wide ? DESK_H : PHONE_H;
@@ -524,10 +460,7 @@ function StageDevice({
 
   return (
     <div className="wfs-stage-fit" ref={ref}>
-      <div
-        className="wfs-fit"
-        style={{ width: width * applied, height: height * applied }}
-      >
+      <div className="wfs-fit" style={{ width: width * applied, height: height * applied }}>
         <div
           className="wfs-fit-inner"
           style={{
@@ -594,40 +527,40 @@ export function WelcomeStory() {
           sub: wc('welcomeStory.curveSub'),
         }
       : scene === 1
-      ? { title: wc('welcomeStory.forget'), sub: '' }
-      : scene === 2
-        ? {
-            title: wc('welcomeStory.whyTitle'),
-            sub: '',
-          }
-        : scene === 3
-          ? [
-              {
-                title: wc('welcomeStory.demoTitle'),
-                sub: wc('welcomeStory.demoSub'),
-              },
-              {
-                title: wc('welcomeStory.revealTitle'),
-                sub: wc('welcomeStory.revealSub'),
-              },
-              {
-                title: wc('welcomeStory.maskTitle'),
-                sub: wc('welcomeStory.maskSub'),
-              },
-              {
-                title: wc('welcomeStory.cardsTitle'),
-                sub: wc('welcomeStory.cardsSub'),
-              },
-              {
-                title: wc('welcomeStory.initialsTitle'),
-                sub: wc('welcomeStory.initialsSub'),
-              },
-              {
-                title: wc('welcomeStory.writeTitle'),
-                sub: wc('welcomeStory.writeSub'),
-              },
-            ][demoStage] ?? { title: '', sub: '' }
-          : { title: '', sub: '' };
+        ? { title: wc('welcomeStory.forget'), sub: '' }
+        : scene === 2
+          ? {
+              title: wc('welcomeStory.whyTitle'),
+              sub: '',
+            }
+          : scene === 3
+            ? ([
+                {
+                  title: wc('welcomeStory.demoTitle'),
+                  sub: wc('welcomeStory.demoSub'),
+                },
+                {
+                  title: wc('welcomeStory.revealTitle'),
+                  sub: wc('welcomeStory.revealSub'),
+                },
+                {
+                  title: wc('welcomeStory.maskTitle'),
+                  sub: wc('welcomeStory.maskSub'),
+                },
+                {
+                  title: wc('welcomeStory.cardsTitle'),
+                  sub: wc('welcomeStory.cardsSub'),
+                },
+                {
+                  title: wc('welcomeStory.initialsTitle'),
+                  sub: wc('welcomeStory.initialsSub'),
+                },
+                {
+                  title: wc('welcomeStory.writeTitle'),
+                  sub: wc('welcomeStory.writeSub'),
+                },
+              ][demoStage] ?? { title: '', sub: '' })
+            : { title: '', sub: '' };
 
   const finale = scene >= 4;
 
@@ -647,19 +580,13 @@ export function WelcomeStory() {
 
         {scene === 2 && (
           <div className="wfs-why">
-            {[
-              wc('welcomeStory.why1'),
-              wc('welcomeStory.why2'),
-              wc('welcomeStory.why3'),
-            ].map((line, index) => (
-              <p
-                key={line}
-                dir="auto"
-                style={{ animationDelay: `${0.4 + index * 1.9}s` }}
-              >
-                {line}
-              </p>
-            ))}
+            {[wc('welcomeStory.why1'), wc('welcomeStory.why2'), wc('welcomeStory.why3')].map(
+              (line, index) => (
+                <p key={line} dir="auto" style={{ animationDelay: `${0.4 + index * 1.9}s` }}>
+                  {line}
+                </p>
+              ),
+            )}
           </div>
         )}
 
@@ -694,17 +621,9 @@ export function WelcomeStory() {
             {[...SCENE_DURATIONS, null].map((duration, index) => (
               <b key={index}>
                 <i
-                  className={
-                    index < scene || finale
-                      ? 'is-done'
-                      : index === scene
-                        ? 'is-live'
-                        : ''
-                  }
+                  className={index < scene || finale ? 'is-done' : index === scene ? 'is-live' : ''}
                   style={
-                    index === scene && !finale
-                      ? { animationDuration: `${duration}ms` }
-                      : undefined
+                    index === scene && !finale ? { animationDuration: `${duration}ms` } : undefined
                   }
                 />
               </b>

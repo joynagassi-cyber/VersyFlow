@@ -44,7 +44,9 @@ describe('G05 — sens d’écriture', () => {
           offenders.push(`${path}:${index + 1} → ${match[0]}`);
         }
         // L'alignement et l'auto-marge figent aussi un côté.
-        for (const match of cleaned.matchAll(/(?<![\w-])(text-left|text-right|ml-auto|mr-auto)\b/g)) {
+        for (const match of cleaned.matchAll(
+          /(?<![\w-])(text-left|text-right|ml-auto|mr-auto)\b/g,
+        )) {
           offenders.push(`${path}:${index + 1} → ${match[0]}`);
         }
       });

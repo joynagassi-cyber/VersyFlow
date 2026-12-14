@@ -12,7 +12,10 @@
 
 import { useEffect } from 'react';
 import { mockDb } from '@/dev/mock/db';
-import { getLearnerProfileRepository, getSyncUserIdProvider } from '@/infrastructure/repository/mode-repositories';
+import {
+  getLearnerProfileRepository,
+  getSyncUserIdProvider,
+} from '@/infrastructure/repository/mode-repositories';
 import { useProfileSyncStore } from '@/store/profile-sync-store';
 
 /** Load the user's learner profiles into the store. */

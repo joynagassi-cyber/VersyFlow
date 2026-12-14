@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  buildRevealSteps,
-  splitVerseInOrder,
-} from '@/domains/memorization/practice-passage';
+import { buildRevealSteps, splitVerseInOrder } from '@/domains/memorization/practice-passage';
 
 const REFERENCE_PASSAGES = [
   {
@@ -57,16 +54,15 @@ describe('jeu de référence multilingue pour la révélation', () => {
       expect(parts.length).toBeGreaterThanOrEqual(1);
       expect(parts.join('')).toBe(text);
       expect(parts.every((part) => part.length > 0)).toBe(true);
-      expect(
-        parts.every(
-          (part) => part.trim().split(/\s+/).filter(Boolean).length <= 12,
-        ),
-      ).toBe(true);
+      expect(parts.every((part) => part.trim().split(/\s+/).filter(Boolean).length <= 12)).toBe(
+        true,
+      );
     },
   );
 
   it('découpe un passage chinois sans espaces ni ponctuation en groupes contigus', () => {
-    const text = '神愛世人甚至將他的獨生子賜給他們使一切信他的人不至滅亡反得永生並且天天記念他的話語';
+    const text =
+      '神愛世人甚至將他的獨生子賜給他們使一切信他的人不至滅亡反得永生並且天天記念他的話語';
     const parts = splitVerseInOrder(text);
 
     expect(parts.length).toBeGreaterThan(1);

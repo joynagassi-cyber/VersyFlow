@@ -18,6 +18,7 @@ const TOP_FLIP_THRESHOLD_PX = 48;
 const VIEWPORT_PADDING_PX = 12;
 const ANCHOR_GAP_PX = 8;
 const DEFAULT_HOVER_DELAY_MS = 220;
+const HIDE_HOVER_DELAY_MS = 250;
 
 export interface TooltipProps {
   /** Texte de l'infobulle. Si vide, le rendu reste inerte. */
@@ -82,6 +83,14 @@ export function Tooltip({
     setCoords(null);
   }, [clearHoverTimer]);
 
+  const scheduleHide = useCallback(() => {
+    clearHoverTimer();
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      setCoords(null);
+    }, HIDE_HOVER_DELAY_MS);
+  }, [clearHoverTimer]);
+
   const measureAndShow = useCallback(
     (target: HTMLElement) => {
       if (!label || disabled) return;
@@ -93,12 +102,8 @@ export function Tooltip({
         VIEWPORT_PADDING_PX + 36,
         Math.min(vw - VIEWPORT_PADDING_PX - 36, rect.left + rect.width / 2),
       );
-      const placement: 'top' | 'bottom' =
-        rect.top < TOP_FLIP_THRESHOLD_PX ? 'bottom' : 'top';
-      const y =
-        placement === 'top'
-          ? rect.top - ANCHOR_GAP_PX
-          : rect.bottom + ANCHOR_GAP_PX;
+      const placement: 'top' | 'bottom' = rect.top < TOP_FLIP_THRESHOLD_PX ? 'bottom' : 'top';
+      const y = placement === 'top' ? rect.top - ANCHOR_GAP_PX : rect.bottom + ANCHOR_GAP_PX;
 
       anchorRef.current = target;
       setCoords({ x: clampedX, y, placement });
@@ -148,13 +153,10 @@ export function Tooltip({
 
   const handlePointerEnter = (event: ReactPointerEvent<HTMLElement>) => {
     if (typeof childProps.onPointerEnter === 'function') {
-      (childProps.onPointerEnter as (e: ReactPointerEvent<HTMLElement>) => void)(
-        event,
-      );
+      (childProps.onPointerEnter as (e: ReactPointerEvent<HTMLElement>) => void)(event);
     }
     const pointerType =
-      (event.nativeEvent as { pointerType?: string } | undefined)?.pointerType ??
-      event.pointerType;
+      (event.nativeEvent as { pointerType?: string } | undefined)?.pointerType ?? event.pointerType;
     if (disabled || !label || pointerType === 'touch') return;
     pointerDownRef.current = false;
     const target = event.currentTarget;
@@ -171,19 +173,23 @@ export function Tooltip({
 
   const handlePointerLeave = (event: ReactPointerEvent<HTMLElement>) => {
     if (typeof childProps.onPointerLeave === 'function') {
-      (childProps.onPointerLeave as (e: ReactPointerEvent<HTMLElement>) => void)(
-        event,
-      );
+      (childProps.onPointerLeave as (e: ReactPointerEvent<HTMLElement>) => void)(event);
     }
     pointerDownRef.current = false;
-    hide();
+    scheduleHide();
+  };
+
+  const handleTooltipPointerEnter = () => {
+    clearHoverTimer();
+  };
+
+  const handleTooltipPointerLeave = () => {
+    scheduleHide();
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (typeof childProps.onPointerDown === 'function') {
-      (childProps.onPointerDown as (e: ReactPointerEvent<HTMLElement>) => void)(
-        event,
-      );
+      (childProps.onPointerDown as (e: ReactPointerEvent<HTMLElement>) => void)(event);
     }
     pointerDownRef.current = true;
     hide();
@@ -209,9 +215,7 @@ export function Tooltip({
   };
 
   const existingDescribedBy =
-    typeof childProps['aria-describedby'] === 'string'
-      ? childProps['aria-describedby']
-      : undefined;
+    typeof childProps['aria-describedby'] === 'string' ? childProps['aria-describedby'] : undefined;
   const mergedDescribedBy = isOpen
     ? existingDescribedBy
       ? `${existingDescribedBy} ${tooltipId}`
@@ -239,6 +243,8 @@ export function Tooltip({
             data-placement={coords.placement}
             data-reduced-motion={reducedMotion ? 'true' : undefined}
             className={cn('vf-tooltip', className)}
+            onPointerEnter={handleTooltipPointerEnter}
+            onPointerLeave={handleTooltipPointerLeave}
             style={{
               left: `${coords.x}px`,
               top: `${coords.y}px`,

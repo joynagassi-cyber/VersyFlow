@@ -16,17 +16,17 @@ Reste à faire : voir §7.
 
 ## 1. Audit du dépôt réel (fait avant toute création de fichier)
 
-| Sujet | Constat vérifié |
-|---|---|
-| Framework | React **18.3.1**, react-router-**dom 6.28**, Ionic **7**, Vite **6**, TypeScript **5.6** (`package.json`) |
-| Build | `vite build` → `www/`, entrée unique `index.html` (`vite.config.ts`), alias `@` → `src`, serveur dev `0.0.0.0:3000`, `allowedHosts: true` |
-| Routage | `BrowserRouter` + `<Routes>` déclarés dans `src/main.tsx` (**94** `<Route>`) ; deux layouts : `app/(tabs)/_layout.tsx` (`TabLayout`) et `app/onboarding/_layout.tsx` |
-| Écrans | `app/**/*.tsx` — 60 prototypes Stitch mappés (`docs/design/stitch-mapping.md`, généré) |
-| Coquille existante | `TabLayout` **mélange** mobile et desktop : il monte `HamburgerMenu` + `BottomTabs` + `QuickDock` + FAB d'un côté, `DesktopRail` de l'autre, et un en-tête réduit à un libellé statique « Espace de travail » |
-| Responsive | `src/hooks/useIsDesktop.ts` : deux seuils **768** (`useIsRail`) et **1024** (`useIsDesktop`) ; CSS `--rail`, `.app-main{margin-inline-start:var(--rail)}`, `.desktop-rail`, `.screen-column` (1060 px) / `.screen-column-narrow` (720 px), `--shell-header: 56px` déjà déclarés dans `src/styles/globals.css` |
-| Design system | jetons CSS `--color-*` dans `src/styles/globals.css`, presets tweakcn (`src/styles/tweakcn-presets.css`), dégradés, thèmes image ; **un seul écrivain** : `ThemeManager` → `resolveTheme` → `applyThemeToDocument` |
-| Auth | `useAuthStore` (persisté `versyflow-auth-storage`) ; sans session, pas de sync et pas de données famille |
-| Outils | `npm run dev` (vite), `npm run build`, `npm run verify` (tsc + eslint + tests design + 4 scripts d'audit), `npm run screens:coverage`, `scripts/visual-check.mjs` (Playwright, absent du sandbox) |
+| Sujet              | Constat vérifié                                                                                                                                                                                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework          | React **18.3.1**, react-router-**dom 6.28**, Ionic **7**, Vite **6**, TypeScript **5.6** (`package.json`)                                                                                                                                                                                                     |
+| Build              | `vite build` → `www/`, entrée unique `index.html` (`vite.config.ts`), alias `@` → `src`, serveur dev `0.0.0.0:3000`, `allowedHosts: true`                                                                                                                                                                     |
+| Routage            | `BrowserRouter` + `<Routes>` déclarés dans `src/main.tsx` (**94** `<Route>`) ; deux layouts : `app/(tabs)/_layout.tsx` (`TabLayout`) et `app/onboarding/_layout.tsx`                                                                                                                                          |
+| Écrans             | `app/**/*.tsx` — 60 prototypes Stitch mappés (`docs/design/stitch-mapping.md`, généré)                                                                                                                                                                                                                        |
+| Coquille existante | `TabLayout` **mélange** mobile et desktop : il monte `HamburgerMenu` + `BottomTabs` + `QuickDock` + FAB d'un côté, `DesktopRail` de l'autre, et un en-tête réduit à un libellé statique « Espace de travail »                                                                                                 |
+| Responsive         | `src/hooks/useIsDesktop.ts` : deux seuils **768** (`useIsRail`) et **1024** (`useIsDesktop`) ; CSS `--rail`, `.app-main{margin-inline-start:var(--rail)}`, `.desktop-rail`, `.screen-column` (1060 px) / `.screen-column-narrow` (720 px), `--shell-header: 56px` déjà déclarés dans `src/styles/globals.css` |
+| Design system      | jetons CSS `--color-*` dans `src/styles/globals.css`, presets tweakcn (`src/styles/tweakcn-presets.css`), dégradés, thèmes image ; **un seul écrivain** : `ThemeManager` → `resolveTheme` → `applyThemeToDocument`                                                                                            |
+| Auth               | `useAuthStore` (persisté `versyflow-auth-storage`) ; sans session, pas de sync et pas de données famille                                                                                                                                                                                                      |
+| Outils             | `npm run dev` (vite), `npm run build`, `npm run verify` (tsc + eslint + tests design + 4 scripts d'audit), `npm run screens:coverage`, `scripts/visual-check.mjs` (Playwright, absent du sandbox)                                                                                                             |
 
 ### Point d'entrée retenu
 
@@ -50,32 +50,32 @@ toucher aux 94 routes ni à un seul écran métier.
 
 ### Créés
 
-| Fichier | Responsabilité |
-|---|---|
-| `src/hooks/useShell.ts` | Trois contextes (`mobile` < 768, `tablet` 768–1023, `desktop` ≥ 1024) à partir des seuils **déjà** définis dans `useIsDesktop.ts`. Aucune nouvelle valeur. |
-| `src/shells/shell-context.ts` | Contexte React + `useShellContext()` : un écran sait dans quelle coquille il est, sans refaire de `matchMedia`. |
-| `src/shells/MobileShell.tsx` | Coquille mobile : barre de marque + tiroir, contenu, FAB, dock, barre d'onglets, zones sûres. **Reprend à l'identique** le markup mobile existant. |
-| `src/shells/DesktopHeader.tsx` | En-tête bureau/tablette : libellé de page réel, barre de commande (recherche, `⌘K`/`Ctrl K`), état de sync, notifications, profil. |
-| `src/shells/ReadingPanel.tsx` | Panneau secondaire **fonctionnel** : typographie de lecture (taille, interligne, numéros de versets) branchée sur `appearance-store`. Visible seulement là où il sert (Bible, mémorisation, révisions). |
-| `src/shells/DesktopShell.tsx` | Coquille bureau : rail + en-tête + zone principale + panneau secondaire optionnel ; grille en CSS, pas de duplication d'écran. |
-| `src/shells/AppShell.tsx` | Aiguillage unique : un seul shell monté à la fois, jamais deux navigations dans le DOM. |
-| `preview-frame.html` | Page hôte **dev uniquement** des iframes : installe un `localStorage` en mémoire (isolation) avant tout module, puis charge `/src/main.tsx`. |
-| `src/dev/preview-session.ts` | Rôle de la frame, jeu de démonstration déterministe, chemin initial, pont `postMessage` (navigation, thème, rechargement). |
-| `src/dev/preview-screens.ts` | Catalogue des écrans proposés au laboratoire (route réelle + statut + ce qui manque). |
-| `app/__dev/responsive-preview.tsx` | Laboratoire : deux iframes réelles (390×844 et 1440×900), sélecteur d'écran synchronisé, gel par frame, thème partagé, remise à zéro. |
-| `tests/design/app-shells.test.ts` | Vérifie les trois contextes, l'unicité du shell monté, l'absence de duplication d'écrans et de services. |
-| `tests/unit/dev/preview-isolation.test.ts` | Vérifie le jeu de démonstration déterministe, l'isolation mémoire et l'absence du laboratoire en production. |
-| `src/dev/device-frames.tsx` | Coques d'appareils (téléphone, écran de bureau) autour des aperçus ; `deviceOuterSize()` est une fonction pure. |
-| `tests/design/device-cases.test.tsx` | Prouve que chaque aperçu est dans sa coque, que la largeur interne des iframes ne bouge pas et que le décor est masqué aux lecteurs d'écran. |
+| Fichier                                    | Responsabilité                                                                                                                                                                                          |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/hooks/useShell.ts`                    | Trois contextes (`mobile` < 768, `tablet` 768–1023, `desktop` ≥ 1024) à partir des seuils **déjà** définis dans `useIsDesktop.ts`. Aucune nouvelle valeur.                                              |
+| `src/shells/shell-context.ts`              | Contexte React + `useShellContext()` : un écran sait dans quelle coquille il est, sans refaire de `matchMedia`.                                                                                         |
+| `src/shells/MobileShell.tsx`               | Coquille mobile : barre de marque + tiroir, contenu, FAB, dock, barre d'onglets, zones sûres. **Reprend à l'identique** le markup mobile existant.                                                      |
+| `src/shells/DesktopHeader.tsx`             | En-tête bureau/tablette : libellé de page réel, barre de commande (recherche, `⌘K`/`Ctrl K`), état de sync, notifications, profil.                                                                      |
+| `src/shells/ReadingPanel.tsx`              | Panneau secondaire **fonctionnel** : typographie de lecture (taille, interligne, numéros de versets) branchée sur `appearance-store`. Visible seulement là où il sert (Bible, mémorisation, révisions). |
+| `src/shells/DesktopShell.tsx`              | Coquille bureau : rail + en-tête + zone principale + panneau secondaire optionnel ; grille en CSS, pas de duplication d'écran.                                                                          |
+| `src/shells/AppShell.tsx`                  | Aiguillage unique : un seul shell monté à la fois, jamais deux navigations dans le DOM.                                                                                                                 |
+| `preview-frame.html`                       | Page hôte **dev uniquement** des iframes : installe un `localStorage` en mémoire (isolation) avant tout module, puis charge `/src/main.tsx`.                                                            |
+| `src/dev/preview-session.ts`               | Rôle de la frame, jeu de démonstration déterministe, chemin initial, pont `postMessage` (navigation, thème, rechargement).                                                                              |
+| `src/dev/preview-screens.ts`               | Catalogue des écrans proposés au laboratoire (route réelle + statut + ce qui manque).                                                                                                                   |
+| `app/__dev/responsive-preview.tsx`         | Laboratoire : deux iframes réelles (390×844 et 1440×900), sélecteur d'écran synchronisé, gel par frame, thème partagé, remise à zéro.                                                                   |
+| `tests/design/app-shells.test.ts`          | Vérifie les trois contextes, l'unicité du shell monté, l'absence de duplication d'écrans et de services.                                                                                                |
+| `tests/unit/dev/preview-isolation.test.ts` | Vérifie le jeu de démonstration déterministe, l'isolation mémoire et l'absence du laboratoire en production.                                                                                            |
+| `src/dev/device-frames.tsx`                | Coques d'appareils (téléphone, écran de bureau) autour des aperçus ; `deviceOuterSize()` est une fonction pure.                                                                                         |
+| `tests/design/device-cases.test.tsx`       | Prouve que chaque aperçu est dans sa coque, que la largeur interne des iframes ne bouge pas et que le décor est masqué aux lecteurs d'écran.                                                            |
 
 ### Modifiés
 
-| Fichier | Modification |
-|---|---|
-| `app/(tabs)/_layout.tsx` | Devient un simple `return <AppShell />` (le comportement mobile est déplacé, pas réécrit). |
-| `src/main.tsx` | Route du laboratoire **uniquement en DEV** ; au boot, seeding + chemin initial si l'URL porte `?preview=…`. |
-| `src/styles/globals.css` | Hauteur d'en-tête, grille bureau, panneau secondaire (jetons existants). |
-| `src/i18n/locales/{fr,en}.ts` | Namespace `shell` (fr + en), exigé par le test de parité. |
+| Fichier                       | Modification                                                                                                |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `app/(tabs)/_layout.tsx`      | Devient un simple `return <AppShell />` (le comportement mobile est déplacé, pas réécrit).                  |
+| `src/main.tsx`                | Route du laboratoire **uniquement en DEV** ; au boot, seeding + chemin initial si l'URL porte `?preview=…`. |
+| `src/styles/globals.css`      | Hauteur d'en-tête, grille bureau, panneau secondaire (jetons existants).                                    |
+| `src/i18n/locales/{fr,en}.ts` | Namespace `shell` (fr + en), exigé par le test de parité.                                                   |
 
 ### Ce qui n'est **pas** fait (et pourquoi)
 
@@ -124,9 +124,9 @@ src/shells/AppShell.tsx           un seul shell monté
 **Isolation par iframe** — c'est le seul mécanisme qui déclenche les vraies
 media queries :
 
-| Zone | iframe | viewport réel |
-|---|---|---|
-| A — mobile | `preview-frame.html?preview=mobile` | **390 × 844** |
+| Zone        | iframe                               | viewport réel  |
+| ----------- | ------------------------------------ | -------------- |
+| A — mobile  | `preview-frame.html?preview=mobile`  | **390 × 844**  |
 | B — desktop | `preview-frame.html?preview=desktop` | **1440 × 900** |
 
 ### Coques d'appareils (`src/dev/device-frames.tsx`)
@@ -150,10 +150,10 @@ extérieur, jamais une imitation de la mise en page :
 Dimensions extérieures, calculées par `deviceOuterSize()` (fonction pure donc
 testable sans navigateur) :
 
-| Coque | Écran | Ajout | Extérieur |
-|---|---|---|---|
-| Téléphone | 390 × 844 | bordure 12 px × 2 | **414 × 868** |
-| Bureau | 1440 × 900 | bordure 14 px × 2, menton 26, bras 62, semelle 10 | **1468 × 1026** |
+| Coque     | Écran      | Ajout                                             | Extérieur       |
+| --------- | ---------- | ------------------------------------------------- | --------------- |
+| Téléphone | 390 × 844  | bordure 12 px × 2                                 | **414 × 868**   |
+| Bureau    | 1440 × 900 | bordure 14 px × 2, menton 26, bras 62, semelle 10 | **1468 × 1026** |
 
 Aucune fiche technique de constructeur n'est affichée : seules les dimensions
 réellement utilisées le sont.
@@ -201,29 +201,29 @@ panneau, au lieu d'afficher seulement son sommet.
 
 Dans l'espace de travail :
 
-| Commande | Effet |
-|---|---|
-| Sélecteur « Écran » | envoie la même route aux **deux** cadres (`vf:preview:navigate`) |
-| « gelé » sur un cadre | ce cadre cesse de suivre la sélection, l'autre continue |
-| « Recharger les deux » | recharge les deux iframes (`vf:preview:reload`) |
-| « Vue de comparaison standard » | dégèle les deux cadres et revient sur `/tabs/home` |
-| Changer de thème (réglages ou `/settings/appearance` dans un cadre) | propagé aux deux cadres (`vf:preview:appearance`) |
-| Bouton ↗ d'un cadre | ouvre ce cadre seul dans un onglet (plus confortable pour inspecter) |
+| Commande                                                            | Effet                                                                |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Sélecteur « Écran »                                                 | envoie la même route aux **deux** cadres (`vf:preview:navigate`)     |
+| « gelé » sur un cadre                                               | ce cadre cesse de suivre la sélection, l'autre continue              |
+| « Recharger les deux »                                              | recharge les deux iframes (`vf:preview:reload`)                      |
+| « Vue de comparaison standard »                                     | dégèle les deux cadres et revient sur `/tabs/home`                   |
+| Changer de thème (réglages ou `/settings/appearance` dans un cadre) | propagé aux deux cadres (`vf:preview:appearance`)                    |
+| Bouton ↗ d'un cadre                                                 | ouvre ce cadre seul dans un onglet (plus confortable pour inspecter) |
 
 Chaque cadre annonce son état : `stockage isolé` (ou l'inverse), sa largeur de
 viewport interne et la route qu'il affiche réellement.
 
 ## 6. Commandes exécutées et résultats
 
-| Commande | Résultat |
-|---|---|
-| `npx tsc -p tsconfig.app.json --noEmit` | **0 erreur** |
-| `npx eslint app src/components src/hooks src/shells src/dev src/store src/theme tests/design tests/unit/dev` | **0 erreur** (les 2 erreurs préexistantes hors périmètre : `bible-json-source.ts`, `fsrs-factory.ts`) |
-| `npx vitest run tests/design tests/unit/dev` | **143 passés / 143** (dont 16 `app-shells`, 5 `shell-routing`, 4 `preview-lab`, 7 `preview-isolation`) |
-| `npm run build` (`vite build`) | **OK** — `www/assets/index-*.js` 447,29 kB (gzip 126,34 kB) |
-| `npm run verify` | **exit 0** — audit **17 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiables** |
-| `npm run plan:audit` | C09 (une seule navigation montée) et C11 rétablis après le déplacement du code |
-| `npm run screens:coverage` | **60/60** prototypes couverts |
+| Commande                                                                                                     | Résultat                                                                                               |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `npx tsc -p tsconfig.app.json --noEmit`                                                                      | **0 erreur**                                                                                           |
+| `npx eslint app src/components src/hooks src/shells src/dev src/store src/theme tests/design tests/unit/dev` | **0 erreur** (les 2 erreurs préexistantes hors périmètre : `bible-json-source.ts`, `fsrs-factory.ts`)  |
+| `npx vitest run tests/design tests/unit/dev`                                                                 | **143 passés / 143** (dont 16 `app-shells`, 5 `shell-routing`, 4 `preview-lab`, 7 `preview-isolation`) |
+| `npm run build` (`vite build`)                                                                               | **OK** — `www/assets/index-*.js` 447,29 kB (gzip 126,34 kB)                                            |
+| `npm run verify`                                                                                             | **exit 0** — audit **17 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiables**                                |
+| `npm run plan:audit`                                                                                         | C09 (une seule navigation montée) et C11 rétablis après le déplacement du code                         |
+| `npm run screens:coverage`                                                                                   | **60/60** prototypes couverts                                                                          |
 
 ### Isolation de production — mesurée sur le bundle
 
@@ -257,12 +257,12 @@ cadres).
 
 Ce qui est **prouvé** (tests de comportement, jsdom) :
 
-| Largeur | Ce qui est monté | Vérifié par |
-|---|---|---|
-| 390 | `MobileShell` : barre basse, tiroir, FAB — **aucun** `.desktop-rail`, aucun bouton recherche | `shell-routing.test.tsx` |
-| 768 | `DesktopShell` : rail (`<aside>`) + en-tête, **une seule** navigation principale, pas de tiroir | idem |
-| 1440 | `DesktopShell` + actions globales (recherche, notifications) et **pas** de FAB mobile | idem |
-| 1024 | seuil de colonne de lecture et du panneau secondaire (CSS + `isDesktop`) | `desktop-shell.test.ts`, `app-shells.test.ts` |
+| Largeur | Ce qui est monté                                                                                | Vérifié par                                   |
+| ------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 390     | `MobileShell` : barre basse, tiroir, FAB — **aucun** `.desktop-rail`, aucun bouton recherche    | `shell-routing.test.tsx`                      |
+| 768     | `DesktopShell` : rail (`<aside>`) + en-tête, **une seule** navigation principale, pas de tiroir | idem                                          |
+| 1440    | `DesktopShell` + actions globales (recherche, notifications) et **pas** de FAB mobile           | idem                                          |
+| 1024    | seuil de colonne de lecture et du panneau secondaire (CSS + `isDesktop`)                        | `desktop-shell.test.ts`, `app-shells.test.ts` |
 
 Ce qui **n'est pas prouvé ici** : le rendu pixel, l'absence de débordement
 horizontal et le rendu du verre dans un vrai navigateur (U01–U04 restent non

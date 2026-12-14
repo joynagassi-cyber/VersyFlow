@@ -27,21 +27,21 @@ Ces campagnes contrôlent des mutations et des reprises ciblées, notamment les 
 
 ## Résultats de livraison
 
-| Contrôle final | Résultat |
-|---|---|
-| `npx vitest run` | **240 fichiers / 2 060 tests réussis**, 444,67 s |
-| `npm run verify` | **Réussi, code de sortie 0** ; dont 122 fichiers / 823 tests design réussis, 201,86 s |
-| Build production `npm run build` | **Réussi**, 15,63 s pour Vite après projection LSG et compilation TypeScript |
-| Build mock final | **Réussi**, 15,19 s |
-| Matrice initiale | **285 rendus / 95 URL, 0 anomalie détectée** |
-| Recontrôle sur build final | **15 rendus, 0 anomalie détectée** |
-| Campagnes métier sur build final | **7 scripts réussis ; chacun 3/3 parcours FR/EN/AR**, soit 21 parcours |
-| Budget de références de traduction | **Réussi**, 124,66 % pour une limite inchangée de 125 % |
+| Contrôle final                     | Résultat                                                                                                                |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `npx vitest run`                   | **240 fichiers / 2 060 tests réussis**, 444,67 s                                                                        |
+| `npm run verify`                   | **Réussi, code de sortie 0** ; dont 122 fichiers / 823 tests design réussis, 201,86 s                                   |
+| Build production `npm run build`   | **Réussi**, 15,63 s pour Vite après projection LSG et compilation TypeScript                                            |
+| Build mock final                   | **Réussi**, 15,19 s                                                                                                     |
+| Matrice initiale                   | **285 rendus / 95 URL, 0 anomalie détectée**                                                                            |
+| Recontrôle sur build final         | **15 rendus, 0 anomalie détectée**                                                                                      |
+| Campagnes métier sur build final   | **7 scripts réussis ; chacun 3/3 parcours FR/EN/AR**, soit 21 parcours                                                  |
+| Budget de références de traduction | **Réussi**, 124,66 % pour une limite inchangée de 125 %                                                                 |
 | Audit des écrans, analyse statique | **86 candidats écran, 0 manque bloquant mesuré**, 4/4 mutations de contrôle détectées ; pas une certification des états |
-| Playbook | 43 PASS / 9 PARTIAL / 25 UNVERIFIABLE, **0 FAIL** ; système 6 PASS / 0 FAIL |
-| Audit du plan | 16 PASS / 2 PARTIAL / 4 non mesurés, **0 FAIL** |
-| Lint transversal | **0 erreur, 160 avertissements** ; ils ne sont pas masqués ni présentés comme une exécution propre |
-| `git diff --check` | **Réussi** |
+| Playbook                           | 43 PASS / 9 PARTIAL / 25 UNVERIFIABLE, **0 FAIL** ; système 6 PASS / 0 FAIL                                             |
+| Audit du plan                      | 16 PASS / 2 PARTIAL / 4 non mesurés, **0 FAIL**                                                                         |
+| Lint transversal                   | **0 erreur, 160 avertissements** ; ils ne sont pas masqués ni présentés comme une exécution propre                      |
+| `git diff --check`                 | **Réussi**                                                                                                              |
 
 L’ancien échec global de budget de traductions est donc résolu et vérifié dans la suite complète. Les captures métier ont été renouvelées par les sept campagnes ; les limites propres à leurs scripts restent applicables. La compilation production émet des avertissements Vite sur les modules Node externalisés des sources bibliques à double usage ; le succès de compilation n’est pas une recette exhaustive du mode production connecté.
 

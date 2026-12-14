@@ -32,12 +32,14 @@ export const useReviewStore = create<ReviewState>((set) => ({
 
   startSession: () => set({ isReviewSessionActive: true, currentIndex: 0 }),
 
-  finishCurrent: () => set((state) => ({
-    currentIndex: Math.min(state.currentIndex + 1, state.queue.length),
-  })),
+  finishCurrent: () =>
+    set((state) => ({
+      currentIndex: Math.min(state.currentIndex + 1, state.queue.length),
+    })),
 
-  endSession: () => set({
-    isReviewSessionActive: false,
-    currentIndex: 0,
-  }),
+  endSession: () =>
+    set({
+      isReviewSessionActive: false,
+      currentIndex: 0,
+    }),
 }));

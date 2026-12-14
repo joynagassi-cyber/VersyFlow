@@ -36,10 +36,7 @@ export interface LocalBackendStats {
 
 function readEnv(): Record<string, string | undefined> {
   try {
-    return (
-      (import.meta as unknown as { env?: Record<string, string | undefined> })
-        .env ?? {}
-    );
+    return (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
   } catch {
     return {};
   }
@@ -135,9 +132,7 @@ class LocalBackendClient {
       if (Array.isArray(parsed)) {
         this.queue = parsed.filter(
           (e): e is TestEvent =>
-            typeof e === 'object' &&
-            e !== null &&
-            typeof (e as TestEvent).type === 'string',
+            typeof e === 'object' && e !== null && typeof (e as TestEvent).type === 'string',
         );
       }
     } catch {
@@ -240,8 +235,7 @@ class LocalBackendClient {
     } catch (error) {
       this.stats.health = 'offline';
       this.stats.failed += batch.length;
-      this.stats.lastError =
-        error instanceof Error ? error.message : 'API locale injoignable';
+      this.stats.lastError = error instanceof Error ? error.message : 'API locale injoignable';
       this.emit();
       return { sent: 0 };
     } finally {
@@ -270,8 +264,7 @@ class LocalBackendClient {
       return true;
     } catch (error) {
       this.stats.health = 'offline';
-      this.stats.lastError =
-        error instanceof Error ? error.message : 'API locale injoignable';
+      this.stats.lastError = error instanceof Error ? error.message : 'API locale injoignable';
       this.emit();
       return false;
     }
@@ -293,8 +286,7 @@ class LocalBackendClient {
       this.stats.lastError = response.ok ? null : `HTTP ${response.status}`;
     } catch (error) {
       this.stats.health = 'offline';
-      this.stats.lastError =
-        error instanceof Error ? error.message : 'API locale injoignable';
+      this.stats.lastError = error instanceof Error ? error.message : 'API locale injoignable';
     }
     this.emit();
     return this.stats.health;
@@ -304,18 +296,16 @@ class LocalBackendClient {
   async recentEvents(limit = 15): Promise<TestEvent[]> {
     if (!this.stats.enabled) return [];
     try {
-      const response = await fetch(
-        `${this.stats.baseUrl}/events?limit=${limit}&order=desc`,
-        { headers: { Accept: 'application/json' } },
-      );
+      const response = await fetch(`${this.stats.baseUrl}/events?limit=${limit}&order=desc`, {
+        headers: { Accept: 'application/json' },
+      });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const body: unknown = await response.json();
       if (typeof body !== 'object' || body === null) return [];
       const events = (body as { events?: unknown }).events;
       return Array.isArray(events) ? (events as TestEvent[]) : [];
     } catch (error) {
-      this.stats.lastError =
-        error instanceof Error ? error.message : 'API locale injoignable';
+      this.stats.lastError = error instanceof Error ? error.message : 'API locale injoignable';
       this.stats.health = 'offline';
       this.emit();
       return [];
@@ -359,9 +349,6 @@ class LocalBackendClient {
 export const localBackend = new LocalBackendClient();
 
 /** Fire-and-forget event capture. Never throws, never blocks the UI. */
-export function recordTestEvent(
-  type: string,
-  payload?: Record<string, unknown>,
-): void {
+export function recordTestEvent(type: string, payload?: Record<string, unknown>): void {
   localBackend.record(type, payload);
 }

@@ -3,18 +3,23 @@
 ## 🎯 Objectifs Atteints
 
 ### 1. Écrans de Signup et Login ✅
+
 - **Login** (`app/(tabs)/auth/login.tsx`) : Avec option "Continuer sans compte"
 - **Signup** (`app/(tabs)/auth/signup.tsx`) : Avec option skip, redirection vers verify
 - **Verify** (`app/(tabs)/auth/verify.tsx`) : Vérification email (code test: 123456)
 
 ### 2. Architecture Capability-Based ✅
+
 Séparation claire entre :
+
 - **Capabilities** : Capacités permanentes (Memory, Comparison, Analytics, AI Coach)
 - **Features** : Fonctionnalités composées
 - **Screens** : Écrans UI
 
 ### 3. Features de Mémorisation ✅
+
 Implémenté les capacités :
+
 - `src/capabilities/memory/` — Store + 5 stratégies
   - Progressive Masking (MVP)
   - Smart Masking (V1)
@@ -23,18 +28,19 @@ Implémenté les capacités :
   - Recall Writing (V1)
 
 ### 4. Navigation Complète ✅
+
 - Splash → Boot → Auth Gate → App
 - Skip d'authentification possible
 - Mode local persistant
 
 ## 📊 Statistiques
 
-| Élément | Count |
-|---------|-------|
-| Écrans implémentés | 35 |
-| Capabilities créées | 4 |
-| Fichiers TypeScript | 71 |
-| Node graphify | 601 |
+| Élément             | Count |
+| ------------------- | ----- |
+| Écrans implémentés  | 35    |
+| Capabilities créées | 4     |
+| Fichiers TypeScript | 71    |
+| Node graphify       | 601   |
 
 ## 🔑 Points Forts
 
@@ -60,6 +66,7 @@ Implémenté les capacités :
 ## 📁 Nouveaux Fichiers
 
 ### Écrans (app/)
+
 - `splash.tsx` — Écran splash
 - `boot.tsx` — Écran boot
 - `(tabs)/auth/login.tsx` — Login
@@ -78,6 +85,7 @@ Implémenté les capacités :
 - `ai-coach/index.tsx` — Coach IA
 
 ### Infrastructure (src/)
+
 - `store/auth-store.ts` — Store authentification
 - `capabilities/memory/` — Capacité mémorisation
 - `capabilities/comparison/` — Capacité comparaison
@@ -89,6 +97,7 @@ Implémenté les capacités :
 ## ✅ Prochaines Étapes
 
 ### Écrans prioritaires à implémenter :
+
 1. VerseSelectionScreen
 2. VerseReaderScreen
 3. SearchScreen
@@ -101,6 +110,7 @@ Implémenté les capacités :
 10. WeakAreasScreen
 
 ### Features V1 à développer :
+
 1. Audio Memorization
 2. Pronunciation Coach
 3. Voice Comparison

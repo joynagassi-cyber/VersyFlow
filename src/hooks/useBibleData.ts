@@ -107,10 +107,7 @@ export function useBibleData(explicitTranslationId?: string): UseBibleData {
     [translationId],
   );
 
-  const loadAll = useCallback(
-    () => loadTranslationBooks(translationId),
-    [translationId],
-  );
+  const loadAll = useCallback(() => loadTranslationBooks(translationId), [translationId]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
 

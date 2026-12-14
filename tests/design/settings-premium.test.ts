@@ -4,8 +4,7 @@ import { readFileSync } from 'node:fs';
 describe('Réglages premium', () => {
   const source = readFileSync('app/(tabs)/settings.tsx', 'utf8');
   it('conserve les trois sections et rend leur sélection accessible', () => {
-    for (const id of ['data', 'params', 'profile'])
-      expect(source).toContain(`id: '${id}'`);
+    for (const id of ['data', 'params', 'profile']) expect(source).toContain(`id: '${id}'`);
     expect(source).toContain('aria-pressed={tab === d.id}');
     expect(source).not.toContain('<NavigationEditor');
     expect(source).toContain("navigate('/settings/navigation')");
@@ -18,19 +17,10 @@ describe('Réglages premium', () => {
     expect(source).toContain('<ProfileContent />');
     expect(source).not.toContain("navigate('/profile')");
     expect(source).not.toContain('function ProfileTab');
-    const profile = readFileSync(
-      'src/components/profile/ProfileContent.tsx',
-      'utf8',
-    );
+    const profile = readFileSync('src/components/profile/ProfileContent.tsx', 'utf8');
     expect(profile).toContain('<ProfileCover');
-    expect(readFileSync('app/profile/index.tsx', 'utf8')).toContain(
-      '/tabs/settings?tab=profile',
-    );
-    for (const route of [
-      '/profile/select',
-      '/profile/create',
-      '/settings/backup',
-    ])
+    expect(readFileSync('app/profile/index.tsx', 'utf8')).toContain('/tabs/settings?tab=profile');
+    for (const route of ['/profile/select', '/profile/create', '/settings/backup'])
       expect(profile).toContain(route);
   });
   it('remplace le panneau flottant par un seul accès à l’éditeur', () => {

@@ -16,7 +16,13 @@ export interface GaugeChartProps {
   color?: string;
 }
 
-export function GaugeChart({ value, label, hint, size = 180, color = 'var(--acc)' }: GaugeChartProps) {
+export function GaugeChart({
+  value,
+  label,
+  hint,
+  size = 180,
+  color = 'var(--acc)',
+}: GaugeChartProps) {
   const clamped = Math.min(100, Math.max(0, value));
   const stroke = 14;
   const radius = (size - stroke) / 2;
@@ -26,7 +32,12 @@ export function GaugeChart({ value, label, hint, size = 180, color = 'var(--acc)
 
   return (
     <div className="flex flex-col items-center">
-      <svg viewBox={`0 0 ${size} ${height}`} width="100%" className="max-w-[220px]" role="presentation">
+      <svg
+        viewBox={`0 0 ${size} ${height}`}
+        width="100%"
+        className="max-w-[220px]"
+        role="presentation"
+      >
         <path
           d={`M ${stroke / 2} ${height - stroke / 2} A ${radius} ${radius} 0 0 1 ${size - stroke / 2} ${height - stroke / 2}`}
           fill="none"

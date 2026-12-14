@@ -12,11 +12,7 @@ import { FamilyAccessNotice } from '@/components/family/FamilyAccessNotice';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  RefreshIcon,
-  CloudUploadIcon,
-  RankingIcon as Ranking,
-} from '@/components/ui/solar-icons';
+import { RefreshIcon, CloudUploadIcon, RankingIcon as Ranking } from '@/components/ui/solar-icons';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
 import {
@@ -39,8 +35,7 @@ const DAY = 86_400_000;
 export default function FamilyLeaderboardScreen() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { family, familyId, members, loading, error, reload, signedOut } =
-    useFamilyRoom();
+  const { family, familyId, members, loading, error, reload, signedOut } = useFamilyRoom();
   const challenges = useFamilyRoomStore((s) => s.challenges);
   const [period, setPeriod] = useState<Period>('week');
 
@@ -48,31 +43,19 @@ export default function FamilyLeaderboardScreen() {
     if (!family || !familyId || signedOut || error) return [];
     const now = Date.now();
     const window =
-      period === 'week'
-        ? 7 * DAY
-        : period === 'month'
-          ? 30 * DAY
-          : Number.MAX_SAFE_INTEGER;
+      period === 'week' ? 7 * DAY : period === 'month' ? 30 * DAY : Number.MAX_SAFE_INTEGER;
     const scoped = challenges.filter(
-      (c) =>
-        c.familyId === familyId &&
-        c.createdAt <= now &&
-        now - c.createdAt <= window,
+      (c) => c.familyId === familyId && c.createdAt <= now && now - c.createdAt <= window,
     );
 
     return members
       .map((member) => {
-        const points = scoped.reduce(
-          (sum, c) => sum + pointsForChallenge(c, member.name),
-          0,
-        );
+        const points = scoped.reduce((sum, c) => sum + pointsForChallenge(c, member.name), 0);
         const done = scoped.filter(
           (c) => c.status === 'done' && c.participants.includes(member.name),
         ).length;
         const engaged = scoped.filter(
-          (c) =>
-            c.participants.includes(member.name) &&
-            (c.progress[member.name] ?? 0) > 0,
+          (c) => c.participants.includes(member.name) && (c.progress[member.name] ?? 0) > 0,
         ).length;
         return { ...member, points, done, engaged };
       })
@@ -90,18 +73,10 @@ export default function FamilyLeaderboardScreen() {
   const maxPoints = Math.max(1, ...rows.map((r) => r.points));
 
   if (!family || !familyId || signedOut)
-    return (
-      <FamilyAccessNotice
-        title={t('familyPlus.leaderboardTitle')}
-        signedOut={signedOut}
-      />
-    );
+    return <FamilyAccessNotice title={t('familyPlus.leaderboardTitle')} signedOut={signedOut} />;
 
   return (
-    <FamilyHubPage
-      title={t('familyPlus.leaderboardTitle', 'Classement')}
-      subtitle={family?.name}
-    >
+    <FamilyHubPage title={t('familyPlus.leaderboardTitle', 'Classement')} subtitle={family?.name}>
       <Segmented<Period>
         label={t('familyPlus.periodLabel', 'Période')}
         value={period}
@@ -152,24 +127,14 @@ export default function FamilyLeaderboardScreen() {
                   rank={index + 1}
                   avatarSize={36}
                   bar={{ value: row.points, max: maxPoints }}
-                  meta={t(
-                    'familyPlus.challengesDone',
-                    '{{count}} défi(s) terminé(s)',
-                    {
-                      count: row.done,
-                    },
-                  )}
-                  onClick={() =>
-                    navigate(
-                      `/family/member/${encodeURIComponent(row.accountId)}`,
-                    )
-                  }
+                  meta={t('familyPlus.challengesDone', '{{count}} défi(s) terminé(s)', {
+                    count: row.done,
+                  })}
+                  onClick={() => navigate(`/family/member/${encodeURIComponent(row.accountId)}`)}
                   trailing={
                     <span className="flex shrink-0 items-baseline gap-1 tabular-nums">
                       <span className="stat-value text-base">{row.points}</span>
-                      <span className="text-2xs text-text-muted">
-                        {t('familyPlus.pts', 'pts')}
-                      </span>
+                      <span className="text-2xs text-text-muted">{t('familyPlus.pts', 'pts')}</span>
                     </span>
                   }
                 />
@@ -189,13 +154,9 @@ export default function FamilyLeaderboardScreen() {
                   name: top.name,
                 },
               )
-            : t(
-                'familyPlus.leaderNote',
-                '{{name}} est en tête sur cette période.',
-                {
-                  name: top.name,
-                },
-              )}
+            : t('familyPlus.leaderNote', '{{name}} est en tête sur cette période.', {
+                name: top.name,
+              })}
         </HintNote>
       )}
 

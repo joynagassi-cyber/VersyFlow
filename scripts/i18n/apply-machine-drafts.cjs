@@ -28,16 +28,12 @@ const variables = (text) =>
     .join('|');
 const hash = (text) => createHash('sha256').update(text).digest('hex');
 const neutralPluralFamilies = {
-  'homeDesign.reviewEvents':
-    'Recorded memory practice sessions: {{count, worldInteger}}',
-  'homeDesign.memberEvents':
-    'Members with recorded activity: {{count, worldInteger}}',
-  'homeDesign.reviewedToday':
-    'Bible verses practised today: {{count, worldInteger}}',
+  'homeDesign.reviewEvents': 'Recorded memory practice sessions: {{count, worldInteger}}',
+  'homeDesign.memberEvents': 'Members with recorded activity: {{count, worldInteger}}',
+  'homeDesign.reviewedToday': 'Bible verses practised today: {{count, worldInteger}}',
   'practice.reviewInDays': 'Days until the next practice: {{days}}',
   'demo.familyReviews': 'Simulated memory practice sessions: {{count}}',
-  'demo.cleared':
-    'Demo keys removed: {{count}}. Database reset with demo data.',
+  'demo.cleared': 'Demo keys removed: {{count}}. Database reset with demo data.',
 };
 const invariantFonts = new Set([
   'EB Garamond',
@@ -54,8 +50,7 @@ const invariantFonts = new Set([
 const isInvariant = (entry) =>
   entry.review === 'technical-invariant' &&
   entry.translation === entry.source &&
-  ((entry.key.startsWith('settings.fonts.') &&
-    invariantFonts.has(entry.source)) ||
+  ((entry.key.startsWith('settings.fonts.') && invariantFonts.has(entry.source)) ||
     (entry.key === 'tree.verseRefPlaceholder' && entry.source === 'joh:3:16'));
 function patch(file, name, original, additions) {
   const ast = ts.createSourceFile(file, original, ts.ScriptTarget.Latest, true);
@@ -76,21 +71,15 @@ function patch(file, name, original, additions) {
   const edits = [];
   for (const [namespace, entries] of Object.entries(additions)) {
     const property = object.properties.find(
-      (prop) =>
-        prop.name?.getText(ast).replace(/^['"]|['"]$/g, '') === namespace,
+      (prop) => prop.name?.getText(ast).replace(/^['"]|['"]$/g, '') === namespace,
     );
     const lines = Object.entries(entries)
-      .map(
-        ([key, value]) => `${JSON.stringify(key)}: ${JSON.stringify(value)},`,
-      )
+      .map(([key, value]) => `${JSON.stringify(key)}: ${JSON.stringify(value)},`)
       .join('\n');
     const note =
       '// Machine-translated additions; native review pending. See docs/i18n/machine-drafts/integrations/.\n';
     if (property) {
-      if (
-        !ts.isPropertyAssignment(property) ||
-        !ts.isObjectLiteralExpression(property.initializer)
-      )
+      if (!ts.isPropertyAssignment(property) || !ts.isObjectLiteralExpression(property.initializer))
         throw Error('Expected namespace literal');
       edits.push({
         at: property.initializer.getStart(ast) + 1,
@@ -116,20 +105,12 @@ function patch(file, name, original, additions) {
 }
 function main() {
   const [directory, evidence, flag] = process.argv.slice(2);
-  if (
-    !directory ||
-    !evidence ||
-    (flag && flag !== '--write-unreviewed') ||
-    process.argv.length > 5
-  )
+  if (!directory || !evidence || (flag && flag !== '--write-unreviewed') || process.argv.length > 5)
     throw Error(
       'Usage: apply-machine-drafts.cjs BUNDLE_DIRECTORY NEW_PROVENANCE_FILE [--write-unreviewed]',
     );
-  if (fs.existsSync(evidence))
-    throw Error('Provenance path exists; refusing overwrite');
-  const languages = read('src/domains/i18n/config.ts').SUPPORTED_LANGUAGES.map(
-    (x) => x.code,
-  );
+  if (fs.existsSync(evidence)) throw Error('Provenance path exists; refusing overwrite');
+  const languages = read('src/domains/i18n/config.ts').SUPPORTED_LANGUAGES.map((x) => x.code);
   const namespaces = [
     ...fs
       .readFileSync('src/i18n/i18next-init.ts', 'utf8')
@@ -145,9 +126,7 @@ function main() {
       locales: [],
       total: 0,
     };
-  for (const locale of languages.filter(
-    (code) => !['en', 'fr'].includes(code),
-  )) {
+  for (const locale of languages.filter((code) => !['en', 'fr'].includes(code))) {
     const bundlePath = path.join(directory, locale + '.json');
     if (!fs.existsSync(bundlePath)) continue;
     const raw = fs.readFileSync(bundlePath, 'utf8'),
@@ -196,9 +175,7 @@ function main() {
         typeof entry.identicalSourceJustification === 'string' &&
         entry.identicalSourceJustification.trim().length > 10;
       if (
-        (!invariant &&
-          !justifiedLexeme &&
-          value.trim() === entry.source.trim()) ||
+        (!invariant && !justifiedLexeme && value.trim() === entry.source.trim()) ||
         /VFSEG|VFVAR|VFP[0-9A-F]+X|^#|^Loading\.\.\./.test(value)
       ) {
         reject('unresolved-or-source-copy');
@@ -246,9 +223,7 @@ function main() {
           : {}),
       });
     }
-    const result = accepted.length
-      ? patch(file, name, original, additions)
-      : original;
+    const result = accepted.length ? patch(file, name, original, additions) : original;
     plans.push({ file, original, result });
     report.locales.push({
       locale,

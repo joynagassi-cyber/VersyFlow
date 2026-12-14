@@ -45,10 +45,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-const globalsCss = readFileSync(
-  join(process.cwd(), 'src/styles/globals.css'),
-  'utf8',
-);
+const globalsCss = readFileSync(join(process.cwd(), 'src/styles/globals.css'), 'utf8');
 const presetsCss =
   readFileSync(join(process.cwd(), 'src/styles/vendored-themes.css'), 'utf8') +
   '\n' +
@@ -66,8 +63,7 @@ function hexLuminance(hex: string): number {
   const r = parseInt(full.slice(0, 2), 16) / 255;
   const g = parseInt(full.slice(2, 4), 16) / 255;
   const b = parseInt(full.slice(4, 6), 16) / 255;
-  const lin = (v: number) =>
-    v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  const lin = (v: number) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
 
@@ -88,9 +84,7 @@ describe('contraste universel des thèmes et compositions', () => {
       const body = match[2];
       if (!selector.includes('data-preset=')) continue;
       const primary = body.match(/--primary:\s*(#[0-9a-fA-F]{3,8})\s*;/)?.[1];
-      const primaryFg = body.match(
-        /--primary-foreground:\s*(#[0-9a-fA-F]{3,8})\s*;/,
-      )?.[1];
+      const primaryFg = body.match(/--primary-foreground:\s*(#[0-9a-fA-F]{3,8})\s*;/)?.[1];
       if (primary && primaryFg) {
         checkedPairs++;
         expect(
@@ -144,10 +138,7 @@ describe('contraste universel des thèmes et compositions', () => {
         expect(plan.attributes['data-app-bg']).toBe('gradient');
         expect(plan.vars['--glass-gradient']).toBeTruthy();
         expect(
-          contrastRatio(
-            plan.vars['--color-primary'],
-            plan.vars['--color-on-primary'],
-          ),
+          contrastRatio(plan.vars['--color-primary'], plan.vars['--color-on-primary']),
           `gradient ${grad.id} (${isDark ? 'dark' : 'light'})`,
         ).toBeGreaterThanOrEqual(4.5);
       }
@@ -174,7 +165,8 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
   });
 
   it('garantit un contraste WCAG AA (>= 4,5:1) des 34 lavis rgba transparents sur les 78 modes des 39 presets', () => {
-    const lightRoot = globalsCss.match(/:root\s*\{\s*--hl-apricot:[\s\S]*?--hl-mix:\s*\d+%;\s*\}/)?.[0] ?? '';
+    const lightRoot =
+      globalsCss.match(/:root\s*\{\s*--hl-apricot:[\s\S]*?--hl-mix:\s*\d+%;\s*\}/)?.[0] ?? '';
     const darkRoot =
       globalsCss.match(
         /\.appearance-preview:is\(\[data-theme='dark'\],\s*\[data-preset='neon-pink-black'\],\s*\[data-preset='dark-green'\]\)\s*\{\s*--hl-wash-apricot:[\s\S]*?--reader-highlight-alpha:\s*\d+%;\s*\}/,
@@ -182,7 +174,9 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
 
     const parseRgba = (block: string, id: string): [number, number, number, number] => {
       const m = block.match(
-        new RegExp(`--hl-wash-${id}:\\s*rgba\\(\\s*(\\d+),\\s*(\\d+),\\s*(\\d+),\\s*([\\d.]+)\\s*\\)`),
+        new RegExp(
+          `--hl-wash-${id}:\\s*rgba\\(\\s*(\\d+),\\s*(\\d+),\\s*(\\d+),\\s*([\\d.]+)\\s*\\)`,
+        ),
       );
       expect(m, `missing --hl-wash-${id}`).not.toBeNull();
       return [Number(m![1]), Number(m![2]), Number(m![3]), Number(m![4])];
@@ -190,7 +184,13 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
 
     const parseRgb = (hex: string): [number, number, number] => {
       const c = hex.replace('#', '').trim();
-      const f = c.length === 3 ? c.split('').map((x) => x + x).join('') : c.slice(0, 6);
+      const f =
+        c.length === 3
+          ? c
+              .split('')
+              .map((x) => x + x)
+              .join('')
+          : c.slice(0, 6);
       return [
         parseInt(f.slice(0, 2), 16),
         parseInt(f.slice(2, 4), 16),
@@ -213,10 +213,40 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
     };
 
     const ids = [
-      'apricot', 'azure', 'black', 'blue', 'blush', 'brown', 'champagne', 'cyan', 'emerald',
-      'gold', 'gray', 'green', 'honey', 'lavender', 'lime', 'magenta', 'maroon', 'mint', 'navy',
-      'olive', 'orange', 'orchid', 'peach', 'periwinkle', 'pink', 'purple', 'red', 'sage',
-      'silver', 'slate', 'teal', 'terracotta', 'white', 'yellow',
+      'apricot',
+      'azure',
+      'black',
+      'blue',
+      'blush',
+      'brown',
+      'champagne',
+      'cyan',
+      'emerald',
+      'gold',
+      'gray',
+      'green',
+      'honey',
+      'lavender',
+      'lime',
+      'magenta',
+      'maroon',
+      'mint',
+      'navy',
+      'olive',
+      'orange',
+      'orchid',
+      'peach',
+      'periwinkle',
+      'pink',
+      'purple',
+      'red',
+      'sage',
+      'silver',
+      'slate',
+      'teal',
+      'terracotta',
+      'white',
+      'yellow',
     ];
     const washes = ids.map((id) => ({
       id,
@@ -265,10 +295,9 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
           g * a + bg[1] * (1 - a),
           b * a + bg[2] * (1 - a),
         ];
-        expect(
-          rgbContrast(composited, effectiveFg),
-          `${modeKey} + ${w.id}`,
-        ).toBeGreaterThanOrEqual(4.5);
+        expect(rgbContrast(composited, effectiveFg), `${modeKey} + ${w.id}`).toBeGreaterThanOrEqual(
+          4.5,
+        );
         checked++;
       }
     }
@@ -278,28 +307,27 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
   it('déploie une capsule à bordure capillaire 0.5px, 20 pastilles rondes et isole la molette du défilement biblique parent', () => {
     const barBlock = globalsCss.match(/(?:^|\n)\.verse-bar\s*\{([^}]*)\}/)?.[1] ?? '';
     expect(barBlock).toContain('border-radius: 999px');
-    expect(barBlock).toContain('border: 0.5px solid color-mix(in srgb, var(--tx) 6.5%, transparent)');
+    expect(barBlock).toContain(
+      'border: 0.5px solid color-mix(in srgb, var(--tx) 6.5%, transparent)',
+    );
     expect(barBlock).toContain('overscroll-behavior: contain');
     expect(barBlock).toContain('backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.5)');
 
     const swBlock = globalsCss.match(/(?:^|\n)\.verse-bar-sw\s*\{([^}]*)\}/)?.[1] ?? '';
-    expect(swBlock).toContain('border: 0.5px solid color-mix(in srgb, var(--tx) 6.5%, transparent)');
+    expect(swBlock).toContain(
+      'border: 0.5px solid color-mix(in srgb, var(--tx) 6.5%, transparent)',
+    );
     expect(swBlock).toContain('overscroll-behavior: contain');
 
-    const ctaBlock =
-      globalsCss.match(
-        /\.verse-action-btn\.verse-bar-cta\s*\{([^}]*)\}/,
-      )?.[1] ?? '';
+    const ctaBlock = globalsCss.match(/\.verse-action-btn\.verse-bar-cta\s*\{([^}]*)\}/)?.[1] ?? '';
     expect(ctaBlock).toContain('border-radius: 999px');
 
     const primaryIconBlock =
-      globalsCss.match(
-        /\.verse-action-btn\.is-primary\s+\.verse-action-icon\s*\{([^}]*)\}/,
-      )?.[1] ?? '';
+      globalsCss.match(/\.verse-action-btn\.is-primary\s+\.verse-action-icon\s*\{([^}]*)\}/)?.[1] ??
+      '';
     expect(primaryIconBlock).toContain('color: currentColor');
 
-    const actionBtnBlock =
-      globalsCss.match(/\.verse-action-btn\s*\{([^}]*)\}/)?.[1] ?? '';
+    const actionBtnBlock = globalsCss.match(/\.verse-action-btn\s*\{([^}]*)\}/)?.[1] ?? '';
     expect(actionBtnBlock).toContain('width: 40px');
     expect(actionBtnBlock).toContain('height: 40px');
     expect(actionBtnBlock).toContain('border-radius: 999px');
@@ -389,9 +417,7 @@ describe('VerseActionBar — architecture éditoriale et accessibilité', () => 
 
     // La pastille de couleur active s'affiche en bas à droite de l'outil Surligner et dans l'indicateur de référence
     expect(
-      host.querySelector(
-        '.verse-action-icon[data-hl="teal"] .verse-action-swatch-dot.is-visible',
-      ),
+      host.querySelector('.verse-action-icon[data-hl="teal"] .verse-action-swatch-dot.is-visible'),
     ).not.toBeNull();
     expect(host.querySelector('.verse-bar-indicator[data-hl="teal"]')).not.toBeNull();
 

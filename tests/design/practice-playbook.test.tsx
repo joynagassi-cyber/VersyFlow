@@ -2,29 +2,76 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 
-const mocks = vi.hoisted(() => ({
-  navigate: vi.fn(), getChapter: vi.fn(), reload: vi.fn(),
-  queue: vi.fn(), review: vi.fn(), update: vi.fn(),
+const mocks = vi.hoisted<{
+  navigate: ReturnType<typeof vi.fn>;
+  getChapter: ReturnType<typeof vi.fn>;
+  reload: ReturnType<typeof vi.fn>;
+  queue: ReturnType<typeof vi.fn>;
+  review: ReturnType<typeof vi.fn>;
+  update: ReturnType<typeof vi.fn>;
+  incrementStreak: ReturnType<typeof vi.fn>;
+  notifyCompleted: ReturnType<typeof vi.fn>;
+  params: URLSearchParams;
+  state: unknown;
+}>(() => ({
+  navigate: vi.fn(),
+  getChapter: vi.fn(),
+  reload: vi.fn(),
+  queue: vi.fn(),
+  review: vi.fn(),
+  update: vi.fn(),
   incrementStreak: vi.fn().mockResolvedValue(undefined),
   notifyCompleted: vi.fn(),
-  params: new URLSearchParams(), state: null as unknown,
+  params: new URLSearchParams(),
+  state: null,
 }));
 vi.mock('react-router-dom', () => ({
-  useNavigate: () => mocks.navigate, useSearchParams: () => [mocks.params],
+  useNavigate: () => mocks.navigate,
+  useSearchParams: () => [mocks.params],
   useLocation: () => ({ state: mocks.state }),
 }));
-vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'fr' } }) }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'fr' } }),
+}));
 vi.mock('@/components/layout/FullScreenPage', () => {
-  const Page = ({ title, children, right }: { title: string; children: ReactNode; right?: ReactNode }) => <main><h1>{title}</h1>{right}{children}</main>;
+  const Page = ({
+    title,
+    children,
+    right,
+  }: {
+    title: string;
+    children: ReactNode;
+    right?: ReactNode;
+  }) => (
+    <main>
+      <h1>{title}</h1>
+      {right}
+      {children}
+    </main>
+  );
   return { default: Page, FullScreenPage: Page };
 });
-vi.mock('@/hooks/useBibleData', () => ({ useBibleData: () => ({ getChapter: mocks.getChapter, status: 'ready', reload: mocks.reload }) }));
-vi.mock('@/hooks/useActiveProfile', () => ({ useActiveProfile: () => ({ activeProfile: { id: 'test' } }) }));
+vi.mock('@/hooks/useBibleData', () => ({
+  useBibleData: () => ({ getChapter: mocks.getChapter, status: 'ready', reload: mocks.reload }),
+}));
+vi.mock('@/hooks/useActiveProfile', () => ({
+  useActiveProfile: () => ({ activeProfile: { id: 'test' } }),
+}));
 vi.mock('@/services/fsrs-factory', () => ({ getFsrsEngine: () => ({ review: mocks.review }) }));
-vi.mock('@/services/review-queue-service', () => ({ ReviewQueueService: class { getPrioritizedQueue = mocks.queue; } }));
-vi.mock('@/services/memorization-service-factory', () => ({ getMemorizationService: () => ({ updateRecordAfterReview: mocks.update }) }));
-vi.mock('@/services/streak-service', () => ({ streakService: { incrementStreak: mocks.incrementStreak } }));
-vi.mock('@/services/notification-service', () => ({ notifyPracticeCompleted: mocks.notifyCompleted }));
+vi.mock('@/services/review-queue-service', () => ({
+  ReviewQueueService: class {
+    getPrioritizedQueue = mocks.queue;
+  },
+}));
+vi.mock('@/services/memorization-service-factory', () => ({
+  getMemorizationService: () => ({ updateRecordAfterReview: mocks.update }),
+}));
+vi.mock('@/services/streak-service', () => ({
+  streakService: { incrementStreak: mocks.incrementStreak },
+}));
+vi.mock('@/services/notification-service', () => ({
+  notifyPracticeCompleted: mocks.notifyCompleted,
+}));
 vi.mock('@/services/events-service', () => ({ eventBus: { emit: vi.fn() }, DomainEventTypes: {} }));
 import Start from '../../app/memorization/start';
 import Confirm from '../../app/memorization/confirm';
@@ -44,7 +91,9 @@ describe('choix de méthode — passage complet et choix clavier', () => {
     mocks.getChapter.mockResolvedValue({ verses: [{ number: 16, text: 'Texte' }] });
     render(<Start />);
     await screen.findByText('practice.passageUnavailable');
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'memory.start' }).disabled).toBe(true);
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'memory.start' }).disabled).toBe(
+      true,
+    );
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
   it('transmet le passage et la méthode sélectionnée', async () => {
@@ -57,7 +106,11 @@ describe('choix de méthode — passage complet et choix clavier', () => {
     fireEvent.click(radios[1]);
     expect(radios[1].checked).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'memory.start' }));
-    expect(mocks.navigate).toHaveBeenCalledWith(expect.stringContaining('strategy=incremental-reveal&bookId=JHN&chapter=3&verseStart=16&verseEnd=16'));
+    expect(mocks.navigate).toHaveBeenCalledWith(
+      expect.stringContaining(
+        'strategy=incremental-reveal&bookId=JHN&chapter=3&verseStart=16&verseEnd=16',
+      ),
+    );
   });
 });
 
@@ -86,7 +139,15 @@ describe('séance de révision — erreurs récupérables', () => {
     await screen.findByText('home.noReviews');
   });
   it('ne confirme pas une sauvegarde échouée et permet de réessayer', async () => {
-    mocks.queue.mockResolvedValue([{ id: 'v1', bibleVerseReference: 'Jean 3:16', bibleVerseText: 'Texte', fsrsState: {}, nextReviewAt: null }]);
+    mocks.queue.mockResolvedValue([
+      {
+        id: 'v1',
+        bibleVerseReference: 'Jean 3:16',
+        bibleVerseText: 'Texte',
+        fsrsState: {},
+        nextReviewAt: null,
+      },
+    ]);
     mocks.review.mockResolvedValue({ state: {}, due: new Date(), scheduledDays: 4 });
     mocks.update.mockRejectedValueOnce(new Error('écriture')).mockResolvedValueOnce(undefined);
     render(<Review />);
@@ -105,8 +166,24 @@ describe('séance de révision — erreurs récupérables', () => {
   });
   it('traite updateRecordAfterReview retournant false (fiche introuvable) comme un échec sans streak ni notification et permet de recharger la file', async () => {
     mocks.queue
-      .mockResolvedValueOnce([{ id: 'v_stale', bibleVerseReference: 'Jean 3:16', bibleVerseText: 'Texte obsolète', fsrsState: {}, nextReviewAt: null }])
-      .mockResolvedValueOnce([{ id: 'v_fresh', bibleVerseReference: 'Psaume 23:1', bibleVerseText: 'L’Éternel est mon berger', fsrsState: {}, nextReviewAt: null }]);
+      .mockResolvedValueOnce([
+        {
+          id: 'v_stale',
+          bibleVerseReference: 'Jean 3:16',
+          bibleVerseText: 'Texte obsolète',
+          fsrsState: {},
+          nextReviewAt: null,
+        },
+      ])
+      .mockResolvedValueOnce([
+        {
+          id: 'v_fresh',
+          bibleVerseReference: 'Psaume 23:1',
+          bibleVerseText: 'L’Éternel est mon berger',
+          fsrsState: {},
+          nextReviewAt: null,
+        },
+      ]);
     mocks.review.mockResolvedValue({ state: {}, due: new Date(), scheduledDays: 5 });
     mocks.update.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 

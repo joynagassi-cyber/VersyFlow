@@ -74,7 +74,7 @@ describe('VersyFlow E2E - Review Flow', () => {
         rating: 1,
         createdAt: Date.now(),
         reviewedAt: new Date().toISOString(),
-        nextReviewAt: Date.now() + 86400000
+        nextReviewAt: Date.now() + 86400000,
       };
 
       expect(logEntry.id).toBe('test-id');
@@ -93,7 +93,7 @@ describe('VersyFlow E2E - Review Flow', () => {
         nextInterval: 3,
         elapsedDays: 1,
         repetitions: 2,
-        requestedRetention: 0.9
+        requestedRetention: 0.9,
       };
 
       expect(state.stability).toBe(5.0);

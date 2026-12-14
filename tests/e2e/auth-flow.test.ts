@@ -39,7 +39,7 @@ describe('VersyFlow E2E - Authentication Flow', () => {
       const profile = {
         userId: 'test-user',
         display_name: 'Test User',
-        default_translation: 'lsg'
+        default_translation: 'lsg',
       };
       expect(profile.userId).toBeDefined();
       expect(profile.default_translation).toBe('lsg');

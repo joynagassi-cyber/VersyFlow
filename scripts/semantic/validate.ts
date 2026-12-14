@@ -92,7 +92,7 @@ export function runHChecks(
     acceptedCommunitySource?: string;
     maxRowsPerCheck?: number;
     orphanThreshold?: number;
-  } = {}
+  } = {},
 ): HResult {
   const acceptedCommunitySource = opts.acceptedCommunitySource ?? 'louvain-v1';
   const maxRows = opts.maxRowsPerCheck ?? 25;
@@ -109,7 +109,7 @@ export function runHChecks(
       .map(
         (r) =>
           scalarText(r.id) ||
-          `${scalarText(r.concept_id)}:${scalarText(r.from_concept_id)}:${scalarText(r.to_concept_id)}`
+          `${scalarText(r.concept_id)}:${scalarText(r.from_concept_id)}:${scalarText(r.to_concept_id)}`,
       );
     violations.push({ check, detail: `${rows.length} row(s)`, rows: ids });
   };
@@ -130,20 +130,20 @@ export function runHChecks(
   //    (belt-and-suspenders next to the DB-level UNIQUE indexes).
   const dupVc = driver.all(
     `select verse_id, concept_id, role, count(*) as n from verse_concepts
-     group by verse_id, concept_id, role having n > 1`
+     group by verse_id, concept_id, role having n > 1`,
   );
   add('unique_verse_concept_role', dupVc);
 
   const dupCr = driver.all(
     `select from_concept_id, to_concept_id, relation_type, count(*) as n
-     from concept_relations group by from_concept_id, to_concept_id, relation_type having n > 1`
+     from concept_relations group by from_concept_id, to_concept_id, relation_type having n > 1`,
   );
   add('unique_concept_relation_pair', dupCr);
 
   const dupVr = driver.all(
     `select from_verse_id, to_verse_id, relation_type, concept_id, community_id, count(*) as n
      from verse_relations
-     group by from_verse_id, to_verse_id, relation_type, concept_id, community_id having n > 1`
+     group by from_verse_id, to_verse_id, relation_type, concept_id, community_id having n > 1`,
   );
   add('unique_verse_relation', dupVr);
 
@@ -152,7 +152,7 @@ export function runHChecks(
   const unprovenanced = driver.all(
     `select id, name from communities
      where coalesce(source, '') = ?`,
-    ''
+    '',
   );
   add('community_provenance', unprovenanced);
 
@@ -164,8 +164,8 @@ export function runHChecks(
        where c.id in (select concept_id from verse_concepts)
           or c.id in (select from_concept_id from concept_relations)
           or c.id in (select to_concept_id from concept_relations)
-          or c.id in (select source_concept_id from communities where source_concept_id is not null)`
-    )?.n ?? 0
+          or c.id in (select source_concept_id from communities where source_concept_id is not null)`,
+    )?.n ?? 0,
   );
   const orphanRatio = totalConcepts === 0 ? 0 : (totalConcepts - linked) / totalConcepts;
   const orphanOk = orphanRatio <= orphanThreshold;
@@ -251,16 +251,26 @@ export function runExtendedChecks(opts: {
   }
   for (const r of rows.verse_relations) {
     if (!universe.has(String(r.fromVerseId)))
-      badVerses.push({ id: String(r.id), verseId: r.fromVerseId, why: 'verse_relations.from_verse_id' });
+      badVerses.push({
+        id: String(r.id),
+        verseId: r.fromVerseId,
+        why: 'verse_relations.from_verse_id',
+      });
     if (!universe.has(String(r.toVerseId)))
-      badVerses.push({ id: String(r.id), verseId: r.toVerseId, why: 'verse_relations.to_verse_id' });
+      badVerses.push({
+        id: String(r.id),
+        verseId: r.toVerseId,
+        why: 'verse_relations.to_verse_id',
+      });
   }
   add('verse_ids_resolve', badVerses, 'a verse key is absent from the verse universe');
 
   // concept_ids_resolve — the valid set is the seed ids (the schema rows);
   // `concepts` (post-normalize) carries no ids, so prefer `conceptIds`
   // when provided.
-  const validConceptIds = new Set(conceptIds ? conceptIds.map(String) : concepts.map((r) => String(r.id)));
+  const validConceptIds = new Set(
+    conceptIds ? conceptIds.map(String) : concepts.map((r) => String(r.id)),
+  );
   const badConcepts: Array<Record<string, unknown>> = [];
   for (const r of rows.verse_concepts) {
     if (!validConceptIds.has(String(r.conceptId)))
@@ -286,7 +296,7 @@ export function runExtendedChecks(opts: {
   add(
     'no_orphan_verse_concepts',
     vc.filter((r) => !validConceptIds.has(String(r.conceptId ?? r.concept_id))),
-    'a verse_concept row points at a missing concept'
+    'a verse_concept row points at a missing concept',
   );
 
   // no_self_relations (redundant with no_self_loops; kept explicit).
@@ -296,12 +306,12 @@ export function runExtendedChecks(opts: {
       ...rows.concept_relations.filter((r) => String(r.fromConceptId) === String(r.toConceptId)),
       ...rows.verse_relations.filter((r) => String(r.fromVerseId) === String(r.toVerseId)),
     ],
-    'a relation points at itself'
+    'a relation points at itself',
   );
 
   // no_child_of_cycles (deterministic Kahn + remaining-edge scan).
   const childOf = conceptEdges.filter(
-    (e) => String(e.relationType ?? e.relation_type) === 'CHILD_OF'
+    (e) => String(e.relationType ?? e.relation_type) === 'CHILD_OF',
   );
   const inDeg = new Map<string, number>();
   const out = new Map<string, string[]>();
@@ -349,7 +359,7 @@ export function runExtendedChecks(opts: {
   add(
     'no_empty_communities',
     rows.communities.filter((r) => Number(r.size ?? 0) < 1 || !String(r.name ?? '').trim()),
-    'a community row has size < 1 or no name'
+    'a community row has size < 1 or no name',
   );
 
   // confidence_valid — reassert on the extended row set. The normalized
@@ -367,7 +377,7 @@ export function runExtendedChecks(opts: {
       ...rows.communities.filter((r) => !inRange(r.coherence)),
       ...vc.filter((r) => r.confidence !== undefined && !inRange(r.confidence)),
     ],
-    'a confidence/coherence value is outside [0,1]'
+    'a confidence/coherence value is outside [0,1]',
   );
 
   // unique_canonical_concepts — no two post-normalize concepts share the
@@ -431,7 +441,10 @@ export interface InMemoryRows {
  * same `HResult` shape as `runHChecks` so callers can treat both the
  * same.
  */
-export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?: number } = {}): HResult {
+export function runHChecksInMemory(
+  rows: InMemoryRows,
+  opts: { orphanThreshold?: number } = {},
+): HResult {
   const orphanThreshold = opts.orphanThreshold ?? 0.2;
   const violations: HViolation[] = [];
   const add = (check: string, bad: Array<Record<string, unknown>>, detail: string) => {
@@ -449,19 +462,21 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
   add(
     'orphan_fk_verse_concepts',
     rows.verse_concepts.filter((r) => !conceptIds.has(String(r.conceptId))),
-    'verse_concept.concept_id has no concept row'
+    'verse_concept.concept_id has no concept row',
   );
   add(
     'orphan_fk_concept_relations',
     rows.concept_relations.filter(
-      (r) => !conceptIds.has(String(r.fromConceptId)) || !conceptIds.has(String(r.toConceptId))
+      (r) => !conceptIds.has(String(r.fromConceptId)) || !conceptIds.has(String(r.toConceptId)),
     ),
-    'concept_relation endpoint has no concept row'
+    'concept_relation endpoint has no concept row',
   );
   add(
     'orphan_fk_communities',
-    rows.communities.filter((r) => r.sourceConceptId != null && !conceptIds.has(String(r.sourceConceptId))),
-    'community anchor has no concept row'
+    rows.communities.filter(
+      (r) => r.sourceConceptId != null && !conceptIds.has(String(r.sourceConceptId)),
+    ),
+    'community anchor has no concept row',
   );
 
   // 2. Confidence / coherence in [0,1].
@@ -475,7 +490,7 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
       ...rows.verse_relations.filter((r) => !inRange(r.confidence)),
       ...rows.communities.filter((r) => !inRange(r.coherence)),
     ],
-    'a confidence/coherence value is outside [0,1]'
+    'a confidence/coherence value is outside [0,1]',
   );
 
   // 3. Self-loops.
@@ -485,7 +500,7 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
       ...rows.concept_relations.filter((r) => r.fromConceptId === r.toConceptId),
       ...rows.verse_relations.filter((r) => r.fromVerseId === r.toVerseId),
     ],
-    'a relation is a self-loop'
+    'a relation is a self-loop',
   );
 
   // 4. Unique-constraint scans.
@@ -502,28 +517,28 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
   add(
     'unique_verse_concept_role',
     uniq(rows.verse_concepts, (r) => `${r.verseId}|${r.conceptId}|${r.role}`),
-    'duplicate (verse, concept, role) triple'
+    'duplicate (verse, concept, role) triple',
   );
   add(
     'unique_concept_relation_pair',
     uniq(rows.concept_relations, (r) => `${r.fromConceptId}|${r.toConceptId}|${r.relationType}`),
-    'duplicate (from, to, type) triple'
+    'duplicate (from, to, type) triple',
   );
   add(
     'unique_verse_relation',
     uniq(
       rows.verse_relations,
       (r) =>
-        `${String(r.fromVerseId)}|${String(r.toVerseId)}|${String(r.relationType)}|${typeof r.conceptId === 'string' ? r.conceptId : ''}|${typeof r.communityId === 'string' ? r.communityId : ''}`
+        `${String(r.fromVerseId)}|${String(r.toVerseId)}|${String(r.relationType)}|${typeof r.conceptId === 'string' ? r.conceptId : ''}|${typeof r.communityId === 'string' ? r.communityId : ''}`,
     ),
-    'duplicate (from, to, type, concept, community) quintuple'
+    'duplicate (from, to, type, concept, community) quintuple',
   );
 
   // 5. Community provenance.
   add(
     'community_provenance',
     rows.communities.filter((r) => !r.source || String(r.source).length === 0),
-    'a community row has no structural-partition provenance'
+    'a community row has no structural-partition provenance',
   );
 
   // 6. Orphan-concept ratio.
@@ -534,7 +549,8 @@ export function runHChecksInMemory(rows: InMemoryRows, opts: { orphanThreshold?:
     linkedSet.add(String(r.fromConceptId));
     linkedSet.add(String(r.toConceptId));
   }
-  for (const r of rows.communities) if (r.sourceConceptId != null) linkedSet.add(String(r.sourceConceptId));
+  for (const r of rows.communities)
+    if (r.sourceConceptId != null) linkedSet.add(String(r.sourceConceptId));
   const linked = Array.from(linkedSet).filter((id) => conceptIds.has(id)).length;
   const orphanRatio = total === 0 ? 0 : (total - linked) / total;
   const orphanOk = orphanRatio <= orphanThreshold;

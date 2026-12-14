@@ -32,9 +32,7 @@ export function NavigationEditor() {
       pick(null);
     }
   };
-  const enabled = paths.map((path) =>
-    NAVIGATION_PAGES.find((p) => p.path === path)!,
-  );
+  const enabled = paths.map((path) => NAVIGATION_PAGES.find((p) => p.path === path)!);
   return (
     <div className="navigation-editor">
       <p className="text-sm text-text-secondary">
@@ -48,10 +46,7 @@ export function NavigationEditor() {
       </p>
       {picked && (
         <div className="nav-move-notice" role="status">
-          {t(
-            'settingsPolish.moveBefore',
-            'Choisissez la ligne devant laquelle placer cette page.',
-          )}{' '}
+          {t('settingsPolish.moveBefore', 'Choisissez la ligne devant laquelle placer cette page.')}{' '}
           <button type="button" onClick={() => pick(null)}>
             {t('common.cancel', 'Annuler')}
           </button>
@@ -110,9 +105,7 @@ export function NavigationEditor() {
                       e.dataTransfer.setData('text/plain', page.path);
                     }}
                     onDragEnd={() => pick(null)}
-                    onClick={() =>
-                      pick(picked === page.path ? null : page.path)
-                    }
+                    onClick={() => pick(picked === page.path ? null : page.path)}
                     onKeyDown={(e) => {
                       const target =
                         e.key === 'ArrowUp'
@@ -177,9 +170,7 @@ export function NavigationEditor() {
         {NAVIGATION_PAGES.filter(
           (p) =>
             !paths.includes(p.path) &&
-            label(p.path)
-              .toLocaleLowerCase()
-              .includes(query.toLocaleLowerCase()),
+            label(p.path).toLocaleLowerCase().includes(query.toLocaleLowerCase()),
         ).map((page) => (
           <li key={page.path}>
             <PageIcon group={page.group} path={page.path} />
@@ -200,10 +191,7 @@ export function NavigationEditor() {
       </ul>
       <details className="nav-contextual">
         <summary>
-          {t(
-            'settingsPolish.contextPages',
-            'Écrans liés à un verset, une famille ou une session',
-          )}
+          {t('settingsPolish.contextPages', 'Écrans liés à un verset, une famille ou une session')}
         </summary>
         <p>
           {t(

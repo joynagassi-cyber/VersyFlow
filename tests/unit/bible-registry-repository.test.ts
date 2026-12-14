@@ -47,9 +47,7 @@ function makeDataset(overrides: Record<string, unknown> = {}) {
         chapters: [
           {
             number: 3,
-            verses: [
-              { number: 16, text: 'Ceci est le verset témoin 3:16' },
-            ],
+            verses: [{ number: 16, text: 'Ceci est le verset témoin 3:16' }],
           },
         ],
       },
@@ -88,7 +86,10 @@ describe('BibleTranslationRegistry', () => {
 
   it('n’a qu’une traduction disponible, et c’est celle du défaut', () => {
     const registry = new BibleTranslationRegistry(DEFAULT_BIBLE_TRANSLATIONS);
-    const available = registry.listTranslations().filter((t) => t.available).map((t) => t.id);
+    const available = registry
+      .listTranslations()
+      .filter((t) => t.available)
+      .map((t) => t.id);
     expect(available).toEqual([registry.defaultTranslation()]);
   });
 
@@ -98,9 +99,9 @@ describe('BibleTranslationRegistry', () => {
   });
 
   it('throws when the default is not in the catalogue', () => {
-    expect(() =>
-      new BibleTranslationRegistry(DEFAULT_BIBLE_TRANSLATIONS, 'missing-id'),
-    ).toThrow(/missing-id/);
+    expect(() => new BibleTranslationRegistry(DEFAULT_BIBLE_TRANSLATIONS, 'missing-id')).toThrow(
+      /missing-id/,
+    );
   });
 
   it('supports custom catalogues (extensibility: add a translation = add an entry)', () => {
@@ -223,7 +224,7 @@ describe('LocalBibleRepository', () => {
           },
         ],
       }),
-      'kujv': makeDataset({
+      kujv: makeDataset({
         id: 'kujv',
         language: 'en',
         name: 'K',
@@ -251,9 +252,7 @@ describe('LocalBibleRepository', () => {
 
   it('throws when the translation dataset is not available', async () => {
     const repo = makeRepo();
-    await expect(repo.getBook('missing', 'gen')).rejects.toThrow(
-      /No local Bible dataset/,
-    );
+    await expect(repo.getBook('missing', 'gen')).rejects.toThrow(/No local Bible dataset/);
   });
 
   it('caches datasets after first load', async () => {

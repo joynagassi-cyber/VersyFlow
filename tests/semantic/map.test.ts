@@ -13,9 +13,7 @@ describe('stage E — map', () => {
   it('always accepts head verses as PRIMARY, deterministically', async () => {
     const out = await mapVerseRoles(
       {
-        refs: [
-          { conceptKey: 'k1', verseId: 'mat:5:1', refKind: 'head', confidence: 0.4 },
-        ],
+        refs: [{ conceptKey: 'k1', verseId: 'mat:5:1', refKind: 'head', confidence: 0.4 }],
       },
       new NoopLlmPort(),
       NOW,
@@ -30,9 +28,7 @@ describe('stage E — map', () => {
   it('accepts non-head refs at high confidence (≥ 0.8) without an LLM call', async () => {
     const out = await mapVerseRoles(
       {
-        refs: [
-          { conceptKey: 'k1', verseId: 'mat:5:2', refKind: 'support', confidence: 0.9 },
-        ],
+        refs: [{ conceptKey: 'k1', verseId: 'mat:5:2', refKind: 'support', confidence: 0.9 }],
       },
       new NoopLlmPort(),
       NOW,
@@ -45,9 +41,7 @@ describe('stage E — map', () => {
   it('marks low-confidence non-active verses unresolved without asking the LLM', async () => {
     const out = await mapVerseRoles(
       {
-        refs: [
-          { conceptKey: 'k1', verseId: 'mat:5:3', refKind: 'support', confidence: 0.5 },
-        ],
+        refs: [{ conceptKey: 'k1', verseId: 'mat:5:3', refKind: 'support', confidence: 0.5 }],
       },
       new NoopLlmPort(),
       NOW,
@@ -59,9 +53,7 @@ describe('stage E — map', () => {
   it('asks the LLM only for an active verse with a single in-band candidate; NoopLlmPort keeps it unresolved', async () => {
     const out = await mapVerseRoles(
       {
-        refs: [
-          { conceptKey: 'k1', verseId: 'mat:5:4', refKind: 'support', confidence: 0.7 },
-        ],
+        refs: [{ conceptKey: 'k1', verseId: 'mat:5:4', refKind: 'support', confidence: 0.7 }],
         activeVerses: ['mat:5:4'],
         candidates: { 'mat:5:4': { conceptKey: 'k1', score: 0.7 } },
       },
@@ -80,9 +72,7 @@ describe('stage E — map', () => {
     };
     const out = await mapVerseRoles(
       {
-        refs: [
-          { conceptKey: 'k1', verseId: 'mat:5:5', refKind: 'support', confidence: 0.7 },
-        ],
+        refs: [{ conceptKey: 'k1', verseId: 'mat:5:5', refKind: 'support', confidence: 0.7 }],
         activeVerses: ['mat:5:5'],
         candidates: { 'mat:5:5': { conceptKey: 'k1', score: 0.75 } },
       },
@@ -101,9 +91,7 @@ describe('stage E — map', () => {
     };
     const out = await mapVerseRoles(
       {
-        refs: [
-          { conceptKey: 'k1', verseId: 'mat:5:6', refKind: 'xref', confidence: 0.7 },
-        ],
+        refs: [{ conceptKey: 'k1', verseId: 'mat:5:6', refKind: 'xref', confidence: 0.7 }],
         activeVerses: ['mat:5:6'],
         candidates: { 'mat:5:6': { conceptKey: 'k1', score: 0.7 } },
       },
@@ -134,9 +122,7 @@ describe('stage E — map', () => {
 
   it('row ids are deterministic across runs', async () => {
     const input = {
-      refs: [
-        { conceptKey: 'k1', verseId: 'mat:5:1', refKind: 'head' as const, confidence: 0.9 },
-      ],
+      refs: [{ conceptKey: 'k1', verseId: 'mat:5:1', refKind: 'head' as const, confidence: 0.9 }],
     };
     const a = await mapVerseRoles(input, new NoopLlmPort(), NOW);
     const b = await mapVerseRoles(input, new NoopLlmPort(), NOW);

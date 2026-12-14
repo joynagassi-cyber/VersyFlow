@@ -94,7 +94,15 @@ export function fitScale(
 const SHELL_BG = 'linear-gradient(160deg, #23232a 0%, #141417 42%, #050506 100%)';
 
 /** Coque de téléphone : bordure, boutons latéraux, encoche, indicateur. */
-function PhoneChrome({ width, height, children }: { width: number; height: number; children: React.ReactNode }) {
+function PhoneChrome({
+  width,
+  height,
+  children,
+}: {
+  width: number;
+  height: number;
+  children: React.ReactNode;
+}) {
   const sideButton = (top: number, h: number, side: 'left' | 'right') => (
     <span
       aria-hidden="true"
@@ -176,7 +184,15 @@ function PhoneChrome({ width, height, children }: { width: number; height: numbe
 }
 
 /** Écran de bureau : moniteur + pied, sans marque de constructeur. */
-function DesktopChrome({ width, height, children }: { width: number; height: number; children: React.ReactNode }) {
+function DesktopChrome({
+  width,
+  height,
+  children,
+}: {
+  width: number;
+  height: number;
+  children: React.ReactNode;
+}) {
   return (
     <div data-device="monitor" style={{ position: 'relative' }}>
       <div

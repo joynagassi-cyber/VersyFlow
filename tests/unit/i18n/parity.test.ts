@@ -36,16 +36,37 @@ const GOLD_LOCALES: readonly string[] = ['fr', 'en'];
 
 // Primary namespaces: fully translated in all 45 locales.
 const PRIMARY_NAMESPACES = [
-  'common', 'onboarding', 'home', 'bible', 'session', 'family',
-  'comparison', 'review', 'progress', 'settings', 'errors',
-  'semantic', 'recallWriting',
+  'common',
+  'onboarding',
+  'home',
+  'bible',
+  'session',
+  'family',
+  'comparison',
+  'review',
+  'progress',
+  'settings',
+  'errors',
+  'semantic',
+  'recallWriting',
 ] as const;
 
 // Secondary namespaces: fr/en only today. This test reports the gap
 // instead of failing, so we can track completion over time.
 const SECONDARY_NAMESPACES = [
-  'nav', 'notifications', 'profile', 'notFound', 'auth', 'mastery', 'collections', 'achievements', 'analytics', 'memory',
-  'history', 'dock', 'settingsTab',
+  'nav',
+  'notifications',
+  'profile',
+  'notFound',
+  'auth',
+  'mastery',
+  'collections',
+  'achievements',
+  'analytics',
+  'memory',
+  'history',
+  'dock',
+  'settingsTab',
 ] as const;
 
 // ---------------------------------------------------------------------------
@@ -109,9 +130,7 @@ function readLocaleKeys(lng: string): Set<string> {
   // `ns: {`, keys are 4-space `key: ...`).
   const keys = new Set<string>();
 
-  const declRe = new RegExp(
-    `export\\s+const\\s+${exportName}\\s*=\\s*\\{`,
-  );
+  const declRe = new RegExp(`export\\s+const\\s+${exportName}\\s*=\\s*\\{`);
   const m = raw.match(declRe);
   if (m) {
     const start = m.index! + m[0].length - 1; // position of the opening `{`
@@ -129,23 +148,40 @@ function readLocaleKeys(lng: string): Set<string> {
         continue;
       }
       if (inString) {
-        if (c === '\\') { i += 2; continue; }
+        if (c === '\\') {
+          i += 2;
+          continue;
+        }
         if (c === inString) inString = null;
         i++;
         continue;
       }
-      if (c === '\'' || c === '"' || c === '`') { inString = c; i++; continue; }
-      if (c === '/' && raw[i + 1] === '/') { inComment = true; i += 2; continue; }
+      if (c === "'" || c === '"' || c === '`') {
+        inString = c;
+        i++;
+        continue;
+      }
+      if (c === '/' && raw[i + 1] === '/') {
+        inComment = true;
+        i += 2;
+        continue;
+      }
       if (c === '{') depth++;
       else if (c === '}') {
         depth--;
-        if (depth === 0) { i++; break; }
+        if (depth === 0) {
+          i++;
+          break;
+        }
       }
       i++;
     }
     const literal = raw.slice(start, i);
     try {
-      const obj = vm.runInNewContext(`(${literal})`, Object.create(null)) as Record<string, Record<string, unknown>>;
+      const obj = vm.runInNewContext(`(${literal})`, Object.create(null)) as Record<
+        string,
+        Record<string, unknown>
+      >;
       const flat = flattenNamespaces(obj, Object.keys(obj));
       for (const k of Object.keys(flat)) keys.add(k);
       for (const ns of Object.keys(obj)) {
@@ -164,8 +200,14 @@ function readLocaleKeys(lng: string): Set<string> {
   let currentNs: string | null = null;
   for (const line of raw.split('\n')) {
     const nsMatch = line.match(/^ {2}([a-z][a-zA-Z]*)\s*:\s*\{/);
-    if (nsMatch) { currentNs = nsMatch[1]; continue; }
-    if (/^ {1,2}\}/.test(line)) { currentNs = null; continue; }
+    if (nsMatch) {
+      currentNs = nsMatch[1];
+      continue;
+    }
+    if (/^ {1,2}\}/.test(line)) {
+      currentNs = null;
+      continue;
+    }
     if (currentNs) {
       const keyMatch = line.match(/^ {4}([a-zA-Z][a-zA-Z0-9_]*)\s*:/);
       if (keyMatch) keys.add(`${currentNs}.${keyMatch[1]}`);
@@ -202,9 +244,7 @@ describe('i18n key parity across 45 locales', () => {
   });
 
   it('every used key exists in fr AND en (the two gold locales)', () => {
-    const missing = [...usedKeys.keys()]
-      .filter((k) => !frKeys.has(k) || !enKeys.has(k))
-      .sort();
+    const missing = [...usedKeys.keys()].filter((k) => !frKeys.has(k) || !enKeys.has(k)).sort();
     if (missing.length > 0) {
       const msg = `Keys used in app/ or src/ but missing from fr and/or en:\n  ${missing
         .slice(0, 40)

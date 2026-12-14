@@ -44,8 +44,7 @@ export default function CommunityView() {
   const communityId = params.get('communityId') ?? undefined;
   const lang = i18n.language ?? 'fr';
 
-  const { data, loading, notFound, error, retry } =
-    useCommunityView(communityId);
+  const { data, loading, notFound, error, retry } = useCommunityView(communityId);
 
   if (error)
     return (
@@ -58,9 +57,7 @@ export default function CommunityView() {
     return (
       <FullScreenPage title={t('semantic.community', 'Communauté')}>
         <div className="p-4">
-          <SemanticCommunitySkeleton
-            label={t('common.loading', 'Chargement…')}
-          />
+          <SemanticCommunitySkeleton label={t('common.loading', 'Chargement…')} />
         </div>
       </FullScreenPage>
     );
@@ -114,18 +111,14 @@ export default function CommunityView() {
             {t('journey.concepts')} — {concepts.length}
           </h2>
           {concepts.length === 0 ? (
-            <p className="empty-line">
-              {t('semantic.noConcepts', 'Aucun concept rattaché')}
-            </p>
+            <p className="empty-line">{t('semantic.noConcepts', 'Aucun concept rattaché')}</p>
           ) : (
             <div className="flex flex-col gap-2">
               {concepts.map(({ concept }) => (
                 <button
                   key={concept.id}
                   onClick={() =>
-                    navigate(
-                      `/semantic/concept?conceptId=${encodeURIComponent(concept.id)}`,
-                    )
+                    navigate(`/semantic/concept?conceptId=${encodeURIComponent(concept.id)}`)
                   }
                   className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
@@ -133,15 +126,9 @@ export default function CommunityView() {
                     <p className="text-sm font-semibold text-text-primary">
                       {displayLabel(concept, lang)}
                     </p>
-                    <p className="text-xs text-text-muted">
-                      {concept.canonical_name}
-                    </p>
+                    <p className="text-xs text-text-muted">{concept.canonical_name}</p>
                   </div>
-                  <DuoIcon
-                    icon={ChevronRight}
-                    size={16}
-                    className="directional text-primary"
-                  />
+                  <DuoIcon icon={ChevronRight} size={16} className="directional text-primary" />
                 </button>
               ))}
             </div>
@@ -155,29 +142,17 @@ export default function CommunityView() {
             {t('tree.versesCount', { count: sampleVerseKeys.length })}
           </h2>
           {sampleVerseKeys.length === 0 ? (
-            <p className="empty-line">
-              {t('semantic.noVerses', 'Aucun verset lié')}
-            </p>
+            <p className="empty-line">{t('semantic.noVerses', 'Aucun verset lié')}</p>
           ) : (
             <div className="flex flex-col gap-2">
               {sampleVerseKeys.map((key) => (
                 <button
                   key={key}
-                  onClick={() =>
-                    navigate(
-                      `/semantic/verse?verseRef=${encodeURIComponent(key)}`,
-                    )
-                  }
+                  onClick={() => navigate(`/semantic/verse?verseRef=${encodeURIComponent(key)}`)}
                   className="touch-target flex min-h-12 w-full items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
-                  <p className="text-sm font-semibold text-text-primary">
-                    {formatVerseKey(key)}
-                  </p>
-                  <DuoIcon
-                    icon={ChevronRight}
-                    size={16}
-                    className="directional text-primary"
-                  />
+                  <p className="text-sm font-semibold text-text-primary">{formatVerseKey(key)}</p>
+                  <DuoIcon icon={ChevronRight} size={16} className="directional text-primary" />
                 </button>
               ))}
             </div>

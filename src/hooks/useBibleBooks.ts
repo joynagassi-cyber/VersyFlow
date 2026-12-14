@@ -82,7 +82,10 @@ export function useBibleBooks(): UseBibleBooks {
     return m;
   }, [data.index, lang]);
 
-  const books = useMemo(() => [...byId.values()].sort((a, b) => a.orderIndex - b.orderIndex), [byId]);
+  const books = useMemo(
+    () => [...byId.values()].sort((a, b) => a.orderIndex - b.orderIndex),
+    [byId],
+  );
   const oldTestament = useMemo(() => books.filter((m) => m.testament === 'old'), [books]);
   const newTestament = useMemo(() => books.filter((m) => m.testament === 'new'), [books]);
 
@@ -133,11 +136,7 @@ export function resolveBookName(
  * Dataset `name` is a `Record<string, string>` with keys `fr`, `en`, and
  * sometimes the translation's own language code (`ar`, `ko`, …).
  */
-function pickDisplayName(
-  name: Record<string, string>,
-  id: string,
-  lang: string,
-): string {
+function pickDisplayName(name: Record<string, string>, id: string, lang: string): string {
   const base = lang?.split('-')?.[0] ?? lang;
   return name[lang] ?? name[base] ?? name.fr ?? name.en ?? id;
 }

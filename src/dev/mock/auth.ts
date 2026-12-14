@@ -174,9 +174,7 @@ export class MockAuthService implements IAuthService {
       return { error: null };
     } catch (error) {
       return {
-        error: new AuthError(
-          error instanceof Error ? error.message : 'Failed to save identity',
-        ),
+        error: new AuthError(error instanceof Error ? error.message : 'Failed to save identity'),
       };
     }
   }

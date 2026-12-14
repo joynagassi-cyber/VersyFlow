@@ -35,13 +35,7 @@ export function Skeleton({ className }: SkeletonProps) {
 }
 
 /** Plusieurs lignes de texte factices, à la mesure de la carte qui les porte. */
-export function SkeletonLines({
-  lines = 3,
-  className,
-}: {
-  lines?: number;
-  className?: string;
-}) {
+export function SkeletonLines({ lines = 3, className }: { lines?: number; className?: string }) {
   const widths = ['w-full', 'w-11/12', 'w-10/12', 'w-full', 'w-9/12'];
   return (
     <div className={cn('space-y-3', className)} aria-hidden="true">
@@ -67,13 +61,7 @@ export function SkeletonScreen({ className }: SkeletonProps) {
  * Bloc de chargement centré d'un écran : squelette décoratif + libellé
  * réellement annoncé (`role="status"`, `aria-live="polite"`).
  */
-export function LoadingBlock({
-  label,
-  className,
-}: {
-  label?: string;
-  className?: string;
-}) {
+export function LoadingBlock({ label, className }: { label?: string; className?: string }) {
   return (
     <div
       className={cn('flex flex-col items-center py-24', className)}
@@ -130,7 +118,11 @@ export function VerseTextSkeleton({
               return (
                 <Skeleton
                   key={line}
-                  className={cn('verse-text-skeleton-line', widths[(paragraph * 3 + line) % widths.length], isLast && 'verse-text-skeleton-line-last')}
+                  className={cn(
+                    'verse-text-skeleton-line',
+                    widths[(paragraph * 3 + line) % widths.length],
+                    isLast && 'verse-text-skeleton-line-last',
+                  )}
                 />
               );
             })}

@@ -7,6 +7,7 @@
 ## 1. Entités Principales
 
 ### Entity: UserSettings
+
 ```typescript
 interface UserSettings {
   id: 'primary'; // Singleton - une seule instance
@@ -19,9 +20,11 @@ interface UserSettings {
   versionLastSeen: number; // App version last used
 }
 ```
+
 **Stockage**: `versyflow:settings` (MMKV singleton)
 
 ### Entity: BibleBook
+
 ```typescript
 interface BibleBook {
   id: string; // Short code: 'gen', 'exo', 'psa', 'joh'...
@@ -31,9 +34,11 @@ interface BibleBook {
   orderIndex: number; // 1-66 global ordering
 }
 ```
+
 **Stockage**: `versyflow:bible:{translationId}` (static JSON loaded to memory)
 
 ### Entity: BibleVerse
+
 ```typescript
 interface BibleVerse {
   bookId: string;
@@ -46,6 +51,7 @@ interface BibleVerse {
 ```
 
 ### Entity: MemorizationRecord
+
 ```typescript
 interface MemorizationRecord {
   id: string; // Hash of bookId:chapter:verse:translationId for uniqueness
@@ -66,9 +72,11 @@ interface MemorizationRecord {
   totalReviewMinutes: number;
 }
 ```
+
 **Stockage**: `versyflow:user:memorized:{recordId}` (MMKV)
 
 ### Entity: FsrsState (embedded in MemorizationRecord)
+
 ```typescript
 interface FsrsState {
   stability: number; // Days until P(recall) = 0.9
@@ -83,6 +91,7 @@ interface FsrsState {
 ```
 
 ### Entity: ReviewLog
+
 ```typescript
 interface ReviewLog {
   id: string; // UUID v4
@@ -97,6 +106,7 @@ interface ReviewLog {
   difficultyAfter: number;
 }
 ```
+
 **Stockage**: `versyflow:user:review:{logId}` (MMKV, append-only, max 1000 entries per record)
 
 ---
@@ -111,13 +121,13 @@ UserSettings (singleton)
 BibleBook ───HAS_MANY──→ ChapterInfo[]
     │
     └── BibleVerse[] (via bookId + translationId)
-    
+
 MemorizationRecord
     │
     ├─ BELONGS_TO → BibleVerse (reference via bookId:chapter:verse:translationId)
     ├─ CONTAINS → FsrsState (embedded, not separate document)
     └─ HAS_MANY → ReviewLog[] (revision history)
-    
+
 ReviewLog
     │
     └─ BELONGS_TO → MemorizationRecord
@@ -128,6 +138,7 @@ ReviewLog
 ## 3. Schéma de Stockage MMKV
 
 ### Layout des clés
+
 ```
 versyflow:settings                                → JSON UserSettings
 versyflow:bible:lsg                               → JSON BibleBook[] (full translation data)
@@ -141,6 +152,7 @@ versyflow:app:wasm_available                      → boolean (FSRS WASM health 
 ```
 
 ### Keys pattern rules
+
 - Préfixe `versyflow:` pour isolation namespace
 - Collections: `versyflow:bible:{id}` ou `versyflow:user:{entity}:{id}`
 - Cache: `versyflow:cache:{key}` pour données temporaires
@@ -151,6 +163,7 @@ versyflow:app:wasm_available                      → boolean (FSRS WASM health 
 ## 4. Base de données Biblique (Format Fichier)
 
 ### Structure JSON d'une traduction
+
 ```json
 {
   "id": "lsg",
@@ -186,6 +199,7 @@ versyflow:app:wasm_available                      → boolean (FSRS WASM health 
 ```
 
 ### Vérification de schéma
+
 ```typescript
 // Zod validation at load time
 import { z } from 'zod';
@@ -195,19 +209,25 @@ const BibleTranslationSchema = z.object({
   name: z.string(),
   year: z.number(),
   language: z.string(),
-  books: z.array(z.object({
-    id: z.string(),
-    name: z.record(z.string()),
-    testament: z.enum(['old', 'new']),
-    chapterCount: z.number(),
-    chapters: z.array(z.object({
-      number: z.number(),
-      verses: z.array(z.object({
-        number: z.number(),
-        text: z.string(),
-      })),
-    })),
-  })),
+  books: z.array(
+    z.object({
+      id: z.string(),
+      name: z.record(z.string()),
+      testament: z.enum(['old', 'new']),
+      chapterCount: z.number(),
+      chapters: z.array(
+        z.object({
+          number: z.number(),
+          verses: z.array(
+            z.object({
+              number: z.number(),
+              text: z.string(),
+            }),
+          ),
+        }),
+      ),
+    }),
+  ),
 });
 ```
 
@@ -216,6 +236,7 @@ const BibleTranslationSchema = z.object({
 ## 5. Index et Recherche
 
 ### Index de recherche biblique
+
 Pour permettre la recherche par référence rapide ("Jean 3:16"):
 
 ```typescript
@@ -231,6 +252,7 @@ interface BibleSearchIndex {
 ```
 
 ### Mémorisation records indexes
+
 ```typescript
 // Quick access indexes in Zustand store
 interface MemorizationIndexes {
@@ -247,17 +269,17 @@ interface MemorizationIndexes {
 
 ## 6. Taille Estimée des Données
 
-| Données | Taille estimée | Notes |
-|---------|---------------|-------|
-| LSG Bible JSON | ~2-5 MB (compressed) | ~31,102 versets |
-| Settings utilisateur | <1 KB | Singleton |
-| Un MemorizationRecord | ~500 bytes | Avec FSRS state |
-| Un ReviewLog | ~400 bytes | Append-only |
-| 100 versets mémorisés | ~50 KB | State + 5 reviews each |
-| 500 versets mémorisés | ~250 KB | State + 10 reviews each |
+| Données               | Taille estimée       | Notes                   |
+| --------------------- | -------------------- | ----------------------- |
+| LSG Bible JSON        | ~2-5 MB (compressed) | ~31,102 versets         |
+| Settings utilisateur  | <1 KB                | Singleton               |
+| Un MemorizationRecord | ~500 bytes           | Avec FSRS state         |
+| Un ReviewLog          | ~400 bytes           | Append-only             |
+| 100 versets mémorisés | ~50 KB               | State + 5 reviews each  |
+| 500 versets mémorisés | ~250 KB              | State + 10 reviews each |
 
 → Le stockage utilisateur reste minimal même avec des centaines de versets mémorisés.
 
 ---
 
-*Document approuvé. Transmis à l'Agent F pour Bible Domain détaillé.*
+_Document approuvé. Transmis à l'Agent F pour Bible Domain détaillé._

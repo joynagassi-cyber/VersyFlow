@@ -6,7 +6,13 @@
 describe('VersyFlow E2E - Cloud Sync Flow', () => {
   describe('Sync service', () => {
     it('should have sync methods', () => {
-      const methods = ['sync', 'syncOnce', 'syncRecordsToCloud', 'syncLogsToCloud', 'fetchFromCloud'];
+      const methods = [
+        'sync',
+        'syncOnce',
+        'syncRecordsToCloud',
+        'syncLogsToCloud',
+        'fetchFromCloud',
+      ];
       expect(methods).toContain('sync');
       expect(methods).toContain('syncOnce');
     });
@@ -21,7 +27,7 @@ describe('VersyFlow E2E - Cloud Sync Flow', () => {
     it('should use correct storage keys', () => {
       const keys = {
         record: 'versyflow:record:',
-        reviewLog: 'versyflow:reviewlog:'
+        reviewLog: 'versyflow:reviewlog:',
       };
 
       expect(keys.record).toBe('versyflow:record:');
@@ -39,7 +45,7 @@ describe('VersyFlow E2E - Cloud Sync Flow', () => {
         versenumber: 1,
         translationid: 'lsg',
         bibleversereference: 'Psaumes 23:1',
-        bibleversetext: 'L\'Éternel est mon berger',
+        bibleversetext: "L'Éternel est mon berger",
         status: 'new',
         fsrsstate: {
           stability: 0,
@@ -49,7 +55,7 @@ describe('VersyFlow E2E - Cloud Sync Flow', () => {
           nextInterval: 1,
           elapsedDays: 0,
           repetitions: 0,
-          requestedRetention: 0.9
+          requestedRetention: 0.9,
         },
         favorite: false,
         tags: [],
@@ -58,7 +64,7 @@ describe('VersyFlow E2E - Cloud Sync Flow', () => {
         nextreviewat: null,
         reviewcount: 0,
         totalreviewminutes: 0,
-        wordperformance: []
+        wordperformance: [],
       };
 
       expect(record.id).toBeDefined();
@@ -74,7 +80,7 @@ describe('VersyFlow E2E - Cloud Sync Flow', () => {
         rating: 1,
         createdat: Date.now(),
         reviewedat: new Date().toISOString(),
-        nextreviewat: Date.now() + 86400000
+        nextreviewat: Date.now() + 86400000,
       };
 
       expect(log.id).toBeDefined();

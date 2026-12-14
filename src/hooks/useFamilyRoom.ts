@@ -87,8 +87,7 @@ export function useFamilyRoom(): FamilyRoomContext {
           rows.map((row) => ({
             accountId: row.accountId,
             name:
-              row.profile?.displayName?.trim() ||
-              t('familyPlus.unnamedMember', 'Membre sans nom'),
+              row.profile?.displayName?.trim() || t('familyPlus.unnamedMember', 'Membre sans nom'),
             role: row.role,
             hasProfile: Boolean(row.profile),
           })),
@@ -109,10 +108,7 @@ export function useFamilyRoom(): FamilyRoomContext {
   }, [family, userId, getMembersScoped, tick, scope, t]);
 
   const currentScope = scope === loadedScope;
-  const me =
-    activeProfile?.accountId === userId
-      ? activeProfile.displayName?.trim() || ''
-      : '';
+  const me = activeProfile?.accountId === userId ? activeProfile.displayName?.trim() || '' : '';
 
   return {
     family,

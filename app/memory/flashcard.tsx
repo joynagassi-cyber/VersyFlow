@@ -23,9 +23,7 @@ import { bibleBookName } from '@/lib/bible-book-name';
 import { useSettingsStore } from '@/store/settings-store';
 
 function versePreviewBackPath(bookId: string, chapter: number): string {
-  return bookId && chapter > 0
-    ? `/bible/explorer/${bookId}/${chapter}`
-    : '/memory/start';
+  return bookId && chapter > 0 ? `/bible/explorer/${bookId}/${chapter}` : '/memory/start';
 }
 
 export default function FlashcardScreen() {
@@ -40,9 +38,7 @@ export default function FlashcardScreen() {
   const chapter = Number(params.chapter ?? 0);
   const verseNumber = Number(params.verse ?? params.verseStart ?? 0);
   const translationId =
-    (params.translationId as string) ||
-    useSettingsStore.getState().bibleTranslation ||
-    'lsg';
+    (params.translationId as string) || useSettingsStore.getState().bibleTranslation || 'lsg';
 
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
   const [revealed, setRevealed] = useState(0);
@@ -156,9 +152,7 @@ export default function FlashcardScreen() {
                 key={i}
                 className={
                   'rounded-lg px-2 py-1 text-sm font-semibold ' +
-                  (i < revealed
-                    ? 'bg-primary/15 text-primary'
-                    : 'bg-surface-tint text-text-muted')
+                  (i < revealed ? 'bg-primary/15 text-primary' : 'bg-surface-tint text-text-muted')
                 }
               >
                 {i < revealed ? w : '•••'}

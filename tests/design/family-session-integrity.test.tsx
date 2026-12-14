@@ -1,11 +1,4 @@
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { room } = vi.hoisted(() => ({
@@ -19,18 +12,11 @@ const { room } = vi.hoisted(() => ({
 vi.mock('@/hooks/useFamilyRoom', () => ({ useFamilyRoom: () => room }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, fallback?: unknown) =>
-      typeof fallback === 'string' ? fallback : key,
+    t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key),
   }),
 }));
 vi.mock('@/components/layout/FullScreenPage', () => ({
-  FullScreenPage: ({
-    children,
-    title,
-  }: {
-    children: React.ReactNode;
-    title: string;
-  }) => (
+  FullScreenPage: ({ children, title }: { children: React.ReactNode; title: string }) => (
     <main>
       <h1>{title}</h1>
       {children}
@@ -131,32 +117,24 @@ describe('family challenges and sessions — integrity', () => {
     api.completeChallenge(c.id);
     api.completeChallenge(c.id);
     expect(store.getState().challenges[0].status).toBe('done');
-    expect(
-      store.getState().activities.filter((a) => a.kind === 'challenge-done'),
-    ).toHaveLength(1);
+    expect(store.getState().activities.filter((a) => a.kind === 'challenge-done')).toHaveLength(1);
   });
   it('disables challenge completion until the real target is reached', () => {
     const c = makeChallenge();
     mount(<Detail />, '/challenge/:challengeId', `/challenge/${c.id}`);
-    expect(
-      screen.getByRole('button', { name: 'Marquer comme réussi' }),
-    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Marquer comme réussi' })).toBeDisabled();
     act(() => {
       store.getState().advanceChallenge(c.id, 'Alice', 2);
       store.getState().advanceChallenge(c.id, 'Bob', 2);
     });
-    expect(
-      screen.getByRole('button', { name: 'Marquer comme réussi' }),
-    ).not.toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Marquer comme réussi' })).not.toBeDisabled();
   });
   it('summarizes real counters without inventing a badge or points award', () => {
     const session = makeSession();
     store.getState().recordCards(session.id, 'Alice', 1, 3);
     mount(<Summary />, '/summary', `/summary?sessionId=${session.id}`);
     expect(screen.getByText('familyPlus.summaryLocalScoring')).toBeTruthy();
-    expect(
-      screen.queryByText('Badge d’équipe débloqué pour cette séance.'),
-    ).toBeNull();
+    expect(screen.queryByText('Badge d’équipe débloqué pour cette séance.')).toBeNull();
     expect(screen.queryByText('+5')).toBeNull();
   });
   it('shows provisional local scores without claiming a badge or credit', () => {
@@ -165,9 +143,7 @@ describe('family challenges and sessions — integrity', () => {
     const before = localStorage.getItem('versyflow-family-room');
     mount(<Results />, '/challenge/:challengeId', `/challenge/${c.id}`);
     expect(screen.getByText('familyPlus.localChallengeScores')).toBeTruthy();
-    expect(
-      screen.getByText('familyPlus.challengeScoreExplanation'),
-    ).toBeTruthy();
+    expect(screen.getByText('familyPlus.challengeScoreExplanation')).toBeTruthy();
     expect(screen.getByText('familyPlus.resultsProvisional')).toBeTruthy();
     const rows = screen.getAllByRole('listitem');
     expect(within(rows[0]).getByText('Alice')).toBeTruthy();
@@ -184,31 +160,21 @@ describe('family challenges and sessions — integrity', () => {
     store.getState().advanceChallenge(c.id, 'Bob', 2);
     store.getState().completeChallenge(c.id);
     const before = localStorage.getItem('versyflow-family-room');
-    const ui = mount(
-      <Results />,
-      '/challenge/:challengeId',
-      `/challenge/${c.id}`,
-    );
+    const ui = mount(<Results />, '/challenge/:challengeId', `/challenge/${c.id}`);
     expect(screen.getByText('Défi réussi !')).toBeTruthy();
     expect(screen.queryByText('familyPlus.resultsProvisional')).toBeNull();
     expect(screen.getAllByText('50', { exact: true })).toHaveLength(2);
     ui.unmount();
     mount(<Results />, '/challenge/:challengeId', `/challenge/${c.id}`);
     expect(screen.queryByText('Badge d’équipe')).toBeNull();
-    expect(
-      screen.getByText('familyPlus.challengeScoreExplanation'),
-    ).toBeTruthy();
+    expect(screen.getByText('familyPlus.challengeScoreExplanation')).toBeTruthy();
     expect(localStorage.getItem('versyflow-family-room')).toBe(before);
   });
   it('does not render another family’s challenge or results via a guessed URL', () => {
     const c = makeChallenge();
     room.family = { id: 'other', name: 'Other' };
     room.familyId = 'other';
-    const ui = mount(
-      <Detail />,
-      '/challenge/:challengeId',
-      `/challenge/${c.id}`,
-    );
+    const ui = mount(<Detail />, '/challenge/:challengeId', `/challenge/${c.id}`);
     expect(screen.getByText('Défi introuvable')).toBeTruthy();
     ui.unmount();
     mount(<Results />, '/challenge/:challengeId', `/challenge/${c.id}`);

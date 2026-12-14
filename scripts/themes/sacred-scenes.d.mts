@@ -15,7 +15,4 @@ export const SACRED_SIZES: {
   portrait: { width: number; height: number };
   thumb: { width: number; height: number };
 };
-export function buildSacredPrompt(
-  scene: SacredScene,
-  format: 'landscape' | 'portrait',
-): string;
+export function buildSacredPrompt(scene: SacredScene, format: 'landscape' | 'portrait'): string;

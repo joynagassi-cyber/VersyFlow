@@ -25,9 +25,9 @@ Trois générations de code coexistent :
   `(tabs)/*`, `onboarding/*`, `bible/*`, `memorization/session|confirm`,
   `review/queue|session|summary|calendar`, `semantic/*`, `family/*`, `auth/*`.
 - **Gén. 1 (legacy, en grande partie inaccessible)** — `Primitives` + `useIonicNavigation`
-  + ionicons, textes FR hardcodés (pas d'i18n sur beaucoup), mock sur certains :
-  `notifications`, `search`, `mastery`, `achievements`, `ai-coach`, `analytics/dashboard`,
-  `collections`, `profile/*`, `comparison/*`, `settings/index|about|privacy|appearance|languages|backup`.
+  - ionicons, textes FR hardcodés (pas d'i18n sur beaucoup), mock sur certains :
+    `notifications`, `search`, `mastery`, `achievements`, `ai-coach`, `analytics/dashboard`,
+    `collections`, `profile/*`, `comparison/*`, `settings/index|about|privacy|appearance|languages|backup`.
 - **Mort** (jamais importé par `main.tsx` ni par rien d'autre) :
   `src/components/navigation/RootNavigator.tsx`, `src/components/navigation/IonicRouterProvider.tsx`
   (aucun importeur, vérifié par grep), `app/index.tsx` (orchestrateur legacy), `app/boot.tsx`
@@ -43,41 +43,41 @@ Trois générations de code coexistent :
 
 ### 2.1 Cœur live (accessibles)
 
-| Feature | Écran | Statut | Preuve / écart |
-|---|---|---|---|
-| Accueil | `(tabs)/index.tsx` | ✅ | Données réelles (streak, due, records) :93-114 ; i18n `home.*` complet |
-| Explore/Bible | `(tabs)/explore.tsx`, `bible/explorer.tsx`, `bible/book.tsx`, `bible/chapter.tsx` | ✅ | `chapter.tsx` lit les params `book`/`chapter` ; `book.tsx:57` deep-link correct |
-| Mémorisation (confirm) | `memorization/confirm.tsx` | ✅ | Lit `location.state`, actions cohérentes |
-| Flashcard v2 | `memorization/flashcard.tsx` (472 L) | ⚠️ | Swipe pointer-events OK, **mais** aucune nav entrante trouvée ; mock interne (scan : i18n=0) |
-| Révision | `review/queue.tsx`, `review/session.tsx`, `review/summary.tsx`, `review/calendar.tsx` | ✅ | `ReviewQueueService` + `getFsrsEngine` (queue :24-27) |
-| Historique révision | `review/History.tsx` | 🔴🧪 | Aucun lien entrant ; `SAMPLE_HISTORY` :45 ; pas d'i18n |
-| Sémantique | `semantic/index.tsx` + concept/verse/community | ✅ | `useSemanticViews` → `SemanticQueryService` → SQLite ; entrée unique : `explore.tsx:90` |
-| Onboarding | 6 écrans + layout | ✅ | Tous i18n + stores (scan) ; guard `RequireOnboarded` dans `main.tsx` |
-| Auth gate | `(tabs)/auth/index.tsx` | ⚠️ | Bug React : `useState(() => setMounted(true))` :24 → setState during render (devrait être `useEffect`) |
-| Stats | `(tabs)/progress.tsx` | ✅ | `ProgressService` + états loading/empty (:40-80) |
-| Settings (tab) | `(tabs)/settings.tsx` | ✅ | Liaisons vers sous-pages + modale langues + signout |
-| Settings sous-pages | `settings/*` | ⚠️ | `available-translations` ✅ (10 service refs) ; `about`/`privacy`/`appearance`/`languages`/`backup` : FR hardcodé, pas d'i18n (scan : i18n=0) |
-| Hub settings legacy | `settings/index.tsx` | 🔴 | Aucun lien vers `/settings` nu trouvé (les liens live vont vers `/settings/*`) |
-| Profil | `profile/create.tsx`, `select.tsx` | ⚠️ | `select.tsx` sans i18n ; `index.tsx:148` **TODO « Update profile via authService »** (le bouton « Sauvegarder » ne fait rien) |
-| Notifications | `notifications.tsx` | 🔴🧪 | Aucun lien entrant ; `SAMPLE_NOTIFICATIONS` :32 |
-| Recherche | `search/index.tsx` | 🔴🧪 | Aucun lien entrant ; `SAMPLE_RESULTS` :31 ; pas d'i18n |
-| Mastery | `mastery/index.tsx` | 🔴🧪 | Aucun lien entrant ; `MASTERY_LEVELS` hardcodé :49 (ex. `verses: 47`) |
-| Achievements | `achievements/index.tsx` | 🔴⚠️ | Aucun lien entrant ; statuts hardcodés (`ACHIEVEMENTS`, `unlocked: true`…) — le `MilestoneService` existe mais n'est pas branché ; détail inline **ajouté en P0** (`ff9ab22`) |
-| Analytics | `analytics/dashboard.tsx` | ⚠️ | Accessible (home :99) mais le store fait du faux calcul : `capabilities/analytics/store.ts:27` **`// TODO: Integrate with ProgressService`** + `setTimeout 500 ms` |
-| AI Coach | `ai-coach/index.tsx` | 🔴 | Aucun lien entrant ; store heuristique (pas de LLM/API, by design `store.ts`) ; pas d'i18n |
-| Comparaison | `comparison/translation.tsx`, `result.tsx` | 🔴 | Moteur réel + registre traductions, mais **aucun lien entrant** ; `result` exige `location.state` |
-| Memory strategies | `memory/start.tsx`, `flashcard.tsx`, `recall-writing.tsx` | 🔴 | `main.tsx` `MemoryStartRoute` redirige vers `/memorization/session` si pas d'état ; **aucun écran ne navigue vers `/memory/start` avec `verseData`** |
-| Splash / Boot | `splash.tsx`, `boot.tsx` | ⚠️ | `/` va direct à `RootRedirect` (onboarding ou home) ; le splash n'est plus dans le chemin de démarrage (`/splash` route orpheline) ; `boot.tsx` mort |
+| Feature                | Écran                                                                                 | Statut | Preuve / écart                                                                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accueil                | `(tabs)/index.tsx`                                                                    | ✅     | Données réelles (streak, due, records) :93-114 ; i18n `home.*` complet                                                                                                        |
+| Explore/Bible          | `(tabs)/explore.tsx`, `bible/explorer.tsx`, `bible/book.tsx`, `bible/chapter.tsx`     | ✅     | `chapter.tsx` lit les params `book`/`chapter` ; `book.tsx:57` deep-link correct                                                                                               |
+| Mémorisation (confirm) | `memorization/confirm.tsx`                                                            | ✅     | Lit `location.state`, actions cohérentes                                                                                                                                      |
+| Flashcard v2           | `memorization/flashcard.tsx` (472 L)                                                  | ⚠️     | Swipe pointer-events OK, **mais** aucune nav entrante trouvée ; mock interne (scan : i18n=0)                                                                                  |
+| Révision               | `review/queue.tsx`, `review/session.tsx`, `review/summary.tsx`, `review/calendar.tsx` | ✅     | `ReviewQueueService` + `getFsrsEngine` (queue :24-27)                                                                                                                         |
+| Historique révision    | `review/History.tsx`                                                                  | 🔴🧪   | Aucun lien entrant ; `SAMPLE_HISTORY` :45 ; pas d'i18n                                                                                                                        |
+| Sémantique             | `semantic/index.tsx` + concept/verse/community                                        | ✅     | `useSemanticViews` → `SemanticQueryService` → SQLite ; entrée unique : `explore.tsx:90`                                                                                       |
+| Onboarding             | 6 écrans + layout                                                                     | ✅     | Tous i18n + stores (scan) ; guard `RequireOnboarded` dans `main.tsx`                                                                                                          |
+| Auth gate              | `(tabs)/auth/index.tsx`                                                               | ⚠️     | Bug React : `useState(() => setMounted(true))` :24 → setState during render (devrait être `useEffect`)                                                                        |
+| Stats                  | `(tabs)/progress.tsx`                                                                 | ✅     | `ProgressService` + états loading/empty (:40-80)                                                                                                                              |
+| Settings (tab)         | `(tabs)/settings.tsx`                                                                 | ✅     | Liaisons vers sous-pages + modale langues + signout                                                                                                                           |
+| Settings sous-pages    | `settings/*`                                                                          | ⚠️     | `available-translations` ✅ (10 service refs) ; `about`/`privacy`/`appearance`/`languages`/`backup` : FR hardcodé, pas d'i18n (scan : i18n=0)                                 |
+| Hub settings legacy    | `settings/index.tsx`                                                                  | 🔴     | Aucun lien vers `/settings` nu trouvé (les liens live vont vers `/settings/*`)                                                                                                |
+| Profil                 | `profile/create.tsx`, `select.tsx`                                                    | ⚠️     | `select.tsx` sans i18n ; `index.tsx:148` **TODO « Update profile via authService »** (le bouton « Sauvegarder » ne fait rien)                                                 |
+| Notifications          | `notifications.tsx`                                                                   | 🔴🧪   | Aucun lien entrant ; `SAMPLE_NOTIFICATIONS` :32                                                                                                                               |
+| Recherche              | `search/index.tsx`                                                                    | 🔴🧪   | Aucun lien entrant ; `SAMPLE_RESULTS` :31 ; pas d'i18n                                                                                                                        |
+| Mastery                | `mastery/index.tsx`                                                                   | 🔴🧪   | Aucun lien entrant ; `MASTERY_LEVELS` hardcodé :49 (ex. `verses: 47`)                                                                                                         |
+| Achievements           | `achievements/index.tsx`                                                              | 🔴⚠️   | Aucun lien entrant ; statuts hardcodés (`ACHIEVEMENTS`, `unlocked: true`…) — le `MilestoneService` existe mais n'est pas branché ; détail inline **ajouté en P0** (`ff9ab22`) |
+| Analytics              | `analytics/dashboard.tsx`                                                             | ⚠️     | Accessible (home :99) mais le store fait du faux calcul : `capabilities/analytics/store.ts:27` **`// TODO: Integrate with ProgressService`** + `setTimeout 500 ms`            |
+| AI Coach               | `ai-coach/index.tsx`                                                                  | 🔴     | Aucun lien entrant ; store heuristique (pas de LLM/API, by design `store.ts`) ; pas d'i18n                                                                                    |
+| Comparaison            | `comparison/translation.tsx`, `result.tsx`                                            | 🔴     | Moteur réel + registre traductions, mais **aucun lien entrant** ; `result` exige `location.state`                                                                             |
+| Memory strategies      | `memory/start.tsx`, `flashcard.tsx`, `recall-writing.tsx`                             | 🔴     | `main.tsx` `MemoryStartRoute` redirige vers `/memorization/session` si pas d'état ; **aucun écran ne navigue vers `/memory/start` avec `verseData`**                          |
+| Splash / Boot          | `splash.tsx`, `boot.tsx`                                                              | ⚠️     | `/` va direct à `RootRedirect` (onboarding ou home) ; le splash n'est plus dans le chemin de démarrage (`/splash` route orpheline) ; `boot.tsx` mort                          |
 
 ### 2.2 Cibles de navigation cassées (404 au clic) — P0 exécuté
 
-| Cible morte | Émetteur | Fix | Commit |
-|---|---|---|---|
-| `/progress` | `analytics/dashboard.tsx:595` | → `/tabs/progress` | `db922bf` |
-| `/family/create` | `ContextSwitcher.tsx:154` | → `/family/home` (UI de création existante) | `db922bf` |
-| `/settings/export` | `settings/backup.tsx` (TODO :95-100) | **Export** JSON réel (`getAllMemorized` → blob) + **import** (file input → `saveMemorizedRecord`) | `a1b3aef` |
-| `/collections/create` + `/collections/[id]` | `collections/index.tsx:248,253` | Création **inline** + persistance `localStorage` + détail inline | `2076cd8` |
-| `/achievements/${id}` | `achievements/index.tsx:587` | Détail **inline** (panneau sous la grille) | `ff9ab22` |
+| Cible morte                                 | Émetteur                             | Fix                                                                                               | Commit    |
+| ------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------- | --------- |
+| `/progress`                                 | `analytics/dashboard.tsx:595`        | → `/tabs/progress`                                                                                | `db922bf` |
+| `/family/create`                            | `ContextSwitcher.tsx:154`            | → `/family/home` (UI de création existante)                                                       | `db922bf` |
+| `/settings/export`                          | `settings/backup.tsx` (TODO :95-100) | **Export** JSON réel (`getAllMemorized` → blob) + **import** (file input → `saveMemorizedRecord`) | `a1b3aef` |
+| `/collections/create` + `/collections/[id]` | `collections/index.tsx:248,253`      | Création **inline** + persistance `localStorage` + détail inline                                  | `2076cd8` |
+| `/achievements/${id}`                       | `achievements/index.tsx:587`         | Détail **inline** (panneau sous la grille)                                                        | `ff9ab22` |
 
 ### 2.3 Gaps non couverts en P0 (→ plan P1/P2 ci-dessous)
 
@@ -126,23 +126,23 @@ Trois générations de code coexistent :
 
 ## 4. État d'exécution (feu vert 2026-09-22)
 
-| Lot | Contenu | Commit |
-|---|---|---|
-| P0-nav | 404 `/progress`, `/family/create` | `db922bf` |
-| P0-backup | export/import JSON réels (TODOs comblés, `/settings/export` supprimé) | `a1b3aef` |
-| P0-collections | création inline + localStorage + détail inline | `2076cd8` |
-| P0-achievements | détail inline | `ff9ab22` |
-| P1-1 | points d'entrée : namespace `nav.*` fr/en + menu hamburger (mastery, notifications, history, comparaison) | `fb9bc05` |
-| P1-3 | store analytics branché `ProgressService` (setTimeout factice supprimé) | `ec193a7` |
-| P1-6 | deep-link accueil vers le vrai chapitre du verset | `73f0b65` |
-| P1-2a | notifications réelles (due/streak/milestones + eventBus live, read-state persisté) | `e4b5e43` |
-| P1-2c | mastery : stats réelles (records/streak/seuils de stabilité) | `1be7c6b` |
-| P1-2d | achievements : états dérivés (records/streak/longest/reviews/collections) | `948b0b8` |
-| P1-2e | search : index biblique réel (traduction active) + recherche réf/texte + historique persisté | `09961ee` |
-| P1-4 | i18n sous-pages settings legacy (about/privacy/languages) + namespaces fr/en | `b6903e5` |
-| D-3 | renommage `it telemetry.ts` → `it-telemetry.ts` (8 importeurs) | `2e9237c` |
-| D-1 | purge de 5 fichiers morts (RootNavigator, IonicRouterProvider, app/index, boot, AuthGate) | `cc596f4` |
-| D-5 | `/bible/chapter/:bookId/:chapterNumber` (URL params, fallback query conservé) | `2d70a26` |
+| Lot             | Contenu                                                                                                   | Commit    |
+| --------------- | --------------------------------------------------------------------------------------------------------- | --------- |
+| P0-nav          | 404 `/progress`, `/family/create`                                                                         | `db922bf` |
+| P0-backup       | export/import JSON réels (TODOs comblés, `/settings/export` supprimé)                                     | `a1b3aef` |
+| P0-collections  | création inline + localStorage + détail inline                                                            | `2076cd8` |
+| P0-achievements | détail inline                                                                                             | `ff9ab22` |
+| P1-1            | points d'entrée : namespace `nav.*` fr/en + menu hamburger (mastery, notifications, history, comparaison) | `fb9bc05` |
+| P1-3            | store analytics branché `ProgressService` (setTimeout factice supprimé)                                   | `ec193a7` |
+| P1-6            | deep-link accueil vers le vrai chapitre du verset                                                         | `73f0b65` |
+| P1-2a           | notifications réelles (due/streak/milestones + eventBus live, read-state persisté)                        | `e4b5e43` |
+| P1-2c           | mastery : stats réelles (records/streak/seuils de stabilité)                                              | `1be7c6b` |
+| P1-2d           | achievements : états dérivés (records/streak/longest/reviews/collections)                                 | `948b0b8` |
+| P1-2e           | search : index biblique réel (traduction active) + recherche réf/texte + historique persisté              | `09961ee` |
+| P1-4            | i18n sous-pages settings legacy (about/privacy/languages) + namespaces fr/en                              | `b6903e5` |
+| D-3             | renommage `it telemetry.ts` → `it-telemetry.ts` (8 importeurs)                                            | `2e9237c` |
+| D-1             | purge de 5 fichiers morts (RootNavigator, IonicRouterProvider, app/index, boot, AuthGate)                 | `cc596f4` |
+| D-5             | `/bible/chapter/:bookId/:chapterNumber` (URL params, fallback query conservé)                             | `2d70a26` |
 
 ### Reporté / à trancher
 

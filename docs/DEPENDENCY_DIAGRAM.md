@@ -20,6 +20,7 @@ Chemin Critique:
 ## Dépendances Sprint 0 Complètes
 
 ### Infrastructure Base (Forge)
+
 ```
 S0-01: Expo Init
     ↓
@@ -33,6 +34,7 @@ S0-07: TS Types ───────────────┘
 ```
 
 ### Domain Layer (Anvil)
+
 ```
 S0-03 → S0-07 → S0-08: IFsrsEngine
                     ↓
@@ -42,6 +44,7 @@ S0-03 → S0-07 → S0-08: IFsrsEngine
 ```
 
 ### Storage & Infrastructure
+
 ```
 S0-03 → S0-06: Storage Skeleton
                   ↓
@@ -49,6 +52,7 @@ S0-03 → S0-06: Storage Skeleton
 ```
 
 ### State Management
+
 ```
 S0-03 → S0-10: Zustand Stores
                   ↓
@@ -56,6 +60,7 @@ S0-03 → S0-10: Zustand Stores
 ```
 
 ### Navigation & UI Shell (Herald)
+
 ```
 S0-03 → S0-11: Expo Router Shell
     ↓
@@ -71,6 +76,7 @@ S0-13: i18n Service
 ## Dépendances Blocking pour Sprint 1
 
 ### Blocker P0: LSG.json Data File
+
 ```
 Scribe agent
     → data/bible/lsg.json (~2-5MB JSON, ~31K versets)
@@ -84,6 +90,7 @@ Scribe agent
 ```
 
 ### Blocker P1: MMKV Runtime
+
 ```
 Storage skeleton (Anvil, S0-06 DONE)
     ↓ Need: Real MMKV client wired in app
@@ -92,6 +99,7 @@ Storage skeleton (Anvil, S0-06 DONE)
 ```
 
 ### Blocker P2: i18n Complet
+
 ```
 FR locale (150+ keys) ✓
 EN locale (150+ keys) ✓
@@ -140,15 +148,15 @@ ZH locale (150+ keys) ⚠️ NOT STARTED
 
 ## Métriques Dépendances
 
-| Métrique | Valeur |
-|----------|--------|
-| Dépendances totales | 23 |
-| Bloquantes (P0) | 2 (LSG.json, MMKV runtime) |
-| Non-bloquantes | 21 |
-| Parallelisable entre Sprint 1-2 | 60% |
-| Critique path length | 10 étapes |
+| Métrique                        | Valeur                     |
+| ------------------------------- | -------------------------- |
+| Dépendances totales             | 23                         |
+| Bloquantes (P0)                 | 2 (LSG.json, MMKV runtime) |
+| Non-bloquantes                  | 21                         |
+| Parallelisable entre Sprint 1-2 | 60%                        |
+| Critique path length            | 10 étapes                  |
 
 ---
 
-*Ce diagramme est auto-généré et mis à jour à chaque sprint par Guardian.*
-*Source: MASTER_BACKLOG.md + EXECUTION_ROADMAP.md + DEPENDENCY_GRAPH.md*
+_Ce diagramme est auto-généré et mis à jour à chaque sprint par Guardian._
+_Source: MASTER_BACKLOG.md + EXECUTION_ROADMAP.md + DEPENDENCY_GRAPH.md_

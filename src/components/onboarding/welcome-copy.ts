@@ -30,9 +30,7 @@ function resolve(catalog: unknown, key: string): string | undefined {
 
 /** Retourne la copie du récit pour une langue donnée, clé complète en argument. */
 export function welcomeCopy(language: string | undefined): (key: string) => string {
-  const catalog: unknown = (language ?? 'fr').toLowerCase().startsWith('fr')
-    ? fr
-    : en;
+  const catalog: unknown = (language ?? 'fr').toLowerCase().startsWith('fr') ? fr : en;
   return (key) => resolve(catalog, key) ?? resolve(en, key) ?? '';
 }
 

@@ -10,6 +10,7 @@
 **Navigation**: Écran racine (full screen entry modal)
 
 ### Structure hiérarchique
+
 ```
 WelcomeScreen (safeArea, centered content, scrollable)
 ├── LogoContainer (center, scale animation entrance)
@@ -25,11 +26,13 @@ WelcomeScreen (safeArea, centered content, scrollable)
 ```
 
 ### Interactions
+
 - Swipe carousel slides (horizontal)
 - Tap Skip (optional, goes directly to Home with onboarding incomplete flag)
 - Tap Start → LanguagePickerScreen
 
 ### État
+
 - `hasCompletedOnboarding`: boolean (persisted in MMKV)
 - `currentSlideIndex`: number
 - `isLoadingBibleData`: boolean (first-time LSG download)
@@ -42,6 +45,7 @@ WelcomeScreen (safeArea, centered content, scrollable)
 **Navigation**: Welcome → LanguagePicker → TranslationPicker
 
 ### Structure
+
 ```
 LanguagePickerScreen (scrollable list in grid)
 ├── HeaderBar
@@ -62,6 +66,7 @@ LanguagePickerScreen (scrollable list in grid)
 ```
 
 ### Données
+
 ```typescript
 interface Language {
   code: string; // ISO 639-1: 'fr', 'en', 'ar', 'de', 'zh'
@@ -73,6 +78,7 @@ const SUPPORTED_LANGUAGES: Language[] = [...]
 ```
 
 ### Sélection courante: string (lang code)
+
 ### Persistance: `settings.language`
 
 ---
@@ -83,6 +89,7 @@ const SUPPORTED_LANGUAGES: Language[] = [...]
 **Navigation**: LanguagePicker → TranslationPicker → Home
 
 ### Structure
+
 ```
 TranslationPickerScreen (scrollable list)
 ├── HeaderBar
@@ -100,6 +107,7 @@ TranslationPickerScreen (scrollable list)
 ```
 
 ### État
+
 - `translationsAvailable`: array of available translations
 - `selectedTranslation`: string (translation ID)
 - `loadingState`: 'idle' | 'downloading' | 'ready' (premier lancement LSG)
@@ -112,6 +120,7 @@ TranslationPickerScreen (scrollable list)
 **Navigation**: Tab navigator — selectedIndex = 0
 
 ### Structure
+
 ```
 HomeScreen (pull-to-refresh enabled scroll view)
 ├── HeaderGreeting
@@ -134,6 +143,7 @@ HomeScreen (pull-to-refresh enabled scroll view)
 ```
 
 ### États conditionnels
+
 - `hasReviewsDue: boolean` → show/hide ReviewReminderCard
 - `streakCount: number` → update badge dynamically
 - `hasContent: boolean` → show empty state illustration if no verses yet
@@ -146,6 +156,7 @@ HomeScreen (pull-to-refresh enabled scroll view)
 **Navigation**: Home → Explorer (pushed screen)
 
 ### État 1: Vue Liste des Livres (root)
+
 ```
 BibleExplorerScreen
 ├── HeaderBar("Explorer la Bible")
@@ -160,6 +171,7 @@ BibleExplorerScreen
 ```
 
 ### État 2: Vue Liste des Chapitres (pushed over État 1)
+
 ```
 [Book Header with BackButton]
 ├── BackButton + BookName ("Jean")
@@ -170,6 +182,7 @@ BibleExplorerScreen
 ```
 
 ### État 3: Vue Liste des Versets (pushed over État 2)
+
 ```
 [Chapter Header with BackButton]
 ├── BackButton + ChapterRef("Jean 3")
@@ -189,6 +202,7 @@ BibleExplorerScreen
 **Navigation**: BibleExplorer → MemorizationSession (full screen overlay, centered)
 
 ### Structure
+
 ```
 MemorizationSessionScreen (focused mode, safe area)
 ├── SessionHeader (minimal, fades out after 5s)
@@ -208,11 +222,13 @@ MemorizationSessionScreen (focused mode, safe area)
 ```
 
 ### Animations
+
 - **Word reveal**: staggered fade-in + slide-up (each word 50ms delay, 200ms duration)
 - **Need more time**: verse smoothly scrolls to top and displays full text
 - **Memorized**: checkmark animation → transition to confirmation
 
 ### États internes
+
 - `phase`: 'preview' | 'reveal' | 'validate' | 'confirming'
 - `revealedWords`: Set<number>
 - `timer`: number (seconds elapsed)
@@ -225,6 +241,7 @@ MemorizationSessionScreen (focused mode, safe area)
 **Navigation**: MemorizationSession → Confirm (pushed)
 
 ### Structure
+
 ```
 MemorizationConfirmScreen (centered card layout, minimal padding)
 ├── SuccessIcon (animated checkmark circle, rose, scale bounce entrance)
@@ -247,6 +264,7 @@ MemorizationConfirmScreen (centered card layout, minimal padding)
 **Navigation**: Home → Reviews (pushed from tab or home card)
 
 ### Structure
+
 ```
 ReviewQueueScreen (scrollable list)
 ├── HeaderBar("Révisions du jour")
@@ -269,6 +287,7 @@ ReviewQueueScreen (scrollable list)
 **Navigation**: ReviewQueue → ReviewSession (full screen overlay)
 
 ### Structure
+
 ```
 ReviewSessionScreen (focused full-screen mode)
 ├── SessionProgressBar (top of screen, thin rose bar)
@@ -293,6 +312,7 @@ ReviewSessionScreen (focused full-screen mode)
 **Navigation**: Tab navigator — selectedIndex = 2
 
 ### Structure
+
 ```
 ProgressDashboardScreen (scrollable dashboard)
 ├── Header("Votre Progression")
@@ -319,6 +339,7 @@ ProgressDashboardScreen (scrollable dashboard)
 **Navigation**: Tab navigator — selectedIndex = 3
 
 ### Structure
+
 ```
 SettingsScreen (grouped list view, iOS-style grouped tables)
 ├── Header("Paramètres")
@@ -346,6 +367,7 @@ SettingsScreen (grouped list view, iOS-style grouped tables)
 **Figma**: https://www.figma.com/design/BL5Cbn6s2aMXAtNDmAVJ8F/VersyFlow?node-id=7-50
 
 ### Structure hiérarchique
+
 ```
 FSRSIntroductionScreen (scrollable, safeArea)
 ├── Hero Section (centered, padding 24)
@@ -379,32 +401,36 @@ FSRSIntroductionScreen (scrollable, safeArea)
 ```
 
 ### Interactions
+
 - Tap "Commencer à mémoriser" → completeOnboarding() + navigate to /(tabs)/index
 - Back button from LanguagePicker → returns to LanguagePicker
 - Scrollable content (ScrollView with contentContainerStyle)
 
 ### États
+
 - `onboardingCompleted`: boolean (set to true after button press)
 - `bibleTranslation`: string (persisted from previous step)
 - `uiLanguage`: string (persisted from previous step)
 
 ### Design Tokens
-| Token | Value |
-|-------|-------|
-| Background | `#fcf9f8` |
-| Primary | `#E91E8C` |
-| Text Primary | `#1c1b1b` |
+
+| Token          | Value     |
+| -------------- | --------- |
+| Background     | `#fcf9f8` |
+| Primary        | `#E91E8C` |
+| Text Primary   | `#1c1b1b` |
 | Text Secondary | `#594048` |
-| Card BG | `#FFFFFF` |
-| Icon BG 1 | `#ffd9e4` |
-| Icon BG 2 | `#eadce2` |
-| Icon BG 3 | `#008733` |
+| Card BG        | `#FFFFFF` |
+| Icon BG 1      | `#ffd9e4` |
+| Icon BG 2      | `#eadce2` |
+| Icon BG 3      | `#008733` |
 
 ### Note d'implémentation
+
 - Le graph SVG peut être implémenté avec `react-native-svg` ou une image
 - Glassmorphism: `backdropFilter: 'blur(7.5px)'` (iOS) + `backgroundColor: 'rgba(255,255,255,0.8)'`
 - Shadow native: utiliser `Platform.select()` pour iOS/Android
 
 ---
 
-*Document approuvé. Transmis à l'Agent E (Architecture) pour spécification technique.*
+_Document approuvé. Transmis à l'Agent E (Architecture) pour spécification technique._

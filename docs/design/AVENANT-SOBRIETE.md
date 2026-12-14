@@ -6,13 +6,13 @@ d'un jeton existant).
 
 ## 1. Ce qui a changé — et combien
 
-| Défaut constaté | Avant | Après |
-| --- | --- | --- |
-| Pastilles colorées par fonctionnalité (`bg-icon-bg-rose/purple/blue/green/orange/teal/indigo`) | **40** occurrences dans **10** fichiers | **0** — remplacées par la pastille neutre `.icon-chip` |
-| Tables « une couleur par entrée » (`color: 'text-…'` à côté de chaque fonctionnalité) | 4 tables : accueil (8 entrées), Réglages (6 + 5 + 3), QuickDock (8), onboarding FSRS (3) | **0** — champs `color`/`bg` supprimés, la rendu ne dépend plus de la fonctionnalité |
-| Icônes colorées au repos dans une pastille | 5 écrans | **0** — l'icône hérite (`currentColor`), `.icon-chip svg { color: var(--muted) }` |
-| `text-white` / `bg-black` écrits en dur | **34** `text-white` + **7** `bg-black` dans 23 fichiers | **0** — `--on` (texte sur fond fort) et `--scrim` (voiles), définis dans `globals.css` |
-| Quatrième couleur hors palette (`text-info` / bleu) sur une échelle d'état | `Facile → bleu` (revue) | `Facile → --success` (état, pas teinte décorative) |
+| Défaut constaté                                                                                | Avant                                                                                    | Après                                                                                  |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Pastilles colorées par fonctionnalité (`bg-icon-bg-rose/purple/blue/green/orange/teal/indigo`) | **40** occurrences dans **10** fichiers                                                  | **0** — remplacées par la pastille neutre `.icon-chip`                                 |
+| Tables « une couleur par entrée » (`color: 'text-…'` à côté de chaque fonctionnalité)          | 4 tables : accueil (8 entrées), Réglages (6 + 5 + 3), QuickDock (8), onboarding FSRS (3) | **0** — champs `color`/`bg` supprimés, la rendu ne dépend plus de la fonctionnalité    |
+| Icônes colorées au repos dans une pastille                                                     | 5 écrans                                                                                 | **0** — l'icône hérite (`currentColor`), `.icon-chip svg { color: var(--muted) }`      |
+| `text-white` / `bg-black` écrits en dur                                                        | **34** `text-white` + **7** `bg-black` dans 23 fichiers                                  | **0** — `--on` (texte sur fond fort) et `--scrim` (voiles), définis dans `globals.css` |
+| Quatrième couleur hors palette (`text-info` / bleu) sur une échelle d'état                     | `Facile → bleu` (revue)                                                                  | `Facile → --success` (état, pas teinte décorative)                                     |
 
 Écrans touchés : accueil, explorer, réglages, livre, file de révision, communauté sémantique,
 concept, dock rapide, `ListItem`, onboarding FSRS.
@@ -54,14 +54,14 @@ exécuté** : aucun navigateur dans cet environnement (voir `docs/design/AUDIT-F
 À défaut, inventaire **statique** des familles de couleurs réellement utilisées par écran
 (utilitaires Tailwind `text-/bg-/border-`), après correction :
 
-| Écran | Familles présentes |
-| --- | --- |
-| Accueil | neutres (`text`, `surface`, `border`, `card`) + `primary` + `success` |
-| Explorer | neutres + `primary` |
-| Progression | neutres + `primary` + `success` + `error` (états) |
-| Réglages | neutres + `primary` + `success` + `error` (états) |
-| Livre | neutres + `primary` |
-| File de révision | neutres + `primary` + `success` + `error` (états) |
+| Écran            | Familles présentes                                                    |
+| ---------------- | --------------------------------------------------------------------- |
+| Accueil          | neutres (`text`, `surface`, `border`, `card`) + `primary` + `success` |
+| Explorer         | neutres + `primary`                                                   |
+| Progression      | neutres + `primary` + `success` + `error` (états)                     |
+| Réglages         | neutres + `primary` + `success` + `error` (états)                     |
+| Livre            | neutres + `primary`                                                   |
+| File de révision | neutres + `primary` + `success` + `error` (états)                     |
 
 Plus aucune famille décorative (`rose`, `blue`, `purple`, `green`, `orange`, `teal`, `indigo`,
 `amber`, `violet`, `pink`…) n'apparaît dans `app/` ni `src/components/`.
@@ -87,13 +87,13 @@ couleur de palette : je ne l'ai pas touchée sans votre accord.
 
 ## 4. Vérifications exécutées
 
-| Contrôle | Résultat |
-| --- | --- |
-| `npx tsc --noEmit` | **0 erreur** |
-| `tests/design/sobriety.test.ts` (nouveau, 7 tests) | **7/7** |
-| `npx vitest run tests/design` | **182/182** (17 fichiers) |
-| `npx vitest run` | **1366 / 1385** — 19 échecs préexistants, inchangés |
-| `npx vite build` | **OK** (index 450,88 kB / gzip 127,43) — utilitaires `var(--on)` et `var(--scrim…)` bien émis |
+| Contrôle                                             | Résultat                                                                                                          |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `npx tsc --noEmit`                                   | **0 erreur**                                                                                                      |
+| `tests/design/sobriety.test.ts` (nouveau, 7 tests)   | **7/7**                                                                                                           |
+| `npx vitest run tests/design`                        | **182/182** (17 fichiers)                                                                                         |
+| `npx vitest run`                                     | **1366 / 1385** — 19 échecs préexistants, inchangés                                                               |
+| `npx vite build`                                     | **OK** (index 450,88 kB / gzip 127,43) — utilitaires `var(--on)` et `var(--scrim…)` bien émis                     |
 | `npm run verify` (tsc + eslint + tests + audit-plan) | **exit 0** · eslint **0 erreur** sur le périmètre `app src/components src/hooks src/store src/theme tests/design` |
 
 ## 5. NON VÉRIFIÉ (à dire franchement)

@@ -57,14 +57,8 @@ describe('stage C — seed', () => {
   });
 
   it('is byte-stable: same input → same output', () => {
-    const a = seedMinimalSeed(
-      { concepts: seed.concepts, relations: seed.relations },
-      DEFAULT_NOW,
-    );
-    const b = seedMinimalSeed(
-      { concepts: seed.concepts, relations: seed.relations },
-      DEFAULT_NOW,
-    );
+    const a = seedMinimalSeed({ concepts: seed.concepts, relations: seed.relations }, DEFAULT_NOW);
+    const b = seedMinimalSeed({ concepts: seed.concepts, relations: seed.relations }, DEFAULT_NOW);
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
 });

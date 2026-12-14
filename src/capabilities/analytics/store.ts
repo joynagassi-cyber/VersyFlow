@@ -19,6 +19,7 @@ import {
 } from '@/infrastructure/repository/mode-repositories';
 import { useProfileStore } from '@/store/profile-store';
 import { useProfileSyncStore } from '@/store/profile-sync-store';
+import { resolveActivityDate } from '@/lib/calendar-day';
 
 export interface RetentionPoint {
   date: string;
@@ -37,11 +38,11 @@ export interface AnalyticsState {
   getLearningTime: () => number;
 }
 
-function computeRetentionCurve(logs: ReviewLogEntry[]): RetentionPoint[] {
+export function computeRetentionCurve(logs: ReviewLogEntry[]): RetentionPoint[] {
   if (logs.length === 0) return [];
   const byDay = new Map<string, { total: number; recalled: number }>();
   for (const log of logs) {
-    const day = new Date(log.answeredAt).toISOString().slice(0, 10);
+    const day = resolveActivityDate(log.activityDate, log.answeredAt);
     const bucket = byDay.get(day) ?? { total: 0, recalled: 0 };
     bucket.total += 1;
     if (log.rating !== 'again') {

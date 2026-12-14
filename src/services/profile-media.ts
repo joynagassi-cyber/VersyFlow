@@ -24,9 +24,7 @@ const STORE = 'media';
 
 /** Clés historiques (`localStorage`), migrées à la première lecture. */
 function legacyKey(kind: ProfileMediaKind, owner: string): string {
-  return kind === 'avatar'
-    ? 'versyflow:profile:avatar'
-    : `versyflow:profile:cover:${owner}`;
+  return kind === 'avatar' ? 'versyflow:profile:avatar' : `versyflow:profile:cover:${owner}`;
 }
 
 function keyFor(kind: ProfileMediaKind, owner: string): string {
@@ -83,7 +81,11 @@ function transaction<T>(
     try {
       tx = db.transaction(STORE, mode);
     } catch (error) {
-      reject(error);
+      reject(
+        error instanceof Error
+          ? error
+          : new Error('profile-media: transaction impossible', { cause: error }),
+      );
       return;
     }
     const request = run(tx.objectStore(STORE));
@@ -93,13 +95,12 @@ function transaction<T>(
   });
 }
 
-async function readFromStore<T>(
-  db: IDBDatabase,
-  key: string,
-): Promise<T | undefined> {
+async function readFromStore<T>(db: IDBDatabase, key: string): Promise<T | undefined> {
   try {
-    return await transaction<T | undefined>(db, 'readonly', (store) =>
-      store.get(key) as IDBRequest<T | undefined>,
+    return await transaction<T | undefined>(
+      db,
+      'readonly',
+      (store) => store.get(key) as IDBRequest<T | undefined>,
     );
   } catch {
     return undefined;
@@ -147,9 +148,7 @@ export async function readProfileMedia<T>(
     const legacy = readLegacy<T>(kind, owner);
     if (legacy !== undefined) {
       try {
-        await transaction(db, 'readwrite', (store) =>
-          store.put(legacy, keyFor(kind, owner)),
-        );
+        await transaction(db, 'readwrite', (store) => store.put(legacy, keyFor(kind, owner)));
         dropLegacy(kind, owner);
       } catch {
         // La migration est un confort : on garde au moins l'image lue.
@@ -172,9 +171,7 @@ export async function writeProfileMedia<T>(
 ): Promise<void> {
   const db = await openDatabase();
   if (db) {
-    await transaction(db, 'readwrite', (store) =>
-      store.put(value, keyFor(kind, owner)),
-    );
+    await transaction(db, 'readwrite', (store) => store.put(value, keyFor(kind, owner)));
     dropLegacy(kind, owner);
     return;
   }
@@ -183,16 +180,11 @@ export async function writeProfileMedia<T>(
 }
 
 /** Supprime l'image (retour à l'initiale ou à la couverture par défaut). */
-export async function removeProfileMedia(
-  kind: ProfileMediaKind,
-  owner: string,
-): Promise<void> {
+export async function removeProfileMedia(kind: ProfileMediaKind, owner: string): Promise<void> {
   const db = await openDatabase();
   if (db) {
     try {
-      await transaction(db, 'readwrite', (store) =>
-        store.delete(keyFor(kind, owner)),
-      );
+      await transaction(db, 'readwrite', (store) => store.delete(keyFor(kind, owner)));
     } catch {
       // Rien à supprimer : la prochaine lecture retombera sur le défaut.
     }

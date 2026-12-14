@@ -28,9 +28,7 @@ function clampByte(n: number): number {
 }
 
 function toHex([r, g, b]: RgbTuple): string {
-  return `#${[r, g, b]
-    .map((v) => clampByte(v).toString(16).padStart(2, '0'))
-    .join('')}`;
+  return `#${[r, g, b].map((v) => clampByte(v).toString(16).padStart(2, '0')).join('')}`;
 }
 
 function srgbChannel(v: number): number {
@@ -39,11 +37,7 @@ function srgbChannel(v: number): number {
 }
 
 export function relativeLuminance(rgb: RgbTuple): number {
-  return (
-    0.2126 * srgbChannel(rgb[0]) +
-    0.7152 * srgbChannel(rgb[1]) +
-    0.0722 * srgbChannel(rgb[2])
-  );
+  return 0.2126 * srgbChannel(rgb[0]) + 0.7152 * srgbChannel(rgb[1]) + 0.0722 * srgbChannel(rgb[2]);
 }
 
 export function wcagContrast(a: RgbTuple, b: RgbTuple): number {
@@ -76,8 +70,7 @@ export function deriveProfileCoverFromSamples(
   samples: RgbTuple[],
   photoSignature = 'sample',
 ): LocalProfileCoverSpec {
-  const safeSamples: RgbTuple[] =
-    samples.length > 0 ? samples : [[72, 85, 99]];
+  const safeSamples: RgbTuple[] = samples.length > 0 ? samples : [[72, 85, 99]];
 
   let sumR = 0;
   let sumG = 0;
@@ -127,13 +120,9 @@ export function deriveProfileCoverFromSamples(
 
   const closest = ALL_THEMES.filter((theme) => theme.id !== 'obj-miroir').reduce(
     (best, theme) => {
-      const rgb = [1, 3, 5].map((offset) =>
-        parseInt(theme.color.slice(offset, offset + 2), 16),
-      );
+      const rgb = [1, 3, 5].map((offset) => parseInt(theme.color.slice(offset, offset + 2), 16));
       const distance =
-        2 * (rgb[0] - avg[0]) ** 2 +
-        4 * (rgb[1] - avg[1]) ** 2 +
-        (rgb[2] - avg[2]) ** 2;
+        2 * (rgb[0] - avg[0]) ** 2 + 4 * (rgb[1] - avg[1]) ** 2 + (rgb[2] - avg[2]) ** 2;
       return !best || distance < best.distance ? { id: theme.id, distance } : best;
     },
     null as { id: string; distance: number } | null,

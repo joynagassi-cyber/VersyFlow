@@ -254,9 +254,7 @@ export function previewNavigate(path: string): void {
  * Applique l'apparence reçue du laboratoire. Les stores n'étant pas persistés
  * vers le vrai stockage (mémoire), cette écriture ne quitte pas la frame.
  */
-export async function applyPreviewAppearance(
-  appearance: Record<string, unknown>,
-): Promise<void> {
+export async function applyPreviewAppearance(appearance: Record<string, unknown>): Promise<void> {
   const { useAppearanceStore } = await import('@/store/appearance-store');
   useAppearanceStore.setState(appearance as never);
 }

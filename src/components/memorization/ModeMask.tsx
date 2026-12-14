@@ -14,11 +14,7 @@ import { cn } from '@/lib/utils';
 import { hapticSuccess, hapticTap } from '@/lib/haptics';
 import { getComparisonEngine } from '@/services/recall-comparison-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
-import {
-  Rating as FsrsRating,
-  buildRatingPreviews,
-  evaluateLearningAttempt,
-} from '@/domains/fsrs';
+import { Rating as FsrsRating, buildRatingPreviews, evaluateLearningAttempt } from '@/domains/fsrs';
 import type { WorkspaceRateContext } from '@/hooks/useMemorizationWorkspace';
 import type { WordAttemptObservation } from '@/services/local-memorization-service';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
@@ -93,10 +89,8 @@ function forgottenFirst(record: MemorizationRecord | null | undefined): number[]
     .filter((entry) => entry.failedRecalls > 0)
     .sort(
       (a, b) =>
-        b.failedRecalls /
-          Math.max(1, (b.correctRecalls ?? 0) + b.failedRecalls) -
-          a.failedRecalls /
-            Math.max(1, (a.correctRecalls ?? 0) + a.failedRecalls) ||
+        b.failedRecalls / Math.max(1, (b.correctRecalls ?? 0) + b.failedRecalls) -
+          a.failedRecalls / Math.max(1, (a.correctRecalls ?? 0) + a.failedRecalls) ||
         b.failedRecalls - a.failedRecalls,
     )
     .map((entry) => entry.wordIndex);
@@ -175,40 +169,27 @@ export function ModeMask({
     const total = lexicalIndices.length;
     if (total === 0) return new Set<number>();
     const lexicalPosByWordIdx = new Map<number, number>();
-    lexicalIndices.forEach((wordIdx, pos) =>
-      lexicalPosByWordIdx.set(wordIdx, pos),
-    );
+    lexicalIndices.forEach((wordIdx, pos) => lexicalPosByWordIdx.set(wordIdx, pos));
     const mappedPriority = forgottenFirst(record)
       .map((wordIdx) => lexicalPosByWordIdx.get(wordIdx))
       .filter((pos): pos is number => pos !== undefined);
 
-    const lvl1 = spreadMaskedIndices(
-      maskedCountFor(1, total),
-      total,
-      mappedPriority,
-    );
+    const lvl1 = spreadMaskedIndices(maskedCountFor(1, total), total, mappedPriority);
     if (level === 1) {
       return new Set(lvl1.map((pos) => lexicalIndices[pos]));
     }
-    const lvl2 = spreadMaskedIndices(maskedCountFor(2, total), total, [
-      ...mappedPriority,
-      ...lvl1,
-    ]);
+    const lvl2 = spreadMaskedIndices(maskedCountFor(2, total), total, [...mappedPriority, ...lvl1]);
     if (level === 2) {
       return new Set(lvl2.map((pos) => lexicalIndices[pos]));
     }
-    const lvl3 = spreadMaskedIndices(maskedCountFor(3, total), total, [
-      ...mappedPriority,
-      ...lvl2,
-    ]);
+    const lvl3 = spreadMaskedIndices(maskedCountFor(3, total), total, [...mappedPriority, ...lvl2]);
     return new Set(lvl3.map((pos) => lexicalIndices[pos]));
   }, [level, record, lexicalIndices]);
 
   const masked = maskMode === 'auto' ? autoMasked : manualMasked;
-  const maskedIndices = useMemo(
-    () => [...masked].sort((a, b) => a - b),
-    [masked],
-  );
+  // `masked` est un Set : le spread convertit en tableau — Set n'a pas de
+  // `.toSorted()` (appeler `.toSorted()` ici lèverait un TypeError).
+  const maskedIndices = useMemo(() => [...masked].sort((a, b) => a - b), [masked]);
 
   const locked = checks !== null;
   const okCount = useMemo(
@@ -223,19 +204,13 @@ export function ModeMask({
 
   const effectiveMaskRatio = useMemo(() => {
     if (lexicalIndices.length === 0) return MASK_LEVELS[level - 1];
-    return Math.min(
-      1,
-      Math.max(0.15, maskedIndices.length / lexicalIndices.length),
-    );
+    return Math.min(1, Math.max(0.15, maskedIndices.length / lexicalIndices.length));
   }, [lexicalIndices.length, maskedIndices.length, level]);
 
   const repeatedOccurrenceMisses = useMemo(() => {
     if (!checks) return 0;
     return checks.filter(
-      (c) =>
-        !c.correct &&
-        c.normalizedKey &&
-        (occurrenceCounts.get(c.normalizedKey) ?? 1) > 1,
+      (c) => !c.correct && c.normalizedKey && (occurrenceCounts.get(c.normalizedKey) ?? 1) > 1,
     ).length;
   }, [checks, occurrenceCounts]);
 
@@ -335,8 +310,7 @@ export function ModeMask({
         foldedExpected.length === 0
           ? true
           : given.length > 0 &&
-            (comparisonEngine.normalize(given) === normalizedKey ||
-              foldedGiven === foldedExpected);
+            (comparisonEngine.normalize(given) === normalizedKey || foldedGiven === foldedExpected);
       return {
         index,
         expected,
@@ -349,8 +323,7 @@ export function ModeMask({
     setChecks(result);
     setSavedRating(false);
     setSaveError(false);
-    const ratio =
-      result.filter((check) => check.correct).length / result.length;
+    const ratio = result.filter((check) => check.correct).length / result.length;
     onRecommendNext?.(ratio);
   };
 
@@ -393,8 +366,7 @@ export function ModeMask({
     }
   };
 
-  const checkFor = (index: number) =>
-    checks?.find((check) => check.index === index);
+  const checkFor = (index: number) => checks?.find((check) => check.index === index);
 
   const maskedHeaderCount =
     maskedIndices.length === 1
@@ -538,6 +510,7 @@ export function ModeMask({
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') {
                       event.preventDefault();
+                      if (event.nativeEvent.isComposing || event.keyCode === 229) return;
                       const pos = maskedIndices.indexOf(index);
                       const nextIndex = maskedIndices[pos + 1];
                       if (nextIndex !== undefined) {
@@ -577,20 +550,16 @@ export function ModeMask({
         className="mem4-note"
       >
         {checks
-          ? t(
-              'workspace.wordsFoundSummary',
-              '{{correct}} / {{total}} mots retrouvés',
-              { correct: okCount, total: checks.length },
-            )
+          ? t('workspace.wordsFoundSummary', '{{correct}} / {{total}} mots retrouvés', {
+              correct: okCount,
+              total: checks.length,
+            })
           : maskMode === 'auto'
             ? t(
                 'workspace.typeHint',
                 'Écrivez dans les cases : c’est la mémoire qui parle, pas le texte.',
               )
-            : t(
-                'workspace.manualMaskHint',
-                'Touchez les mots que vous voulez masquer.',
-              )}
+            : t('workspace.manualMaskHint', 'Touchez les mots que vous voulez masquer.')}
       </p>
 
       {/* Dock d'action principal */}
@@ -657,10 +626,7 @@ export function ModeMask({
             </p>
           )}
           {savedRating && (
-            <p
-              role="status"
-              className="text-center text-xs font-semibold text-success"
-            >
+            <p role="status" className="text-center text-xs font-semibold text-success">
               {copy.maskSaved}
             </p>
           )}

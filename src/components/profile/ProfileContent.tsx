@@ -33,10 +33,7 @@ import { getTranslationDisplayInfo } from '@/services/bible-translation-names';
 import { fireAndForget } from '@/lib/fire-and-forget';
 import { ProfileCover } from '@/components/profile/ProfileCover';
 import { ImageCropperDialog } from '@/components/profile/ImageCropperDialog';
-import {
-  readProfileMedia,
-  writeProfileMedia,
-} from '@/services/profile-media';
+import { readProfileMedia, writeProfileMedia } from '@/services/profile-media';
 import { formatProgressLabel } from '@/lib/progress-label';
 
 function StatTile({ value, label }: { value: number | null; label: string }) {
@@ -70,11 +67,7 @@ export function ProfileContent() {
   );
 
   useEffect(() => {
-    if (
-      !localStorage.getItem('versyflow:profile:name') &&
-      activeProfile?.displayName &&
-      !editing
-    ) {
+    if (!localStorage.getItem('versyflow:profile:name') && activeProfile?.displayName && !editing) {
       setName(activeProfile.displayName);
     }
   }, [activeProfile?.displayName, editing]);
@@ -135,9 +128,7 @@ export function ProfileContent() {
       setPhotoCrop(null);
       setPhotoError('');
     } catch {
-      setPhotoError(
-        t('common.actionFailed', 'L’action a échoué. Réessayez.'),
-      );
+      setPhotoError(t('common.actionFailed', 'L’action a échoué. Réessayez.'));
       setPhotoCrop(null);
     }
   };
@@ -194,12 +185,7 @@ export function ProfileContent() {
       setStatsLoading(true);
       try {
         const service = getMemorizationService(profileId);
-        const progress = new ProgressService(
-          service,
-          getFsrsEngine(),
-          undefined,
-          profileId,
-        );
+        const progress = new ProgressService(service, getFsrsEngine(), undefined, profileId);
         const data = await progress.getStats();
         if (!cancelled) setStats(data);
       } catch {
@@ -216,8 +202,7 @@ export function ProfileContent() {
     };
   }, [profileId, statsAttempt]);
 
-  const displayName =
-    name || activeProfile?.displayName || user?.display_name || '';
+  const displayName = name || activeProfile?.displayName || user?.display_name || '';
   const hasPhoto = photo.startsWith('data:image/');
   const translationInfo = getTranslationDisplayInfo(bibleTranslation);
 
@@ -226,9 +211,7 @@ export function ProfileContent() {
   // mettre l'application dans un état où chaque lecture de chapitre échoue,
   // et l'écran de réglages n'offrait aucun moyen de revenir.
   const toggleTranslation = () => {
-    const shipped = DEFAULT_BIBLE_TRANSLATIONS.filter((t) => t.available).map(
-      (t) => t.id,
-    );
+    const shipped = DEFAULT_BIBLE_TRANSLATIONS.filter((t) => t.available).map((t) => t.id);
     if (shipped.length < 2) {
       navigate('/settings/available-translations');
       return;
@@ -305,7 +288,11 @@ export function ProfileContent() {
                   onChange={(e) => setName(e.target.value)}
                   onBlur={saveName}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter') saveName();
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                      saveName();
+                    }
                     if (e.key === 'Escape') setEditing(false);
                   }}
                   aria-label={t('profile.setName', 'Définir un nom')}
@@ -381,10 +368,7 @@ export function ProfileContent() {
         // d'écran que les « — » vont devenir des chiffres.
         aria-busy={statsLoading}
       >
-        <StatTile
-          value={stats?.streakCount ?? null}
-          label={t('progress.streak', 'Série')}
-        />
+        <StatTile value={stats?.streakCount ?? null} label={t('progress.streak', 'Série')} />
         {/* Un gabarit qui porte le nombre ne s'affiche pas sans nombre : la
               tuile garde son libellé neutre et sa valeur reste « — » (D15). */}
         <StatTile
@@ -419,10 +403,7 @@ export function ProfileContent() {
                 )
           }
         />
-        <StatTile
-          value={stats?.dueForReview ?? null}
-          label={t('progress.toReview', 'À réviser')}
-        />
+        <StatTile value={stats?.dueForReview ?? null} label={t('progress.toReview', 'À réviser')} />
       </div>
 
       {/* ── Preferences ── */}

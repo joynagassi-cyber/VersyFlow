@@ -63,11 +63,8 @@ const TR = {
 };
 
 const GOLD = new Set(['fr', 'en']);
-const lines = (v) => [
-  `    zoom: '${v[0]}',`,
-  `    zoomIn: '${v[1]}',`,
-  `    zoomOut: '${v[2]}',`,
-].join('\n');
+const lines = (v) =>
+  [`    zoom: '${v[0]}',`, `    zoomIn: '${v[1]}',`, `    zoomOut: '${v[2]}',`].join('\n');
 
 let patched = 0;
 const skipped = [];

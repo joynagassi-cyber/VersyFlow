@@ -13,9 +13,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import {
-  BIBLE_DATASET_CATALOG,
-} from '@/services/bible-text-service';
+import { BIBLE_DATASET_CATALOG } from '@/services/bible-text-service';
 import {
   groupTranslationsByLanguage,
   sortTranslationsInLanguage,
@@ -39,7 +37,16 @@ describe('groupTranslationsByLanguage — audit on the real catalogue', () => {
     const en = groups.find((g) => g.language === 'Anglais');
 
     expect(fr?.ids).toEqual(['lsg', 'frlsg-eb', 'ostervald', 'darby', 'francrampon']);
-    expect(en?.ids).toEqual(['kujv', 'web', 'webu', 'asv', 'bsb', 'en-beb', 'en-webster', 'en-ylt']);
+    expect(en?.ids).toEqual([
+      'kujv',
+      'web',
+      'webu',
+      'asv',
+      'bsb',
+      'en-beb',
+      'en-webster',
+      'en-ylt',
+    ]);
 
     // Preferred prefix = exactly the 8 PREFERRED_TRANSLATION_ORDER entries that
     // belong to the group, in that order.

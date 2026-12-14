@@ -3,7 +3,7 @@
  * Business logic for family CRUD and member management
  */
 
-import type { Family, FamilyMembership, FamilyRole, MembershipStatus } from './entities';
+import type { Family, FamilyMembership, FamilyRole } from './entities';
 import type { IFamilyRepository } from './repository';
 import { eventBus, DomainEventTypes } from '@/domains';
 import { DEFAULT_FAMILY_ICON } from '@/lib/family-icon';
@@ -11,15 +11,20 @@ import { DEFAULT_FAMILY_ICON } from '@/lib/family-icon';
 export class FamilyService {
   constructor(private repository: IFamilyRepository) {}
 
-  async create(ownerId: string, name: string, color = '#E91E8C', icon = DEFAULT_FAMILY_ICON): Promise<Family> {
+  async create(
+    ownerId: string,
+    name: string,
+    color = '#E91E8C',
+    icon = DEFAULT_FAMILY_ICON,
+  ): Promise<Family> {
     // `createdAt` is assigned by the repository, not the service.
     const family = await this.repository.create({ ownerId, name, color, icon });
 
     // Auto-add owner as member (repository assigns id/createdAt/joinedAt).
     await this.repository.addMember(family.id, {
       accountId: ownerId,
-      role: 'owner' as FamilyRole,
-      status: 'active' as MembershipStatus,
+      role: 'owner',
+      status: 'active',
     });
 
     eventBus.emit({
@@ -48,7 +53,7 @@ export class FamilyService {
     const membership = await this.repository.addMember(familyId, {
       accountId,
       role,
-      status: 'pending' as MembershipStatus,
+      status: 'pending',
     });
 
     eventBus.emit({

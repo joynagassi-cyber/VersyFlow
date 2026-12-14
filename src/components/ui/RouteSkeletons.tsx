@@ -68,8 +68,7 @@ import {
   WorkspaceSkeleton,
 } from '@/components/ui/ScreenSkeletons';
 
-export type SkeletonKind =
-  'reader' | 'exercise' | 'workspace' | 'list' | 'dashboard' | 'form';
+export type SkeletonKind = 'reader' | 'exercise' | 'workspace' | 'list' | 'dashboard' | 'form';
 
 /** Routes dont la forme est une page de lecture longue (texte serif). */
 const READER_ROUTES = ['/bible/explorer', '/semantic/verse', '/comparison/'];
@@ -104,17 +103,10 @@ const LIST_ROUTES = [
 ];
 
 /** Tableaux de bord : tuiles de chiffres puis graphiques. */
-const DASHBOARD_ROUTES = [
-  '/tabs/progress',
-  '/tabs/home',
-  '/tabs/explore',
-  '/analytics/',
-];
+const DASHBOARD_ROUTES = ['/tabs/progress', '/tabs/home', '/tabs/explore', '/analytics/'];
 
 function startsWithAny(pathname: string, prefixes: string[]): boolean {
-  return prefixes.some(
-    (prefix) => pathname === prefix || pathname.startsWith(prefix),
-  );
+  return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(prefix));
 }
 
 /**
@@ -176,13 +168,7 @@ function FormSkeleton({ label }: { label: string }) {
 }
 
 /** Un repli d'attente par famille de forme. */
-export function RouteSkeleton({
-  kind,
-  label,
-}: {
-  kind: SkeletonKind;
-  label: string;
-}) {
+export function RouteSkeleton({ kind, label }: { kind: SkeletonKind; label: string }) {
   switch (kind) {
     case 'reader':
       return <BibleReaderSkeleton label={label} />;
@@ -242,37 +228,24 @@ export function RouteFallback() {
   // Une capture d'état vide (5 à 20 éléments sur une page pleine) ne réserve
   // pas la place du contenu : elle est traitée plus bas, après les formes
   // dessinées à la main. Voir `isMeasuredLayoutComplete`.
-  const measuredComplete = measured
-    ? isMeasuredLayoutComplete(measured.layout)
-    : false;
+  const measuredComplete = measured ? isMeasuredLayoutComplete(measured.layout) : false;
   if (measured && measuredComplete) {
     const { key, fallback } = LABELS[skeletonKindFor(pathname)];
-    return (
-      <MeasuredRouteSkeleton path={measuredPath} label={t(key, fallback)} />
-    );
+    return <MeasuredRouteSkeleton path={measuredPath} label={t(key, fallback)} />;
   }
   const pagePath = pathname.replace(/\/$/, '') || '/';
   const PageSkeleton =
     PAGE_SKELETONS[pagePath as keyof typeof PAGE_SKELETONS] ??
-    (pagePath.startsWith('/family/member/')
-      ? FamilyMemberSkeleton
-      : undefined) ??
-    (pagePath.startsWith('/semantic/node/')
-      ? SemanticNodeSkeleton
-      : undefined) ??
-    (pagePath.startsWith('/semantic/concept/')
-      ? SemanticConceptSkeleton
-      : undefined);
+    (pagePath.startsWith('/family/member/') ? FamilyMemberSkeleton : undefined) ??
+    (pagePath.startsWith('/semantic/node/') ? SemanticNodeSkeleton : undefined) ??
+    (pagePath.startsWith('/semantic/concept/') ? SemanticConceptSkeleton : undefined);
   if (PageSkeleton) {
     const { key, fallback } = LABELS[skeletonKindFor(pathname)];
     return <PageSkeleton label={t(key, fallback)} />;
   }
   const passage = /^\/bible\/explorer\/([^/]+)\/(\d+)\/?$/.exec(pathname);
   if (passage) {
-    const bookName = bibleBookName(
-      passage[1],
-      i18n.resolvedLanguage || i18n.language,
-    );
+    const bookName = bibleBookName(passage[1], i18n.resolvedLanguage || i18n.language);
     const chapter = Number(passage[2]);
     return (
       <div className="mx-auto w-full max-w-prose px-6">
@@ -288,9 +261,7 @@ export function RouteFallback() {
   // de famille qui ne correspond pas à cet écran (`/search`, `/settings/*`).
   if (measured) {
     const { key, fallback } = LABELS[skeletonKindFor(pathname)];
-    return (
-      <MeasuredRouteSkeleton path={measuredPath} label={t(key, fallback)} />
-    );
+    return <MeasuredRouteSkeleton path={measuredPath} label={t(key, fallback)} />;
   }
   const kind = skeletonKindFor(pathname);
   const { key, fallback } = LABELS[kind];

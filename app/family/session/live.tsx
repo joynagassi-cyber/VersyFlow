@@ -3,19 +3,11 @@
 import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  Tick02Icon as Tick,
-  Cancel01Icon as Cancel,
-} from '@/components/ui/solar-icons';
+import { Tick02Icon as Tick, Cancel01Icon as Cancel } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
-import {
-  HintNote,
-  MemberAvatar,
-  ProgressBar,
-  SectionCard,
-} from '@/components/family/FamilyKit';
+import { HintNote, MemberAvatar, ProgressBar, SectionCard } from '@/components/family/FamilyKit';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
 import { useFamilyRoomStore } from '@/store/family-room-store';
@@ -31,10 +23,7 @@ export default function FamilySessionLiveScreen() {
   const endSession = useFamilyRoomStore((s) => s.endSession);
 
   const session = useMemo(
-    () =>
-      sessions.find(
-        (s) => !signedOut && s.id === sessionId && s.familyId === familyId,
-      ) ?? null,
+    () => sessions.find((s) => !signedOut && s.id === sessionId && s.familyId === familyId) ?? null,
     [sessions, sessionId, familyId, signedOut],
   );
   const personal = session?.cards[me];
@@ -62,10 +51,7 @@ export default function FamilySessionLiveScreen() {
   }
 
   const canRecord =
-    !signedOut &&
-    !!me &&
-    session.participants.some((p) => p.name === me) &&
-    !session.endedAt;
+    !signedOut && !!me && session.participants.some((p) => p.name === me) && !session.endedAt;
   const mark = (isKnown: boolean) => {
     if (!canRecord) return;
     recordCards(session.id, me, known + (isKnown ? 1 : 0), total + 1);
@@ -111,18 +97,10 @@ export default function FamilySessionLiveScreen() {
                   : t('familyPlus.modeMasking', 'Masquage')}
             </span>
           </div>
-          <ProgressBar
-            className="mt-1.5"
-            value={known}
-            max={total}
-            label={session.passage}
-          />
+          <ProgressBar className="mt-1.5" value={known} max={total} label={session.passage} />
         </SectionCard>
 
-        <p
-          id="family-session-action-hint"
-          className="text-sm text-text-secondary"
-        >
+        <p id="family-session-action-hint" className="text-sm text-text-secondary">
           {t('familyPlus.localSessionActions')}
         </p>
         <div className="grid grid-cols-2 gap-2">
@@ -155,12 +133,8 @@ export default function FamilySessionLiveScreen() {
                   muted={participant.state !== 'online'}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm text-text-primary">
-                    {participant.name}
-                  </p>
-                  <p className="text-xs text-text-muted">
-                    {t('familyPlus.localParticipantState')}
-                  </p>
+                  <p className="truncate text-sm text-text-primary">{participant.name}</p>
+                  <p className="text-xs text-text-muted">{t('familyPlus.localParticipantState')}</p>
                 </div>
               </li>
             ))}

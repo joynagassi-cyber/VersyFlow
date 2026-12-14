@@ -18,7 +18,12 @@ if (cfg.resultType === 'success') {
       // matchPath(request, readJson?, fileExists?, extensions?) — the last
       // arg is the array of file extensions to try for "file"-type paths.
       const resolved = matchPath(request, undefined, undefined, [
-        '.ts', '.tsx', '.js', '.jsx', '.json', '.node',
+        '.ts',
+        '.tsx',
+        '.js',
+        '.jsx',
+        '.json',
+        '.node',
       ]);
       if (resolved && resolved !== request) {
         return originalResolve.call(this, resolved, ...args);

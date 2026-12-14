@@ -68,7 +68,9 @@ describe('couche de fond — É1', () => {
     // sans `color-mix`, seule la déclaration fautive disparaît.
     const beforeSupports = block;
     expect(beforeSupports).toContain('background-color: var(--color-background)');
-    expect(beforeSupports).toContain('background-image: var(--app-bg-image, var(--theme-image, none))');
+    expect(beforeSupports).toContain(
+      'background-image: var(--app-bg-image, var(--theme-image, none))',
+    );
   });
 
   it('rend transparente toute la chaîne jusqu’au scroll interne d’Ionic', () => {
@@ -80,7 +82,9 @@ describe('couche de fond — É1', () => {
   });
 
   it('laisse les toiles d’écran transparentes sans toucher aux champs', () => {
-    expect(css).toMatch(/\[class\*='bg-background'\]:is\(div\)\s*\{[^}]*background-color:\s*transparent/);
+    expect(css).toMatch(
+      /\[class\*='bg-background'\]:is\(div\)\s*\{[^}]*background-color:\s*transparent/,
+    );
     // Les champs de saisie ne sont pas des <div> : ils gardent leur surface.
     expect(css).not.toMatch(/\[class\*='bg-background'\]\s*\{/);
   });

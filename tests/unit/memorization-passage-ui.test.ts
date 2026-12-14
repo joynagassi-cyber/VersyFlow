@@ -4,7 +4,7 @@
  */
 
 import { SessionEngine } from '@/domains/memorization/session-engine';
-import { ContentReference, MemorizationTarget } from '@/domains/memorization/entities';
+import type { ContentReference, MemorizationTarget } from '@/domains/memorization/entities';
 
 describe('Phase 8.5 — Passage Session UI Logic', () => {
   const passageTexts = [
@@ -86,7 +86,7 @@ describe('Phase 8.5 — Passage Session UI Logic', () => {
       engine.startPreview();
 
       // Verse 0: reveal all words
-      const words0 = passageTexts[0].split(/\s+/).filter(w => w.length > 0);
+      const words0 = passageTexts[0].split(/\s+/).filter((w) => w.length > 0);
       for (let i = 0; i < words0.length; i++) {
         engine.revealNextWord();
       }
@@ -98,7 +98,7 @@ describe('Phase 8.5 — Passage Session UI Logic', () => {
       expect(engine.getState().wordsRevealed).toBe(0);
 
       // Verse 1: reveal all words
-      const words1 = passageTexts[1].split(/\s+/).filter(w => w.length > 0);
+      const words1 = passageTexts[1].split(/\s+/).filter((w) => w.length > 0);
       for (let i = 0; i < words1.length; i++) {
         engine.revealNextWord();
       }
@@ -110,7 +110,7 @@ describe('Phase 8.5 — Passage Session UI Logic', () => {
       expect(engine.getState().wordsRevealed).toBe(0);
 
       // Verse 2: reveal all words
-      const words2 = passageTexts[2].split(/\s+/).filter(w => w.length > 0);
+      const words2 = passageTexts[2].split(/\s+/).filter((w) => w.length > 0);
       for (let i = 0; i < words2.length; i++) {
         engine.revealNextWord();
       }
@@ -126,13 +126,13 @@ describe('Phase 8.5 — Passage Session UI Logic', () => {
       engine.startPreview();
 
       // Complete verse 0
-      const words0 = passageTexts[0].split(/\s+/).filter(w => w.length > 0);
+      const words0 = passageTexts[0].split(/\s+/).filter((w) => w.length > 0);
       for (let i = 0; i < words0.length; i++) engine.revealNextWord();
 
       // Move to verse 1
       engine.revealNextVerse();
       // Complete verse 1
-      const words1 = passageTexts[1].split(/\s+/).filter(w => w.length > 0);
+      const words1 = passageTexts[1].split(/\s+/).filter((w) => w.length > 0);
       for (let i = 0; i < words1.length; i++) engine.revealNextWord();
 
       // Overall passage progress: 2/3 verses complete
@@ -178,7 +178,11 @@ describe('Phase 8.5 — Passage Session UI Logic', () => {
       const reference = 'Jean 3:16';
       const rating = 'good';
 
-      const params = { rating, reference } as { rating: string; reference: string; targetType?: string };
+      const params = { rating, reference } as {
+        rating: string;
+        reference: string;
+        targetType?: string;
+      };
       const isPassage = params.targetType === 'passage';
 
       expect(isPassage).toBe(false);

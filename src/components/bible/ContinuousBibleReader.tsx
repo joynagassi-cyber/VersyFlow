@@ -94,13 +94,22 @@ export default function ContinuousBibleReader({
   const pendingScroll = useRef<{ element: HTMLElement; height: number; top: number } | null>(null);
 
   const initialData = loaded[`${translationId}:${initialBookId}:${initialChapter}`];
-  const arrivalVerse = useVerseArrival(root, `${translationId}:${initialBookId}:${initialChapter}`, initialVerse, Boolean(initialData));
+  const arrivalVerse = useVerseArrival(
+    root,
+    `${translationId}:${initialBookId}:${initialChapter}`,
+    initialVerse,
+    Boolean(initialData),
+  );
 
   const loadPrevious = useCallback(() => {
     if (range.start <= 0) return;
     const scroller = root.current?.closest<HTMLElement>('.app-canvas');
     if (scroller && !pendingScroll.current) {
-      pendingScroll.current = { element: scroller, height: scroller.scrollHeight, top: scroller.scrollTop };
+      pendingScroll.current = {
+        element: scroller,
+        height: scroller.scrollHeight,
+        top: scroller.scrollTop,
+      };
     }
     setRange((current) => ({ ...current, start: Math.max(0, current.start - 1) }));
   }, [range.start]);
@@ -129,12 +138,14 @@ export default function ContinuousBibleReader({
       if (!ref) continue;
       const key = `${translationId}:${ref.bookId}:${ref.chapter}`;
       if (key in loaded || failures[key]) continue;
-      void getChapter(ref.bookId, ref.chapter).then((data) => {
-        if (cancelled) return;
-        setLoaded((current) => (key in current ? current : { ...current, [key]: data }));
-      }).catch(() => {
-        if (!cancelled) setFailures((current) => ({ ...current, [key]: true }));
-      });
+      void getChapter(ref.bookId, ref.chapter)
+        .then((data) => {
+          if (cancelled) return;
+          setLoaded((current) => (key in current ? current : { ...current, [key]: data }));
+        })
+        .catch(() => {
+          if (!cancelled) setFailures((current) => ({ ...current, [key]: true }));
+        });
     }
     return () => {
       cancelled = true;
@@ -201,7 +212,7 @@ export default function ContinuousBibleReader({
   const selectedData =
     selection == null
       ? null
-      : loaded[`${translationId}:${selection.bookId}:${selection.chapter}`] ?? null;
+      : (loaded[`${translationId}:${selection.bookId}:${selection.chapter}`] ?? null);
 
   return (
     <div className="continuous-reader" data-continuous={continuous ? 'true' : 'false'} ref={root}>
@@ -236,20 +247,71 @@ export default function ContinuousBibleReader({
             chapters[position - 1]?.bookId !== ref.bookId;
           const key = `${translationId}:${ref.bookId}:${ref.chapter}`;
           const meta = index.books.find((book) => book.id === ref.bookId);
-          const bookName = bibleBookName(ref.bookId, i18n.resolvedLanguage || i18n.language, meta?.name);
+          const bookName = bibleBookName(
+            ref.bookId,
+            i18n.resolvedLanguage || i18n.language,
+            meta?.name,
+          );
           if (failures[key] || data === null) {
-            return <section key={key} className="reading-chapter py-8 md:py-12">
-              <BibleChapterHeading bookName={bookName} chapter={ref.chapter} translation={showBook ? translationId : undefined} showBookTitle={showBook} />
-              <p role="alert" className="max-w-prose text-base leading-relaxed text-text-secondary">{failures[key] ? t('reader.chapterReadError', 'Le texte n’a pas pu être lu. Les passages déjà ouverts restent disponibles.') : t('bible.chapterNotInTranslation', 'Ce chapitre n’est pas présent dans cette traduction.')}</p>
-              <button type="button" className="touch-target mt-4 min-h-12 text-primary underline underline-offset-4" onClick={() => {
-                setLoaded((current) => { const copy = { ...current }; delete copy[key]; return copy; });
-                setFailures((current) => { const copy = { ...current }; delete copy[key]; return copy; });
-                setAttempt((value) => value + 1);
-              }}>{t('common.retry', 'Réessayer')}</button>
-            </section>;
+            return (
+              <section key={key} className="reading-chapter py-8 md:py-12">
+                <BibleChapterHeading
+                  bookName={bookName}
+                  chapter={ref.chapter}
+                  translation={showBook ? translationId : undefined}
+                  showBookTitle={showBook}
+                />
+                <p
+                  role="alert"
+                  className="max-w-prose text-base leading-relaxed text-text-secondary"
+                >
+                  {failures[key]
+                    ? t(
+                        'reader.chapterReadError',
+                        'Le texte n’a pas pu être lu. Les passages déjà ouverts restent disponibles.',
+                      )
+                    : t(
+                        'bible.chapterNotInTranslation',
+                        'Ce chapitre n’est pas présent dans cette traduction.',
+                      )}
+                </p>
+                <button
+                  type="button"
+                  className="touch-target mt-4 min-h-12 text-primary underline underline-offset-4"
+                  onClick={() => {
+                    setLoaded((current) => {
+                      const copy = { ...current };
+                      delete copy[key];
+                      return copy;
+                    });
+                    setFailures((current) => {
+                      const copy = { ...current };
+                      delete copy[key];
+                      return copy;
+                    });
+                    setAttempt((value) => value + 1);
+                  }}
+                >
+                  {t('common.retry', 'Réessayer')}
+                </button>
+              </section>
+            );
           }
           if (data === undefined) {
-            return <BibleReaderSkeleton key={key} bookName={bookName} chapter={ref.chapter} translation={showBook ? translationId : undefined} showBookTitle={showBook} label={t('reader.loadingPassage', { book: bookName, chapter: ref.chapter, defaultValue: `Ouverture de ${bookName} ${ref.chapter}…` })} />;
+            return (
+              <BibleReaderSkeleton
+                key={key}
+                bookName={bookName}
+                chapter={ref.chapter}
+                translation={showBook ? translationId : undefined}
+                showBookTitle={showBook}
+                label={t('reader.loadingPassage', {
+                  book: bookName,
+                  chapter: ref.chapter,
+                  defaultValue: `Ouverture de ${bookName} ${ref.chapter}…`,
+                })}
+              />
+            );
           }
           return (
             <ManuscriptView
@@ -265,10 +327,12 @@ export default function ContinuousBibleReader({
               translationId={showBook ? translationId : undefined}
               chapter={ref.chapter}
               isArrivalChapter={ref.bookId === initialBookId && ref.chapter === initialChapter}
-              arrivalVerse={ref.bookId === initialBookId && ref.chapter === initialChapter ? arrivalVerse : null}
+              arrivalVerse={
+                ref.bookId === initialBookId && ref.chapter === initialChapter ? arrivalVerse : null
+              }
               verses={data.verses}
               tags={isSelectedChapter ? tags : null}
-              selectedVerses={isSelectedChapter ? selection?.verses ?? [] : []}
+              selectedVerses={isSelectedChapter ? (selection?.verses ?? []) : []}
               onToggleVerse={(verse) => toggleVerse(ref.bookId, ref.chapter, verse)}
             />
           );
@@ -304,7 +368,9 @@ export default function ContinuousBibleReader({
       )}
       {/* A final verse needs room below it to land at the same reading position
           as a middle verse, rather than being clamped to the screen bottom. */}
-      {!continuous && initialVerse != null && <div aria-hidden="true" className="pointer-events-none h-[70dvh]" />}
+      {!continuous && initialVerse != null && (
+        <div aria-hidden="true" className="pointer-events-none h-[70dvh]" />
+      )}
       {selection && (
         <VerseActionBar
           bookId={selection.bookId}

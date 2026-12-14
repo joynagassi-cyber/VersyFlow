@@ -9,7 +9,8 @@
 export interface StreakRecord {
   id: string;
   userId: string;
-  streakDate: string; // 'YYYY-MM-DD'
+  /** Civil date (`YYYY-MM-DD`) captured from the device-local timezone at write time. */
+  streakDate: string;
   versesMemorized: number;
   reviewsCompleted: number;
   sessionDurationMinutes: number;

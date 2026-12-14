@@ -7,7 +7,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { TsFsrsEngine } from '@/domains/fsrs/ts-fsrs-engine';
 import { Rating, type IFsrsEngine, type FsrsState } from '@/domains/fsrs/engine';
 import { getFsrsEngine, resetFsrsEngine, isWasmAvailable } from '@/services/fsrs-factory';
-import { fsrs, createEmptyCard, TypeConvert } from 'ts-fsrs';
+import { TypeConvert } from 'ts-fsrs';
 
 describe('FSRS Engine API Tests', () => {
   let engine: IFsrsEngine;
@@ -188,17 +188,15 @@ describe('FSRS Engine API Tests', () => {
       expect(r4.scheduledDays).toBe(1);
     });
 
-    it('vector 6: review after 7 days elapsed, GOOD(3)', async () => {
+    it('vector 6: subsequent review, GOOD(3)', async () => {
       const state = await engine.newState(0);
       const r1 = await engine.review(state, Rating.AGAIN);
       const r2 = await engine.review(r1.state, Rating.GOOD);
       const r3 = await engine.review(r2.state, Rating.EASY);
       const r4 = await engine.review(r3.state, Rating.HARD);
-      // Simulate 7 days passing
-      const future = new Date(Date.now() + 7 * 86400000);
       const r5 = await engine.review(r4.state, Rating.GOOD);
-      // We cannot directly pass a custom date to review() in our adapter,
-      // but we verify the engine runs without error and produces valid output
+      // The adapter has no injected clock; verify a successive review still
+      // produces a valid state.
       expect(r5.state.stability).toBeGreaterThan(0);
       expect(r5.state.repetitions).toBe(5);
     });
@@ -243,9 +241,36 @@ describe('FSRS Engine API Tests', () => {
   describe('getDueItems', () => {
     it('filters items where elapsedDays >= lastInterval', () => {
       const states: FsrsState[] = [
-        { stability: 1, difficulty: 5, recallProbability: 0.8, lastInterval: 3, nextInterval: 3, elapsedDays: 5, repetitions: 2, requestedRetention: 0.9 },
-        { stability: 2, difficulty: 4, recallProbability: 0.85, lastInterval: 5, nextInterval: 5, elapsedDays: 3, repetitions: 3, requestedRetention: 0.9 },
-        { stability: 3, difficulty: 3, recallProbability: 0.9, lastInterval: 7, nextInterval: 7, elapsedDays: 7, repetitions: 4, requestedRetention: 0.9 },
+        {
+          stability: 1,
+          difficulty: 5,
+          recallProbability: 0.8,
+          lastInterval: 3,
+          nextInterval: 3,
+          elapsedDays: 5,
+          repetitions: 2,
+          requestedRetention: 0.9,
+        },
+        {
+          stability: 2,
+          difficulty: 4,
+          recallProbability: 0.85,
+          lastInterval: 5,
+          nextInterval: 5,
+          elapsedDays: 3,
+          repetitions: 3,
+          requestedRetention: 0.9,
+        },
+        {
+          stability: 3,
+          difficulty: 3,
+          recallProbability: 0.9,
+          lastInterval: 7,
+          nextInterval: 7,
+          elapsedDays: 7,
+          repetitions: 4,
+          requestedRetention: 0.9,
+        },
       ];
       const due = engine.getDueItems(states, new Date());
       // state[0]: 5>=3 true, state[1]: 3>=5 false, state[2]: 7>=7 true
@@ -254,7 +279,16 @@ describe('FSRS Engine API Tests', () => {
 
     it('returns empty array when no items are due', () => {
       const states: FsrsState[] = [
-        { stability: 1, difficulty: 5, recallProbability: 0.8, lastInterval: 3, nextInterval: 3, elapsedDays: 1, repetitions: 2, requestedRetention: 0.9 },
+        {
+          stability: 1,
+          difficulty: 5,
+          recallProbability: 0.8,
+          lastInterval: 3,
+          nextInterval: 3,
+          elapsedDays: 1,
+          repetitions: 2,
+          requestedRetention: 0.9,
+        },
       ];
       const due = engine.getDueItems(states, new Date());
       expect(due).toEqual([]);
@@ -262,7 +296,16 @@ describe('FSRS Engine API Tests', () => {
 
     it('ignores items with lastInterval=0', () => {
       const states: FsrsState[] = [
-        { stability: 0, difficulty: 0, recallProbability: 0, lastInterval: 0, nextInterval: 1, elapsedDays: 0, repetitions: 0, requestedRetention: 0.9 },
+        {
+          stability: 0,
+          difficulty: 0,
+          recallProbability: 0,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          repetitions: 0,
+          requestedRetention: 0.9,
+        },
       ];
       const due = engine.getDueItems(states, new Date());
       expect(due).toEqual([]);

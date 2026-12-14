@@ -8,11 +8,7 @@ const alpha = (token) => `color-mix(in srgb, ${token} calc(<alpha-value> * 100%)
 
 /** @type {import('tailwindcss').Config} */
 const config = {
-  content: [
-    './index.html',
-    './src/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-  ],
+  content: ['./index.html', './src/**/*.{ts,tsx}', './app/**/*.{ts,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
@@ -28,7 +24,10 @@ const config = {
         // card / popover / muted / ring sont eux aussi dérivables en alpha :
         // sans cela, la recette de verre `bg-card/40` ne générait aucune règle.
         card: { DEFAULT: alpha('var(--card)'), foreground: alpha('var(--card-foreground)') },
-        popover: { DEFAULT: alpha('var(--popover)'), foreground: alpha('var(--popover-foreground)') },
+        popover: {
+          DEFAULT: alpha('var(--popover)'),
+          foreground: alpha('var(--popover-foreground)'),
+        },
         muted: { DEFAULT: alpha('var(--muted)'), foreground: alpha('var(--muted-foreground)') },
         ring: alpha('var(--ring)'),
         'primary-foreground': alpha('var(--primary-foreground)'),
@@ -93,11 +92,29 @@ const config = {
       fontFamily: {
         sans: [
           'var(--locale-font, "VersyFlow Script Fallback")',
-          'var(--font-sans, Inter)', '-apple-system', 'BlinkMacSystemFont',
-          'SF Pro Text', 'Roboto', 'Segoe UI', 'var(--locale-font, sans-serif)', 'sans-serif',
+          'var(--font-sans, Inter)',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'SF Pro Text',
+          'Roboto',
+          'Segoe UI',
+          'var(--locale-font, sans-serif)',
+          'sans-serif',
         ],
-        serif: ['var(--locale-font, "VersyFlow Script Fallback")', 'var(--font-serif, "Source Serif 4")', 'Georgia', 'var(--locale-font, serif)', 'serif'],
-        mono: ['var(--locale-font, "VersyFlow Script Fallback")', 'var(--font-mono, ui-monospace)', 'SFMono-Regular', 'var(--locale-font, monospace)', 'monospace'],
+        serif: [
+          'var(--locale-font, "VersyFlow Script Fallback")',
+          'var(--font-serif, "Source Serif 4")',
+          'Georgia',
+          'var(--locale-font, serif)',
+          'serif',
+        ],
+        mono: [
+          'var(--locale-font, "VersyFlow Script Fallback")',
+          'var(--font-mono, ui-monospace)',
+          'SFMono-Regular',
+          'var(--locale-font, monospace)',
+          'monospace',
+        ],
       },
       // Échelle typographique explicite (interface). Les tailles de contenu
       // biblique restent pilotées par les réglages de lecture (theme-fonts.ts).

@@ -1,6 +1,25 @@
 # AGENTS.md
 
+<!-- MODERN-WEB:START -->
+
+## Modern Web Guidance (Google Chrome)
+
+Le standard « web moderne » du projet est porté par le skill installé dans
+`.agents/skills/modern-web-guidance/SKILL.md` (verrouillé par `skills-lock.json`).
+Avant toute tâche HTML/CSS/JS côté client (dialogues, formulaires, a11y,
+performance, couleurs, dates…), chercher puis récupérer la pratique recommandée
+— ne jamais inventer la solution de tête :
+
+```sh
+npx -y modern-web-guidance@latest search "<query de 2-5 mots en anglais>"
+npx -y modern-web-guidance@latest retrieve "<id>"
+```
+
+Mise à jour du skill : `npx -y modern-web-guidance@latest update --agent universal -y`.
+<!-- MODERN-WEB:END -->
+
 <!-- BACKEND:START -->
+
 ## Backend — aucun
 
 Ce dépôt est **100 % frontend** : l'application ne fait aucun appel à un backend.
@@ -11,9 +30,11 @@ mode de données se choisit via `VITE_DATA_MODE` (`mock` par défaut).
 - Mode et repositories : `src/dev/mode.ts`, `src/infrastructure/repository/mode-repositories.ts`.
 - Bible : JSON local dans `public/data/bible/` (chargé paresseusement via `src/services/bible-text-service.ts`).
 - Aucun secret n'est requis pour lancer, tester ou builder l'application.
+
 <!-- BACKEND:END -->
 
 <!-- PLAYBOOK:START -->
+
 ## Règles d'écran (UX/UI Playbook 2026)
 
 Chaque écran de `app/` est jugé par `node scripts/audit-playbook.mjs` : les

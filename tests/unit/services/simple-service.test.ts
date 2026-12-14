@@ -36,7 +36,7 @@ describe('VersyFlow Core', () => {
 
   it('should have navigation structure', () => {
     const tabs = ['index', 'explore', 'progress'];
-    
+
     expect(tabs).toHaveLength(3);
     expect(tabs).toContain('index');
     expect(tabs).toContain('explore');
@@ -45,7 +45,7 @@ describe('VersyFlow Core', () => {
 
   it('should have FSRS ratings', () => {
     const ratings = ['again', 'hard', 'good', 'easy'];
-    
+
     expect(ratings).toHaveLength(4);
     expect(ratings).toContain('again');
     expect(ratings).toContain('easy');

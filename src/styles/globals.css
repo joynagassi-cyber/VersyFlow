@@ -724,6 +724,42 @@ ion-page,
   background: color-mix(in srgb, var(--color-text-muted) 50%, transparent);
 }
 
+@media (prefers-contrast: more) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-text-primary) var(--color-background);
+  }
+  *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-text-primary);
+    border: 2px solid var(--color-background);
+  }
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  *::-webkit-scrollbar-track {
+    background: Canvas;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: ButtonText;
+    border: 2px solid Canvas;
+  }
+}
+
 /*
  * Premium reading surface — when an image theme is active the scripture card
  * becomes a translucent, lightly blurred panel so the ambient illustration
@@ -3141,7 +3177,49 @@ ion-tab-button::part(native):focus-visible {
   }
 }
 
-/* En-tête de valeur : un libellé, un chiffre, un anneau, une rangée d'avatars. */
+/* En contraste renforcé, le fondu cesse de masquer les bords et la barre de
+   défilement redevient visible comme solution de repli explicite. */
+@media (prefers-contrast: more) {
+  .family-subnav {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-text-primary) var(--color-background);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .family-subnav::-webkit-scrollbar {
+    display: block;
+    height: 12px;
+  }
+  .family-subnav::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  .family-subnav::-webkit-scrollbar-thumb {
+    background: var(--color-text-primary);
+    border: 2px solid var(--color-background);
+  }
+}
+
+@media (forced-colors: active) {
+  .family-subnav {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .family-subnav::-webkit-scrollbar {
+    display: block;
+    height: 12px;
+  }
+  .family-subnav::-webkit-scrollbar-track {
+    background: Canvas;
+  }
+  .family-subnav::-webkit-scrollbar-thumb {
+    background: ButtonText;
+    border: 2px solid Canvas;
+  }
+}
+
+/* En-tête de valeur : un libellé, un chiffre, une rangée d'avatars. */
 .family-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -3155,6 +3233,10 @@ ion-tab-button::part(native):focus-visible {
 .family-hero-unit { color: var(--mut); font-size: 13px; font-weight: 600; }
 .family-hero-caption { color: var(--mut); font-size: 13px; line-height: 1.45; }
 .family-hero-ring { grid-area: ring; align-self: start; }
+@media (forced-colors: active) {
+  .progress-ring-track { stroke: CanvasText; }
+  .progress-ring-value { stroke: Highlight; }
+}
 .family-hero-avatars { grid-area: avatars; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .family-hero-foot {
   grid-area: foot;
@@ -4450,6 +4532,50 @@ html:is([data-bg='image'], [data-app-bg='gradient'], [data-transparency='reduced
   animation-fill-mode: forwards;
 }
 
+.auth-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.auth-carousel-rotation {
+  margin-inline-end: auto;
+}
+.auth-carousel-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tx) 5%, var(--gc));
+  color: var(--tx);
+  cursor: pointer;
+}
+.auth-carousel-btn:focus-visible {
+  outline: 2px solid var(--acc-text);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .auth-carousel-btn:hover {
+    background: color-mix(in srgb, var(--tx) 10%, var(--gc));
+  }
+}
+@media (prefers-contrast: more) {
+  .auth-carousel-btn {
+    border-width: 2px;
+  }
+}
+@media (forced-colors: active) {
+  .auth-carousel-btn {
+    border-color: ButtonText;
+    background: Canvas;
+    color: ButtonText;
+  }
+}
 .auth-bars {
   display: flex;
   gap: 8px;
@@ -4458,8 +4584,9 @@ html:is([data-bg='image'], [data-app-bg='gradient'], [data-transparency='reduced
 .auth-bar-btn {
   position: relative;
   flex: 1 1 0;
-  height: 18px;
-  padding: 7px 0;
+  min-height: 44px;
+  height: auto;
+  padding: 20px 0;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -4504,8 +4631,8 @@ html:is([data-bg='image'], [data-app-bg='gradient'], [data-transparency='reduced
     animation-play-state: paused;
   }
 }
+.auth-vc[data-rotation-enabled='false'] .auth-bar-btn[data-active='true'] .auth-bar-fill,
 .auth-vc[data-kbd-paused='true'] .auth-bar-btn[data-active='true'] .auth-bar-fill,
-.auth-vc:has(:focus-visible) .auth-bar-btn[data-active='true'] .auth-bar-fill,
 .auth-vc[data-doc-hidden='true'] .auth-bar-btn[data-active='true'] .auth-bar-fill {
   animation-play-state: paused;
 }
@@ -5533,6 +5660,60 @@ html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(he), :lang(
   );
 }
 
+/* Les rails à scrollbar masquée gardent un indice de fondu en mode normal.
+   En contraste renforcé, on retire le masque et restaure une piste contrastée. */
+@media (prefers-contrast: more) {
+  .vf-scroll-fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .verse-bar-rail,
+  .verse-bar-swatches {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-text-primary) var(--color-background);
+  }
+  .verse-bar-rail::-webkit-scrollbar,
+  .verse-bar-swatches::-webkit-scrollbar {
+    display: block;
+    height: 12px;
+  }
+  .verse-bar-rail::-webkit-scrollbar-track,
+  .verse-bar-swatches::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  .verse-bar-rail::-webkit-scrollbar-thumb,
+  .verse-bar-swatches::-webkit-scrollbar-thumb {
+    background: var(--color-text-primary);
+    border: 2px solid var(--color-background);
+  }
+}
+
+@media (forced-colors: active) {
+  .vf-scroll-fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .verse-bar-rail,
+  .verse-bar-swatches {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .verse-bar-rail::-webkit-scrollbar,
+  .verse-bar-swatches::-webkit-scrollbar {
+    display: block;
+    height: 12px;
+  }
+  .verse-bar-rail::-webkit-scrollbar-track,
+  .verse-bar-swatches::-webkit-scrollbar-track {
+    background: Canvas;
+  }
+  .verse-bar-rail::-webkit-scrollbar-thumb,
+  .verse-bar-swatches::-webkit-scrollbar-thumb {
+    background: ButtonText;
+    border: 2px solid Canvas;
+  }
+}
+
 .vf-focus-ring:focus-visible {
   outline: 2px solid var(--acc, var(--color-primary));
   outline-offset: 2px;
@@ -5552,10 +5733,25 @@ html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(he), :lang(
   line-height: 1.25;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  pointer-events: none;
+  pointer-events: auto;
   box-shadow: var(--shadow-card);
   transform: translate(-50%, -100%);
   animation: vf-tooltip-enter-top 120ms ease-out both;
+}
+
+/* Le pont transparent relie la bulle à son déclencheur : la courte zone de
+   séparation ne provoque pas de fermeture pendant le déplacement du pointeur. */
+.vf-tooltip::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  height: 8px;
+}
+
+.vf-tooltip[data-placement='top']::before {
+  inset-block-start: 100%;
+  inset-block-end: auto;
 }
 
 .vf-tooltip[data-placement='bottom'] {

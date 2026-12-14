@@ -24,10 +24,10 @@ describe('fond image appliqué à toute la fenêtre', () => {
   it('alimente la variable que peint `html::before`', () => {
     // Sans cette liaison, `var(--app-bg-image, var(--theme-image))` renvoie
     // toujours `none` : la propriété enregistrée a `none` pour valeur initiale.
-    expect(css).toContain(
-      "html[data-bg='image'] { --app-bg-image: var(--theme-image, none); }",
+    expect(css).toContain("html[data-bg='image'] { --app-bg-image: var(--theme-image, none); }");
+    expect(css).toMatch(
+      /html\[data-bg='image'\]::before\s*\{\s*background-image: var\(--theme-image, none\);/,
     );
-    expect(css).toMatch(/html\[data-bg='image'\]::before\s*\{\s*background-image: var\(--theme-image, none\);/);
   });
 
   it('rend la coque transparente au-dessus du fond', () => {

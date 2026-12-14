@@ -63,9 +63,7 @@ describe('collections photographiques Architecture & Lumières', () => {
     expect(sacred).toHaveLength(2);
     expect(THEME_CATEGORIES.map((c) => c.id)).toContain('architecture-sacree');
     expect(THEME_CATEGORIES.map((c) => c.id)).toContain('lumieres');
-    expect(ALL_THEMES).toHaveLength(
-      GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT,
-    );
+    expect(ALL_THEMES).toHaveLength(GRIDA_THEME_COUNT + PHOTO_THEME_COUNT + SACRED_THEME_COUNT);
   });
 
   it('traduit chaque catégorie et chaque photographie en français et en anglais', () => {
@@ -115,10 +113,14 @@ describe('collections photographiques Architecture & Lumières', () => {
   });
 
   it('passe le contrôle de synchronisation disque <-> fichier généré', () => {
-    const out = execFileSync(process.execPath, ['scripts/themes/import-sacred-themes.mjs', '--check'], {
-      cwd: root,
-      encoding: 'utf8',
-    });
+    const out = execFileSync(
+      process.execPath,
+      ['scripts/themes/import-sacred-themes.mjs', '--check'],
+      {
+        cwd: root,
+        encoding: 'utf8',
+      },
+    );
     expect(out).toContain('OK — 14 scène(s) sacrée(s)');
   });
 });

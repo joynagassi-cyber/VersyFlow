@@ -10,22 +10,34 @@ import type { BibleBook } from '@/domains/bible/entities';
 
 function makeMockRepository(overrides: Partial<IBibleRepository> = {}): IBibleRepository {
   const books: BibleBook[] = [
-    { id: 'gen', name: { fr: 'Genèse', en: 'Genesis' }, testament: 'old', chapterCount: 50, orderIndex: 1 },
-    { id: 'joh', name: { fr: 'Jean', en: 'John' }, testament: 'new', chapterCount: 21, orderIndex: 43 },
+    {
+      id: 'gen',
+      name: { fr: 'Genèse', en: 'Genesis' },
+      testament: 'old',
+      chapterCount: 50,
+      orderIndex: 1,
+    },
+    {
+      id: 'joh',
+      name: { fr: 'Jean', en: 'John' },
+      testament: 'new',
+      chapterCount: 21,
+      orderIndex: 43,
+    },
   ];
 
   return {
     load: vi.fn().mockReturnThis(),
     getAllBooks: vi.fn(() => books),
-    getBookById: vi.fn((id: string) => books.find(b => b.id === id) ?? null),
-    getOldTestamentBooks: vi.fn(() => books.filter(b => b.testament === 'old')),
-    getNewTestamentBooks: vi.fn(() => books.filter(b => b.testament === 'new')),
+    getBookById: vi.fn((id: string) => books.find((b) => b.id === id) ?? null),
+    getOldTestamentBooks: vi.fn(() => books.filter((b) => b.testament === 'old')),
+    getNewTestamentBooks: vi.fn(() => books.filter((b) => b.testament === 'new')),
     // Typed against the real signatures so override callbacks in individual
     // tests are checked against the correct arities / return types.
-    getChapter: (vi.fn() as unknown) as IBibleRepository['getChapter'],
-    getVerse: (vi.fn() as unknown) as IBibleRepository['getVerse'],
-    getChapterVerses: (vi.fn() as unknown) as IBibleRepository['getChapterVerses'],
-    bookExists: vi.fn((id: string) => books.some(b => b.id === id)),
+    getChapter: vi.fn() as unknown as IBibleRepository['getChapter'],
+    getVerse: vi.fn() as unknown as IBibleRepository['getVerse'],
+    getChapterVerses: vi.fn() as unknown as IBibleRepository['getChapterVerses'],
+    bookExists: vi.fn((id: string) => books.some((b) => b.id === id)),
     chapterExists: vi.fn(() => true),
     verseExists: vi.fn(() => true),
     getBookCount: vi.fn(() => books.length),
@@ -48,8 +60,20 @@ describe('BibleService', () => {
     it('delegates to repository', () => {
       const books = service.getAllBooks();
       expect(books).toEqual([
-        { id: 'gen', name: { fr: 'Genèse', en: 'Genesis' }, testament: 'old', chapterCount: 50, orderIndex: 1 },
-        { id: 'joh', name: { fr: 'Jean', en: 'John' }, testament: 'new', chapterCount: 21, orderIndex: 43 },
+        {
+          id: 'gen',
+          name: { fr: 'Genèse', en: 'Genesis' },
+          testament: 'old',
+          chapterCount: 50,
+          orderIndex: 1,
+        },
+        {
+          id: 'joh',
+          name: { fr: 'Jean', en: 'John' },
+          testament: 'new',
+          chapterCount: 21,
+          orderIndex: 43,
+        },
       ]);
       expect(repo.getAllBooks).toHaveBeenCalled();
     });
@@ -58,7 +82,7 @@ describe('BibleService', () => {
   describe('getOldTestamentBooks()', () => {
     it('returns only old testament books', () => {
       const books = service.getOldTestamentBooks();
-      expect(books.every(b => b.testament === 'old')).toBe(true);
+      expect(books.every((b) => b.testament === 'old')).toBe(true);
       expect(books).toHaveLength(1);
     });
   });
@@ -66,7 +90,7 @@ describe('BibleService', () => {
   describe('getNewTestamentBooks()', () => {
     it('returns only new testament books', () => {
       const books = service.getNewTestamentBooks();
-      expect(books.every(b => b.testament === 'new')).toBe(true);
+      expect(books.every((b) => b.testament === 'new')).toBe(true);
       expect(books).toHaveLength(1);
     });
   });
@@ -282,7 +306,10 @@ describe('BibleService', () => {
   describe('getChapter() / getVerse() / getChapterVerses()', () => {
     it('delegates getChapter to repository', () => {
       const mockRepo = makeMockRepository({
-        getChapter: vi.fn(() => ({ number: 3, verses: [] })) as unknown as IBibleRepository['getChapter'],
+        getChapter: vi.fn(() => ({
+          number: 3,
+          verses: [],
+        })) as unknown as IBibleRepository['getChapter'],
       });
       const svc = new BibleService(mockRepo);
       const chapter = svc.getChapter('joh', 3);
@@ -292,7 +319,10 @@ describe('BibleService', () => {
 
     it('delegates getVerse to repository', () => {
       const mockRepo = makeMockRepository({
-        getVerse: vi.fn(() => ({ number: 16, text: 'test' })) as unknown as IBibleRepository['getVerse'],
+        getVerse: vi.fn(() => ({
+          number: 16,
+          text: 'test',
+        })) as unknown as IBibleRepository['getVerse'],
       });
       const svc = new BibleService(mockRepo);
       const verse = svc.getVerse('joh', 3, 16);
@@ -302,7 +332,10 @@ describe('BibleService', () => {
 
     it('delegates getChapterVerses to repository', () => {
       const mockRepo = makeMockRepository({
-        getChapterVerses: vi.fn(() => [{ number: 1, text: 'a' }, { number: 2, text: 'b' }]) as unknown as IBibleRepository['getChapterVerses'],
+        getChapterVerses: vi.fn(() => [
+          { number: 1, text: 'a' },
+          { number: 2, text: 'b' },
+        ]) as unknown as IBibleRepository['getChapterVerses'],
       });
       const svc = new BibleService(mockRepo);
       const verses = svc.getChapterVerses('joh', 3);

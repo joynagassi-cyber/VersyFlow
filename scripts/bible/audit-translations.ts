@@ -14,10 +14,7 @@
  * actually delivers so issues can be corrected upstream.
  */
 
-import {
-  BIBLE_DATASET_CATALOG,
-  datasetBaseUrl,
-} from '../../src/services/bible-text-service';
+import { BIBLE_DATASET_CATALOG, datasetBaseUrl } from '../../src/services/bible-text-service';
 import {
   parseTranslationData,
   type BibleTranslationData,
@@ -54,9 +51,7 @@ async function main() {
     console.error(`✗ Not in catalogue: ${missing.join(', ')}`);
   }
 
-  console.log(
-    `${catalog.length} dataset(s) — base: ${base}  [${QUICK ? 'quick' : 'full audit'}]`,
-  );
+  console.log(`${catalog.length} dataset(s) — base: ${base}  [${QUICK ? 'quick' : 'full audit'}]`);
 
   for (const entry of catalog) {
     const url = `${base}/${entry.id}.json`;

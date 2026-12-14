@@ -10,10 +10,7 @@ import { cn } from '@/lib/utils';
 import { BibleChapterHeading } from './BibleChapterHeading';
 import type { BibleVerseData } from '@/domains/bible/repository-local';
 import type { ChapterSemanticTags } from '@/hooks/useSemanticTags';
-import {
-  useHighlightStore,
-  type HighlightState,
-} from '@/store/highlight-store';
+import { useHighlightStore, type HighlightState } from '@/store/highlight-store';
 import VerseSemanticTags from '@/components/semantic/VerseSemanticTags';
 import { useAppearanceStore } from '@/store/appearance-store';
 import { resolveVerseLayout } from '@/theme/theme-fonts';
@@ -60,8 +57,8 @@ export function ManuscriptView({
   const verseLayout = resolveVerseLayout(verseLayoutPref, bookId);
   const showVerseNumbers = useAppearanceStore((s) => s.showVerseNumbers);
   const textFontStyle = useScriptTextFonts(
-    verses.map(verse => verse.text).join(' '),
-    textLanguage ?? DEFAULT_BIBLE_TRANSLATIONS.find(item => item.id === translationId)?.language,
+    verses.map((verse) => verse.text).join(' '),
+    textLanguage ?? DEFAULT_BIBLE_TRANSLATIONS.find((item) => item.id === translationId)?.language,
   );
 
   const tagsByVerse = useMemo(
@@ -73,12 +70,10 @@ export function ManuscriptView({
   // toucher. En montrer une ligne par verset rendrait la sélection multiple
   // illisible.
   const focusVerse = selectedVerses.length === 1 ? selectedVerses[0] : null;
-  const selectedConcepts =
-    focusVerse != null ? (tagsByVerse.get(focusVerse) ?? []) : [];
+  const selectedConcepts = focusVerse != null ? (tagsByVerse.get(focusVerse) ?? []) : [];
   const selectedIsUser =
     focusVerse != null
-      ? (tags?.entries.find((e) => e.verse === focusVerse)?.source ?? null) ===
-        'user'
+      ? (tags?.entries.find((e) => e.verse === focusVerse)?.source ?? null) === 'user'
       : false;
 
   const marks = useHighlightStore((s: HighlightState) => s.marks);
@@ -87,10 +82,7 @@ export function ManuscriptView({
   if (verses.length === 0) {
     return (
       <p className="px-1 py-6 text-sm italic text-text-muted">
-        {t(
-          'errors.verseNotFound',
-          'Verset non disponible dans cette traduction',
-        )}
+        {t('errors.verseNotFound', 'Verset non disponible dans cette traduction')}
       </p>
     );
   }
@@ -124,17 +116,13 @@ export function ManuscriptView({
             const isSelected = selectedSet.has(verse.number);
             const markColor = marks[`${bookId}:${chapter}:${verse.number}`];
             const prevMarkColor =
-              i > 0
-                ? marks[`${bookId}:${chapter}:${verses[i - 1].number}`]
-                : undefined;
+              i > 0 ? marks[`${bookId}:${chapter}:${verses[i - 1].number}`] : undefined;
             const nextMarkColor =
               i < verses.length - 1
                 ? marks[`${bookId}:${chapter}:${verses[i + 1].number}`]
                 : undefined;
-            const sameAsPrev =
-              markColor != null && prevMarkColor === markColor;
-            const sameAsNext =
-              markColor != null && nextMarkColor === markColor;
+            const sameAsPrev = markColor != null && prevMarkColor === markColor;
+            const sameAsNext = markColor != null && nextMarkColor === markColor;
 
             return (
               <span
@@ -153,9 +141,7 @@ export function ManuscriptView({
                 data-hl-continued={sameAsPrev ? 'true' : undefined}
                 data-hl-continues={sameAsNext ? 'true' : undefined}
                 data-verse={verse.number}
-                data-arrival={
-                  arrivalVerse === verse.number ? 'true' : undefined
-                }
+                data-arrival={arrivalVerse === verse.number ? 'true' : undefined}
                 role="button"
                 tabIndex={0}
                 aria-pressed={isSelected}
@@ -173,9 +159,7 @@ export function ManuscriptView({
                     {showVerseNumbers && (
                       <span
                         className={cn(
-                          sameAsPrev &&
-                            verseLayout === 'flow' &&
-                            'verse-highlight-bridge',
+                          sameAsPrev && verseLayout === 'flow' && 'verse-highlight-bridge',
                         )}
                       >
                         {sameAsPrev && verseLayout === 'flow' ? ' ' : null}
@@ -190,9 +174,7 @@ export function ManuscriptView({
                     )}
                     <span className="verse-highlight-text">
                       {verse.text}
-                      {sameAsNext && verseLayout === 'flow' && !showVerseNumbers
-                        ? ' '
-                        : ''}
+                      {sameAsNext && verseLayout === 'flow' && !showVerseNumbers ? ' ' : ''}
                     </span>
                   </>
                 ) : (
@@ -207,20 +189,14 @@ export function ManuscriptView({
         </p>
 
         {/* Semantic concepts for the selected verse, in-flow */}
-        {showSemanticTags &&
-          focusVerse != null &&
-          selectedConcepts.length > 0 && (
-            <div className="mt-5 border-t border-[color:var(--color-divider)] pt-4">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-text-muted">
-                {t('semantic.concepts', 'Concepts')} ·{' '}
-                {t('bible.verse', 'Verset')} {focusVerse}
-              </p>
-              <VerseSemanticTags
-                concepts={selectedConcepts}
-                userSource={selectedIsUser}
-              />
-            </div>
-          )}
+        {showSemanticTags && focusVerse != null && selectedConcepts.length > 0 && (
+          <div className="mt-5 border-t border-[color:var(--color-divider)] pt-4">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-text-muted">
+              {t('semantic.concepts', 'Concepts')} · {t('bible.verse', 'Verset')} {focusVerse}
+            </p>
+            <VerseSemanticTags concepts={selectedConcepts} userSource={selectedIsUser} />
+          </div>
+        )}
       </article>
     </div>
   );

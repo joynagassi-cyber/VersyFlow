@@ -1,10 +1,4 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -29,9 +23,7 @@ function Harness() {
   const location = useLocation();
   return (
     <>
-      <button onClick={() => useUiStore.getState().openMenu()}>
-        Open menu
-      </button>
+      <button onClick={() => useUiStore.getState().openMenu()}>Open menu</button>
       <p data-testid="route">{location.pathname}</p>
       <HamburgerMenu />
     </>
@@ -80,11 +72,9 @@ describe('menu mobile — hiérarchie et dialogue accessible', () => {
   it('garde les réglages accessibles et annonce la destination courante', async () => {
     mount('/tabs/memorization');
     await open();
-    expect(
-      screen
-        .getByRole('button', { name: 'Memorisation' })
-        .getAttribute('aria-current'),
-    ).toBe('page');
+    expect(screen.getByRole('button', { name: 'Memorisation' }).getAttribute('aria-current')).toBe(
+      'page',
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Réglages' }));
     expect(screen.getByTestId('route').textContent).toBe('/tabs/settings');
     expect(useUiStore.getState().menuOpen).toBe(false);

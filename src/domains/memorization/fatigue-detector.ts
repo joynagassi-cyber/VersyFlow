@@ -40,7 +40,11 @@ export interface IFatigueDetector {
   /**
    * Calculate fatigue level from review metrics
    */
-  calculateFatigueLevel(todayReviews: number, recentErrorRate: number, sessionDuration: number): number;
+  calculateFatigueLevel(
+    todayReviews: number,
+    recentErrorRate: number,
+    sessionDuration: number,
+  ): number;
 
   /**
    * Get recommended action based on fatigue level

@@ -1,11 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import {
-  mkdtempSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -25,14 +19,13 @@ function run(entries: unknown[], write = false, locale = 'ar') {
     join(directory, 'bundle.json'),
     JSON.stringify({ locale, sourceLocale: 'en', entries }),
   );
-  return execFileSync(
-    process.execPath,
-    [importer, 'bundle.json', ...(write ? ['--write'] : [])],
-    { cwd: directory, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-  );
+  return execFileSync(process.execPath, [importer, 'bundle.json', ...(write ? ['--write'] : [])], {
+    cwd: directory,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
 }
-const target = () =>
-  readFileSync(join(directory, 'src/i18n/locales/ar.ts'), 'utf8');
+const target = () => readFileSync(join(directory, 'src/i18n/locales/ar.ts'), 'utf8');
 beforeEach(() => {
   directory = mkdtempSync(join(tmpdir(), 'vf-import-'));
   mkdirSync(join(directory, 'src/i18n/locales'), { recursive: true });
@@ -78,27 +71,22 @@ describe('safe translation import', () => {
     },
     { ...approved, review: 'draft' },
     { ...approved, reviewer: '' },
-  ])(
-    'rejects an invalid entry without changing the dictionary: %j',
-    (entry) => {
-      expect(() => run([entry], true)).toThrow();
-      expect(target()).toBe(original);
-    },
-  );
+  ])('rejects an invalid entry without changing the dictionary: %j', (entry) => {
+    expect(() => run([entry], true)).toThrow();
+    expect(target()).toBe(original);
+  });
   it('rejects duplicate keys, unsupported locales and path traversal', () => {
     expect(() => run([approved, approved], true)).toThrow();
     expect(() => run([approved], true, '../en')).toThrow();
     expect(target()).toBe(original);
   });
   it('requires every Arabic cardinal form together, including forms absent in English', () => {
-    const forms = ['zero', 'one', 'two', 'few', 'many', 'other'].map(
-      (category) => ({
-        ...approved,
-        key: `shell.count_${category}`,
-        source: category === 'one' ? '{{count}} item' : '{{count}} items',
-        translation: `عدد العناصر: {{count}}`,
-      }),
-    );
+    const forms = ['zero', 'one', 'two', 'few', 'many', 'other'].map((category) => ({
+      ...approved,
+      key: `shell.count_${category}`,
+      source: category === 'one' ? '{{count}} item' : '{{count}} items',
+      translation: `عدد العناصر: {{count}}`,
+    }));
     expect(() => run(forms.slice(1), true)).toThrow();
     expect(target()).toBe(original);
     expect(run(forms, true)).toContain('6 validated');

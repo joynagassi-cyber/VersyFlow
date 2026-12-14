@@ -9,7 +9,7 @@ describe('VersyFlow API Tests - Navigation System', () => {
       const tabs = [
         { name: 'Accueil', key: '(tabs)/index' },
         { name: 'Memorize', key: '(tabs)/memorize' },
-        { name: 'Stats', key: '(tabs)/stats' }
+        { name: 'Stats', key: '(tabs)/stats' },
       ];
 
       expect(tabs).toHaveLength(3);
@@ -34,7 +34,7 @@ describe('VersyFlow API Tests - Navigation System', () => {
         '/onboarding/welcome',
         '/onboarding/language-select',
         '/onboarding/translation-select',
-        '/onboarding/fsrs-introduction'
+        '/onboarding/fsrs-introduction',
       ];
 
       expect(stackRoutes).toHaveLength(7);
@@ -45,7 +45,7 @@ describe('VersyFlow API Tests - Navigation System', () => {
         '/(tabs)/index',
         '/(tabs)/explore',
         '/(tabs)/progress',
-        '/(tabs)/settings'
+        '/(tabs)/settings',
       ];
 
       expect(tabRoutes).toHaveLength(4);
@@ -77,7 +77,7 @@ describe('VersyFlow API Tests - Navigation System', () => {
         '/settings/appearance',
         '/settings/backup',
         '/settings/languages',
-        '/settings/privacy'
+        '/settings/privacy',
       ];
 
       expect(featureRoutes).toHaveLength(25);
@@ -124,10 +124,10 @@ describe('VersyFlow API Tests - Navigation System', () => {
         'versyflow://bible/explorer',
         'versyflow://memorization/session',
         'versyflow://review/queue',
-        'versyflow://analytics/dashboard'
+        'versyflow://analytics/dashboard',
       ];
 
-      deepLinks.forEach(link => {
+      deepLinks.forEach((link) => {
         expect(link.startsWith('versyflow://')).toBe(true);
       });
     });

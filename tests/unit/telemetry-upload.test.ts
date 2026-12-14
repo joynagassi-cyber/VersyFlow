@@ -10,7 +10,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { TelemetryService } from '@/services/telemetry-service';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
-import type { ITelemetryUploadPort } from '@/infrastructure/telemetry/upload-adapter';
 import type { TelemetryEvent, StreakIncrementedTelemetry } from '@/domains/telemetry/entities';
 
 const sampleEvent: StreakIncrementedTelemetry = {
@@ -34,9 +33,9 @@ describe('TelemetryService.flush() with upload port', () => {
       getAllKeys: vi.fn().mockResolvedValue([]),
       clear: vi.fn().mockResolvedValue(undefined),
     };
-    service = new TelemetryService(mockStorage as never, {
+    service = new TelemetryService(mockStorage, {
       upload: uploadPortUploadSpy,
-    } as never);
+    });
   });
 
   it('marks sent items and prunes queue on successful upload', async () => {
@@ -64,7 +63,7 @@ describe('TelemetryService.flush() with upload port', () => {
   });
 
   it('flush with no upload port falls back to local-only (no crash)', async () => {
-    const localOnlyService = new TelemetryService(mockStorage as never);
+    const localOnlyService = new TelemetryService(mockStorage);
     localOnlyService.record('streak.incremented', { streakDelta: 1 });
 
     await localOnlyService.flush();
@@ -91,7 +90,7 @@ describe('TelemetryService.flush() with upload port', () => {
   });
 
   it('drops retention-expired events before attempting upload', async () => {
-    const ancientTs = Date.now() - (800 * 86400000); // 800 days ago, > 730 day retention
+    const ancientTs = Date.now() - 800 * 86400000; // 800 days ago, > 730 day retention
     (service as any).queue = [
       { id: 'old', event: sampleEvent, queuedAt: ancientTs, sent: false },
       { id: 'new', event: sampleEvent, queuedAt: Date.now(), sent: false },
@@ -106,9 +105,7 @@ describe('TelemetryService.flush() with upload port', () => {
   });
 
   it('does not call upload when all items are already sent', async () => {
-    (service as any).queue = [
-      { id: 's1', event: sampleEvent, queuedAt: Date.now(), sent: true },
-    ];
+    (service as any).queue = [{ id: 's1', event: sampleEvent, queuedAt: Date.now(), sent: true }];
 
     await service.flush();
 

@@ -67,9 +67,9 @@ export default function IconPillLab() {
         <p className="section-label mb-1">Laboratoire (développement)</p>
         <h1 className="page-title-lg mb-2">Icônes pleines et pastille d’état</h1>
         <p className="text-sm text-text-muted">
-          À valider avant de propager aux 457 icônes des 109 fichiers. Tout ce qui suit
-          utilise les composants réels : les mêmes classes <code>.tab-item</code>,{' '}
-          <code>.tab-pill</code> et <code>.nav-item</code> que l’application.
+          À valider avant de propager aux 457 icônes des 109 fichiers. Tout ce qui suit utilise les
+          composants réels : les mêmes classes <code>.tab-item</code>, <code>.tab-pill</code> et{' '}
+          <code>.nav-item</code> que l’application.
         </p>
       </header>
 
@@ -96,8 +96,8 @@ export default function IconPillLab() {
           ))}
         </div>
         <p className="mt-3 text-xs text-text-muted">
-          Le trait est passé de 1,75 à 2 px, les extrémités sont arrondies, et il n’y a
-          plus qu’une couleur : ce qui reste visible est <em>le trait</em>, pas un voile.
+          Le trait est passé de 1,75 à 2 px, les extrémités sont arrondies, et il n’y a plus qu’une
+          couleur : ce qui reste visible est <em>le trait</em>, pas un voile.
         </p>
       </Section>
 
@@ -129,8 +129,7 @@ export default function IconPillLab() {
         </div>
         <p className="mt-3 text-xs text-text-muted">
           L’état est porté par <code>aria-current=&quot;page&quot;</code> : ce n’est pas un état
-          visuel éphémère, il survit au re-rendu, au changement de route et au focus
-          perdu.
+          visuel éphémère, il survit au re-rendu, au changement de route et au focus perdu.
         </p>
       </Section>
 
@@ -182,17 +181,15 @@ export default function IconPillLab() {
                 </span>
                 <span className="tab-label mt-1 text-2xs font-semibold">Accueil</span>
               </div>
-              <code className="text-2xs opacity-70">
-                --acc / --on-accent
-              </code>
+              <code className="text-2xs opacity-70">--acc / --on-accent</code>
             </div>
           ))}
         </div>
         <p className="mt-3 text-xs text-text-muted">
-          Contrôle mesuré : en mode sombre, l’accent <code>#f472d6</code> avec une encre
-          blanche donnerait <strong>2,55:1</strong> — sous le seuil de 3:1 d’une icône. Le
-          thème y pose donc une encre sombre (<strong>6,69:1</strong>). C’est exactement
-          pour cela que la pastille lit un jeton au lieu d’un blanc en dur.
+          Contrôle mesuré : en mode sombre, l’accent <code>#f472d6</code> avec une encre blanche
+          donnerait <strong>2,55:1</strong> — sous le seuil de 3:1 d’une icône. Le thème y pose donc
+          une encre sombre (<strong>6,69:1</strong>). C’est exactement pour cela que la pastille lit
+          un jeton au lieu d’un blanc en dur.
         </p>
       </Section>
 
@@ -230,7 +227,11 @@ export default function IconPillLab() {
             <tbody>
               {[
                 ['Icône, repos', 'deux calques, couleur à 0,42 px', 'un calque, trait 2 px'],
-                ['Icône, survol', 'la teinte bascule d’un coup', 'seule la couleur du libellé bouge'],
+                [
+                  'Icône, survol',
+                  'la teinte bascule d’un coup',
+                  'seule la couleur du libellé bouge',
+                ],
                 ['Icône, actif', 'second calque à 36–48 %', 'pastille pleine + encre —on-accent'],
                 ['Pastille', 'teinte à 12 %, jamais pleine', 'pleine, sur l’état actif seul'],
                 ['Autres éléments', '—', 'inchangés'],

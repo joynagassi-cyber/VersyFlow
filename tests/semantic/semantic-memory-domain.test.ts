@@ -61,9 +61,7 @@ function makeVerseConcept(overrides: Partial<VerseConcept> = {}): VerseConcept {
   };
 }
 
-function makeConceptRelation(
-  overrides: Partial<ConceptRelation> = {},
-): ConceptRelation {
+function makeConceptRelation(overrides: Partial<ConceptRelation> = {}): ConceptRelation {
   return {
     from_concept_id: 'c-1',
     to_concept_id: 'c-2',
@@ -86,9 +84,7 @@ function makeCommunity(overrides: Partial<Community> = {}): Community {
   };
 }
 
-function makeVerseRelation(
-  overrides: Partial<VerseRelation> = {},
-): VerseRelation {
+function makeVerseRelation(overrides: Partial<VerseRelation> = {}): VerseRelation {
   return {
     verse_a: 'joh:3:16',
     verse_b: 'heb:11:1',
@@ -156,26 +152,21 @@ class FakeCommunityRepo implements ICommunityRepository {
     return this.communities;
   }
   async getCommunitiesForConcept(conceptId: string): Promise<Community[]> {
-    return this.communities.filter((c) =>
-      c.concept_ids.includes(conceptId),
-    );
+    return this.communities.filter((c) => c.concept_ids.includes(conceptId));
   }
 }
 
 class FakeVerseRelationRepo implements IVerseRelationRepository {
   constructor(private readonly relations: VerseRelation[] = []) {}
   async getRelationsForVerse(verseKey: string): Promise<VerseRelation[]> {
-    return this.relations.filter(
-      (r) => r.verse_a === verseKey || r.verse_b === verseKey,
-    );
+    return this.relations.filter((r) => r.verse_a === verseKey || r.verse_b === verseKey);
   }
   async getRelationsForVerseOfType(
     verseKey: string,
     type: VerseRelation['type'],
   ): Promise<VerseRelation[]> {
     return this.relations.filter(
-      (r) =>
-        (r.verse_a === verseKey || r.verse_b === verseKey) && r.type === type,
+      (r) => (r.verse_a === verseKey || r.verse_b === verseKey) && r.type === type,
     );
   }
   async getCrossRefs(_limit?: number): Promise<VerseRelation[]> {
@@ -195,15 +186,11 @@ describe('semantic-memory — Zod schemas', () => {
   });
 
   it('conceptSchema rejects confidence outside [0,1]', () => {
-    expect(() =>
-      conceptSchema.parse(makeConcept({ confidence: 1.5 })),
-    ).toThrow();
+    expect(() => conceptSchema.parse(makeConcept({ confidence: 1.5 }))).toThrow();
   });
 
   it('conceptSchema rejects an unknown status', () => {
-    expect(() =>
-      conceptSchema.parse(makeConcept({ status: 'unknown' as never })),
-    ).toThrow();
+    expect(() => conceptSchema.parse(makeConcept({ status: 'unknown' as never }))).toThrow();
   });
 
   it('verseConceptSchema accepts a valid bridge row', () => {
@@ -211,9 +198,7 @@ describe('semantic-memory — Zod schemas', () => {
   });
 
   it('conceptRelationSchema accepts a valid edge', () => {
-    expect(
-      conceptRelationSchema.parse(makeConceptRelation()).type,
-    ).toBe('RELATED');
+    expect(conceptRelationSchema.parse(makeConceptRelation()).type).toBe('RELATED');
   });
 
   it('communitySchema accepts a valid community', () => {
@@ -227,9 +212,7 @@ describe('semantic-memory — Zod schemas', () => {
 
 describe('semantic-memory — verse-key helpers', () => {
   it('toVerseKey builds the canonical key', () => {
-    expect(toVerseKey({ bookId: 'joh', chapter: 3, verse: 16 })).toBe(
-      'joh:3:16',
-    );
+    expect(toVerseKey({ bookId: 'joh', chapter: 3, verse: 16 })).toBe('joh:3:16');
   });
 
   it('parseVerseKey round-trips', () => {
@@ -266,15 +249,9 @@ describe('SemanticQueryService', () => {
       }),
     );
     const communityRepo = new FakeCommunityRepo([makeCommunity()]);
-    const verseRelationRepo = new FakeVerseRelationRepo([
-      makeVerseRelation(),
-    ]);
+    const verseRelationRepo = new FakeVerseRelationRepo([makeVerseRelation()]);
 
-    const service = new SemanticQueryService(
-      conceptRepo,
-      communityRepo,
-      verseRelationRepo,
-    );
+    const service = new SemanticQueryService(conceptRepo, communityRepo, verseRelationRepo);
     const cues = await service.recallCues('joh:3:16');
 
     expect(cues.concepts).toHaveLength(2);
@@ -288,10 +265,7 @@ describe('SemanticQueryService', () => {
     expect(c2?.role).toBe('SECONDARY');
     expect(c2?.confidence).toBe(0.7);
     // PRIMARY (c-1) ranks before SECONDARY (c-2).
-    expect(cues.concepts.map((c) => c.concept.id)).toEqual([
-      'c-1',
-      'c-2',
-    ]);
+    expect(cues.concepts.map((c) => c.concept.id)).toEqual(['c-1', 'c-2']);
     expect(cues.relatedVerses).toHaveLength(1);
     expect(cues.relatedVerses[0].verseKey).toBe('heb:11:1');
     expect(cues.community?.id).toBe('cm-1');
@@ -301,9 +275,7 @@ describe('SemanticQueryService', () => {
     const conceptRepo = new FakeConceptRepo();
     conceptRepo.addConcept(makeConcept({ id: 'c-1' }));
     conceptRepo.addConcept(makeConcept({ id: 'c-2', canonical_name: 'grace' }));
-    conceptRepo.addConcept(
-      makeConcept({ id: 'c-3', canonical_name: 'love' }),
-    );
+    conceptRepo.addConcept(makeConcept({ id: 'c-3', canonical_name: 'love' }));
     // c-1 RELATED c-2 (traversed), c-2 SUPPORTS c-3 (NOT traversed).
     conceptRepo.addRelation(
       makeConceptRelation({
@@ -325,10 +297,7 @@ describe('SemanticQueryService', () => {
       new FakeCommunityRepo(),
       new FakeVerseRelationRepo(),
     );
-    const neighborhood: NeighborhoodNode[] = await service.conceptNeighborhood(
-      'c-1',
-      1,
-    );
+    const neighborhood: NeighborhoodNode[] = await service.conceptNeighborhood('c-1', 1);
     const ids = neighborhood.map((n) => n.concept.id);
     expect(ids).toContain('c-1');
     expect(ids).toContain('c-2');

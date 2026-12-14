@@ -12,49 +12,47 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 // Deterministic stand-in for the real WASM engine's behaviour, matching what
 // the compiled `rust/fsrs-wasm` package produces for the simple states used
 // in these tests (see `docs/13-fsrs-domain.md`).
-const mockWasmEngineClass = vi.fn().mockImplementation(
-  function () {
-    return {
-      new_state() {
-        return {
-          stability: 1.0,
-          difficulty: 5.0,
-          recallProbability: 0.9,
-          lastInterval: 0,
-          nextInterval: 1,
-          elapsedDays: 0,
-          repetitions: 0,
-          requestedRetention: 0.9,
-        };
-      },
-      review(state: any, rating: number) {
-        const multiplier = rating === 4 ? 1.5 : rating === 3 ? 1.2 : rating === 2 ? 0.9 : 0.5;
-        const newStability = state.stability * multiplier;
-        return {
-          state: {
-            ...state,
-            stability: newStability,
-            repetitions: state.repetitions + 1,
-          },
-          due: new Date(Date.now() + 3 * 86400000),
+const mockWasmEngineClass = vi.fn().mockImplementation(function () {
+  return {
+    new_state() {
+      return {
+        stability: 1.0,
+        difficulty: 5.0,
+        recallProbability: 0.9,
+        lastInterval: 0,
+        nextInterval: 1,
+        elapsedDays: 0,
+        repetitions: 0,
+        requestedRetention: 0.9,
+      };
+    },
+    review(state: any, rating: number) {
+      const multiplier = rating === 4 ? 1.5 : rating === 3 ? 1.2 : rating === 2 ? 0.9 : 0.5;
+      const newStability = state.stability * multiplier;
+      return {
+        state: {
+          ...state,
           stability: newStability,
-          scheduledDays: 3,
-          recurring: true,
-        };
-      },
-      explain() {
-        return {
-          stability: 'Days until P(recall) = 0.9',
-          difficulty: '0-10 scale, higher = harder',
-          recallProbability: 'Current recall probability at last review',
-        };
-      },
-      get_due_items() {
-        return [];
-      },
-    };
-  },
-);
+          repetitions: state.repetitions + 1,
+        },
+        due: new Date(Date.now() + 3 * 86400000),
+        stability: newStability,
+        scheduledDays: 3,
+        recurring: true,
+      };
+    },
+    explain() {
+      return {
+        stability: 'Days until P(recall) = 0.9',
+        difficulty: '0-10 scale, higher = harder',
+        recallProbability: 'Current recall probability at last review',
+      };
+    },
+    get_due_items() {
+      return [];
+    },
+  };
+});
 
 vi.mock('@/infrastructure/wasm/fsrs_wasm.js', () => ({
   default: vi.fn(async () => {}),
@@ -161,9 +159,7 @@ describe('WasmFsrsEngine', () => {
 
   describe('getDueItems()', () => {
     it('returns empty array when no items are due', () => {
-      const states: FsrsState[] = [
-        { ...DEFAULT_FSRS_STATE, lastInterval: 0, elapsedDays: 0 },
-      ];
+      const states: FsrsState[] = [{ ...DEFAULT_FSRS_STATE, lastInterval: 0, elapsedDays: 0 }];
       const due = engine.getDueItems(states, new Date());
       expect(due).toEqual([]);
     });

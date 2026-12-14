@@ -31,7 +31,8 @@ function familyScreens(): { path: string; text: string }[] {
     for (const entry of readdirSync(join(root, dir))) {
       const rel = `${dir}/${entry}`;
       if (statSync(join(root, rel)).isDirectory()) walk(rel);
-      else if (/\.tsx$/.test(entry)) out.push({ path: relative(root, join(root, rel)), text: read(rel) });
+      else if (/\.tsx$/.test(entry))
+        out.push({ path: relative(root, join(root, rel)), text: read(rel) });
     }
   };
   walk('app/family');
@@ -63,7 +64,7 @@ describe('mode Famille — une section, pas huit pages isolées', () => {
 
   it('la sous-navigation annonce la page courante et vient d’une seule brique', () => {
     expect(kit).toContain('export function FamilySubnav');
-    expect(kit).toContain('aria-current={active ? \'page\' : undefined}');
+    expect(kit).toContain("aria-current={active ? 'page' : undefined}");
     // Les écrans ne réimplémentent pas la barre : aucune `<nav>` de section ailleurs.
     const reimplemented = screens
       .filter(({ path }) => path !== 'src/components/family/FamilyKit.tsx')
@@ -71,10 +72,30 @@ describe('mode Famille — une section, pas huit pages isolées', () => {
     expect(reimplemented.map((r) => r.path)).toEqual([]);
   });
 
-  it('le style de la sous-navigation existe et différencie l’onglet actif', () => {
+  it('la sous-navigation indique le débordement et différencie la section active', () => {
+    expect(kit).toContain('useScrollFade(navRef)');
+    expect(kit).toContain('family-subnav vf-scroll-fade-x');
     expect(globals).toMatch(/\.family-subnav\s*\{[\s\S]{0,240}?overflow-x:\s*auto/);
     expect(globals).toMatch(/\.family-subnav-item\s*\{[\s\S]{0,300}?min-height:\s*36px/);
-    expect(globals).toMatch(/\.family-subnav-item\[aria-current='page'\]\s*\{[\s\S]{0,160}?var\(--acc\)/);
+    expect(globals).toMatch(
+      /\.family-subnav-item\[aria-current='page'\]\s*\{[\s\S]{0,160}?var\(--acc\)/,
+    );
+    expect(globals).toMatch(
+      /@media \(prefers-contrast: more\)[\s\S]{0,500}?\.family-subnav\s*\{[\s\S]{0,200}?scrollbar-width:\s*auto/,
+    );
+    expect(globals).toMatch(
+      /@media \(forced-colors: active\)[\s\S]{0,500}?\.family-subnav\s*\{[\s\S]{0,200}?mask-image:\s*none/,
+    );
+    const contrastScrollbars = globals.slice(
+      globals.lastIndexOf('@media (prefers-contrast: more)'),
+    );
+    expect(contrastScrollbars).toMatch(/\.vf-scroll-fade-x\s*\{[\s\S]{0,120}?mask-image:\s*none/);
+    expect(contrastScrollbars).toMatch(
+      /\.verse-bar-rail,\s*\.verse-bar-swatches\s*\{[\s\S]{0,180}?scrollbar-width:\s*auto/,
+    );
+    expect(contrastScrollbars).toMatch(
+      /\.verse-bar-swatches::-webkit-scrollbar\s*\{[\s\S]{0,100}?display:\s*block/,
+    );
   });
 
   it('les héros de valeur passent par `FamilyHero` (plus de conic-gradient inline)', () => {
@@ -82,6 +103,18 @@ describe('mode Famille — une section, pas huit pages isolées', () => {
     expect(gradients.map((g) => g.path)).toEqual([]);
     expect(kit).toContain('export function FamilyHero');
     expect(kit).toMatch(/FamilyHero[\s\S]{0,1400}?<ProgressRing/);
+  });
+
+  it('les anneaux nommés exposent un progress natif et un rendu forced-colors', () => {
+    const ring = read('src/components/ui/ProgressRing.tsx');
+    const achievements = read('app/achievements/index.tsx');
+    expect(ring).toMatch(
+      /<progress className="sr-only" aria-label=\{ariaLabel\} value=\{clamped\} max=\{100\}>/,
+    );
+    expect(achievements).toMatch(
+      /<ProgressRing[\s\S]{0,220}?ariaLabel=\{t\('achievements\.overall'/,
+    );
+    expect(globals).toMatch(/@media \(forced-colors: active\)[\s\S]{0,180}?\.progress-ring-track/);
   });
 });
 
@@ -94,7 +127,9 @@ describe('mode Famille — une seule écriture par rôle', () => {
   });
 
   it('aucun rayon littéral : les cartes viennent du thème', () => {
-    const literal = screens.filter(({ text }) => /rounded-\[1[0-9]px\]|rounded-\[2[0-9]px\]/.test(stripCodeComments(text)));
+    const literal = screens.filter(({ text }) =>
+      /rounded-\[1[0-9]px\]|rounded-\[2[0-9]px\]/.test(stripCodeComments(text)),
+    );
     expect(literal.map((l) => l.path)).toEqual([]);
   });
 

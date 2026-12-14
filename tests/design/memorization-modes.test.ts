@@ -27,8 +27,7 @@ import { workspaceStatusTone } from '@/domains/memorization/workspace-status';
 const root = process.cwd();
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
 /** Le code sans les commentaires : un commentaire ne rend rien à l'écran. */
-const code = (source: string) =>
-  source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+const code = (source: string) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
 const css = code(read('src/styles/globals.css'));
 
 describe('masquage — des cases vides, et des niveaux qui montent', () => {

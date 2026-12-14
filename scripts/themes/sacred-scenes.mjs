@@ -17,7 +17,8 @@ export const SACRED_SCENES = [
     category: 'architecture-sacree',
     color: '#B7950B',
     sourcePhoto: 'site-unsplash-com-photos-cathedral-inter-2.jpg',
-    motif: 'faisceaux de lumière naturelle traversant les hautes fenêtres d’une basilique de pierre',
+    motif:
+      'faisceaux de lumière naturelle traversant les hautes fenêtres d’une basilique de pierre',
     scene:
       'authentic architectural photograph of natural sunbeams streaming diagonally through high arched clerestory windows inside a historic stone basilica',
   },

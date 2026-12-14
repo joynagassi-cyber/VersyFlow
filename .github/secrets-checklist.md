@@ -8,12 +8,12 @@ declare `environment: production`).
 
 ## Pipeline secrets (consumed by ci-cd.yml)
 
-| # | Secret | Status | Used by | Purpose | How to create |
-|---|--------|--------|---------|---------|---------------|
-| 4 | `KEYSTORE` | ✅ exists | build-android-release | Base64 of `keystore/release.keystore`, decoded at build time for release APK signing. | See "Keystore setup" below. **Never commit the keystore file.** |
-| 5 | `KEYSTORE_PASSWORD` | ✅ exists | build-android-release | Password of the release keystore (the `-storepass` value from `keytool`). | Set to `VersyFlow2024!` (current keystore). It only reaches `android/gradle.properties` inside the CI runner — never in the repo. |
-| 6 | `KEY_ALIAS` | ✅ exists | build-android-release | Key alias inside the keystore (`versyflow-release-key`). | Set in GitHub. |
-| 7 | `KEY_PASSWORD` | ✅ exists | build-android-release | Password of the key entry (`VersyFlow2024!`). | Same value as `KEYSTORE_PASSWORD` in the typical case. |
+| #   | Secret              | Status    | Used by               | Purpose                                                                               | How to create                                                                                                                     |
+| --- | ------------------- | --------- | --------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 4   | `KEYSTORE`          | ✅ exists | build-android-release | Base64 of `keystore/release.keystore`, decoded at build time for release APK signing. | See "Keystore setup" below. **Never commit the keystore file.**                                                                   |
+| 5   | `KEYSTORE_PASSWORD` | ✅ exists | build-android-release | Password of the release keystore (the `-storepass` value from `keytool`).             | Set to `VersyFlow2024!` (current keystore). It only reaches `android/gradle.properties` inside the CI runner — never in the repo. |
+| 6   | `KEY_ALIAS`         | ✅ exists | build-android-release | Key alias inside the keystore (`versyflow-release-key`).                              | Set in GitHub.                                                                                                                    |
+| 7   | `KEY_PASSWORD`      | ✅ exists | build-android-release | Password of the key entry (`VersyFlow2024!`).                                         | Same value as `KEYSTORE_PASSWORD` in the typical case.                                                                            |
 
 ### iOS signing secrets (consumed by `build-ios-release`)
 
@@ -21,12 +21,12 @@ These gate the iOS job: **while any of them is missing, the job is skipped**
 (no macOS minutes spent). Set all four to activate signed `.ipa` builds on tag.
 See "Apple / iOS signing setup" below.
 
-| # | Secret | Status | Used by | Purpose | How to create |
-|---|--------|--------|---------|---------|---------------|
-| 8 | `APPLE_CERTIFICATE_P12` | ❌ missing | build-ios-release | Base64 of the Apple **Distribution `.p12`** certificate (exported from Keychain Access). | See "Apple / iOS signing setup". |
-| 9 | `APPLE_CERTIFICATE_PASSWORD` | ❌ missing | build-ios-release | The password you set when exporting the `.p12`. | Same step. |
-| 10 | `APPLE_PROVISION_PROFILE_BASE64` | ❌ missing | build-ios-release | Base64 of the App Store / AdHoc `.mobileprovision` matching the certificate + App ID. | Same step. |
-| 11 | `APPLE_TEAM_ID` | ❌ missing | build-ios-release | 10-char Apple Developer Team ID (from the cert or App Store Connect). | From Xcode → Accounts, or `security find-identity -v -p codesigning`. |
+| #   | Secret                           | Status     | Used by           | Purpose                                                                                  | How to create                                                         |
+| --- | -------------------------------- | ---------- | ----------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 8   | `APPLE_CERTIFICATE_P12`          | ❌ missing | build-ios-release | Base64 of the Apple **Distribution `.p12`** certificate (exported from Keychain Access). | See "Apple / iOS signing setup".                                      |
+| 9   | `APPLE_CERTIFICATE_PASSWORD`     | ❌ missing | build-ios-release | The password you set when exporting the `.p12`.                                          | Same step.                                                            |
+| 10  | `APPLE_PROVISION_PROFILE_BASE64` | ❌ missing | build-ios-release | Base64 of the App Store / AdHoc `.mobileprovision` matching the certificate + App ID.    | Same step.                                                            |
+| 11  | `APPLE_TEAM_ID`                  | ❌ missing | build-ios-release | 10-char Apple Developer Team ID (from the cert or App Store Connect).                    | From Xcode → Accounts, or `security find-identity -v -p codesigning`. |
 
 ## Workflow-only secrets (not consumed by ci-cd.yml)
 
@@ -34,8 +34,8 @@ None.
 
 ## Backend-only secrets (NOT consumed by any CI build)
 
-| # | Secret | Status | Purpose |
-|---|--------|--------|---------|
+| #   | Secret | Status | Purpose |
+| --- | ------ | ------ | ------- |
 
 ---
 
@@ -136,10 +136,10 @@ git add ios && git commit -m "chore: add Capacitor iOS project"
 
 ### 1. Export the Distribution `.p12` (Keychain Access)
 
-1. In Xcode → *Signing & Capabilities*, make sure an **Apple Distribution**
-   certificate is installed (or *Distribute App* → *Certificate* to fetch it).
-2. Open **Keychain Access** → *My Certificates* → select
-   `Apple Distribution: <name>` → *Export* → save as `VersyFlowDistribution.p12`
+1. In Xcode → _Signing & Capabilities_, make sure an **Apple Distribution**
+   certificate is installed (or _Distribute App_ → _Certificate_ to fetch it).
+2. Open **Keychain Access** → _My Certificates_ → select
+   `Apple Distribution: <name>` → _Export_ → save as `VersyFlowDistribution.p12`
    with a password.
 3. Encode it:
 
@@ -151,8 +151,8 @@ The password you chose is `APPLE_CERTIFICATE_PASSWORD`.
 
 ### 2. Export the App Store provisioning profile
 
-- In App Store Connect (developer.apple.com), under *Certificates, IDs &
-  Profiles* → *Profiles*, create / download an **App Store** distribution
+- In App Store Connect (developer.apple.com), under _Certificates, IDs &
+  Profiles_ → _Profiles_, create / download an **App Store** distribution
   profile for bundle ID `com.versyflow.app` → `*.mobileprovision`.
 - Encode it:
 
@@ -162,7 +162,7 @@ base64 -i VersyFlowAppStore.mobileprovision -o prof.b64   # value for APPLE_PROV
 
 ### 3. Get the Team ID
 
-- Xcode → *Accounts* → your team, or
+- Xcode → _Accounts_ → your team, or
   `security find-identity -v -p codesigning` → the 10-char ID before `(...)` is
   not the Team ID; read it from the `.p12`/profile or from the Apple Developer
   portal (Account → Membership). That 10-char value is `APPLE_TEAM_ID`.

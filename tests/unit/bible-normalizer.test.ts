@@ -9,11 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { normalizeDocument } from '@/infrastructure/bible/bible-normalizer';
 import { parseTranslationData } from '@/domains/bible/repository-local';
-import {
-  USFM_TO_VFLOW,
-  VFLOW_DISPLAY_NAMES,
-  usfmTestament,
-} from '@/domains/bible/canon-maps';
+import { USFM_TO_VFLOW, VFLOW_DISPLAY_NAMES, usfmTestament } from '@/domains/bible/canon-maps';
 import type { BibleDocument } from '@/domains/bible/document';
 
 /** Minimal 2-book USFM-style document (Genesis + Matthew). */
@@ -77,7 +73,7 @@ describe('normalizeDocument', () => {
       year: 1910,
       author: 'Test',
     });
-    const parsed = parseTranslationData(data as unknown as Record<string, unknown>, {
+    const parsed = parseTranslationData(data, {
       canonicalOnly: false,
     });
     expect(parsed.books).toHaveLength(2);

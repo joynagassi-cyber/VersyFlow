@@ -31,9 +31,7 @@ export default function ThemePickerScreen() {
   const setBackgroundType = useAppearanceStore((s) => s.setBackgroundType);
   const setThemeMode = useAppearanceStore((s) => s.setThemeMode);
   const setColorTheme = useAppearanceStore((s) => s.setColorTheme);
-  const [expanded, setExpanded] = useState<string | null>(
-    THEME_CATEGORIES[0].id,
-  );
+  const [expanded, setExpanded] = useState<string | null>(THEME_CATEGORIES[0].id);
 
   const select = (entry: Omit<ThemeCatalogEntry, 'category'>) => {
     setColorTheme(entry.id);
@@ -49,9 +47,7 @@ export default function ThemePickerScreen() {
           {t('settingsPolish.galleryHint')}
         </p>
         <section className="mb-6 border-y border-border py-5">
-          <h2 className="mb-3 font-serif text-xl">
-            {t('settingsPolish.plainBackground')}
-          </h2>
+          <h2 className="mb-3 font-serif text-xl">{t('settingsPolish.plainBackground')}</h2>
           <div className="grid grid-cols-2 gap-3">
             {(['light', 'dark'] as const).map((mode) => (
               <button
@@ -64,11 +60,7 @@ export default function ThemePickerScreen() {
                 }}
                 className="touch-target min-h-12 rounded-sm border border-border px-4 py-3 text-start text-sm font-medium"
               >
-                {t(
-                  mode === 'light'
-                    ? 'settings.themeLight'
-                    : 'settings.themeDark',
-                )}
+                {t(mode === 'light' ? 'settings.themeLight' : 'settings.themeDark')}
               </button>
             ))}
           </div>
@@ -86,10 +78,7 @@ export default function ThemePickerScreen() {
                 className="touch-target flex min-h-12 w-full items-center justify-between gap-3 py-3 text-start"
               >
                 <span className="text-sm font-bold text-text-primary">
-                  {t(
-                    `appearanceEditor.cat_${cat.id}`,
-                    categoryDisplayName(cat, i18n.language),
-                  )}
+                  {t(`appearanceEditor.cat_${cat.id}`, categoryDisplayName(cat, i18n.language))}
                 </span>
                 <span className="text-xs text-text-muted">
                   {cat.themes.length} · {open ? '▲' : '▼'}
@@ -101,8 +90,7 @@ export default function ThemePickerScreen() {
                   className="grid grid-cols-2 gap-4 py-3 md:grid-cols-3"
                 >
                   {cat.themes.map((entry) => {
-                    const active =
-                      backgroundType === 'image' && colorThemeId === entry.id;
+                    const active = backgroundType === 'image' && colorThemeId === entry.id;
                     const available = entry.id !== 'obj-miroir';
                     const title = t(
                       `appearanceEditor.theme_${entry.id}`,
@@ -123,10 +111,7 @@ export default function ThemePickerScreen() {
                       >
                         {available ? (
                           <picture>
-                            <source
-                              type="image/webp"
-                              srcSet={themeThumbUrl(entry.id)}
-                            />
+                            <source type="image/webp" srcSet={themeThumbUrl(entry.id)} />
                             <img
                               src={themeLandscapeUrl(entry.id)}
                               alt={title}
@@ -137,10 +122,7 @@ export default function ThemePickerScreen() {
                           </picture>
                         ) : (
                           <div className="flex aspect-[3/2] w-full items-center justify-center rounded-lg bg-surface-2 text-xs text-text-muted">
-                            {t(
-                              'appearanceEditor.imageUnavailable',
-                              'Image indisponible',
-                            )}
+                            {t('appearanceEditor.imageUnavailable', 'Image indisponible')}
                           </div>
                         )}
                         <div className="mt-1.5 flex items-center gap-1.5">

@@ -447,9 +447,7 @@ export default function ResponsivePreviewPage() {
             screen={screen}
             frozen={frozen[spec.role]}
             status={status[spec.role]}
-            onToggleFreeze={() =>
-              setFrozen((prev) => ({ ...prev, [spec.role]: !prev[spec.role] }))
-            }
+            onToggleFreeze={() => setFrozen((prev) => ({ ...prev, [spec.role]: !prev[spec.role] }))}
             onReload={() => post(spec.role, { type: 'vf:preview:reload' })}
             onLoaded={() => post(spec.role, { type: 'vf:preview:hello' })}
             iframeRef={(node) => {

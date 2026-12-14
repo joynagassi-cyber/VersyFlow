@@ -10,6 +10,6 @@ describe('cohérence de thème des onglets', () => {
     }
     expect(css).toContain("html[data-bg='image']::after {");
     expect(css).toContain('opacity: var(--veil);');
-    expect(css).not.toContain(":has(.appearance-page)::after");
+    expect(css).not.toContain(':has(.appearance-page)::after');
   });
 });

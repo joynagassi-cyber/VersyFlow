@@ -20,7 +20,7 @@ describe('TelemetryListener', () => {
       clear: vi.fn(),
       getQueue: vi.fn(),
       setUserId: vi.fn(),
-    } as unknown as ITelemetry;
+    };
   });
 
   it('maps VERSE_MEMORIZED to exercise.completed telemetry', () => {
@@ -35,9 +35,33 @@ describe('TelemetryListener', () => {
         recordId: 'rec_1',
         durationMs: 5000,
         rating: 3,
-        verification: { score: 0.8, correctWords: 4, missingWords: 1, extraWords: 0, substitutedWords: 0 },
-        fsrsBefore: { stability: 1, difficulty: 5, recallProbability: 0.9, lastInterval: 0, nextInterval: 1, elapsedDays: 0, repetitions: 0, requestedRetention: 0.9 },
-        fsrsAfter: { stability: 2, difficulty: 5, recallProbability: 0.95, lastInterval: 1, nextInterval: 3, elapsedDays: 0, repetitions: 1, requestedRetention: 0.9 },
+        verification: {
+          score: 0.8,
+          correctWords: 4,
+          missingWords: 1,
+          extraWords: 0,
+          substitutedWords: 0,
+        },
+        fsrsBefore: {
+          stability: 1,
+          difficulty: 5,
+          recallProbability: 0.9,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          repetitions: 0,
+          requestedRetention: 0.9,
+        },
+        fsrsAfter: {
+          stability: 2,
+          difficulty: 5,
+          recallProbability: 0.95,
+          lastInterval: 1,
+          nextInterval: 3,
+          elapsedDays: 0,
+          repetitions: 1,
+          requestedRetention: 0.9,
+        },
         context: { bookId: 'john', chapterNumber: 3, verseNumber: 16, translationId: 'lsg' },
         exerciseType: 'active-recall',
         bibleVerseText: 'LE TEXTE SENSIBLE NE DOIT PAS PASER',
@@ -81,7 +105,13 @@ describe('TelemetryListener', () => {
         displayReference: 'Jean 3:16-18',
         passageLength: 3,
         exerciseType: 'active-recall',
-        context: { bookId: 'john', chapterNumber: 3, startVerse: 16, endVerse: 18, translationId: 'lsg' },
+        context: {
+          bookId: 'john',
+          chapterNumber: 3,
+          startVerse: 16,
+          endVerse: 18,
+          translationId: 'lsg',
+        },
       },
     });
 
@@ -166,7 +196,7 @@ describe('TelemetryListener', () => {
     for (const ev of fakeEvents) {
       recordSpy.mockClear();
       eventBus.emit({ id: 'u_' + ev.type, ...ev, timestamp: Date.now() });
-      expect(recordSpy).not.toHaveBeenCalled(), `should not track ${ev.type}`;
+      expect(recordSpy, `should not track ${ev.type}`).not.toHaveBeenCalled();
     }
 
     listener.stop();
@@ -176,14 +206,54 @@ describe('TelemetryListener', () => {
     const listener = new TelemetryListener(mockTelemetry);
     listener.start();
 
-    eventBus.emit({ id: 'a', type: DomainEventTypes.VERSE_MEMORIZED, timestamp: Date.now(), payload: {} });
-    eventBus.emit({ id: 'b', type: DomainEventTypes.TARGET_MEMORIZED, timestamp: Date.now(), payload: {} });
-    eventBus.emit({ id: 'c', type: DomainEventTypes.PASSAGE_STARTED, timestamp: Date.now(), payload: {} });
-    eventBus.emit({ id: 'd', type: DomainEventTypes.SEGMENT_COMPLETED, timestamp: Date.now(), payload: {} });
-    eventBus.emit({ id: 'e', type: DomainEventTypes.REVIEW_SESSION_STARTED, timestamp: Date.now(), payload: {} });
-    eventBus.emit({ id: 'f', type: DomainEventTypes.REVIEW_COMPLETED, timestamp: Date.now(), payload: {} });
-    eventBus.emit({ id: 'g', type: DomainEventTypes.STREAK_INCREMENTED, timestamp: Date.now(), payload: {} });
-    eventBus.emit({ id: 'h', type: DomainEventTypes.PROGRESS_MILESTONE_REACHED, timestamp: Date.now(), payload: {} });
+    eventBus.emit({
+      id: 'a',
+      type: DomainEventTypes.VERSE_MEMORIZED,
+      timestamp: Date.now(),
+      payload: {},
+    });
+    eventBus.emit({
+      id: 'b',
+      type: DomainEventTypes.TARGET_MEMORIZED,
+      timestamp: Date.now(),
+      payload: {},
+    });
+    eventBus.emit({
+      id: 'c',
+      type: DomainEventTypes.PASSAGE_STARTED,
+      timestamp: Date.now(),
+      payload: {},
+    });
+    eventBus.emit({
+      id: 'd',
+      type: DomainEventTypes.SEGMENT_COMPLETED,
+      timestamp: Date.now(),
+      payload: {},
+    });
+    eventBus.emit({
+      id: 'e',
+      type: DomainEventTypes.REVIEW_SESSION_STARTED,
+      timestamp: Date.now(),
+      payload: {},
+    });
+    eventBus.emit({
+      id: 'f',
+      type: DomainEventTypes.REVIEW_COMPLETED,
+      timestamp: Date.now(),
+      payload: {},
+    });
+    eventBus.emit({
+      id: 'g',
+      type: DomainEventTypes.STREAK_INCREMENTED,
+      timestamp: Date.now(),
+      payload: {},
+    });
+    eventBus.emit({
+      id: 'h',
+      type: DomainEventTypes.PROGRESS_MILESTONE_REACHED,
+      timestamp: Date.now(),
+      payload: {},
+    });
 
     // Each should produce a record call (even if payload is empty)
     expect(recordSpy).toHaveBeenCalledTimes(8);

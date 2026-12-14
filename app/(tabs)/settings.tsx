@@ -33,12 +33,7 @@ import { useAuthStore } from '@/store/auth-store';
 import { useSettingsStore } from '@/store/settings-store';
 import { eventBus, DomainEventTypes } from '@/services/events-service';
 import { SUPPORTED_LANGUAGES, isRTL } from '@/services/i18n-service';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 type SettingsTab = 'data' | 'params' | 'profile';
 
@@ -55,9 +50,7 @@ export default function SettingsScreen() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get('tab');
   const tab: SettingsTab =
-    requestedTab === 'profile' || requestedTab === 'params'
-      ? requestedTab
-      : 'data';
+    requestedTab === 'profile' || requestedTab === 'params' ? requestedTab : 'data';
   const setTab = (value: SettingsTab) => {
     setSearchParams((previous) => {
       const next = new URLSearchParams(previous);
@@ -71,9 +64,7 @@ export default function SettingsScreen() {
       <div className="settings-content">
         <header className="g1 tab-heading settings-heading">
           <p className="section-label">VersyFlow</p>
-          <h1 className="page-title mt-3 mb-7">
-            {t('nav.settings', 'Réglages')}
-          </h1>
+          <h1 className="page-title mt-3 mb-7">{t('nav.settings', 'Réglages')}</h1>
           <div
             className="settings-tabs"
             role="group"
@@ -168,25 +159,15 @@ function DataTab() {
   return (
     <div className="settings-data-grid">
       {cards.map((c, i) => (
-        <button
-          key={i}
-          onClick={() => navigate(c.to)}
-          className="g2 settings-data-card"
-        >
+        <button key={i} onClick={() => navigate(c.to)} className="g2 settings-data-card">
           <span className="icon-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
             <DuoIcon icon={c.icon} size={20} />
           </span>
           <span className="flex-1">
-            <span className="block text-base font-semibold text-text-primary">
-              {c.label}
-            </span>
+            <span className="block text-base font-semibold text-text-primary">{c.label}</span>
             <span className="block text-sm text-text-muted">{c.sub}</span>
           </span>
-          <DuoIcon
-            icon={ChevronRight}
-            size={20}
-            className="directional text-text-muted"
-          />
+          <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
         </button>
       ))}
     </div>
@@ -271,10 +252,7 @@ function ParamsTab() {
         {
           icon: <DuoIcon icon={Settings} size={20} />,
           label: t('settings.openHub', 'Ouvrir les réglages complets'),
-          sub: t(
-            'settings.openHubHint',
-            'Apparence, traduction, données, confidentialité',
-          ),
+          sub: t('settings.openHubHint', 'Apparence, traduction, données, confidentialité'),
           onClick: () => navigate('/settings'),
         },
       ],
@@ -301,18 +279,10 @@ function ParamsTab() {
                   {row.icon}
                 </span>
                 <span className="flex-1">
-                  <span className="block text-base text-text-primary">
-                    {row.label}
-                  </span>
-                  <span className="block text-sm text-text-muted">
-                    {row.sub}
-                  </span>
+                  <span className="block text-base text-text-primary">{row.label}</span>
+                  <span className="block text-sm text-text-muted">{row.sub}</span>
                 </span>
-                <DuoIcon
-                  icon={ChevronRight}
-                  size={20}
-                  className="directional text-text-muted"
-                />
+                <DuoIcon icon={ChevronRight} size={20} className="directional text-text-muted" />
               </button>
             ))}
           </div>
@@ -323,14 +293,8 @@ function ParamsTab() {
         open={resetOpen}
         onOpenChange={setResetOpen}
         title={t('settings.resetProgress', 'Réinitialiser la progression')}
-        description={t(
-          'settings.resetConfirmText',
-          'Cela supprimera TOUS vos versets mémorisés.',
-        )}
-        confirmLabel={t(
-          'settings.resetProgress',
-          'Réinitialiser la progression',
-        )}
+        description={t('settings.resetConfirmText', 'Cela supprimera TOUS vos versets mémorisés.')}
+        confirmLabel={t('settings.resetProgress', 'Réinitialiser la progression')}
         onConfirm={() => {
           eventBus.emit({
             id: crypto.randomUUID(),
@@ -365,11 +329,7 @@ function ParamsTab() {
                 {t('common.delete', 'Supprimer toutes les données')}
               </span>
             </span>
-            <DuoIcon
-              icon={ChevronRight}
-              size={20}
-              className="directional text-error"
-            />
+            <DuoIcon icon={ChevronRight} size={20} className="directional text-error" />
           </button>
         </div>
       </section>
@@ -380,9 +340,7 @@ function ParamsTab() {
       <Dialog open={languageModalOpen} onOpenChange={setLanguageModalOpen}>
         <DialogContent aria-describedby={undefined}>
           <DialogHeader>
-            <DialogTitle>
-              {t('settings.uiLanguage', 'Choisir la langue')}
-            </DialogTitle>
+            <DialogTitle>{t('settings.uiLanguage', 'Choisir la langue')}</DialogTitle>
           </DialogHeader>
           <div className="mt-2 flex flex-col gap-2">
             {SUPPORTED_LANGUAGES.map((lang) => {
@@ -400,20 +358,14 @@ function ParamsTab() {
                     <span
                       className={cn(
                         'block text-base',
-                        selected
-                          ? 'font-semibold text-primary'
-                          : 'font-medium text-text-primary',
+                        selected ? 'font-semibold text-primary' : 'font-medium text-text-primary',
                       )}
                     >
                       {lang.name}
                     </span>
-                    <span className="text-sm text-text-muted">
-                      {lang.displayName}
-                    </span>
+                    <span className="text-sm text-text-muted">{lang.displayName}</span>
                   </span>
-                  {selected && (
-                    <DuoIcon icon={Check} size={20} className="text-primary" />
-                  )}
+                  {selected && <DuoIcon icon={Check} size={20} className="text-primary" />}
                 </button>
               );
             })}

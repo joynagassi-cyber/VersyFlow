@@ -11,9 +11,7 @@
 import { TelemetryService } from '@/services/telemetry-service';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
 import { MmkvStorage } from '@/infrastructure/storage/mmkv-storage';
-import {
-  getTelemetryUploadPort,
-} from '@/infrastructure/repository/mode-repositories';
+import { getTelemetryUploadPort } from '@/infrastructure/repository/mode-repositories';
 import { NoOpTelemetryUploadAdapter } from '@/infrastructure/telemetry/upload-adapter';
 
 let _instance: TelemetryService | null = null;

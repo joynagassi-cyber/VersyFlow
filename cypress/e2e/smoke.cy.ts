@@ -49,17 +49,6 @@ describe('VersyFlow — deployed site smoke', () => {
     });
   }
 
-  /** Seed an onboarded user with a local identity payload. */
-  function seedOnboardedUser(email: string, name: string) {
-    seedOnboarded();
-    const identKey = 'versyflow-identity';
-    const payload = JSON.stringify({
-      state: { email, name, identityType: 'local' },
-      version: 0,
-    });
-    cy.window().then((win) => win.localStorage.setItem(identKey, payload));
-  }
-
   /** Wait for the router to settle on a pathname fragment. Polls the
    *  URL (no fixed sleep) — the first redirect can lag a few seconds
    *  behind DOMContentLoaded while React mounts. */

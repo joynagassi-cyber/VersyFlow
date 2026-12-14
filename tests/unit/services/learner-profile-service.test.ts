@@ -102,7 +102,7 @@ describe('LearnerProfile Service Scoping', () => {
   });
 
   it('should enforce accountId scoping on findById when second arg provided', async () => {
-    const profile1 = await service.create('user-a', 'Alice');
+    await service.create('user-a', 'Alice');
     const profile2 = await service.create('user-b', 'Bob');
 
     // user-a should NOT be able to see user-b's profile
@@ -116,7 +116,7 @@ describe('LearnerProfile Service Scoping', () => {
   });
 
   it('should enforce accountId scoping on delete when second arg provided', async () => {
-    const profile1 = await service.create('user-a', 'Alice');
+    await service.create('user-a', 'Alice');
     const profile2 = await service.create('user-b', 'Bob');
 
     // user-a should NOT be able to delete user-b's profile
@@ -129,7 +129,7 @@ describe('LearnerProfile Service Scoping', () => {
   });
 
   it('should enforce accountId scoping on update when second arg provided', async () => {
-    const profile1 = await service.create('user-a', 'Alice');
+    await service.create('user-a', 'Alice');
     const profile2 = await service.create('user-b', 'Bob');
 
     // user-a should NOT be able to update user-b's profile

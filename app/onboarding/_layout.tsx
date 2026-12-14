@@ -16,7 +16,11 @@ export default function OnboardingLayout() {
   const userId = useAuthStore((s) => s.user?.userId);
   useEffect(() => {
     if (!userId || completed) return;
-    try { saveOnboardingProgress(userId, pathname); } catch { /* Continue without overwriting real data. */ }
+    try {
+      saveOnboardingProgress(userId, pathname);
+    } catch {
+      /* Continue without overwriting real data. */
+    }
   }, [userId, pathname, completed]);
   if (completed) return <Navigate to="/tabs/home" replace />;
   return (

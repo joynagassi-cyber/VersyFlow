@@ -21,10 +21,7 @@ import {
 import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
-import {
-  useFamilyRoomStore,
-  type ActivityKind,
-} from '@/store/family-room-store';
+import { useFamilyRoomStore, type ActivityKind } from '@/store/family-room-store';
 
 type Filter = 'all' | 'challenges' | 'levels';
 
@@ -45,8 +42,7 @@ function relativeTime(
       count: minutes,
     });
   const hours = Math.round(minutes / 60);
-  if (hours < 24)
-    return t('familyPlus.hoursAgo', 'il y a {{count}} h', { count: hours });
+  if (hours < 24) return t('familyPlus.hoursAgo', 'il y a {{count}} h', { count: hours });
   return t('familyPlus.daysAgo', 'il y a {{count}} j', {
     count: Math.round(hours / 24),
   });
@@ -77,29 +73,17 @@ export default function FamilyActivityScreen() {
 
   const entries = useMemo(() => {
     const scoped =
-      !signedOut && family && familyId
-        ? activities.filter((a) => a.familyId === familyId)
-        : [];
+      !signedOut && family && familyId ? activities.filter((a) => a.familyId === familyId) : [];
     if (filter === 'all') return scoped;
     if (filter === 'levels') return scoped.filter((a) => a.kind === 'level-up');
-    return scoped.filter(
-      (a) => a.kind === 'challenge-done' || a.kind === 'challenge-started',
-    );
+    return scoped.filter((a) => a.kind === 'challenge-done' || a.kind === 'challenge-started');
   }, [activities, familyId, filter, signedOut, family]);
 
   if (!family || !familyId || signedOut)
-    return (
-      <FamilyAccessNotice
-        title={t('familyPlus.activityTitle')}
-        signedOut={signedOut}
-      />
-    );
+    return <FamilyAccessNotice title={t('familyPlus.activityTitle')} signedOut={signedOut} />;
 
   return (
-    <FamilyHubPage
-      title={t('familyPlus.activityTitle', 'Activité')}
-      subtitle={family?.name}
-    >
+    <FamilyHubPage title={t('familyPlus.activityTitle', 'Activité')} subtitle={family?.name}>
       <Segmented<Filter>
         label={t('familyPlus.activityFilter', 'Filtrer l’activité')}
         value={filter}
@@ -160,11 +144,7 @@ export default function FamilyActivityScreen() {
                           key={reaction.key}
                           active={count > 0}
                           onClick={() => react(entry.id, reaction.key)}
-                          label={
-                            count > 0
-                              ? `${reactionLabel} · ${count}`
-                              : reactionLabel
-                          }
+                          label={count > 0 ? `${reactionLabel} · ${count}` : reactionLabel}
                           className="min-h-12 px-3 text-xs"
                         />
                       );

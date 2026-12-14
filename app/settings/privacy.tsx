@@ -14,9 +14,7 @@ export default function PrivacyScreen() {
     >
       <div className="screen-column-narrow space-y-8 py-4">
         <section>
-          <h2 className="mb-4 font-serif text-2xl">
-            {t('settingsPolish.privacyLocal')}
-          </h2>
+          <h2 className="mb-4 font-serif text-2xl">{t('settingsPolish.privacyLocal')}</h2>
           <p className="max-w-prose text-base leading-relaxed text-text-secondary">
             {t('settingsPolish.privacyHint')}
           </p>

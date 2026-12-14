@@ -38,15 +38,9 @@ export interface ModeSwitcherProps {
  *  - indicateur unique de 2px (accent) large de 25 %, glissant en 450ms,
  *  - repli discret sur mobile lorsque le clavier virtuel est ouvert.
  */
-export function ModeSwitcher({
-  active,
-  onChange,
-  recommendedNext,
-}: ModeSwitcherProps) {
+export function ModeSwitcher({ active, onChange, recommendedNext }: ModeSwitcherProps) {
   const { t, i18n } = useTranslation();
-  const modeCopy = getMemorizationModeCopy(
-    i18n?.resolvedLanguage || i18n?.language,
-  );
+  const modeCopy = getMemorizationModeCopy(i18n?.resolvedLanguage || i18n?.language);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
 
   useEffect(() => {
@@ -83,10 +77,7 @@ export function ModeSwitcher({
       data-keyboard-open={keyboardOpen ? 'true' : 'false'}
       className={cn('mem4-tabs-nav', keyboardOpen && 'max-md:hidden')}
     >
-      <div
-        className="mem4-tabs"
-        style={{ '--m': activeIndex } as CSSProperties}
-      >
+      <div className="mem4-tabs" style={{ '--m': activeIndex } as CSSProperties}>
         {MODES.map((mode) => {
           const isActive = active === mode.id;
           const isRecommended = recommendedNext === mode.id && !isActive;
@@ -104,14 +95,10 @@ export function ModeSwitcher({
             >
               <DuoIcon icon={mode.icon} size={16} />
               <span className="truncate">
-                {mode.id === 'initials'
-                  ? modeCopy.initialsTab
-                  : t(`journey.mode_${mode.id}`)}
+                {mode.id === 'initials' ? modeCopy.initialsTab : t(`journey.mode_${mode.id}`)}
               </span>
               <kbd aria-hidden="true">{mode.shortcut}</kbd>
-              {isRecommended && (
-                <span className="sr-only">{t('journey.suggested')}</span>
-              )}
+              {isRecommended && <span className="sr-only">{t('journey.suggested')}</span>}
             </button>
           );
         })}

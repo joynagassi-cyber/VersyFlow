@@ -38,10 +38,7 @@ export type GlassSettings = {
  * `tests/design/contrast-surfaces.test.ts` quel que soit le voile. On peut
  * donc laisser respirer l'image sans perdre le contraste AA.
  */
-export const GLASS_PRESETS: Record<
-  'net' | 'equilibre' | 'doux' | 'opaque',
-  GlassSettings
-> = {
+export const GLASS_PRESETS: Record<'net' | 'equilibre' | 'doux' | 'opaque', GlassSettings> = {
   // Le plus fidèle : image nette, voile léger — les cartes font le reste.
   net: { bgBlur: 0, glassBlur: 10, glassAlpha: 30, veilAlpha: 28 },
   // Défaut : un voile en dégradé qui protège le bas de l'écran, sans effacer
@@ -484,9 +481,7 @@ export const appearanceStorePersist = {
           ? parsed.bibleVerseLayout
           : 'auto';
       patch.bibleContinuous =
-        typeof parsed.bibleContinuous === 'boolean'
-          ? parsed.bibleContinuous
-          : false;
+        typeof parsed.bibleContinuous === 'boolean' ? parsed.bibleContinuous : false;
       if (
         parsed.motionLevel === 'system' ||
         parsed.motionLevel === 'full' ||

@@ -14,37 +14,7 @@ import { BibleRepository } from '@/domains/bible/repository';
 import type { IBibleRepository } from '@/domains/bible/repository';
 import type { BibleVerse, BibleChapter } from '@/domains/bible/schema';
 import type { BibleBook } from '@/domains/bible/entities';
-import { parseReference, resolveBookId, BOOK_ALIASES } from '@/domains/bible';
-
-/**
- * Erreur levée quand une référence Bible n'est pas valide.
- */
-class BibleNotFoundError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'BibleNotFoundError';
-  }
-}
-
-/**
- * Erreur levée quand un chapitre n'est pas trouvé dans un livre.
- */
-class ChapterNotFoundError extends Error {
-  constructor(bookId: string, chapterNumber: number) {
-    super(`Chapitre ${chapterNumber} non trouvé dans le livre ${bookId}`);
-    this.name = 'ChapterNotFoundError';
-  }
-}
-
-/**
- * Erreur levée quand un verset n'est pas trouvé dans un chapitre.
- */
-class VerseNotFoundError extends Error {
-  constructor(bookId: string, chapterNumber: number, verseNumber: number) {
-    super(`Verset ${verseNumber} non trouvé dans le chapitre ${chapterNumber} du livre ${bookId}`);
-    this.name = 'VerseNotFoundError';
-  }
-}
+import { parseReference, resolveBookId } from '@/domains/bible';
 
 /**
  * Service pour accéder aux données de la Bible.
@@ -58,74 +28,74 @@ export class BibleService {
   }
 
   /**
- * Initialise le service en chargeant les données de la Bible.
- */
+   * Initialise le service en chargeant les données de la Bible.
+   */
   public initialize(): BibleService {
     this.repository.load();
     return this;
   }
 
   /**
- * Récupère tous les livres de la Bible.
- */
+   * Récupère tous les livres de la Bible.
+   */
   public getAllBooks(): BibleBook[] {
     return this.repository.getAllBooks();
   }
 
   /**
- * Récupère tous les livres du Vieil Testament.
- */
+   * Récupère tous les livres du Vieil Testament.
+   */
   getOldTestamentBooks(): BibleBook[] {
     return this.repository.getOldTestamentBooks();
   }
 
   /**
- * Récupère tous les livres du Nouvel Testament.
- */
+   * Récupère tous les livres du Nouvel Testament.
+   */
   getNewTestamentBooks(): BibleBook[] {
     return this.repository.getNewTestamentBooks();
   }
 
   /**
- * Récupère un livre par son ID.
- */
+   * Récupère un livre par son ID.
+   */
   getBookById(bookId: string): BibleBook | null {
     return this.repository.getBookById(bookId);
   }
 
   /**
- * Résout un alias de livre en l'ID canonique.
- * Ex: "Gen" → "gen", "Jn" → "joh"
- */
+   * Résout un alias de livre en l'ID canonique.
+   * Ex: "Gen" → "gen", "Jn" → "joh"
+   */
   resolveBookId(bookId: string): string | null {
     return resolveBookId(bookId);
   }
 
   /**
- * Récupère un chapitre spécifique d'un livre.
- */
+   * Récupère un chapitre spécifique d'un livre.
+   */
   getChapter(bookId: string, chapterNumber: number): BibleChapter | null {
     return this.repository.getChapter(bookId, chapterNumber);
   }
 
   /**
- * Récupère un verset spécifique.
- */
+   * Récupère un verset spécifique.
+   */
   getVerse(bookId: string, chapterNumber: number, verseNumber: number): BibleVerse | null {
     return this.repository.getVerse(bookId, chapterNumber, verseNumber);
   }
 
   /**
- * Récupère tous les versets d'un chapitre.
- */
+   * Récupère tous les versets d'un chapitre.
+   */
   getChapterVerses(bookId: string, chapterNumber: number): BibleVerse[] {
     return this.repository.getChapterVerses(bookId, chapterNumber);
   }
 
   /**
- * Résolve une référence Bible sous format texte (ex: "Jean 3:16", "Jn 3:16", "Gen 1:1-10").
- * Retourne un objet avec bookId, chapter, verse (et optionnellement verseEnd).
- */
+   * Résolve une référence Bible sous format texte (ex: "Jean 3:16", "Jn 3:16", "Gen 1:1-10").
+   * Retourne un objet avec bookId, chapter, verse (et optionnellement verseEnd).
+   */
   parseReference(refString: string): BibleService.ParsedReference | null {
     const parsed = parseReference(refString);
     if (!parsed) {
@@ -143,7 +113,10 @@ export class BibleService {
     }
 
     // Si un verset est spécifié, vérifier qu'il existe
-    if (parsed.verse !== undefined && !this.repository.verseExists(parsed.bookId, parsed.chapter, parsed.verse)) {
+    if (
+      parsed.verse !== undefined &&
+      !this.repository.verseExists(parsed.bookId, parsed.chapter, parsed.verse)
+    ) {
       return null;
     }
 
@@ -165,9 +138,9 @@ export class BibleService {
   }
 
   /**
- * Récupère un verset à partir d'une chaîne de référence.
- * Ex: getVerseByReference("Jean 3:16") → verset de Jean 3:16
- */
+   * Récupère un verset à partir d'une chaîne de référence.
+   * Ex: getVerseByReference("Jean 3:16") → verset de Jean 3:16
+   */
   getVerseByReference(refString: string): BibleVerse | null {
     const parsed = this.parseReference(refString);
     if (!parsed || !parsed.verse) {
@@ -178,9 +151,9 @@ export class BibleService {
   }
 
   /**
- * Récupère toutes les references possibles à partir d'une recherche texte.
- * Supporte les formats : livre, chapitre, verset, plage.
- */
+   * Récupère toutes les references possibles à partir d'une recherche texte.
+   * Supporte les formats : livre, chapitre, verset, plage.
+   */
   searchReferences(query: string): BibleService.SearchResult[] {
     const results: BibleService.SearchResult[] = [];
 
@@ -201,17 +174,18 @@ export class BibleService {
     // Si pas d'exact match, essayer de trouver des livres qui correspondent
     const lowerQuery = query.toLowerCase();
     const books = this.getAllBooks();
-    const matchingBooks = books.filter(book =>
-      book.name.fr.toLowerCase().includes(lowerQuery) ||
-      book.name.en.toLowerCase().includes(lowerQuery) ||
-      book.id.toLowerCase().includes(lowerQuery)
+    const matchingBooks = books.filter(
+      (book) =>
+        book.name.fr.toLowerCase().includes(lowerQuery) ||
+        book.name.en.toLowerCase().includes(lowerQuery) ||
+        book.id.toLowerCase().includes(lowerQuery),
     );
 
     if (matchingBooks.length > 0) {
       results.push({
         type: 'book',
         reference: query,
-        books: matchingBooks.map(b => b.id),
+        books: matchingBooks.map((b) => b.id),
       });
     }
 
@@ -219,8 +193,8 @@ export class BibleService {
   }
 
   /**
- * Obtient le sommaire d'un livre (liste des chapitres).
- */
+   * Obtient le sommaire d'un livre (liste des chapitres).
+   */
   getBookSummary(bookId: string): BibleService.BookSummary | null {
     const book = this.getBookById(bookId);
     if (!book) {
@@ -239,10 +213,10 @@ export class BibleService {
   }
 
   /**
- * Obtient la liste de tous les livres avec leur nombre de chapitres.
- */
+   * Obtient la liste de tous les livres avec leur nombre de chapitres.
+   */
   getBookList(): BibleService.BookListEntry[] {
-    return this.getAllBooks().map(book => ({
+    return this.getAllBooks().map((book) => ({
       bookId: book.id,
       name: book.name,
       testament: book.testament,
@@ -253,7 +227,7 @@ export class BibleService {
 
 // === Types pour le service ===
 
-// eslint-disable-next-line @typescript-eslint/no-namespace, no-redeclare -- namespace de types uniquement (refactor en interfaces à faire, hors P0)
+// eslint-disable-next-line @typescript-eslint/no-namespace -- namespace de types uniquement (refactor en interfaces à faire, hors P0)
 export namespace BibleService {
   export interface ParsedReference {
     bookId: string;

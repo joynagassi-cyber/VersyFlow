@@ -71,9 +71,7 @@ function declaredRoutes(source: string): Declared[] {
 
     const segment = /path=["']([^"']+)["']/.exec(attributes)?.[1] ?? '';
     const parent = stack.join('').replace(/\/+$/, '');
-    const full = segment.startsWith('/')
-      ? segment
-      : `${parent}/${segment}`.replace(/\/{2,}/g, '/');
+    const full = segment.startsWith('/') ? segment : `${parent}/${segment}`.replace(/\/{2,}/g, '/');
     if (segment && segment !== '*') routes.push({ path: segment, full });
     if (!selfClosing) stack.push(segment === '*' ? '' : segment);
   }
@@ -86,9 +84,7 @@ function patternFor(full: string): RegExp {
     .replace(/\/$/, '')
     .split('/')
     .map((segment) =>
-      /^[:*]/.test(segment)
-        ? '[^/]+'
-        : segment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+      /^[:*]/.test(segment) ? '[^/]+' : segment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
     )
     .join('/');
   return new RegExp(`^${body}/?$`);
@@ -164,9 +160,7 @@ describe('routes et liens', () => {
   it('chaque cible de lien statique correspond à une route', () => {
     const files = [...screenFiles(join(ROOT, 'app')), ...screenFiles(join(ROOT, 'src'))];
     const unresolved = staticTargets(files).filter(({ target }) => !resolves(target));
-    expect(
-      unresolved.map(({ target, file }) => `${target} ← ${file}`),
-    ).toEqual([]);
+    expect(unresolved.map(({ target, file }) => `${target} ← ${file}`)).toEqual([]);
   });
 
   it('résout les redirections historiques documentées (D7)', () => {

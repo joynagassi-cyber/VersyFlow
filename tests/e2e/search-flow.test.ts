@@ -18,14 +18,9 @@ describe('VersyFlow E2E - Search Flow', () => {
     });
 
     it('should search by reference', () => {
-      const searchQueries = [
-        'Jean 3:16',
-        'Psaumes 23:1',
-        'Romains 8:28',
-        'Genèse 1:1'
-      ];
+      const searchQueries = ['Jean 3:16', 'Psaumes 23:1', 'Romains 8:28', 'Genèse 1:1'];
 
-      searchQueries.forEach(query => {
+      searchQueries.forEach((query) => {
         // French verse references can have accents and special chars
         const match = query.match(/^[A-Za-zÀ-ÖØ-öø-ÿ\s]+\s+\d+:\d+$/);
         expect(match).not.toBeNull();
@@ -48,15 +43,15 @@ describe('VersyFlow E2E - Search Flow', () => {
           book: 'Jean',
           chapter: 3,
           verse: 16,
-          text: 'Car Dieu a tant aimé le monde...'
+          text: 'Car Dieu a tant aimé le monde...',
         },
         {
           reference: 'Psaumes 23:1',
           book: 'Psaumes',
           chapter: 23,
           verse: 1,
-          text: 'L\'Éternel est mon berger...'
-        }
+          text: "L'Éternel est mon berger...",
+        },
       ];
 
       expect(results).toHaveLength(2);

@@ -133,7 +133,13 @@ describe('FSRS Parity Tests - Golden Values from ts-fsrs', () => {
 
   describe('Vector 6: review after elapsed days, GOOD(3)', () => {
     it('engine produces valid state after multi-rating sequence', async () => {
-      const state = await runRatings([Rating.AGAIN, Rating.GOOD, Rating.EASY, Rating.HARD, Rating.GOOD]);
+      const state = await runRatings([
+        Rating.AGAIN,
+        Rating.GOOD,
+        Rating.EASY,
+        Rating.HARD,
+        Rating.GOOD,
+      ]);
       expect(state.stability).toBeGreaterThan(0);
       expect(state.repetitions).toBe(5);
       expect(state.nextInterval).toBeGreaterThanOrEqual(0);
@@ -168,9 +174,36 @@ describe('FSRS Parity Tests - Golden Values from ts-fsrs', () => {
   describe('Vector 8: getDueItems filters correctly', () => {
     it('returns items where elapsedDays >= lastInterval', () => {
       const states: FsrsState[] = [
-        { stability: 1, difficulty: 5, recallProbability: 0.8, lastInterval: 3, nextInterval: 3, elapsedDays: 5, repetitions: 2, requestedRetention: 0.9 },
-        { stability: 2, difficulty: 4, recallProbability: 0.85, lastInterval: 5, nextInterval: 5, elapsedDays: 3, repetitions: 3, requestedRetention: 0.9 },
-        { stability: 3, difficulty: 3, recallProbability: 0.9, lastInterval: 7, nextInterval: 7, elapsedDays: 7, repetitions: 4, requestedRetention: 0.9 },
+        {
+          stability: 1,
+          difficulty: 5,
+          recallProbability: 0.8,
+          lastInterval: 3,
+          nextInterval: 3,
+          elapsedDays: 5,
+          repetitions: 2,
+          requestedRetention: 0.9,
+        },
+        {
+          stability: 2,
+          difficulty: 4,
+          recallProbability: 0.85,
+          lastInterval: 5,
+          nextInterval: 5,
+          elapsedDays: 3,
+          repetitions: 3,
+          requestedRetention: 0.9,
+        },
+        {
+          stability: 3,
+          difficulty: 3,
+          recallProbability: 0.9,
+          lastInterval: 7,
+          nextInterval: 7,
+          elapsedDays: 7,
+          repetitions: 4,
+          requestedRetention: 0.9,
+        },
       ];
       const due = engine.getDueItems(states, new Date());
       // state[0]: 5>=3 true, state[1]: 3>=5 false, state[2]: 7>=7 true
@@ -179,8 +212,26 @@ describe('FSRS Parity Tests - Golden Values from ts-fsrs', () => {
 
     it('excludes items not yet due', () => {
       const states: FsrsState[] = [
-        { stability: 1, difficulty: 5, recallProbability: 0.8, lastInterval: 3, nextInterval: 3, elapsedDays: 1, repetitions: 2, requestedRetention: 0.9 },
-        { stability: 2, difficulty: 4, recallProbability: 0.85, lastInterval: 5, nextInterval: 5, elapsedDays: 2, repetitions: 3, requestedRetention: 0.9 },
+        {
+          stability: 1,
+          difficulty: 5,
+          recallProbability: 0.8,
+          lastInterval: 3,
+          nextInterval: 3,
+          elapsedDays: 1,
+          repetitions: 2,
+          requestedRetention: 0.9,
+        },
+        {
+          stability: 2,
+          difficulty: 4,
+          recallProbability: 0.85,
+          lastInterval: 5,
+          nextInterval: 5,
+          elapsedDays: 2,
+          repetitions: 3,
+          requestedRetention: 0.9,
+        },
       ];
       const due = engine.getDueItems(states, new Date());
       expect(due).toEqual([]);
@@ -188,7 +239,16 @@ describe('FSRS Parity Tests - Golden Values from ts-fsrs', () => {
 
     it('excludes new items (lastInterval=0)', () => {
       const states: FsrsState[] = [
-        { stability: 0, difficulty: 0, recallProbability: 0, lastInterval: 0, nextInterval: 1, elapsedDays: 0, repetitions: 0, requestedRetention: 0.9 },
+        {
+          stability: 0,
+          difficulty: 0,
+          recallProbability: 0,
+          lastInterval: 0,
+          nextInterval: 1,
+          elapsedDays: 0,
+          repetitions: 0,
+          requestedRetention: 0.9,
+        },
       ];
       const due = engine.getDueItems(states, new Date());
       expect(due).toEqual([]);

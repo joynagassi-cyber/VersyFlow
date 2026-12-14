@@ -23,15 +23,7 @@ const fs = require('fs');
           (p) =>
             p.startsWith('/') &&
             !p.includes(':') &&
-            ![
-              '/',
-              '/tabs',
-              '/auth',
-              '/splash',
-              '/onboarding',
-              '/dev',
-              '/profile',
-            ].includes(p) &&
+            !['/', '/tabs', '/auth', '/splash', '/onboarding', '/dev', '/profile'].includes(p) &&
             !p.startsWith('/auth/') &&
             !p.startsWith('/__dev/'),
         ),
@@ -63,9 +55,7 @@ const fs = require('fs');
       reducedMotion: 'reduce',
     });
     for (const path of paths.filter(
-      (p) =>
-        !process.env.CAPTURE_PATHS ||
-        process.env.CAPTURE_PATHS.split(',').includes(p),
+      (p) => !process.env.CAPTURE_PATHS || process.env.CAPTURE_PATHS.split(',').includes(p),
     )) {
       const p = await context.newPage();
       await p.addInitScript(() => {
@@ -95,9 +85,7 @@ const fs = require('fs');
           {},
           { timeout: 6000 },
         );
-        await p
-          .locator('.route-loading-layer')
-          .waitFor({ state: 'hidden', timeout: 6000 });
+        await p.locator('.route-loading-layer').waitFor({ state: 'hidden', timeout: 6000 });
         await p.evaluate(() => document.fonts.ready);
         await p.waitForTimeout(60);
         const result = await p
@@ -133,43 +121,22 @@ const fs = require('fs');
             for (const e of root.querySelectorAll(
               'input,textarea,select,button,img,svg,canvas,[role="progressbar"]',
             )) {
-              if (
-                hidden(e) ||
-                (e.closest('svg') && e.tagName.toLowerCase() !== 'svg')
-              )
-                continue;
+              if (hidden(e) || (e.closest('svg') && e.tagName.toLowerCase() !== 'svg')) continue;
               const r = e.getBoundingClientRect();
               if (e.tagName === 'BUTTON') {
                 if (r.height < 180)
-                  add(
-                    surfaces,
-                    r,
-                    parseFloat(getComputedStyle(e).borderRadius) || 8,
-                  );
-              } else
-                add(
-                  shapes,
-                  r,
-                  parseFloat(getComputedStyle(e).borderRadius) || 4,
-                );
+                  add(surfaces, r, parseFloat(getComputedStyle(e).borderRadius) || 8);
+              } else add(shapes, r, parseFloat(getComputedStyle(e).borderRadius) || 4);
             }
             for (const e of root.querySelectorAll('section,article,div,li')) {
               if (hidden(e) || e.closest('button')) continue;
               const s = getComputedStyle(e),
                 r = e.getBoundingClientRect(),
                 rad = parseFloat(s.borderRadius);
-              if (
-                rad >= 8 &&
-                r.height >= 48 &&
-                r.height < origin.height * 1.3 &&
-                r.width > 60
-              )
+              if (rad >= 8 && r.height >= 48 && r.height < origin.height * 1.3 && r.width > 60)
                 add(surfaces, r, rad);
             }
-            const walker = document.createTreeWalker(
-              root,
-              NodeFilter.SHOW_TEXT,
-            );
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
               const node = walker.currentNode,
                 e = node.parentElement;
@@ -184,10 +151,7 @@ const fs = require('fs');
               range.selectNodeContents(node);
               for (const r of range.getClientRects()) add(shapes, r, 3);
             }
-            const height = Math.max(
-              origin.height,
-              ...shapes.map((s) => s[1] + s[3]),
-            );
+            const height = Math.max(origin.height, ...shapes.map((s) => s[1] + s[3]));
             return {
               width: round(origin.width),
               height: round(height),
@@ -197,9 +161,7 @@ const fs = require('fs');
           });
         data.layouts[path] ??= {};
         data.layouts[path][viewport] = result;
-        data.failures = data.failures.filter(
-          (f) => f.path !== path || f.viewport !== viewport,
-        );
+        data.failures = data.failures.filter((f) => f.path !== path || f.viewport !== viewport);
       } catch (e) {
         data.failures.push({ path, viewport, error: e.message.split('\n')[0] });
       } finally {
@@ -217,13 +179,7 @@ const fs = require('fs');
     );
     fs.writeFileSync('src/design/route-layouts.json', JSON.stringify(data));
   }
-  console.log(
-    'DONE',
-    paths.length,
-    'routes',
-    data.failures.length,
-    'unmeasured states',
-  );
+  console.log('DONE', paths.length, 'routes', data.failures.length, 'unmeasured states');
 })().catch((e) => {
   console.error(e);
   process.exit(1);

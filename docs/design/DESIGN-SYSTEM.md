@@ -8,16 +8,16 @@
 
 ## 1. Typographie — 8 tailles, 2 familles
 
-| Rôle | Taille | Interligne | Où |
-| --- | --- | --- | --- |
-| micro | 12 px | 16 | badge, date, colonne technique |
-| small | 13 px | 18 | métadonnées, aide |
-| body | 15 px | 24 | texte courant de l'interface |
-| body-lg | 17 px | 26 | lecture confortable, sous-titre |
-| h3 | 20 px | 28 | titre de carte |
-| h2-bas | 24 px | 30 | titre de section, écran |
-| h2 | 28 px | 33 | titre d'écran fort |
-| h1 | 32 px | 36 | un par écran, jamais deux |
+| Rôle    | Taille | Interligne | Où                              |
+| ------- | ------ | ---------- | ------------------------------- |
+| micro   | 12 px  | 16         | badge, date, colonne technique  |
+| small   | 13 px  | 18         | métadonnées, aide               |
+| body    | 15 px  | 24         | texte courant de l'interface    |
+| body-lg | 17 px  | 26         | lecture confortable, sous-titre |
+| h3      | 20 px  | 28         | titre de carte                  |
+| h2-bas  | 24 px  | 30         | titre de section, écran         |
+| h2      | 28 px  | 33         | titre d'écran fort              |
+| h1      | 32 px  | 36         | un par écran, jamais deux       |
 
 Règles tenues par le code :
 
@@ -31,11 +31,11 @@ Règles tenues par le code :
 
 ## 2. Espacement — grille de 4
 
-| Intention | Valeurs | Usage |
-| --- | --- | --- |
-| interne | 4 · 8 · 12 | dans un composant (padding de bouton, écart icône/texte) |
-| structurel | 16 · 24 · 32 | entre blocs, cartes, sections |
-| macro | 48 · 64 · 96 | entre sections majeures, avant un titre |
+| Intention  | Valeurs      | Usage                                                    |
+| ---------- | ------------ | -------------------------------------------------------- |
+| interne    | 4 · 8 · 12   | dans un composant (padding de bouton, écart icône/texte) |
+| structurel | 16 · 24 · 32 | entre blocs, cartes, sections                            |
+| macro      | 48 · 64 · 96 | entre sections majeures, avant un titre                  |
 
 Aucun espacement arbitraire hors grille n'est accepté (contrôle S05). La
 proximité porte le sens : un titre est plus proche de son paragraphe (8 px) que
@@ -43,14 +43,14 @@ du bloc précédent (32 px).
 
 ## 3. Rayons — 4 marches + pilule
 
-| Jeton | Valeur | Usage |
-| --- | --- | --- |
-| hairline | `calc(4px * var(--radius-scale))` | barre, confetti, pastille fine |
-| sm | `calc(8px * var(--radius-scale))` | champ, petit bouton |
-| md | `calc(12px * var(--radius-scale))` | carte, panneau |
-| lg | `calc(16px * var(--radius-scale))` | grand conteneur, feuille |
-| xl | `calc(24px * var(--radius-scale))` | carte pleine largeur |
-| full | `999px` | bouton pilule, interrupteur, avatar |
+| Jeton    | Valeur                             | Usage                               |
+| -------- | ---------------------------------- | ----------------------------------- |
+| hairline | `calc(4px * var(--radius-scale))`  | barre, confetti, pastille fine      |
+| sm       | `calc(8px * var(--radius-scale))`  | champ, petit bouton                 |
+| md       | `calc(12px * var(--radius-scale))` | carte, panneau                      |
+| lg       | `calc(16px * var(--radius-scale))` | grand conteneur, feuille            |
+| xl       | `calc(24px * var(--radius-scale))` | carte pleine largeur                |
+| full     | `999px`                            | bouton pilule, interrupteur, avatar |
 
 Tout passe par `--radius-scale` : un thème qui arrondit davantage arrondit
 l'interface entière sans qu'on touche un seul composant. Zéro rayon en pixels
@@ -58,11 +58,11 @@ bruts (contrôle S03).
 
 ## 4. Ombres — trois niveaux, jamais un noir figé
 
-| Jeton | Usage |
-| --- | --- |
-| `--shadow-card` | une carte posée sur le papier |
-| `--shadow-float` | une surface qui flotte (barre, dock) |
-| `--shadow-lift` | un élément soulevé (feuille modale, menu) |
+| Jeton            | Usage                                     |
+| ---------------- | ----------------------------------------- |
+| `--shadow-card`  | une carte posée sur le papier             |
+| `--shadow-float` | une surface qui flotte (barre, dock)      |
+| `--shadow-lift`  | un élément soulevé (feuille modale, menu) |
 
 Les trois sont dérivées de **l'encre du thème** (`color-mix` sur
 `--color-text-primary`) : elles suivent le mode sombre et les thèmes image au
@@ -73,7 +73,7 @@ lieu de rester noires (contrôle S04).
 - un jeu de jetons **clair** et un jeu **sombre** (`[data-theme='dark']`), jamais
   un filtre sur le premier (B05) ;
 - **trois couches, un seul propriétaire par couche** (30/10) :
-  1. le *preset* (`:root[data-preset]` dans `vendored-themes.css`) possède les
+  1. le _preset_ (`:root[data-preset]` dans `vendored-themes.css`) possède les
      surfaces (`--color-surface`), le texte et la primaire ;
   2. `globals.css` **dérive** ses alias (`--gc`, `--tx`, `--mut`, `--acc`) de ces
      jetons — plus aucune valeur de neutre en dur (`#171717`, `#1b1220`) : c'était
@@ -101,12 +101,12 @@ lieu de rester noires (contrôle S04).
 
 `ICON_SIZES` dans `src/components/ui/DuoIcon.tsx` :
 
-| Jeton | Valeur | Usage |
-| --- | --- | --- |
-| `sm` | 16 px | dans une phrase, une cellule, un badge |
-| `md` | 20 px | bouton, ligne de liste, formulaire, en-tête |
-| `lg` | 24 px | barre d'onglets, titre de section, action principale |
-| `illustration` | 32 px | glyphe d'un état vide (imagerie, pas icône d'interface) |
+| Jeton          | Valeur | Usage                                                   |
+| -------------- | ------ | ------------------------------------------------------- |
+| `sm`           | 16 px  | dans une phrase, une cellule, un badge                  |
+| `md`           | 20 px  | bouton, ligne de liste, formulaire, en-tête             |
+| `lg`           | 24 px  | barre d'onglets, titre de section, action principale    |
+| `illustration` | 32 px  | glyphe d'un état vide (imagerie, pas icône d'interface) |
 
 Graisse unique `ICON_STROKE = 2` : à 16–24 px, 1,75 px de trait disparaît sur
 les écrans denses et en contraste réduit. Aucune surcharge dans les écrans
@@ -114,13 +114,13 @@ les écrans denses et en contraste réduit. Aucune surcharge dans les écrans
 
 ## 7. États — cinq, nommés
 
-| État | Composant | Ce qu'il fait |
-| --- | --- | --- |
-| vide | `EmptyState` | propose toujours une action |
-| chargement | `ScreenSkeleton`, `SkeletonLines` | réserve la place exacte du contenu, n'apparaît qu'au-delà de 220 ms |
-| erreur | `ErrorBoundary`, messages de champ | dit quoi faire, sous le champ, `role="alert"` |
-| succès | écran de confirmation | propose l'étape suivante (jamais un spinner) |
-| limite | listes vides filtrées | explique le filtre et comment l'enlever |
+| État       | Composant                          | Ce qu'il fait                                                       |
+| ---------- | ---------------------------------- | ------------------------------------------------------------------- |
+| vide       | `EmptyState`                       | propose toujours une action                                         |
+| chargement | `ScreenSkeleton`, `SkeletonLines`  | réserve la place exacte du contenu, n'apparaît qu'au-delà de 220 ms |
+| erreur     | `ErrorBoundary`, messages de champ | dit quoi faire, sous le champ, `role="alert"`                       |
+| succès     | écran de confirmation              | propose l'étape suivante (jamais un spinner)                        |
+| limite     | listes vides filtrées              | explique le filtre et comment l'enlever                             |
 
 ## 8. Micro-copie
 
@@ -160,12 +160,12 @@ les écrans denses et en contraste réduit. Aucune surcharge dans les écrans
 
 ## 11. Responsive
 
-| Palier | Largeur | Colonne de contenu |
-| --- | --- | --- |
-| mobile | 360–639 px | pleine largeur, marges 16 px |
-| tablette | 640–1023 px | 24 px de marge, rail replié |
-| bureau | 1024–1439 px | colonne de lecture, rail dépliable |
-| large | ≥ 1440 px | contenu centré, jamais étiré |
+| Palier   | Largeur      | Colonne de contenu                 |
+| -------- | ------------ | ---------------------------------- |
+| mobile   | 360–639 px   | pleine largeur, marges 16 px       |
+| tablette | 640–1023 px  | 24 px de marge, rail replié        |
+| bureau   | 1024–1439 px | colonne de lecture, rail dépliable |
+| large    | ≥ 1440 px    | contenu centré, jamais étiré       |
 
 Aucune largeur fixe supérieure à 320 px sans variante conditionnelle
 (`sm:`/`md:`), sinon la cible 320 px casse.
@@ -176,12 +176,12 @@ Aucune largeur fixe supérieure à 320 px sans variante conditionnelle
 en déduit le numéro, le total, « Retour » et l'étape suivante. Ajouter une étape
 se fait là, une fois.
 
-| | Web (≥ 1100 px) | Mobile (< 1100 px) |
-| --- | --- | --- |
-| structure | deux colonnes, 1180 px max | une colonne, plein écran |
+|            | Web (≥ 1100 px)                                    | Mobile (< 1100 px)                  |
+| ---------- | -------------------------------------------------- | ----------------------------------- |
+| structure  | deux colonnes, 1180 px max                         | une colonne, plein écran            |
 | navigation | sommaire vertical nommé, étapes passées cliquables | barre segmentée + « Étape n sur 7 » |
-| action | bouton à droite de la colonne de contenu | bouton pleine largeur collé en bas |
-| appui | verset en pied de panneau | verset dans le flux de l'étape |
+| action     | bouton à droite de la colonne de contenu           | bouton pleine largeur collé en bas  |
+| appui      | verset en pied de panneau                          | verset dans le flux de l'étape      |
 
 Sept étapes : **Bienvenue · Langue · Apparence · Traduction · Rythme · Rappels ·
 Prêt**. L'étape « Apparence » écrit directement dans `appearance-store` —

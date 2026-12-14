@@ -1,7 +1,4 @@
-import {
-  LanguageChoice,
-  bibleLanguageCode,
-} from '@/components/ui/LanguageChoice';
+import { LanguageChoice, bibleLanguageCode } from '@/components/ui/LanguageChoice';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 /**
  * Translation Comparison — vertical, scrollable comparison of a verse across
@@ -66,10 +63,7 @@ export default function TranslationComparisonScreen() {
   const allManifests = useMemo(() => {
     // Merge the static registry with the remote dataset catalog so every
     // downloadable translation (bible-datasets bucket) is selectable.
-    const byId = new Map<
-      string,
-      { id: string; name: string; language: string }
-    >();
+    const byId = new Map<string, { id: string; name: string; language: string }>();
     for (const m of DEFAULT_BIBLE_TRANSLATIONS) {
       byId.set(m.id, {
         id: m.id,
@@ -107,21 +101,14 @@ export default function TranslationComparisonScreen() {
   // Seed language: the target-language picker wins; otherwise the active
   // translation's own Bible language (never a hardcoded 'fr').
   const seedLanguage =
-    targetLang ??
-    allManifests.find((m) => m.id === bibleTranslation)?.language ??
-    'fr';
+    targetLang ?? allManifests.find((m) => m.id === bibleTranslation)?.language ?? 'fr';
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const books = await import('@/domains/bible/entities').then(
-        (m) => m.BIBLE_BOOKS,
-      );
+      const books = await import('@/domains/bible/entities').then((m) => m.BIBLE_BOOKS);
       if (cancelled) return; // the book changed while the chunk was loading
-      setBookName(
-        books.find((b) => b.id === bookId)?.name?.[i18next.language ?? 'fr'] ??
-          bookId,
-      );
+      setBookName(books.find((b) => b.id === bookId)?.name?.[i18next.language ?? 'fr'] ?? bookId);
     })();
     return () => {
       cancelled = true;
@@ -134,9 +121,7 @@ export default function TranslationComparisonScreen() {
     fallbackName: string,
     generation = requestGeneration.current,
   ) => {
-    setRows((rs) =>
-      rs.map((r) => (r.id === id ? { ...r, loading: true, error: null } : r)),
-    );
+    setRows((rs) => rs.map((r) => (r.id === id ? { ...r, loading: true, error: null } : r)));
     try {
       let data = await loadTranslationData(id);
       if (!data) data = await downloadAndLoadTranslationData(id);
@@ -206,10 +191,7 @@ export default function TranslationComparisonScreen() {
     setRows((rs) =>
       rs.some((r) => r.id === id)
         ? rs
-        : [
-            ...rs,
-            { id, name, language, text: null, loading: true, error: null },
-          ],
+        : [...rs, { id, name, language, text: null, loading: true, error: null }],
     );
     void loadRow(id, language, name);
   };
@@ -244,9 +226,7 @@ export default function TranslationComparisonScreen() {
         {/* Sticky reference label + target-language picker */}
         <div className="sticky top-0 z-10 mb-3 space-y-2 rounded-xl bg-surface/95 px-3 py-2.5 shadow-sm backdrop-blur">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-text-primary">
-              {referenceLabel}
-            </span>
+            <span className="text-sm font-bold text-text-primary">{referenceLabel}</span>
             <span className="text-xs text-text-muted">
               {rows.length} {t('comparison.versions', 'versions')}
             </span>
@@ -272,9 +252,7 @@ export default function TranslationComparisonScreen() {
             >
               <div className="mb-2 flex items-center justify-between">
                 <div className="min-w-0 flex-1">
-                  <span className="truncate text-sm font-bold text-text-primary">
-                    {r.name}
-                  </span>
+                  <span className="truncate text-sm font-bold text-text-primary">{r.name}</span>
                   {r.language && (
                     <span className="rounded-full bg-surface-tint px-2 py-0.5 text-3xs font-bold uppercase tracking-wide text-text-muted">
                       {r.language}
@@ -282,8 +260,7 @@ export default function TranslationComparisonScreen() {
                   )}
                   {r.id === bibleTranslation && (
                     <span className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-3xs font-bold text-primary">
-                      <DuoIcon icon={Check} size={16} />{' '}
-                      {t('comparison.active', 'Active')}
+                      <DuoIcon icon={Check} size={16} /> {t('comparison.active', 'Active')}
                     </span>
                   )}
                 </div>
@@ -298,10 +275,7 @@ export default function TranslationComparisonScreen() {
               </div>
               {r.loading ? (
                 <TranslationTextSkeleton
-                  label={t(
-                    'comparison.loadingTranslation',
-                    'Chargement de la traduction...',
-                  )}
+                  label={t('comparison.loadingTranslation', 'Chargement de la traduction...')}
                 />
               ) : r.error ? (
                 <div className="space-y-2">
@@ -329,10 +303,7 @@ export default function TranslationComparisonScreen() {
 
         {/* "Add a version" bottom sheet */}
         <Dialog open={addOpen} onOpenChange={setAddOpen}>
-          <DialogContent
-            aria-describedby={undefined}
-            className="translation-picker-dialog"
-          >
+          <DialogContent aria-describedby={undefined} className="translation-picker-dialog">
             <div className="mb-3 flex items-center justify-between">
               <DialogTitle className="flex items-center gap-2 pe-12 text-base font-semibold text-text-primary">
                 <DuoIcon icon={Languages} size={16} className="text-primary" />
@@ -341,10 +312,7 @@ export default function TranslationComparisonScreen() {
             </div>
             {availableToAdd.length === 0 ? (
               <p className="py-6 text-center text-sm text-text-muted">
-                {t(
-                  'comparison.allAdded',
-                  'Toutes les versions disponibles sont déjà ajoutées.',
-                )}
+                {t('comparison.allAdded', 'Toutes les versions disponibles sont déjà ajoutées.')}
               </p>
             ) : (
               <div className="flex flex-col gap-1">
@@ -360,16 +328,10 @@ export default function TranslationComparisonScreen() {
                         {m.name}
                       </span>
                       {m.language && (
-                        <span className="mt-1 block text-xs text-text-secondary">
-                          {m.language}
-                        </span>
+                        <span className="mt-1 block text-xs text-text-secondary">{m.language}</span>
                       )}
                     </span>
-                    <DuoIcon
-                      icon={Plus}
-                      size={16}
-                      className="shrink-0 text-primary"
-                    />
+                    <DuoIcon icon={Plus} size={16} className="shrink-0 text-primary" />
                   </button>
                 ))}
               </div>

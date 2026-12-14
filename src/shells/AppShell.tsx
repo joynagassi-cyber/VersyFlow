@@ -68,12 +68,7 @@ export function AppShell() {
           const p = e.changedTouches[0],
             s = start.current;
           start.current = null;
-          if (
-            focused &&
-            s &&
-            s.y - p.clientY > 60 &&
-            Math.abs(p.clientX - s.x) < 60
-          )
+          if (focused && s && s.y - p.clientY > 60 && Math.abs(p.clientX - s.x) < 60)
             setFocusMode(false);
         }}
       >

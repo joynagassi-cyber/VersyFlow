@@ -98,7 +98,10 @@ export function ReadingPanel() {
           {t('shell.readingPanel', 'Confort de lecture')}
         </h2>
         <p className="mt-0.5 text-xs text-text-muted">
-          {t('shell.readingPanelHint', 'Ces réglages s’appliquent au texte biblique et aux sessions.')}
+          {t(
+            'shell.readingPanelHint',
+            'Ces réglages s’appliquent au texte biblique et aux sessions.',
+          )}
         </p>
       </div>
 
@@ -145,11 +148,19 @@ export function ReadingPanel() {
       </button>
 
       <div className="mt-1 space-y-1">
-        <Button variant="ghost" className="w-full justify-start" onClick={() => navigate('/bible/explorer')}>
+        <Button
+          variant="ghost"
+          className="w-full justify-start"
+          onClick={() => navigate('/bible/explorer')}
+        >
           <DuoIcon icon={BookOpen} size={16} />
           {t('nav.bible', 'Bible')}
         </Button>
-        <Button variant="ghost" className="w-full justify-start" onClick={() => navigate('/review/queue')}>
+        <Button
+          variant="ghost"
+          className="w-full justify-start"
+          onClick={() => navigate('/review/queue')}
+        >
           <DuoIcon icon={Clock} size={16} />
           {t('nav.review', 'Révisions')}
         </Button>

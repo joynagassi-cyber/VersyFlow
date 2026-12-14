@@ -276,19 +276,28 @@ export const DARK_GRADIENTS: CuratedGradient[] = [
 ];
 
 /** Les 24 dégradés mesh (12 Clair + 12 Sombre) présentés dans Apparence. */
-export const MESH_GRADIENTS: CuratedGradient[] = [
-  ...LIGHT_GRADIENTS,
-  ...DARK_GRADIENTS,
-];
+export const MESH_GRADIENTS: CuratedGradient[] = [...LIGHT_GRADIENTS, ...DARK_GRADIENTS];
 
 /** Recettes ColorBase historiques conservées pour rétrocompatibilité complète. */
 export const COLORBASE_GRADIENTS: GradientMeta[] = [
-  { id: 'colorbase-velvet-dawn', className: '', css: 'linear-gradient(135deg, #FF9A9E, #FECFEF, #F6D365)' },
-  { id: 'colorbase-indigo-coast', className: '', css: 'linear-gradient(120deg, #0F2027, #203A43, #2C5364)' },
+  {
+    id: 'colorbase-velvet-dawn',
+    className: '',
+    css: 'linear-gradient(135deg, #FF9A9E, #FECFEF, #F6D365)',
+  },
+  {
+    id: 'colorbase-indigo-coast',
+    className: '',
+    css: 'linear-gradient(120deg, #0F2027, #203A43, #2C5364)',
+  },
   { id: 'colorbase-moss-circuit', className: '', css: 'linear-gradient(160deg, #134E5E, #71B280)' },
   { id: 'colorbase-copper-dusk', className: '', css: 'linear-gradient(210deg, #B79891, #94716B)' },
   { id: 'colorbase-paper-zephyr', className: '', css: 'linear-gradient(180deg, #F5F7FA, #C3CFE2)' },
-  { id: 'colorbase-midnight-reef', className: '', css: 'linear-gradient(150deg, #000000, #434343)' },
+  {
+    id: 'colorbase-midnight-reef',
+    className: '',
+    css: 'linear-gradient(150deg, #000000, #434343)',
+  },
 ];
 
 /** Registre complet résolu par `resolveTheme` (historiques + ColorBase + 24 Mesh Clair/Sombre). */
@@ -298,24 +307,17 @@ export const GRADIENTS: GradientMeta[] = [
   ...MESH_GRADIENTS,
 ];
 
-export function findCuratedGradient(
-  id: string | null | undefined,
-): CuratedGradient | null {
+export function findCuratedGradient(id: string | null | undefined): CuratedGradient | null {
   if (!id) return null;
   return MESH_GRADIENTS.find((g) => g.id === id) ?? null;
 }
 
-export function gradientDisplayName(
-  gradient: GradientMeta,
-  language?: string,
-): string {
+export function gradientDisplayName(gradient: GradientMeta, language?: string): string {
   const curatedName = pickLocalizedName(GRADIENT_NAMES[gradient.id], language);
   if (curatedName) return curatedName;
   if ('labelFr' in gradient && 'labelEn' in gradient) {
     const curated = gradient as CuratedGradient;
-    return language?.toLowerCase().startsWith('en')
-      ? curated.labelEn
-      : curated.labelFr;
+    return language?.toLowerCase().startsWith('en') ? curated.labelEn : curated.labelFr;
   }
   return gradient.id.replace(/^colorbase-|^mesh-/, '').replace(/-/g, ' ');
 }
@@ -332,9 +334,7 @@ export function gradientSurfaceWash(css: string, dark: boolean): number {
   const samples: number[][] = [];
   for (let i = 0; i < stops.length - 1; i += 1) {
     for (let n = 0; n <= 10; n += 1)
-      samples.push(
-        stops[i].map((v, j) => v + ((stops[i + 1][j] - v) * n) / 10),
-      );
+      samples.push(stops[i].map((v, j) => v + ((stops[i + 1][j] - v) * n) / 10));
   }
   if (stops.length === 1) samples.push(stops[0]);
   const luminance = (rgb: number[]) =>
@@ -342,23 +342,16 @@ export function gradientSurfaceWash(css: string, dark: boolean): number {
       const c = channel / 255;
       return (
         sum +
-        (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4) *
-          [0.2126, 0.7152, 0.0722][i]
+        (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][i]
       );
     }, 0);
   const textLuminance = luminance(ink);
   for (let wash = 20; wash <= 100; wash += 1) {
     const safe = samples.every((rgb) => {
       const bg = luminance(
-        rgb.map(
-          (channel, i) => channel * (1 - wash / 100) + surface[i] * (wash / 100),
-        ),
+        rgb.map((channel, i) => channel * (1 - wash / 100) + surface[i] * (wash / 100)),
       );
-      return (
-        (Math.max(textLuminance, bg) + 0.05) /
-          (Math.min(textLuminance, bg) + 0.05) >=
-        5
-      );
+      return (Math.max(textLuminance, bg) + 0.05) / (Math.min(textLuminance, bg) + 0.05) >= 5;
     });
     if (safe) return wash;
   }
@@ -369,7 +362,6 @@ export function gradientSurfaceWash(css: string, dark: boolean): number {
 export function translucentGradient(css: string): string {
   return css.replace(
     /#[0-9a-fA-F]{6}\b/g,
-    (color) =>
-      `color-mix(in srgb, ${color} calc(var(--glass-alpha, .42) * 100%), transparent)`,
+    (color) => `color-mix(in srgb, ${color} calc(var(--glass-alpha, .42) * 100%), transparent)`,
   );
 }

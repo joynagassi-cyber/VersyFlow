@@ -51,7 +51,9 @@ const channel = (v) => {
 };
 function luminance(hex) {
   const n = parseInt(hex.slice(1), 16);
-  return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
+  return (
+    0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255)
+  );
 }
 function contrast(a, b) {
   const la = luminance(a);
@@ -74,7 +76,9 @@ const tailwind = read('tailwind.config.js');
 // coquille entière (aiguillage + shells) — le contrôle reste le même, il suit
 // simplement le code.
 const layout = read('app/(tabs)/_layout.tsx');
-const shellFiles = walk('src/shells', /\.tsx?$/).map(read).join('\n');
+const shellFiles = walk('src/shells', /\.tsx?$/)
+  .map(read)
+  .join('\n');
 const shell = layout + '\n' + shellFiles;
 const appearance = read('app/settings/appearance.tsx');
 const appearanceStore = read('src/store/appearance-store.ts');
@@ -131,7 +135,10 @@ const record = (id, section, label, verdict, detail, proof) =>
 /* §2.2 — format des couleurs ------------------------------------------------- */
 {
   const hslNue = countMatches(presetCss + globals + tailwind, /hsl\(var\(--/g);
-  const triplet = countMatches(presetCss, /--[a-z-]+:\s*\d+(\.\d+)?\s+\d+(\.\d+)?%\s+\d+(\.\d+)?%/g);
+  const triplet = countMatches(
+    presetCss,
+    /--[a-z-]+:\s*\d+(\.\d+)?\s+\d+(\.\d+)?%\s+\d+(\.\d+)?%/g,
+  );
   record(
     'C01',
     '§2.2',
@@ -145,9 +152,20 @@ const record = (id, section, label, verdict, detail, proof) =>
 /* §2.1 — contrat complet de jetons dans chaque preset ------------------------ */
 {
   const REQUIRED = [
-    'background', 'foreground', 'card', 'card-foreground', 'popover', 'popover-foreground',
-    'primary', 'primary-foreground', 'secondary', 'muted', 'muted-foreground', 'accent',
-    'border', 'ring',
+    'background',
+    'foreground',
+    'card',
+    'card-foreground',
+    'popover',
+    'popover-foreground',
+    'primary',
+    'primary-foreground',
+    'secondary',
+    'muted',
+    'muted-foreground',
+    'accent',
+    'border',
+    'ring',
   ];
   const missing = [];
   for (const block of presetBlocks) {
@@ -233,14 +251,26 @@ const record = (id, section, label, verdict, detail, proof) =>
   // with the shared 400 ms Motion clock for route/content transitions.
   const motionTokens = read('src/design/motion-tokens.ts');
   const routeMotion = read('src/shells/RouteContent.tsx');
-  const sharedClock = /durationMs:\s*400/.test(motionTokens) && /duration:\s*0\.4/.test(motionTokens) && /PAGE_MOTION/.test(routeMotion);
+  const sharedClock =
+    /durationMs:\s*400/.test(motionTokens) &&
+    /duration:\s*0\.4/.test(motionTokens) &&
+    /PAGE_MOTION/.test(routeMotion);
   const motionLibrary = /from 'motion\/react'/.test(routeMotion);
-  const reduced = /useReducedMotion/.test(routeMotion) && /prefers-reduced-motion: reduce/.test(globals);
+  const reduced =
+    /useReducedMotion/.test(routeMotion) && /prefers-reduced-motion: reduce/.test(globals);
   const atomicPalette = !/transition:[^;{}]*--primary/.test(globals);
   record(
-    'C05', '§2.4',
+    'C05',
+    '§2.4',
     'Palette atomique et transitions de page Motion à 400 ms, mouvement réduit respecté',
-    colorProps.length >= 4 && badInitial.length === 0 && sharedClock && motionLibrary && reduced && atomicPalette ? 'PASS' : 'FAIL',
+    colorProps.length >= 4 &&
+      badInitial.length === 0 &&
+      sharedClock &&
+      motionLibrary &&
+      reduced &&
+      atomicPalette
+      ? 'PASS'
+      : 'FAIL',
     `${colorProps.length} jetons typés · initiales invalides: ${badInitial.length} · horloge 400ms: ${sharedClock} · Motion: ${motionLibrary} · palette atomique: ${atomicPalette} · reduced-motion: ${reduced}`,
     'npx vitest run tests/design/motion*.test*',
   );
@@ -257,7 +287,9 @@ const record = (id, section, label, verdict, detail, proof) =>
   const glassFloor = floorMatch ? Number(floorMatch[1]) : 0;
   const gcSurfaces =
     /\.surface-glass\s*\{[\s\S]{0,220}background:\s*var\(--gc\)/.test(globals) &&
-    /html\[data-bg='image'\]\s*:is\(\.card-glass,\s*\.surface-glass,\s*\.bible-card\)\s*\{\s*background:\s*var\(--gc\)/.test(globals);
+    /html\[data-bg='image'\]\s*:is\(\.card-glass,\s*\.surface-glass,\s*\.bible-card\)\s*\{\s*background:\s*var\(--gc\)/.test(
+      globals,
+    );
   record(
     'C06',
     '§2.5',
@@ -272,7 +304,8 @@ const record = (id, section, label, verdict, detail, proof) =>
 {
   const css = /data-transparency='reduced'/.test(globals) && /data-contrast='high'/.test(globals);
   const store =
-    /reducedTransparency: boolean/.test(appearanceStore) && /highContrast: boolean/.test(appearanceStore);
+    /reducedTransparency: boolean/.test(appearanceStore) &&
+    /highContrast: boolean/.test(appearanceStore);
   const ui = /setReducedTransparency/.test(appearance) && /setHighContrast/.test(appearance);
   // Depuis L5, la décision d'attributs vit dans le résolveur pur
   // (src/theme/resolve-theme.ts) et non plus dans ThemeManager : on mesure
@@ -344,9 +377,12 @@ const record = (id, section, label, verdict, detail, proof) =>
 
 /* §6.2 — rail ---------------------------------------------------------------- */
 {
-  const singleVar = /--rail:\s*0px/.test(globals) && /margin-inline-start:\s*var\(--rail\)/.test(globals);
+  const singleVar =
+    /--rail:\s*0px/.test(globals) && /margin-inline-start:\s*var\(--rail\)/.test(globals);
   const width = /\.desktop-rail\s*\{[\s\S]{0,80}width:\s*var\(--rail\)/.test(globals);
-  const collapsed = /data-collapsed='true'\] \.rail-label/.test(globals) && /clip-path:\s*inset\(50%\)/.test(globals);
+  const collapsed =
+    /data-collapsed='true'\] \.rail-label/.test(globals) &&
+    /clip-path:\s*inset\(50%\)/.test(globals);
   const ariaLabels = /aria-current=\{active \? 'page'/.test(rail) && /aria-label=/.test(rail);
   const solarOnly = /solar-icons/.test(rail) && !/lucide-react/.test(rail);
   record(
@@ -363,13 +399,20 @@ const record = (id, section, label, verdict, detail, proof) =>
 {
   // La mesure est plafonnée en pixels ET en caractères (68ch) : le test
   // reconnaît les deux formes.
-  const tokens = /--reading-width: (720px|min\(720px,\s*68ch\))/.test(globals) && /--reading-wide: 1060px/.test(globals);
-  const directShells = ['src/components/layout/FullScreenPage.tsx', 'src/components/onboarding/OnboardingShell.tsx'];
+  const tokens =
+    /--reading-width: (720px|min\(720px,\s*68ch\))/.test(globals) &&
+    /--reading-wide: 1060px/.test(globals);
+  const directShells = [
+    'src/components/layout/FullScreenPage.tsx',
+    'src/components/onboarding/OnboardingShell.tsx',
+  ];
   const compositeShells = ['src/components/family/FamilyKit.tsx'];
   const shells = [...directShells, ...compositeShells];
   const shellHasColumn =
     directShells.every((f) => exists(f) && /screen-column/.test(read(f))) &&
-    compositeShells.every((f) => exists(f) && /from '@\/components\/layout\/FullScreenPage'/.test(read(f)));
+    compositeShells.every(
+      (f) => exists(f) && /from '@\/components\/layout\/FullScreenPage'/.test(read(f)),
+    );
   // Un écran est couvert s'il porte la classe, ou s'il passe par une coquille qui la porte.
   // `app/__dev/**` et les purs alias de redirection (`<Navigate ... replace />`) sont exclus.
   const screens = walk('app', /\.tsx$/).filter(
@@ -379,7 +422,14 @@ const record = (id, section, label, verdict, detail, proof) =>
   );
   const covered = screens.filter((f) => {
     const src = read(f);
-    return /screen-column/.test(src) || shells.some((sh) => new RegExp(`from '@/${sh.replace('src/', '').replace('.tsx', '').replace('.ts', '')}`).test(src));
+    return (
+      /screen-column/.test(src) ||
+      shells.some((sh) =>
+        new RegExp(`from '@/${sh.replace('src/', '').replace('.tsx', '').replace('.ts', '')}`).test(
+          src,
+        ),
+      )
+    );
   });
   record(
     'C11',
@@ -393,7 +443,9 @@ const record = (id, section, label, verdict, detail, proof) =>
 
 /* §5.1 — une seule bibliothèque d'icônes ------------------------------------ */
 {
-  const lucide = walk('app', /\.tsx$/).concat(walk('src', /\.tsx$/)).filter((f) => /lucide-react/.test(read(f)));
+  const lucide = walk('app', /\.tsx$/)
+    .concat(walk('src', /\.tsx$/))
+    .filter((f) => /lucide-react/.test(read(f)));
   const total = walk('app', /\.tsx$/).length + walk('src', /\.tsx$/).length;
   record(
     'C12',
@@ -433,7 +485,9 @@ const record = (id, section, label, verdict, detail, proof) =>
     'accent d’image': /bestTextOn/,
     coquille: /coquille bureau/,
   };
-  const covered = Object.entries(topics).filter(([, re]) => re.test(source)).map(([k]) => k);
+  const covered = Object.entries(topics)
+    .filter(([, re]) => re.test(source))
+    .map(([k]) => k);
   const missing = Object.keys(topics).filter((k) => !covered.includes(k));
   record(
     'C14',
@@ -450,8 +504,14 @@ const record = (id, section, label, verdict, detail, proof) =>
   const fr = read('src/i18n/locales/fr.ts');
   const en = read('src/i18n/locales/en.ts');
   const required = [
-    'brandHome', 'newSession', 'expandRail', 'collapseRail',
-    'reducedTransparency', 'reducedTransparencyHint', 'highContrast', 'highContrastHint',
+    'brandHome',
+    'newSession',
+    'expandRail',
+    'collapseRail',
+    'reducedTransparency',
+    'reducedTransparencyHint',
+    'highContrast',
+    'highContrastHint',
   ];
   const missingFr = required.filter((k) => !new RegExp(`\\b${k}:`).test(fr));
   const missingEn = required.filter((k) => !new RegExp(`\\b${k}:`).test(en));
@@ -514,7 +574,8 @@ const record = (id, section, label, verdict, detail, proof) =>
       /* eslint indisponible : la mesure est simplement absente */
     }
   }
-  const ok = (!hasOverride && !documented) || (hasOverride && documented && (!measured || frozen > 0));
+  const ok =
+    (!hasOverride && !documented) || (hasOverride && documented && (!measured || frozen > 0));
   record(
     'C17',
     '§11.1',
@@ -532,7 +593,8 @@ const record = (id, section, label, verdict, detail, proof) =>
   const resolveTs = read('src/theme/resolve-theme.ts');
   const mainTsx = read('src/main.tsx');
   const tailwind = read('tailwind.config.js');
-  const defaultId = (vendoredTs.match(/DEFAULT_VENDORED_PRESET_ID =\s*\n?\s*'([a-z0-9-]+)'/) ?? [])[1];
+  const defaultId = (vendoredTs.match(/DEFAULT_VENDORED_PRESET_ID =\s*\n?\s*'([a-z0-9-]+)'/) ??
+    [])[1];
   const defaultBlock = (vendoredCss.match(/:root\[data-preset='([a-z0-9-]+)'\] \{([^}]*)\}/g) ?? [])
     .map((bloc) => ({
       id: (bloc.match(/data-preset='([a-z0-9-]+)'/) ?? [])[1],
@@ -541,13 +603,19 @@ const record = (id, section, label, verdict, detail, proof) =>
     .find((b) => b.id === defaultId);
   const checks = {
     'défaut déclaré une seule fois': Boolean(defaultId),
-    'resolve-theme lit le défaut généré': /DEFAULT_PRESET_ID = DEFAULT_VENDORED_PRESET_ID/.test(resolveTs),
+    'resolve-theme lit le défaut généré': /DEFAULT_PRESET_ID = DEFAULT_VENDORED_PRESET_ID/.test(
+      resolveTs,
+    ),
     'primaire du défaut = couleur demandée': /--primary:\s*#fb2c36;/.test(defaultBlock?.body ?? ''),
-    'polices chargées réellement': /@fontsource\/inter\/latin-400\.css/.test(mainTsx) && /@fontsource\/jetbrains-mono\/latin-400\.css/.test(mainTsx),
+    'polices chargées réellement':
+      /@fontsource\/inter\/latin-400\.css/.test(mainTsx) &&
+      /@fontsource\/jetbrains-mono\/latin-400\.css/.test(mainTsx),
     'CSS des thèmes ajoutés importé': /styles\/vendored-themes\.css/.test(mainTsx),
     'rayons proportionnels branchés': /var\(--radius-scale, 1\)/.test(tailwind),
   };
-  const missing = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
+  const missing = Object.entries(checks)
+    .filter(([, ok]) => !ok)
+    .map(([k]) => k);
   record(
     'C18',
     '§4.7',
@@ -555,7 +623,7 @@ const record = (id, section, label, verdict, detail, proof) =>
     missing.length === 0 ? 'PASS' : 'FAIL',
     `défaut: ${defaultId ?? 'aucun'} · ${Object.keys(checks).length - missing.length}/${Object.keys(checks).length} contrôles` +
       (missing.length ? ` · manquants: ${missing.join(', ')}` : ''),
-    "node scripts/import-vendored-themes.mjs --check && npx vitest run tests/design/vendored-themes.test.ts",
+    'node scripts/import-vendored-themes.mjs --check && npx vitest run tests/design/vendored-themes.test.ts',
   );
 }
 
@@ -566,8 +634,10 @@ const unverifiable = [
     id: 'U01',
     section: '§11.3',
     label: 'Rendu visuel réel aux largeurs 390 / 768 / 1024 / 1440 px',
-    reason: 'Ce script statique ne lance pas le navigateur. Les campagnes navigateur sont consignées séparément dans docs/design/validation/.',
-    check: 'docs/plan/verification-manuelle.md §1 — ou `node scripts/visual-check.mjs` (Playwright)',
+    reason:
+      'Ce script statique ne lance pas le navigateur. Les campagnes navigateur sont consignées séparément dans docs/design/validation/.',
+    check:
+      'docs/plan/verification-manuelle.md §1 — ou `node scripts/visual-check.mjs` (Playwright)',
   },
   {
     id: 'U02',
@@ -587,17 +657,16 @@ const unverifiable = [
     id: 'U04',
     section: '§7',
     label: 'Parcours métier complets (mémorisation, révisions) sur données réelles',
-    reason: 'Le jeu LSG est embarqué ; ce script ne joue pas les parcours métier sur un backend réel et ne valide pas toutes les traductions.',
-    check: 'docs/plan/verification-manuelle.md §4 et scripts/design/audit-final-journeys.cjs ; compléter par une recette serveur réel',
+    reason:
+      'Le jeu LSG est embarqué ; ce script ne joue pas les parcours métier sur un backend réel et ne valide pas toutes les traductions.',
+    check:
+      'docs/plan/verification-manuelle.md §4 et scripts/design/audit-final-journeys.cjs ; compléter par une recette serveur réel',
   },
 ];
 
 /* ------------------------------------------------------------------- sortie */
 
-const counts = results.reduce(
-  (acc, r) => ({ ...acc, [r.verdict]: (acc[r.verdict] ?? 0) + 1 }),
-  {},
-);
+const counts = results.reduce((acc, r) => ({ ...acc, [r.verdict]: (acc[r.verdict] ?? 0) + 1 }), {});
 const strict = results.filter((r) => r.verdict === 'FAIL');
 
 if (JSON_ONLY) {
@@ -632,13 +701,17 @@ if (!JSON_ONLY) {
     '',
     '| ID | § | Verdict | Contrôle | Mesure |',
     '| --- | --- | --- | --- | --- |',
-    ...results.map((r) => `| ${r.id} | ${r.section} | **${r.verdict}** | ${r.label} | ${r.detail} |`),
+    ...results.map(
+      (r) => `| ${r.id} | ${r.section} | **${r.verdict}** | ${r.label} | ${r.detail} |`,
+    ),
     '',
     '## Non mesuré par ce script statique',
     '',
     '| ID | § | Élément | Raison | Comment le vérifier |',
     '| --- | --- | --- | --- | --- |',
-    ...unverifiable.map((u) => `| ${u.id} | ${u.section} | ${u.label} | ${u.reason} | ${u.check ?? '—'} |`),
+    ...unverifiable.map(
+      (u) => `| ${u.id} | ${u.section} | ${u.label} | ${u.reason} | ${u.check ?? '—'} |`,
+    ),
     '',
     '## Commandes de preuve',
     '',

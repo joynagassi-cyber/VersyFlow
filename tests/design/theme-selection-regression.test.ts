@@ -45,22 +45,19 @@ describe('application cohérente des thèmes', () => {
       expect(useAppearanceStore.getState().fixedAccentId).toBeNull();
     }
   });
-  it.each(FIXED_ACCENTS)(
-    '$label aligne boutons CSS, Ionic et leur encre',
-    (choice) => {
-      const plan = resolveTheme({
-        ...base,
-        fixedAccentId: choice.id,
-        backgroundType: 'image',
-        colorThemeId: 'nat-trees',
-        accentValues: colorThemeValues('#123456'),
-      });
-      for (const key of ['--primary', '--color-primary', '--ion-color-primary'])
-        expect(plan.vars[key]).toBe(choice.color);
-      expect(plan.vars['--color-on-primary']).toBe(bestTextOn(choice.color));
-      expect(plan.vars['--theme-image']).toContain('nat-trees');
-    },
-  );
+  it.each(FIXED_ACCENTS)('$label aligne boutons CSS, Ionic et leur encre', (choice) => {
+    const plan = resolveTheme({
+      ...base,
+      fixedAccentId: choice.id,
+      backgroundType: 'image',
+      colorThemeId: 'nat-trees',
+      accentValues: colorThemeValues('#123456'),
+    });
+    for (const key of ['--primary', '--color-primary', '--ion-color-primary'])
+      expect(plan.vars[key]).toBe(choice.color);
+    expect(plan.vars['--color-on-primary']).toBe(bestTextOn(choice.color));
+    expect(plan.vars['--theme-image']).toContain('nat-trees');
+  });
   it('un accent fixe choisi après le dégradé reste effectif', () => {
     const choice = FIXED_ACCENTS[0];
     const plan = resolveTheme({
@@ -74,12 +71,7 @@ describe('application cohérente des thèmes', () => {
     expect(plan.vars['--app-bg-image']).toContain('linear-gradient');
   });
   it('une extraction ne remplace aucun jeton d’accent fixe', () => {
-    const plan = accentPlan(
-      colorThemeValues('#123456'),
-      '/image.webp',
-      false,
-      true,
-    );
+    const plan = accentPlan(colorThemeValues('#123456'), '/image.webp', false, true);
     expect(Object.keys(plan.vars)).toEqual(['--theme-image']);
   });
   it('le retour au preset retire aussi l’encre temporaire des images', () => {

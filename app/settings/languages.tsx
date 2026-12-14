@@ -4,11 +4,7 @@ import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Input } from '@/components/ui/input';
 import { useSettingsStore } from '@/store/settings-store';
 import { SUPPORTED_LANGUAGES, isRTL } from '@/services/i18n-service';
-import {
-  findLanguages,
-  LANGUAGE_PAGE_SIZE,
-  suggestedLanguages,
-} from '@/onboarding/languages';
+import { findLanguages, LANGUAGE_PAGE_SIZE, suggestedLanguages } from '@/onboarding/languages';
 
 export default function LanguageSettingsScreen() {
   const { t, i18n } = useTranslation();
@@ -50,10 +46,7 @@ export default function LanguageSettingsScreen() {
           {t('settingsPolish.languageHint')}
         </p>
         <div>
-          <label
-            htmlFor="settings-language-search"
-            className="mb-2 block text-sm font-medium"
-          >
+          <label htmlFor="settings-language-search" className="mb-2 block text-sm font-medium">
             {t('setup.searchLanguage')}
           </label>
           <Input
@@ -80,18 +73,11 @@ export default function LanguageSettingsScreen() {
         )}
         <fieldset disabled={pending} aria-busy={pending}>
           <legend className="mb-3 font-serif text-xl">
-            {t(
-              all || query.trim()
-                ? 'setup.languageCatalogue'
-                : 'setup.suggestedLanguages',
-            )}
+            {t(all || query.trim() ? 'setup.languageCatalogue' : 'setup.suggestedLanguages')}
           </legend>
           <div className="divide-y divide-border">
             {results
-              .slice(
-                current * LANGUAGE_PAGE_SIZE,
-                (current + 1) * LANGUAGE_PAGE_SIZE,
-              )
+              .slice(current * LANGUAGE_PAGE_SIZE, (current + 1) * LANGUAGE_PAGE_SIZE)
               .map((lang) => (
                 <label
                   key={lang.code}

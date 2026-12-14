@@ -40,12 +40,8 @@ describe('runtime translation resources', () => {
     });
     expect(instance.t('settings.langCount', { count: 1 })).toBe('1 langue');
     expect(instance.t('settings.langCount', { count: 3 })).toBe('3 langues');
-    expect(instance.t('settings.translationChapters', { count: 2 })).toBe(
-      '2 chapitres',
-    );
-    expect(instance.t('onboarding.langVersionsCount', { count: 1 })).toBe(
-      '1 version',
-    );
+    expect(instance.t('settings.translationChapters', { count: 2 })).toBe('2 chapitres');
+    expect(instance.t('onboarding.langVersionsCount', { count: 1 })).toBe('1 version');
   });
   it('provides every setup key in Arabic without silently falling back to English', () => {
     const english = flattenNamespaces(en, ['setup']);

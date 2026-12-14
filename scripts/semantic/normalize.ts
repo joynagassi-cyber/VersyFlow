@@ -102,7 +102,7 @@ export function dedupConcepts(
      * (`nave:humility` → source 'nave', language 'en').
      */
     provenance?: Record<string, { source?: string; language?: string }>;
-  } = {}
+  } = {},
 ): DedupResult {
   const threshold = opts.similarityThreshold ?? 0.85;
   const explicitProvenance = opts.provenance ?? {};
@@ -230,8 +230,7 @@ export function dedupConcepts(
   }
 
   // Resolve any key (original or canonical) to its final top winner.
-  const topFor = (key: string): string =>
-    resolveTop(folded, canonOf.get(key) ?? key);
+  const topFor = (key: string): string => resolveTop(folded, canonOf.get(key) ?? key);
 
   function mergeLabels(win: string, lose: string): void {
     const winObj = byKey.get(win) ?? equivalenceWinners.get(win);
@@ -248,7 +247,10 @@ export function dedupConcepts(
   //    (from, to, type) keeping the max confidence, drop self-edges.
   //    Endpoints are re-keyed to CANONICAL keys (canon:<casefold>), which
   //    is the same key space as `concepts`/`degree`/`folded` below.
-  const mergedMap = new Map<string, { fromKey: string; toKey: string; relationType: string; confidence: number; source: string }>();
+  const mergedMap = new Map<
+    string,
+    { fromKey: string; toKey: string; relationType: string; confidence: number; source: string }
+  >();
   let selfDropped = 0;
   for (const e of edges) {
     const from = topFor(e.fromKey);
@@ -362,4 +364,3 @@ export function equivalenceProvenance(entry: EquivalenceEntry): {
     variants: entry.variants,
   };
 }
-

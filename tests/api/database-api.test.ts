@@ -6,12 +6,18 @@
 describe('VersyFlow API Tests - InsForge Database', () => {
   describe('Database configuration', () => {
     it('should have correct InsForge URL', () => {
-      const url = process.env.EXPO_PUBLIC_INSFORGE_URL || process.env.INFORGE_URL || 'https://wypi8tgf.eu-central.insforge.app';
+      const url =
+        process.env.EXPO_PUBLIC_INSFORGE_URL ||
+        process.env.INFORGE_URL ||
+        'https://wypi8tgf.eu-central.insforge.app';
       expect(url).toBe('https://wypi8tgf.eu-central.insforge.app');
     });
 
     it('should have anon key configured', () => {
-      const key = process.env.EXPO_PUBLIC_INSFORGE_ANON_KEY || process.env.INFORGE_ANON_KEY || 'anon_test_key';
+      const key =
+        process.env.EXPO_PUBLIC_INSFORGE_ANON_KEY ||
+        process.env.INFORGE_ANON_KEY ||
+        'anon_test_key';
       expect(key).toBeDefined();
       expect(key.startsWith('anon_')).toBe(true);
     });
@@ -21,10 +27,23 @@ describe('VersyFlow API Tests - InsForge Database', () => {
     it('should have users table structure', () => {
       const tableSchema = {
         name: 'users',
-        columns: ['id', 'email', 'password', 'email_verified', 'created_at',
-          'updated_at', 'display_name', 'avatar_url', 'default_translation',
-          'ui_language', 'last_login_at', 'profile', 'metadata',
-          'is_project_admin', 'is_anonymous']
+        columns: [
+          'id',
+          'email',
+          'password',
+          'email_verified',
+          'created_at',
+          'updated_at',
+          'display_name',
+          'avatar_url',
+          'default_translation',
+          'ui_language',
+          'last_login_at',
+          'profile',
+          'metadata',
+          'is_project_admin',
+          'is_anonymous',
+        ],
       };
 
       expect(tableSchema.name).toBe('users');
@@ -35,11 +54,28 @@ describe('VersyFlow API Tests - InsForge Database', () => {
     it('should have memorization_records table structure', () => {
       const tableSchema = {
         name: 'memorization_records',
-        columns: ['id', 'user_id', 'bookid', 'chapternumber', 'versenumber',
-          'translationid', 'bibleversereference', 'bibleversetext', 'status',
-          'fsrsstate', 'favorite', 'tags', 'createdat', 'lastreviewedat',
-          'nextreviewat', 'reviewcount', 'totalreviewminutes',
-          'wordperformance', 'created_at', 'updated_at']
+        columns: [
+          'id',
+          'user_id',
+          'bookid',
+          'chapternumber',
+          'versenumber',
+          'translationid',
+          'bibleversereference',
+          'bibleversetext',
+          'status',
+          'fsrsstate',
+          'favorite',
+          'tags',
+          'createdat',
+          'lastreviewedat',
+          'nextreviewat',
+          'reviewcount',
+          'totalreviewminutes',
+          'wordperformance',
+          'created_at',
+          'updated_at',
+        ],
       };
 
       expect(tableSchema.name).toBe('memorization_records');
@@ -50,8 +86,7 @@ describe('VersyFlow API Tests - InsForge Database', () => {
     it('should have review_logs table structure', () => {
       const tableSchema = {
         name: 'review_logs',
-        columns: ['id', 'user_id', 'recordid', 'rating', 'createdat',
-          'reviewedat', 'nextreviewat']
+        columns: ['id', 'user_id', 'recordid', 'rating', 'createdat', 'reviewedat', 'nextreviewat'],
       };
 
       expect(tableSchema.name).toBe('review_logs');
@@ -62,8 +97,17 @@ describe('VersyFlow API Tests - InsForge Database', () => {
     it('should have achievements table structure', () => {
       const tableSchema = {
         name: 'achievements',
-        columns: ['id', 'key', 'title', 'description', 'icon', 'color',
-          'category', 'requirement', 'created_at']
+        columns: [
+          'id',
+          'key',
+          'title',
+          'description',
+          'icon',
+          'color',
+          'category',
+          'requirement',
+          'created_at',
+        ],
       };
 
       expect(tableSchema.name).toBe('achievements');
@@ -91,7 +135,7 @@ describe('VersyFlow API Tests - InsForge Database', () => {
         limit: 10,
         offset: 0,
         order: 'created_at',
-        direction: 'desc'
+        direction: 'desc',
       };
 
       expect(pagination.limit).toBe(10);
@@ -133,13 +177,19 @@ describe('VersyFlow API Tests - InsForge Database', () => {
   describe('RLS policies', () => {
     it('should have RLS enabled on all tables', () => {
       const tables = [
-        'users', 'memorization_records', 'review_logs',
-        'word_performance', 'streaks', 'collections',
-        'collection_verses', 'achievements',
-        'user_achievements', 'settings'
+        'users',
+        'memorization_records',
+        'review_logs',
+        'word_performance',
+        'streaks',
+        'collections',
+        'collection_verses',
+        'achievements',
+        'user_achievements',
+        'settings',
       ];
 
-      tables.forEach(table => {
+      tables.forEach((table) => {
         expect(table).toBeDefined();
       });
     });
@@ -150,7 +200,7 @@ describe('VersyFlow API Tests - InsForge Database', () => {
         memorization_records: ['select', 'insert', 'update', 'delete'],
         review_logs: ['select', 'insert'],
         achievements: ['select'],
-        settings: ['select', 'insert', 'update']
+        settings: ['select', 'insert', 'update'],
       };
 
       expect(policies.users).toContain('select');

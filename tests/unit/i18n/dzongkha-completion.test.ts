@@ -19,8 +19,7 @@ interface DraftBundle {
   }[];
 }
 
-const bundleFile =
-  'docs/i18n/machine-drafts/assistant-dzongkha-completion-2026-11-29/dz.json';
+const bundleFile = 'docs/i18n/machine-drafts/assistant-dzongkha-completion-2026-11-29/dz.json';
 const provenanceFile =
   'docs/i18n/machine-drafts/integrations/assistant-dzongkha-completion-2026-11-29.json';
 const remainingFile = 'docs/i18n/machine-drafts/remaining/dz.json';
@@ -49,9 +48,7 @@ describe('Dzongkha structural completion bundle provenance', () => {
     expect(provenance.locales[0].locale).toBe('dz');
     expect(provenance.locales[0].accepted).toHaveLength(562);
     expect(provenance.locales[0].rejected).toEqual([]);
-    expect(provenance.locales[0].bundleSha256).toBe(
-      createHash('sha256').update(raw).digest('hex'),
-    );
+    expect(provenance.locales[0].bundleSha256).toBe(createHash('sha256').update(raw).digest('hex'));
 
     const remaining = JSON.parse(readFileSync(remainingFile, 'utf8')) as {
       count: number;
@@ -70,9 +67,7 @@ describe('Dzongkha structural completion bundle provenance', () => {
   });
 
   it('matches runtime Dzongkha resources across all 562 completed keys', () => {
-    const namespaces = [
-      ...new Set(bundle.entries.map((entry) => entry.key.split('.')[0])),
-    ];
+    const namespaces = [...new Set(bundle.entries.map((entry) => entry.key.split('.')[0]))];
     const runtime = flattenNamespaces(dz, namespaces);
     for (const entry of bundle.entries) {
       expect(runtime[entry.key], entry.key).toBe(entry.translation);

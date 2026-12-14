@@ -5,14 +5,14 @@
  * Phase 8: Profile-scoped (FAM-INT-001)
  */
 
-import { IFsrsEngine } from '@/domains/fsrs';
-import { FsrsState } from '@/domains/fsrs';
-import { MemorizationService, MemorizationRecord } from '@/domains/memorization';
-import { IFatigueDetector } from '@/domains/memorization/fatigue-detector';
-import { IStrategyRecommendor } from '@/domains/memorization/strategy-recommender-port';
+import type { IFsrsEngine } from '@/domains/fsrs';
+import type { FsrsState } from '@/domains/fsrs';
+import type { MemorizationService, MemorizationRecord } from '@/domains/memorization';
+import type { IFatigueDetector } from '@/domains/memorization/fatigue-detector';
+import type { IStrategyRecommendor } from '@/domains/memorization/strategy-recommender-port';
 import { FatigueDetector } from '@/services/fatigue-detector';
 import { StrategyRecommendor } from '@/services/strategy-recommender';
-import { ExerciseStrategy } from '@/domains/memorization/entities';
+import type { ExerciseStrategy } from '@/domains/memorization/entities';
 
 /**
  * Priority rule for a review item
@@ -77,7 +77,8 @@ export class ReviewQueueService {
         name: 'highErrorRate',
         weight: 0.3,
         appliesTo: (r, f) => f > 0.5 && r.reviewCount > 0,
-        impact: (r) => r.reviewCount > 0 ? (100 - (r.fsrsState?.recallProbability || 0) * 100) / 100 : 0,
+        impact: (r) =>
+          r.reviewCount > 0 ? (100 - (r.fsrsState?.recallProbability || 0) * 100) / 100 : 0,
       },
       {
         name: 'fatigueSensitive',
@@ -176,9 +177,13 @@ export class ReviewQueueService {
     const records = await this.memorizationService.getDueRecords(this.profileId);
     const fatigueLevel = this.fatigueDetector.getFatigueLevel();
 
-    const highPriority = records.filter(r => this.calculatePriorityScore(r, fatigueLevel) > 0.5).length;
-    const dueToday = records.filter(r => r.nextReviewAt && r.nextReviewAt <= Date.now()).length;
-    const delayed = records.filter(r => r.nextReviewAt && r.nextReviewAt < Date.now() - 86400000).length;
+    const highPriority = records.filter(
+      (r) => this.calculatePriorityScore(r, fatigueLevel) > 0.5,
+    ).length;
+    const dueToday = records.filter((r) => r.nextReviewAt && r.nextReviewAt <= Date.now()).length;
+    const delayed = records.filter(
+      (r) => r.nextReviewAt && r.nextReviewAt < Date.now() - 86400000,
+    ).length;
 
     return {
       total: records.length,

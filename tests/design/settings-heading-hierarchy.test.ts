@@ -24,9 +24,7 @@ const block = (selector: string): string => {
 
 describe('en-tête Réglages', () => {
   it('donne au titre d’écran une taille supérieure à celle du sélecteur', () => {
-    expect(block('.settings-heading .page-title')).toContain(
-      'font-size: clamp(26px, 2.8vw, 30px)',
-    );
+    expect(block('.settings-heading .page-title')).toContain('font-size: clamp(26px, 2.8vw, 30px)');
     // Le sélecteur reste à 14 px : l'écart d'échelle est le sujet.
     expect(css).toMatch(/\.settings-tabs button \{[^}]*font-size: 14px/);
   });
@@ -58,8 +56,6 @@ describe('en-tête Réglages', () => {
     expect(css).toContain(
       ':root .settings-tabs button { color:color-mix(in srgb, var(--tx) 78%, transparent); }',
     );
-    expect(css).toContain(
-      ":root .settings-tabs button[aria-pressed='true'] { color:var(--tx); }",
-    );
+    expect(css).toContain(":root .settings-tabs button[aria-pressed='true'] { color:var(--tx); }");
   });
 });

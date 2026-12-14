@@ -7,7 +7,7 @@
 1. On ne pouvait surligner qu'**un verset à la fois**. Un passage de quatre
    versets demandait quatre gestes et produisait quatre teintes sans lien.
 2. La sélection d'un verset se signalait par un **fond**. Comme le surlignage
-   est lui aussi une couleur de fond, un verset sélectionné *et* surligné ne
+   est lui aussi une couleur de fond, un verset sélectionné _et_ surligné ne
    montrait plus qu'une seule couleur : impossible de savoir ce qu'on avait
    choisi ni ce qui était sélectionné.
 3. Le surlignage n'avait **qu'une teinte**, et elle n'était pas l'accent : le
@@ -23,7 +23,7 @@
 ```css
 .manuscript-verse.is-selected {
   text-decoration: underline dotted 1px;
-  text-underline-offset: .32em;
+  text-underline-offset: 0.32em;
   text-decoration-color: var(--acc-text);
 }
 ```

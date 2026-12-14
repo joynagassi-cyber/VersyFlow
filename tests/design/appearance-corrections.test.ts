@@ -12,7 +12,9 @@ describe('correctifs Apparence', () => {
     // réellement. Un test qui ne vérifierait qu'un des deux modes laisserait
     // passer un sombre incomplet — c'est ce qui était arrivé.
     expect(css).toContain(":root,\n:root[data-theme='light'],\n:root[data-theme='dark'],");
-    expect(css).toContain(":root, :root[data-theme='light'], .appearance-preview[data-theme='light']");
+    expect(css).toContain(
+      ":root, :root[data-theme='light'], .appearance-preview[data-theme='light']",
+    );
     expect(css).toContain(":root[data-theme='dark'], .appearance-preview[data-theme='dark']");
     expect(screen).toContain('appearance-section mb-6 border-b border-border');
     expect(screen).not.toMatch(/className="glass/);
@@ -22,7 +24,17 @@ describe('correctifs Apparence', () => {
   it('choisit un dégradé existant et le transmet au pseudo-élément', () => {
     expect(screen).toContain('GRADIENTS[0].id');
     expect(css).toContain("@property --app-bg-image { syntax: '*'; inherits: true;");
-    const plan = resolveTheme({ presetId: null, accent: '', backgroundType: 'gradient', gradientId: GRADIENTS[0].id, colorThemeId: null, isDark: false, reducedTransparency: false, highContrast: false, wide: false });
+    const plan = resolveTheme({
+      presetId: null,
+      accent: '',
+      backgroundType: 'gradient',
+      gradientId: GRADIENTS[0].id,
+      colorThemeId: null,
+      isDark: false,
+      reducedTransparency: false,
+      highContrast: false,
+      wide: false,
+    });
     expect(plan.vars['--app-bg-image']).toBe(GRADIENTS[0].css);
   });
   it('conserve des interrupteurs nommés et les valeurs des curseurs', () => {

@@ -3,11 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { UserPlusIcon, AlertCircleIcon } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
-import {
-  FamilyHubPage,
-  MemberRow,
-  SectionCard,
-} from '@/components/family/FamilyKit';
+import { FamilyHubPage, MemberRow, SectionCard } from '@/components/family/FamilyKit';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FamilyMembersSkeleton } from '@/components/ui/ScreenSkeletons';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
@@ -17,24 +13,17 @@ import { goBackSafely } from '@/lib/navigation';
 export default function FamilyMembersScreen() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { family, members, loading, error, reload, signedOut } =
-    useFamilyRoom();
+  const { family, members, loading, error, reload, signedOut } = useFamilyRoom();
   const meId = useAuthStore((s) => s.user?.userId);
   if (!family || signedOut)
     return (
       <FullScreenPage title={t('family.members', 'Membres')} showBack>
         <div className="screen-column">
           <EmptyState
-            title={
-              signedOut ? t('family.signedInRequired') : t('family.noFamily')
-            }
+            title={signedOut ? t('family.signedInRequired') : t('family.noFamily')}
             description={signedOut ? undefined : t('family.noFamilyHint')}
-            actionLabel={
-              signedOut ? t('onboardingJourney.signIn') : t('common.back')
-            }
-            onAction={() =>
-              signedOut ? navigate('/auth/login') : goBackSafely(navigate)
-            }
+            actionLabel={signedOut ? t('onboardingJourney.signIn') : t('common.back')}
+            onAction={() => (signedOut ? navigate('/auth/login') : goBackSafely(navigate))}
           />
         </div>
       </FullScreenPage>
@@ -83,9 +72,7 @@ export default function FamilyMembersScreen() {
           onAction={() => navigate('/family/invite')}
         />
       ) : (
-        <SectionCard
-          title={t('familyPlus.membersCount', { count: members.length })}
-        >
+        <SectionCard title={t('familyPlus.membersCount', { count: members.length })}>
           <ul className="flex flex-col">
             {members.map((m) => (
               <li key={m.accountId}>
@@ -96,9 +83,7 @@ export default function FamilyMembersScreen() {
                   youLabel={t('familyPlus.you')}
                   trailing={
                     m.role === 'owner' || m.role === 'admin' ? (
-                      <span className="family-member-role">
-                        {roleLabel(m.role)}
-                      </span>
+                      <span className="family-member-role">{roleLabel(m.role)}</span>
                     ) : undefined
                   }
                 />

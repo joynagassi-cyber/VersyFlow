@@ -29,11 +29,7 @@ describe('A — la page Activités & Données montre les versets surlignés', ()
   });
 
   it('sépare highlights, tags et activités en trois sections nommées', () => {
-    for (const heading of [
-      'highlights-heading',
-      'tags-heading',
-      'activities-heading',
-    ]) {
+    for (const heading of ['highlights-heading', 'tags-heading', 'activities-heading']) {
       expect(page).toContain(`id="${heading}"`);
       expect(page).toContain(`aria-labelledby="${heading}"`);
     }
@@ -57,9 +53,7 @@ describe('A — la page Activités & Données montre les versets surlignés', ()
         .split('.')
         .reduce<unknown>(
           (acc, step) =>
-            acc && typeof acc === 'object'
-              ? (acc as Record<string, unknown>)[step]
-              : undefined,
+            acc && typeof acc === 'object' ? (acc as Record<string, unknown>)[step] : undefined,
           obj,
         );
     const missing = [...new Set(used)].filter((key) => resolve(en, key) === undefined);
@@ -83,9 +77,7 @@ describe('A — la page Activités & Données montre les versets surlignés', ()
   it('la barre verticale reprend --hl, avec un lavis pour la surface', () => {
     const css = read('src/styles/globals.css');
     expect(css).toContain('.hl-quote {');
-    expect(css).toContain(
-      'border-inline-start: 4px solid var(--hl,var(--acc));',
-    );
+    expect(css).toContain('border-inline-start: 4px solid var(--hl,var(--acc));');
     expect(css).toContain('var(--hl-wash,transparent)');
   });
 });
@@ -114,9 +106,7 @@ describe('B — une icône par destination dans les réglages', () => {
   });
 
   it('chaque ligne de l’onglet a sa propre icône', () => {
-    const icons = [...tab.matchAll(/icon: <DuoIcon icon=\{(\w+)\}/g)].map(
-      (m) => m[1],
-    );
+    const icons = [...tab.matchAll(/icon: <DuoIcon icon=\{(\w+)\}/g)].map((m) => m[1]);
     expect(icons.length).toBeGreaterThanOrEqual(5);
     expect(new Set(icons).size).toBe(icons.length);
   });
@@ -141,9 +131,7 @@ describe('B — une icône par destination dans les réglages', () => {
       /icon: <DuoIcon icon=\{Notification\} size=\{20\} \/>,\s*label: t\('settings\.reminders'/,
     );
     // Hub : mêmes rôles, mêmes signes.
-    expect(hub).toMatch(
-      /label: t\('settings\.uiLanguage'[^)]*\),\s*icon: Languages,/,
-    );
+    expect(hub).toMatch(/label: t\('settings\.uiLanguage'[^)]*\),\s*icon: Languages,/);
     expect(hub).toMatch(/label: t\('settings\.session'[^)]*\),\s*icon: Timer,/);
     expect(hub).toMatch(/label: t\('settings\.navigationSettings'[^)]*\),\s*icon: LayoutGrid,/);
   });

@@ -31,7 +31,7 @@ export default function SplashScreen({ onFinish }: Props) {
         </div>
         <h1 className="text-primary mt-5 text-3xl font-extrabold tracking-tight">VersyFlow</h1>
         <p className="mt-2 px-8 text-center text-sm text-text-tertiary">
-          {t('onboarding.tagline', "Mémorisation biblique intuitive")}
+          {t('onboarding.tagline', 'Mémorisation biblique intuitive')}
         </p>
       </div>
     </div>

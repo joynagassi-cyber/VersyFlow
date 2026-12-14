@@ -89,9 +89,28 @@ function buildOverlay(format, accent) {
   // Voile : aplats noir + rampe d'alpha, puis opacité maximale.
   execFileSync(
     BIN,
-    ['-size', `${w}x${veilH}`, 'xc:black', '(', '-size', `${w}x${veilH}`, 'gradient:black-white', ')',
-      '-alpha', 'off', '-compose', 'CopyOpacity', '-composite',
-      '-channel', 'A', '-evaluate', 'multiply', String(veilOpacity), '+channel', veil],
+    [
+      '-size',
+      `${w}x${veilH}`,
+      'xc:black',
+      '(',
+      '-size',
+      `${w}x${veilH}`,
+      'gradient:black-white',
+      ')',
+      '-alpha',
+      'off',
+      '-compose',
+      'CopyOpacity',
+      '-composite',
+      '-channel',
+      'A',
+      '-evaluate',
+      'multiply',
+      String(veilOpacity),
+      '+channel',
+      veil,
+    ],
     { stdio: 'ignore' },
   );
 
@@ -112,11 +131,24 @@ function buildOverlay(format, accent) {
   const inset = Math.round(w * 0.016);
   execFileSync(
     BIN,
-    [overlay, '-fill', 'none', '-stroke', 'rgba(253,251,247,0.10)', '-strokewidth', '1',
-      '-draw', `rectangle ${inset},${inset} ${w - inset},${h - inset}`,
-      '-stroke', 'none', '-fill', accent,
-      '-draw', `roundrectangle ${ribbonX},0 ${ribbonX + ribbonW},${ribbonH} ${ribbonW / 2},${ribbonW / 2}`,
-      overlay],
+    [
+      overlay,
+      '-fill',
+      'none',
+      '-stroke',
+      'rgba(253,251,247,0.10)',
+      '-strokewidth',
+      '1',
+      '-draw',
+      `rectangle ${inset},${inset} ${w - inset},${h - inset}`,
+      '-stroke',
+      'none',
+      '-fill',
+      accent,
+      '-draw',
+      `roundrectangle ${ribbonX},0 ${ribbonX + ribbonW},${ribbonH} ${ribbonW / 2},${ribbonW / 2}`,
+      overlay,
+    ],
     { stdio: 'ignore' },
   );
 
@@ -140,8 +172,18 @@ export function applyFrame(src, dest, { format, accent = '#1E8449' } = {}) {
   // 1. normalisation : recadrage au centre sur la cible, puis mise à l'échelle.
   execFileSync(
     BIN,
-    [src, '-auto-orient', '-resize', `${w}x${h}^`, '-gravity', 'center',
-      '-extent', `${w}x${h}`, '-strip', tmp],
+    [
+      src,
+      '-auto-orient',
+      '-resize',
+      `${w}x${h}^`,
+      '-gravity',
+      'center',
+      '-extent',
+      `${w}x${h}`,
+      '-strip',
+      tmp,
+    ],
     { stdio: 'ignore' },
   );
 
@@ -152,8 +194,16 @@ export function applyFrame(src, dest, { format, accent = '#1E8449' } = {}) {
   // 3. grain + écriture finale.
   execFileSync(
     BIN,
-    [tmp, '-attenuate', String(FRAME_SIGNATURE.grain / 10), '+noise', 'Gaussian',
-      '-quality', '88', dest],
+    [
+      tmp,
+      '-attenuate',
+      String(FRAME_SIGNATURE.grain / 10),
+      '+noise',
+      'Gaussian',
+      '-quality',
+      '88',
+      dest,
+    ],
     { stdio: 'ignore' },
   );
 
@@ -168,7 +218,8 @@ export function applyFrame(src, dest, { format, accent = '#1E8449' } = {}) {
 }
 
 /* ------------------------------ CLI ------------------------------ */
-const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname);
+const isMain =
+  process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname);
 if (isMain) {
   const argv = process.argv.slice(2);
   const arg = (name, fallback) => {
@@ -182,6 +233,9 @@ if (isMain) {
     );
     process.exit(2);
   }
-  const out = applyFrame(src, dest, { format: arg('format', 'landscape'), accent: arg('accent', '#1E8449') });
+  const out = applyFrame(src, dest, {
+    format: arg('format', 'landscape'),
+    accent: arg('accent', '#1E8449'),
+  });
   console.log(`${dest} — ${out.width}×${out.height}, ${Math.round(out.bytes / 1024)} Ko`);
 }

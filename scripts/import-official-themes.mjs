@@ -28,19 +28,46 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // 20 presets officiels tweakcn (exclus par consigne : cyberpunk, néon,
 // glow, brutaliste — 'neo-brutalism' et 'doom-64' sont donc écartés).
 const PRESET_IDS = [
-  'modern-minimal', 'clean-slate', 'violet-bloom', 't3-chat', 'mocha-mousse',
-  'amethyst-haze', 'kodama-grove', 'cosmic-night', 'quantum-rose',
-  'elegant-luxury', 'amber-minimal', 'solar-dusk', 'pastel-dreams',
-  'ocean-breeze', 'midnight-bloom', 'northern-lights', 'vintage-paper',
-  'sunset-horizon', 'starry-night', 'soft-pop', 'sage-garden',
+  'modern-minimal',
+  'clean-slate',
+  'violet-bloom',
+  't3-chat',
+  'mocha-mousse',
+  'amethyst-haze',
+  'kodama-grove',
+  'cosmic-night',
+  'quantum-rose',
+  'elegant-luxury',
+  'amber-minimal',
+  'solar-dusk',
+  'pastel-dreams',
+  'ocean-breeze',
+  'midnight-bloom',
+  'northern-lights',
+  'vintage-paper',
+  'sunset-horizon',
+  'starry-night',
+  'soft-pop',
+  'sage-garden',
 ].slice(0, 20);
 
 /** 10 gradients officiels webgradients (CSS copié tel quel). */
 const GRADIENT_CLASSES = [
-  'warm_flame', 'juicy_peach', 'sunny_morning', 'malibu_beach', 'true_sunset',
-  'morpheus_den', 'plum_plate', 'happy_fisher', 'saint_petersburg',
-  'everlasting_sky', 'night_fade', 'spring_warmth', 'young_passion',
-  'lady_lips', 'rainy_ashville',
+  'warm_flame',
+  'juicy_peach',
+  'sunny_morning',
+  'malibu_beach',
+  'true_sunset',
+  'morpheus_den',
+  'plum_plate',
+  'happy_fisher',
+  'saint_petersburg',
+  'everlasting_sky',
+  'night_fade',
+  'spring_warmth',
+  'young_passion',
+  'lady_lips',
+  'rainy_ashville',
 ];
 
 import { execFile } from 'node:child_process';
@@ -52,7 +79,14 @@ const execFileAsync = promisify(execFile);
 async function fetchRaw(url) {
   const { stdout } = await execFileAsync(
     'curl',
-    ['-sfL', '-H', 'Accept: application/vnd.github.raw', '-H', 'User-Agent: versyflow-theme-import', url],
+    [
+      '-sfL',
+      '-H',
+      'Accept: application/vnd.github.raw',
+      '-H',
+      'User-Agent: versyflow-theme-import',
+      url,
+    ],
     { maxBuffer: 16 * 1024 * 1024 },
   );
   if (!stdout) throw new Error(`${url} → réponse vide`);
@@ -102,34 +136,63 @@ function parsePreset(tsSource, id) {
  */
 const HYBRIDS = [
   {
-    id: 'alabaster-zen', label: 'Alabaster Zen',
+    id: 'alabaster-zen',
+    label: 'Alabaster Zen',
     philosophy: 'Minimal + Monochrome + Flat + Zen — blanc albâtre, neutres doux, surfaces plates.',
     base: 'clean-slate',
-    take: { primary: 'modern-minimal', ring: 'modern-minimal', accent: 'sage-garden', muted: 'modern-minimal' },
+    take: {
+      primary: 'modern-minimal',
+      ring: 'modern-minimal',
+      accent: 'sage-garden',
+      muted: 'modern-minimal',
+    },
   },
   {
-    id: 'obsidian-meridian', label: 'Obsidian Meridian',
-    philosophy: 'Professional + Corporate + Midnight + Glassmorphism — nuit obsidienne, cartes verre, accents océan.',
+    id: 'obsidian-meridian',
+    label: 'Obsidian Meridian',
+    philosophy:
+      'Professional + Corporate + Midnight + Glassmorphism — nuit obsidienne, cartes verre, accents océan.',
     base: 'cosmic-night',
-    take: { card: 'midnight-bloom', popover: 'midnight-bloom', accent: 'northern-lights', secondary: 'midnight-bloom' },
+    take: {
+      card: 'midnight-bloom',
+      popover: 'midnight-bloom',
+      accent: 'northern-lights',
+      secondary: 'midnight-bloom',
+    },
   },
   {
-    id: 'velvet-terracotta', label: 'Velvet Terracotta',
-    philosophy: 'Warm + Earthy + Retro + Sunset + Autumn + Elegant — crème vintage, terre cuite, laiton chaud.',
+    id: 'velvet-terracotta',
+    label: 'Velvet Terracotta',
+    philosophy:
+      'Warm + Earthy + Retro + Sunset + Autumn + Elegant — crème vintage, terre cuite, laiton chaud.',
     base: 'vintage-paper',
-    take: { primary: 'sunset-horizon', ring: 'sunset-horizon', accent: 'mocha-mousse', secondary: 'amber-minimal' },
+    take: {
+      primary: 'sunset-horizon',
+      ring: 'sunset-horizon',
+      accent: 'mocha-mousse',
+      secondary: 'amber-minimal',
+    },
   },
   {
-    id: 'pastel-reverie', label: 'Pastel Reverie',
-    philosophy: 'Playful + Soft + Candy + Pastel + Spring — pastels doux, géométrie ronde, accents bonbon AA.',
+    id: 'pastel-reverie',
+    label: 'Pastel Reverie',
+    philosophy:
+      'Playful + Soft + Candy + Pastel + Spring — pastels doux, géométrie ronde, accents bonbon AA.',
     base: 'pastel-dreams',
     take: { primary: 'soft-pop', ring: 'soft-pop', accent: 'soft-pop' },
   },
   {
-    id: 'quartz-deco', label: 'Quartz Deco',
-    philosophy: 'Geometric + Art-Deco + Bold + High-Contrast — lignes franches, contraste net, rythme typographique.',
+    id: 'quartz-deco',
+    label: 'Quartz Deco',
+    philosophy:
+      'Geometric + Art-Deco + Bold + High-Contrast — lignes franches, contraste net, rythme typographique.',
     base: 'elegant-luxury',
-    take: { background: 'modern-minimal', foreground: 'modern-minimal', accent: 'amber-minimal', ring: 'elegant-luxury' },
+    take: {
+      background: 'modern-minimal',
+      foreground: 'modern-minimal',
+      accent: 'amber-minimal',
+      ring: 'elegant-luxury',
+    },
   },
 ];
 
@@ -217,11 +280,17 @@ async function main() {
   }
 
   writeFileSync(resolve(root, 'src/styles/tweakcn-presets.css'), css.join('\n'));
-  console.log(`[themes] ${presets.length} presets + ${HYBRIDS.length} hybrides → src/styles/tweakcn-presets.css`);
-  presets.push(...hybridMetas.map((line, i) => ({
-    id: HYBRIDS[i].id, label: HYBRIDS[i].label,
-    light: { primary: line.match(/swatch: '(#[0-9a-fA-F]+)'/)[1] }, dark: {},
-  })));
+  console.log(
+    `[themes] ${presets.length} presets + ${HYBRIDS.length} hybrides → src/styles/tweakcn-presets.css`,
+  );
+  presets.push(
+    ...hybridMetas.map((line, i) => ({
+      id: HYBRIDS[i].id,
+      label: HYBRIDS[i].label,
+      light: { primary: line.match(/swatch: '(#[0-9a-fA-F]+)'/)[1] },
+      dark: {},
+    })),
+  );
 
   const hybridIds = new Set(HYBRIDS.map((h) => h.id));
   const meta = [

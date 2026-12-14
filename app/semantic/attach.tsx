@@ -111,10 +111,7 @@ export default function SemanticAttachScreen() {
                 {t('tree.keepAsPersonal', 'Garder comme concept personnel')}
               </span>
               <span className="block text-xs text-text-muted">
-                {t(
-                  'tree.noAutoMerge',
-                  'Aucun rapprochement automatique : c’est toi qui choisis.',
-                )}
+                {t('tree.noAutoMerge', 'Aucun rapprochement automatique : c’est toi qui choisis.')}
               </span>
             </span>
           </label>

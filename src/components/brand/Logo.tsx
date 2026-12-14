@@ -6,11 +6,7 @@ interface LogoProps {
 }
 /** VTracer-generated geometry from the original mark, tinted by live tokens.
  * CSS alpha mask keeps the wing detail; no hand-drawn replacement icon. */
-export function Logo({
-  size = 48,
-  className = '',
-  alt = 'VersyFlow',
-}: LogoProps) {
+export function Logo({ size = 48, className = '', alt = 'VersyFlow' }: LogoProps) {
   return (
     <span
       role={alt ? 'img' : undefined}

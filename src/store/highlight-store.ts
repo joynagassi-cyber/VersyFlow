@@ -114,10 +114,7 @@ const LEGACY_COLOR_MAP: Readonly<Record<string, HighlightColorId>> = {
 };
 
 export function isHighlightColor(value: unknown): value is HighlightColorId {
-  return (
-    typeof value === 'string' &&
-    (HIGHLIGHT_COLOR_IDS as readonly string[]).includes(value)
-  );
+  return typeof value === 'string' && (HIGHLIGHT_COLOR_IDS as readonly string[]).includes(value);
 }
 
 export interface HighlightState {
@@ -146,9 +143,7 @@ interface PersistedV2 {
 }
 
 /** Relit l'ancien format (tableau) comme le nouveau (objet versionné). */
-export function parseStoredHighlights(
-  raw: string | null,
-): Record<string, HighlightColorId> {
+export function parseStoredHighlights(raw: string | null): Record<string, HighlightColorId> {
   if (!raw) return {};
   let parsed: unknown;
   try {
@@ -190,11 +185,7 @@ function loadInitialPreferredColor(): HighlightColorId {
     const raw = localStorage.getItem(STORAGE_KEY) ?? null;
     if (!raw) return DEFAULT_HIGHLIGHT_COLOR;
     const parsed: unknown = JSON.parse(raw);
-    if (
-      parsed &&
-      typeof parsed === 'object' &&
-      'preferredColor' in parsed
-    ) {
+    if (parsed && typeof parsed === 'object' && 'preferredColor' in parsed) {
       const candidate = (parsed as PersistedV2).preferredColor;
       if (isHighlightColor(candidate)) return candidate;
       if (typeof candidate === 'string' && candidate in LEGACY_COLOR_MAP) {
@@ -216,10 +207,7 @@ function loadInitial(): Record<string, HighlightColorId> {
   }
 }
 
-function persist(
-  marks: Record<string, HighlightColorId>,
-  preferredColor: HighlightColorId,
-): void {
+function persist(marks: Record<string, HighlightColorId>, preferredColor: HighlightColorId): void {
   const payload = JSON.stringify({
     v: 2,
     marks,

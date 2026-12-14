@@ -136,9 +136,7 @@ describe('verre sur photo — contrastes composités', () => {
     ['photo blanche', hexToRgb('#ffffff')],
   ];
 
-  const floor = Number(
-    (globals.match(/--glass-alpha-min:\s*([\d.]+)/) ?? [])[1] ?? 0,
-  );
+  const floor = Number((globals.match(/--glass-alpha-min:\s*([\d.]+)/) ?? [])[1] ?? 0);
   const texLight = hexToRgb('#1b1220');
   const texLightMuted = hexToRgb('#5b4a57');
   const texDark = hexToRgb('#f3f3f3');
@@ -149,9 +147,7 @@ describe('verre sur photo — contrastes composités', () => {
     // Les cartes g1/g2/g3 (dont la barre d'onglets et les cartes d'accueil)
     // sont les surfaces réellement utilisées : même plancher.
     for (const cls of ['g1', 'g2', 'g3']) {
-      expect(globals).toContain(
-        `html[data-bg='image'] .${cls} { background: var(--gc); }`,
-      );
+      expect(globals).toContain(`html[data-bg='image'] .${cls} { background: var(--gc); }`);
     }
     expect(globals).toContain(
       "html[data-bg='image'] :is(.card-glass, .surface-glass, .bible-card) {\n  background: var(--gc);",

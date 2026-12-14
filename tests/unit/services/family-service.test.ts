@@ -4,61 +4,71 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
+import type { Family, FamilyMembership } from '@/domains/family/entities';
 import { FamilyService } from '@/domains/family/service';
+import type { IFamilyRepository } from '@/domains/family/repository';
 
 describe('Family Service', () => {
-  let mockRepo: any;
+  let mockRepo: IFamilyRepository;
   let service: FamilyService;
 
   beforeEach(() => {
     let idCounter = 0;
+    const families = new Map<string, Family>();
+    const memberships = new Map<string, FamilyMembership>();
+
     mockRepo = {
-      families: new Map(),
-      memberships: new Map(),
-      findById: vi.fn(async (id: string) => mockRepo.families.get(id) || null),
-      findByOwnerId: vi.fn(async (ownerId: string) =>
-        Array.from(mockRepo.families.values()).filter((f: any) => f.ownerId === ownerId)
-      ),
-      create: vi.fn(async (family: any) => {
-        idCounter++;
-        const id = `family-${idCounter}`;
-        const newFamily = { ...family, id, createdAt: Date.now() };
-        mockRepo.families.set(id, newFamily);
-        return newFamily;
-      }),
-      update: vi.fn(async (id: string, updates: any) => {
-        const family = mockRepo.families.get(id);
-        if (!family) return null;
-        const updated = { ...family, ...updates };
-        mockRepo.families.set(id, updated);
-        return updated;
-      }),
-      delete: vi.fn(async (id: string, ownerId: string) => {
-        const family = mockRepo.families.get(id);
-        if (!family || family.ownerId !== ownerId) return false;
-        mockRepo.families.delete(id);
-        return true;
-      }),
-      getMembers: vi.fn(async (familyId: string) =>
-        Array.from(mockRepo.memberships.values()).filter((m: any) => m.familyId === familyId)
-      ),
-      addMember: vi.fn(async (familyId: string, membership: any) => {
-        idCounter++;
-        const id = `mem-${idCounter}`;
-        const newMembership = { ...membership, id, familyId, createdAt: Date.now(), joinedAt: Date.now() };
-        mockRepo.memberships.set(id, newMembership);
-        return newMembership;
-      }),
-      removeMember: vi.fn(async (familyId: string, accountId: string) => {
+      findById: (id) => Promise.resolve(families.get(id) ?? null),
+      findByOwnerId: (ownerId) =>
+        Promise.resolve([...families.values()].filter((family) => family.ownerId === ownerId)),
+      create: (family) => {
+        const created: Family = {
+          ...family,
+          id: `family-${++idCounter}`,
+          createdAt: Date.now(),
+        };
+        families.set(created.id, created);
+        return Promise.resolve(created);
+      },
+      update: (id, updates) => {
+        const family = families.get(id);
+        if (!family) return Promise.resolve(null);
+        const updated: Family = { ...family, ...updates, id: family.id };
+        families.set(id, updated);
+        return Promise.resolve(updated);
+      },
+      delete: (id, ownerId) => {
+        const family = families.get(id);
+        if (!family || family.ownerId !== ownerId) return Promise.resolve(false);
+        families.delete(id);
+        return Promise.resolve(true);
+      },
+      getMembers: (familyId) =>
+        Promise.resolve(
+          [...memberships.values()].filter((membership) => membership.familyId === familyId),
+        ),
+      addMember: (familyId, membership) => {
+        const now = Date.now();
+        const created: FamilyMembership = {
+          ...membership,
+          id: `mem-${++idCounter}`,
+          familyId,
+          createdAt: now,
+          joinedAt: now,
+        };
+        memberships.set(created.id, created);
+        return Promise.resolve(created);
+      },
+      removeMember: (familyId, accountId) => {
         let removed = false;
-        for (const [id, mem] of mockRepo.memberships.entries()) {
-          if (mem.familyId === familyId && mem.accountId === accountId) {
-            mockRepo.memberships.delete(id);
+        for (const [id, membership] of memberships) {
+          if (membership.familyId === familyId && membership.accountId === accountId) {
+            memberships.delete(id);
             removed = true;
           }
         }
-        return removed;
-      }),
+        return Promise.resolve(removed);
+      },
     };
 
     service = new FamilyService(mockRepo);

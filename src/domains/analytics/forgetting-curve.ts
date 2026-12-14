@@ -22,8 +22,7 @@ export function memoryAnchors(
   const anchors: MemoryAnchor[] = logs
     .filter(
       (log) =>
-        (log.memorizationRecordId === record.id ||
-          log.memorizationRecordId === canonicalId) &&
+        (log.memorizationRecordId === record.id || log.memorizationRecordId === canonicalId) &&
         Number.isFinite(log.answeredAt) &&
         log.answeredAt <= now &&
         Number.isFinite(log.stabilityAfter) &&
@@ -51,9 +50,7 @@ export function memoryAnchors(
     });
   }
   return [
-    ...new Map(
-      anchors.sort((a, b) => a.at - b.at).map((anchor) => [anchor.at, anchor]),
-    ).values(),
+    ...new Map(anchors.sort((a, b) => a.at - b.at).map((anchor) => [anchor.at, anchor])).values(),
   ];
 }
 export function buildForgettingCurve(
@@ -86,7 +83,7 @@ export function buildForgettingCurve(
   const points: RecallPoint[] = [...dates]
     .sort((a, b) => a - b)
     .map((at) => {
-      const active = [...anchors].reverse().find((anchor) => anchor.at <= at)!;
+      const active = anchors.findLast((anchor) => anchor.at <= at)!;
       return {
         at,
         recall: estimateRecall(active.stability, (at - active.at) / DAY)!,

@@ -134,7 +134,9 @@ describe('projection — même corpus que la source, chapitre par chapitre', () 
       ['joh', 3],
       ['rev', 22],
     ] as const) {
-      const fromSource = dataset.books.find((b) => b.id === bookId)?.chapters.find((c) => c.number === chapter);
+      const fromSource = dataset.books
+        .find((b) => b.id === bookId)
+        ?.chapters.find((c) => c.number === chapter);
       const fromProjection = JSON.parse(
         expected.get(`${bookId}/${chapter}.json`) as string,
       ) as unknown;

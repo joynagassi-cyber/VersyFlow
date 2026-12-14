@@ -5,7 +5,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { getFsrsEngine, resetFsrsEngine, isWasmAvailable } from '@/services/fsrs-factory';
 import { TsFsrsEngine } from '@/domains/fsrs/ts-fsrs-engine';
-import { eventBus, DomainEventTypes } from '@/domains/events';
+import { eventBus } from '@/domains/events';
 
 describe('fsrs-factory', () => {
   beforeEach(() => {
@@ -29,11 +29,8 @@ describe('fsrs-factory', () => {
       expect(engine1).toBe(engine2);
     });
 
-    it('creates engine lazily on first call', () => {
+    it('creates an engine after reset', () => {
       resetFsrsEngine();
-      const created = false;
-      const OriginalTsFsrsEngine = TsFsrsEngine;
-      // First call should create
       const engine = getFsrsEngine();
       expect(engine).toBeDefined();
     });

@@ -8,7 +8,14 @@ export { parseReference, buildReference } from './parser';
 export type { ParsedReference } from './parser';
 
 // Validation schema
-export { BibleTranslationSchema, BibleBookSchema, BibleChapterSchema, BibleVerseSchema, validateBibleData, validateBookData } from './schema';
+export {
+  BibleTranslationSchema,
+  BibleBookSchema,
+  BibleChapterSchema,
+  BibleVerseSchema,
+  validateBibleData,
+  validateBookData,
+} from './schema';
 export type { BibleTranslation, BibleChapter, BibleVerse } from './schema';
 
 // Repository

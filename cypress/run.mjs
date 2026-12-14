@@ -47,8 +47,7 @@ const candidateBins = [
 const cypressBin = candidateBins.find((p) => existsSync(p));
 if (!cypressBin) {
   console.error(
-    '[cypress:run] could not locate the cypress binary. Tried:\n  ' +
-      candidateBins.join('\n  '),
+    '[cypress:run] could not locate the cypress binary. Tried:\n  ' + candidateBins.join('\n  '),
   );
   process.exit(1);
 }

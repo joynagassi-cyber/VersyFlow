@@ -61,20 +61,14 @@ function parseArgs(argv) {
 
 function main() {
   const options = parseArgs(process.argv.slice(2));
-  const { SUPPORTED_LANGUAGES } = moduleExports(
-    path.join(ROOT, 'src/domains/i18n/config.ts'),
-  );
-  const english = moduleExports(
-    path.join(ROOT, 'src/i18n/locales/en.ts'),
-  ).en.welcomeStory;
+  const { SUPPORTED_LANGUAGES } = moduleExports(path.join(ROOT, 'src/domains/i18n/config.ts'));
+  const english = moduleExports(path.join(ROOT, 'src/i18n/locales/en.ts')).en.welcomeStory;
   const source = flatten(english);
   const keys = Object.keys(source);
   if (!keys.length) throw new Error('Aucune clé welcomeStory dans en.ts.');
 
   const targets = SUPPORTED_LANGUAGES.filter(
-    (language) =>
-      !GOLD.has(language.code) &&
-      (!options.locale || language.code === options.locale),
+    (language) => !GOLD.has(language.code) && (!options.locale || language.code === options.locale),
   );
   if (!targets.length) throw new Error('Langue cible inconnue ou dorée.');
 
@@ -96,17 +90,13 @@ function main() {
         translation: '',
         placeholders: [
           ...new Set(
-            [...String(source[key]).matchAll(/{{\s*([^},\s]+)[^}]*}}/g)].map(
-              (match) => match[1],
-            ),
+            [...String(source[key]).matchAll(/{{\s*([^},\s]+)[^}]*}}/g)].map((match) => match[1]),
           ),
         ],
         review: 'untranslated',
       })),
     };
-    const target =
-      options.output ??
-      path.join(DEFAULT_DIR, `queue-${language.code}.json`);
+    const target = options.output ?? path.join(DEFAULT_DIR, `queue-${language.code}.json`);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     try {
       // `wx` : une file existante peut contenir le travail d'un traducteur.

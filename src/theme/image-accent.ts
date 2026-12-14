@@ -71,7 +71,19 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => img.decode().then(() => done(() => resolve(img))).catch((error) => done(() => reject(error)));
+    img.onload = () =>
+      img
+        .decode()
+        .then(() => done(() => resolve(img)))
+        .catch((error: unknown) =>
+          done(() =>
+            reject(
+              error instanceof Error
+                ? error
+                : new Error('image-accent: décodage impossible', { cause: error }),
+            ),
+          ),
+        );
     img.onerror = () => done(() => reject(new Error('image-accent: chargement impossible')));
     img.src = src;
   });
@@ -112,8 +124,10 @@ function clusterPalette(
   pixels: Uint8ClampedArray,
   buckets: number,
 ): Array<{ h: number; s: number; l: number }> {
-  const hueBuckets: Array<Array<{ h: number; s: number; l: number }>> =
-    Array.from({ length: buckets }, () => []);
+  const hueBuckets: Array<Array<{ h: number; s: number; l: number }>> = Array.from(
+    { length: buckets },
+    () => [],
+  );
   for (let i = 0; i < pixels.length; i += 4) {
     const r = pixels[i] / 255;
     const g = pixels[i + 1] / 255;
@@ -128,10 +142,11 @@ function clusterPalette(
   const averaged = hueBuckets
     .filter((b) => b.length > 0)
     .map((b) => {
-      const sum = b.reduce(
-        (acc, p) => ({ h: acc.h + p.h, s: acc.s + p.s, l: acc.l + p.l }),
-        { h: 0, s: 0, l: 0 },
-      );
+      const sum = b.reduce((acc, p) => ({ h: acc.h + p.h, s: acc.s + p.s, l: acc.l + p.l }), {
+        h: 0,
+        s: 0,
+        l: 0,
+      });
       return {
         avg: { h: sum.h / b.length, s: sum.s / b.length, l: sum.l / b.length },
         count: b.length,
@@ -178,7 +193,7 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
   const c = (1 - Math.abs(2 * l - 1)) * s;
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
   const m = l - c / 2;
-  let r = 0, g = 0, b = 0;
+  let r: number, g: number, b: number;
   if (h < 60) [r, g, b] = [c, x, 0];
   else if (h < 120) [r, g, b] = [x, c, 0];
   else if (h < 180) [r, g, b] = [0, c, x];
@@ -202,9 +217,7 @@ function rgbToHex([r, g, b]: [number, number, number]): string {
  * Light: the motif color itself (slightly brighter).
  * Dark: a lightened variant that stays readable on #121212.
  */
-function paletteToAccent(
-  palette: Array<{ h: number; s: number; l: number }>,
-): AccentValues {
+function paletteToAccent(palette: Array<{ h: number; s: number; l: number }>): AccentValues {
   const d = palette[0];
   const primary = rgbToHex(hslToRgb(d.h, Math.min(d.s, 0.85), Math.min(d.l, 0.55)));
   const light = rgbToHex(hslToRgb(d.h, Math.min(d.s, 0.7), 0.75));

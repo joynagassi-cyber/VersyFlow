@@ -73,15 +73,24 @@ export function parseReference(refString: string): ParsedReference | null {
 }
 
 /** Generate a display reference string: "Jean 3:16" */
-export function buildReference(bookId: string, chapter: number, verse: number, uiLanguage: string = 'fr'): string {
+export function buildReference(
+  bookId: string,
+  chapter: number,
+  verse: number,
+  uiLanguage: string = 'fr',
+): string {
   // Will be implemented with full localized book names
   return `${uiLanguage === 'en' ? getEnglishName(bookId) : bookId} ${chapter}:${verse}`;
 }
 
 function getEnglishName(bookId: string): string {
   const names: Record<string, string> = {
-    'gen': 'Genesis', 'exo': 'Exodus', 'psa': 'Psalms', 'joh': 'John',
-    'mat': 'Matthew', 'rev': 'Revelation',
+    gen: 'Genesis',
+    exo: 'Exodus',
+    psa: 'Psalms',
+    joh: 'John',
+    mat: 'Matthew',
+    rev: 'Revelation',
   };
   return names[bookId] || bookId;
 }

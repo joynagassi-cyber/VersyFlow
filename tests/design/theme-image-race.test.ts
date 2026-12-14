@@ -33,17 +33,13 @@ describe('extraction asynchrone de la palette', () => {
         }),
       );
       applyAccentPreset('', false, 'nat-trees');
-      if (change === 'preset')
-        useAppearanceStore.getState().setPreset('emerald');
+      if (change === 'preset') useAppearanceStore.getState().setPreset('emerald');
       if (change === 'mode') useAppearanceStore.setState({ themeMode: 'dark' });
-      if (change === 'background')
-        useAppearanceStore.setState({ backgroundType: 'none' });
+      if (change === 'background') useAppearanceStore.setState({ backgroundType: 'none' });
       document.documentElement.style.setProperty('--color-primary', '#abcdef');
       finish(colorThemeValues('#123456'));
       await Promise.resolve();
-      expect(
-        document.documentElement.style.getPropertyValue('--color-primary'),
-      ).toBe('#abcdef');
+      expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#abcdef');
     },
   );
 });

@@ -65,12 +65,12 @@ Infrastructure Layer
 
 Toutes les clés MMKV sont préfixées par le `learnerProfileId` :
 
-| Fonctionnalité | Nouvelle clé |
-|---------------|-------------|
-| Memorization | `versyflow:{profileId}:record:...` |
-| Review Log | `versyflow:{profileId}:reviewlog:...` |
-| Review Logs | `versyflow:{profileId}:reviewlogs:...` |
-| Progress | `versyflow:{profileId}:progress:...` |
+| Fonctionnalité | Nouvelle clé                           |
+| -------------- | -------------------------------------- |
+| Memorization   | `versyflow:{profileId}:record:...`     |
+| Review Log     | `versyflow:{profileId}:reviewlog:...`  |
+| Review Logs    | `versyflow:{profileId}:reviewlogs:...` |
+| Progress       | `versyflow:{profileId}:progress:...`   |
 
 **Rétrocompatibilité** : Le service de mémorisation lit aussi les anciennes clés (sans prefix) pour migrer automatiquement.
 
@@ -84,13 +84,13 @@ Toutes les clés MMKV sont préfixées par le `learnerProfileId` :
 
 ## 6. Permissions
 
-| Permission | Owner | Admin | Member |
-|------------|-------|-------|--------|
-| MANAGE_FAMILY | Yes | No | No |
-| INVITE_MEMBER | Yes | Yes | No |
-| REMOVE_MEMBER | Yes | Yes | No |
-| MANAGE_LOCAL_PROFILE | Yes | Yes | No |
-| VIEW_FAMILY_PROGRESS | Yes | Yes | Yes |
+| Permission           | Owner | Admin | Member |
+| -------------------- | ----- | ----- | ------ |
+| MANAGE_FAMILY        | Yes   | No    | No     |
+| INVITE_MEMBER        | Yes   | Yes   | No     |
+| REMOVE_MEMBER        | Yes   | Yes   | No     |
+| MANAGE_LOCAL_PROFILE | Yes   | Yes   | No     |
+| VIEW_FAMILY_PROGRESS | Yes   | Yes   | Yes    |
 
 **Privacy** : Les données d'apprentissage sont **jamais** partagées entre profils.
 
@@ -110,23 +110,23 @@ Switch context? → hasActiveSession()?
 
 ## 8. Test Coverage
 
-| Category | Tests Passing |
-|----------|--------------|
-| Domain Model | 14 |
-| Learner Profile | 8 |
-| Migration | 10 |
-| Family Service | 8 |
-| Invitation | 13 |
-| Context | 8 |
-| Data Isolation | 7 |
-| Permissions | 7 |
-| E2E Isolation | 6 |
-| Passage | 27 |
-| Session Hook | 9 |
-| Comparison | 23 |
-| Fatigue | 5 |
-| **Total** | **151** |
-| **Overall** | **392 passing** |
+| Category        | Tests Passing   |
+| --------------- | --------------- |
+| Domain Model    | 14              |
+| Learner Profile | 8               |
+| Migration       | 10              |
+| Family Service  | 8               |
+| Invitation      | 13              |
+| Context         | 8               |
+| Data Isolation  | 7               |
+| Permissions     | 7               |
+| E2E Isolation   | 6               |
+| Passage         | 27              |
+| Session Hook    | 9               |
+| Comparison      | 23              |
+| Fatigue         | 5               |
+| **Total**       | **151**         |
+| **Overall**     | **392 passing** |
 
 ---
 
@@ -163,11 +163,11 @@ tests/e2e/profile-isolation.test.ts
 
 ## 10. Statut Final
 
-| Metric | Value |
-|--------|-------|
-| Commits | 20+ |
-| Files Modified | 190+ |
-| Lines Added | 30,000+ |
-| Tests Passing | **392** |
-| TypeScript Errors | 0 |
-| Task Completion | **42/42** |
+| Metric            | Value     |
+| ----------------- | --------- |
+| Commits           | 20+       |
+| Files Modified    | 190+      |
+| Lines Added       | 30,000+   |
+| Tests Passing     | **392**   |
+| TypeScript Errors | 0         |
+| Task Completion   | **42/42** |

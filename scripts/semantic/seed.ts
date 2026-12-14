@@ -100,14 +100,15 @@ export function seedConcepts(
       definition?: string;
       description?: string;
     }
-  >,  edges: Array<{
+  >,
+  edges: Array<{
     fromKey: string;
     toKey: string;
     relationType: SeedRelation['relationType'];
     confidence: number;
     source?: string;
   }>,
-  opts: SeedOptions
+  opts: SeedOptions,
 ): SeedOut {
   const now = opts.now;
   const authoritativeKeys = opts.authoritativeKeys ?? new Set<string>();
@@ -200,7 +201,7 @@ export function seedConcepts(
  */
 export function seedMinimalSeed(
   seed: { concepts: SeedConcept[]; relations: SeedRelation[] },
-  now: string
+  now: string,
 ): SeedOut {
   const authoritative = new Set(seed.concepts.map((c) => c.key));
 
@@ -230,6 +231,6 @@ export function seedMinimalSeed(
       headVerse: c.headVerse,
     })),
     edges,
-    { now, authoritativeKeys: authoritative }
+    { now, authoritativeKeys: authoritative },
   );
 }

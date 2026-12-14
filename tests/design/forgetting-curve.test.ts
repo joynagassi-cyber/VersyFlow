@@ -56,13 +56,9 @@ describe('FSRS forgetting curve', () => {
     )!;
     expect(curve.anchors).toHaveLength(2);
     expect(curve.points.find((p) => p.at === now - DAY)?.recall).toBe(1);
-    expect(curve.current).toBeGreaterThan(
-      curve.points.find((p) => p.at === now)!.baseline,
-    );
+    expect(curve.current).toBeGreaterThan(curve.points.find((p) => p.at === now)!.baseline);
     expect(curve.forecast).toBeLessThan(curve.current);
-    expect(curve.points.every((p) => p.recall >= 0 && p.recall <= 1)).toBe(
-      true,
-    );
+    expect(curve.points.every((p) => p.recall >= 0 && p.recall <= 1)).toBe(true);
   });
   it('rejects corrupt snapshots and keeps failures capable of lowering stability', () => {
     expect(
@@ -95,16 +91,10 @@ describe('FSRS forgetting curve', () => {
       ],
       now,
     )!;
-    expect(curve.current).toBeLessThan(
-      curve.points.find((point) => point.at === now)!.baseline,
-    );
+    expect(curve.current).toBeLessThan(curve.points.find((point) => point.at === now)!.baseline);
   });
   it('supports a saved state without labeling it a logged review', () => {
-    const curve = buildForgettingCurve(
-      { ...record, lastReviewedAt: now - DAY },
-      [],
-      now,
-    )!;
+    const curve = buildForgettingCurve({ ...record, lastReviewedAt: now - DAY }, [], now)!;
     expect(curve.anchors[0].recorded).toBe(false);
   });
 });

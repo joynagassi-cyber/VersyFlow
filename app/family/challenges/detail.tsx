@@ -37,9 +37,7 @@ export default function FamilyChallengeDetailScreen() {
   const complete = useFamilyRoomStore((s) => s.completeChallenge);
 
   const challenge =
-    challenges.find(
-      (c) => !signedOut && c.id === challengeId && c.familyId === family?.id,
-    ) ?? null;
+    challenges.find((c) => !signedOut && c.id === challengeId && c.familyId === family?.id) ?? null;
 
   if (!challenge) {
     return (
@@ -67,9 +65,7 @@ export default function FamilyChallengeDetailScreen() {
   const total = challenge.participants.length;
   const collective = Math.round(
     (challenge.participants.reduce(
-      (sum, name) =>
-        sum +
-        Math.min(challenge.target, Math.max(0, challenge.progress[name] ?? 0)),
+      (sum, name) => sum + Math.min(challenge.target, Math.max(0, challenge.progress[name] ?? 0)),
       0,
     ) /
       Math.max(1, challenge.target * Math.max(1, total))) *
@@ -105,17 +101,10 @@ export default function FamilyChallengeDetailScreen() {
               value={`${finished}/${total}`}
               label={t('familyPlus.membersDoneShort', 'Ont fini')}
             />
-            <StatTile
-              value={challenge.target}
-              label={t('familyPlus.targetLabel', 'Objectif')}
-            />
+            <StatTile value={challenge.target} label={t('familyPlus.targetLabel', 'Objectif')} />
             <StatTile value={collective} label="%" />
           </div>
-          <ProgressBar
-            className="mt-3"
-            value={collective}
-            label={challenge.title}
-          />
+          <ProgressBar className="mt-3" value={collective} label={challenge.title} />
         </SectionCard>
 
         <SectionCard title={t('familyPlus.participantsLabel', 'Participants')}>
@@ -142,13 +131,7 @@ export default function FamilyChallengeDetailScreen() {
                       label={name}
                     />
                   </div>
-                  {done && (
-                    <DuoIcon
-                      icon={CheckCircle}
-                      size={16}
-                      className="text-success"
-                    />
-                  )}
+                  {done && <DuoIcon icon={CheckCircle} size={16} className="text-success" />}
                 </li>
               );
             })}
@@ -183,9 +166,7 @@ export default function FamilyChallengeDetailScreen() {
             variant="outline"
             className="w-full"
             aria-describedby="challenge-action-hint"
-            disabled={
-              challenge.status === 'done' || finished !== total || !total
-            }
+            disabled={challenge.status === 'done' || finished !== total || !total}
             onClick={() => {
               complete(challenge.id);
               navigate(`/family/challenges/${challenge.id}/results`);

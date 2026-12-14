@@ -4,7 +4,7 @@
  * Uses direct record manipulation to avoid Zod import issues
  */
 
-import { MemorizationRecord } from '@/domains/memorization/entities';
+import type { MemorizationRecord } from '@/domains/memorization/entities';
 
 describe('ProgressService — Passage Stats (Phase 8.6)', () => {
   describe('getStats() logic with passages', () => {
@@ -20,9 +20,14 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
         bibleVerseText: 'Car Dieu a tant aimé le monde',
         status: 'in-progress',
         fsrsState: {
-          stability: 5, difficulty: 3, recallProbability: 0.8,
-          lastInterval: 3, nextInterval: 5, elapsedDays: 1,
-          repetitions: 3, requestedRetention: 0.9,
+          stability: 5,
+          difficulty: 3,
+          recallProbability: 0.8,
+          lastInterval: 3,
+          nextInterval: 5,
+          elapsedDays: 1,
+          repetitions: 3,
+          requestedRetention: 0.9,
         },
         nextReviewAt: Date.now() + 86400000 * 5,
         createdAt: Date.now() - 86400000 * 10,
@@ -47,9 +52,14 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
         verseTexts: ['Verset 16', 'Verset 17', 'Verset 18'],
         status: 'in-progress',
         fsrsState: {
-          stability: 3, difficulty: 5, recallProbability: 0.6,
-          lastInterval: 2, nextInterval: 4, elapsedDays: 1,
-          repetitions: 2, requestedRetention: 0.9,
+          stability: 3,
+          difficulty: 5,
+          recallProbability: 0.6,
+          lastInterval: 2,
+          nextInterval: 4,
+          elapsedDays: 1,
+          repetitions: 2,
+          requestedRetention: 0.9,
         },
         nextReviewAt: Date.now() + 86400000 * 4,
         createdAt: Date.now() - 86400000 * 5,
@@ -65,8 +75,8 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
 
       const records = [verseRecord, passageRecord];
       const totalVerses = records.length;
-      const inProgressVerses = records.filter(r => r.status === 'in-progress').length;
-      const masteredVerses = records.filter(r => r.status === 'mastered').length;
+      const inProgressVerses = records.filter((r) => r.status === 'in-progress').length;
+      const masteredVerses = records.filter((r) => r.status === 'mastered').length;
 
       expect(totalVerses).toBe(2);
       expect(inProgressVerses).toBe(2);
@@ -87,9 +97,14 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
         verseTexts: ['V1', 'V2', 'V3', 'V4', 'V5'],
         status: 'mastered',
         fsrsState: {
-          stability: 50, difficulty: 1, recallProbability: 0.98,
-          lastInterval: 30, nextInterval: 60, elapsedDays: 30,
-          repetitions: 10, requestedRetention: 0.9,
+          stability: 50,
+          difficulty: 1,
+          recallProbability: 0.98,
+          lastInterval: 30,
+          nextInterval: 60,
+          elapsedDays: 30,
+          repetitions: 10,
+          requestedRetention: 0.9,
         },
         nextReviewAt: Date.now() + 86400000 * 60,
         createdAt: Date.now() - 86400000 * 90,
@@ -104,8 +119,8 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
       };
 
       const records = [masteredPassage];
-      const masteredVerses = records.filter(r => r.status === 'mastered').length;
-      const inProgressVerses = records.filter(r => r.status === 'in-progress').length;
+      const masteredVerses = records.filter((r) => r.status === 'mastered').length;
+      const inProgressVerses = records.filter((r) => r.status === 'in-progress').length;
 
       expect(masteredVerses).toBe(1);
       expect(inProgressVerses).toBe(0);
@@ -125,9 +140,14 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
         verseTexts: ['V16', 'V17', 'V18'],
         status: 'in-progress',
         fsrsState: {
-          stability: 10, difficulty: 3, recallProbability: 0.85,
-          lastInterval: 5, nextInterval: 10, elapsedDays: 1,
-          repetitions: 4, requestedRetention: 0.9,
+          stability: 10,
+          difficulty: 3,
+          recallProbability: 0.85,
+          lastInterval: 5,
+          nextInterval: 10,
+          elapsedDays: 1,
+          repetitions: 4,
+          requestedRetention: 0.9,
         },
         nextReviewAt: null,
         createdAt: Date.now() - 86400000 * 10,
@@ -169,9 +189,14 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
         bibleVerseText: 'Car Dieu a tant aimé le monde',
         status: 'in-progress',
         fsrsState: {
-          stability: 5, difficulty: 3, recallProbability: 0.8,
-          lastInterval: 3, nextInterval: 5, elapsedDays: 1,
-          repetitions: 3, requestedRetention: 0.9,
+          stability: 5,
+          difficulty: 3,
+          recallProbability: 0.8,
+          lastInterval: 3,
+          nextInterval: 5,
+          elapsedDays: 1,
+          repetitions: 3,
+          requestedRetention: 0.9,
         },
         nextReviewAt: Date.now() + 86400000 * 5,
         createdAt: Date.now() - 86400000 * 10,
@@ -185,11 +210,11 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
 
       const records = [verseRecord];
       const totalVerses = records.length;
-      const masteredVerses = records.filter(r => r.status === 'mastered').length;
+      const masteredVerses = records.filter((r) => r.status === 'mastered').length;
       const inProgressVerses = totalVerses - masteredVerses;
       const now = Date.now();
       const dueForReview = records.filter(
-        r => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered'
+        (r) => r.nextReviewAt && r.nextReviewAt <= now && r.status !== 'mastered',
       ).length;
 
       // Existing fields must exist
@@ -202,7 +227,7 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
     it('should return zero stats when no records', () => {
       const records: MemorizationRecord[] = [];
       const totalVerses = records.length;
-      const masteredVerses = records.filter(r => r.status === 'mastered').length;
+      const masteredVerses = records.filter((r) => r.status === 'mastered').length;
       const inProgressVerses = totalVerses - masteredVerses;
       const dueForReview = 0;
 
@@ -226,9 +251,14 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
         verseTexts: ['V16', 'V17', 'V18'],
         status: 'in-progress',
         fsrsState: {
-          stability: 15, difficulty: 3, recallProbability: 0.85,
-          lastInterval: 7, nextInterval: 14, elapsedDays: 1,
-          repetitions: 5, requestedRetention: 0.9,
+          stability: 15,
+          difficulty: 3,
+          recallProbability: 0.85,
+          lastInterval: 7,
+          nextInterval: 14,
+          elapsedDays: 1,
+          repetitions: 5,
+          requestedRetention: 0.9,
         },
         nextReviewAt: Date.now() + 86400000 * 14,
         createdAt: Date.now() - 86400000 * 30,
@@ -246,7 +276,9 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
       const stabilityScore = Math.min(100, (fsrsState.stability / 30) * 100);
       const repetitionScore = Math.min(100, fsrsState.repetitions * 10);
       const recallScore = fsrsState.recallProbability * 100;
-      const masteryIndex = Math.round(stabilityScore * 0.4 + repetitionScore * 0.3 + recallScore * 0.3);
+      const masteryIndex = Math.round(
+        stabilityScore * 0.4 + repetitionScore * 0.3 + recallScore * 0.3,
+      );
 
       expect(typeof masteryIndex).toBe('number');
       expect(masteryIndex).toBeGreaterThanOrEqual(0);
@@ -269,9 +301,14 @@ describe('ProgressService — Passage Stats (Phase 8.6)', () => {
         bibleVerseText: 'Car Dieu a tant aimé le monde',
         status: 'in-progress',
         fsrsState: {
-          stability: 5, difficulty: 3, recallProbability: 0.8,
-          lastInterval: 3, nextInterval: 5, elapsedDays: 1,
-          repetitions: 3, requestedRetention: 0.9,
+          stability: 5,
+          difficulty: 3,
+          recallProbability: 0.8,
+          lastInterval: 3,
+          nextInterval: 5,
+          elapsedDays: 1,
+          repetitions: 3,
+          requestedRetention: 0.9,
         },
         nextReviewAt: Date.now(),
         createdAt: Date.now() - 86400000 * 10,

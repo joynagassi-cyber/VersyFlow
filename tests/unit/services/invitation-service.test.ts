@@ -4,54 +4,100 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
+import type { Family, FamilyMembership } from '@/domains/family/entities';
+import type { IFamilyRepository } from '@/domains/family/repository';
+import type { FamilyInvitation } from '@/domains/family-invitation/entities';
+import type { IFamilyInvitationRepository } from '@/domains/family-invitation/repository';
 import { FamilyInvitationService } from '@/domains/family-invitation/service';
-import { generateQRPayload, parseQRPayload, extractTokenFromQR, formatTokenDisplay } from '@/services/qr-generator';
+import {
+  generateQRPayload,
+  parseQRPayload,
+  extractTokenFromQR,
+  formatTokenDisplay,
+} from '@/services/qr-generator';
 
 describe('Family Invitation Service', () => {
-  let mockRepo: any;
-  let mockFamilyRepo: any;
+  let invitations: Map<string, FamilyInvitation>;
+  let mockRepo: IFamilyInvitationRepository;
+  let mockFamilyRepo: IFamilyRepository;
   let service: FamilyInvitationService;
 
   beforeEach(() => {
+    let invitationIdCounter = 0;
+    invitations = new Map<string, FamilyInvitation>();
     mockRepo = {
-      invitations: new Map(),
-      findById: vi.fn(async (id: string) => mockRepo.invitations.get(id) || null),
-      findByToken: vi.fn(async (token: string) =>
-        Array.from(mockRepo.invitations.values()).find((i: any) => i.token === token) || null
-      ),
-      create: vi.fn(async (inv: any) => {
-        const id = `inv-${Date.now()}`;
-        const newInv = { ...inv, id, expiresAt: inv.expiresAt || Date.now() + 604800000 };
-        mockRepo.invitations.set(id, newInv);
-        return newInv;
-      }),
-      markUsed: vi.fn(async (id: string) => {
-        const inv = mockRepo.invitations.get(id);
-        if (!inv) return false;
-        inv.status = 'used';
-        return true;
-      }),
-      revoke: vi.fn(async (id: string) => {
-        const inv = mockRepo.invitations.get(id);
-        if (!inv) return false;
-        inv.status = 'revoked';
-        return true;
-      }),
-      expirePastDue: vi.fn(async () => {
+      findById: (id) => Promise.resolve(invitations.get(id) ?? null),
+      findByToken: (token) =>
+        Promise.resolve(
+          [...invitations.values()].find((invitation) => invitation.token === token) ?? null,
+        ),
+      create: (input) => {
+        const { expiresInDays = 7, ...details } = input;
+        const createdAt = Date.now();
+        const created: FamilyInvitation = {
+          ...details,
+          id: `inv-${++invitationIdCounter}`,
+          createdAt,
+          expiresAt: createdAt + expiresInDays * 86_400_000,
+        };
+        invitations.set(created.id, created);
+        return Promise.resolve(created);
+      },
+      markUsed: (id) => {
+        const invitation = invitations.get(id);
+        if (!invitation) return Promise.resolve(false);
+        invitation.status = 'used';
+        return Promise.resolve(true);
+      },
+      revoke: (id) => {
+        const invitation = invitations.get(id);
+        if (!invitation) return Promise.resolve(false);
+        invitation.status = 'revoked';
+        return Promise.resolve(true);
+      },
+      expirePastDue: () => {
         let count = 0;
         const now = Date.now();
-        for (const [id, inv] of mockRepo.invitations.entries()) {
-          if (inv.status === 'active' && inv.expiresAt < now) {
-            inv.status = 'expired';
+        for (const invitation of invitations.values()) {
+          if (invitation.status === 'active' && invitation.expiresAt < now) {
+            invitation.status = 'expired';
             count++;
           }
         }
-        return count;
-      }),
+        return Promise.resolve(count);
+      },
     };
 
     mockFamilyRepo = {
-      findById: vi.fn(async (id: string) => id ? { id, ownerId: 'user-1', name: 'Test' } : null),
+      findById: (id) => {
+        if (!id) return Promise.resolve(null);
+        const family: Family = {
+          id,
+          ownerId: 'user-1',
+          name: 'Test',
+          color: '#E91E8C',
+          icon: 'users',
+          createdAt: Date.now(),
+        };
+        return Promise.resolve(family);
+      },
+      findByOwnerId: () => Promise.resolve([]),
+      create: (family) => Promise.resolve({ ...family, id: 'family-1', createdAt: Date.now() }),
+      update: () => Promise.resolve(null),
+      delete: () => Promise.resolve(false),
+      getMembers: () => Promise.resolve([]),
+      addMember: (familyId, membership) => {
+        const now = Date.now();
+        const created: FamilyMembership = {
+          ...membership,
+          id: 'membership-1',
+          familyId,
+          createdAt: now,
+          joinedAt: now,
+        };
+        return Promise.resolve(created);
+      },
+      removeMember: () => Promise.resolve(false),
     };
 
     service = new FamilyInvitationService(mockRepo, mockFamilyRepo);
@@ -86,7 +132,8 @@ describe('Family Invitation Service', () => {
   it('should reject an expired token', async () => {
     const invitation = await service.create('family-1', 'user-1');
     // Manually expire
-    mockRepo.invitations.get(invitation.id).expiresAt = Date.now() - 1000;
+    const storedInvitation = invitations.get(invitation.id);
+    if (storedInvitation) storedInvitation.expiresAt = Date.now() - 1000;
 
     const result = await service.validate(invitation.token);
     expect(result).toBeNull();
@@ -121,7 +168,8 @@ describe('Family Invitation Service', () => {
     await service.create('family-2', 'user-1');
 
     // Expire one
-    const inv1 = Array.from(mockRepo.invitations.values())[0] as { expiresAt: number };
+    const inv1 = Array.from(invitations.values())[0];
+    expect(inv1).toBeDefined();
     inv1.expiresAt = Date.now() - 1000;
 
     const expiredCount = await service.expirePastDue();
@@ -131,16 +179,19 @@ describe('Family Invitation Service', () => {
 
 describe('QR Code Utilities', () => {
   it('should generate a valid QR payload', () => {
+    const createdAt = Date.now();
     const payload = generateQRPayload({
       token: 'FAM-ABCD1234',
       familyId: 'family-1',
-      createdAt: Date.now(),
+      createdAt,
     });
 
-    const parsed = JSON.parse(payload);
-    expect(parsed.type).toBe('family_invitation');
-    expect(parsed.token).toBe('FAM-ABCD1234');
-    expect(parsed.familyId).toBe('family-1');
+    expect(parseQRPayload(payload)).toEqual({
+      type: 'family_invitation',
+      token: 'FAM-ABCD1234',
+      familyId: 'family-1',
+      createdAt,
+    });
   });
 
   it('should parse a valid QR payload', () => {

@@ -20,10 +20,12 @@ export class LearnerProfileRepositoryLocal implements ILearnerProfileRepository 
   }
 
   async findByAccountId(accountId: string): Promise<LearnerProfile[]> {
-    return Array.from(this.profiles.values()).filter(p => p.accountId === accountId);
+    return Array.from(this.profiles.values()).filter((p) => p.accountId === accountId);
   }
 
-  async create(profile: Omit<LearnerProfile, 'id' | 'createdAt' | 'updatedAt'>): Promise<LearnerProfile> {
+  async create(
+    profile: Omit<LearnerProfile, 'id' | 'createdAt' | 'updatedAt'>,
+  ): Promise<LearnerProfile> {
     const id = generateId();
     const now = Date.now();
     const record: LearnerProfile = { ...profile, id, createdAt: now, updatedAt: now };

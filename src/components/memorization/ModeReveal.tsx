@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
@@ -98,8 +91,7 @@ function RevealPassage({
     return { totalWords: total, revealedWords: shown };
   }, [steps, revealed]);
 
-  const progressPct =
-    totalWords > 0 ? Math.round((revealedWords / totalWords) * 100) : 0;
+  const progressPct = totalWords > 0 ? Math.round((revealedWords / totalWords) * 100) : 0;
 
   const advance = useCallback(() => {
     if (steps.length === 0 || revealed >= steps.length) return;
@@ -200,7 +192,7 @@ function RevealPassage({
         aria-label={t('practicePolish.revealLevel', 'Niveau de révélation')}
         aria-description={t(
           'workspace.revealLevelResetDesc',
-          "Changer de niveau recommence l’exercice",
+          'Changer de niveau recommence l’exercice',
         )}
       >
         {LEVELS.map((value) => (
@@ -239,9 +231,7 @@ function RevealPassage({
 
             <div className="space-y-4">
               {source.map((verse) => {
-                const verseSteps = steps.filter(
-                  (step) => step.verseNumber === verse.number,
-                );
+                const verseSteps = steps.filter((step) => step.verseNumber === verse.number);
                 const from = offset;
                 offset += verseSteps.length;
 
@@ -334,16 +324,10 @@ function RevealPassage({
             {!complete ? (
               <button type="button" className="mem4-pri" onClick={advance}>
                 <span>{t('workspace.revealNext', 'Révéler')}</span>
-                <kbd aria-hidden="true">
-                  {t('workspace.spaceKey', 'Espace')}
-                </kbd>
+                <kbd aria-hidden="true">{t('workspace.spaceKey', 'Espace')}</kbd>
               </button>
             ) : onNextMode ? (
-              <button
-                type="button"
-                className="mem4-pri"
-                onClick={handleContinueToMask}
-              >
+              <button type="button" className="mem4-pri" onClick={handleContinueToMask}>
                 <span>{t('workspace.passToMask', 'Passer à Masquer')}</span>
                 <DuoIcon icon={ArrowRight} size={20} className="directional" />
               </button>

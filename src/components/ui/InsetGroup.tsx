@@ -9,10 +9,5 @@ export function InsetGroup({
   className,
   ...props
 }: ComponentPropsWithoutRef<'div'> & { variant?: 'group' | 'panel' }) {
-  return (
-    <div
-      {...props}
-      className={cn('inset-surface', `inset-surface--${variant}`, className)}
-    />
-  );
+  return <div {...props} className={cn('inset-surface', `inset-surface--${variant}`, className)} />;
 }

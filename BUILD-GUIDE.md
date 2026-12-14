@@ -23,11 +23,11 @@ build-web  (tsc -b + vite build → www/, artifact "web-build-www")
    └─ build-android-release  (APK signé, secrets KEYSTORE*, environment: production)
 ```
 
-| Déclencheur | Qui s'exécute |
-|---|---|
-| `push` sur `main` / `develop` + PR vers `main` | quality-gate → build-web → **build-android (debug)** |
-| `push` sur `main` | + **build-android-release (signé)** |
-| `workflow_dispatch` (manuel) | Entrées optionnelles : `build_release` (booléen), `version` (libellé ajouté aux noms d'artefacts APK) |
+| Déclencheur                                    | Qui s'exécute                                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `push` sur `main` / `develop` + PR vers `main` | quality-gate → build-web → **build-android (debug)**                                                  |
+| `push` sur `main`                              | + **build-android-release (signé)**                                                                   |
+| `workflow_dispatch` (manuel)                   | Entrées optionnelles : `build_release` (booléen), `version` (libellé ajouté aux noms d'artefacts APK) |
 
 Chaque job Android : `npm ci` → téléchargement de `web-build-www` dans
 `./www` → `npx cap sync android` → `./gradlew` (JDK 17 Temurin + Android SDK
@@ -43,12 +43,12 @@ a aucun secret applicatif, l'application n'ayant pas de backend.
 Liste complète avec les étapes de création : **`.github/secrets-checklist.md`**.
 Modèle de référence sans valeurs : **`.github/ci-secrets.example.env`**.
 
-| Secret | Job | Note |
-|---|---|---|
-| `KEYSTORE` | build-android-release | base64 de `keystore/release.keystore` |
-| `KEYSTORE_PASSWORD` | build-android-release | mot de passe du store (`keytool -storepass`) |
-| `KEY_ALIAS` | build-android-release | alias de la clé (convention : `versyflow-release-key`) |
-| `KEY_PASSWORD` | build-android-release | mot de passe de la clé (`keytool -keypass`) |
+| Secret              | Job                   | Note                                                   |
+| ------------------- | --------------------- | ------------------------------------------------------ |
+| `KEYSTORE`          | build-android-release | base64 de `keystore/release.keystore`                  |
+| `KEYSTORE_PASSWORD` | build-android-release | mot de passe du store (`keytool -storepass`)           |
+| `KEY_ALIAS`         | build-android-release | alias de la clé (convention : `versyflow-release-key`) |
+| `KEY_PASSWORD`      | build-android-release | mot de passe de la clé (`keytool -keypass`)            |
 
 > ⚠️ **Le mot de passe `VersyFlow2024!` référencé dans l'ancienne version de ce
 > guide est déprécié.** Régénérez le keystore avec un mot de passe fort et
@@ -95,7 +95,7 @@ Modèle de référence sans valeurs : **`.github/ci-secrets.example.env`**.
 4. `./gradlew assembleRelease` — `android/app/build.gradle` définit
    `signingConfigs.release` qui lit ces propriétés via `findProperty()`.
 5. **Vérification de signature** : `keytool -printcert -jarfile
-   app-release.apk` — le job échoue si l'APK est signée par le certificat
+app-release.apk` — le job échoue si l'APK est signée par le certificat
    **Android Debug** (repli silencieux sur le debug keystore = secrets pas
    appliqués).
 
@@ -202,11 +202,11 @@ déverrouillage de cet environnement.
 
 ## État actuel
 
-| Élément | Statut |
-|---------|--------|
-| Pipeline unifié `ci-cd.yml` | ✅ En place (quality-gate → build-web → android ×2) |
-| Workflows legacy (7) | ✅ Supprimés |
-| `signingConfigs.release` dans `android/app/build.gradle` | ✅ Via `findProperty('RELEASE_*')` |
-| `www/` et `keystore/` git-ignorés | ✅ (artefacts build / secrets) |
-| Documentation des secrets | ✅ `.github/secrets-checklist.md` + `ci-secrets.example.env` |
-| Secrets CI | Aucun secret applicatif ; ⚠️ 4 secrets keystore (`KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) : vérifier GitHub → Settings → Secrets avant un premier `build_release` |
+| Élément                                                  | Statut                                                                                                                                                                                 |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pipeline unifié `ci-cd.yml`                              | ✅ En place (quality-gate → build-web → android ×2)                                                                                                                                    |
+| Workflows legacy (7)                                     | ✅ Supprimés                                                                                                                                                                           |
+| `signingConfigs.release` dans `android/app/build.gradle` | ✅ Via `findProperty('RELEASE_*')`                                                                                                                                                     |
+| `www/` et `keystore/` git-ignorés                        | ✅ (artefacts build / secrets)                                                                                                                                                         |
+| Documentation des secrets                                | ✅ `.github/secrets-checklist.md` + `ci-secrets.example.env`                                                                                                                           |
+| Secrets CI                                               | Aucun secret applicatif ; ⚠️ 4 secrets keystore (`KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) : vérifier GitHub → Settings → Secrets avant un premier `build_release` |

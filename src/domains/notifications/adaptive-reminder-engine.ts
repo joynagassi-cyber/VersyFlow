@@ -123,10 +123,13 @@ export function parseSafeTime(time: string | undefined): { hour: number; minute:
  * Clamp secondary / follow-up reminder slots to humane waking hours (`07:30 – 21:00`)
  * so we never wake a learner at 03:00 AM.
  */
-export function clampToHumaneWakingTime(hour: number, minute: number): { hour: number; minute: number } {
-  const totalMins = ((hour * 60 + minute) % 1440 + 1440) % 1440;
+export function clampToHumaneWakingTime(
+  hour: number,
+  minute: number,
+): { hour: number; minute: number } {
+  const totalMins = (((hour * 60 + minute) % 1440) + 1440) % 1440;
   const minWake = 7 * 60 + 30; // 07:30
-  const maxCalm = 21 * 60;     // 21:00
+  const maxCalm = 21 * 60; // 21:00
   const clamped = Math.min(maxCalm, Math.max(minWake, totalMins));
   return {
     hour: Math.floor(clamped / 60),
@@ -343,7 +346,7 @@ function buildCopyForStage(params: {
           title: 'VersyFlow · Un seul verset suffit',
           headline: 'Pas besoin d’une longue séance aujourd’hui',
           body: `Même un seul verset${refHintFr} en 1 minute garde le fil vivant. Zéro pression pour le reste.`,
-          reassurance: "Manquer un jour arrive à tout le monde : la trace revient très vite.",
+          reassurance: 'Manquer un jour arrive à tout le monde : la trace revient très vite.',
         }
       : {
           stageBadge: 'Gentle nudge · 1 min',
@@ -361,14 +364,16 @@ function buildCopyForStage(params: {
           title: 'VersyFlow · Reprise tout en douceur',
           headline: 'On espace les rappels pour vous laisser respirer',
           body: `Quand vous aurez 2 minutes, une Reprise douce (${Math.min(3, Math.max(1, recommendedSize))} versets${refHintFr}) vous attend — sans aucun retard affiché.`,
-          reassurance: 'Rappels automatiquement espacés tous les 2–3 jours pour ne jamais vous submerger.',
+          reassurance:
+            'Rappels automatiquement espacés tous les 2–3 jours pour ne jamais vous submerger.',
         }
       : {
           stageBadge: 'Spaced follow-up',
           title: 'VersyFlow · Ease back in gently',
           headline: 'We spaced your reminders so you have room to breathe',
           body: `Whenever you have 2 quiet minutes, a Gentle Start (${Math.min(3, Math.max(1, recommendedSize))} verses${refHintEn}) is ready — no overdue counter.`,
-          reassurance: 'Follow-ups automatically widen to every 2–3 days so notifications never pile up.',
+          reassurance:
+            'Follow-ups automatically widen to every 2–3 days so notifications never pile up.',
         };
   }
 
@@ -379,7 +384,8 @@ function buildCopyForStage(params: {
           title: 'VersyFlow · Vos versets restent en vous',
           headline: 'Rien n’est perdu après une pause',
           body: `Ce que vous avez déjà médité ne s’efface pas d’un coup. Renouez simplement par un verset familier${refHintFr} (~1 min).`,
-          reassurance: 'Relances limitées à ~2 fois par semaine : présence discrète, zéro culpabilité.',
+          reassurance:
+            'Relances limitées à ~2 fois par semaine : présence discrète, zéro culpabilité.',
         }
       : {
           stageBadge: 'Quiet accompaniment',
@@ -413,9 +419,7 @@ function buildCopyForStage(params: {
  * accompaniment snapshot for UI screens and a spaced, non-guilt local notification
  * horizon (`IDs 201..210`) for OS/Web scheduling.
  */
-export function evaluateAdaptiveAccompaniment(
-  input: AdaptiveScheduleInput,
-): AccompanimentSnapshot {
+export function evaluateAdaptiveAccompaniment(input: AdaptiveScheduleInput): AccompanimentSnapshot {
   const locale = resolveReminderLocale(input.locale);
   const nowDate = resolveFsrsClock(input.now);
   const nowMs = nowDate.getTime();
@@ -425,14 +429,22 @@ export function evaluateAdaptiveAccompaniment(
   // Find latest real practice timestamp across logs and records
   let latestPracticeMs: number | null = null;
   for (const log of logs) {
-    if (typeof log.answeredAt === 'number' && Number.isFinite(log.answeredAt) && log.answeredAt <= nowMs) {
+    if (
+      typeof log.answeredAt === 'number' &&
+      Number.isFinite(log.answeredAt) &&
+      log.answeredAt <= nowMs
+    ) {
       if (latestPracticeMs == null || log.answeredAt > latestPracticeMs) {
         latestPracticeMs = log.answeredAt;
       }
     }
   }
   for (const r of records) {
-    if (typeof r.lastReviewedAt === 'number' && Number.isFinite(r.lastReviewedAt) && r.lastReviewedAt <= nowMs) {
+    if (
+      typeof r.lastReviewedAt === 'number' &&
+      Number.isFinite(r.lastReviewedAt) &&
+      r.lastReviewedAt <= nowMs
+    ) {
       if (latestPracticeMs == null || r.lastReviewedAt > latestPracticeMs) {
         latestPracticeMs = r.lastReviewedAt;
       }
@@ -445,11 +457,7 @@ export function evaluateAdaptiveAccompaniment(
 
   // Compute due and fragile records deterministically at `nowMs`
   // Mastered records are included once their FSRS maintenance date (`nextReviewAt <= nowMs`) arrives.
-  const dueRecords = records.filter(
-    (r) =>
-      r.nextReviewAt != null &&
-      r.nextReviewAt <= nowMs,
-  );
+  const dueRecords = records.filter((r) => r.nextReviewAt != null && r.nextReviewAt <= nowMs);
 
   let fragileCount = 0;
   for (const r of records) {
@@ -486,9 +494,7 @@ export function evaluateAdaptiveAccompaniment(
         : backlogPlan.recommendedBatchSize;
 
   const estimatedMinutes =
-    recommendedSessionSize === 0
-      ? 1
-      : Math.max(1, Math.ceil((recommendedSessionSize * 38) / 60));
+    recommendedSessionSize === 0 ? 1 : Math.max(1, Math.ceil((recommendedSessionSize * 38) / 60));
 
   const focusReference =
     backlogPlan.prioritizedSlice[0]?.reference ??
@@ -511,11 +517,7 @@ export function evaluateAdaptiveAccompaniment(
   // subsequent app opens / resynchronizations when no new practice occurred.
   let latestRecordCreatedMs: number | null = null;
   for (const r of records) {
-    if (
-      typeof r.createdAt === 'number' &&
-      Number.isFinite(r.createdAt) &&
-      r.createdAt <= nowMs
-    ) {
+    if (typeof r.createdAt === 'number' && Number.isFinite(r.createdAt) && r.createdAt <= nowMs) {
       if (latestRecordCreatedMs == null || r.createdAt > latestRecordCreatedMs) {
         latestRecordCreatedMs = r.createdAt;
       }
@@ -534,11 +536,7 @@ export function evaluateAdaptiveAccompaniment(
   const plannedNotifications: PlannedLocalNotification[] = [];
   if (input.enabled) {
     const quietGuard = input.quietHoursGuard !== false;
-    const slots = buildHumaneDaytimeSlots(
-      input.preferredTime,
-      input.frequency ?? 1,
-      quietGuard,
-    );
+    const slots = buildHumaneDaytimeSlots(input.preferredTime, input.frequency ?? 1, quietGuard);
     const primarySlot = quietGuard
       ? clampToHumaneWakingTime(slots[0].hour, slots[0].minute)
       : slots[0];
@@ -552,9 +550,7 @@ export function evaluateAdaptiveAccompaniment(
     anchorPlusSevenCutoff.setDate(anchorPlusSevenCutoff.getDate() + 7);
     anchorPlusSevenCutoff.setHours(23, 59, 59, 999);
     const hasDueBeforeAnchorPlusSeven = records.some(
-      (r) =>
-        r.nextReviewAt != null &&
-        r.nextReviewAt <= anchorPlusSevenCutoff.getTime(),
+      (r) => r.nextReviewAt != null && r.nextReviewAt <= anchorPlusSevenCutoff.getTime(),
     );
 
     // Anchored 7-day cadence applies when:
@@ -638,15 +634,10 @@ export function evaluateAdaptiveAccompaniment(
         return false;
       }
 
-      const actualDayOffset = Math.max(
-        0,
-        calendarDaysBetween(nowMs, targetDate.getTime()),
-      );
+      const actualDayOffset = Math.max(0, calendarDaysBetween(nowMs, targetDate.getTime()));
 
       const futureDue = records.filter(
-        (r) =>
-          r.nextReviewAt != null &&
-          r.nextReviewAt <= targetDate.getTime(),
+        (r) => r.nextReviewAt != null && r.nextReviewAt <= targetDate.getTime(),
       );
 
       // When non-anchored adaptive mode has memorized verses and none are due by `targetDate`
@@ -671,8 +662,7 @@ export function evaluateAdaptiveAccompaniment(
         actualDayOffset === 1 && baseAbsence === 0 ? 1 : projectedAbsence,
         false,
       );
-      const futureFocus =
-        futureDue[0]?.bibleVerseReference ?? focusReference;
+      const futureFocus = futureDue[0]?.bibleVerseReference ?? focusReference;
       const futureBatch =
         projectedStage === 'steady'
           ? Math.min(4, Math.max(1, futureDue.length || 1))
@@ -711,7 +701,11 @@ export function evaluateAdaptiveAccompaniment(
       const daysSinceAnchor = Math.max(0, calendarDaysBetween(effectiveAnchorMs, nowMs));
       const firstStep = Math.max(1, Math.floor(daysSinceAnchor / 7));
       let emittedWeekly = 0;
-      for (let step = firstStep; step <= firstStep + 16 && emittedWeekly < WEEKLY_CADENCE_OFFSETS_DAYS.length; step++) {
+      for (
+        let step = firstStep;
+        step <= firstStep + 16 && emittedWeekly < WEEKLY_CADENCE_OFFSETS_DAYS.length;
+        step++
+      ) {
         const targetDate = new Date(anchorDay);
         targetDate.setDate(targetDate.getDate() + step * 7);
         targetDate.setHours(primarySlot.hour, primarySlot.minute, 0, 0);

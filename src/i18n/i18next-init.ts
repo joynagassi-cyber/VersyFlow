@@ -166,24 +166,16 @@ async function buildResources(): Promise<Resource> {
   // Fetch independent language chunks together; preserve registration order below.
   const dictionaries = await Promise.all(
     LOCALES.map(async (lng) => {
-      const mod = (await import(`./locales/${lng}.ts`)) as Record<
-        string,
-        unknown
-      >;
+      const mod = (await import(`./locales/${lng}.ts`)) as Record<string, unknown>;
       const exportName = EXPORT_ALIASES[lng] ?? lng;
       const localeData = mod[exportName];
 
       if (!localeData || typeof localeData !== 'object') {
-        console.warn(
-          `[i18next-init] No locale data found for ${lng} (export: ${exportName})`,
-        );
+        console.warn(`[i18next-init] No locale data found for ${lng} (export: ${exportName})`);
         return undefined;
       }
 
-      return flattenNamespaces(
-        localeData as Record<string, unknown>,
-        NAMESPACES,
-      );
+      return flattenNamespaces(localeData as Record<string, unknown>, NAMESPACES);
     }),
   );
   for (const [index, lng] of LOCALES.entries()) {
@@ -199,10 +191,7 @@ async function buildResources(): Promise<Resource> {
  * Must be called before any component uses useTranslation().
  */
 export async function initI18next(): Promise<void> {
-  const [, resources] = await Promise.all([
-    import('./plural-rules'),
-    buildResources(),
-  ]);
+  const [, resources] = await Promise.all([import('./plural-rules'), buildResources()]);
 
   // Detect the device/browser language on first launch so the app opens
   // in the user's language instead of a hardcoded default. Detector order:
@@ -219,9 +208,7 @@ export async function initI18next(): Promise<void> {
   let savedLang: string | null = null;
   try {
     savedLang =
-      typeof localStorage !== 'undefined'
-        ? localStorage.getItem('versyflow:ui:language')
-        : null;
+      typeof localStorage !== 'undefined' ? localStorage.getItem('versyflow:ui:language') : null;
   } catch {
     // Privacy modes and denied storage must not prevent language initialization.
   }

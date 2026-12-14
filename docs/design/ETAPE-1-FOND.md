@@ -6,11 +6,11 @@ les 200 visuels de `public/themes` sont ceux du dépôt (consigne du 30/10 :
 
 ## 1. Pourquoi le fond n'apparaissait pas — trois causes, toutes vérifiées
 
-| # | Cause | Preuve | Correction |
-| --- | --- | --- | --- |
-| 1 | **L'image n'était posée que si l'accent était déjà extrait.** `resolveTheme` écrivait `--theme-image` *dans* le `if (input.accentValues)`, et `removedVars` contenait `--theme-image` : tant que l'échantillonnage des pixels (asynchrone) n'avait pas abouti, le plan **retirait** l'image. Un changement de largeur relançait le plan et effaçait de nouveau le fond. | `src/theme/resolve-theme.ts`, branche « thème image » | l'image et `data-theme-image` sont posés **toujours** ; l'accent reste optionnel |
-| 2 | **Le fond était opaque.** `body` peignait `--color-background`, et les toiles d'écran (`app-canvas`, `screen-column`, `bg-background`) peignaient la même couleur **par-dessus** la couche image. | `globals.css` (anciennes lignes 118-130, 640-651, 747-757) | `body`, `#root`, `ion-app`, `ion-page`, `ion-content`, `.app-canvas`, `.app-main`, `.screen-column`, `[class*='bg-background']:is(div)` → transparents |
-| 3 | **Le traitement détruisait l'image.** `blur(32px)` + `scale(1.12)`, et en mode sombre `invert(.85) hue-rotate(180deg)` — une illustration chaude devenait une tache bleue. | `globals.css` (anciennes lignes 148-193) | flou **0 px** (2 px ≥ 1024 px), `saturate(1.1)`, `scale(1.05)`, **aucune inversion** |
+| #   | Cause                                                                                                                                                                                                                                                                                                                                                                   | Preuve                                                     | Correction                                                                                                                                             |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | **L'image n'était posée que si l'accent était déjà extrait.** `resolveTheme` écrivait `--theme-image` _dans_ le `if (input.accentValues)`, et `removedVars` contenait `--theme-image` : tant que l'échantillonnage des pixels (asynchrone) n'avait pas abouti, le plan **retirait** l'image. Un changement de largeur relançait le plan et effaçait de nouveau le fond. | `src/theme/resolve-theme.ts`, branche « thème image »      | l'image et `data-theme-image` sont posés **toujours** ; l'accent reste optionnel                                                                       |
+| 2   | **Le fond était opaque.** `body` peignait `--color-background`, et les toiles d'écran (`app-canvas`, `screen-column`, `bg-background`) peignaient la même couleur **par-dessus** la couche image.                                                                                                                                                                       | `globals.css` (anciennes lignes 118-130, 640-651, 747-757) | `body`, `#root`, `ion-app`, `ion-page`, `ion-content`, `.app-canvas`, `.app-main`, `.screen-column`, `[class*='bg-background']:is(div)` → transparents |
+| 3   | **Le traitement détruisait l'image.** `blur(32px)` + `scale(1.12)`, et en mode sombre `invert(.85) hue-rotate(180deg)` — une illustration chaude devenait une tache bleue.                                                                                                                                                                                              | `globals.css` (anciennes lignes 148-193)                   | flou **0 px** (2 px ≥ 1024 px), `saturate(1.1)`, `scale(1.05)`, **aucune inversion**                                                                   |
 
 ## 2. Ce qui a été écrit (`src/styles/globals.css`)
 
@@ -28,16 +28,16 @@ Une **seule** couche, `html::before` :
 
 ## 3. Vérifications exécutées (mesurées)
 
-| Contrôle | Résultat |
-| --- | --- |
-| `npx tsc --noEmit` | **0 erreur** |
-| `tests/design/background-layer.test.ts` (nouveau, 8 tests) | **8/8** |
-| `tests/design/resolve-theme.test.ts` (test réécrit : il codifiait le bug) | **15/15** |
-| `npx vitest run tests/design` | **167/167** |
-| `npx vitest run` (tout) | **1358 / 1377** — les **19** échecs sont ceux d'avant, inchangés |
-| `npx vite build` | **OK** (index 450,88 kB / gzip 127,47) |
-| `npm run verify` | **18 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiables** |
-| Serveur de dev | `vite` sur `0.0.0.0:3000`, HTTP 200, CSS servi avec la couche É1 |
+| Contrôle                                                                  | Résultat                                                         |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `npx tsc --noEmit`                                                        | **0 erreur**                                                     |
+| `tests/design/background-layer.test.ts` (nouveau, 8 tests)                | **8/8**                                                          |
+| `tests/design/resolve-theme.test.ts` (test réécrit : il codifiait le bug) | **15/15**                                                        |
+| `npx vitest run tests/design`                                             | **167/167**                                                      |
+| `npx vitest run` (tout)                                                   | **1358 / 1377** — les **19** échecs sont ceux d'avant, inchangés |
+| `npx vite build`                                                          | **OK** (index 450,88 kB / gzip 127,47)                           |
+| `npm run verify`                                                          | **18 PASS · 0 PARTIEL · 0 FAIL · 4 non vérifiables**             |
+| Serveur de dev                                                            | `vite` sur `0.0.0.0:3000`, HTTP 200, CSS servi avec la couche É1 |
 
 ## 4. NON VÉRIFIÉ — à dire clairement
 

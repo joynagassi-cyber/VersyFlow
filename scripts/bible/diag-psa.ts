@@ -16,7 +16,13 @@ function bookCounts(dir, code) {
   }
   // Find gaps: verse numbers with a count higher than expected
   const gaps = perChapter.filter((c) => c[2] !== c[1]);
-  return { code, chapters: book.chapters.length, totalVerses: book.chapters.reduce((s, c) => s + c.verses.length, 0), perChapter, gaps };
+  return {
+    code,
+    chapters: book.chapters.length,
+    totalVerses: book.chapters.reduce((s, c) => s + c.verses.length, 0),
+    perChapter,
+    gaps,
+  };
 }
 
 const BASE = 'data/bible/raw/fra';

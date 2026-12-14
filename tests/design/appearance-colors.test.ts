@@ -5,14 +5,25 @@ import { resolveTheme } from '@/theme/resolve-theme';
 import { accentPlan } from '@/theme/theme-presets';
 import { useAppearanceStore } from '@/store/appearance-store';
 
-const base = { presetId: null, accent: '', backgroundType: 'image' as const, gradientId: null, colorThemeId: 'nat-trees', isDark: false, reducedTransparency: false, highContrast: false, wide: false };
+const base = {
+  presetId: null,
+  accent: '',
+  backgroundType: 'image' as const,
+  gradientId: null,
+  colorThemeId: 'nat-trees',
+  isDark: false,
+  reducedTransparency: false,
+  highContrast: false,
+  wide: false,
+};
 afterEach(() => useAppearanceStore.getState().setFixedAccentId(null));
 
 describe('onglet Couleurs', () => {
   it('utilise six accents provenant des thèmes existants', () => {
     expect(FIXED_ACCENTS).toHaveLength(6);
     expect(new Set(FIXED_ACCENTS.map((a) => a.id)).size).toBe(6);
-    for (const choice of FIXED_ACCENTS) expect(PRESET_CATALOG.find((p) => p.id === choice.id)?.primary).toBe(choice.color);
+    for (const choice of FIXED_ACCENTS)
+      expect(PRESET_CATALOG.find((p) => p.id === choice.id)?.primary).toBe(choice.color);
   });
   it('applique et retire l’accent fixe sans remplacer le fond image', () => {
     const choice = FIXED_ACCENTS[0];
@@ -27,7 +38,14 @@ describe('onglet Couleurs', () => {
     expect(auto.vars['--theme-image']).toBe(fixed.vars['--theme-image']);
   });
   it('ne laisse pas une extraction tardive écraser le voile fixe', () => {
-    const values = { primary: '#123456', primaryLight: '#123456', primaryDark: '#123456', accent: '#123456', accentLight: '#123456', tint: '#987654' };
+    const values = {
+      primary: '#123456',
+      primaryLight: '#123456',
+      primaryDark: '#123456',
+      accent: '#123456',
+      accentLight: '#123456',
+      tint: '#987654',
+    };
     expect(accentPlan(values, '/x.png', false, true).vars['--tint']).toBeUndefined();
     expect(accentPlan(values, '/x.png', false, false).vars['--tint']).toBe('#987654');
   });

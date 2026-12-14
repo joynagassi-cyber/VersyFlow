@@ -4,7 +4,7 @@
  */
 
 import { useShellContext } from '@/shells/shell-context';
-import * as React from 'react';
+import type * as React from 'react';
 import { IonPage } from '@ionic/react';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { ArrowLeft01Icon } from '@/components/ui/solar-icons';
@@ -67,11 +67,7 @@ export function FullScreenPage({
               aria-label={t('common.back', 'Retour')}
               className="full-screen-back"
             >
-              <DuoIcon
-                icon={ArrowLeft01Icon}
-                size={24}
-                className="directional"
-              />
+              <DuoIcon icon={ArrowLeft01Icon} size={24} className="directional" />
             </button>
           )}
           <div className="full-screen-title">

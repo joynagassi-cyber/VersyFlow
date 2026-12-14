@@ -71,10 +71,7 @@ const EMPTY: StatsChartData = {
   totals: { verses: 0, mastered: 0, reviews: 0, streak: 0, longestStreak: 0 },
 };
 
-export function useStatsCharts(
-  profileId: string,
-  windowDays = 30,
-): StatsChartData {
+export function useStatsCharts(profileId: string, windowDays = 30): StatsChartData {
   const [data, setData] = useState<StatsChartData>({ ...EMPTY, loading: true });
 
   useEffect(() => {
@@ -115,6 +112,7 @@ export function useStatsCharts(
                 memorizationRecordId: entry.memorizationRecordId,
                 stabilityBefore: entry.stabilityBefore,
                 answeredAt: entry.answeredAt,
+                activityDate: entry.activityDate,
                 rating: entry.rating,
                 stabilityAfter: entry.stabilityAfter,
               }));

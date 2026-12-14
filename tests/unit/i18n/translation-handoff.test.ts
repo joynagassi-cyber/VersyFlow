@@ -70,14 +70,10 @@ describe('translator work bundles', () => {
       expect(
         bundle.entries.every(
           (entry) =>
-            entry.translation === '' &&
-            entry.review === 'untranslated' &&
-            entry.source.length > 0,
+            entry.translation === '' && entry.review === 'untranslated' && entry.source.length > 0,
         ),
       ).toBe(true);
-      expect(
-        bundle.entries.every((entry) => entry.key.startsWith('practicePolish.')),
-      ).toBe(true);
+      expect(bundle.entries.every((entry) => entry.key.startsWith('practicePolish.'))).toBe(true);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -102,11 +98,11 @@ describe('translator work bundles', () => {
     const root = createHandoffFixture();
     try {
       expect(() =>
-        execFileSync(
-          process.execPath,
-          [exportQueueScript, '--locale', '../en'],
-          { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-        ),
+        execFileSync(process.execPath, [exportQueueScript, '--locale', '../en'], {
+          cwd: root,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        }),
       ).toThrow();
       expect(() =>
         execFileSync(
@@ -125,11 +121,11 @@ describe('translator work bundles', () => {
     try {
       writeFileSync(output, 'human translation draft');
       expect(() =>
-        execFileSync(
-          process.execPath,
-          [exportQueueScript, '--locale', 'ar', '--output', output],
-          { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-        ),
+        execFileSync(process.execPath, [exportQueueScript, '--locale', 'ar', '--output', output], {
+          cwd: root,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        }),
       ).toThrow();
       expect(readFileSync(output, 'utf8')).toBe('human translation draft');
     } finally {

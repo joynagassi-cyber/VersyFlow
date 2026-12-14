@@ -50,12 +50,7 @@ const ICONS = {
 const GROUPS = [
   {
     key: 'drawer.practice',
-    paths: [
-      '/bible/explorer',
-      '/tabs/memorization',
-      '/review/queue',
-      '/family/home',
-    ],
+    paths: ['/bible/explorer', '/tabs/memorization', '/review/queue', '/family/home'],
   },
   {
     key: 'drawer.library',
@@ -133,32 +128,22 @@ export function HamburgerMenu() {
         )}
       >
         <DuoIcon icon={Icon} size={20} className="shrink-0" />
-        <span className="min-w-0 flex-1 break-words">
-          {t(item.labelKey, item.label)}
-        </span>
+        <span className="min-w-0 flex-1 break-words">{t(item.labelKey, item.label)}</span>
         {active(path) && (
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-          />
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
         )}
       </button>
     );
   };
   return (
-    <Dialog.Root
-      open={menuOpen}
-      onOpenChange={(value) => (value ? openMenu() : closeMenu())}
-    >
+    <Dialog.Root open={menuOpen} onOpenChange={(value) => (value ? openMenu() : closeMenu())}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[color:var(--scrim-strong)] backdrop-blur-sm" />
         <Dialog.Content
           id="mobile-navigation"
           onOpenAutoFocus={() => {
             opener.current =
-              document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
+              document.activeElement instanceof HTMLElement ? document.activeElement : null;
             navigating.current = false;
           }}
           onCloseAutoFocus={(event) => {
@@ -202,9 +187,7 @@ export function HamburgerMenu() {
                 {initials}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block break-words text-sm font-semibold">
-                  {name}
-                </span>
+                <span className="block break-words text-sm font-semibold">{name}</span>
                 <span className="mt-0.5 block text-xs text-text-secondary">
                   {t('drawer.viewProfile')}
                 </span>
@@ -234,24 +217,17 @@ export function HamburgerMenu() {
                 aria-current={active('/tabs/home') ? 'page' : undefined}
                 className={cn(
                   rowClass,
-                  active('/tabs/home')
-                    ? 'bg-surface-tint font-semibold'
-                    : 'text-text-secondary',
+                  active('/tabs/home') ? 'bg-surface-tint font-semibold' : 'text-text-secondary',
                 )}
               >
                 <DuoIcon icon={Home01Icon} size={20} />
                 <span className="flex-1">{t('nav.home', 'Accueil')}</span>
                 {active('/tabs/home') && (
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-primary"
-                  />
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
                 )}
               </button>
               {GROUPS.map((group, index) => {
-                const items = group.paths.filter((path) =>
-                  visibleMenuPaths.includes(path),
-                );
+                const items = group.paths.filter((path) => visibleMenuPaths.includes(path));
                 if (!items.length) return null;
                 if (index === 0)
                   return (

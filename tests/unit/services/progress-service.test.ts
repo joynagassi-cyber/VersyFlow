@@ -35,7 +35,7 @@ describe('ProgressService', () => {
       // Arrange - Create a record with today's activity
       const now = Date.now();
       const recordId = 'joh:3:16:lsg';
-      
+
       const record = {
         id: recordId,
         bookId: 'joh',
@@ -45,15 +45,15 @@ describe('ProgressService', () => {
         bibleVerseReference: 'Jean 3:16',
         bibleVerseText: 'Car Dieu a tellement aimé le monde...',
         status: 'in-progress' as const,
-        fsrsState: { 
-          stability: 2.5, 
-          difficulty: 5, 
-          recallProbability: 0.75, 
-          lastInterval: 1, 
-          nextInterval: 3, 
-          elapsedDays: 1, 
-          repetitions: 1, 
-          requestedRetention: 0.9 
+        fsrsState: {
+          stability: 2.5,
+          difficulty: 5,
+          recallProbability: 0.75,
+          lastInterval: 1,
+          nextInterval: 3,
+          elapsedDays: 1,
+          repetitions: 1,
+          requestedRetention: 0.9,
         },
         nextReviewAt: now,
         createdAt: now - 86400000,
@@ -67,7 +67,7 @@ describe('ProgressService', () => {
 
       const { id: _ignored, ...recordWithoutId } = record;
       await memorizationService.saveMemorizedRecord(recordWithoutId);
-      
+
       // Act
       const stats = await service.getStats();
 
@@ -81,7 +81,7 @@ describe('ProgressService', () => {
     it('should return correct verse counts', async () => {
       // Act
       const stats = await service.getStats();
-      
+
       // Assert
       expect(stats).toHaveProperty('totalVerses');
       expect(stats).toHaveProperty('masteredVerses');

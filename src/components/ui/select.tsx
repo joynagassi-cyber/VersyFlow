@@ -1,10 +1,7 @@
 import * as React from 'react';
 import * as SelectPrimitive from '@radix-ui/react-select';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  CheckIcon as Check,
-  ChevronDownIcon as ChevronDown,
-} from '@/components/ui/solar-icons';
+import { CheckIcon as Check, ChevronDownIcon as ChevronDown } from '@/components/ui/solar-icons';
 import { cn } from '@/lib/utils';
 
 const Select = SelectPrimitive.Root;
@@ -46,9 +43,7 @@ const SelectContent = React.forwardRef<
       )}
       {...props}
     >
-      <SelectPrimitive.Viewport className="p-1">
-        {children}
-      </SelectPrimitive.Viewport>
+      <SelectPrimitive.Viewport className="p-1">{children}</SelectPrimitive.Viewport>
     </SelectPrimitive.Content>
   </SelectPrimitive.Portal>
 ));
@@ -60,10 +55,7 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
     ref={ref}
-    className={cn(
-      'px-3 py-1.5 text-sm font-semibold text-text-primary',
-      className,
-    )}
+    className={cn('px-3 py-1.5 text-sm font-semibold text-text-primary', className)}
     {...props}
   />
 ));
@@ -93,11 +85,7 @@ const SelectSeparator = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
 >(({ className, ...props }, ref) => (
-  <SelectPrimitive.Separator
-    ref={ref}
-    className={cn('h-1 bg-divider', className)}
-    {...props}
-  />
+  <SelectPrimitive.Separator ref={ref} className={cn('h-1 bg-divider', className)} {...props} />
 ));
 SelectSeparator.displayName = 'SelectSeparator';
 

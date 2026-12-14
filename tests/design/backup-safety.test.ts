@@ -1,9 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import {
-  parseBackup,
-  importBackup,
-  MAX_BACKUP_BYTES,
-} from '@/services/backup-service';
+import { parseBackup, importBackup, MAX_BACKUP_BYTES } from '@/services/backup-service';
 import type { MemorizationRecord } from '@/domains/memorization/entities';
 export const sample = {
   bookId: 'joh',
@@ -42,13 +38,40 @@ const record = (verse = 16) =>
 describe('backup — validated additive import', () => {
   it('accepts v1 and legacy arrays, strips foreign ownership and unknown fields', () => {
     const input = { ...record(), userId: 'foreign', unknown: 'ignored' };
-    for (const payload of [
-      [input],
-      { app: 'versyflow', version: 1, records: [input] },
-    ]) {
+    for (const payload of [[input], { app: 'versyflow', version: 1, records: [input] }]) {
       const parsed = parseBackup(JSON.stringify(payload));
       expect(parsed).toEqual([sample]);
     }
+  });
+  it('preserves civil-date snapshots through backup parsing and restore', async () => {
+    const createdLocalDate = '2024-12-31';
+    const lastReviewedLocalDate = '2025-01-01';
+    const exportedRecord = {
+      ...sample,
+      createdAt: Date.parse('2024-12-31T23:00:00.000Z'),
+      createdLocalDate,
+      lastReviewedAt: Date.parse('2025-01-01T07:00:00.000Z'),
+      lastReviewedLocalDate,
+    };
+    const parsed = parseBackup(
+      JSON.stringify({ app: 'versyflow', version: 1, records: [exportedRecord] }),
+    );
+    expect(parsed[0]).toMatchObject({ createdLocalDate, lastReviewedLocalDate });
+
+    const save = vi.fn(() => Promise.resolve());
+    expect(
+      await importBackup(
+        parsed,
+        { getAllMemorized: () => Promise.resolve([]), saveMemorizedRecord: save },
+        () => true,
+      ),
+    ).toEqual({ added: 1, skipped: 0, failed: false });
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining({ createdLocalDate, lastReviewedLocalDate }),
+    );
+    expect(() =>
+      parseBackup(JSON.stringify([{ ...exportedRecord, createdLocalDate: '2025-02-30' }])),
+    ).toThrow();
   });
   it('rejects unrelated objects, unsupported versions, invalid references and FSRS', () => {
     for (const payload of [
@@ -72,9 +95,7 @@ describe('backup — validated additive import', () => {
   });
   it('validates the whole list rather than silently skipping malformed rows', () => {
     expect(() =>
-      parseBackup(
-        JSON.stringify([sample, { bookId: 'joh', translationId: 'lsg' }]),
-      ),
+      parseBackup(JSON.stringify([sample, { bookId: 'joh', translationId: 'lsg' }])),
     ).toThrow();
   });
   it('preserves existing FSRS progress and skips duplicate tuples within a file', async () => {

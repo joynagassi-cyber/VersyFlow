@@ -40,7 +40,11 @@ export class LearnerProfileService {
     return this.domainService.findById(id, currentAccountId);
   }
 
-  async update(id: string, updates: Partial<LearnerProfile>, accountId?: string): Promise<LearnerProfile | null> {
+  async update(
+    id: string,
+    updates: Partial<LearnerProfile>,
+    accountId?: string,
+  ): Promise<LearnerProfile | null> {
     return this.domainService.update(id, updates, accountId);
   }
 

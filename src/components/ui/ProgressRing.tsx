@@ -34,44 +34,53 @@ export const ProgressRing = React.memo(function ProgressRing({
   const offset = c - (clamped / 100) * c;
 
   return (
-    <div
-      className={cn('relative inline-flex items-center justify-center', className)}
-      style={{ width: size, height: size }}
-      role={ariaLabel ? 'img' : undefined}
-      aria-label={
-        ariaLabel ? `${ariaLabel} : ${Math.round(clamped)} %` : undefined
-      }
-    >
-      <svg width={size} height={size} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          strokeWidth={stroke}
-          fill="none"
-          className={trackClass}
-        />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          strokeWidth={stroke}
-          fill="none"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-          strokeLinecap="round"
-          className={fillClass}
-          style={{
-            transition:
-              'stroke-dashoffset var(--motion-slow, 320ms) var(--ease-standard, ease)',
-          }}
-        />
-      </svg>
-      {/* Le chiffre reste lisible sur les 39 presets : il hérite de l'encre de
-          son conteneur plutôt que d'un gris figé. */}
-      {label != null && (
-        <span className="absolute text-sm font-semibold tabular-nums">{label}</span>
-      )}
-    </div>
+    <>
+      {ariaLabel ? (
+        <progress className="sr-only" aria-label={ariaLabel} value={clamped} max={100}>
+          {Math.round(clamped)}%
+        </progress>
+      ) : null}
+      <div
+        className={cn('relative inline-flex items-center justify-center', className)}
+        style={{ width: size, height: size }}
+        aria-hidden="true"
+      >
+        <svg
+          width={size}
+          height={size}
+          className="-rotate-90 progress-ring-svg"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            strokeWidth={stroke}
+            fill="none"
+            className={cn(trackClass, 'progress-ring-track')}
+          />
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            strokeWidth={stroke}
+            fill="none"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+            strokeLinecap="round"
+            className={cn(fillClass, 'progress-ring-value')}
+            style={{
+              transition: 'stroke-dashoffset var(--motion-slow, 320ms) var(--ease-standard, ease)',
+            }}
+          />
+        </svg>
+        {/* Le chiffre reste lisible sur les 39 presets : il hérite de l'encre de
+            son conteneur plutôt que d'un gris figé. */}
+        {label != null && (
+          <span className="absolute text-sm font-semibold tabular-nums">{label}</span>
+        )}
+      </div>
+    </>
   );
 });

@@ -16,8 +16,7 @@ export default function FamilyHomeScreen() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const locale = normalizeLocaleCode(i18n.resolvedLanguage || i18n.language);
-  const { family, familyId, members, loading, error, reload, signedOut } =
-    useFamilyRoom();
+  const { family, familyId, members, loading, error, reload, signedOut } = useFamilyRoom();
   const families = useFamilySyncStore((state) => state.families);
   const setActiveFamily = useFamilySyncStore((state) => state.setActiveFamily);
   const activities = useFamilyRoomStore((state) => state.activities);
@@ -25,15 +24,11 @@ export default function FamilyHomeScreen() {
   const react = useFamilyRoomStore((state) => state.react);
   const [cheered, setCheered] = useState<Set<string>>(new Set());
   const scopedActivities = useMemo(
-    () =>
-      activities
-        .filter((entry) => entry.familyId === familyId)
-        .sort((a, b) => b.at - a.at),
+    () => activities.filter((entry) => entry.familyId === familyId).sort((a, b) => b.at - a.at),
     [activities, familyId],
   );
   const runningChallenge = challenges.find(
-    (challenge) =>
-      challenge.familyId === familyId && challenge.status === 'active',
+    (challenge) => challenge.familyId === familyId && challenge.status === 'active',
   );
   const entries = scopedActivities.slice(0, 5);
   return (
@@ -77,19 +72,14 @@ export default function FamilyHomeScreen() {
         ) : family ? (
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <ul
-                className="flex flex-wrap gap-2"
-                aria-label={t('homeDesign.members')}
-              >
+              <ul className="flex flex-wrap gap-2" aria-label={t('homeDesign.members')}>
                 {members.slice(0, 8).map((member) => (
                   <li key={member.accountId}>
                     <button
                       className="touch-target rounded-full"
                       aria-label={member.name}
                       onClick={() =>
-                        navigate(
-                          `/family/member/${encodeURIComponent(member.accountId)}`,
-                        )
+                        navigate(`/family/member/${encodeURIComponent(member.accountId)}`)
                       }
                     >
                       <MemberAvatar name={member.name} size={44} />
@@ -129,15 +119,12 @@ export default function FamilyHomeScreen() {
                 </p>
                 {runningChallenge && (
                   <>
-                    <p className="mb-3 text-base opacity-75">
-                      {runningChallenge.passage}
-                    </p>
+                    <p className="mb-3 text-base opacity-75">{runningChallenge.passage}</p>
                     <p className="mb-6 text-sm opacity-75">
                       {t('homeDesign.challengeProgress', {
                         done: runningChallenge.participants.filter(
                           (name) =>
-                            (runningChallenge.progress[name] ?? 0) >=
-                            runningChallenge.target,
+                            (runningChallenge.progress[name] ?? 0) >= runningChallenge.target,
                         ).length,
                         total: runningChallenge.participants.length,
                       })}
@@ -154,11 +141,7 @@ export default function FamilyHomeScreen() {
                     )
                   }
                 >
-                  {t(
-                    runningChallenge
-                      ? 'homeDesign.joinChallenge'
-                      : 'homeDesign.launchChallenge',
-                  )}
+                  {t(runningChallenge ? 'homeDesign.joinChallenge' : 'homeDesign.launchChallenge')}
                 </Button>
               </section>
               <section aria-labelledby="family-activity">
@@ -179,16 +162,12 @@ export default function FamilyHomeScreen() {
                 {entries.length ? (
                   <ul className="divide-y divide-border rounded-2xl border border-border bg-surface px-4">
                     {entries.map((entry) => (
-                      <li
-                        key={entry.id}
-                        className="flex items-start gap-3 py-4"
-                      >
+                      <li key={entry.id} className="flex items-start gap-3 py-4">
                         <MemberAvatar name={entry.actor} size={36} />
                         <div className="min-w-0 flex-1">
                           <p className="break-words text-sm leading-relaxed text-text-primary">
                             <span className="font-semibold">{entry.actor}</span>{' '}
-                            {t(`homeDesign.activity_${entry.kind}`)}{' '}
-                            {entry.target}
+                            {t(`homeDesign.activity_${entry.kind}`)} {entry.target}
                           </p>
                           <p className="mt-1 text-xs text-text-secondary">
                             {new Date(entry.at).toLocaleString(locale, {
@@ -204,18 +183,12 @@ export default function FamilyHomeScreen() {
                           aria-pressed={cheered.has(entry.id)}
                           onClick={() => {
                             react(entry.id, 'cheer');
-                            setCheered((current) =>
-                              new Set(current).add(entry.id),
-                            );
+                            setCheered((current) => new Set(current).add(entry.id));
                           }}
                           className="touch-target shrink-0 text-sm font-semibold text-primary disabled:text-text-secondary"
                         >
-                          {cheered.has(entry.id)
-                            ? t('homeDesign.cheered')
-                            : t('homeDesign.cheer')}
-                          {(entry.reactions.cheer ?? 0) > 0
-                            ? ` · ${entry.reactions.cheer}`
-                            : ''}
+                          {cheered.has(entry.id) ? t('homeDesign.cheered') : t('homeDesign.cheer')}
+                          {(entry.reactions.cheer ?? 0) > 0 ? ` · ${entry.reactions.cheer}` : ''}
                         </button>
                       </li>
                     ))}
@@ -233,23 +206,15 @@ export default function FamilyHomeScreen() {
           </>
         ) : (
           <section className="rounded-3xl border border-border bg-surface px-6 py-10 md:px-10">
-            <h2 className="font-serif text-3xl text-text-primary">
-              {t('homeDesign.familyStart')}
-            </h2>
+            <h2 className="font-serif text-3xl text-text-primary">{t('homeDesign.familyStart')}</h2>
             <p className="mb-6 mt-3 max-w-prose text-base leading-relaxed text-text-secondary">
               {signedOut
-                ? t(
-                    'family.signedInRequired',
-                    'Connectez-vous pour créer ou rejoindre une famille',
-                  )
+                ? t('family.signedInRequired', 'Connectez-vous pour créer ou rejoindre une famille')
                 : t('homeDesign.familyStartHint')}
             </p>
             <div className="flex flex-wrap gap-3">
               {signedOut ? (
-                <Button
-                  className="min-h-12 rounded-xl"
-                  onClick={() => navigate('/auth/login')}
-                >
+                <Button className="min-h-12 rounded-xl" onClick={() => navigate('/auth/login')}>
                   {t('auth.login', 'Se connecter')}
                 </Button>
               ) : (

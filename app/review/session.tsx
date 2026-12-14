@@ -27,15 +27,8 @@ import { getMemorizationService } from '@/services/memorization-service-factory'
 import { getFsrsEngine } from '@/services/fsrs-factory';
 import { ReviewQueueService } from '@/services/review-queue-service';
 import { Rating } from '@/services/review-rating-service';
-import {
-  buildGentleBacklogPlan,
-  buildRatingPreviews,
-  describeMemoryPhase,
-} from '@/domains/fsrs';
-import {
-  fsrsRatingToString,
-  type MemorizationRecord,
-} from '@/domains/memorization/entities';
+import { buildGentleBacklogPlan, buildRatingPreviews, describeMemoryPhase } from '@/domains/fsrs';
+import { fsrsRatingToString, type MemorizationRecord } from '@/domains/memorization/entities';
 import { getMemorizationModeCopy } from '@/domains/memorization/ui-copy';
 import { notifyPracticeCompleted } from '@/services/notification-service';
 import { streakService } from '@/services/streak-service';
@@ -151,9 +144,7 @@ export default function ReviewSessionScreen() {
           const gentle = buildGentleBacklogPlan(
             prioritized.map((r) => ({
               id: r.id,
-              reference:
-                r.bibleVerseReference ||
-                `${r.bookId} ${r.chapterNumber}:${r.verseNumber}`,
+              reference: r.bibleVerseReference || `${r.bookId} ${r.chapterNumber}:${r.verseNumber}`,
               fsrsState: r.fsrsState,
               nextReviewAt: r.nextReviewAt,
               lastReviewedAt: r.lastReviewedAt,
@@ -264,7 +255,7 @@ export default function ReviewSessionScreen() {
       const actualInterval =
         current.record.lastReviewedAt != null
           ? Math.max(0, Math.round((nowMs - current.record.lastReviewedAt) / MS_PER_DAY))
-          : priorState?.lastInterval ?? null;
+          : (priorState?.lastInterval ?? null);
 
       const engine = getFsrsEngine();
       const review = await engine.review(priorState, rating);
@@ -395,15 +386,27 @@ export default function ReviewSessionScreen() {
 
   if (loadFailed) {
     return (
-      <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/review/queue">
-        <EmptyState tone="inline" title={t('editorial.reviewError')} description={t('editorial.localErrorHint')} actionLabel={t('common.retry')} onAction={() => setAttempt((value) => value + 1)} />
+      <FullScreenPage
+        title={t('review.todayReviews', 'Révisions du jour')}
+        backPath="/review/queue"
+      >
+        <EmptyState
+          tone="inline"
+          title={t('editorial.reviewError')}
+          description={t('editorial.localErrorHint')}
+          actionLabel={t('common.retry')}
+          onAction={() => setAttempt((value) => value + 1)}
+        />
       </FullScreenPage>
     );
   }
 
   if (!current) {
     return (
-      <FullScreenPage title={t('review.todayReviews', 'Révisions du jour')} backPath="/review/queue">
+      <FullScreenPage
+        title={t('review.todayReviews', 'Révisions du jour')}
+        backPath="/review/queue"
+      >
         <EmptyState
           className="border-0 py-16"
           icon={<DuoIcon icon={CheckCircle} size={32} className="text-success" />}
@@ -437,7 +440,14 @@ export default function ReviewSessionScreen() {
 
       {/* Progress */}
       <div className="mb-4">
-        <div role="progressbar" aria-label={t('practice.sessionPosition')} aria-valuemin={1} aria-valuemax={items.length} aria-valuenow={index + 1} className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tint">
+        <div
+          role="progressbar"
+          aria-label={t('practice.sessionPosition')}
+          aria-valuemin={1}
+          aria-valuemax={items.length}
+          aria-valuenow={index + 1}
+          className="h-1.5 w-full overflow-hidden rounded-full bg-surface-tint"
+        >
           <div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} />
         </div>
         <p className="mt-2 text-center text-xs text-text-muted">
@@ -481,7 +491,9 @@ export default function ReviewSessionScreen() {
             </span>
             {autoRevealLeft !== null && autoRevealLeft > 0 && (
               <span aria-hidden="true" className="text-xs tabular-nums text-text-tertiary">
-                {t('review.autoRevealIn', 'Révélation auto dans {{seconds}}s', { seconds: autoRevealLeft })}
+                {t('review.autoRevealIn', 'Révélation auto dans {{seconds}}s', {
+                  seconds: autoRevealLeft,
+                })}
               </span>
             )}
           </button>
@@ -525,19 +537,18 @@ export default function ReviewSessionScreen() {
         </div>
       )}
 
-      {saving && <p role="status" className="mt-4 text-sm text-text-secondary">{t('common.saving')}</p>}
+      {saving && (
+        <p role="status" className="mt-4 text-sm text-text-secondary">
+          {t('common.saving')}
+        </p>
+      )}
       {saveFailed && (
         <div
           role="alert"
           className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3.5 text-sm text-text-primary"
         >
           <span>{t('practice.ratingSaveError')}</span>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={saving}
-            onClick={recoverAfterSaveFailure}
-          >
+          <Button variant="secondary" size="sm" disabled={saving} onClick={recoverAfterSaveFailure}>
             {t('common.retry')}
           </Button>
         </div>
@@ -564,7 +575,9 @@ export default function ReviewSessionScreen() {
             </span>
           </div>
           <Button className="mt-4 w-full" onClick={goNext}>
-            {index < items.length - 1 ? t('session.proceed', 'Continuer') : t('common.done', 'Terminer')}
+            {index < items.length - 1
+              ? t('session.proceed', 'Continuer')
+              : t('common.done', 'Terminer')}
           </Button>
         </div>
       )}

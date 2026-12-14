@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import { cn } from '@/lib/utils';
 
 type CardVariant = 'surface' | 'hero' | 'tint';
@@ -17,11 +17,7 @@ const variantClasses: Record<CardVariant, string> = {
 export function Card({ variant = 'surface', className, ...props }: CardProps) {
   return (
     <div
-      className={cn(
-        'rounded-sm p-5 shadow-none',
-        variantClasses[variant],
-        className,
-      )}
+      className={cn('rounded-sm p-5 shadow-none', variantClasses[variant], className)}
       {...props}
     />
   );

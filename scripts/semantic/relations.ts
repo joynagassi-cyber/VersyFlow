@@ -165,7 +165,10 @@ export function runRelations(input: {
 /**
  * Deterministic CROSS_REFERENCE rows (deduped, undirected).
  */
-export function buildCrossrefRelations(edges: CrossrefEdge[], source = 'stage-F:crossref'): VerseRelationRow[] {
+export function buildCrossrefRelations(
+  edges: CrossrefEdge[],
+  source = 'stage-F:crossref',
+): VerseRelationRow[] {
   const seen = new Set<string>();
   const out: VerseRelationRow[] = [];
   for (const e of edges) {
@@ -259,4 +262,3 @@ export function buildSameCommunityRelations(input: {
   }
   return out;
 }
-

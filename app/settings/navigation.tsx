@@ -6,10 +6,7 @@ export default function NavigationSettingsScreen() {
   const { t } = useTranslation();
   const desktop = useIsRail();
   return (
-    <FullScreenPage
-      title={t('settings.navigation', 'Navigation')}
-      backPath="/tabs/settings"
-    >
+    <FullScreenPage title={t('settings.navigation', 'Navigation')} backPath="/tabs/settings">
       {desktop ? (
         <p className="text-text-secondary">
           {t(

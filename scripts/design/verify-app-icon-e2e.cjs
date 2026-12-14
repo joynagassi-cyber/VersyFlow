@@ -82,9 +82,7 @@ async function main() {
     args: chromium.args,
     env: {
       ...process.env,
-      LD_LIBRARY_PATH: ['/tmp/al2023/lib', process.env.LD_LIBRARY_PATH]
-        .filter(Boolean)
-        .join(':'),
+      LD_LIBRARY_PATH: ['/tmp/al2023/lib', process.env.LD_LIBRARY_PATH].filter(Boolean).join(':'),
     },
   });
 
@@ -113,7 +111,9 @@ async function main() {
     }
 
     // Pick a distinct non-default icon button in the grid
-    const iconButtons = desktopPage.locator('button[aria-pressed="false"] img[src*="/icons/app-icons/"]');
+    const iconButtons = desktopPage.locator(
+      'button[aria-pressed="false"] img[src*="/icons/app-icons/"]',
+    );
     const targetBtn = iconButtons.nth(2).locator('..');
     const chosenLabel = await targetBtn.getAttribute('aria-label');
     await targetBtn.click();
@@ -144,9 +144,7 @@ async function main() {
     }
     if (
       desktopState.brandImgs.length === 0 ||
-      !desktopState.brandImgs.every(
-        (b) => b.src === desktopState.iconHref && b.loaded,
-      )
+      !desktopState.brandImgs.every((b) => b.src === desktopState.iconHref && b.loaded)
     ) {
       failures.push(
         `Desktop: sidebar brand mark [data-app-brand-icon] did not match chosen icon (${JSON.stringify(desktopState.brandImgs)})`,
@@ -211,8 +209,7 @@ async function main() {
     const mobileState = await mobilePage.evaluate(async () => {
       const appleTouchHref =
         document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') || '';
-      const faviconHref =
-        document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
+      const faviconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
       const manifestHref =
         document.querySelector('link[rel="manifest"]')?.getAttribute('href') || '';
       let manifestJson = null;
@@ -233,9 +230,7 @@ async function main() {
     }
     if (
       !mobileState.manifestHref.startsWith('data:application/manifest+json') ||
-      !mobileState.manifestJson?.icons?.every((ic) =>
-        ic.src.endsWith(mobileState.faviconHref),
-      )
+      !mobileState.manifestJson?.icons?.every((ic) => ic.src.endsWith(mobileState.faviconHref))
     ) {
       failures.push(
         `Mobile: dynamic PWA manifest icons did not update (${JSON.stringify(mobileState.manifestJson)})`,
@@ -259,7 +254,11 @@ async function main() {
           }
         : null;
     });
-    if (!mobileHomeBrand || mobileHomeBrand.src !== mobileState.faviconHref || !mobileHomeBrand.loaded) {
+    if (
+      !mobileHomeBrand ||
+      mobileHomeBrand.src !== mobileState.faviconHref ||
+      !mobileHomeBrand.loaded
+    ) {
       failures.push(
         `Mobile /tabs/home: MobileShell brand mark mismatch (${JSON.stringify(mobileHomeBrand)})`,
       );
@@ -268,7 +267,9 @@ async function main() {
     results.mobile = {
       chosenLabel: mobileChosenLabel,
       appleTouchIconHref: mobileState.appleTouchHref,
-      manifestDynamicGenerated: mobileState.manifestHref.startsWith('data:application/manifest+json'),
+      manifestDynamicGenerated: mobileState.manifestHref.startsWith(
+        'data:application/manifest+json',
+      ),
       manifestIcons: mobileState.manifestJson?.icons ?? [],
       mobileShellBrandMark: mobileHomeBrand,
     };
@@ -287,7 +288,18 @@ async function main() {
     results,
   };
   fs.writeFileSync(REPORT_PATH, JSON.stringify(summary, null, 2) + '\n', 'utf8');
-  console.log(JSON.stringify({ pass: summary.pass, failureCount: summary.failureCount, desktop: results.desktop?.chosenLabel, mobile: results.mobile?.chosenLabel }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        pass: summary.pass,
+        failureCount: summary.failureCount,
+        desktop: results.desktop?.chosenLabel,
+        mobile: results.mobile?.chosenLabel,
+      },
+      null,
+      2,
+    ),
+  );
   if (failures.length > 0) {
     console.error(failures.join('\n'));
     process.exit(1);

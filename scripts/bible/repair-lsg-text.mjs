@@ -48,7 +48,10 @@ export function repairVerseText(raw) {
   text = text.replace(/\u201c\s*([^\u201d]{1,60}?)\s*\u201d/g, '\u00ab\u00a0$1\u00a0\u00bb');
   text = text.replace(/[\u201c\u201d]/g, '«');
   // Espaces multiples / bords.
-  text = text.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
+  text = text
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .trim();
   // Marqueurs de mise en page USFM (`j`, `j*`) laissés collés au texte :
   // ils s'affichaient dans le lecteur, par exemple « etj*j aura fermé ».
   return cleanVerseText(text);
@@ -73,7 +76,9 @@ function main() {
 
   if (CHECK) {
     if (changed > 0) {
-      console.error(`[repair-lsg-text] ${changed} versets encore à réparer — relancer sans --check.`);
+      console.error(
+        `[repair-lsg-text] ${changed} versets encore à réparer — relancer sans --check.`,
+      );
       process.exit(1);
     }
     console.log('[repair-lsg-text] texte conforme.');

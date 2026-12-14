@@ -19,10 +19,8 @@ let _instance: LocalMemorizationService | null = null;
 
 export function getMemorizationService(profileId: string = 'default'): LocalMemorizationService {
   if (!_instance) {
-    _instance = new LocalMemorizationService(
-      getFsrsEngine(),
-      profileId,
-      async () => getSyncUserIdProvider().resolveUserId(),
+    _instance = new LocalMemorizationService(getFsrsEngine(), profileId, async () =>
+      getSyncUserIdProvider().resolveUserId(),
     );
   }
   return _instance;

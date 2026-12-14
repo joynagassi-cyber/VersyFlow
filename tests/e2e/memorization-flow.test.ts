@@ -6,12 +6,7 @@
 describe('VersyFlow E2E - Memorization Flow', () => {
   describe('Stratégies de mémorisation', () => {
     it('should have 4 memorization strategies', () => {
-      const strategies = [
-        'progressive-masking',
-        'smart-masking',
-        'flashcard',
-        'recall-writing'
-      ];
+      const strategies = ['progressive-masking', 'smart-masking', 'flashcard', 'recall-writing'];
       expect(strategies).toHaveLength(4);
     });
 

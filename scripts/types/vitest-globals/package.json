@@ -1,1 +1,5 @@
-{ "name": "vitest-globals", "version": "0.0.1", "types": "index.d.ts" }
+{
+  "name": "vitest-globals",
+  "version": "0.0.1",
+  "types": "index.d.ts"
+}

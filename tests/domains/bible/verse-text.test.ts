@@ -36,7 +36,9 @@ describe('cleanVerseText', () => {
     // Le corpus contient « j’ai placé mon arc dans la nue » : une règle qui
     // retirait tout `j` initial amputait le pronom.
     expect(cleanVerseText('j’ai placé mon arc dans la nue')).toBe('j’ai placé mon arc dans la nue');
-    expect(cleanVerseText('j’en prends aujourd’hui à témoin')).toBe('j’en prends aujourd’hui à témoin');
+    expect(cleanVerseText('j’en prends aujourd’hui à témoin')).toBe(
+      'j’en prends aujourd’hui à témoin',
+    );
     expect(cleanVerseText('J’ai des bœufs et des ânes')).toBe('J’ai des bœufs et des ânes');
   });
 

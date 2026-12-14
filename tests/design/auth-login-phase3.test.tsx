@@ -99,6 +99,13 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
     const passwordInput = screen.getByLabelText('Mot de passe');
     const submitBtn = screen.getByRole('button', { name: 'Se connecter' });
 
+    expect(emailInput).toHaveAttribute('name', 'username');
+    expect(emailInput).toHaveAttribute('autocomplete', 'username');
+    expect(emailInput).toBeRequired();
+    expect(passwordInput).toHaveAttribute('name', 'password');
+    expect(passwordInput).toHaveAttribute('autocomplete', 'current-password');
+    expect(passwordInput).toBeRequired();
+
     // Blur à vide ne déclenche pas d'erreur prématurée
     fireEvent.blur(emailInput);
     expect(emailInput).not.toHaveAttribute('aria-invalid');
@@ -142,7 +149,41 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
     });
   });
 
-  it('bascule Afficher/Masquer sur le mot de passe avec aria-pressed et aria-label dynamiques', () => {
+  it('configure autofill et requis de l’inscription, puis refuse les champs vides', async () => {
+    const submitSpy = vi.fn();
+    render(
+      <MemoryRouter>
+        <AuthEditorialScreen
+          mode="signup"
+          heading={<h1>Commençons ensemble</h1>}
+          subtitle="Créez votre compte."
+          submitLabel="Créer un compte"
+          busy={false}
+          error={null}
+          onSubmitCredentials={submitSpy}
+        />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(bibleTextService.loadBibleChapter).toHaveBeenCalledWith('lsg', 'mat', 4);
+    });
+    const emailInput = screen.getByLabelText('Adresse e-mail');
+    const passwordInput = screen.getByLabelText('Mot de passe');
+    expect(emailInput).toHaveAttribute('name', 'email');
+    expect(emailInput).toHaveAttribute('autocomplete', 'email');
+    expect(emailInput).toBeRequired();
+    expect(passwordInput).toHaveAttribute('name', 'password');
+    expect(passwordInput).toHaveAttribute('autocomplete', 'new-password');
+    expect(passwordInput).toBeRequired();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Créer un compte' }));
+    expect(submitSpy).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(emailInput);
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('bascule Afficher/Masquer sur le mot de passe avec aria-pressed et aria-label dynamiques', async () => {
     render(
       <MemoryRouter>
         <AuthEditorialScreen
@@ -157,6 +198,9 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
       </MemoryRouter>,
     );
 
+    await waitFor(() => {
+      expect(bibleTextService.loadBibleChapter).toHaveBeenCalledWith('lsg', 'psa', 119);
+    });
     const passwordInput = screen.getByLabelText('Mot de passe');
     const toggleBtn = screen.getByRole('button', { name: 'Afficher' });
 
@@ -173,7 +217,7 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
     expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('affiche l’état de chargement (spinner 16px + Connexion… désactivé) et les erreurs serveur', () => {
+  it('affiche l’état de chargement (spinner 16px + Connexion… désactivé) et les erreurs serveur', async () => {
     render(
       <MemoryRouter>
         <AuthEditorialScreen
@@ -188,6 +232,9 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
       </MemoryRouter>,
     );
 
+    await waitFor(() => {
+      expect(bibleTextService.loadBibleChapter).toHaveBeenCalledWith('lsg', 'psa', 119);
+    });
     expect(screen.getByRole('alert')).toHaveTextContent('Identifiants refusés par le serveur');
     const submitBtn = screen.getByRole('button', { name: 'Connexion…' });
     expect(submitBtn).toBeDisabled();
@@ -214,11 +261,17 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
       expect(bibleTextService.loadBibleChapter).toHaveBeenCalledWith('lsg', 'mat', 4);
     });
 
-    const stack = screen.getByRole('group', { name: 'Versets à méditer' });
-    expect(stack).not.toHaveAttribute('aria-live');
+    const carousel = screen.getByRole('region', { name: 'Versets à méditer' });
+    expect(carousel).toHaveAttribute('aria-roledescription', 'carrousel');
+    expect(carousel).toHaveAttribute('data-rotation-enabled', 'true');
+    const stack = carousel.querySelector('.auth-stack')!;
+    expect(stack).toHaveAttribute('aria-live', 'off');
 
-    const cards = [...stack.querySelectorAll('.auth-card')];
+    const cards = [...carousel.querySelectorAll('.auth-card')];
     expect(cards).toHaveLength(3);
+    expect(cards[0]).toHaveAttribute('role', 'group');
+    expect(cards[0]).toHaveAttribute('aria-roledescription', 'diapositive');
+    expect(cards[0]).toHaveAttribute('aria-label', '1 sur 3 : Psaume 119:11');
     expect(cards[0]).toHaveAttribute('data-p', '0');
     expect(cards[0]).not.toHaveAttribute('aria-hidden');
     expect(cards[1]).toHaveAttribute('data-p', '1');
@@ -242,7 +295,49 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
     expect(frontVerse.style.getPropertyValue('--d-base')).toBe('0.42s');
   });
 
-  it('met en pause sur focus clavier (:focus-visible) et onglet caché, jamais sur tap pointeur, et respecte prefers-reduced-motion', () => {
+  it('fournit les commandes du carrousel et arrête la rotation après une sélection manuelle', async () => {
+    render(
+      <MemoryRouter>
+        <AuthEditorialScreen
+          mode="login"
+          heading={<h1>Content de vous revoir</h1>}
+          subtitle="Reprenez votre mémorisation là où vous l’avez laissée."
+          submitLabel="Se connecter"
+          busy={false}
+          error={null}
+          onSubmitCredentials={vi.fn()}
+        />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(bibleTextService.loadBibleChapter).toHaveBeenCalledWith('lsg', 'psa', 119);
+    });
+    const carousel = screen.getByRole('region', { name: 'Versets à méditer' });
+    const stack = carousel.querySelector('.auth-stack')!;
+    const pause = screen.getByRole('button', { name: 'Mettre en pause la rotation automatique' });
+    expect(carousel.querySelector('button')).toBe(pause);
+    fireEvent.click(pause);
+    expect(carousel).toHaveAttribute('data-rotation-enabled', 'false');
+    expect(stack).toHaveAttribute('aria-live', 'polite');
+
+    const next = screen.getByRole('button', { name: 'Afficher le verset suivant' });
+    expect(next).toHaveAttribute('aria-controls', `${carousel.id}-slide-2`);
+    fireEvent.click(next);
+    const picker = screen.getByRole('group', { name: 'Choisir un verset' });
+    expect(picker.querySelectorAll('[aria-current="true"]')).toHaveLength(1);
+    expect(picker.querySelectorAll('[aria-current="true"]')[0]).toHaveAttribute(
+      'aria-controls',
+      `${carousel.id}-slide-2`,
+    );
+    expect(carousel).toHaveAttribute('data-rotation-enabled', 'false');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reprendre la rotation automatique' }));
+    expect(carousel).toHaveAttribute('data-rotation-enabled', 'true');
+    expect(stack).toHaveAttribute('aria-live', 'off');
+  });
+
+  it('respecte le mouvement réduit et suspend le carrousel au focus clavier', async () => {
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: query.includes('prefers-reduced-motion'),
       media: query,
@@ -268,21 +363,28 @@ describe('Phase 3 — Page de connexion éditoriale (AuthEditorialScreen)', () =
       </MemoryRouter>,
     );
 
-    const vc = document.querySelector('.auth-vc') as HTMLElement;
+    await waitFor(() => {
+      expect(bibleTextService.loadBibleChapter).toHaveBeenCalledWith('lsg', 'psa', 119);
+    });
+    const vc = screen.getByRole('region', { name: 'Versets à méditer' });
     expect(vc).toHaveAttribute('data-reduced-motion', 'true');
+    expect(vc).toHaveAttribute('data-rotation-enabled', 'false');
 
-    const tabs = screen.getAllByRole('tab');
-    // Un clic pointeur/tactile change manuellement de verset SANS activer data-kbd-paused
-    fireEvent.pointerDown(tabs[2]);
-    fireEvent.click(tabs[2]);
-    fireEvent.pointerUp(tabs[2]);
+    const picker = screen.getByRole('group', { name: 'Choisir un verset' });
+    const slides = [...picker.querySelectorAll('button')];
+    expect(slides).toHaveLength(3);
+
+    // Le pointeur peut choisir directement une diapositive sans faux focus clavier.
+    fireEvent.pointerDown(slides[2]);
+    fireEvent.click(slides[2]);
+    fireEvent.pointerUp(slides[2]);
     expect(vc).not.toHaveAttribute('data-kbd-paused');
-    expect(tabs[2]).toHaveAttribute('aria-selected', 'true');
+    expect(slides[2]).toHaveAttribute('aria-current', 'true');
 
-    // Navigation clavier (Tab + focus) active data-kbd-paused
+    // Navigation clavier (Tab + focus) active la suspension explicite.
     fireEvent.keyDown(vc, { key: 'Tab' });
     act(() => {
-      tabs[1].focus();
+      slides[1].focus();
     });
     expect(vc).toHaveAttribute('data-kbd-paused', 'true');
 

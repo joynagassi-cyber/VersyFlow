@@ -100,12 +100,7 @@ export const SCRIPT_FONTS: Record<
 export function scriptFontFor(locale: string) {
   const code = normalizeLocaleCode(locale);
   return SCRIPT_FONTS[
-    (
-      { fa: 'ar', ur: 'ar', ps: 'ar', sd: 'ar', ne: 'hi' } as Record<
-        string,
-        string
-      >
-    )[code] ?? code
+    ({ fa: 'ar', ur: 'ar', ps: 'ar', sd: 'ar', ne: 'hi' } as Record<string, string>)[code] ?? code
   ];
 }
 
@@ -118,10 +113,7 @@ export async function loadScriptFont(locale: string): Promise<void> {
     return;
   }
   // Set synchronously so a slow previous request cannot overwrite a new choice.
-  document.documentElement.style.setProperty(
-    '--locale-font',
-    `"${font.family}"`,
-  );
+  document.documentElement.style.setProperty('--locale-font', `"${font.family}"`);
   document.documentElement.style.setProperty('--ui-script-font', `"${font.family}"`);
   await preloadScriptFont(locale);
 }
@@ -131,6 +123,5 @@ export async function preloadScriptFont(locale: string): Promise<void> {
   const font = scriptFontFor(locale);
   if (!font || typeof document === 'undefined') return;
   await font.load();
-  if (document.fonts?.load)
-    await document.fonts.load(`16px "${font.family}"`, font.sample);
+  if (document.fonts?.load) await document.fonts.load(`16px "${font.family}"`, font.sample);
 }

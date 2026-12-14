@@ -16,8 +16,7 @@ export interface ShaderCardHandle {
   replay: () => void;
 }
 
-export interface ShaderCardProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'color'> {
+export interface ShaderCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'> {
   /** Width of the card. Numbers are pixels; defaults to fluid 100%. */
   width?: number | string;
   /** Height of the card. Numbers are pixels; defaults to auto. */
@@ -257,9 +256,7 @@ function parseNumericColor(raw: string): RgbTuple | null {
     }
   }
 
-  const rgbMatch = value.match(
-    /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i,
-  );
+  const rgbMatch = value.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
   if (rgbMatch) {
     return [
       Math.min(1, Math.max(0, Number(rgbMatch[1]) / 255)),
@@ -329,11 +326,7 @@ function resolveCssColorToRgb(
 }
 
 function deriveLuminousHighlight([r, g, b]: RgbTuple): RgbTuple {
-  return [
-    Math.min(1, r * 0.68 + 0.32),
-    Math.min(1, g * 0.68 + 0.28),
-    Math.min(1, b * 0.68 + 0.24),
-  ];
+  return [Math.min(1, r * 0.68 + 0.32), Math.min(1, g * 0.68 + 0.28), Math.min(1, b * 0.68 + 0.24)];
 }
 
 function compileShader(
@@ -370,12 +363,7 @@ function hasFocusedEditableWithin(container: HTMLElement | null): boolean {
     return false;
   }
   const tag = active.tagName;
-  return (
-    tag === 'INPUT' ||
-    tag === 'TEXTAREA' ||
-    tag === 'SELECT' ||
-    active.isContentEditable
-  );
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable;
 }
 
 /**
@@ -389,534 +377,502 @@ function hasFocusedEditableWithin(container: HTMLElement | null): boolean {
  *   tilt, subtle token-driven specular sheen, and inner parallax depth with
  *   zero blur and zero flame shader.
  */
-export const ShaderCard = forwardRef<ShaderCardHandle, ShaderCardProps>(
-  function ShaderCard(
-    {
-      width,
-      height,
-      borderRadius = 'calc(16px * var(--radius-scale, 1))',
-      color,
-      highlightColor,
-      backgroundColor,
-      speed = 0.5,
-      positionY = 0,
-      scale = 4,
-      effectRadius = 0.9,
-      effectBoost = 0.5,
-      edgeMin = 0,
-      edgeMax = 1,
-      falloffPower = 2,
-      noiseScale = 1.5,
-      widthFactor = 1.5,
-      waveAmount = 0.15,
-      branchIntensity = 2,
-      verticalExtent = 1.5,
-      horizontalExtent = 1.5,
-      contours = 1,
-      flash = 0.6,
-      blur = 4,
-      intensity = 1,
-      bloom = 0.8,
-      grain = 0.25,
-      fade = 0.6,
-      opacity = 1,
-      interactive = true,
-      tiltStrength = 8,
-      parallax = 1,
-      hoverRise = 1,
-      intro = true,
-      autoPlay = true,
-      paused = false,
-      dpr = 2,
-      fragmentShader = DEFAULT_SHADER_CARD_FRAGMENT,
-      shaderEnabled = true,
-      className,
-      contentClassName,
-      style,
-      children,
-      onPointerEnter,
-      onPointerMove,
-      onPointerLeave,
-      ...rest
-    },
+export const ShaderCard = forwardRef<ShaderCardHandle, ShaderCardProps>(function ShaderCard(
+  {
+    width,
+    height,
+    borderRadius = 'calc(16px * var(--radius-scale, 1))',
+    color,
+    highlightColor,
+    backgroundColor,
+    speed = 0.5,
+    positionY = 0,
+    scale = 4,
+    effectRadius = 0.9,
+    effectBoost = 0.5,
+    edgeMin = 0,
+    edgeMax = 1,
+    falloffPower = 2,
+    noiseScale = 1.5,
+    widthFactor = 1.5,
+    waveAmount = 0.15,
+    branchIntensity = 2,
+    verticalExtent = 1.5,
+    horizontalExtent = 1.5,
+    contours = 1,
+    flash = 0.6,
+    blur = 4,
+    intensity = 1,
+    bloom = 0.8,
+    grain = 0.25,
+    fade = 0.6,
+    opacity = 1,
+    interactive = true,
+    tiltStrength = 8,
+    parallax = 1,
+    hoverRise = 1,
+    intro = true,
+    autoPlay = true,
+    paused = false,
+    dpr = 2,
+    fragmentShader = DEFAULT_SHADER_CARD_FRAGMENT,
+    shaderEnabled = true,
+    className,
+    contentClassName,
+    style,
+    children,
+    onPointerEnter,
+    onPointerMove,
+    onPointerLeave,
+    ...rest
+  },
+  ref,
+) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const introStartRef = useRef<number>(typeof performance !== 'undefined' ? performance.now() : 0);
+  const hoverTargetRef = useRef<number>(0);
+  const hoverCurrentRef = useRef<number>(0);
+  const tiltTargetRef = useRef<{ x: number; y: number; gx: number; gy: number }>({
+    x: 0,
+    y: 0,
+    gx: 50,
+    gy: 50,
+  });
+  const tiltCurrentRef = useRef<{ x: number; y: number; gx: number; gy: number }>({
+    x: 0,
+    y: 0,
+    gx: 50,
+    gy: 50,
+  });
+  const tiltRafRef = useRef<number | null>(null);
+  const [webglReady, setWebglReady] = useState(false);
+
+  useImperativeHandle(
     ref,
-  ) {
-    const cardRef = useRef<HTMLDivElement | null>(null);
-    const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const introStartRef = useRef<number>(
-      typeof performance !== 'undefined' ? performance.now() : 0,
-    );
-    const hoverTargetRef = useRef<number>(0);
-    const hoverCurrentRef = useRef<number>(0);
-    const tiltTargetRef = useRef<{ x: number; y: number; gx: number; gy: number }>({
-      x: 0,
-      y: 0,
-      gx: 50,
-      gy: 50,
-    });
-    const tiltCurrentRef = useRef<{ x: number; y: number; gx: number; gy: number }>({
-      x: 0,
-      y: 0,
-      gx: 50,
-      gy: 50,
-    });
-    const tiltRafRef = useRef<number | null>(null);
-    const [webglReady, setWebglReady] = useState(false);
-
-    useImperativeHandle(
-      ref,
-      () => ({
-        replay: () => {
-          introStartRef.current =
-            typeof performance !== 'undefined' ? performance.now() : 0;
-        },
-      }),
-      [],
-    );
-
-    const applyTiltStyles = useCallback(
-      (rx: number, ry: number, gx: number, gy: number, hoverAmt: number) => {
-        const el = cardRef.current;
-        if (!el) return;
-        const px = (-ry / Math.max(1, tiltStrength)) * 5 * parallax;
-        const py = (rx / Math.max(1, tiltStrength)) * 5 * parallax;
-        el.style.setProperty('--vf-rx', `${rx.toFixed(2)}deg`);
-        el.style.setProperty('--vf-ry', `${ry.toFixed(2)}deg`);
-        el.style.setProperty('--vf-px', `${px.toFixed(2)}px`);
-        el.style.setProperty('--vf-py', `${py.toFixed(2)}px`);
-        el.style.setProperty('--vf-gx', `${gx.toFixed(1)}%`);
-        el.style.setProperty('--vf-gy', `${gy.toFixed(1)}%`);
-        el.style.setProperty('--vf-hover', hoverAmt.toFixed(3));
+    () => ({
+      replay: () => {
+        introStartRef.current = typeof performance !== 'undefined' ? performance.now() : 0;
       },
-      [parallax, tiltStrength],
-    );
+    }),
+    [],
+  );
 
-    const scheduleTiltStep = useCallback(() => {
-      if (tiltRafRef.current !== null || typeof window === 'undefined') return;
-      const step = () => {
-        const cur = tiltCurrentRef.current;
-        const tgt = tiltTargetRef.current;
-        if (!Number.isFinite(cur.x) || !Number.isFinite(cur.y)) {
-          cur.x = 0;
-          cur.y = 0;
-          cur.gx = 50;
-          cur.gy = 50;
-        }
-        const lerp = 0.16;
-        cur.x += (tgt.x - cur.x) * lerp;
-        cur.y += (tgt.y - cur.y) * lerp;
-        cur.gx += (tgt.gx - cur.gx) * lerp;
-        cur.gy += (tgt.gy - cur.gy) * lerp;
-        hoverCurrentRef.current +=
-          (hoverTargetRef.current - hoverCurrentRef.current) * 0.12;
-
-        applyTiltStyles(cur.x, cur.y, cur.gx, cur.gy, hoverCurrentRef.current);
-
-        const settled =
-          Math.abs(tgt.x - cur.x) < 0.02 &&
-          Math.abs(tgt.y - cur.y) < 0.02 &&
-          Math.abs(hoverTargetRef.current - hoverCurrentRef.current) < 0.01;
-
-        if (!settled) {
-          tiltRafRef.current = window.requestAnimationFrame(step);
-        } else {
-          cur.x = tgt.x;
-          cur.y = tgt.y;
-          hoverCurrentRef.current = hoverTargetRef.current;
-          applyTiltStyles(cur.x, cur.y, cur.gx, cur.gy, hoverCurrentRef.current);
-          tiltRafRef.current = null;
-        }
-      };
-      tiltRafRef.current = window.requestAnimationFrame(step);
-    }, [applyTiltStyles]);
-
-    useEffect(() => {
-      return () => {
-        if (tiltRafRef.current !== null && typeof window !== 'undefined') {
-          window.cancelAnimationFrame(tiltRafRef.current);
-          tiltRafRef.current = null;
-        }
-      };
-    }, []);
-
-    const resetTilt = useCallback(() => {
-      hoverTargetRef.current = 0;
-      tiltTargetRef.current = { x: 0, y: 0, gx: 50, gy: 50 };
-      scheduleTiltStep();
-    }, [scheduleTiltStep]);
-
-    const handlePointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
-      onPointerEnter?.(event);
-      if (!interactive || isReducedMotionPreferred()) return;
-      if (hasFocusedEditableWithin(cardRef.current)) return;
-      hoverTargetRef.current = 1;
-      scheduleTiltStep();
-    };
-
-    const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-      onPointerMove?.(event);
-      if (!interactive || isReducedMotionPreferred()) return;
-      if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) {
-        return;
-      }
+  const applyTiltStyles = useCallback(
+    (rx: number, ry: number, gx: number, gy: number, hoverAmt: number) => {
       const el = cardRef.current;
       if (!el) return;
-      if (hasFocusedEditableWithin(el)) {
-        resetTilt();
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const nx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-      const ny = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-      const ry = (nx - 0.5) * 2 * tiltStrength;
-      const rx = (0.5 - ny) * 2 * tiltStrength;
-      hoverTargetRef.current = 1;
-      tiltTargetRef.current = {
-        x: rx,
-        y: ry,
-        gx: nx * 100,
-        gy: ny * 100,
-      };
-      scheduleTiltStep();
-    };
+      const px = (-ry / Math.max(1, tiltStrength)) * 5 * parallax;
+      const py = (rx / Math.max(1, tiltStrength)) * 5 * parallax;
+      el.style.setProperty('--vf-rx', `${rx.toFixed(2)}deg`);
+      el.style.setProperty('--vf-ry', `${ry.toFixed(2)}deg`);
+      el.style.setProperty('--vf-px', `${px.toFixed(2)}px`);
+      el.style.setProperty('--vf-py', `${py.toFixed(2)}px`);
+      el.style.setProperty('--vf-gx', `${gx.toFixed(1)}%`);
+      el.style.setProperty('--vf-gy', `${gy.toFixed(1)}%`);
+      el.style.setProperty('--vf-hover', hoverAmt.toFixed(3));
+    },
+    [parallax, tiltStrength],
+  );
 
-    const handlePointerLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
-      onPointerLeave?.(event);
+  const scheduleTiltStep = useCallback(() => {
+    if (tiltRafRef.current !== null || typeof window === 'undefined') return;
+    const step = () => {
+      const cur = tiltCurrentRef.current;
+      const tgt = tiltTargetRef.current;
+      if (!Number.isFinite(cur.x) || !Number.isFinite(cur.y)) {
+        cur.x = 0;
+        cur.y = 0;
+        cur.gx = 50;
+        cur.gy = 50;
+      }
+      const lerp = 0.16;
+      cur.x += (tgt.x - cur.x) * lerp;
+      cur.y += (tgt.y - cur.y) * lerp;
+      cur.gx += (tgt.gx - cur.gx) * lerp;
+      cur.gy += (tgt.gy - cur.gy) * lerp;
+      hoverCurrentRef.current += (hoverTargetRef.current - hoverCurrentRef.current) * 0.12;
+
+      applyTiltStyles(cur.x, cur.y, cur.gx, cur.gy, hoverCurrentRef.current);
+
+      const settled =
+        Math.abs(tgt.x - cur.x) < 0.02 &&
+        Math.abs(tgt.y - cur.y) < 0.02 &&
+        Math.abs(hoverTargetRef.current - hoverCurrentRef.current) < 0.01;
+
+      if (!settled) {
+        tiltRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        cur.x = tgt.x;
+        cur.y = tgt.y;
+        hoverCurrentRef.current = hoverTargetRef.current;
+        applyTiltStyles(cur.x, cur.y, cur.gx, cur.gy, hoverCurrentRef.current);
+        tiltRafRef.current = null;
+      }
+    };
+    tiltRafRef.current = window.requestAnimationFrame(step);
+  }, [applyTiltStyles]);
+
+  useEffect(() => {
+    return () => {
+      if (tiltRafRef.current !== null && typeof window !== 'undefined') {
+        window.cancelAnimationFrame(tiltRafRef.current);
+        tiltRafRef.current = null;
+      }
+    };
+  }, []);
+
+  const resetTilt = useCallback(() => {
+    hoverTargetRef.current = 0;
+    tiltTargetRef.current = { x: 0, y: 0, gx: 50, gy: 50 };
+    scheduleTiltStep();
+  }, [scheduleTiltStep]);
+
+  const handlePointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
+    onPointerEnter?.(event);
+    if (!interactive || isReducedMotionPreferred()) return;
+    if (hasFocusedEditableWithin(cardRef.current)) return;
+    hoverTargetRef.current = 1;
+    scheduleTiltStep();
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    onPointerMove?.(event);
+    if (!interactive || isReducedMotionPreferred()) return;
+    if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) {
+      return;
+    }
+    const el = cardRef.current;
+    if (!el) return;
+    if (hasFocusedEditableWithin(el)) {
       resetTilt();
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const nx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const ny = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+    const ry = (nx - 0.5) * 2 * tiltStrength;
+    const rx = (0.5 - ny) * 2 * tiltStrength;
+    hoverTargetRef.current = 1;
+    tiltTargetRef.current = {
+      x: rx,
+      y: ry,
+      gx: nx * 100,
+      gy: ny * 100,
+    };
+    scheduleTiltStep();
+  };
+
+  const handlePointerLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
+    onPointerLeave?.(event);
+    resetTilt();
+  };
+
+  useEffect(() => {
+    if (!shaderEnabled) {
+      setWebglReady(false);
+      return;
+    }
+    const canvas = canvasRef.current;
+    const container = cardRef.current;
+    if (
+      !canvas ||
+      !container ||
+      typeof window === 'undefined' ||
+      typeof WebGLRenderingContext === 'undefined'
+    ) {
+      setWebglReady(false);
+      return;
+    }
+
+    let gl: WebGLRenderingContext | null = null;
+    try {
+      gl =
+        canvas.getContext('webgl', {
+          alpha: false,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          premultipliedAlpha: false,
+        }) ?? null;
+    } catch {
+      gl = null;
+    }
+    if (!gl) {
+      setWebglReady(false);
+      return;
+    }
+    const glCtx = gl;
+
+    const vert = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
+    const frag = compileShader(gl, gl.FRAGMENT_SHADER, fragmentShader);
+    if (!vert || !frag) {
+      if (vert) gl.deleteShader(vert);
+      if (frag) gl.deleteShader(frag);
+      setWebglReady(false);
+      return;
+    }
+
+    const program = gl.createProgram();
+    if (!program) {
+      gl.deleteShader(vert);
+      gl.deleteShader(frag);
+      setWebglReady(false);
+      return;
+    }
+    gl.attachShader(program, vert);
+    gl.attachShader(program, frag);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteProgram(program);
+      gl.deleteShader(vert);
+      gl.deleteShader(frag);
+      setWebglReady(false);
+      return;
+    }
+
+    gl.useProgram(program);
+    setWebglReady(true);
+
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
+    const aPos = gl.getAttribLocation(program, 'aPosition');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const loc = (name: string) => glCtx.getUniformLocation(program, name);
+    const uniforms = {
+      uResolution: loc('uResolution'),
+      uTime: loc('uTime'),
+      uColor: loc('uColor'),
+      uHighlightColor: loc('uHighlightColor'),
+      uBgColor: loc('uBgColor'),
+      uPositionY: loc('uPositionY'),
+      uScale: loc('uScale'),
+      uEffectRadius: loc('uEffectRadius'),
+      uEffectBoost: loc('uEffectBoost'),
+      uEdgeMin: loc('uEdgeMin'),
+      uEdgeMax: loc('uEdgeMax'),
+      uFalloffPower: loc('uFalloffPower'),
+      uNoiseScale: loc('uNoiseScale'),
+      uWidthFactor: loc('uWidthFactor'),
+      uWaveAmount: loc('uWaveAmount'),
+      uBranchIntensity: loc('uBranchIntensity'),
+      uVerticalExtent: loc('uVerticalExtent'),
+      uHorizontalExtent: loc('uHorizontalExtent'),
+      uContours: loc('uContours'),
+      uFlash: loc('uFlash'),
+      uIntensity: loc('uIntensity'),
+      uBloom: loc('uBloom'),
+      uGrain: loc('uGrain'),
+      uFade: loc('uFade'),
+      uOpacity: loc('uOpacity'),
+      uHover: loc('uHover'),
+      uHoverRise: loc('uHoverRise'),
+      uIntro: loc('uIntro'),
     };
 
-    useEffect(() => {
-      if (!shaderEnabled) {
-        setWebglReady(false);
-        return;
-      }
-      const canvas = canvasRef.current;
-      const container = cardRef.current;
-      if (
-        !canvas ||
-        !container ||
-        typeof window === 'undefined' ||
-        typeof WebGLRenderingContext === 'undefined'
-      ) {
-        setWebglReady(false);
-        return;
-      }
+    let primaryRgb = resolveCssColorToRgb(
+      color,
+      ['--primary', '--color-primary'],
+      FALLBACK_PRIMARY,
+    );
+    let highlightRgb = highlightColor
+      ? resolveCssColorToRgb(
+          highlightColor,
+          ['--accent', '--color-accent'],
+          deriveLuminousHighlight(primaryRgb),
+        )
+      : deriveLuminousHighlight(primaryRgb);
+    let surfaceRgb = resolveCssColorToRgb(
+      backgroundColor,
+      ['--card', '--color-surface', '--background'],
+      FALLBACK_SURFACE,
+    );
 
-      let gl: WebGLRenderingContext | null = null;
-      try {
-        gl =
-          canvas.getContext('webgl', {
-            alpha: false,
-            antialias: false,
-            depth: false,
-            stencil: false,
-            premultipliedAlpha: false,
-          }) ?? null;
-      } catch {
-        gl = null;
-      }
-      if (!gl) {
-        setWebglReady(false);
-        return;
-      }
-      const glCtx = gl;
-
-      const vert = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-      const frag = compileShader(gl, gl.FRAGMENT_SHADER, fragmentShader);
-      if (!vert || !frag) {
-        if (vert) gl.deleteShader(vert);
-        if (frag) gl.deleteShader(frag);
-        setWebglReady(false);
-        return;
-      }
-
-      const program = gl.createProgram();
-      if (!program) {
-        gl.deleteShader(vert);
-        gl.deleteShader(frag);
-        setWebglReady(false);
-        return;
-      }
-      gl.attachShader(program, vert);
-      gl.attachShader(program, frag);
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        gl.deleteProgram(program);
-        gl.deleteShader(vert);
-        gl.deleteShader(frag);
-        setWebglReady(false);
-        return;
-      }
-
-      gl.useProgram(program);
-      setWebglReady(true);
-
-      const quad = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
-      gl.bufferData(
-        gl.ARRAY_BUFFER,
-        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-        gl.STATIC_DRAW,
-      );
-      const aPos = gl.getAttribLocation(program, 'aPosition');
-      gl.enableVertexAttribArray(aPos);
-      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-      const loc = (name: string) => glCtx.getUniformLocation(program, name);
-      const uniforms = {
-        uResolution: loc('uResolution'),
-        uTime: loc('uTime'),
-        uColor: loc('uColor'),
-        uHighlightColor: loc('uHighlightColor'),
-        uBgColor: loc('uBgColor'),
-        uPositionY: loc('uPositionY'),
-        uScale: loc('uScale'),
-        uEffectRadius: loc('uEffectRadius'),
-        uEffectBoost: loc('uEffectBoost'),
-        uEdgeMin: loc('uEdgeMin'),
-        uEdgeMax: loc('uEdgeMax'),
-        uFalloffPower: loc('uFalloffPower'),
-        uNoiseScale: loc('uNoiseScale'),
-        uWidthFactor: loc('uWidthFactor'),
-        uWaveAmount: loc('uWaveAmount'),
-        uBranchIntensity: loc('uBranchIntensity'),
-        uVerticalExtent: loc('uVerticalExtent'),
-        uHorizontalExtent: loc('uHorizontalExtent'),
-        uContours: loc('uContours'),
-        uFlash: loc('uFlash'),
-        uIntensity: loc('uIntensity'),
-        uBloom: loc('uBloom'),
-        uGrain: loc('uGrain'),
-        uFade: loc('uFade'),
-        uOpacity: loc('uOpacity'),
-        uHover: loc('uHover'),
-        uHoverRise: loc('uHoverRise'),
-        uIntro: loc('uIntro'),
-      };
-
-      let primaryRgb = resolveCssColorToRgb(
-        color,
-        ['--primary', '--color-primary'],
-        FALLBACK_PRIMARY,
-      );
-      let highlightRgb = highlightColor
+    const refreshThemeColors = () => {
+      primaryRgb = resolveCssColorToRgb(color, ['--primary', '--color-primary'], FALLBACK_PRIMARY);
+      highlightRgb = highlightColor
         ? resolveCssColorToRgb(
             highlightColor,
             ['--accent', '--color-accent'],
             deriveLuminousHighlight(primaryRgb),
           )
         : deriveLuminousHighlight(primaryRgb);
-      let surfaceRgb = resolveCssColorToRgb(
+      surfaceRgb = resolveCssColorToRgb(
         backgroundColor,
         ['--card', '--color-surface', '--background'],
         FALLBACK_SURFACE,
       );
-
-      const refreshThemeColors = () => {
-        primaryRgb = resolveCssColorToRgb(
-          color,
-          ['--primary', '--color-primary'],
-          FALLBACK_PRIMARY,
-        );
-        highlightRgb = highlightColor
-          ? resolveCssColorToRgb(
-              highlightColor,
-              ['--accent', '--color-accent'],
-              deriveLuminousHighlight(primaryRgb),
-            )
-          : deriveLuminousHighlight(primaryRgb);
-        surfaceRgb = resolveCssColorToRgb(
-          backgroundColor,
-          ['--card', '--color-surface', '--background'],
-          FALLBACK_SURFACE,
-        );
-      };
-
-      const syncSize = () => {
-        if (!gl) return;
-        const rect = container.getBoundingClientRect();
-        const ratio = Math.min(Math.max(1, window.devicePixelRatio || 1), dpr);
-        const w = Math.max(1, Math.floor((rect.width || 320) * ratio));
-        const h = Math.max(1, Math.floor((rect.height || 220) * ratio));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-          gl.viewport(0, 0, w, h);
-        }
-      };
-      syncSize();
-
-      const resizeObserver =
-        typeof ResizeObserver !== 'undefined'
-          ? new ResizeObserver(() => syncSize())
-          : null;
-      resizeObserver?.observe(container);
-
-      const mutationObserver =
-        typeof MutationObserver !== 'undefined'
-          ? new MutationObserver(() => refreshThemeColors())
-          : null;
-      mutationObserver?.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-preset', 'data-theme', 'data-accent', 'data-app-bg', 'class'],
-      });
-
-      let rafId: number | null = null;
-      const startClock = performance.now();
-      introStartRef.current = startClock;
-
-      const renderFrame = (now: number) => {
-        if (!gl) return;
-        const reduced = isReducedMotionPreferred();
-        const elapsedSec =
-          !autoPlay || paused || reduced ? 1.6 : ((now - startClock) / 1000) * speed;
-        const introElapsed = (now - introStartRef.current) / 1000;
-        const introVal =
-          !intro || reduced
-            ? 1
-            : 1 - Math.pow(1 - Math.min(1, Math.max(0, introElapsed / 1.15)), 3);
-
-        gl.useProgram(program);
-        gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
-        gl.uniform1f(uniforms.uTime, elapsedSec);
-        gl.uniform3f(uniforms.uColor, primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-        gl.uniform3f(
-          uniforms.uHighlightColor,
-          highlightRgb[0],
-          highlightRgb[1],
-          highlightRgb[2],
-        );
-        gl.uniform3f(uniforms.uBgColor, surfaceRgb[0], surfaceRgb[1], surfaceRgb[2]);
-        gl.uniform1f(uniforms.uPositionY, positionY);
-        gl.uniform1f(uniforms.uScale, scale);
-        gl.uniform1f(uniforms.uEffectRadius, effectRadius);
-        gl.uniform1f(uniforms.uEffectBoost, effectBoost);
-        gl.uniform1f(uniforms.uEdgeMin, edgeMin);
-        gl.uniform1f(uniforms.uEdgeMax, edgeMax);
-        gl.uniform1f(uniforms.uFalloffPower, falloffPower);
-        gl.uniform1f(uniforms.uNoiseScale, noiseScale);
-        gl.uniform1f(uniforms.uWidthFactor, widthFactor);
-        gl.uniform1f(uniforms.uWaveAmount, waveAmount);
-        gl.uniform1f(uniforms.uBranchIntensity, branchIntensity);
-        gl.uniform1f(uniforms.uVerticalExtent, verticalExtent);
-        gl.uniform1f(uniforms.uHorizontalExtent, horizontalExtent);
-        gl.uniform1f(uniforms.uContours, contours);
-        gl.uniform1f(uniforms.uFlash, flash);
-        gl.uniform1f(uniforms.uIntensity, intensity);
-        gl.uniform1f(uniforms.uBloom, bloom);
-        gl.uniform1f(uniforms.uGrain, grain);
-        gl.uniform1f(uniforms.uFade, fade);
-        gl.uniform1f(uniforms.uOpacity, opacity);
-        gl.uniform1f(uniforms.uHover, hoverCurrentRef.current);
-        gl.uniform1f(uniforms.uHoverRise, hoverRise);
-        gl.uniform1f(uniforms.uIntro, introVal);
-
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-        if (autoPlay && !paused && !reduced) {
-          rafId = window.requestAnimationFrame(renderFrame);
-        }
-      };
-
-      renderFrame(performance.now());
-
-      return () => {
-        if (rafId !== null) window.cancelAnimationFrame(rafId);
-        resizeObserver?.disconnect();
-        mutationObserver?.disconnect();
-        if (quad) gl?.deleteBuffer(quad);
-        gl?.deleteProgram(program);
-        gl?.deleteShader(vert);
-        gl?.deleteShader(frag);
-      };
-    }, [
-      shaderEnabled,
-      fragmentShader,
-      color,
-      highlightColor,
-      backgroundColor,
-      speed,
-      positionY,
-      scale,
-      effectRadius,
-      effectBoost,
-      edgeMin,
-      edgeMax,
-      falloffPower,
-      noiseScale,
-      widthFactor,
-      waveAmount,
-      branchIntensity,
-      verticalExtent,
-      horizontalExtent,
-      contours,
-      flash,
-      intensity,
-      bloom,
-      grain,
-      fade,
-      opacity,
-      hoverRise,
-      intro,
-      autoPlay,
-      paused,
-      dpr,
-    ]);
-
-    const mergedStyle: CSSProperties = {
-      width: typeof width === 'number' ? `${width}px` : width,
-      height: typeof height === 'number' ? `${height}px` : height,
-      borderRadius,
-      ...style,
     };
 
-    return (
-      <div
-        ref={cardRef}
-        data-3d-card="true"
-        data-shader-enabled={shaderEnabled ? 'true' : 'false'}
-        onPointerEnter={handlePointerEnter}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        onFocusCapture={() => {
-          if (hasFocusedEditableWithin(cardRef.current)) {
-            resetTilt();
-          }
-        }}
-        className={cn(
-          'vf-3d-card',
-          shaderEnabled ? 'vf-shader-card' : 'vf-3d-card-pure',
-          className,
-        )}
-        style={mergedStyle}
-        {...rest}
-      >
-        {shaderEnabled && (
-          <div
-            aria-hidden="true"
-            data-shader-flame="true"
-            className={cn(
-              'vf-shader-flame-layer',
-              !webglReady && 'is-css-fallback',
-            )}
-            style={blur > 0 ? { filter: `blur(${blur}px)` } : undefined}
-          >
-            <canvas ref={canvasRef} className="vf-shader-canvas" />
-          </div>
-        )}
-        <div className={cn('vf-3d-card-content', contentClassName)}>
-          {children}
-        </div>
-      </div>
-    );
-  },
-);
+    const syncSize = () => {
+      if (!gl) return;
+      const rect = container.getBoundingClientRect();
+      const ratio = Math.min(Math.max(1, window.devicePixelRatio || 1), dpr);
+      const w = Math.max(1, Math.floor((rect.width || 320) * ratio));
+      const h = Math.max(1, Math.floor((rect.height || 220) * ratio));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+    };
+    syncSize();
 
-export type Tilt3DCardProps = Omit<
-  ShaderCardProps,
-  'shaderEnabled' | 'blur' | 'fragmentShader'
->;
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => syncSize()) : null;
+    resizeObserver?.observe(container);
+
+    const mutationObserver =
+      typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => refreshThemeColors())
+        : null;
+    mutationObserver?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-preset', 'data-theme', 'data-accent', 'data-app-bg', 'class'],
+    });
+
+    let rafId: number | null = null;
+    const startClock = performance.now();
+    introStartRef.current = startClock;
+
+    const renderFrame = (now: number) => {
+      if (!gl) return;
+      const reduced = isReducedMotionPreferred();
+      const elapsedSec = !autoPlay || paused || reduced ? 1.6 : ((now - startClock) / 1000) * speed;
+      const introElapsed = (now - introStartRef.current) / 1000;
+      const introVal =
+        !intro || reduced ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, introElapsed / 1.15)), 3);
+
+      gl.useProgram(program);
+      gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
+      gl.uniform1f(uniforms.uTime, elapsedSec);
+      gl.uniform3f(uniforms.uColor, primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+      gl.uniform3f(uniforms.uHighlightColor, highlightRgb[0], highlightRgb[1], highlightRgb[2]);
+      gl.uniform3f(uniforms.uBgColor, surfaceRgb[0], surfaceRgb[1], surfaceRgb[2]);
+      gl.uniform1f(uniforms.uPositionY, positionY);
+      gl.uniform1f(uniforms.uScale, scale);
+      gl.uniform1f(uniforms.uEffectRadius, effectRadius);
+      gl.uniform1f(uniforms.uEffectBoost, effectBoost);
+      gl.uniform1f(uniforms.uEdgeMin, edgeMin);
+      gl.uniform1f(uniforms.uEdgeMax, edgeMax);
+      gl.uniform1f(uniforms.uFalloffPower, falloffPower);
+      gl.uniform1f(uniforms.uNoiseScale, noiseScale);
+      gl.uniform1f(uniforms.uWidthFactor, widthFactor);
+      gl.uniform1f(uniforms.uWaveAmount, waveAmount);
+      gl.uniform1f(uniforms.uBranchIntensity, branchIntensity);
+      gl.uniform1f(uniforms.uVerticalExtent, verticalExtent);
+      gl.uniform1f(uniforms.uHorizontalExtent, horizontalExtent);
+      gl.uniform1f(uniforms.uContours, contours);
+      gl.uniform1f(uniforms.uFlash, flash);
+      gl.uniform1f(uniforms.uIntensity, intensity);
+      gl.uniform1f(uniforms.uBloom, bloom);
+      gl.uniform1f(uniforms.uGrain, grain);
+      gl.uniform1f(uniforms.uFade, fade);
+      gl.uniform1f(uniforms.uOpacity, opacity);
+      gl.uniform1f(uniforms.uHover, hoverCurrentRef.current);
+      gl.uniform1f(uniforms.uHoverRise, hoverRise);
+      gl.uniform1f(uniforms.uIntro, introVal);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      if (autoPlay && !paused && !reduced) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    renderFrame(performance.now());
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
+      if (quad) gl?.deleteBuffer(quad);
+      gl?.deleteProgram(program);
+      gl?.deleteShader(vert);
+      gl?.deleteShader(frag);
+    };
+  }, [
+    shaderEnabled,
+    fragmentShader,
+    color,
+    highlightColor,
+    backgroundColor,
+    speed,
+    positionY,
+    scale,
+    effectRadius,
+    effectBoost,
+    edgeMin,
+    edgeMax,
+    falloffPower,
+    noiseScale,
+    widthFactor,
+    waveAmount,
+    branchIntensity,
+    verticalExtent,
+    horizontalExtent,
+    contours,
+    flash,
+    intensity,
+    bloom,
+    grain,
+    fade,
+    opacity,
+    hoverRise,
+    intro,
+    autoPlay,
+    paused,
+    dpr,
+  ]);
+
+  const mergedStyle: CSSProperties = {
+    width: typeof width === 'number' ? `${width}px` : width,
+    height: typeof height === 'number' ? `${height}px` : height,
+    borderRadius,
+    ...style,
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      data-3d-card="true"
+      data-shader-enabled={shaderEnabled ? 'true' : 'false'}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onFocusCapture={() => {
+        if (hasFocusedEditableWithin(cardRef.current)) {
+          resetTilt();
+        }
+      }}
+      className={cn('vf-3d-card', shaderEnabled ? 'vf-shader-card' : 'vf-3d-card-pure', className)}
+      style={mergedStyle}
+      {...rest}
+    >
+      {shaderEnabled && (
+        <div
+          aria-hidden="true"
+          data-shader-flame="true"
+          className={cn('vf-shader-flame-layer', !webglReady && 'is-css-fallback')}
+          style={blur > 0 ? { filter: `blur(${blur}px)` } : undefined}
+        >
+          <canvas ref={canvasRef} className="vf-shader-canvas" />
+        </div>
+      )}
+      <div className={cn('vf-3d-card-content', contentClassName)}>{children}</div>
+    </div>
+  );
+});
+
+export type Tilt3DCardProps = Omit<ShaderCardProps, 'shaderEnabled' | 'blur' | 'fragmentShader'>;
 
 /**
  * Pure 3D tactile perspective card (zero blur, zero flame shader) for

@@ -12,11 +12,11 @@ déjà (`highlight-store` : clé de verset → teinte, 34 couleurs), mais aucun
 
 ## 2. Trois sections, qui ne se confondent pas
 
-| Section | Contenu | Ancre |
-| --- | --- | --- |
-| **Mes highlights** | chaque verset surligné, en citation | `#highlights-heading` |
-| **Mes tags sémantiques** | les concepts posés par l'utilisateur et leurs versets | `#tags-heading` |
-| **Mes activités** | statistiques, historique de révision (écrans de suivi) | `#activities-heading` |
+| Section                  | Contenu                                                | Ancre                 |
+| ------------------------ | ------------------------------------------------------ | --------------------- |
+| **Mes highlights**       | chaque verset surligné, en citation                    | `#highlights-heading` |
+| **Mes tags sémantiques** | les concepts posés par l'utilisateur et leurs versets  | `#tags-heading`       |
+| **Mes activités**        | statistiques, historique de révision (écrans de suivi) | `#activities-heading` |
 
 L'état de la démo (`DemoModePanel`) passe en bas : il informe, il ne pilote
 rien. Chaque section peut être vide sans que la suivante disparaisse ; les
@@ -83,16 +83,16 @@ et à « Ouvrir les réglages complets », et se retrouvait sur l'entrée
 « Réglages » du rail : trois destinations, un seul signe. La grille
 (`LayoutGrid`) servait à « Pages visibles & menu » et à « Session ».
 
-| Destination | Icône | Où |
-| --- | --- | --- |
-| Réglages (`/tabs/settings`) | `Settings01` (engrenage) | rail, menu hamburger, barre mobile, ligne « Ouvrir les réglages complets » |
-| Langue de l'interface | `Languages` | onglet + hub |
-| Pages visibles & menu | `LayoutGrid` | onglet + hub |
-| Session de mémorisation | `Timer01` (chronomètre) | onglet + hub |
-| Rappels | `Notification01` (cloche) | onglet + hub |
-| Thèmes d'image | `Image01` | hub |
-| Collections | `Layers01` | hub « Données » |
-| Activités, tags & highlights | `ListChecks` | hub |
+| Destination                  | Icône                     | Où                                                                         |
+| ---------------------------- | ------------------------- | -------------------------------------------------------------------------- |
+| Réglages (`/tabs/settings`)  | `Settings01` (engrenage)  | rail, menu hamburger, barre mobile, ligne « Ouvrir les réglages complets » |
+| Langue de l'interface        | `Languages`               | onglet + hub                                                               |
+| Pages visibles & menu        | `LayoutGrid`              | onglet + hub                                                               |
+| Session de mémorisation      | `Timer01` (chronomètre)   | onglet + hub                                                               |
+| Rappels                      | `Notification01` (cloche) | onglet + hub                                                               |
+| Thèmes d'image               | `Image01`                 | hub                                                                        |
+| Collections                  | `Layers01`                | hub « Données »                                                            |
+| Activités, tags & highlights | `ListChecks`              | hub                                                                        |
 
 Règle tenue par `tests/design/activity-highlights-and-icons.test.ts` : dans les
 lignes d'un même écran, deux destinations n'ont jamais la même icône, et les

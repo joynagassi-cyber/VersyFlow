@@ -24,6 +24,7 @@ import { mockDb } from './db';
 import { getMockIdentity, stableId } from './identity';
 import { resetMockSemanticStore } from './semantic';
 import { getStorageIsolationState } from './storage-scope';
+import { addCalendarDays, calendarDateToLocalDate, localDateKey } from '@/lib/calendar-day';
 
 const DAY = 86_400_000;
 const now = () => Date.now();
@@ -111,7 +112,7 @@ export const SEED_VERSES: SeedVerseDefinition[] = [
     reference: 'Romains 8:28',
     text:
       'Nous savons, du reste, que toutes choses concourent au bien de ceux qui ' +
-      "aiment Dieu, de ceux qui sont appelés selon son dessein.",
+      'aiment Dieu, de ceux qui sont appelés selon son dessein.',
     translationId: 'lsg',
     status: 'new',
     dueInDays: 0,
@@ -128,7 +129,7 @@ export const SEED_VERSES: SeedVerseDefinition[] = [
     reference: 'Ésaïe 40:31',
     text:
       "Mais ceux qui se confient en l'Éternel renouvellent leur force. Ils " +
-      "prennent le vol comme les aigles ; ils courent, et ne se lassent point.",
+      'prennent le vol comme les aigles ; ils courent, et ne se lassent point.',
     translationId: 'lsg',
     status: 'in-progress',
     dueInDays: -3,
@@ -163,8 +164,7 @@ export const SEED_VERSES: SeedVerseDefinition[] = [
     chapterNumber: 11,
     verseNumber: 28,
     reference: 'Matthieu 11:28',
-    text:
-      'Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.',
+    text: 'Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.',
     translationId: 'lsg',
     status: 'mastered',
     dueInDays: 30,
@@ -216,6 +216,8 @@ export function buildSeedRecords(userId: string, profileId: string): Memorizatio
       endVerse: verse.endVerse,
       translationId: verse.translationId,
     });
+    const createdAt = base - (verse.lastReviewedDaysAgo + 7) * DAY;
+    const lastReviewedAt = verse.reviewCount > 0 ? base - verse.lastReviewedDaysAgo * DAY : null;
     return {
       id,
       targetId: id,
@@ -233,9 +235,10 @@ export function buildSeedRecords(userId: string, profileId: string): Memorizatio
       fsrsState: fsrsStateFor(verse),
       favorite: verse.favorite ?? false,
       tags: verse.tags ?? [],
-      createdAt: base - (verse.lastReviewedDaysAgo + 7) * DAY,
-      lastReviewedAt:
-        verse.reviewCount > 0 ? base - verse.lastReviewedDaysAgo * DAY : null,
+      createdAt,
+      createdLocalDate: localDateKey(createdAt),
+      lastReviewedAt,
+      ...(lastReviewedAt !== null ? { lastReviewedLocalDate: localDateKey(lastReviewedAt) } : {}),
       nextReviewAt: base + verse.dueInDays * DAY,
       reviewCount: verse.reviewCount,
       totalReviewMinutes: verse.totalReviewMinutes ?? 0,
@@ -252,10 +255,12 @@ export function buildSeedReviewLogs(records: MemorizationRecord[]): ReviewLogEnt
     const sessions = Math.min(record.reviewCount, 6);
     for (let i = 0; i < sessions; i += 1) {
       const daysAgo = (sessions - i) * 2 + 1;
+      const answeredAt = now() - daysAgo * DAY;
       logs.push({
         id: stableId('log_', `${record.id}:${i}`),
         memorizationRecordId: record.id,
-        answeredAt: now() - daysAgo * DAY,
+        answeredAt,
+        activityDate: localDateKey(answeredAt),
         rating: ratings[i % ratings.length],
         actualInterval: Math.max(1, record.fsrsState.lastInterval),
         predictedInterval: Math.max(1, record.fsrsState.nextInterval),
@@ -387,17 +392,18 @@ function buildSeedFamily(userId: string): {
 
 function buildSeedStreaks(userId: string): StreakRecord[] {
   const streaks: StreakRecord[] = [];
+  const today = localDateKey(now());
   for (let i = 0; i < 9; i += 1) {
-    const date = new Date(now() - i * DAY);
-    const iso = date.toISOString().slice(0, 10);
+    const streakDate = addCalendarDays(today, -i);
+    const createdAt = calendarDateToLocalDate(streakDate).toISOString();
     streaks.push({
-      id: stableId('str_', `${userId}:${iso}`),
+      id: stableId('str_', `${userId}:${streakDate}`),
       userId,
-      streakDate: iso,
+      streakDate,
       versesMemorized: i === 0 ? 1 : i % 3 === 0 ? 2 : 0,
       reviewsCompleted: i === 0 ? 3 : Math.max(0, 6 - i),
       sessionDurationMinutes: 8 + (i % 5) * 3,
-      createdAt: date.toISOString(),
+      createdAt,
     });
   }
   return streaks;
@@ -425,8 +431,7 @@ export function seedMockDatabase(options: SeedOptions = {}): SeedResult {
   const identity = getMockIdentity();
   const userId = options.userId ?? identity.id;
   const existing = mockDb.counts();
-  const hasData =
-    existing.memorization_records > 0 || existing.learner_profiles > 0;
+  const hasData = existing.memorization_records > 0 || existing.learner_profiles > 0;
 
   const profiles = buildSeedProfiles(userId);
   const profileId = profiles[0].id;
@@ -545,7 +550,7 @@ export function reassignMockOwner(fromUserId: string, toUserId: string): number 
     const next = rows.map((row) => {
       if (row[field] !== fromUserId) return row;
       touched = true;
-      return { ...row, [field]: toUserId } as T;
+      return { ...row, [field]: toUserId };
     });
     if (touched) {
       mockDb.replace(collection, next);

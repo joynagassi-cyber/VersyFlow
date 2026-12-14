@@ -87,7 +87,9 @@ keystore/
 # InsForge & AI agent skills
 .insforge
 .agent
-.agents
+# Skills d'agents versionnés avec le dépôt (ex. Modern Web Guidance).
+.agents/*
+!.agents/skills/
 .augment
 .claude
 .cline

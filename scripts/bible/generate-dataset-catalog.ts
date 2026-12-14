@@ -70,9 +70,7 @@ function main(): void {
     // no existing catalog — first run
   }
   const builtIds = new Set(entries.map((e) => e.id));
-  const stubs = prior.filter(
-    (e) => e.id && e.id !== 'dataset-catalog.json' && !builtIds.has(e.id),
-  );
+  const stubs = prior.filter((e) => e.id && e.id !== 'dataset-catalog.json' && !builtIds.has(e.id));
 
   const out: Array<CatalogEntry | (CatalogEntry & PendingStubEntry)> = [
     ...entries,

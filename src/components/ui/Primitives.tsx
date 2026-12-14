@@ -49,10 +49,12 @@ export type StyleProp<T extends BaseStyle = BaseStyle> =
 
 // Merge multiple CSS objects into a single CSSProperties (avoids array styles
 // that React doesn't accept).
-export function mergeStyles(...styles: Array<Partial<CSSProperties> | undefined | null>): CSSProperties {
+export function mergeStyles(
+  ...styles: Array<Partial<CSSProperties> | undefined | null>
+): CSSProperties {
   const out: Record<string, unknown> = {};
   for (const s of styles) if (s) Object.assign(out, s);
-  return out as CSSProperties;
+  return out;
 }
 
 export interface BaseStyle {
@@ -62,10 +64,12 @@ export interface BaseStyle {
   flexBasis?: number | string;
   flexWrap?: 'wrap' | 'nowrap' | 'wrap-reverse';
   flexDirection?: 'row' | 'column' | 'row-reverse' | 'column-reverse';
-  justifyContent?: 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly';
+  justifyContent?:
+    'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly';
   alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline';
   alignSelf?: 'auto' | 'flex-start' | 'flex-end' | 'center' | 'stretch';
-  alignContent?: 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'stretch';
+  alignContent?:
+    'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'stretch';
   overflow?: 'visible' | 'hidden' | 'scroll';
   position?: 'relative' | 'absolute' | 'fixed' | 'sticky';
   top?: number | string;
@@ -114,7 +118,8 @@ export interface BaseStyle {
 
 export interface TextStyle extends BaseStyle {
   fontSize?: number;
-  fontWeight?: 'normal' | 'bold' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900';
+  fontWeight?:
+    'normal' | 'bold' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900';
   fontStyle?: 'normal' | 'italic';
   fontFamily?: string;
   lineHeight?: number;
@@ -141,7 +146,10 @@ function withAlpha(color: string, alpha: number): string {
   if (hex) {
     const h =
       hex[1].length === 3
-        ? hex[1].split('').map((c) => c + c).join('')
+        ? hex[1]
+            .split('')
+            .map((c) => c + c)
+            .join('')
         : hex[1];
     const r = parseInt(h.slice(0, 2), 16);
     const g = parseInt(h.slice(2, 4), 16);
@@ -296,13 +304,21 @@ function convertStyle(style: BaseStyle | TextStyle): CSSProperties {
 
   // Platform-specific: react-native shadows
   const styleRecord = style as Record<string, unknown>;
-  if (styleRecord.shadowColor || styleRecord.shadowOffset || styleRecord.shadowOpacity !== undefined || styleRecord.elevation !== undefined) {
+  if (
+    styleRecord.shadowColor ||
+    styleRecord.shadowOffset ||
+    styleRecord.shadowOpacity !== undefined ||
+    styleRecord.elevation !== undefined
+  ) {
     // Aucune couleur littérale : une ombre portée RN sans couleur explicite
     // prend celle du texte du thème (le noir figé disparaissait sur un preset
     // sombre, et contrevenait à L01).
     const shadowColor =
       (styleRecord.shadowColor as string) || 'var(--color-text-primary, currentColor)';
-    const shadowOffset = (styleRecord.shadowOffset as { width: number; height: number }) || { width: 0, height: 1 };
+    const shadowOffset = (styleRecord.shadowOffset as { width: number; height: number }) || {
+      width: 0,
+      height: 1,
+    };
     const shadowOpacity = (styleRecord.shadowOpacity as number) ?? 0.05;
     const shadowRadius = (styleRecord.shadowRadius as number) ?? 2;
     const elevation = (styleRecord.elevation as number) ?? 0;
@@ -327,7 +343,9 @@ interface IonicViewProps {
   accessibilityLabel?: string;
   accessibilityRole?: string;
   onPress?: () => void;
-  onLayout?: (e: { nativeEvent: { layout: { x: number; y: number; width: number; height: number } } }) => void;
+  onLayout?: (e: {
+    nativeEvent: { layout: { x: number; y: number; width: number; height: number } };
+  }) => void;
   onContentSizeChange?: (w: number, h: number) => void;
   collapsable?: boolean;
   pointerEvents?: 'box-none' | 'none' | 'box-only' | 'auto';
@@ -353,7 +371,7 @@ export const View = forwardRef<HTMLDivElement, IonicViewProps>(
   ({ style, className, children, testID, accessible, accessibilityLabel, role, ...rest }, ref) => {
     const { colors } = useTheme();
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
 
     return (
@@ -409,7 +427,7 @@ export const Text = forwardRef<HTMLSpanElement, IonicTextProps>(
   ({ style, className, children, testID, numberOfLines, ellipsizeMode, color, ...rest }, ref) => {
     const { colors } = useTheme();
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as TextStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as TextStyle)))
       : convertStyle(style as TextStyle);
 
     // Apply default text color if not overridden
@@ -419,13 +437,7 @@ export const Text = forwardRef<HTMLSpanElement, IonicTextProps>(
     };
 
     return (
-      <span
-        ref={ref}
-        className={className}
-        data-testid={testID}
-        style={finalStyle}
-        {...rest}
-      >
+      <span ref={ref} className={className} data-testid={testID} style={finalStyle} {...rest}>
         {children}
       </span>
     );
@@ -462,24 +474,27 @@ interface IonicTouchableOpacityProps {
  * Maintains TouchableOpacity's onPress behavior.
  */
 export const TouchableOpacity = forwardRef<HTMLButtonElement, IonicTouchableOpacityProps>(
-  ({
-    style,
-    className,
-    onPress,
-    onPressIn,
-    onPressOut,
-    onLongPress,
-    disabled = false,
-    activeOpacity = 0.7,
-    testID,
-    accessible,
-    accessibilityRole,
-    accessibilityState,
-    children,
-    ...rest
-  }, ref) => {
+  (
+    {
+      style,
+      className,
+      onPress,
+      onPressIn,
+      onPressOut,
+      onLongPress,
+      disabled = false,
+      activeOpacity = 0.7,
+      testID,
+      accessible,
+      accessibilityRole,
+      accessibilityState,
+      children,
+      ...rest
+    },
+    ref,
+  ) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
 
     const handleClick = useCallback(() => {
@@ -501,14 +516,14 @@ export const TouchableOpacity = forwardRef<HTMLButtonElement, IonicTouchableOpac
         data-testid={testID}
         disabled={disabled}
         style={mergeStyles(resolvedStyle, {
-            cursor: disabled ? 'not-allowed' : 'pointer',
-            opacity: disabled ? 0.5 : activeOpacity === 1 ? 1 : undefined,
-            border: 'none' as CSSProperties['border'],
-            background: 'transparent' as CSSProperties['background'],
-            padding: 0,
-            margin: 0,
-            ...(!disabled ? { transition: 'opacity 0.15s ease' } : {}),
-          })}
+          cursor: disabled ? 'not-allowed' : 'pointer',
+          opacity: disabled ? 0.5 : activeOpacity === 1 ? 1 : undefined,
+          border: 'none' as CSSProperties['border'],
+          background: 'transparent' as CSSProperties['background'],
+          padding: 0,
+          margin: 0,
+          ...(!disabled ? { transition: 'opacity 0.15s ease' } : {}),
+        })}
         onClick={handleClick}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
@@ -568,8 +583,8 @@ export const ActivityIndicator = ({
     >
       <IonSpinner
         name="circles"
-        color={resolvedColor as any}
-        style={{ width: spinSize, height: spinSize } as React.CSSProperties}
+        color={resolvedColor}
+        style={{ width: spinSize, height: spinSize }}
         aria-label={i18next.t('common.loading', { defaultValue: 'Loading' })}
       />
     </div>
@@ -605,33 +620,36 @@ interface IonicScrollViewProps {
  * Maintains ScrollView's scroll behavior.
  */
 export const ScrollView = forwardRef<HTMLIonContentElement, IonicScrollViewProps>(
-  ({
-    style,
-    className,
-    children,
-    testID,
-    showsHorizontalScrollIndicator,
-    showsVerticalScrollIndicator,
-    scrollEventThrottle,
-    onScroll,
-    contentContainerStyle,
-    bounces,
-    directionalLockEnabled,
-    horizontal,
-    pagingEnabled,
-    refreshControl,
-    onRefresh,
-    refreshing,
-    nestedScrollEnabled,
-    keyboardShouldPersistTaps,
-    ...rest
-  }, ref) => {
+  (
+    {
+      style,
+      className,
+      children,
+      testID,
+      showsHorizontalScrollIndicator,
+      showsVerticalScrollIndicator,
+      scrollEventThrottle,
+      onScroll,
+      contentContainerStyle,
+      bounces,
+      directionalLockEnabled,
+      horizontal,
+      pagingEnabled,
+      refreshControl,
+      onRefresh,
+      refreshing,
+      nestedScrollEnabled,
+      keyboardShouldPersistTaps,
+      ...rest
+    },
+    ref,
+  ) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
     const resolvedContentStyle = contentContainerStyle
       ? Array.isArray(contentContainerStyle)
-        ? mergeStyles(...contentContainerStyle.map(s => convertStyle(s as BaseStyle)))
+        ? mergeStyles(...contentContainerStyle.map((s) => convertStyle(s as BaseStyle)))
         : convertStyle(contentContainerStyle as BaseStyle)
       : undefined;
 
@@ -640,7 +658,7 @@ export const ScrollView = forwardRef<HTMLIonContentElement, IonicScrollViewProps
         ref={ref}
         className={className}
         data-testid={testID}
-        style={resolvedStyle as any}
+        style={resolvedStyle}
         contentClassName={resolvedContentStyle as any}
         scrollEvents={!!onScroll}
         onIonScroll={onScroll}
@@ -678,14 +696,18 @@ interface IonicImageProps {
 export const Image = React.forwardRef<HTMLImageElement, IonicImageProps>(
   ({ source, src, alt, style, className, testID, resizeMode, onLoad, onError, ...rest }, ref) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
 
     const imageSrc = source?.uri || src;
 
     const imgStyle: CSSProperties = {
       ...resolvedStyle,
-      objectFit: (resizeMode === 'cover' ? 'cover' : resizeMode === 'contain' ? 'contain' : 'stretch') as CSSProperties['objectFit'],
+      objectFit: (resizeMode === 'cover'
+        ? 'cover'
+        : resizeMode === 'contain'
+          ? 'contain'
+          : 'stretch') as CSSProperties['objectFit'],
     };
 
     return (
@@ -724,7 +746,7 @@ interface IonicSafeAreaViewProps {
 export const SafeAreaView = forwardRef<HTMLDivElement, IonicSafeAreaViewProps>(
   ({ style, className, children, testID, edges = { top: true, bottom: true }, ...rest }, ref) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
 
     const edgePadding: CSSProperties = {
@@ -766,14 +788,26 @@ interface IonicSectionProps {
  * IonicSection — wraps an IonList with optional header.
  * Maintains Section's grouped list behavior.
  */
-export const Section = ({ title, header, children, style, className, testID, ...rest }: IonicSectionProps) => {
+export const Section = ({
+  title,
+  header,
+  children,
+  style,
+  className,
+  testID,
+  ...rest
+}: IonicSectionProps) => {
   const resolvedStyle = Array.isArray(style)
-    ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+    ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
     : convertStyle(style as BaseStyle);
 
   return (
-    <IonList className={className} data-testid={testID} style={resolvedStyle as any} {...rest}>
-      {title && <IonItem><IonLabel slot="header">{title}</IonLabel></IonItem>}
+    <IonList className={className} data-testid={testID} style={resolvedStyle} {...rest}>
+      {title && (
+        <IonItem>
+          <IonLabel slot="header">{title}</IonLabel>
+        </IonItem>
+      )}
       {header}
       {children}
     </IonList>
@@ -829,16 +863,18 @@ export const Modal = ({
   ...rest
 }: IonicModalProps) => {
   const resolvedStyle = Array.isArray(style)
-    ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+    ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
     : convertStyle(style as BaseStyle);
 
   return (
     <IonModal
       isOpen={visible}
-      animation={animationType === 'slide' ? 'ion-slide' : animationType === 'fade' ? 'ion-fade' : undefined}
+      animation={
+        animationType === 'slide' ? 'ion-slide' : animationType === 'fade' ? 'ion-fade' : undefined
+      }
       onDidDismiss={onRequestClose}
       onDidPresent={onShow}
-      style={resolvedStyle as any}
+      style={resolvedStyle}
       data-testid={testID}
       {...(rest as any)}
     >
@@ -864,9 +900,20 @@ interface IonicKeyboardAvoidingViewProps {
  * Placeholder: can be enhanced with @ionic/react keyboard plugin.
  */
 export const KeyboardAvoidingView = forwardRef<HTMLDivElement, IonicKeyboardAvoidingViewProps>(
-  ({ style, className, children, testID, behavior = 'padding', keyboardVerticalOffset = 0, ...rest }, ref) => {
+  (
+    {
+      style,
+      className,
+      children,
+      testID,
+      behavior = 'padding',
+      keyboardVerticalOffset = 0,
+      ...rest
+    },
+    ref,
+  ) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
 
     // Simple padding-based approach; full implementation requires keyboard events
@@ -921,7 +968,11 @@ export const Alert = Object.assign(
     alert(
       title: string,
       message?: string,
-      buttons?: Array<{ text: string; style?: 'cancel' | 'default' | 'destructive'; onPress?: () => void }>,
+      buttons?: Array<{
+        text: string;
+        style?: 'cancel' | 'default' | 'destructive';
+        onPress?: () => void;
+      }>,
       _options?: { cancelable?: boolean },
     ) {
       if (typeof document === 'undefined') return;
@@ -958,7 +1009,8 @@ export const Alert = Object.assign(
       // Render buttons (non-cancel actions fire their onPress; cancel removes the toast)
       if (buttons && buttons.length > 0) {
         const btnRow = document.createElement('div');
-        btnRow.style.cssText = 'display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap;';
+        btnRow.style.cssText =
+          'display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap;';
         buttons.forEach((btn) => {
           const b = document.createElement('button');
           b.textContent = btn.text;
@@ -1003,7 +1055,7 @@ interface IonicLinkProps {
 export const Link = forwardRef<HTMLAnchorElement, IonicLinkProps>(
   ({ href, onPress, style, className, children, testID, ...rest }, ref) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as TextStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as TextStyle)))
       : convertStyle(style as TextStyle);
 
     return (
@@ -1032,7 +1084,15 @@ Link.displayName = 'Link';
 
 interface FlatListProps<T> {
   data?: readonly T[];
-  renderItem?: ({ item, index, separators }: { item: T; index: number; separators: any }) => React.ReactNode;
+  renderItem?: ({
+    item,
+    index,
+    separators,
+  }: {
+    item: T;
+    index: number;
+    separators: any;
+  }) => React.ReactNode;
   keyExtractor?: (item: T, index: number) => string;
   style?: StyleProp<BaseStyle>;
   className?: string;
@@ -1067,18 +1127,13 @@ export function FlatList<T = any>({
   ...rest
 }: FlatListProps<T>) {
   const resolvedStyle = Array.isArray(style)
-    ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+    ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
     : convertStyle(style as BaseStyle);
 
   const keys = data.map((item, index) => keyExtractor?.(item, index) ?? String(index));
 
   return (
-    <div
-      className={className}
-      data-testid={testID}
-      style={resolvedStyle}
-      {...rest}
-    >
+    <div className={className} data-testid={testID} style={resolvedStyle} {...rest}>
       {ListHeaderComponent}
       {data.length === 0 && ListEmptyComponent}
       {data.map((item, index) => (
@@ -1126,7 +1181,7 @@ export function SectionList<T = any>({
   ...rest
 }: SectionListProps<T>) {
   const resolvedStyle = Array.isArray(style)
-    ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+    ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
     : convertStyle(style as BaseStyle);
 
   return (
@@ -1136,7 +1191,11 @@ export function SectionList<T = any>({
           {renderSectionHeader?.({ section })}
           {section.data.map((item, index) => {
             const key = keyExtractor?.(item, index) ?? `${sectionIndex}-${index}`;
-            return <div key={key}>{renderItem?.({ item, index: sectionIndex * 1000 + index, section })}</div>;
+            return (
+              <div key={key}>
+                {renderItem?.({ item, index: sectionIndex * 1000 + index, section })}
+              </div>
+            );
           })}
         </React.Fragment>
       ))}
@@ -1163,7 +1222,7 @@ interface TouchableWithoutFeedbackProps {
 export const TouchableWithoutFeedback = forwardRef<HTMLDivElement, TouchableWithoutFeedbackProps>(
   ({ style, onPress, onPressIn, onPressOut, onLongPress, testID, children, ...rest }, ref) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
 
     return (
@@ -1206,14 +1265,20 @@ interface TouchableNativeFeedbackProps {
 export const TouchableNativeFeedback = forwardRef<HTMLButtonElement, TouchableNativeFeedbackProps>(
   ({ style, onPress, testID, children, ...rest }, ref) => {
     const resolvedStyle = Array.isArray(style)
-      ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(style as BaseStyle);
 
     return (
       <button
         ref={ref}
         data-testid={testID}
-        style={{ ...resolvedStyle, border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 }}
+        style={{
+          ...resolvedStyle,
+          border: 'none',
+          background: 'transparent',
+          cursor: 'pointer',
+          padding: 0,
+        }}
         onClick={onPress}
         {...rest}
       >
@@ -1246,15 +1311,29 @@ interface PressableProps {
  * Maps directly to TouchableOpacity on web.
  */
 export const Pressable = forwardRef<HTMLButtonElement, PressableProps>(
-  ({ style, onPress, onPressIn, onPressOut, onLongPress, delayPressIn, delayPressOut, disabled = false, testID, children, ...rest }, ref) => {
-    const resolvedStyle = typeof style === 'function'
-      ? (style as (state: { pressed: boolean }) => StyleProp<BaseStyle>)(
-          { pressed: false }
-        )
-      : style;
+  (
+    {
+      style,
+      onPress,
+      onPressIn,
+      onPressOut,
+      onLongPress,
+      delayPressIn,
+      delayPressOut,
+      disabled = false,
+      testID,
+      children,
+      ...rest
+    },
+    ref,
+  ) => {
+    const resolvedStyle =
+      typeof style === 'function'
+        ? (style as (state: { pressed: boolean }) => StyleProp<BaseStyle>)({ pressed: false })
+        : style;
 
     const finalStyle = Array.isArray(resolvedStyle)
-      ? mergeStyles(...resolvedStyle.map(s => convertStyle(s as BaseStyle)))
+      ? mergeStyles(...resolvedStyle.map((s) => convertStyle(s as BaseStyle)))
       : convertStyle(resolvedStyle as BaseStyle);
 
     return (
@@ -1355,7 +1434,14 @@ export const Animated = {
   timing: (_value: any, _config: any) => ({ start: (callback: () => void) => callback() }),
   spring: (_value: any, _config: any) => ({ start: (callback: () => void) => callback() }),
   delay: (_ms: number, animation: any) => animation,
-  sequence: (animations: any[]) => ({ start: (callback: () => void) => { for (const a of animations) { if (a.start) a.start(); } callback(); } }),
+  sequence: (animations: any[]) => ({
+    start: (callback: () => void) => {
+      for (const a of animations) {
+        if (a.start) a.start();
+      }
+      callback();
+    },
+  }),
 };
 
 // ─── Easing (web compatible) ────────────────────────────────────────────────
@@ -1373,10 +1459,14 @@ export const Easing = {
  * On the web, routing is handled by React Router; this no-op keeps type-check
  * green while we migrate those call-sites to Router.
  */
-export const Stack = (() => (props: { children?: React.ReactNode; screenOptions?: Record<string, unknown> }) =>
-  <>{props.children}</>
-) as unknown as {
-  (props: { children?: React.ReactNode; screenOptions?: Record<string, unknown> }): React.ReactElement;
+export const Stack = (() =>
+  (props: { children?: React.ReactNode; screenOptions?: Record<string, unknown> }) => (
+    <>{props.children}</>
+  )) as unknown as {
+  (props: {
+    children?: React.ReactNode;
+    screenOptions?: Record<string, unknown>;
+  }): React.ReactElement;
   Screen: (props: { name: string; options?: Record<string, unknown> }) => React.ReactElement;
   Group: (props: { children?: React.ReactNode }) => React.ReactElement;
 };
@@ -1384,42 +1474,49 @@ Stack.Screen = (() => null) as unknown as () => React.ReactElement;
 Stack.Group = ({ children }) => <>{children}</>;
 
 // ─── TextInput (web compatible) ────────────────────────────────────────────
-export const TextInput = React.forwardRef<HTMLTextAreaElement, any>(({
-  style,
-  placeholder,
-  placeholderTextColor,
-  multiline = false,
-  numberOfLines,
-  value,
-  onChangeText,
-  ...rest
-}, ref) => {
-  const { colors } = useAppTheme();
-  return (
-    <textarea
-      ref={ref}
-      placeholder={placeholder}
-      style={[
-        {
-          width: '100%',
-          minHeight: multiline ? 100 : 44,
-          padding: 12,
-          borderRadius: 12,
-          fontSize: 16,
-          color: colors.textPrimary,
-          backgroundColor: colors.surface,
-          border: `1px solid ${colors.border}`,
-          fontFamily: 'inherit',
-          resize: 'none',
-        },
-        ...(Array.isArray(style) ? style : [style]),
-      ] as any}
-      value={value}
-      onChange={(e) => onChangeText?.(e.target.value)}
-      {...rest}
-    />
-  );
-});
+export const TextInput = React.forwardRef<HTMLTextAreaElement, any>(
+  (
+    {
+      style,
+      placeholder,
+      placeholderTextColor,
+      multiline = false,
+      numberOfLines,
+      value,
+      onChangeText,
+      ...rest
+    },
+    ref,
+  ) => {
+    const { colors } = useAppTheme();
+    return (
+      <textarea
+        ref={ref}
+        placeholder={placeholder}
+        style={
+          [
+            {
+              width: '100%',
+              minHeight: multiline ? 100 : 44,
+              padding: 12,
+              borderRadius: 12,
+              fontSize: 16,
+              color: colors.textPrimary,
+              backgroundColor: colors.surface,
+              border: `1px solid ${colors.border}`,
+              fontFamily: 'inherit',
+              resize: 'none',
+            },
+            ...(Array.isArray(style) ? style : [style]),
+          ] as any
+        }
+        value={value}
+        onChange={(e) => onChangeText?.(e.target.value)}
+        {...rest}
+      />
+    );
+  },
+);
 TextInput.displayName = 'TextInput';
 
 // ─── IonIcon shim — accepts numeric size (RN-compatible) ──────────────────
@@ -1428,7 +1525,10 @@ TextInput.displayName = 'TextInput';
  * RN-style call-sites (`size={24}`) type-check against Ionic's string-only
  * `size` prop. Delegates to the real `IonIonIcon` from @ionic/react.
  */
-export const IonIcon = ({ size, ...rest }: {
+export const IonIcon = ({
+  size,
+  ...rest
+}: {
   size?: number | string;
   icon?: string;
   color?: string;
@@ -1450,16 +1550,21 @@ export type AnimationVariant = 'timing' | 'spring' | 'loop';
 export type AnimationType = 'timing' | 'spring';
 
 // ─── Switch (web toggle) ───────────────────────────────────────────────────
-export const Switch = React.forwardRef<HTMLButtonElement, {
-  value?: boolean;
-  onValueChange?: (v: boolean) => void;
-  style?: StyleProp<BaseStyle>;
-  disabled?: boolean;
-  ios?: { onTintColor?: string; thumbColor?: string };
-  [key: string]: unknown;
-}>(({ value = false, onValueChange, style, disabled, ...rest }, ref) => {
+export const Switch = React.forwardRef<
+  HTMLButtonElement,
+  {
+    value?: boolean;
+    onValueChange?: (v: boolean) => void;
+    style?: StyleProp<BaseStyle>;
+    disabled?: boolean;
+    ios?: { onTintColor?: string; thumbColor?: string };
+    [key: string]: unknown;
+  }
+>(({ value = false, onValueChange, style, disabled, ...rest }, ref) => {
   const { colors } = useAppTheme();
-  const resolvedStyle = Array.isArray(style) ? mergeStyles(...style.map(s => convertStyle(s as BaseStyle))) : convertStyle(style as BaseStyle);
+  const resolvedStyle = Array.isArray(style)
+    ? mergeStyles(...style.map((s) => convertStyle(s as BaseStyle)))
+    : convertStyle(style as BaseStyle);
   const handleChange = () => (onValueChange as ((v: boolean) => void) | undefined)?.(!value);
   return (
     <button
@@ -1478,19 +1583,21 @@ export const Switch = React.forwardRef<HTMLButtonElement, {
         cursor: 'pointer',
         transition: 'background-color 0.2s',
       })}
-      {...rest as any}
+      {...(rest as any)}
     >
-      <span style={{
-        position: 'absolute',
-        top: 2,
-        left: value ? 26 : 2,
-        width: 24,
-        height: 24,
-        borderRadius: 12,
-        backgroundColor: colors.surface,
-        transition: 'left 0.2s',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
-      }} />
+      <span
+        style={{
+          position: 'absolute',
+          top: 2,
+          left: value ? 26 : 2,
+          width: 24,
+          height: 24,
+          borderRadius: 12,
+          backgroundColor: colors.surface,
+          transition: 'left 0.2s',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
+        }}
+      />
     </button>
   );
 });
@@ -1498,10 +1605,14 @@ Switch.displayName = 'Switch';
 
 // ─── Linking (web stub) ────────────────────────────────────────────────────
 export const Linking = {
-  openURL: (url: string) => { window.open(url, '_blank'); return Promise.resolve({}); },
+  openURL: (url: string) => {
+    window.open(url, '_blank');
+    return Promise.resolve({});
+  },
   canOpenURL: (url: string) => Promise.resolve(typeof url === 'string' && url.length > 0),
   parse: (_url: string) => ({}),
-  createURL: (_path: string, _params?: Record<string, string>) => `${window.location.origin}${_path}`,
+  createURL: (_path: string, _params?: Record<string, string>) =>
+    `${window.location.origin}${_path}`,
 };
 
 // ─── PanResponder (web stub — no-op handlers) ─────────────────────────────

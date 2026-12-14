@@ -5,7 +5,7 @@
  */
 
 import { SessionEngine } from '@/domains/memorization/session-engine';
-import { MemorizationTarget, MemorizationTargetType } from '@/domains/memorization/entities';
+import type { MemorizationTarget, MemorizationTargetType } from '@/domains/memorization/entities';
 
 describe('useMemorizationSession — Passage Support (Phase 8.4)', () => {
   const passageTexts = [
@@ -114,12 +114,12 @@ describe('useMemorizationSession — Passage Support (Phase 8.4)', () => {
       engine.initPassage(passageTexts, 'target-1', 'passage');
       engine.startPreview();
 
-      const words0 = passageTexts[0].split(/\s+/).filter(w => w.length > 0);
+      const words0 = passageTexts[0].split(/\s+/).filter((w) => w.length > 0);
       expect(engine.getState().words).toEqual(words0);
       expect(engine.getState().totalWords).toBe(words0.length);
 
       engine.revealNextVerse();
-      const words1 = passageTexts[1].split(/\s+/).filter(w => w.length > 0);
+      const words1 = passageTexts[1].split(/\s+/).filter((w) => w.length > 0);
       expect(engine.getState().words).toEqual(words1);
       expect(engine.getState().totalWords).toBe(words1.length);
     });
@@ -189,7 +189,7 @@ describe('useMemorizationSession — Passage Support (Phase 8.4)', () => {
         chapter: mockTarget.reference.chapter,
         verse: mockTarget.reference.startVerse,
         translationId: mockTarget.reference.translationId,
-        words: passageTexts[0].split(/\s+/).filter(w => w.length > 0),
+        words: passageTexts[0].split(/\s+/).filter((w) => w.length > 0),
         revealedWords: new Set<number>(),
         wordsRevealed: 0,
         startTime: Date.now(),

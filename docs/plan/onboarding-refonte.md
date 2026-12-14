@@ -8,6 +8,7 @@
 ## Contrat
 
 ## Réalisation
+
 - Garder les routes d'authentification accessibles avant onboarding ; protéger les autres étapes sans marquer le parcours terminé prématurément. L'inscription avec confirmation e-mail ne doit pas simuler une session.
 - Illustrations vectorielles locales décoratives et adaptatives, textes traduits ; mise en page mobile et desktop avec contrôles accessibles et retour arrière.
 - Profil enregistré via le service existant, sans écraser ni recréer un profil existant ; couleurs via le store d'apparence. Reprendre traduction, séance et rappel existants.
@@ -16,6 +17,5 @@
 - Vérifier tests, build, navigation, authentification réelle/configuration absente, persistance, profils existants, accessibilité, formats mobile/desktop et contraste. Documenter les vérifications non réalisées.
 
 ## Démarrage du mode démo local
-
 
 Les illustrations narratives, les options de photo/couverture et les icônes natives restent à réaliser. Tous les parcours métier et la synchronisation réelle ne sont pas validés par ces changements.

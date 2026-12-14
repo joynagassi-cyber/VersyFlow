@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import {
   LOCAL_COVERS,
   searchCoverImages,
@@ -13,10 +8,7 @@ import {
   type CoverImage,
 } from '@/services/cover-images';
 import { ImageCropperDialog } from '@/components/profile/ImageCropperDialog';
-import {
-  readProfileMedia,
-  writeProfileMedia,
-} from '@/services/profile-media';
+import { readProfileMedia, writeProfileMedia } from '@/services/profile-media';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Camera01Icon as Camera, ImageCroppedIcon as Crop } from '@/components/ui/solar-icons';
 
@@ -133,10 +125,7 @@ export function ProfileCover({ owner }: { owner: string }) {
               type="button"
               className="pf-cover-btn"
               onClick={() => setCropSrc(shown.url)}
-              aria-label={t(
-                'settingsPolish.editCover',
-                'Changer la couverture',
-              )}
+              aria-label={t('settingsPolish.editCover', 'Changer la couverture')}
               title={t('settingsPolish.editCover', 'Changer la couverture')}
             >
               <DuoIcon icon={Crop} size={16} />
@@ -146,10 +135,7 @@ export function ProfileCover({ owner }: { owner: string }) {
             type="button"
             className="pf-cover-btn"
             onClick={() => setOpen(true)}
-            aria-label={t(
-              'settingsPolish.editCover',
-              'Changer la couverture',
-            )}
+            aria-label={t('settingsPolish.editCover', 'Changer la couverture')}
             title={t('settingsPolish.editCover', 'Changer la couverture')}
           >
             <DuoIcon icon={Camera} size={16} />
@@ -181,9 +167,7 @@ export function ProfileCover({ owner }: { owner: string }) {
       />
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="cover-dialog">
-          <DialogTitle>
-            {t('settingsPolish.editCover', 'Changer la couverture')}
-          </DialogTitle>
+          <DialogTitle>{t('settingsPolish.editCover', 'Changer la couverture')}</DialogTitle>
           <DialogDescription>
             {t(
               'settingsPolish.coverPrivacy',
@@ -195,9 +179,7 @@ export function ProfileCover({ owner }: { owner: string }) {
               {error}
             </p>
           )}
-          <h3>
-            {t('settingsPolish.localCovers', 'Sélection disponible hors ligne')}
-          </h3>
+          <h3>{t('settingsPolish.localCovers', 'Sélection disponible hors ligne')}</h3>
           <div className="cover-gallery">
             {LOCAL_COVERS.map((image) => (
               <button
@@ -211,19 +193,12 @@ export function ProfileCover({ owner }: { owner: string }) {
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="cover-upload"
-            onClick={() => file.current?.click()}
-          >
+          <button type="button" className="cover-upload" onClick={() => file.current?.click()}>
             {t('settingsPolish.uploadCover', 'Importer ma propre image')}
           </button>
           <input
             ref={file}
-            aria-label={t(
-              'settingsPolish.uploadCover',
-              'Importer ma propre image',
-            )}
+            aria-label={t('settingsPolish.uploadCover', 'Importer ma propre image')}
             type="file"
             accept="image/jpeg,image/png,image/webp"
             hidden
@@ -246,25 +221,17 @@ export function ProfileCover({ owner }: { owner: string }) {
             <div>
               <input
                 id="cover-query"
-                aria-label={t(
-                  'settingsPolish.searchCover',
-                  'Rechercher une couverture',
-                )}
+                aria-label={t('settingsPolish.searchCover', 'Rechercher une couverture')}
                 maxLength={100}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={t(
-                  'settingsPolish.coverPlaceholder',
-                  'Montagnes, forêt, mer…',
-                )}
+                placeholder={t('settingsPolish.coverPlaceholder', 'Montagnes, forêt, mer…')}
               />
               <button type="submit">{t('common.search', 'Rechercher')}</button>
             </div>
           </form>
           {status === 'loading' && (
-            <p role="status">
-              {t('settingsPolish.coverLoading', 'Recherche des images…')}
-            </p>
+            <p role="status">{t('settingsPolish.coverLoading', 'Recherche des images…')}</p>
           )}
           {status === 'error' && (
             <p role="status">
@@ -290,12 +257,7 @@ export function ProfileCover({ owner }: { owner: string }) {
                 onClick={() => void choose(image)}
                 aria-label={image.title}
               >
-                <img
-                  loading="lazy"
-                  src={image.url}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                />
+                <img loading="lazy" src={image.url} alt="" referrerPolicy="no-referrer" />
                 <span>{image.title}</span>
                 <small>
                   {image.artist} · {image.license}

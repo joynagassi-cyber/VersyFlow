@@ -111,8 +111,7 @@ export function formatVerseKey(key: string, lang?: string | number): string {
       : i18next.resolvedLanguage || i18next.language || 'fr';
   const base = rawLang.split('-')[0].toLowerCase();
   const names = STATIC_BOOK_NAMES.get(bookId);
-  const fullBookName =
-    names?.[rawLang] ?? names?.[base] ?? names?.fr ?? names?.en ?? m[1];
+  const fullBookName = names?.[rawLang] ?? names?.[base] ?? names?.fr ?? names?.en ?? m[1];
   return `${fullBookName} ${m[2]}:${m[3]}`;
 }
 

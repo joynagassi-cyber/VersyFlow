@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { Card } from '@/components/ui/card';
 import FullScreenPage from '@/components/layout/FullScreenPage';
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }));
-vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (_key: string, fallback: string) => fallback }) }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (_key: string, fallback: string) => fallback }),
+}));
 afterEach(cleanup);
 describe('surfaces éditoriales partagées', () => {
   it('le composant Card n’impose plus de verre ni de grosse ombre', () => {
@@ -17,7 +19,9 @@ describe('surfaces éditoriales partagées', () => {
     const { container } = render(<FullScreenPage title="Genèse">Chapitre 50</FullScreenPage>);
     expect(container.querySelector('.ion-page')?.className).toContain('!h-dvh');
     expect(container.querySelector('.ion-page')?.className).toContain('!flex-col');
-    expect(container.querySelector('.app-canvas')?.className).toContain('min-h-0 flex-1 overflow-y-auto');
+    expect(container.querySelector('.app-canvas')?.className).toContain(
+      'min-h-0 flex-1 overflow-y-auto',
+    );
     expect(container.querySelector('.app-canvas')?.className).not.toContain('h-full');
   });
   it('les surfaces historiques et les en-têtes partagent le nouveau matériau sans capsule', () => {

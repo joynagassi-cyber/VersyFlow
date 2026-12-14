@@ -15,7 +15,13 @@ export interface Recommendation {
 
 export interface RecommendationContext {
   recordId: string;
-  verification?: { score: number; correctWords: string[]; missingWords: string[]; extraWords: string[]; substitutedWords: Array<{ expected: string; got: string }> };
+  verification?: {
+    score: number;
+    correctWords: string[];
+    missingWords: string[];
+    extraWords: string[];
+    substitutedWords: Array<{ expected: string; got: string }>;
+  };
   fatigueLevel?: number;
   wordFailures?: Array<{ word: string; failCount: number }>;
 }

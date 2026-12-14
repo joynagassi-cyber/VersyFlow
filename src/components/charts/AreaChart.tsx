@@ -53,7 +53,8 @@ export function AreaChart({
   const span = max - min || 1;
 
   const points = data.map((point, index) => ({
-    x: data.length === 1 ? width / 2 : padding + (index / (data.length - 1)) * (width - padding * 2),
+    x:
+      data.length === 1 ? width / 2 : padding + (index / (data.length - 1)) * (width - padding * 2),
     y: padding + (1 - (point.value - min) / span) * (height - padding * 2),
   }));
 
@@ -106,7 +107,11 @@ export function AreaChart({
       {showDots &&
         points.map((point, index) => (
           <circle key={index} cx={point.x} cy={point.y} r="3" fill={color}>
-            <title>{describe ? describe(data[index], index) : `${data[index].label} : ${data[index].value}`}</title>
+            <title>
+              {describe
+                ? describe(data[index], index)
+                : `${data[index].label} : ${data[index].value}`}
+            </title>
           </circle>
         ))}
     </svg>

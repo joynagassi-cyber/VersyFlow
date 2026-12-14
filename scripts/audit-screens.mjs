@@ -175,7 +175,11 @@ function auditScreen(file, overrideSource) {
     'Pas deux h1 dans un même écran',
     'BLOCKING',
     h1Count > 1 ? false : null,
-    h1Count > 1 ? `${h1Count} h1 dans le fichier` : h1Count === 1 ? 'un seul h1 local' : 'titre porté par la coquille',
+    h1Count > 1
+      ? `${h1Count} h1 dans le fichier`
+      : h1Count === 1
+        ? 'un seul h1 local'
+        : 'titre porté par la coquille',
   );
 
   // Un onglet n'a pas de coquille titrante : son titre est un h1 DANS le corps.
@@ -185,11 +189,21 @@ function auditScreen(file, overrideSource) {
     'La région principale est nommée par la coquille',
     'BLOCKING',
     usesShell ? true : isTab ? true : null,
-    usesShell ? 'coquille partagée (main + nav nommés)' : isTab ? 'sous `TabLayout` (main nommé)' : 'écran hors coquille',
+    usesShell
+      ? 'coquille partagée (main + nav nommés)'
+      : isTab
+        ? 'sous `TabLayout` (main nommé)'
+        : 'écran hors coquille',
   );
 
   const dupH1 = count(src, /<h1[\s>]/g) > 1;
-  add('A01b', 'Pas deux h1 dans un même écran', 'BLOCKING', dupH1 ? false : true, `${count(src, /<h1[\s>]/g)} h1`);
+  add(
+    'A01b',
+    'Pas deux h1 dans un même écran',
+    'BLOCKING',
+    dupH1 ? false : true,
+    `${count(src, /<h1[\s>]/g)} h1`,
+  );
 
   add(
     'A02',
@@ -206,7 +220,7 @@ function auditScreen(file, overrideSource) {
     'Titre traduit avec repli lisible',
     'MINOR',
     rawKey ? false : true,
-    rawKey ? "clé `t()` sans valeur de repli" : 'repli fourni ou littéral',
+    rawKey ? 'clé `t()` sans valeur de repli' : 'repli fourni ou littéral',
   );
 
   /* --- B · Couleur et contraste (statique) ------------------------------ */
@@ -225,15 +239,18 @@ function auditScreen(file, overrideSource) {
 
   // Une information portée par la couleur seule : un état rendu uniquement par
   // une classe de couleur, sans texte ni icône qui le nomme.
-  const colourOnlyState = /className=\{?`?[^`"']*\b(bg|text)-(error|success|warning)\b(?![^`"']*\b(text|aria|title|hidden|sr-only))/.test(
-    src,
-  );
+  const colourOnlyState =
+    /className=\{?`?[^`"']*\b(bg|text)-(error|success|warning)\b(?![^`"']*\b(text|aria|title|hidden|sr-only))/.test(
+      src,
+    );
   add(
     'B04',
     'L’état n’est jamais porté par la couleur seule',
     'BLOCKING',
     colourOnlyState ? null : true,
-    colourOnlyState ? 'à vérifier : une classe d’état sans libellé proche' : 'aucun état coloré isolé',
+    colourOnlyState
+      ? 'à vérifier : une classe d’état sans libellé proche'
+      : 'aucun état coloré isolé',
   );
 
   /* --- C · Typographie -------------------------------------------------- */
@@ -259,9 +276,7 @@ function auditScreen(file, overrideSource) {
   // choisi sa forme — le reproche ne vaut que pour la coquille commune.
   const shellDefaultsWide = /<FamilyHubPage\b/.test(src);
   const wideFamily =
-    !shellDefaultsWide &&
-    /\/(analytics|progress|mastery)\b/.test(file) &&
-    !/Skeleton/.test(src);
+    !shellDefaultsWide && /\/(analytics|progress|mastery)\b/.test(file) && !/Skeleton/.test(src);
   add(
     'C04',
     'La mesure de colonne est choisie pour la nature de l’écran',
@@ -351,7 +366,9 @@ function auditScreen(file, overrideSource) {
     (/useState<[^>]*\|\s*null>/.test(src) && /'–'|"—"|\u2014/.test(src));
 
   const hasError =
-    /role="alert"|<LocalReadError\b/.test(src) || /\w*[Ff]ailed\s*&&\s*\(\s*<(?:EmptyState|p)\b/.test(src) || /\w*[Ss]tatus\s*===\s*'error'\s*\?\s*\(\s*<EmptyState\b/.test(src) ||
+    /role="alert"|<LocalReadError\b/.test(src) ||
+    /\w*[Ff]ailed\s*&&\s*\(\s*<(?:EmptyState|p)\b/.test(src) ||
+    /\w*[Ss]tatus\s*===\s*'error'\s*\?\s*\(\s*<EmptyState\b/.test(src) ||
     // Lever une erreur, pas l'effacer : `setLoadError(null)` remet l'écran
     // au repos et ne dit rien à l'utilisateur.
     /set(Load|Sync)?Error\((?!null|undefined|''|"")/.test(src) ||
@@ -363,7 +380,8 @@ function auditScreen(file, overrideSource) {
     // visible : l'utilisateur lit « — », pas « 0 ».
     // Le motif « inconnu » : le `catch` remet les compteurs à `null` ET
     // l'écran affiche « — ». Un `setX(null)` sans tiret ne se voit pas.
-    (/catch\s*\([\s\S]{0,400}?set[A-Z]\w*\(null\)/.test(src) && /['"][—–]['"]|\u2014|\u2013/.test(src));
+    (/catch\s*\([\s\S]{0,400}?set[A-Z]\w*\(null\)/.test(src) &&
+      /['"][—–]['"]|\u2014|\u2013/.test(src));
   // Un `catch` seul ne suffit PAS : avaler l'erreur est le défaut, pas la
   // correction. Il faut une surface visible (alerte, message, valeur « — »).
 
@@ -372,14 +390,22 @@ function auditScreen(file, overrideSource) {
     'État vide : une branche existe (composant, en ligne ou garde)',
     'BLOCKING',
     listScreen ? hasEmpty : null,
-    !listScreen ? 'pas une liste : aucun état vide attendu' : hasEmpty ? 'branche vide présente' : 'aucune branche vide',
+    !listScreen
+      ? 'pas une liste : aucun état vide attendu'
+      : hasEmpty
+        ? 'branche vide présente'
+        : 'aucune branche vide',
   );
   add(
     'E01b',
     'État de chargement : un squelette ou un état nommé',
     'BLOCKING',
     asyncScreen ? hasSkeleton : null,
-    !asyncScreen ? 'aucun chargement différé' : hasSkeleton ? 'chargement réservé' : 'aucun état de chargement',
+    !asyncScreen
+      ? 'aucun chargement différé'
+      : hasSkeleton
+        ? 'chargement réservé'
+        : 'aucun état de chargement',
   );
   add(
     'E01c',
@@ -400,7 +426,9 @@ function auditScreen(file, overrideSource) {
     // l'écran la montre ailleurs.
     /id === 'settings'|currentTab|=== 'settings'/.test(src) ||
     // Une phrase qui dit comment activer, à proximité du contrôle.
-    /(?:activez|activer|connectez-vous|choisissez|selectionnez|sélectionnez)[\s\S]{0,80}(?:pour|afin)/i.test(src) ||
+    /(?:activez|activer|connectez-vous|choisissez|selectionnez|sélectionnez)[\s\S]{0,80}(?:pour|afin)/i.test(
+      src,
+    ) ||
     // Soit un ternaire dans le LIBELLÉ du contrôle désactivé
     // (`{busy ? 'Chargement…' : 'Créer mon compte'}`) : le bouton dit alors
     // lui-même pourquoi il ne répond pas.
@@ -411,9 +439,12 @@ function auditScreen(file, overrideSource) {
     'Un élément désactivé explique comment l’activer',
     'MAJOR',
     disabledCount === 0 ? null : explains,
-    disabledCount === 0 ? 'aucun disabled' : explains ? 'explication proche' : `${disabledCount} disabled muet(s)`,
+    disabledCount === 0
+      ? 'aucun disabled'
+      : explains
+        ? 'explication proche'
+        : `${disabledCount} disabled muet(s)`,
   );
-
 
   /* --- F · Formulaire ---------------------------------------------------- */
 
@@ -428,7 +459,13 @@ function auditScreen(file, overrideSource) {
       `${labelled} libellé(s) pour ${inputs} champ(s)`,
     );
     const invalid = /aria-invalid/.test(src);
-    add('F03', 'Un champ en erreur le dit', 'MAJOR', invalid ? true : null, invalid ? 'aria-invalid posé' : 'pas de champ en erreur ici');
+    add(
+      'F03',
+      'Un champ en erreur le dit',
+      'MAJOR',
+      invalid ? true : null,
+      invalid ? 'aria-invalid posé' : 'pas de champ en erreur ici',
+    );
   }
 
   /* --- H · Clavier ------------------------------------------------------- */
@@ -446,7 +483,11 @@ function auditScreen(file, overrideSource) {
     'Une surface superposée se ferme avec Échap',
     'BLOCKING',
     overlay ? escape : null,
-    overlay ? (escape ? 'Échap traité' : 'aucune fermeture au clavier') : 'pas de surface superposée',
+    overlay
+      ? escape
+        ? 'Échap traité'
+        : 'aucune fermeture au clavier'
+      : 'pas de surface superposée',
   );
 
   const focusableOverlay = overlay
@@ -457,7 +498,11 @@ function auditScreen(file, overrideSource) {
     'Le focus entre dans la surface ouverte',
     'MAJOR',
     overlay ? focusableOverlay : null,
-    overlay ? (focusableOverlay ? 'focus déplacé' : 'le focus reste derrière') : 'pas de surface superposée',
+    overlay
+      ? focusableOverlay
+        ? 'focus déplacé'
+        : 'le focus reste derrière'
+      : 'pas de surface superposée',
   );
 
   /* --- J · Plateforme ---------------------------------------------------- */
@@ -501,8 +546,9 @@ function auditScreen(file, overrideSource) {
 
   const route = file === 'app/(tabs)/' ? null : null;
   const declared =
-    [...lazyImports.values()].some((imp) => imp === file.replace(/^app\//, '../app/') || imp === file) ||
-    routePaths.length === 0;
+    [...lazyImports.values()].some(
+      (imp) => imp === file.replace(/^app\//, '../app/') || imp === file,
+    ) || routePaths.length === 0;
   add(
     'R01',
     'L’écran est atteignable (route déclarée)',
@@ -561,7 +607,9 @@ function selfTest() {
       // Le défaut injecté doit être VU : la règle doit passer de PASS à
       // quelque chose d'autre (false, ou null si elle ne s'applique plus).
       ok: base.checks.find((c) => c.id === expectation.id)?.ok === true && !stillPasses,
-      detail: stillPasses ? `${expectation.id} ne voit pas : ${label}` : `${expectation.id} voit : ${label}`,
+      detail: stillPasses
+        ? `${expectation.id} ne voit pas : ${label}`
+        : `${expectation.id} voit : ${label}`,
     });
   };
 
@@ -575,17 +623,22 @@ function selfTest() {
   // 2. Retirer l'état d'erreur.
   mutate(
     'suppression de l’état d’erreur',
-    (src) => src.replace(/<LocalReadError\b/g, '<HiddenReadState').replace(/role="alert"/g, 'role="presentation"'),
+    (src) =>
+      src
+        .replace(/<LocalReadError\b/g, '<HiddenReadState')
+        .replace(/role="alert"/g, 'role="presentation"'),
     { id: 'E01c' },
   );
 
   // 3. A record-read failure rendered as an empty success list must be seen.
   mutate(
     'panne affichée comme une liste vide',
-    (src) => src.replace(/<LocalReadError\b/g, '<HiddenReadState')
-      .replace(/setFavoriteStatus\('error'\)/g, "setFavoriteStatus('ready')")
-      .replace(/setStatus\('error'\)/g, "setStatus('ready')")
-      .replace(/role="alert"/g, 'role="presentation"'),
+    (src) =>
+      src
+        .replace(/<LocalReadError\b/g, '<HiddenReadState')
+        .replace(/setFavoriteStatus\('error'\)/g, "setFavoriteStatus('ready')")
+        .replace(/setStatus\('error'\)/g, "setStatus('ready')")
+        .replace(/role="alert"/g, 'role="presentation"'),
     { id: 'E01c' },
   );
 
@@ -601,7 +654,9 @@ function selfTest() {
 
 /* ------------------------------------------------------------------ sortie */
 
-const results = screens.map((f) => auditScreen(f)).sort((a, b) => a.score - b.score || a.file.localeCompare(b.file));
+const results = screens
+  .map((f) => auditScreen(f))
+  .sort((a, b) => a.score - b.score || a.file.localeCompare(b.file));
 const drift = selfTest();
 
 if (JSON_ONLY) {
@@ -698,7 +753,9 @@ if (!ONLY) {
   writeFileSync(join(root, 'docs/design/PLAYBOOK-SCREENS.md'), lines.join('\n'));
 }
 
-console.log(`Écrans : ${results.length} · moyenne ${average}/100 · ${failed.length} avec un manque bloquant · ${clean.length} sans manque mesuré`);
+console.log(
+  `Écrans : ${results.length} · moyenne ${average}/100 · ${failed.length} avec un manque bloquant · ${clean.length} sans manque mesuré`,
+);
 for (const r of results.slice(0, 8)) {
   const missing = [...r.failedBlocking, ...r.failedMajor].join(', ') || '—';
   console.log(`  ${String(r.score).padStart(3)}  ${r.file.replace(/^app\//, '')}  → ${missing}`);

@@ -163,9 +163,7 @@ const currentGenerated = existsSync(generatedFile) ? readFileSync(generatedFile,
 
 /** Date d'import déjà enregistrée pour une scène (évite un diff inutile). */
 function existingImportDate(id) {
-  const m = currentGenerated.match(
-    new RegExp(`id: '${id}'[\\s\\S]{0,300}?importedAt: '([^']+)'`),
-  );
+  const m = currentGenerated.match(new RegExp(`id: '${id}'[\\s\\S]{0,300}?importedAt: '([^']+)'`));
   return m ? m[1] : now;
 }
 
@@ -249,5 +247,7 @@ if (missing) {
   console.log(`Déposer les sources dans ${staging} puis relancer ce script.`);
 }
 if (!imported.length) {
-  console.log('Aucun fichier livré : le catalogue reste sans catégorie photo (aucune image cassée).');
+  console.log(
+    'Aucun fichier livré : le catalogue reste sans catégorie photo (aucune image cassée).',
+  );
 }

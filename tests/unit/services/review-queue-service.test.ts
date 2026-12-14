@@ -8,9 +8,10 @@
  */
 
 import { ReviewQueueService } from '@/services/review-queue-service';
-import { IFsrsEngine, FsrsState, FsrsReview } from '@/domains/fsrs';
-import { IStorage } from '@/infrastructure/storage/storage-types';
-import { MemorizationService, MemorizationRecord } from '@/domains/memorization';
+import type { IFsrsEngine, FsrsState, FsrsReview } from '@/domains/fsrs';
+import type { IStorage } from '@/infrastructure/storage/storage-types';
+import type { MemorizationRecord } from '@/domains/memorization';
+import { MemorizationService } from '@/domains/memorization';
 
 /**
  * Moteur FSRS stub qui respecte l'interface IFsrsEngine.
@@ -134,11 +135,17 @@ function buildService(records: MemorizationRecord[], engine: IFsrsEngine): Revie
   const recommendor = {
     recommend: () => ({ strategy: 'progressive-masking', confidence: 0.6, rationale: 'stub' }),
   } as never;
-  return new ReviewQueueService(memorizationService, engine, 'default', fatigueDetector, recommendor);
+  return new ReviewQueueService(
+    memorizationService,
+    engine,
+    'default',
+    fatigueDetector,
+    recommendor,
+  );
 }
 
 describe('ReviewQueueService.getPrioritizedQueue (Phase 3 — 3.1)', () => {
-  it('trier les records par ordre d\'urgence FSRS : les records overdue arrivent avant les records planifiés', async () => {
+  it("trier les records par ordre d'urgence FSRS : les records overdue arrivent avant les records planifiés", async () => {
     const heavyOverdue = makeRecord('heavy-overdue', 5, 0.3, 0.5); // overdue de 5 jours
     const lightOverdue = makeRecord('light-overdue', 1, 0.5, 1); // overdue de 1 jour
     // Record planifié dans le futur (non du) : on force nextReviewAt dans le futur
@@ -159,7 +166,7 @@ describe('ReviewQueueService.getPrioritizedQueue (Phase 3 — 3.1)', () => {
     expect(heavyIdx).toBeLessThan(lightIdx);
   });
 
-  it('trier par ordre décroissant du score d\'urgence (highest urgencyScore first)', async () => {
+  it("trier par ordre décroissant du score d'urgence (highest urgencyScore first)", async () => {
     const a = makeRecord('a', 1, 0.6, 1); // overdue 1 jour
     const b = makeRecord('b', 2, 0.4, 0.8); // overdue 2 jours → plus urgent
     const c = makeRecord('c', 4, 0.2, 0.5); // overdue 4 jours → le plus urgent
@@ -188,7 +195,7 @@ describe('ReviewQueueService.getPrioritizedQueue (Phase 3 — 3.1)', () => {
     expect(queue.map((i) => i.id)).toEqual(['due', 'mastered-due']);
   });
 
-  it('retourner une file vide quand aucun record n\'est du', async () => {
+  it("retourner une file vide quand aucun record n'est du", async () => {
     const notDue = makeRecord('not-due', 0, 0.9, 5);
     notDue.nextReviewAt = Date.now() + 3 * 86400000; // planifié dans 3 jours → non du
     const service = buildService([notDue], new StubFsrsEngine());
@@ -197,7 +204,7 @@ describe('ReviewQueueService.getPrioritizedQueue (Phase 3 — 3.1)', () => {
     expect(queue).toHaveLength(0);
   });
 
-  it('fonctionner avec n\'importe quelle implémentation de IFsrsEngine (aucun import concret requis)', async () => {
+  it("fonctionner avec n'importe quelle implémentation de IFsrsEngine (aucun import concret requis)", async () => {
     const records = [makeRecord('x', 1, 0.5, 1)];
     const service = buildService(records, new StubFsrsEngine());
     expect(service).toBeDefined();

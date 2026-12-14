@@ -37,9 +37,7 @@ describe('mock mode composition', () => {
     const { seedMockDatabase } = await import('@/dev/mock/seed');
     seedMockDatabase({ force: true });
 
-    const { getMemorizationService } = await import(
-      '@/services/memorization-service-factory'
-    );
+    const { getMemorizationService } = await import('@/services/memorization-service-factory');
     const service = getMemorizationService('default');
 
     const due = await service.getDueRecords();

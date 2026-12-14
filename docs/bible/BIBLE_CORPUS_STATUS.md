@@ -5,11 +5,11 @@
 
 ## Summary
 
-| Dataset | Language | Status | Verses | Checksum |
-|---------|----------|--------|--------|----------|
-| lsg | fr | BUILT ✓ | 31,170 | `96d1f2e2f3d6` |
-| ostervald | fr | BUILT ✓ | 31,107 | `72766156e213` |
-| darby | fr | BUILT ✓ | 31,170 | `cbc2ddbccc69` |
+| Dataset   | Language | Status  | Verses | Checksum       |
+| --------- | -------- | ------- | ------ | -------------- |
+| lsg       | fr       | BUILT ✓ | 31,170 | `96d1f2e2f3d6` |
+| ostervald | fr       | BUILT ✓ | 31,107 | `72766156e213` |
+| darby     | fr       | BUILT ✓ | 31,170 | `cbc2ddbccc69` |
 
 **3 / 3 datasets built. No failures.**
 
@@ -23,12 +23,12 @@ do not block the build.
 
 ## Excluded (licence-restricted, metadata only)
 
-| Translation | Language | Reason |
-|-------------|----------|--------|
-| Parole de Vie 2017 | fr | LICENSE_REQUIRED |
-| Bible du Semeur 2015 | fr | LICENSE_REQUIRED |
-| Segond 21 | fr | LICENSE_REQUIRED |
-| TOB | fr | LICENSE_REQUIRED |
+| Translation          | Language | Reason           |
+| -------------------- | -------- | ---------------- |
+| Parole de Vie 2017   | fr       | LICENSE_REQUIRED |
+| Bible du Semeur 2015 | fr       | LICENSE_REQUIRED |
+| Segond 21            | fr       | LICENSE_REQUIRED |
+| TOB                  | fr       | LICENSE_REQUIRED |
 
 See `docs/bible/EXCLUDED_TRANSLATIONS.md` for details.
 

@@ -20,10 +20,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import {
-  PLAYABLE_STRATEGIES,
-  type PlayableStrategy,
-} from '@/capabilities/memory/use-memory';
+import { PLAYABLE_STRATEGIES, type PlayableStrategy } from '@/capabilities/memory/use-memory';
 import {
   EyeIcon as Eye,
   SparklesIcon as Sparkles,
@@ -97,9 +94,14 @@ export default function MemorizationStartScreen() {
   const chapter = Number(params.get('chapter') ?? 0);
   const verseStart = Number(params.get('verseStart') ?? params.get('verse') ?? 0);
   const verseEnd = Number(params.get('verseEnd') ?? 0) || verseStart;
-  const hasCoordinates = Boolean(bookId) && Number.isInteger(chapter) && chapter > 0
-    && Number.isInteger(verseStart) && verseStart > 0
-    && Number.isInteger(verseEnd) && verseEnd >= verseStart;
+  const hasCoordinates =
+    Boolean(bookId) &&
+    Number.isInteger(chapter) &&
+    chapter > 0 &&
+    Number.isInteger(verseStart) &&
+    verseStart > 0 &&
+    Number.isInteger(verseEnd) &&
+    verseEnd >= verseStart;
 
   const requested = params.get('strategy') as ExerciseStrategy | null;
   const [selected, setSelected] = useState<ExerciseStrategy>(
@@ -124,11 +126,17 @@ export default function MemorizationStartScreen() {
     }
     setLoading(true);
     if (status === 'loading') return;
-    if (status !== 'ready') { setFailed(true); setLoading(false); return; }
+    if (status !== 'ready') {
+      setFailed(true);
+      setLoading(false);
+      return;
+    }
     void getChapter(bookId, chapter)
       .then((data) => {
         if (cancelled) return;
-        const verses = (data?.verses ?? []).filter((v) => v.number >= verseStart && v.number <= verseEnd);
+        const verses = (data?.verses ?? []).filter(
+          (v) => v.number >= verseStart && v.number <= verseEnd,
+        );
         if (verses.length !== verseEnd - verseStart + 1) {
           setFailed(true);
           return;
@@ -186,14 +194,30 @@ export default function MemorizationStartScreen() {
         )}
 
         {!loading && failed && (
-          <EmptyState tone="inline" title={t('practice.passageUnavailable')} description={t('practice.passageUnavailableHint')} actionLabel={t('common.retry')} onAction={() => { reload(); setAttempt((value) => value + 1); }} />
+          <EmptyState
+            tone="inline"
+            title={t('practice.passageUnavailable')}
+            description={t('practice.passageUnavailableHint')}
+            actionLabel={t('common.retry')}
+            onAction={() => {
+              reload();
+              setAttempt((value) => value + 1);
+            }}
+          />
         )}
         {!loading && !hasCoordinates && (
-          <p className="max-w-prose text-base leading-relaxed text-text-secondary">{t('memory.noVerseChosenHint', 'Choisissez un verset dans la Bible : la méthode s’appliquera à son texte.')}</p>
+          <p className="max-w-prose text-base leading-relaxed text-text-secondary">
+            {t(
+              'memory.noVerseChosenHint',
+              'Choisissez un verset dans la Bible : la méthode s’appliquera à son texte.',
+            )}
+          </p>
         )}
 
         <fieldset>
-          <legend className="mb-4 font-serif text-xl">{t('memory.chooseMethod', 'Choisir une méthode')}</legend>
+          <legend className="mb-4 font-serif text-xl">
+            {t('memory.chooseMethod', 'Choisir une méthode')}
+          </legend>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {STRATEGIES.map((s) => {
               const active = selected === s.id;
@@ -222,7 +246,9 @@ export default function MemorizationStartScreen() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="card-title block">{t(s.key, s.id)}</span>
-                      <span className="mt-1 block text-sm text-text-muted">{t(s.detail, s.id)}</span>
+                      <span className="mt-1 block text-sm text-text-muted">
+                        {t(s.detail, s.id)}
+                      </span>
                     </span>
                   </label>
                 </Tilt3DCard>
@@ -231,8 +257,18 @@ export default function MemorizationStartScreen() {
           </div>
         </fieldset>
 
-        {hasCoordinates && (loading || failed) && <p id="method-blocked" className="text-sm text-text-secondary">{t('practice.startBlocked')}</p>}
-        <Button variant="default" className="min-h-12 w-full whitespace-normal" disabled={hasCoordinates && (loading || failed || !verseText)} aria-describedby={hasCoordinates && (loading || failed) ? 'method-blocked' : undefined} onClick={start}>
+        {hasCoordinates && (loading || failed) && (
+          <p id="method-blocked" className="text-sm text-text-secondary">
+            {t('practice.startBlocked')}
+          </p>
+        )}
+        <Button
+          variant="default"
+          className="min-h-12 w-full whitespace-normal"
+          disabled={hasCoordinates && (loading || failed || !verseText)}
+          aria-describedby={hasCoordinates && (loading || failed) ? 'method-blocked' : undefined}
+          onClick={start}
+        >
           {hasCoordinates
             ? t('memory.start', 'Commencer')
             : t('memory.chooseVerse', 'Choisir un verset')}

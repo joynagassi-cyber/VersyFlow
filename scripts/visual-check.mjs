@@ -68,7 +68,10 @@ const ROUTES = arg('routes', DEFAULT_ROUTES.join(','))
   .filter(Boolean);
 
 const slug = (route) =>
-  route.replace(/^\//, '').replace(/[/?=&]+/g, '-').replace(/-$/, '') || 'racine';
+  route
+    .replace(/^\//, '')
+    .replace(/[/?=&]+/g, '-')
+    .replace(/-$/, '') || 'racine';
 
 let chromium;
 try {

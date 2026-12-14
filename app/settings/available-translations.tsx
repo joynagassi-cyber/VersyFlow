@@ -74,9 +74,11 @@ export default function AvailableTranslationsScreen() {
 
   const loadStatsFor = (id: string) => {
     if (Object.prototype.hasOwnProperty.call(stats, id)) return; // already fetched (even null = not available)
-    void getTranslationStats(id).then((result) => {
-      setStats((prev) => ({ ...prev, [id]: result }));
-    }).catch(() => setStats((prev) => ({...prev, [id]: null})));
+    void getTranslationStats(id)
+      .then((result) => {
+        setStats((prev) => ({ ...prev, [id]: result }));
+      })
+      .catch(() => setStats((prev) => ({ ...prev, [id]: null })));
   };
   const toggleDetail = (id: string) => {
     setExpanded((prev) => {
@@ -113,22 +115,24 @@ export default function AvailableTranslationsScreen() {
         id: entry.id,
         available: await isBibleAvailable(entry.id),
       })),
-    ).then((results) => {
-      if (cancelled) return;
-      setStates(
-        Object.fromEntries(
-          results.map((r) => [r.id, { state: { status: 'idle' } as DownloadState, available: r.available }]),
-        ),
-      );
-      setProbing(false);
-    }).catch(() => {
-      // Une sonde qui échoue classait TOUTES les traductions « à télécharger »,
-      // y compris celle déjà sur l'appareil. Le classement faux doit se voir.
-      if (!cancelled) {
-        setProbeFailed(true);
+    )
+      .then((results) => {
+        if (cancelled) return;
+        setStates(
+          Object.fromEntries(
+            results.map((r) => [r.id, { state: { status: 'idle' }, available: r.available }]),
+          ),
+        );
         setProbing(false);
-      }
-    });
+      })
+      .catch(() => {
+        // Une sonde qui échoue classait TOUTES les traductions « à télécharger »,
+        // y compris celle déjà sur l'appareil. Le classement faux doit se voir.
+        if (!cancelled) {
+          setProbeFailed(true);
+          setProbing(false);
+        }
+      });
     return () => {
       cancelled = true;
     };
@@ -160,14 +164,23 @@ export default function AvailableTranslationsScreen() {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
-    setStates((prev) => ({ ...prev, [id]: { state: { status: 'downloading', percent: 0, receivedBytes: 0 }, available: prev[id]?.available ?? false } }));
+    setStates((prev) => ({
+      ...prev,
+      [id]: {
+        state: { status: 'downloading', percent: 0, receivedBytes: 0 },
+        available: prev[id]?.available ?? false,
+      },
+    }));
     try {
       await downloadAndLoadTranslationBooks(
         id,
         (percent, receivedBytes) => {
           setStates((prev) => ({
             ...prev,
-            [id]: { state: { status: 'downloading', percent, receivedBytes }, available: prev[id]?.available ?? false },
+            [id]: {
+              state: { status: 'downloading', percent, receivedBytes },
+              available: prev[id]?.available ?? false,
+            },
           }));
         },
         { signal: controller.signal },
@@ -176,13 +189,19 @@ export default function AvailableTranslationsScreen() {
     } catch (error) {
       if (controller.signal.aborted) {
         // User cancelled — back to idle.
-        setStates((prev) => ({ ...prev, [id]: { state: { status: 'idle' }, available: prev[id]?.available ?? false } }));
+        setStates((prev) => ({
+          ...prev,
+          [id]: { state: { status: 'idle' }, available: prev[id]?.available ?? false },
+        }));
         return;
       }
       setStates((prev) => ({
         ...prev,
         [id]: {
-          state: { status: 'error', message: error instanceof Error ? error.message : String(error) },
+          state: {
+            status: 'error',
+            message: error instanceof Error ? error.message : String(error),
+          },
           available: prev[id]?.available ?? false,
         },
       }));
@@ -193,7 +212,10 @@ export default function AvailableTranslationsScreen() {
 
   const handleCancel = (id: string) => {
     abortRef.current?.abort();
-    setStates((prev) => ({ ...prev, [id]: { state: { status: 'idle' }, available: prev[id]?.available ?? false } }));
+    setStates((prev) => ({
+      ...prev,
+      [id]: { state: { status: 'idle' }, available: prev[id]?.available ?? false },
+    }));
   };
 
   const handleSelect = async (id: string) => {
@@ -227,7 +249,10 @@ export default function AvailableTranslationsScreen() {
     }
     setBibleTranslation(id);
     void getTranslationPreferenceRepository()
-      .set(id, BIBLE_DATASET_CATALOG.map((e) => e.id))
+      .set(
+        id,
+        BIBLE_DATASET_CATALOG.map((e) => e.id),
+      )
       .catch(() => {
         /* Offline / no session — the local value already applied. */
       });
@@ -254,7 +279,7 @@ export default function AvailableTranslationsScreen() {
   const isDownloadable = (id: string) => hasBundledDataset(id);
 
   const localCount = useMemo(
-    () => entries.filter((e) => (states[e.id]?.available ?? false)).length,
+    () => entries.filter((e) => states[e.id]?.available ?? false).length,
     [entries, states],
   );
 
@@ -265,7 +290,7 @@ export default function AvailableTranslationsScreen() {
   );
 
   const renderRow = (entry: BibleDatasetCatalogEntry) => {
-    const st = states[entry.id] ?? { state: { status: 'idle' } as DownloadState, available: false };
+    const st = states[entry.id] ?? { state: { status: 'idle' }, available: false };
     const isActive = bibleTranslation === entry.id;
     const state = st.state;
     const info = getTranslationDisplayInfo(entry.id);
@@ -352,12 +377,23 @@ export default function AvailableTranslationsScreen() {
               aria-controls={`translation-detail-${entry.id}`}
               className="touch-target mt-2 flex min-h-12 items-center gap-2 text-sm font-semibold text-primary"
             >
-              <DuoIcon icon={ChevronDown} size={16} className={cn('transition-transform', expanded.has(entry.id) && 'rotate-180')} />
+              <DuoIcon
+                icon={ChevronDown}
+                size={16}
+                className={cn('transition-transform', expanded.has(entry.id) && 'rotate-180')}
+              />
               {t('settings.translationDetail', 'Détail')}
             </button>
             {expanded.has(entry.id) && (
-              <div id={`translation-detail-${entry.id}`} className="mt-2 border-t border-border py-3 text-sm text-text-secondary">
-                {!Object.prototype.hasOwnProperty.call(stats, entry.id) ? <div role="status" aria-label={t('common.loading')}><Skeleton className="h-4 w-40" /></div> : stats[entry.id] ? (
+              <div
+                id={`translation-detail-${entry.id}`}
+                className="mt-2 border-t border-border py-3 text-sm text-text-secondary"
+              >
+                {!Object.prototype.hasOwnProperty.call(stats, entry.id) ? (
+                  <div role="status" aria-label={t('common.loading')}>
+                    <Skeleton className="h-4 w-40" />
+                  </div>
+                ) : stats[entry.id] ? (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span>
                       {t('settings.translationChapters', { count: stats[entry.id]!.chapters })}
@@ -370,7 +406,9 @@ export default function AvailableTranslationsScreen() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-text-muted">{t('settings.translationNotAvailable', 'Statistiques indisponibles')}</p>
+                  <p className="text-text-muted">
+                    {t('settings.translationNotAvailable', 'Statistiques indisponibles')}
+                  </p>
                 )}
               </div>
             )}
@@ -431,7 +469,7 @@ export default function AvailableTranslationsScreen() {
   // "Autres" group so a row is never filed under a fake "Bible" language.
   const renderLanguageSection = (language: string, ids: string[]) => {
     const langEntries = entries.filter((e) => ids.includes(e.id));
-    const local = langEntries.filter((e) => (states[e.id]?.available ?? false));
+    const local = langEntries.filter((e) => states[e.id]?.available ?? false);
     const remote = langEntries.filter((e) => !(states[e.id]?.available ?? false));
     const groupLabel = language || t('settings.unknownLanguageGroup', 'Autres versions');
     return (

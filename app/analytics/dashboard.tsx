@@ -25,8 +25,7 @@ interface DataPoint {
 export default function AnalyticsDashboardScreen() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { stats, calculateStats, getRetentionCurve, getLearningTime } =
-    useAnalyticsCapability();
+  const { stats, calculateStats, getRetentionCurve, getLearningTime } = useAnalyticsCapability();
   const { activeProfile } = useActiveProfile();
   const profileId = activeProfile?.id ?? 'default';
   const [loading, setLoading] = useState(true);
@@ -92,26 +91,18 @@ export default function AnalyticsDashboardScreen() {
               <DuoIcon icon={BookOpen} size={24} />
             </span>
             <div>
-              <p className="stat-value text-3xl">
-                {measured ? (stats?.totalVerses ?? 0) : '—'}
-              </p>
+              <p className="stat-value text-3xl">{measured ? (stats?.totalVerses ?? 0) : '—'}</p>
               <p className="stat-label mt-1">
                 {t('analytics.versesMemorized', 'Versets memorises')}
               </p>
             </div>
           </div>
           <div className="glass rounded-2xl p-4 text-center">
-            <p className="stat-value text-2xl">
-              {measured ? (stats?.masteredVerses ?? 0) : '—'}
-            </p>
-            <p className="stat-label mt-1">
-              {t('analytics.mastered', 'Maitrises')}
-            </p>
+            <p className="stat-value text-2xl">{measured ? (stats?.masteredVerses ?? 0) : '—'}</p>
+            <p className="stat-label mt-1">{t('analytics.mastered', 'Maitrises')}</p>
           </div>
           <div className="glass rounded-2xl p-4 text-center">
-            <p className="stat-value text-2xl">
-              {measured ? (stats?.streakCount ?? 0) : '—'}
-            </p>
+            <p className="stat-value text-2xl">{measured ? (stats?.streakCount ?? 0) : '—'}</p>
             <p className="stat-label mt-1">{t('analytics.streak', 'Streak')}</p>
           </div>
         </div>
@@ -132,9 +123,7 @@ export default function AnalyticsDashboardScreen() {
                       backgroundColor: barColor(p.retention),
                     }}
                   />
-                  <span className="text-3xs text-text-muted">
-                    {new Date(p.date).getDate()}
-                  </span>
+                  <span className="text-3xs text-text-muted">{new Date(p.date).getDate()}</span>
                 </div>
               ))}
             </div>
@@ -159,20 +148,12 @@ export default function AnalyticsDashboardScreen() {
             </h2>
             <div className="grid grid-cols-2 gap-3 text-center">
               <div className="rounded-2xl bg-surface-tint p-4">
-                <p className="stat-value text-2xl">
-                  {stats.weeklyTrend.thisWeek}
-                </p>
-                <p className="stat-label mt-1">
-                  {t('analytics.thisWeek', 'Cette semaine')}
-                </p>
+                <p className="stat-value text-2xl">{stats.weeklyTrend.thisWeek}</p>
+                <p className="stat-label mt-1">{t('analytics.thisWeek', 'Cette semaine')}</p>
               </div>
               <div className="rounded-2xl bg-surface-tint p-4">
-                <p className="stat-value text-2xl">
-                  {stats.weeklyTrend.lastWeek}
-                </p>
-                <p className="stat-label mt-1">
-                  {t('analytics.lastWeek', 'Semaine derniere')}
-                </p>
+                <p className="stat-value text-2xl">{stats.weeklyTrend.lastWeek}</p>
+                <p className="stat-label mt-1">{t('analytics.lastWeek', 'Semaine derniere')}</p>
               </div>
             </div>
             <div
@@ -205,14 +186,27 @@ export default function AnalyticsDashboardScreen() {
 
         {/* Verses by status */}
         <div>
-          <h2 className="card-title mb-3">
-            {t('analytics.byStatus', 'Verset par statut')}
-          </h2>
+          <h2 className="card-title mb-3">{t('analytics.byStatus', 'Verset par statut')}</h2>
           <div className="glass overflow-hidden rounded-3xl">
             {[
-              { label: t('analytics.mastered', 'Maîtrisés'), value: stats?.masteredVerses ?? 0, dot: 'bg-success', to: '/tabs/progress' },
-              { label: t('analytics.inProgress', 'En cours'), value: stats?.inProgressVerses ?? 0, dot: 'bg-primary', to: '/review/queue' },
-              { label: t('analytics.toReview', 'À réviser'), value: stats?.dueForReview ?? 0, dot: 'bg-warning', to: '/review/queue' },
+              {
+                label: t('analytics.mastered', 'Maîtrisés'),
+                value: stats?.masteredVerses ?? 0,
+                dot: 'bg-success',
+                to: '/tabs/progress',
+              },
+              {
+                label: t('analytics.inProgress', 'En cours'),
+                value: stats?.inProgressVerses ?? 0,
+                dot: 'bg-primary',
+                to: '/review/queue',
+              },
+              {
+                label: t('analytics.toReview', 'À réviser'),
+                value: stats?.dueForReview ?? 0,
+                dot: 'bg-warning',
+                to: '/review/queue',
+              },
             ].map((row, i) => (
               <button
                 key={i}
@@ -231,11 +225,9 @@ export default function AnalyticsDashboardScreen() {
 
         {/* Learning time */}
         <div className="glass rounded-3xl p-5 text-center">
-          <p className="stat-value text-3xl">
-            {measured ? `${getLearningTime()} min` : '—'}
-          </p>
+          <p className="stat-value text-3xl">{measured ? `${getLearningTime()} min` : '—'}</p>
           <p className="stat-label mt-1">
-            {t('analytics.totalTime', 'Temps total d\'apprentissage')}
+            {t('analytics.totalTime', "Temps total d'apprentissage")}
           </p>
         </div>
         <StatsDashboard profileId={profileId} />

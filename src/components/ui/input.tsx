@@ -1,12 +1,10 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
-export type InputProps =
-  & React.InputHTMLAttributes<HTMLInputElement>
-  & {
-    /** Optional label rendered above the input */
-    label?: string;
-  };
+export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
+  /** Optional label rendered above the input */
+  label?: string;
+};
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, type, ...props }, ref) => {

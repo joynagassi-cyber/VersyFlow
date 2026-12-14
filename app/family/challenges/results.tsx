@@ -11,12 +11,7 @@ import { Add01Icon as PlusSign } from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import { Button } from '@/components/ui/button';
-import {
-  HintNote,
-  MemberRow,
-  SectionCard,
-  StatTile,
-} from '@/components/family/FamilyKit';
+import { HintNote, MemberRow, SectionCard, StatTile } from '@/components/family/FamilyKit';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
 import { useFamilyRoomStore } from '@/store/family-room-store';
@@ -30,9 +25,7 @@ export default function FamilyChallengeResultsScreen() {
   const challenges = useFamilyRoomStore((s) => s.challenges);
 
   const challenge =
-    challenges.find(
-      (c) => !signedOut && c.id === challengeId && c.familyId === family?.id,
-    ) ?? null;
+    challenges.find((c) => !signedOut && c.id === challengeId && c.familyId === family?.id) ?? null;
 
   if (!challenge) {
     return (
@@ -43,10 +36,7 @@ export default function FamilyChallengeResultsScreen() {
       >
         <EmptyState
           title={t('familyPlus.challengeNotFound', 'Défi introuvable')}
-          description={t(
-            'familyPlus.challengeNotFoundDesc',
-            'Il a peut-être été supprimé.',
-          )}
+          description={t('familyPlus.challengeNotFoundDesc', 'Il a peut-être été supprimé.')}
           actionLabel={t('familyPlus.challengesTitle', 'Défis d’équipe')}
           onAction={() => navigate('/family/challenges')}
         />
@@ -60,12 +50,7 @@ export default function FamilyChallengeResultsScreen() {
       value: challenge.progress[name] ?? 0,
       points: pointsForChallenge(challenge, name),
     }))
-    .sort(
-      (a, b) =>
-        b.points - a.points ||
-        b.value - a.value ||
-        a.name.localeCompare(b.name),
-    );
+    .sort((a, b) => b.points - a.points || b.value - a.value || a.name.localeCompare(b.name));
 
   return (
     <FullScreenPage
@@ -88,10 +73,7 @@ export default function FamilyChallengeResultsScreen() {
               value={rows.filter((r) => r.value >= challenge.target).length}
               label={t('familyPlus.membersDoneShort', 'Ont fini')}
             />
-            <StatTile
-              value={challenge.target}
-              label={t('familyPlus.targetLabel', 'Objectif')}
-            />
+            <StatTile value={challenge.target} label={t('familyPlus.targetLabel', 'Objectif')} />
           </div>
         </SectionCard>
 
@@ -122,17 +104,10 @@ export default function FamilyChallengeResultsScreen() {
 
         <HintNote>{t('familyPlus.challengeScoreExplanation')}</HintNote>
 
-        {challenge.status !== 'done' && (
-          <HintNote>
-            {t('familyPlus.resultsProvisional')}
-          </HintNote>
-        )}
+        {challenge.status !== 'done' && <HintNote>{t('familyPlus.resultsProvisional')}</HintNote>}
 
         <div className="flex flex-col gap-2">
-          <Button
-            className="min-h-12 w-full"
-            onClick={() => navigate('/family/challenges/new')}
-          >
+          <Button className="min-h-12 w-full" onClick={() => navigate('/family/challenges/new')}>
             <DuoIcon icon={PlusSign} size={16} />
             {t('familyPlus.launchNewChallenge', 'Lancer un nouveau défi')}
           </Button>

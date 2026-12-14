@@ -142,7 +142,6 @@ async function TaskWorkflow({ taskId, agent, withTests = true }) {
 async function HealthMonitorWorkflow({ interval = 30000 }) {
   const vcc = getVCC();
 
-  // eslint-disable-next-line no-constant-condition -- boucle de monitoring volontaire
   while (true) {
     // Collecter les métriques en temps réel
     const metrics = vcc.cell3.collectLiveMetrics();
@@ -156,7 +155,7 @@ async function HealthMonitorWorkflow({ interval = 30000 }) {
     if (criticalGates.violations.length > 0) {
       vcc.cell7.alert({
         type: 'CRITICAL',
-        message: `Violation de gate critique détectée: ${criticalGates.violations.map(v => v.message).join(', ')}`,
+        message: `Violation de gate critique détectée: ${criticalGates.violations.map((v) => v.message).join(', ')}`,
         severity: 'HIGH',
       });
     }
@@ -165,7 +164,7 @@ async function HealthMonitorWorkflow({ interval = 30000 }) {
     vcc.cell3.updateDashboard(metrics);
 
     // Attendre l'intervalle avant la prochaine itération
-    await new Promise(resolve => setTimeout(resolve, interval));
+    await new Promise((resolve) => setTimeout(resolve, interval));
   }
 }
 
@@ -216,16 +215,16 @@ function getVCC() {
   return {
     cell1: {
       observe: ({ sprintId }) => console.log(`[Cell1] Observing sprint ${sprintId}`),
-      verifyBacklogCompletion: (version) => true,
+      verifyBacklogCompletion: (_version) => true,
     },
     cell2: {
-      analyze: ({ sprintId }) => ({ tasks: [], violationCount: 0 }),
-      getDependencies: (taskId) => [],
-      validateArchitecture: (files) => ({ violations: [] }),
+      analyze: ({ sprintId: _sprintId }) => ({ tasks: [], violationCount: 0 }),
+      getDependencies: (_taskId) => [],
+      validateArchitecture: (_files) => ({ violations: [] }),
     },
     cell3: {
       prioritize: (tasks) => tasks,
-      runTests: (taskId, agent, options) => ({ passed: true, coverage: 85 }),
+      runTests: (_taskId, _agent, _options) => ({ passed: true, coverage: 85 }),
       qualityGates: {
         check: (criteria) => ({
           passed: criteria.typecheck && criteria.lint && criteria.tests && criteria.architecture,
@@ -243,17 +242,17 @@ function getVCC() {
         coverage: 85,
         architecture: true,
       }),
-      updateDashboard: (metrics) => console.log('[Cell3] Dashboard updated'),
-      runE2ETests: (builds) => ({ passed: true, score: 95 }),
+      updateDashboard: (_metrics) => console.log('[Cell3] Dashboard updated'),
+      runE2ETests: (_builds) => ({ passed: true, score: 95 }),
     },
     cell4: {
       prioritize: (tasks) => tasks,
       decompose: (tasks) => tasks,
-      checkDoR: (taskId) => ({ allCriteriaMet: true }),
+      checkDoR: (_taskId) => ({ allCriteriaMet: true }),
     },
     cell5: {
       assign: (tasks) => tasks,
-      executeTask: (taskId, agent) => ({
+      executeTask: (taskId, _agent) => ({
         files: [`src/${taskId.toLowerCase()}.ts`],
         code: '// Code généré',
       }),
@@ -261,27 +260,28 @@ function getVCC() {
       notifyBlock: (taskId, reason) => console.log(`${taskId} blocked: ${reason}`),
     },
     cell6: {
-      supervise: (tasks, options) => ({
-        results: tasks.map(t => ({ ...t, status: 'PROGRESSING' })),
+      supervise: (tasks, _options) => ({
+        results: tasks.map((t) => ({ ...t, status: 'PROGRESSING' })),
         timeline: '2026-07-27T10:00:00Z',
       }),
-      waitForDependencies: (deps) => Promise.resolve(),
-      buildAssets: (version, target) => ({ android: 'app.apk', ios: 'app.ipa' }),
-      generateReleaseNotes: (version, builds, results) => ({ version, changelog: '...' }),
-      publishToStores: (notes, builds) => console.log('Released to stores'),
+      waitForDependencies: (_deps) => Promise.resolve(),
+      buildAssets: (_version, _target) => ({ android: 'app.apk', ios: 'app.ipa' }),
+      generateReleaseNotes: (version, _builds, _results) => ({ version, changelog: '...' }),
+      publishToStores: (_notes, _builds) => console.log('Released to stores'),
     },
     cell7: {
       readSpecification: (taskId) => console.log(`Reading spec for ${taskId}`),
       verify: ({ results }) => ({
-        allPassed: results.every(r => r.status === 'COMPLETED'),
+        allPassed: results.every((r) => r.status === 'COMPLETED'),
         results,
       }),
-      integrate: ({ results }) => ({ merged: true, commitHash: 'abc123' }),
+      integrate: ({ results: _results }) => ({ merged: true, commitHash: 'abc123' }),
       measure: ({ metrics }) => ({ ...metrics, velocity: 12 }),
-      improve: ({ metrics }) => ({ recommendations: [] }),
+      improve: ({ metrics: _metrics }) => ({ recommendations: [] }),
       updateKanban: (taskId, status) => console.log(`Kanban updated: ${taskId} = ${status}`),
-      alert: ({ type, message, severity }) => console.error(`[ALERT] ${type}: ${message}`),
-      validateI18n: (files) => ({ missingKeys: [], coverage: 100 }),
+      alert: ({ type, message, severity: _severity }) =>
+        console.error(`[ALERT] ${type}: ${message}`),
+      validateI18n: (_files) => ({ missingKeys: [], coverage: 100 }),
     },
   };
 }
@@ -301,44 +301,50 @@ if (require.main === module) {
   switch (command) {
     case 'sprint':
       {
-      const sprintId = parseInt(processArgs[1]) || 1;
-      SprintWorkflow({ sprintId }).then(result => {
-        console.log('Sprint result:', JSON.stringify(result, null, 2));
-      }).catch(err => {
-        console.error('Sprint failed:', err);
-        process.exit(1);
-      });
+        const sprintId = parseInt(processArgs[1]) || 1;
+        SprintWorkflow({ sprintId })
+          .then((result) => {
+            console.log('Sprint result:', JSON.stringify(result, null, 2));
+          })
+          .catch((err) => {
+            console.error('Sprint failed:', err);
+            process.exit(1);
+          });
       }
       break;
 
     case 'task':
       {
-      const taskId = processArgs[1];
-      const agent = processArgs[2] || 'Anvil';
-      TaskWorkflow({ taskId, agent }).then(result => {
-        console.log('Task result:', JSON.stringify(result, null, 2));
-      }).catch(err => {
-        console.error('Task failed:', err);
-        process.exit(1);
-      });
+        const taskId = processArgs[1];
+        const agent = processArgs[2] || 'Anvil';
+        TaskWorkflow({ taskId, agent })
+          .then((result) => {
+            console.log('Task result:', JSON.stringify(result, null, 2));
+          })
+          .catch((err) => {
+            console.error('Task failed:', err);
+            process.exit(1);
+          });
       }
       break;
 
     case 'monitor':
-      HealthMonitorWorkflow().catch(err => {
+      HealthMonitorWorkflow().catch((err) => {
         console.error('Monitor failed:', err);
       });
       break;
 
     case 'release':
       {
-      const version = processArgs[1] || '1.0.0';
-      ReleaseWorkflow({ version }).then(result => {
-        console.log('Release result:', JSON.stringify(result, null, 2));
-      }).catch(err => {
-        console.error('Release failed:', err);
-        process.exit(1);
-      });
+        const version = processArgs[1] || '1.0.0';
+        ReleaseWorkflow({ version })
+          .then((result) => {
+            console.log('Release result:', JSON.stringify(result, null, 2));
+          })
+          .catch((err) => {
+            console.error('Release failed:', err);
+            process.exit(1);
+          });
       }
       break;
 

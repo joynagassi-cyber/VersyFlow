@@ -39,7 +39,10 @@ export default function SemanticTreeScreen() {
       <FullScreenPage title={t('tree.treeTitle', 'Arbre')} backPath="/semantic/tags">
         <EmptyState
           title={t('tree.pickTag', 'Choisissez un tag')}
-          description={t('tree.pickTagDesc', 'Un arbre se lit à partir d’un tag : ouvrez « Mes tags ».')}
+          description={t(
+            'tree.pickTagDesc',
+            'Un arbre se lit à partir d’un tag : ouvrez « Mes tags ».',
+          )}
           actionLabel={t('tree.myTags', 'Mes tags')}
           onAction={() => navigate('/semantic/tags')}
         />
@@ -120,7 +123,11 @@ export default function SemanticTreeScreen() {
                       }
                       className="flex w-full items-center gap-2 rounded-xl border border-border px-3 py-2 text-start"
                     >
-                      <DuoIcon icon={ArrowRight} size={16} className="directional text-text-muted" />
+                      <DuoIcon
+                        icon={ArrowRight}
+                        size={16}
+                        className="directional text-text-muted"
+                      />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-text-primary">
                           {childLabel}
@@ -167,12 +174,18 @@ export default function SemanticTreeScreen() {
         <div className="flex flex-wrap gap-2">
           <Button
             className="flex-1"
-            onClick={() => navigate(`/semantic/review?conceptId=${encodeURIComponent(root.concept.id)}`)}
+            onClick={() =>
+              navigate(`/semantic/review?conceptId=${encodeURIComponent(root.concept.id)}`)
+            }
           >
             <DuoIcon icon={Compass} size={16} />
             {t('tree.reviseBranch', 'Réviser une branche')}
           </Button>
-          <Button variant="outline" className="flex-1" onClick={() => navigate('/semantic/suggestions')}>
+          <Button
+            variant="outline"
+            className="flex-1"
+            onClick={() => navigate('/semantic/suggestions')}
+          >
             {t('tree.suggestions', 'Suggestions')}
           </Button>
         </div>

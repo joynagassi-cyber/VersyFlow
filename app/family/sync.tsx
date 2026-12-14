@@ -26,7 +26,10 @@ import { useFamilyRoomStore } from '@/store/family-room-store';
 import { useSyncStatus } from '@/hooks/useSyncStatus';
 import { fireAndForget } from '@/lib/fire-and-forget';
 
-function formatAgo(ms: number | null, t: (k: string, f: string, o?: Record<string, unknown>) => string): string {
+function formatAgo(
+  ms: number | null,
+  t: (k: string, f: string, o?: Record<string, unknown>) => string,
+): string {
   if (ms == null) return t('familyPlus.neverSynced', 'Jamais synchronisé');
   const minutes = Math.round(ms / 60000);
   if (minutes < 1) return t('familyPlus.justNow', 'à l’instant');
@@ -55,7 +58,8 @@ export default function FamilySyncScreen() {
       title={t('familyPlus.syncTitle', 'Synchronisation')}
       subtitle={family?.name}
       backPath="/family/home"
-     column="wide">
+      column="wide"
+    >
       <div className="space-y-4">
         <SectionCard>
           <div className="flex items-center gap-3">
@@ -135,7 +139,10 @@ export default function FamilySyncScreen() {
         <SectionCard title={t('familyPlus.pendingUpload', 'En attente d’envoi')}>
           <div className="grid grid-cols-2 gap-2">
             <StatTile value={localPending} label={t('familyPlus.pendingChanges', 'changements')} />
-            <StatTile value={sync.isReady ? 0 : 1} label={t('familyPlus.pendingDevices', 'appareils')} />
+            <StatTile
+              value={sync.isReady ? 0 : 1}
+              label={t('familyPlus.pendingDevices', 'appareils')}
+            />
           </div>
           <div className="mt-3">
             <HintNote>

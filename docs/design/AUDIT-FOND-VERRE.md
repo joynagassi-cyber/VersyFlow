@@ -11,12 +11,12 @@ Convention de lecture utilisée partout : **FAIT** = vérifié dans le dépôt o
 
 ## 0. Limite majeure de cet audit (à lire avant tout)
 
-| Élément du contrat | État ici |
-| --- | --- |
-| Script console d'inventaire des fonds opaques (exécuté **dans l'app**) | **NON EXÉCUTABLE** — aucun navigateur, aucun Playwright dans cet environnement (`scripts/visual-check.mjs` sort en code 3) |
-| Captures 390 / 768 / 1280, clair et sombre | **NON EXÉCUTABLES** — aucun rendu pixel possible |
-| Mesures de contraste sur le rendu réel | **NON EXÉCUTABLES** ; seules des valeurs de jetons déclarés sont mesurables (calcul hors navigateur possible en É3) |
-| `getComputedStyle` avant/après changement d'image (avenant) | **NON EXÉCUTABLE** ; l'avenant exige une preuve par diff calculé — elle devra être produite sur la machine de l'utilisateur, ou je fournis le script prêt à coller |
+| Élément du contrat                                                     | État ici                                                                                                                                                           |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Script console d'inventaire des fonds opaques (exécuté **dans l'app**) | **NON EXÉCUTABLE** — aucun navigateur, aucun Playwright dans cet environnement (`scripts/visual-check.mjs` sort en code 3)                                         |
+| Captures 390 / 768 / 1280, clair et sombre                             | **NON EXÉCUTABLES** — aucun rendu pixel possible                                                                                                                   |
+| Mesures de contraste sur le rendu réel                                 | **NON EXÉCUTABLES** ; seules des valeurs de jetons déclarés sont mesurables (calcul hors navigateur possible en É3)                                                |
+| `getComputedStyle` avant/après changement d'image (avenant)            | **NON EXÉCUTABLE** ; l'avenant exige une preuve par diff calculé — elle devra être produite sur la machine de l'utilisateur, ou je fournis le script prêt à coller |
 
 Conséquence : tout ce qui suit est un audit **statique** (lecture du code, du CSS et de `node_modules`).
 Aucune affirmation de cet audit ne porte sur ce que l'écran affiche réellement.
@@ -25,16 +25,16 @@ Aucune affirmation de cet audit ne porte sur ce que l'écran affiche réellement
 
 ## 1. Versions (FAIT — lues dans `package.json` et `node_modules`)
 
-| Dépendance | `package.json` | Installé |
-| --- | --- | --- |
-| `@ionic/react` | `^7.0.0` | **7.8.6** |
-| `@ionic/react-router` | `^7.0.0` | 7.x (idem) |
-| `react` | `18.3.1` | 18.3.1 |
-| `i18next` | `^24.0.0` | 24.x |
-| `react-i18next` | `^15.0.0` | 15.x |
-| `i18next-browser-languagedetector` | `^8.2.1` | 8.2.1 |
-| `tailwindcss` | `3.4.17` | 3.4.17 (**v3**, pas v4) |
-| `@capacitor/*` | 8.x | 8.x |
+| Dépendance                         | `package.json` | Installé                |
+| ---------------------------------- | -------------- | ----------------------- |
+| `@ionic/react`                     | `^7.0.0`       | **7.8.6**               |
+| `@ionic/react-router`              | `^7.0.0`       | 7.x (idem)              |
+| `react`                            | `18.3.1`       | 18.3.1                  |
+| `i18next`                          | `^24.0.0`      | 24.x                    |
+| `react-i18next`                    | `^15.0.0`      | 15.x                    |
+| `i18next-browser-languagedetector` | `^8.2.1`       | 8.2.1                   |
+| `tailwindcss`                      | `3.4.17`       | 3.4.17 (**v3**, pas v4) |
+| `@capacitor/*`                     | 8.x            | 8.x                     |
 
 **FAIT — le projet n'est pas en shadcn/Tailwind v4** : les blocs copiés d'une plateforme v4
 (`@theme`, `color-mix` de tokens `--color-*` v4) doivent être traduits.
@@ -43,18 +43,18 @@ Aucune affirmation de cet audit ne porte sur ce que l'écran affiche réellement
 
 ## 2. Composants Ionic réellement utilisés (FAIT — `grep` sur `app/` + `src/`, `*.tsx`)
 
-| Composant | Occurrences réelles | Remarque |
-| --- | --- | --- |
-| `IonApp` | 1 | `src/main.tsx` |
-| `IonPage` | 4 | `app/onboarding/_layout.tsx`, `src/components/layout/FullScreenPage.tsx` |
-| `IonContent` | 1 | `src/components/ui/Primitives.tsx:634` (via `ScrollView`) |
-| `IonHeader` / `IonToolbar` | 1 / 1 | même fichier |
-| `IonButton` | 1 | — |
-| `IonTabs` | **0** | la navigation est faite maison |
-| `IonTabButton` | **0** | idem |
-| `IonTabBar` | **0 réel** | la seule correspondance est un **commentaire** dans `src/components/navigation/BottomTabs.tsx:4` (« Replaces the Ionic `<IonTabBar>` ») |
-| `IonRouterOutlet` | **0** | routage `react-router-dom` |
-| `IonCard` | **0** | les cartes sont des `div` Tailwind |
+| Composant                  | Occurrences réelles | Remarque                                                                                                                                |
+| -------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `IonApp`                   | 1                   | `src/main.tsx`                                                                                                                          |
+| `IonPage`                  | 4                   | `app/onboarding/_layout.tsx`, `src/components/layout/FullScreenPage.tsx`                                                                |
+| `IonContent`               | 1                   | `src/components/ui/Primitives.tsx:634` (via `ScrollView`)                                                                               |
+| `IonHeader` / `IonToolbar` | 1 / 1               | même fichier                                                                                                                            |
+| `IonButton`                | 1                   | —                                                                                                                                       |
+| `IonTabs`                  | **0**               | la navigation est faite maison                                                                                                          |
+| `IonTabButton`             | **0**               | idem                                                                                                                                    |
+| `IonTabBar`                | **0 réel**          | la seule correspondance est un **commentaire** dans `src/components/navigation/BottomTabs.tsx:4` (« Replaces the Ionic `<IonTabBar>` ») |
+| `IonRouterOutlet`          | **0**               | routage `react-router-dom`                                                                                                              |
+| `IonCard`                  | **0**               | les cartes sont des `div` Tailwind                                                                                                      |
 
 **Conséquence directe sur le contrat** : les règles `ion-tab-bar { --background: var(--glass) }`
 et `ion-router-outlet { … }` demandées en É1/É3 ne s'appliquent à **rien** dans cette app.
@@ -90,18 +90,18 @@ Imports de `src/main.tsx` (lignes 15–18), dans cet ordre :
 
 `src/styles/globals.css`, bloc `@layer base` :
 
-| Ligne | Règle | Effet |
-| --- | --- | --- |
-| 111–116 | `html { height:100%; overflow:hidden }` | pas de scroll racine (voulu) |
-| 118–130 | `body { background-color: var(--color-background) }` (l.124) | **fond opaque** `#fbf9f9` (clair, l.23) / `#121212` (sombre, l.74) |
-| 129–131 | `#root { height:100% }` | aucune couleur |
-| 148–164 | `html::before { position:fixed; inset:-4%; background-image: var(--theme-image, none); opacity:0; filter: blur(32px); transform: scale(1.12) }` | couche image, **invisible par défaut** (`opacity: 0`) |
-| 165–167 | `html[data-theme-image='on']::before { opacity: .94 }` (l.166) | ne s'active que si un thème-image est choisi |
-| 169–172 | `html[data-theme='dark'][data-theme-image='on']::before { filter: blur(32px) invert(.85) hue-rotate(180deg) }` | **voir §6** |
-| 178–186 | `@media (min-width:1024px)` → `blur(22px)`, `scale(1.06)` | idem, moins flou sur bureau |
-| 640–646 | `html[data-app-bg='gradient']::before { opacity:1; filter:none; transform:none }` | variante dégradé |
-| 648–651 | `html[data-app-bg='gradient'] body, html[data-theme-image='on'] body { background-color: transparent }` | **le `body` n'est transparent QUE dans ces deux modes** |
-| 747–757 | `.app-canvas` et `[class*='bg-background']` transparents dans ces deux modes | rattrapage partiel |
+| Ligne   | Règle                                                                                                                                           | Effet                                                              |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 111–116 | `html { height:100%; overflow:hidden }`                                                                                                         | pas de scroll racine (voulu)                                       |
+| 118–130 | `body { background-color: var(--color-background) }` (l.124)                                                                                    | **fond opaque** `#fbf9f9` (clair, l.23) / `#121212` (sombre, l.74) |
+| 129–131 | `#root { height:100% }`                                                                                                                         | aucune couleur                                                     |
+| 148–164 | `html::before { position:fixed; inset:-4%; background-image: var(--theme-image, none); opacity:0; filter: blur(32px); transform: scale(1.12) }` | couche image, **invisible par défaut** (`opacity: 0`)              |
+| 165–167 | `html[data-theme-image='on']::before { opacity: .94 }` (l.166)                                                                                  | ne s'active que si un thème-image est choisi                       |
+| 169–172 | `html[data-theme='dark'][data-theme-image='on']::before { filter: blur(32px) invert(.85) hue-rotate(180deg) }`                                  | **voir §6**                                                        |
+| 178–186 | `@media (min-width:1024px)` → `blur(22px)`, `scale(1.06)`                                                                                       | idem, moins flou sur bureau                                        |
+| 640–646 | `html[data-app-bg='gradient']::before { opacity:1; filter:none; transform:none }`                                                               | variante dégradé                                                   |
+| 648–651 | `html[data-app-bg='gradient'] body, html[data-theme-image='on'] body { background-color: transparent }`                                         | **le `body` n'est transparent QUE dans ces deux modes**            |
+| 747–757 | `.app-canvas` et `[class*='bg-background']` transparents dans ces deux modes                                                                    | rattrapage partiel                                                 |
 
 **FAIT** : hors mode « image » ou « dégradé », `body` est **opaque** et `html::before` a `opacity: 0`.
 Une image de fond ne peut donc **jamais** être vue par défaut, et même en mode image elle est
@@ -109,14 +109,14 @@ posée **derrière** un `body` rendu transparent seulement dans ce mode précis.
 
 ### Surfaces opaques à traiter pour le verre (FAIT — comptage statique)
 
-| Motif | Occurrences (`app/` + `src/`, `*.tsx`) | Jeton |
-| --- | --- | --- |
-| `bg-surface-tint` | 231 | `#f5f3f3` clair / `#1c1c1c` sombre (opaque) |
-| `bg-surface` | 188 (+13 avec `/opacity`, +7 `bg-surface-tint/…`) | `#ffffff` / `#1e1e1e` (opaque) |
-| `bg-background` | 28 | `#fbf9f9` / `#121212` (opaque) |
-| `bg-card` | 2 | — |
-| `.bible-card` (CSS) | `globals.css:590` | carte avec image |
-| barre d'onglets | `BottomTabs.tsx:37` : `border-t border-border bg-surface/95 backdrop-blur` | **déjà un verre à 95 %**, donc quasi opaque |
+| Motif               | Occurrences (`app/` + `src/`, `*.tsx`)                                     | Jeton                                       |
+| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------- |
+| `bg-surface-tint`   | 231                                                                        | `#f5f3f3` clair / `#1c1c1c` sombre (opaque) |
+| `bg-surface`        | 188 (+13 avec `/opacity`, +7 `bg-surface-tint/…`)                          | `#ffffff` / `#1e1e1e` (opaque)              |
+| `bg-background`     | 28                                                                         | `#fbf9f9` / `#121212` (opaque)              |
+| `bg-card`           | 2                                                                          | —                                           |
+| `.bible-card` (CSS) | `globals.css:590`                                                          | carte avec image                            |
+| barre d'onglets     | `BottomTabs.tsx:37` : `border-t border-border bg-surface/95 backdrop-blur` | **déjà un verre à 95 %**, donc quasi opaque |
 
 Ce sont **ces 450+ occurrences** (et non `ion-card`) qui déterminent si le fond se voit.
 Le contrat prévoit `.glass` ; il faudra soit une couche CSS qui cible ces classes,
@@ -178,14 +178,14 @@ car 45 fichiers × plusieurs clés est un changement large pour un « travail mi
 
 Éléments **mesurés** :
 
-| Fait | Source |
-| --- | --- |
+| Fait                                                                                           | Source                                                                                                                            |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Images de thème : **832×1248** (portrait) et **1248×832** (paysage), **PNG de 605 à 1 092 Ko** | en-tête PNG lu sur `public/themes/animaux/ani-abeille-{portrait,landscape}.png`, `public/themes/natures/nat-cactus-landscape.png` |
-| 200 images, `public/themes` = **141 Mo** | `find` + `du -sh` |
-| Flou de **32 px** (22 px ≥ 1024 px) sur une image de 1248 px de large | `globals.css:161, 188` |
-| Zoom `scale(1.12)` permanent | `globals.css:162` |
-| Mode sombre : **`invert(0.85) hue-rotate(180deg)`** | `globals.css:171, 185` |
-| Voile d'opacité `.94` sur un `body` opaque | `globals.css:166, 124` |
+| 200 images, `public/themes` = **141 Mo**                                                       | `find` + `du -sh`                                                                                                                 |
+| Flou de **32 px** (22 px ≥ 1024 px) sur une image de 1248 px de large                          | `globals.css:161, 188`                                                                                                            |
+| Zoom `scale(1.12)` permanent                                                                   | `globals.css:162`                                                                                                                 |
+| Mode sombre : **`invert(0.85) hue-rotate(180deg)`**                                            | `globals.css:171, 185`                                                                                                            |
+| Voile d'opacité `.94` sur un `body` opaque                                                     | `globals.css:166, 124`                                                                                                            |
 
 Classement (du plus probable au moins probable) :
 
@@ -227,11 +227,11 @@ couche de fond), et un `background-attachment: fixed` (aucune occurrence — con
 
 ## 8. Points à trancher avant l'étape 1
 
-| # | Question | Proposition par défaut |
-| --- | --- | --- |
-| A | La barre d'onglets à mettre en verre est le `<nav>` maison (`BottomTabs.tsx`), pas `ion-tab-bar` (inexistant). Je cible le vrai composant ? | oui, + garde-fou `ion-tab-bar` inerte |
-| B | Les 450+ classes `bg-surface*` : verre global par CSS, ou remplacement classe par classe ? | CSS global, zéro réécriture de composant |
-| C | Image de fond : fournie par vous, ou générée par moi (et alors ce ne sera pas une photo) ? | à vous de choisir |
-| D | Périmètre du correctif pluriels : `fr` seule, ou toutes les locales touchées par `{plural}` ? | `fr` + `en` en É6, autres locales signalées |
+| #   | Question                                                                                                                                    | Proposition par défaut                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| A   | La barre d'onglets à mettre en verre est le `<nav>` maison (`BottomTabs.tsx`), pas `ion-tab-bar` (inexistant). Je cible le vrai composant ? | oui, + garde-fou `ion-tab-bar` inerte       |
+| B   | Les 450+ classes `bg-surface*` : verre global par CSS, ou remplacement classe par classe ?                                                  | CSS global, zéro réécriture de composant    |
+| C   | Image de fond : fournie par vous, ou générée par moi (et alors ce ne sera pas une photo) ?                                                  | à vous de choisir                           |
+| D   | Périmètre du correctif pluriels : `fr` seule, ou toutes les locales touchées par `{plural}` ?                                               | `fr` + `en` en É6, autres locales signalées |
 
 **Aucune modification n'a été faite. J'attends votre validation de ce rapport pour l'étape 1.**

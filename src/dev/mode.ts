@@ -48,9 +48,7 @@ export const DEMO_IS_DEFAULT = true;
  * `env` est injectable pour les tests (l'environnement Vite n'est pas
  * modifiable de façon fiable après chargement du module).
  */
-export function isDemoDefaultEnabled(
-  env: Record<string, string | undefined> = readEnv(),
-): boolean {
+export function isDemoDefaultEnabled(env: Record<string, string | undefined> = readEnv()): boolean {
   const raw = env.VITE_DEMO_DEFAULT;
   if (!raw) return DEMO_IS_DEFAULT;
   const value = raw.trim().toLowerCase();
@@ -61,10 +59,7 @@ export function isDemoDefaultEnabled(
 
 function readEnv(): Record<string, string | undefined> {
   try {
-    return (
-      (import.meta as unknown as { env?: Record<string, string | undefined> })
-        .env ?? {}
-    );
+    return (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
   } catch {
     return {};
   }

@@ -11,16 +11,11 @@ export function challengeProgress(
     return Number.isFinite(value) && value > 0 ? value : 0;
   });
   const started = values.some((value) => value > 0);
-  const finished = validTarget
-    ? values.filter((value) => value >= challenge.target).length
-    : 0;
+  const finished = validTarget ? values.filter((value) => value >= challenge.target).length : 0;
   const percent =
     validTarget && participants.length > 0
       ? Math.round(
-          (values.reduce(
-            (sum, value) => sum + Math.min(1, value / challenge.target),
-            0,
-          ) /
+          (values.reduce((sum, value) => sum + Math.min(1, value / challenge.target), 0) /
             participants.length) *
             100,
         )
