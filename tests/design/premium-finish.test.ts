@@ -177,11 +177,14 @@ describe('finition — chargement', () => {
 
   it('anime le squelette avec le texte du thème, jamais un gris figé', () => {
     expect(globals).toMatch(
-      /\.skeleton\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--tx[\s\S]{0,60}?9%, transparent\)/,
+      /:where\(\[aria-busy='true'\]\)\s+\.skeleton\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--tx[\s\S]{0,60}?9%, transparent\)/,
     );
+    expect(globals).toContain('background: rgba(127, 127, 127, 0.14);');
+    expect(globals).toContain('@media (forced-colors: active)');
+    expect(globals).toContain('forced-color-adjust: none;');
     expect(globals).toContain('@keyframes skeleton-sweep');
     const block = globals.slice(globals.indexOf('prefers-reduced-motion: reduce'));
-    expect(block).toMatch(/\.skeleton::after\s*\{\s*animation:\s*none/);
+    expect(block).toMatch(/\[aria-busy='true'\]\s+\.skeleton::after\s*\{\s*animation:\s*none/);
   });
 });
 

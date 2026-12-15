@@ -250,6 +250,13 @@ describe('Phase 1 — Fondations partagées', () => {
     it('reflète data-motion, le store d’apparence et matchMedia', () => {
       const listeners = new Set<(e: MediaQueryListEvent) => void>();
       let matches = false;
+      if (typeof window.matchMedia !== 'function') {
+        Object.defineProperty(window, 'matchMedia', {
+          configurable: true,
+          writable: true,
+          value: vi.fn(),
+        });
+      }
       vi.spyOn(window, 'matchMedia').mockImplementation(
         (query: string) =>
           ({

@@ -9,7 +9,7 @@ import { ForgettingCurve } from './ForgettingCurve';
 import { bibleBookName } from '@/lib/bible-book-name';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Skeleton } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonRegion } from '@/components/ui/Skeleton';
 import { ChartFrame } from '@/components/charts/ChartFrame';
 import { HeatmapCalendar } from '@/components/charts/HeatmapCalendar';
 import { AreaChart } from '@/components/charts/AreaChart';
@@ -168,54 +168,55 @@ export function StatsDashboard({
   if (data.loading) {
     // Deux silhouettes d’analyse ; synthèse seulement hors de la page compacte.
     return (
-      <div className="stats-grid" role="status" aria-live="polite" aria-busy="true">
-        <span className="sr-only">{t('stats.loading', 'Calcul des graphiques…')}</span>
-        {!compact &&
-          STAT_CARD_GHOSTS.map((card, index) => (
-            <div
-              key={`card-${index}`}
-              className={
-                card.wide
-                  ? 'stat-card stat-card--wide-visual g2 rounded-2xl p-4'
-                  : 'stat-card g2 rounded-2xl p-4'
-              }
-              aria-hidden="true"
-            >
-              <div className="flex items-center gap-2">
-                <Skeleton className="h-8 w-8 shrink-0 rounded-xl" />
-                <Skeleton className="h-3.5 w-2/5 rounded-full" />
-                {card.chevron && <Skeleton className="ms-auto h-4 w-4 shrink-0 rounded-md" />}
-              </div>
-              <div className="mt-3 flex items-end justify-between gap-3">
-                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <Skeleton className="h-8 w-1/2 rounded-lg" />
-                  <Skeleton className="h-2.5 w-4/5 rounded-full" />
+      <SkeletonRegion label={t('stats.loading', 'Calcul des graphiques…')}>
+        <div className="stats-grid">
+          {!compact &&
+            STAT_CARD_GHOSTS.map((card, index) => (
+              <div
+                key={`card-${index}`}
+                className={
+                  card.wide
+                    ? 'stat-card stat-card--wide-visual g2 rounded-2xl p-4'
+                    : 'stat-card g2 rounded-2xl p-4'
+                }
+                aria-hidden="true"
+              >
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-8 w-8 shrink-0 rounded-xl" />
+                  <Skeleton className="h-3.5 w-2/5 rounded-full" />
+                  {card.chevron && <Skeleton className="ms-auto h-4 w-4 shrink-0 rounded-md" />}
                 </div>
-                <div className="shrink-0">{card.visual}</div>
+                <div className="mt-3 flex items-end justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                    <Skeleton className="h-8 w-1/2 rounded-lg" />
+                    <Skeleton className="h-2.5 w-4/5 rounded-full" />
+                  </div>
+                  <div className="shrink-0">{card.visual}</div>
+                </div>
               </div>
-            </div>
-          ))}
-        {Array.from({ length: 2 }, (_, index) => {
-          const wide = index === 0 || index === 1 || index === 8;
-          return (
-            <div
-              key={`chart-${index}`}
-              className={
-                wide
-                  ? 'stats-chart stats-chart--wide g2 rounded-2xl p-4'
-                  : 'stats-chart g2 rounded-2xl p-4'
-              }
-              aria-hidden="true"
-            >
-              <Skeleton className="h-5 w-1/3 rounded-full" />
-              <Skeleton className="mt-1.5 h-2.5 w-1/4 rounded-full" />
-              <Skeleton
-                className={wide ? 'mt-4 h-40 w-full rounded-xl' : 'mt-4 h-32 w-full rounded-xl'}
-              />
-            </div>
-          );
-        })}
-      </div>
+            ))}
+          {Array.from({ length: 2 }, (_, index) => {
+            const wide = index === 0 || index === 1 || index === 8;
+            return (
+              <div
+                key={`chart-${index}`}
+                className={
+                  wide
+                    ? 'stats-chart stats-chart--wide g2 rounded-2xl p-4'
+                    : 'stats-chart g2 rounded-2xl p-4'
+                }
+                aria-hidden="true"
+              >
+                <Skeleton className="h-5 w-1/3 rounded-full" />
+                <Skeleton className="mt-1.5 h-2.5 w-1/4 rounded-full" />
+                <Skeleton
+                  className={wide ? 'mt-4 h-40 w-full rounded-xl' : 'mt-4 h-32 w-full rounded-xl'}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </SkeletonRegion>
     );
   }
 

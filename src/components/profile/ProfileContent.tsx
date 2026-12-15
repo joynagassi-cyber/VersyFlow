@@ -362,10 +362,15 @@ export function ProfileContent() {
           </button>
         </p>
       )}
+      {statsLoading && (
+        <span className="sr-only" role="status" aria-live="polite">
+          {t('progress.loading', 'Chargement des statistiques…')}
+        </span>
+      )}
       <div
         className="grid grid-cols-2 gap-3 sm:grid-cols-4"
-        // La bande se remplit après le montage : `aria-busy` dit au lecteur
-        // d'écran que les « — » vont devenir des chiffres.
+        // L’annonce live ci-dessus est sœur de la grille occupée : les « — »
+        // restent de simples valeurs provisoires jusqu’à l’arrivée des chiffres.
         aria-busy={statsLoading}
       >
         <StatTile value={stats?.streakCount ?? null} label={t('progress.streak', 'Série')} />

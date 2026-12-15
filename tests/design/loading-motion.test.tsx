@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { StrictMode, lazy } from 'react';
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
@@ -45,11 +45,13 @@ describe('horloge de chargement commune', () => {
     });
     const Page = lazy(() => promise);
     const { container } = render(
-      <MemoryRouter>
-        <RouteScene>
-          <Page />
-        </RouteScene>
-      </MemoryRouter>,
+      <StrictMode>
+        <MemoryRouter>
+          <RouteScene>
+            <Page />
+          </RouteScene>
+        </MemoryRouter>
+      </StrictMode>,
     );
     act(() => {
       vi.advanceTimersByTime(199);
@@ -72,5 +74,33 @@ describe('horloge de chargement commune', () => {
     });
     expect(container.querySelector('.route-loading-layer')).toBeNull();
     expect(container.textContent).toContain('Contenu prêt');
+  });
+
+  it('garde visibles les contrôles pendant le chargement d’une région inline', () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <StrictMode>
+        <MemoryRouter>
+          <RouteScene>
+            <div data-loading-boundary="inline">
+              <span role="status" aria-live="polite">
+                Chargement des livres…
+              </span>
+              <div aria-busy="true">
+                <div aria-hidden="true">
+                  <div className="skeleton" />
+                </div>
+              </div>
+            </div>
+          </RouteScene>
+        </MemoryRouter>
+      </StrictMode>,
+    );
+    act(() => {
+      vi.advanceTimersByTime(PAGE_MOTION.revealDelayMs);
+    });
+    expect(container.querySelector('.route-loading-layer')).toBeNull();
+    expect(container.querySelector('.route-page')).not.toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('[data-loading-boundary="inline"]')).not.toBeNull();
   });
 });

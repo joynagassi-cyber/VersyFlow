@@ -28,44 +28,74 @@ export function RouteScene({
   useEffect(() => {
     pageRef.current?.toggleAttribute('inert', loading || waiting || !present);
   }, [loading, waiting, present]);
-  const showTimer = useRef<ReturnType<typeof setTimeout>>();
-  const hideTimer = useRef<ReturnType<typeof setTimeout>>();
+  const showTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const shownAt = useRef(0);
   const mounted = useRef(true);
   const pendingValue = useRef(false);
   const chunkPending = useRef(false);
   const dataPending = useRef(false);
   const initialSettled = useRef(false);
-  const setPending = useCallback((value: boolean) => {
-    if (pendingValue.current === value) return;
-    pendingValue.current = value;
-    setWaiting(value);
-    clearTimeout(showTimer.current);
-    clearTimeout(hideTimer.current);
-    if (value) {
-      showTimer.current = setTimeout(() => {
-        if (mounted.current) {
-          shownAt.current = performance.now();
-          setLoading(true);
-        }
-      }, PAGE_MOTION.revealDelayMs);
-    } else {
-      const remaining = shownAt.current
-        ? Math.max(0, PAGE_MOTION.minimumVisibleMs - (performance.now() - shownAt.current))
-        : 0;
-      hideTimer.current = setTimeout(() => {
-        if (mounted.current) setLoading(false);
-      }, remaining);
-    }
+  const scheduleShow = useCallback(() => {
+    if (!pendingValue.current || shownAt.current || showTimer.current !== undefined) return;
+    showTimer.current = setTimeout(() => {
+      showTimer.current = undefined;
+      if (!mounted.current || !pendingValue.current) return;
+      shownAt.current = performance.now();
+      setLoading(true);
+    }, PAGE_MOTION.revealDelayMs);
   }, []);
+  const scheduleHide = useCallback(() => {
+    if (!shownAt.current || hideTimer.current !== undefined) return;
+    const remaining = Math.max(
+      0,
+      PAGE_MOTION.minimumVisibleMs - (performance.now() - shownAt.current),
+    );
+    hideTimer.current = setTimeout(() => {
+      hideTimer.current = undefined;
+      if (!mounted.current || pendingValue.current) return;
+      shownAt.current = 0;
+      setLoading(false);
+    }, remaining);
+  }, []);
+  const setPending = useCallback(
+    (value: boolean) => {
+      const changed = pendingValue.current !== value;
+      if (changed) {
+        pendingValue.current = value;
+        setWaiting(value);
+        clearTimeout(hideTimer.current);
+        hideTimer.current = undefined;
+        if (value) {
+          clearTimeout(showTimer.current);
+          showTimer.current = undefined;
+          scheduleShow();
+        } else {
+          clearTimeout(showTimer.current);
+          showTimer.current = undefined;
+          scheduleHide();
+        }
+        return;
+      }
+      // StrictMode replays effect cleanup/setup without resetting refs. If the
+      // cleanup canceled a timer, the repeated pending signal must re-arm it.
+      if (value) scheduleShow();
+      else scheduleHide();
+    },
+    [scheduleHide, scheduleShow],
+  );
   useEffect(() => {
     mounted.current = true;
+    if (pendingValue.current) scheduleShow();
+    else scheduleHide();
     return () => {
       mounted.current = false;
       clearTimeout(showTimer.current);
+      showTimer.current = undefined;
       clearTimeout(hideTimer.current);
+      hideTimer.current = undefined;
     };
-  }, []);
+  }, [scheduleHide, scheduleShow]);
   const pending = useCallback(
     (value: boolean) => {
       chunkPending.current = value;
@@ -78,7 +108,11 @@ export function RouteScene({
     if (!root) return;
     const check = () => {
       if (initialSettled.current) return;
-      dataPending.current = !!root.querySelector('.skeleton,[aria-busy="true"]');
+      const pendingNodes = Array.from(root.querySelectorAll('.skeleton,[aria-busy="true"]'));
+      // A screen-owned inline boundary keeps its stable controls and local status in place.
+      dataPending.current = pendingNodes.some(
+        (node) => !node.closest('[data-loading-boundary="inline"]'),
+      );
       setPending(chunkPending.current || dataPending.current);
       if (!chunkPending.current && !dataPending.current && root.textContent?.trim())
         initialSettled.current = true;

@@ -5,7 +5,7 @@ import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LocalReadError } from '@/components/ui/LocalReadError';
-import { SkeletonLines } from '@/components/ui/Skeleton';
+import { SkeletonLines, SkeletonRegion } from '@/components/ui/Skeleton';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import { parseReference } from '@/domains/bible';
 import { useBibleBooks } from '@/hooks/useBibleBooks';
@@ -133,10 +133,9 @@ export default function CollectionsScreen() {
         </div>
         {tab === 'favorites' ? (
           favoriteStatus === 'loading' ? (
-            <div role="status" aria-busy="true">
-              <span className="sr-only">{t('common.loading')}</span>
+            <SkeletonRegion label={t('common.loading')}>
               <SkeletonLines lines={4} />
-            </div>
+            </SkeletonRegion>
           ) : favoriteStatus === 'error' ? (
             <LocalReadError onRetry={() => setFavoriteAttempt((n) => n + 1)} />
           ) : favorites.length === 0 ? (
@@ -171,10 +170,9 @@ export default function CollectionsScreen() {
             </ul>
           )
         ) : status === 'loading' ? (
-          <div role="status" aria-busy="true">
-            <span className="sr-only">{t('common.loading')}</span>
+          <SkeletonRegion label={t('common.loading')}>
             <SkeletonLines lines={4} />
-          </div>
+          </SkeletonRegion>
         ) : status === 'error' ? (
           <LocalReadError onRetry={() => setAttempt((n) => n + 1)} />
         ) : (

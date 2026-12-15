@@ -70,12 +70,12 @@ describe('StreakService', () => {
   let service: StreakService;
   let mockMemService: MemorizationService;
   let mockRepo: IStreakRepository;
-  let mockUserIdResolver: ReturnType<typeof vi.fn>;
+  let mockUserIdResolver: ReturnType<typeof vi.fn<() => Promise<string | null>>>;
 
   beforeEach(() => {
     mockMemService = makeMockMemorizationService();
     mockRepo = makeMockRepository();
-    mockUserIdResolver = vi.fn(async () => 'user-1');
+    mockUserIdResolver = vi.fn<() => Promise<string | null>>(async () => 'user-1');
     service = new StreakService(mockMemService, 'profile-1', mockRepo, mockUserIdResolver);
   });
 

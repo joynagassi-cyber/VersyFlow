@@ -117,40 +117,42 @@ export default function BackupScreen() {
   return (
     <FullScreenPage title={t('settings.backup', 'Sauvegarde')} showBack backPath="/tabs/settings">
       <div className="screen-column-narrow space-y-8 py-4">
-        <section className="space-y-4" aria-busy={busy}>
-          <h2 className="font-serif text-2xl">{t('settings.backupScreen.title')}</h2>
-          <p className="text-base leading-relaxed text-text-secondary">
-            {t('settings.backupScreen.scope')}
-          </p>
-          {!owner && (
-            <p id="backup-account-required" className="text-sm text-text-secondary">
-              {t('settings.backupScreen.accountRequired')}
+        <div className="space-y-4">
+          <section className="space-y-4" aria-busy={busy}>
+            <h2 className="font-serif text-2xl">{t('settings.backupScreen.title')}</h2>
+            <p className="text-base leading-relaxed text-text-secondary">
+              {t('settings.backupScreen.scope')}
             </p>
-          )}
-          <div className="flex flex-wrap gap-3">
-            <Button
-              onClick={() => void handleExport()}
-              disabled={busy || !owner}
-              aria-describedby={!owner ? 'backup-account-required' : undefined}
-            >
-              {t('settings.backupScreen.export')}
-            </Button>
-            <Button
-              variant="secondary"
-              disabled={busy || !owner}
-              aria-describedby={!owner ? 'backup-account-required' : undefined}
-              onClick={() => fileRef.current?.click()}
-            >
-              {t('settings.backupScreen.import')}
-            </Button>
-          </div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={(e) => void handleImportFile(e)}
-          />
+            {!owner && (
+              <p id="backup-account-required" className="text-sm text-text-secondary">
+                {t('settings.backupScreen.accountRequired')}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-3">
+              <Button
+                onClick={() => void handleExport()}
+                disabled={busy || !owner}
+                aria-describedby={!owner ? 'backup-account-required' : undefined}
+              >
+                {t('settings.backupScreen.export')}
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={busy || !owner}
+                aria-describedby={!owner ? 'backup-account-required' : undefined}
+                onClick={() => fileRef.current?.click()}
+              >
+                {t('settings.backupScreen.import')}
+              </Button>
+            </div>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              hidden
+              onChange={(e) => void handleImportFile(e)}
+            />
+          </section>
           {busy && (
             <p role="status" className="text-sm text-text-secondary">
               {t('common.loading')}
@@ -166,7 +168,7 @@ export default function BackupScreen() {
               {status.message}
             </p>
           )}
-        </section>
+        </div>
         <section className="space-y-3 border-t border-border pt-6">
           <h2 className="font-serif text-2xl">{t('settings.backupScreen.cloud')}</h2>
           <p className="text-base leading-relaxed text-text-secondary">

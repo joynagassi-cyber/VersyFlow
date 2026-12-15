@@ -22,17 +22,17 @@ Le tableau par URL est dans `SQUELETTES-CORRESPONDANCES.md`. Une URL peut être 
 
 ### Coût et préchargement
 
-Les géométries sont dans un chunk cacheable séparé (environ 99 Ko gzip lors du build de validation), Motion dans son chunk partagé (environ 50 Ko gzip). Ce coût est explicite, pas présenté comme gratuit. Le chunk principal reste voisin de 135 Ko gzip. Le préchargement simultané de toutes les pages a été remplacé par quatre destinations courantes, séquentielles et au repos, sans préchargement si économie de données / connexion 2G. Cela évite de concurrencer la page active.
+Build de production vérifié : le chunk cacheable des géométries pèse 505,42 Ko minifié (101,05 Ko gzip), Motion partagé 139,34 Ko (47,52 Ko gzip) et le chunk d’entrée 684,32 Ko (204,94 Ko gzip). Rollup signale les chunks des géométries et d’entrée au-dessus de 500 Ko minifiés ; ce coût est explicite, pas présenté comme gratuit. Le préchargement simultané de toutes les pages a été remplacé par quatre destinations courantes, séquentielles et au repos, sans préchargement si économie de données / connexion 2G. Cela évite de concurrencer la page active.
 
 ## Validation et preuves
 
 - Géométries : 78 URL/états × 4 largeurs, soit 312 relevés. Schéma numérique et présence des quatre variantes testés. Les alias en transition exigent de mesurer la dernière page active, pas le premier nœud encore présent pendant la sortie.
 - Tests de l’horloge : pas de squelette à 119 ms, apparition à 120 ms, maintien commun puis retrait ; égalité des tokens de 400 ms.
-- Tests de design : 111 fichiers / 765 tests réussis lors de la campagne finale (117,53 s), après les ajustements du focus, de la couche d’attente et des géométries.
+- Suite Vitest complète : 294 fichiers / 2 504 tests réussis ; tests d’horloge inclus (pas de squelette à 119 ms, apparition à 120 ms, maintien commun puis retrait, tokens de 400 ms).
 - Navigateur : `validation/loading-motion/check.cjs` retient volontairement le chunk Notes pour inspecter réellement le squelette. Les animations natives créées par Motion sont instrumentées : durée de 400 ms à l’entrée comme à la sortie à 390/1440 px ; aucune animation native de ces couches en mouvement réduit.
-- CLS documentaire observé sur ces trois parcours : environ 0,000157 à 390 px et 0,000027 à 1440 px. Ce n’est pas une mesure exhaustive du CLS de chaque état et de chaque page.
-- Captures haut/bas et géométrie de l’accueil, du profil et de l’apparence : `validation/loading-motion/pages.cjs`. Les contrôles de navigation restent visibles pendant l’attente.
-- TypeScript, build mock, lint ciblé et diff-check vérifiés. Audit heuristique du playbook : 43 PASS / 9 PARTIAL / 25 UNVERIFIABLE ; aucun FAIL. Les éléments encore partiels ne sont pas transformés en validation par le seul ajout d’une animation.
+- CLS documentaire observé sur `/notes` : 0,000118 à 390 px, 0,000048 à 1440 px et 0,000378 à 390 px en mouvement réduit. Ce n’est pas une mesure exhaustive du CLS de chaque état et de chaque page.
+- Captures haut/bas et géométrie de l’accueil, du profil, de l’apparence et de la galerie de thèmes : `validation/loading-motion/pages.cjs` ; dernières hauteurs mesurées à 390 px : 1 396, 1 154, 1 557 et 16 282 px. Comparaison visuelle des trois premiers squelettes avec leurs écrans prêts ; contrôles de navigation visibles pendant l’attente.
+- Audit navigateur du playbook : 0 échec ; C02 12/12, H01 réussi, I02 6/6, J15 36/36, contraste galerie 2/2 (minimum 4,68:1). TypeScript, build et diff-check vérifiés ; le build signale des chunks supérieurs au seuil Rollup de 500 kB. Audit heuristique du playbook : 42 PASS / 10 PARTIAL / 25 UNVERIFIABLE ; aucun FAIL. Les éléments encore partiels ne sont pas transformés en validation par le seul ajout d’une animation.
 
 ## Limites précises
 

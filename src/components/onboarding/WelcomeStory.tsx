@@ -219,7 +219,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         </span>
       </div>
 
-      <nav className="wfs-tabs" style={{ ['--m' as string]: activeMode }}>
+      <div className="wfs-tabs" style={{ ['--m' as string]: activeMode }}>
         {DEMO_MODES.map((mode, index) => (
           <span key={mode.key} className={index === activeMode ? 'is-on' : ''}>
             <mode.icon aria-hidden="true" />
@@ -237,7 +237,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
           </span>
         ))}
         <i aria-hidden="true" />
-      </nav>
+      </div>
 
       <div className="wfs-view" key={activeMode}>
         {activeMode === 0 && (

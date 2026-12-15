@@ -40,7 +40,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { bibleBookName } from '@/lib/bible-book-name';
-import { Skeleton } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonRegion } from '@/components/ui/Skeleton';
 import {
   SemanticIndexSkeleton,
   SemanticTagsSkeleton,
@@ -66,6 +66,7 @@ import {
   NotesSkeleton,
   ProgressSkeleton,
   WorkspaceSkeleton,
+  MemorizationWorkspaceRouteSkeleton,
 } from '@/components/ui/ScreenSkeletons';
 
 export type SkeletonKind = 'reader' | 'exercise' | 'workspace' | 'list' | 'dashboard' | 'form';
@@ -137,33 +138,29 @@ const LABELS: Record<SkeletonKind, { key: string; fallback: string }> = {
 /** Repli formulaire : titre, aide, champs groupés et action primaire. */
 function FormSkeleton({ label }: { label: string }) {
   return (
-    <div
-      className="screen-column-narrow flex flex-col gap-5 p-4"
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
+    <SkeletonRegion
+      label={label}
+      className="screen-column-narrow p-4"
+      contentClassName="flex flex-col gap-5"
     >
-      <span className="sr-only">{label}</span>
-      <div aria-hidden="true" className="flex flex-col gap-5">
-        <header className="flex flex-col gap-2">
-          <Skeleton className="h-7 w-2/5 rounded-full" />
-          <Skeleton className="h-3 w-3/5 rounded-full" />
-        </header>
-        <section className="g2 flex flex-col gap-4 rounded-2xl p-4">
-          {[0, 1].map((index) => (
-            <div key={index} className="flex flex-col gap-2">
-              <Skeleton className="h-3 w-24 rounded-full" />
-              <Skeleton className="h-11 w-full rounded-xl" />
-              {index === 0 && <Skeleton className="h-2.5 w-2/3 rounded-full" />}
-            </div>
-          ))}
-        </section>
-        <div className="flex flex-col gap-3">
-          <Skeleton className="h-12 w-full rounded-2xl" />
-          <Skeleton className="h-3 w-2/5 self-center rounded-full" />
-        </div>
+      <header className="flex flex-col gap-2">
+        <Skeleton className="h-7 w-2/5 rounded-full" />
+        <Skeleton className="h-3 w-3/5 rounded-full" />
+      </header>
+      <section className="g2 flex flex-col gap-4 rounded-2xl p-4">
+        {[0, 1].map((index) => (
+          <div key={index} className="flex flex-col gap-2">
+            <Skeleton className="h-3 w-24 rounded-full" />
+            <Skeleton className="h-11 w-full rounded-xl" />
+            {index === 0 && <Skeleton className="h-2.5 w-2/3 rounded-full" />}
+          </div>
+        ))}
+      </section>
+      <div className="flex flex-col gap-3">
+        <Skeleton className="h-12 w-full rounded-2xl" />
+        <Skeleton className="h-3 w-2/5 self-center rounded-full" />
       </div>
-    </div>
+    </SkeletonRegion>
   );
 }
 
@@ -205,6 +202,7 @@ const PAGE_SKELETONS = {
   '/review/summary': ReviewSummarySkeleton,
   '/review/history': HistorySkeleton,
   '/memorization/flashcard': FlashcardSkeleton,
+  '/memorization/workspace': MemorizationWorkspaceRouteSkeleton,
   '/analytics/dashboard': AnalyticsSkeleton,
 } as const;
 

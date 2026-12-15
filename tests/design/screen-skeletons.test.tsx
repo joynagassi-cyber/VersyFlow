@@ -170,26 +170,57 @@ describe('squelettes — couverture', () => {
 describe('squelettes — géométrie', () => {
   const blocks = (container: HTMLElement) => container.querySelectorAll('.skeleton');
 
-  it('l’explorateur Bible réserve la place des livres et des chapitres', () => {
+  it('l’explorateur Bible garde des rangées simples, alignées comme les livres réels', () => {
     const books = render(<BibleExplorerSkeleton label="Chargement des livres…" layout="books" />);
-    expect(books.container.querySelectorAll('section').length).toBe(2);
-    expect(books.container.querySelectorAll('.bg-surface.p-4').length).toBe(7);
+    const sections = books.container.querySelectorAll('[data-loading-boundary="inline"] section');
+    const rows = books.container.querySelectorAll(
+      '[data-loading-boundary="inline"] .border-b.py-4',
+    );
+    expect(sections).toHaveLength(2);
+    expect(rows).toHaveLength(7);
+    expect(books.container.querySelectorAll('.bg-surface, .shadow-sm, .rounded-xl')).toHaveLength(
+      0,
+    );
+    expect(sections[0]?.querySelector('h2')).not.toBeNull();
+    expect(sections[0]?.querySelector('.h-4.w-4')?.className).toContain('rounded-[4px]');
+    expect(rows[0]?.tagName).toBe('BUTTON');
+    expect((rows[0] as HTMLButtonElement)?.disabled).toBe(true);
+    expect(rows[0]?.className).toContain('!opacity-100');
+    expect(rows[0]?.closest('[inert]')).not.toBeNull();
+    expect(rows[0]?.querySelectorAll('.skeleton')).toHaveLength(3);
+    expect(rows[0]?.querySelector('.h-5.w-5')?.className).toContain('rounded-[4px]');
+    expect(books.container.querySelector('[role="status"]')?.textContent).toBe(
+      'Chargement des livres…',
+    );
     books.unmount();
+
+    const inlineBooks = render(
+      <BibleExplorerSkeleton label="Chargement des livres…" layout="books" announce={false} />,
+    );
+    expect(inlineBooks.container.querySelector('[role="status"]')).toBeNull();
+    expect(inlineBooks.container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    inlineBooks.unmount();
 
     const chapters = render(
       <BibleExplorerSkeleton label="Chargement des chapitres…" layout="chapters" />,
     );
     expect(chapters.container.querySelectorAll('.grid.grid-cols-5 > div').length).toBe(25);
-    expect(chapters.container.querySelector('[role="status"]')?.getAttribute('aria-busy')).toBe(
-      'true',
-    );
+    expect(chapters.container.querySelector('[data-loading-boundary="inline"]')).not.toBeNull();
+    const chapterStatus = chapters.container.querySelector('[role="status"]');
+    const chapterBusy = chapters.container.querySelector('[aria-busy="true"]');
+    expect(chapterStatus?.getAttribute('aria-live')).toBe('polite');
+    expect(chapterStatus?.hasAttribute('aria-busy')).toBe(false);
+    expect(chapterStatus?.parentElement).toBe(chapterBusy?.parentElement);
   });
 
   it('annonce le chargement, masque le décor', () => {
     const { container } = render(<SemanticTagsSkeleton label="Chargement…" />);
     const status = container.querySelector('[role="status"]');
     expect(status).not.toBeNull();
-    expect(status?.getAttribute('aria-busy')).toBe('true');
+    expect(status?.getAttribute('aria-live')).toBe('polite');
+    expect(status?.hasAttribute('aria-busy')).toBe(false);
+    const busy = container.querySelector('[aria-busy="true"]');
+    expect(status?.parentElement).toBe(busy?.parentElement);
     expect(screen.getByText('Chargement…').className).toContain('sr-only');
     // Tout ce qui est dessiné est décoratif.
     const decorations = container.querySelectorAll('[aria-hidden="true"]');
@@ -281,9 +312,11 @@ describe('squelettes — géométrie', () => {
     expect(classes).toMatch(/flex/);
   });
 
-  it('le résumé garde ses quatre mesures', () => {
+  it('le résumé garde ses trois mesures de parcours et ses deux actions', () => {
     const { container } = render(<ReviewSummarySkeleton label="…" />);
-    expect(container.querySelectorAll('.grid.grid-cols-2 > div').length).toBe(4);
+    expect(container.querySelectorAll('dl > div')).toHaveLength(3);
+    expect(container.querySelectorAll('dl > div .skeleton')).toHaveLength(6);
+    expect(container.querySelectorAll('.flex.flex-col.gap-3 > .skeleton')).toHaveLength(2);
   });
 
   it('l’historique garde sa synthèse (trois mesures) et sa chronologie', () => {
@@ -322,12 +355,15 @@ describe('squelettes — géométrie', () => {
     expect(container.querySelectorAll('.rounded-full').length).toBeGreaterThanOrEqual(2);
   });
 
-  it('l’atelier garde le rythme de lecture (cinq lignes, largeurs variées)', () => {
+  it('l’atelier reprend Révéler sans redessiner l’en-tête ou les cinq modes montés', () => {
     const { container } = render(<WorkspaceSkeleton label="…" />);
-    const widths = new Set(
-      Array.from(container.querySelectorAll('.skeleton')).map((node) => node.className),
-    );
-    expect(widths.size).toBeGreaterThan(3);
+    expect(container.querySelectorAll('.mem4-seg > .skeleton')).toHaveLength(3);
+    expect(container.querySelectorAll('.mem4-card .mem4-meta .skeleton')).toHaveLength(2);
+    expect(container.querySelectorAll('.mem4-ver > .flex')).toHaveLength(2);
+    expect(container.querySelectorAll('.mem4-ver .skeleton')).toHaveLength(7);
+    expect(container.querySelectorAll('.mem4-dk > .skeleton')).toHaveLength(3);
+    expect(container.querySelector('.mem4-tabs')).toBeNull();
+    expect(container.querySelector('.mem4-hd')).toBeNull();
   });
 
   it('la flashcard garde la boîte de la carte', () => {
@@ -394,11 +430,18 @@ describe('squelettes — géométrie', () => {
   it('l’amorçage ne dessine plus de faux contenu avant de connaître l’écran', () => {
     const html = readFileSync(join(root, 'index.html'), 'utf8');
     const main = readFileSync(join(root, 'src/main.tsx'), 'utf8');
-    expect(html).toMatch(/id="boot-splash"[^>]*role="status"[^>]*aria-busy="true"/);
+    expect(html).toMatch(/id="boot-splash"[^>]*>/);
+    expect(html).toMatch(
+      /class="boot-announcement" role="status" aria-live="polite">[\s\S]*?<\/p>\s*<div class="boot-content" aria-busy="true">/,
+    );
+    expect(html).not.toMatch(/id="boot-splash"[^>]*aria-busy/);
     expect(html).toContain('boot-wordmark');
     expect(html).not.toContain('bs-card');
     expect(html).not.toContain('bs-pill');
     expect(main).toContain('<Suspense fallback={<BootSplash />}>');
+    expect(main).toMatch(
+      /className="sr-only" role="status" aria-live="polite">[\s\S]*?<\/span>\s*<div aria-busy="true"/,
+    );
     expect(main).not.toContain('<Suspense fallback={null}>');
   });
 

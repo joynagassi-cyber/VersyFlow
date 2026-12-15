@@ -87,18 +87,33 @@ describe('réglages — application du playbook', () => {
       colorThemeId: 'nat-trees',
     });
     show(<ThemePicker />);
-    fireEvent.click(screen.getByRole('button', { name: 'settings.themeDark' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sombre' }));
     expect(useAppearanceStore.getState().themeMode).toBe('dark');
     expect(useAppearanceStore.getState().backgroundType).toBe('none');
     expect(useAppearanceStore.getState().colorThemeId).toBeNull();
   });
-  it('un détail de catégorie peut être ouvert puis fermé', () => {
+  it('filtre la galerie par catégorie et garde les thèmes visibles', () => {
     show(<ThemePicker />);
-    const first = screen
-      .getAllByRole('button')
-      .find((button) => button.getAttribute('aria-expanded') === 'true')!;
-    fireEvent.click(first);
-    expect(first.getAttribute('aria-expanded')).toBe('false');
+    const filters = screen.getByRole('navigation', { name: 'Catégories' });
+    const sanctuaries = within(filters).getByRole('button', { name: /Sanctuaires/ });
+    fireEvent.click(sanctuaries);
+    expect(sanctuaries).toHaveAttribute('aria-pressed', 'true');
+    const grid = document.querySelector<HTMLElement>('.theme-gallery-grid')!;
+    expect(within(grid).getByRole('button', { name: /Nef/ })).toBeTruthy();
+    expect(within(grid).queryByRole('button', { name: /Studio/ })).toBeNull();
+  });
+  it('recherche sans accent et applique immédiatement le thème choisi', () => {
+    show(<ThemePicker />);
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Rechercher un thème' }), {
+      target: { value: 'jerusalem' },
+    });
+    const theme = screen.getByRole('button', { name: /Jérusalem/ });
+    fireEvent.click(theme);
+    expect(useAppearanceStore.getState()).toMatchObject({
+      backgroundType: 'image',
+      colorThemeId: 'arc-arche-jerusalem',
+    });
+    expect(theme).toHaveAttribute('aria-pressed', 'true');
   });
   it('les langues sont présentées par petites listes et recherchables par code', () => {
     show(<Languages />);

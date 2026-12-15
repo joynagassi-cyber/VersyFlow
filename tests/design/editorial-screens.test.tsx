@@ -30,8 +30,12 @@ beforeEach(() => {
 describe('ancien accueil déplacé en mémorisation — états et action principale', () => {
   it('annonce le chargement sans afficher un faux état vide', () => {
     getAllMemorized.mockReturnValue(new Promise(() => {}));
-    render(<HomeScreen />);
-    expect(screen.getByRole('status').getAttribute('aria-busy')).toBe('true');
+    const { container } = render(<HomeScreen />);
+    const status = screen.getByRole('status');
+    const busy = container.querySelector('[aria-busy="true"]');
+    expect(status.getAttribute('aria-live')).toBe('polite');
+    expect(status.hasAttribute('aria-busy')).toBe(false);
+    expect(status.parentElement).toBe(busy?.parentElement);
     expect(screen.queryByText('editorial.firstPassage')).toBeNull();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });

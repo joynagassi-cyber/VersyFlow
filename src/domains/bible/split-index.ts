@@ -24,7 +24,7 @@ export type ChapterMeta = z.infer<typeof ChapterMetaSchema>;
 /** Un livre annoncé par l'index. `chapterCount` = `chapters.length`. */
 export const BookMetaSchema = z.object({
   id: z.string().min(2).max(12),
-  name: z.record(z.string()),
+  name: z.record(z.string(), z.string()),
   testament: z.enum(['old', 'new']),
   chapterCount: z.number().int().nonnegative(),
   chapterVerseCounts: z.array(ChapterMetaSchema),

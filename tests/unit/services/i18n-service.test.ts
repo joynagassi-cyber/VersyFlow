@@ -99,7 +99,7 @@ describe('I18nService', () => {
     it('delegates to i18next.t', () => {
       const instance = I18nService.getInstance();
       const result = instance.t('common.back');
-      expect(i18next.t).toHaveBeenCalledWith('common.back', undefined);
+      expect(i18next.t).toHaveBeenCalledWith('common.back');
       expect(result).toBe('common.back');
     });
 

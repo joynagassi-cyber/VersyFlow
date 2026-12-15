@@ -9,7 +9,7 @@ import { isImageTheme, themeLandscapeUrl } from '@/theme/theme-catalog';
 import { PHOTO_THEMES } from '@/theme/photo-themes.generated';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton, SkeletonLines } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonLines, SkeletonRegion } from '@/components/ui/Skeleton';
 
 export function resolveDailyCardVisual(
   colorThemeId: string | null | undefined,
@@ -118,12 +118,11 @@ export default function MemorizationHomeScreen() {
         </header>
         {/* Playbook §07 : attente et erreur distinctes du vrai état vide. */}
         {status === 'loading' ? (
-          <div role="status" aria-live="polite" aria-busy="true" className="space-y-6">
-            <span className="sr-only">{t('common.loading')}</span>
+          <SkeletonRegion label={t('common.loading')} contentClassName="space-y-6">
             <Skeleton className="h-6 w-1/3" />
             <SkeletonLines lines={4} />
             <Skeleton className="h-12 w-1/2" />
-          </div>
+          </SkeletonRegion>
         ) : status === 'error' ? (
           <EmptyState
             tone="inline"

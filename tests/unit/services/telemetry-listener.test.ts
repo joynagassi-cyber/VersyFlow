@@ -9,10 +9,10 @@ import type { ITelemetry } from '@/domains/telemetry/it-telemetry';
 
 describe('TelemetryListener', () => {
   let mockTelemetry: ITelemetry;
-  let recordSpy: ReturnType<typeof vi.fn>;
+  let recordSpy: ReturnType<typeof vi.fn<ITelemetry['record']>>;
 
   beforeEach(() => {
-    recordSpy = vi.fn();
+    recordSpy = vi.fn<ITelemetry['record']>();
     mockTelemetry = {
       record: recordSpy,
       flush: vi.fn(),
@@ -77,7 +77,7 @@ describe('TelemetryListener', () => {
     expect(recordSpy).toHaveBeenCalledTimes(1);
     const callArgs = recordSpy.mock.calls[0];
     expect(callArgs[0]).toBe('exercise.completed');
-    const payload = callArgs[1] as Record<string, unknown>;
+    const payload = callArgs[1];
     expect(payload.recordId).toBe('rec_1');
     expect(payload.bibleVerseText).toBeUndefined();
     // All SENSITIVE_FIELDS must be stripped at the pipeline level — not just bibleVerseText
@@ -118,7 +118,7 @@ describe('TelemetryListener', () => {
     expect(recordSpy).toHaveBeenCalledTimes(1);
     const callArgs = recordSpy.mock.calls[0];
     expect(callArgs[0]).toBe('passage.started');
-    const payload = callArgs[1] as Record<string, unknown>;
+    const payload = callArgs[1];
     expect(payload.targetId).toBe('tgt_1');
     expect(payload.displayReference).toBe('Jean 3:16-18');
 
@@ -139,7 +139,7 @@ describe('TelemetryListener', () => {
     expect(recordSpy).toHaveBeenCalledTimes(1);
     const callArgs = recordSpy.mock.calls[0];
     expect(callArgs[0]).toBe('streak.incremented');
-    const payload = callArgs[1] as Record<string, unknown>;
+    const payload = callArgs[1];
     expect(payload.newStreak).toBe(6);
 
     listener.stop();
@@ -159,7 +159,7 @@ describe('TelemetryListener', () => {
     expect(recordSpy).toHaveBeenCalledTimes(1);
     const callArgs = recordSpy.mock.calls[0];
     expect(callArgs[0]).toBe('milestone.reached');
-    const payload = callArgs[1] as Record<string, unknown>;
+    const payload = callArgs[1];
     expect(payload.totalVerses).toBe(100);
 
     listener.stop();

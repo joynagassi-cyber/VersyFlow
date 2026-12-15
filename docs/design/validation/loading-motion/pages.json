@@ -1,20 +1,26 @@
 [
   {
     "path": "/tabs/home",
-    "height": 1420,
+    "height": 1396,
     "shapes": 47,
     "surfaces": 12
   },
   {
     "path": "/tabs/settings?tab=profile",
-    "height": 1460,
+    "height": 1154,
     "shapes": 45,
-    "surfaces": 22
+    "surfaces": 21
   },
   {
     "path": "/settings/appearance",
-    "height": 1590,
-    "shapes": 53,
+    "height": 1557,
+    "shapes": 47,
     "surfaces": 27
+  },
+  {
+    "path": "/settings/theme-picker",
+    "height": 16282,
+    "shapes": 181,
+    "surfaces": 12
   }
 ]

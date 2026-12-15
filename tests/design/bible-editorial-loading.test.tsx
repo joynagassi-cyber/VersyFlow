@@ -75,7 +75,11 @@ describe('lecture éditoriale — contexte réel et états de texte', () => {
     const { container } = render(reader(load));
     expect(screen.getByRole('heading', { name: 'Genèse' })).toBeTruthy();
     expect(container.querySelector('.chapter-number')?.textContent).toBe('1');
-    expect(screen.getByRole('status')).toHaveAttribute('aria-busy', 'true');
+    const status = screen.getByRole('status');
+    const busy = container.querySelector('[aria-busy="true"]');
+    expect(status).toHaveAttribute('aria-live', 'polite');
+    expect(status).not.toHaveAttribute('aria-busy');
+    expect(status.parentElement).toBe(busy?.parentElement);
     expect(container.querySelector('.verse-text-skeleton')).toBeTruthy();
     expect(container.querySelector('.bible-card,.reading-card')).toBeNull();
     expect(screen.queryByText('Ce chapitre n’est pas présent dans cette traduction.')).toBeNull();
@@ -148,12 +152,17 @@ describe('lecture éditoriale — contexte réel et états de texte', () => {
     });
   });
   it('annonce le livre demandé dès le chargement du module de route', () => {
-    render(
+    const { container } = render(
       <MemoryRouter initialEntries={['/bible/explorer/gen/3']}>
         <RouteFallback />
       </MemoryRouter>,
     );
     expect(screen.getByRole('heading', { name: 'Genèse' })).toBeTruthy();
-    expect(screen.getByRole('status').querySelector('.chapter-number')?.textContent).toBe('3');
+    expect(container.querySelector('.chapter-number')?.textContent).toBe('3');
+    const status = screen.getByRole('status');
+    const busy = container.querySelector('[aria-busy="true"]');
+    expect(status).toHaveAttribute('aria-live', 'polite');
+    expect(status).not.toHaveAttribute('aria-busy');
+    expect(status.parentElement).toBe(busy?.parentElement);
   });
 });

@@ -703,16 +703,16 @@ const root = createRoot(rootElement);
 function BootSplash() {
   // Hydration has no known screen shape: do not invent cards or navigation.
   return (
-    <div
-      className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-text-primary"
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-    >
-      <p className="font-serif text-3xl tracking-wide">VersyFlow</p>
-      <p className="text-sm text-text-secondary">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-text-primary">
+      <span className="sr-only" role="status" aria-live="polite">
         {i18next.t('reader.openingApp', 'Ouverture de votre espace…')}
-      </p>
+      </span>
+      <div aria-busy="true" className="flex flex-col items-center gap-4">
+        <p className="font-serif text-3xl tracking-wide">VersyFlow</p>
+        <p aria-hidden="true" className="text-sm text-text-secondary">
+          {i18next.t('reader.openingApp', 'Ouverture de votre espace…')}
+        </p>
+      </div>
     </div>
   );
 }

@@ -267,87 +267,85 @@ export default function MemorizationWorkspace() {
 
           <ModeSwitcher active={mode} onChange={switchMode} recommendedNext={recommendedNext} />
 
-          <div aria-busy={status === 'loading'}>
-            {status === 'loading' && (
-              <div className="py-4">
-                <WorkspaceSkeleton label={t('workspace.loading', 'Chargement du verset…')} />
-              </div>
-            )}
+          {status === 'loading' && (
+            <div className="py-4">
+              <WorkspaceSkeleton label={t('workspace.loading', 'Chargement du verset…')} />
+            </div>
+          )}
 
-            {status === 'error' && <LocalReadError onRetry={workspace.retry} />}
+          {status === 'error' && <LocalReadError onRetry={workspace.retry} />}
 
-            {status === 'ready' && (
-              <div>
-                <div
-                  key={mode}
-                  className="mem4-view"
-                  data-workspace-verse=""
-                  style={{ viewTransitionName: 'workspace-verse' }}
-                >
-                  {mode === 'reveal' && (
-                    <ModeReveal
-                      {...modeProps}
-                      referenceLabel={workspace.passageReference}
-                      verses={workspace.verses}
-                    />
-                  )}
-                  {mode === 'mask' && <ModeMask key={referenceLabel} {...modeProps} />}
-                  {mode === 'cards' && (
-                    <ModeCards
-                      key={referenceLabel}
-                      {...modeProps}
-                      translationId={coords.translationId}
-                      nextReviewAt={nextReviewAt}
-                      emptyQueue={params.get('emptyQueue') === '1'}
-                    />
-                  )}
-                  {mode === 'initials' && <ModeInitials key={referenceLabel} {...modeProps} />}
-                  {mode === 'write' && <ModeWrite key={referenceLabel} {...modeProps} />}
-                </div>
-
-                <HeatWordsPanel record={record} />
-
-                {mode !== 'reveal' && workspace.verses.length > 1 && (
-                  <nav
-                    aria-label={t('rehearsal.passageNavigation')}
-                    className="mt-6 space-y-4 border-t border-border pt-6"
-                  >
-                    <p role="status" className="text-sm text-text-secondary">
-                      {t(
-                        mode === 'write'
-                          ? 'practicePolish.passagePosition'
-                          : 'rehearsal.currentVerse',
-                        {
-                          current: workspace.activeVerseIndex + 1,
-                          total: workspace.verses.length,
-                          reference: referenceLabel,
-                        },
-                      )}
-                    </p>
-                    <p className="text-sm text-text-secondary">{t('rehearsal.individualRating')}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {workspace.verses.map((verse, index) => (
-                        <Button
-                          key={verse.number}
-                          variant={workspace.activeVerseIndex === index ? 'secondary' : 'ghost'}
-                          className="min-h-12"
-                          aria-pressed={workspace.activeVerseIndex === index}
-                          onClick={() => {
-                            workspace.selectVerse(index);
-                            setLastScore(null);
-                          }}
-                        >
-                          {t('rehearsal.verseNumber', {
-                            number: mode === 'write' ? index + 1 : verse.number,
-                          })}
-                        </Button>
-                      ))}
-                    </div>
-                  </nav>
+          {status === 'ready' && (
+            <div>
+              <div
+                key={mode}
+                className="mem4-view"
+                data-workspace-verse=""
+                style={{ viewTransitionName: 'workspace-verse' }}
+              >
+                {mode === 'reveal' && (
+                  <ModeReveal
+                    {...modeProps}
+                    referenceLabel={workspace.passageReference}
+                    verses={workspace.verses}
+                  />
                 )}
+                {mode === 'mask' && <ModeMask key={referenceLabel} {...modeProps} />}
+                {mode === 'cards' && (
+                  <ModeCards
+                    key={referenceLabel}
+                    {...modeProps}
+                    translationId={coords.translationId}
+                    nextReviewAt={nextReviewAt}
+                    emptyQueue={params.get('emptyQueue') === '1'}
+                  />
+                )}
+                {mode === 'initials' && <ModeInitials key={referenceLabel} {...modeProps} />}
+                {mode === 'write' && <ModeWrite key={referenceLabel} {...modeProps} />}
               </div>
-            )}
-          </div>
+
+              <HeatWordsPanel record={record} />
+
+              {mode !== 'reveal' && workspace.verses.length > 1 && (
+                <nav
+                  aria-label={t('rehearsal.passageNavigation')}
+                  className="mt-6 space-y-4 border-t border-border pt-6"
+                >
+                  <p role="status" className="text-sm text-text-secondary">
+                    {t(
+                      mode === 'write'
+                        ? 'practicePolish.passagePosition'
+                        : 'rehearsal.currentVerse',
+                      {
+                        current: workspace.activeVerseIndex + 1,
+                        total: workspace.verses.length,
+                        reference: referenceLabel,
+                      },
+                    )}
+                  </p>
+                  <p className="text-sm text-text-secondary">{t('rehearsal.individualRating')}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {workspace.verses.map((verse, index) => (
+                      <Button
+                        key={verse.number}
+                        variant={workspace.activeVerseIndex === index ? 'secondary' : 'ghost'}
+                        className="min-h-12"
+                        aria-pressed={workspace.activeVerseIndex === index}
+                        onClick={() => {
+                          workspace.selectVerse(index);
+                          setLastScore(null);
+                        }}
+                      >
+                        {t('rehearsal.verseNumber', {
+                          number: mode === 'write' ? index + 1 : verse.number,
+                        })}
+                      </Button>
+                    ))}
+                  </div>
+                </nav>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </FullScreenPage>

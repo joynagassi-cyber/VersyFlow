@@ -23,15 +23,54 @@
  * `SkeletonScreen` pour que la forme « chargement » des cinq états reste
  * nommée dans le dépôt, au lieu de dépendre d'un nom de fichier disparu.
  */
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+
+function markInert(element: HTMLDivElement | null) {
+  element?.setAttribute('inert', '');
+}
 
 interface SkeletonProps {
   className?: string;
+  /** Inline placeholders can preserve a heading, paragraph, or button's native flow. */
+  as?: 'div' | 'span';
+}
+
+/**
+ * Contrat commun d'attente : l'annonce live reste hors de la région occupée,
+ * et tous les placeholders sont décoratifs. Garder ces deux sous-arbres
+ * frères évite qu'`aria-busy` ne retarde la propre annonce du statut.
+ */
+export function SkeletonRegion({
+  label,
+  className,
+  contentClassName,
+  children,
+}: {
+  label?: string;
+  className?: string;
+  contentClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={className}>
+      {label ? (
+        <span className="sr-only" role="status" aria-live="polite">
+          {label}
+        </span>
+      ) : null}
+      <div aria-busy="true">
+        <div ref={markInert} aria-hidden="true" className={contentClassName}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /** Un bloc de squelette. Toujours décoratif : le texte porte l'information. */
-export function Skeleton({ className }: SkeletonProps) {
-  return <div aria-hidden="true" className={cn('skeleton', className)} />;
+export function Skeleton({ className, as: Element = 'div' }: SkeletonProps) {
+  return <Element aria-hidden="true" className={cn('skeleton', className)} />;
 }
 
 /** Plusieurs lignes de texte factices, à la mesure de la carte qui les porte. */
@@ -63,15 +102,10 @@ export function SkeletonScreen({ className }: SkeletonProps) {
  */
 export function LoadingBlock({ label, className }: { label?: string; className?: string }) {
   return (
-    <div
-      className={cn('flex flex-col items-center py-24', className)}
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-    >
+    <SkeletonRegion label={label} className={cn('flex flex-col items-center py-24', className)}>
       <SkeletonScreen />
       {label && <p className="mt-4 text-sm text-text-muted">{label}</p>}
-    </div>
+    </SkeletonRegion>
   );
 }
 
@@ -106,28 +140,30 @@ export function VerseTextSkeleton({
   return (
     <div className={cn('verse-text-skeleton', className)}>
       {label && (
-        <p className="sr-only" role="status" aria-live="polite">
+        <span className="sr-only" role="status" aria-live="polite">
           {label}
-        </p>
+        </span>
       )}
-      <div aria-hidden="true" aria-busy="true">
-        {Array.from({ length: paragraphs }).map((_, paragraph) => (
-          <div key={paragraph} className="verse-text-skeleton-paragraph">
-            {Array.from({ length: 3 + (paragraph % 2) }).map((__, line) => {
-              const isLast = line === 2 + (paragraph % 2);
-              return (
-                <Skeleton
-                  key={line}
-                  className={cn(
-                    'verse-text-skeleton-line',
-                    widths[(paragraph * 3 + line) % widths.length],
-                    isLast && 'verse-text-skeleton-line-last',
-                  )}
-                />
-              );
-            })}
-          </div>
-        ))}
+      <div aria-busy="true">
+        <div aria-hidden="true">
+          {Array.from({ length: paragraphs }).map((_, paragraph) => (
+            <div key={paragraph} className="verse-text-skeleton-paragraph">
+              {Array.from({ length: 3 + (paragraph % 2) }).map((__, line) => {
+                const isLast = line === 2 + (paragraph % 2);
+                return (
+                  <Skeleton
+                    key={line}
+                    className={cn(
+                      'verse-text-skeleton-line',
+                      widths[(paragraph * 3 + line) % widths.length],
+                      isLast && 'verse-text-skeleton-line-last',
+                    )}
+                  />
+                );
+              })}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

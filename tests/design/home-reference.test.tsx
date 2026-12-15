@@ -70,8 +70,12 @@ describe('nouvel accueil — maquette sans données fictives', () => {
       logs: [],
       retry,
     });
-    render(<HomeScreen />);
-    expect(screen.getByRole('status').getAttribute('aria-busy')).toBe('true');
+    const { container } = render(<HomeScreen />);
+    const status = screen.getByRole('status');
+    const busy = container.querySelector('[aria-busy="true"]');
+    expect(status.getAttribute('aria-live')).toBe('polite');
+    expect(status.hasAttribute('aria-busy')).toBe(false);
+    expect(status.parentElement).toBe(busy?.parentElement);
     expect(screen.queryByText('homeDesign.upToDate')).toBeNull();
   });
   it('ne confond pas un échec de stockage avec un calendrier vide', () => {

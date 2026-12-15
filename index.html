@@ -111,6 +111,23 @@
         color: #292524;
         font-family: system-ui, sans-serif;
       }
+      #boot-splash .boot-announcement {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      #boot-splash .boot-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
       #boot-splash .boot-wordmark {
         font:
           400 32px/1.2 Georgia,
@@ -133,9 +150,12 @@
            visible avant même le premier octet de JavaScript applicatif.
            Remplacé dès que React rend ; en cas d'échec, `showBootFailure`
            remplace son contenu par le message et le bouton de reprise. -->
-      <div id="boot-splash" role="status" aria-live="polite" aria-busy="true">
-        <p class="boot-wordmark">VersyFlow</p>
-        <p class="boot-message">Ouverture de votre espace…</p>
+      <div id="boot-splash">
+        <p class="boot-announcement" role="status" aria-live="polite">Ouverture de votre espace…</p>
+        <div class="boot-content" aria-busy="true">
+          <p class="boot-wordmark">VersyFlow</p>
+          <p class="boot-message" aria-hidden="true">Ouverture de votre espace…</p>
+        </div>
       </div>
     </div>
     <script>
@@ -149,6 +169,8 @@
         el.style.gap = '16px';
         el.style.padding = '24px';
         var text = document.createElement('p');
+        text.className = 'boot-message';
+        text.setAttribute('role', 'alert');
         text.textContent = message;
         var retry = document.createElement('button');
         retry.textContent = 'Réessayer';

@@ -9,7 +9,7 @@
  *      règles : l'atelier de mémorisation n'est pas une session) ;
  *   2. que les six familles rendent des géométries DIFFÉRENTES — sinon « six
  *      variantes » ne serait qu'un nom sur un seul bloc ;
- *   3. que chaque repli annonce son attente (`role="status"`, texte réel) et
+ *   3. que chaque repli annonce son attente hors de la région `aria-busy` et
  *      garde tout son décor `aria-hidden`.
  */
 import { describe, expect, it, vi } from 'vitest';
@@ -96,7 +96,11 @@ describe('repli de route — six formes réellement différentes', () => {
       const { container, unmount } = render(<RouteSkeleton kind={kind} label="Un instant" />);
       const status = container.querySelector('[role="status"]');
       expect(status).not.toBeNull();
-      expect(status?.getAttribute('aria-busy')).toBe('true');
+      expect(status?.getAttribute('aria-live')).toBe('polite');
+      expect(status?.hasAttribute('aria-busy')).toBe(false);
+      const busy = container.querySelector('[aria-busy="true"]');
+      expect(busy).not.toBeNull();
+      expect(status?.parentElement).toBe(busy?.parentElement);
       expect(container.textContent).toContain('Un instant');
       container.querySelectorAll('.skeleton').forEach((block) => {
         expect(block.closest('[aria-hidden="true"]')).not.toBeNull();
@@ -140,13 +144,20 @@ describe('repli de route — monté par le routeur', () => {
     unmount();
   });
 
-  it('annonce l’atelier avec son propre libellé', () => {
+  it('annonce l’atelier et réserve son en-tête, ses cinq modes et Révéler', () => {
     const { container, unmount } = render(
       <MemoryRouter initialEntries={['/memorization/workspace']}>
         <RouteFallback />
       </MemoryRouter>,
     );
     expect(container.textContent).toContain('verset');
+    expect(container.querySelector('.mem4-shell')).not.toBeNull();
+    expect(container.querySelectorAll('.mem4-tabs > div')).toHaveLength(5);
+    expect(container.querySelector('.mem4-card')).not.toBeNull();
+    const status = container.querySelector('[role="status"]');
+    const busy = container.querySelector('[aria-busy="true"]');
+    expect(status?.getAttribute('aria-live')).toBe('polite');
+    expect(status?.parentElement).toBe(busy?.parentElement);
     unmount();
   });
 });

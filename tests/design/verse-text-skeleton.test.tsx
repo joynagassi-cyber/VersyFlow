@@ -13,6 +13,9 @@ describe('VerseTextSkeleton', () => {
     const html = renderToStaticMarkup(<VerseTextSkeleton label="Chargement du chapitre…" />);
     expect(html).toContain('Chargement du chapitre…');
     expect((html.match(/role="status"/g) ?? []).length).toBe(1);
+    expect(html).toMatch(
+      /role="status" aria-live="polite">Chargement du chapitre…<\/span><div aria-busy="true">/,
+    );
   });
 
   it('garde les blocs décoratifs hors de l’arbre d’accessibilité', () => {

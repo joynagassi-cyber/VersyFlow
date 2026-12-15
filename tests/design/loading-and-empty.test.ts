@@ -8,7 +8,8 @@
  * arrivent, et rien ne dit qu'un chargement est en cours à un lecteur d'écran.
  *
  * Ce fichier verrouille la règle : pendant un chargement, l'écran garde la
- * forme du contenu (squelette) et l'annonce (`role="status"` + `aria-busy`).
+ * forme du contenu (squelette) et l'annonce (`role="status"`) hors de la région
+ * occupée (`aria-busy`).
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,10 +28,38 @@ describe('chargements — la forme du contenu, pas une phrase', () => {
     expect(progress).toContain('<ProgressSkeleton');
     expect(shapes, 'le squelette garde la grille des tuiles').toContain('progress-stat-grid');
     expect(shapes, 'et celle des deux cartes').toContain('progress-detail-grid');
-    expect(shapes, 'le chargement est annoncé').toMatch(
-      /role="status"[\s\S]{0,160}?aria-busy="true"/,
+    expect(shapes, 'le chargement est annoncé').toMatch(/role="status"[\s\S]*?aria-live="polite"/);
+    expect(shapes, 'l’annonce précède une région occupée décorative').toMatch(
+      /role="status" aria-live="polite">[\s\S]{0,200}aria-busy="true">[\s\S]{0,80}aria-hidden="true"/,
     );
     expect(shapes, 'le libellé reste lisible par un lecteur d’écran').toContain('sr-only');
+  });
+
+  it('sépare les annonces live des régions occupées pour les états de chargement concernés', () => {
+    const staticBoot = read('index.html');
+    expect(staticBoot).toMatch(
+      /class="boot-announcement" role="status" aria-live="polite">[\s\S]*?<\/p>\s*<div class="boot-content" aria-busy="true">/,
+    );
+
+    const appBoot = read('src/main.tsx');
+    expect(appBoot).toMatch(
+      /className="sr-only" role="status" aria-live="polite">[\s\S]*?<\/span>\s*<div aria-busy="true"/,
+    );
+
+    const profile = read('src/components/profile/ProfileContent.tsx');
+    expect(profile).toMatch(
+      /\{statsLoading && \(\s*<span className="sr-only" role="status" aria-live="polite">[\s\S]*?<\/span>\s*\)\s*\}\s*<div\s+className="grid grid-cols-2 gap-3 sm:grid-cols-4"[\s\S]*?aria-busy=\{statsLoading\}/,
+    );
+
+    const backup = read('app/settings/backup.tsx');
+    expect(backup).toMatch(
+      /<section className="space-y-4" aria-busy=\{busy\}>[\s\S]*?<\/section>\s*\{busy && \(\s*<p role="status"/,
+    );
+
+    const translations = read('app/settings/available-translations.tsx');
+    expect(translations).toMatch(
+      /<SkeletonRegion label=\{t\('common\.loading'\)\}>[\s\S]*?<Skeleton className="h-4 w-40" \/>[\s\S]*?<\/SkeletonRegion>/,
+    );
   });
 
   it('aucun écran ne remplace son contenu par le seul mot « Chargement »', () => {
@@ -61,9 +90,8 @@ describe('états vides — une seule primitive', () => {
 
   it('`LoadingBlock` annonce le chargement et son libellé', () => {
     const text = read('src/components/ui/Skeleton.tsx');
-    expect(text).toMatch(
-      /role="status"[\s\S]{0,120}?aria-live="polite"[\s\S]{0,80}?aria-busy="true"/,
-    );
+    expect(text).toMatch(/role="status"[\s\S]*?aria-live="polite"/);
+    expect(text).toMatch(/<div aria-busy="true">\s*<div aria-hidden="true"/);
     expect(text).toContain('<SkeletonScreen />');
   });
 

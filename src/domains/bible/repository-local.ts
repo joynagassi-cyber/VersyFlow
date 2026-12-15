@@ -66,7 +66,7 @@ export type BibleChapterData = z.infer<typeof BibleChapterDataSchema>;
 
 export const BibleBookDataSchema = z.object({
   id: z.string().min(2).max(12),
-  name: z.record(z.string()),
+  name: z.record(z.string(), z.string()),
   testament: z.enum(['old', 'new']),
   // Zero is tolerated: some editions carry commentary-only book slots.
   chapterCount: z.number().int().nonnegative(),
@@ -124,9 +124,8 @@ export function parseTranslationData(
     const issues = result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
     throw new Error(`Invalid Bible translation dataset: ${issues}`);
   }
-  // `safeParse` keeps Zod's tuple type on `books`. Spreading `result.data`
-  // would preserve it, which is not assignable to `BibleTranslationData`
-  // (a plain array). Build the return explicitly to coerce the tuple back.
+  // Build a fresh translation value so the returned book list reflects any
+  // canonical-book filtering applied below.
   const normalizedBooks: BibleBookData[] = result.data.books.map(normalizeBook);
   // The 66-book canon is the source of truth: datasets that carry extra
   // book slots (apocrypha, intro matter…) are trimmed here so every
@@ -139,7 +138,7 @@ export function parseTranslationData(
     year: result.data.year,
     author: result.data.author,
     books: finalBooks,
-  } as BibleTranslationData;
+  };
 }
 
 // =====================================================================
@@ -234,7 +233,7 @@ export class LocalBibleRepository implements ILocalBibleRepository {
     // (hand-rolled `IBibleTextSource` implementations, raw JSON).
     const data = await this.source.load(translationId);
     const normalized: BibleTranslationData = this.canonicalOnly
-      ? ({ ...data, books: filterCanonicalBooks(data.books) } as BibleTranslationData)
+      ? { ...data, books: filterCanonicalBooks(data.books) }
       : data;
     this.cache.set(translationId, normalized);
     return normalized;

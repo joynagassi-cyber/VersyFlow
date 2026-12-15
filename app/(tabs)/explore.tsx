@@ -15,7 +15,7 @@ import {
   ChevronRightIcon as ChevronRight,
   NetworkIcon as Network,
 } from '@/components/ui/solar-icons';
-import { Skeleton, SkeletonLines } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonLines, SkeletonRegion } from '@/components/ui/Skeleton';
 import { Input } from '@/components/ui/input';
 import { formatChapterCount } from '@/lib/chapter-count';
 import { useBibleBooks, type BookMeta } from '@/hooks/useBibleBooks';
@@ -95,11 +95,10 @@ export default function ExploreScreen() {
           </div>
         </header>
         {status === 'loading' ? (
-          <div role="status" aria-live="polite" aria-busy="true" className="space-y-6">
-            <span className="sr-only">{t('common.loading')}</span>
+          <SkeletonRegion label={t('common.loading')} contentClassName="space-y-6">
             <Skeleton className="h-6 w-1/3" />
             <SkeletonLines lines={6} />
-          </div>
+          </SkeletonRegion>
         ) : status === 'error' || status === 'unavailable' ? (
           <EmptyState
             tone="inline"

@@ -121,10 +121,7 @@ export default function VerseView() {
             </span>
           </div>
           {textLoading ? (
-            <div role="status" aria-busy="true">
-              <span className="sr-only">{t('journey.textLoading')}</span>
-              <VerseTextSkeleton paragraphs={1} />
-            </div>
+            <VerseTextSkeleton paragraphs={1} label={t('journey.textLoading')} />
           ) : verseText ? (
             <p className="font-serif text-2xl leading-relaxed text-text-primary">{verseText}</p>
           ) : (
