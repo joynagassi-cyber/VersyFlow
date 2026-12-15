@@ -26,8 +26,14 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
+function markInert(element: HTMLDivElement | null) {
+  element?.setAttribute('inert', '');
+}
+
 interface SkeletonProps {
   className?: string;
+  /** Inline placeholders can preserve a heading, paragraph, or button's native flow. */
+  as?: 'div' | 'span';
 }
 
 /**
@@ -54,7 +60,7 @@ export function SkeletonRegion({
         </span>
       ) : null}
       <div aria-busy="true">
-        <div aria-hidden="true" className={contentClassName}>
+        <div ref={markInert} aria-hidden="true" className={contentClassName}>
           {children}
         </div>
       </div>
@@ -63,8 +69,8 @@ export function SkeletonRegion({
 }
 
 /** Un bloc de squelette. Toujours décoratif : le texte porte l'information. */
-export function Skeleton({ className }: SkeletonProps) {
-  return <div aria-hidden="true" className={cn('skeleton', className)} />;
+export function Skeleton({ className, as: Element = 'div' }: SkeletonProps) {
+  return <Element aria-hidden="true" className={cn('skeleton', className)} />;
 }
 
 /** Plusieurs lignes de texte factices, à la mesure de la carte qui les porte. */

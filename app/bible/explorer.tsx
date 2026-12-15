@@ -16,7 +16,7 @@ import { BibleQuickSettings } from '@/components/bible/BibleQuickSettings';
  * texte n'est lu qu'en entrant dans la vue « versets », chapitre par chapitre.
  */
 
-import { useState, useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BibleExplorerSkeleton, BibleReaderSkeleton } from '@/components/ui/ScreenSkeletons';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -58,6 +58,8 @@ export default function BibleExplorerScreen() {
   const continuous = useAppearanceStore((s) => s.bibleContinuous);
   const verseLayout = useAppearanceStore((s) => s.bibleVerseLayout);
   const [query, setQuery] = useState('');
+  const [loadingAnnouncement, setLoadingAnnouncement] = useState('');
+  const lastLoadingAnnouncement = useRef('');
 
   const { byId, translationId } = useBibleBooks();
   const { index, status, getChapter, reload } = useBibleData();
@@ -70,6 +72,22 @@ export default function BibleExplorerScreen() {
 
   const viewMode: ViewMode =
     selectedBookId && selectedChapter != null ? 'verses' : selectedBookId ? 'chapters' : 'books';
+  const isExplorerIndexLoading = viewMode !== 'verses' && status === 'loading' && !index;
+  const loadingLabel =
+    viewMode === 'chapters'
+      ? t('bible.chapterLoading', 'Chargement du chapitre…')
+      : t('loading.list', 'Chargement de la liste…');
+
+  useEffect(() => {
+    if (!isExplorerIndexLoading) {
+      setLoadingAnnouncement('');
+      return;
+    }
+    const message =
+      loadingLabel === lastLoadingAnnouncement.current ? `${loadingLabel}\u00a0` : loadingLabel;
+    lastLoadingAnnouncement.current = loadingLabel;
+    setLoadingAnnouncement(message);
+  }, [isExplorerIndexLoading, loadingLabel]);
 
   const selectedBook: BookMeta | null =
     selectedBookId != null ? (byId.get(selectedBookId) ?? null) : null;
@@ -141,6 +159,9 @@ export default function BibleExplorerScreen() {
             : '/tabs/explore'
       }
     >
+      <span className="sr-only" role="status" aria-live="polite">
+        {loadingAnnouncement}
+      </span>
       {viewMode !== 'verses' && (
         <p className="mb-6 text-sm text-text-secondary">{translationLabel}</p>
       )}
@@ -198,10 +219,7 @@ export default function BibleExplorerScreen() {
 
       {/* Books */}
       {viewMode === 'books' && status === 'loading' && !index && (
-        <BibleExplorerSkeleton
-          label={t('common.loading', 'Chargement des livres…')}
-          layout="books"
-        />
+        <BibleExplorerSkeleton label={loadingLabel} layout="books" announce={false} />
       )}
       {viewMode === 'books' && status === 'ready' && (
         <>
@@ -273,10 +291,7 @@ export default function BibleExplorerScreen() {
 
       {/* Chapters */}
       {viewMode === 'chapters' && selectedBook && status === 'loading' && !index && (
-        <BibleExplorerSkeleton
-          label={t('common.loading', 'Chargement des chapitres…')}
-          layout="chapters"
-        />
+        <BibleExplorerSkeleton label={loadingLabel} layout="chapters" announce={false} />
       )}
       {viewMode === 'chapters' && selectedBook && status === 'ready' && (
         <div className="grid grid-cols-3 gap-3 pb-12 sm:grid-cols-5">

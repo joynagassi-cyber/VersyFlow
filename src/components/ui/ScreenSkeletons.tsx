@@ -30,13 +30,19 @@ import { BibleChapterHeading } from '@/components/bible/BibleChapterHeading';
 import { Skeleton, SkeletonRegion, VerseTextSkeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/lib/utils';
 
-/** Cadre commun : annonce « en cours de chargement », décor masqué. */
+function markInert(element: HTMLDivElement | null) {
+  element?.setAttribute('inert', '');
+}
+
+/** Cadre commun : annonce l’attente, masque le décor et garde les placeholders inertes. */
 export function SkeletonPage({
   label,
   children,
   className,
   innerClassName,
   gap = 'gap-4',
+  inline = false,
+  announce = true,
 }: {
   label?: string;
   children: React.ReactNode;
@@ -44,6 +50,10 @@ export function SkeletonPage({
   innerClassName?: string;
   /** Rythme vertical du flux (la marge réelle entre blocs de l'écran chargé). */
   gap?: string;
+  /** Keep the surrounding page visible when only this region is still loading. */
+  inline?: boolean;
+  /** The screen may own a persistent live region outside this visual placeholder. */
+  announce?: boolean;
 }) {
   const reduced = useReducedMotion();
   return (
@@ -55,14 +65,19 @@ export function SkeletonPage({
         ease: PAGE_MOTION.ease,
       }}
       className={cn('data-skeleton', className)}
+      data-loading-boundary={inline ? 'inline' : undefined}
     >
-      {label ? (
+      {announce && label ? (
         <span className="sr-only" role="status" aria-live="polite">
           {label}
         </span>
       ) : null}
       <div aria-busy="true">
-        <div aria-hidden="true" className={cn('flex flex-col', gap, innerClassName)}>
+        <div
+          ref={markInert}
+          aria-hidden="true"
+          className={cn('flex flex-col', gap, innerClassName)}
+        >
           {children}
         </div>
       </div>
@@ -1030,36 +1045,50 @@ export function BibleReaderSkeleton({
   );
 }
 
-/** Bible navigation: real book rows or chapter tiles while the index loads. */
+/** Bible navigation: the list remains in place while its book index loads. */
 export function BibleExplorerSkeleton({
   label,
   layout,
+  announce = true,
 }: {
   label: string;
   layout: 'books' | 'chapters';
+  announce?: boolean;
 }) {
   return (
-    <SkeletonPage label={label} gap="gap-6">
+    <SkeletonPage label={label} gap="gap-0" inline announce={announce}>
       {layout === 'books' ? (
         ['w-36', 'w-32'].map((heading, section) => (
-          <section key={section} className="flex flex-col gap-3">
-            <div className="flex items-center gap-3 px-1">
-              <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
-              <Skeleton className={cn('h-5 rounded-full', heading)} />
-              <Skeleton className="ms-auto h-3 w-12 rounded-full" />
+          <section key={section} className="mb-6">
+            <div className="mb-3 flex items-center gap-3 px-1">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center">
+                <Skeleton as="span" className="block h-4 w-4 rounded-[4px]" />
+              </span>
+              <h2 className="card-title flex-1">
+                <Skeleton as="span" className={cn('block h-5 rounded-full', heading)} />
+              </h2>
+              <span className="text-sm text-text-muted">
+                <Skeleton as="span" className="block h-4 w-12 rounded-full" />
+              </span>
             </div>
             <div className="flex flex-col gap-2">
               {Array.from({ length: section === 0 ? 4 : 3 }, (_, index) => (
-                <div
+                <button
                   key={index}
-                  className="flex items-center justify-between rounded-xl bg-surface p-4 shadow-sm"
+                  type="button"
+                  disabled
+                  className="touch-target flex items-center justify-between gap-4 border-b border-border py-4 text-start !opacity-100"
                 >
-                  <div className="flex min-w-0 flex-1 flex-col gap-2">
-                    <Line className="h-4 w-2/5" />
-                    <Line className="h-3 w-1/4" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-base font-semibold text-text-primary">
+                      <Skeleton as="span" className="block h-4 w-2/5 rounded-full" />
+                    </p>
+                    <p className="text-sm text-text-muted">
+                      <Skeleton as="span" className="block h-3 w-1/4 rounded-full" />
+                    </p>
                   </div>
-                  <Chevron />
-                </div>
+                  <Skeleton as="span" className="block h-5 w-5 shrink-0 rounded-[4px]" />
+                </button>
               ))}
             </div>
           </section>

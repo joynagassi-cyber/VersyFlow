@@ -170,16 +170,42 @@ describe('squelettes — couverture', () => {
 describe('squelettes — géométrie', () => {
   const blocks = (container: HTMLElement) => container.querySelectorAll('.skeleton');
 
-  it('l’explorateur Bible réserve la place des livres et des chapitres', () => {
+  it('l’explorateur Bible garde des rangées simples, alignées comme les livres réels', () => {
     const books = render(<BibleExplorerSkeleton label="Chargement des livres…" layout="books" />);
-    expect(books.container.querySelectorAll('section').length).toBe(2);
-    expect(books.container.querySelectorAll('.bg-surface.p-4').length).toBe(7);
+    const sections = books.container.querySelectorAll('[data-loading-boundary="inline"] section');
+    const rows = books.container.querySelectorAll(
+      '[data-loading-boundary="inline"] .border-b.py-4',
+    );
+    expect(sections).toHaveLength(2);
+    expect(rows).toHaveLength(7);
+    expect(books.container.querySelectorAll('.bg-surface, .shadow-sm, .rounded-xl')).toHaveLength(
+      0,
+    );
+    expect(sections[0]?.querySelector('h2')).not.toBeNull();
+    expect(sections[0]?.querySelector('.h-4.w-4')?.className).toContain('rounded-[4px]');
+    expect(rows[0]?.tagName).toBe('BUTTON');
+    expect((rows[0] as HTMLButtonElement)?.disabled).toBe(true);
+    expect(rows[0]?.className).toContain('!opacity-100');
+    expect(rows[0]?.closest('[inert]')).not.toBeNull();
+    expect(rows[0]?.querySelectorAll('.skeleton')).toHaveLength(3);
+    expect(rows[0]?.querySelector('.h-5.w-5')?.className).toContain('rounded-[4px]');
+    expect(books.container.querySelector('[role="status"]')?.textContent).toBe(
+      'Chargement des livres…',
+    );
     books.unmount();
+
+    const inlineBooks = render(
+      <BibleExplorerSkeleton label="Chargement des livres…" layout="books" announce={false} />,
+    );
+    expect(inlineBooks.container.querySelector('[role="status"]')).toBeNull();
+    expect(inlineBooks.container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    inlineBooks.unmount();
 
     const chapters = render(
       <BibleExplorerSkeleton label="Chargement des chapitres…" layout="chapters" />,
     );
     expect(chapters.container.querySelectorAll('.grid.grid-cols-5 > div').length).toBe(25);
+    expect(chapters.container.querySelector('[data-loading-boundary="inline"]')).not.toBeNull();
     const chapterStatus = chapters.container.querySelector('[role="status"]');
     const chapterBusy = chapters.container.querySelector('[aria-busy="true"]');
     expect(chapterStatus?.getAttribute('aria-live')).toBe('polite');
