@@ -27,9 +27,8 @@ import { PAGE_MOTION } from '@/design/motion-tokens';
  *    `'flow'` (défaut réel du store).
  */
 import { BibleChapterHeading } from '@/components/bible/BibleChapterHeading';
-import { VerseTextSkeleton } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonRegion, VerseTextSkeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/lib/utils';
-import { Skeleton } from '@/components/ui/Skeleton';
 
 /** Cadre commun : annonce « en cours de chargement », décor masqué. */
 export function SkeletonPage({
@@ -56,13 +55,16 @@ export function SkeletonPage({
         ease: PAGE_MOTION.ease,
       }}
       className={cn('data-skeleton', className)}
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
     >
-      {label ? <span className="sr-only">{label}</span> : null}
-      <div aria-hidden="true" className={cn('flex flex-col', gap, innerClassName)}>
-        {children}
+      {label ? (
+        <span className="sr-only" role="status" aria-live="polite">
+          {label}
+        </span>
+      ) : null}
+      <div aria-busy="true">
+        <div aria-hidden="true" className={cn('flex flex-col', gap, innerClassName)}>
+          {children}
+        </div>
       </div>
     </motion.div>
   );
@@ -692,35 +694,27 @@ export function ReviewSessionSkeleton({ label }: { label: string }) {
   );
 }
 
-/** Résumé de session : série (bloc héros), quatre mesures, rétention, commandes. */
+/** Résumé global de parcours : intro, trois mesures empilées, deux actions. */
 export function ReviewSummarySkeleton({ label }: { label: string }) {
   return (
     <SkeletonPage label={label} gap="gap-5">
-      <div className="g1 flex flex-col items-center gap-2 p-6">
-        <div className="flex items-center gap-1.5">
-          <Skeleton className="h-3.5 w-3.5 rounded-sm" />
-          <Line className="h-3 w-28" />
+      <section className="py-8">
+        <Line className="h-2.5 w-28" />
+        <Skeleton className="mt-4 h-7 w-56 rounded-md" />
+        <div className="mt-4 flex flex-col gap-2">
+          <Line className="h-4 w-full" />
+          <Line className="h-4 w-11/12" />
+          <Line className="h-4 w-4/5" />
         </div>
-        <Skeleton className="h-14 w-20 rounded-lg" />
-        <Line className="h-3 w-36" />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="g2 flex flex-col items-center gap-2 p-4">
-            <Skeleton className="h-9 w-9 rounded-full" />
-            <Skeleton className="h-7 w-14 rounded-lg" />
-            <Line className="h-2.5 w-20" />
-          </div>
-        ))}
-      </div>
-      <div className="g2 flex flex-col gap-3 p-4">
-        <Skeleton className="h-5 w-40 rounded-full" />
-        <div className="flex items-center gap-3">
-          <Skeleton className="h-2.5 flex-1 rounded-full" />
-          <Skeleton className="h-6 w-10 rounded-md" />
-        </div>
-        <Line className="h-3 w-40 self-center" />
-      </div>
+        <dl className="my-8 divide-y divide-border border-y border-border">
+          {Array.from({ length: 3 }, (_, index) => (
+            <div key={index} className="flex items-baseline justify-between gap-4 py-5">
+              <Line className="h-4 w-36" />
+              <Skeleton className="h-7 w-12 rounded-md" />
+            </div>
+          ))}
+        </dl>
+      </section>
       <div className="flex flex-col gap-3">
         <Skeleton className="h-11 w-full rounded-full" />
         <Skeleton className="h-11 w-full rounded-full" />
@@ -823,23 +817,86 @@ export function MemorizationSessionSkeleton({ label }: { label: string }) {
   );
 }
 
+/** La zone de niveau, la carte Révéler et son dock, sans texte biblique. */
+function WorkspaceRevealShape() {
+  return (
+    <>
+      <div className="mem4-seg" aria-hidden="true">
+        {[0, 1, 2].map((index) => (
+          <Skeleton key={index} className="h-8 rounded-full" />
+        ))}
+      </div>
+      <div className="mem4-card">
+        <div className="mem4-meta">
+          <Skeleton className="h-3 w-20 rounded-full" />
+          <Skeleton className="h-3 w-8 rounded-full" />
+        </div>
+        <div className="mem4-ver flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {['w-12', 'w-16', 'w-10', 'w-20'].map((width, index) => (
+              <Skeleton key={index} className={cn('h-5 rounded-md', width)} />
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {['w-16', 'w-10', 'w-14'].map((width, index) => (
+              <Skeleton key={index} className={cn('h-5 rounded-md', width)} />
+            ))}
+          </div>
+        </div>
+        <div className="mem4-pg mt-4">
+          <b style={{ '--p': '0%' } as React.CSSProperties} />
+        </div>
+      </div>
+      <div className="mem4-dk">
+        <Skeleton className="h-[46px] w-[46px] shrink-0 rounded-full" />
+        <Skeleton className="h-[54px] flex-1 rounded-full" />
+        <Skeleton className="h-[46px] w-[46px] shrink-0 rounded-full" />
+      </div>
+    </>
+  );
+}
+
 /**
- * Atelier de mémorisation : la carte `.mem-card` du mode « Révéler » —
- * boîte de référence, pastilles de progression, blocs masqués, commandes.
- * Le sélecteur de mode flotte et est TOUJOURS monté : il n'est pas redessiné.
+ * Atelier de mémorisation : le composant réel garde ModeSwitcher visible
+ * pendant le chargement des données. Cette forme ne remplace que Révéler :
+ * sélecteur de niveau, carte `.mem4-card`, progression et dock d'actions.
  */
 export function WorkspaceSkeleton({ label }: { label: string }) {
   return (
-    <SkeletonPage label={label}>
-      <div className="flex flex-col gap-6 py-8">
-        <Skeleton className="h-7 w-48 rounded-sm" />
-        <Skeleton className="h-4 w-3/4 rounded-sm" />
-        <div className="flex flex-col gap-3 border-t border-border pt-6">
-          <Skeleton className="h-4 w-24 rounded-sm" />
-          <Skeleton className="h-6 w-full rounded-sm" />
-          <Skeleton className="h-6 w-5/6 rounded-sm" />
-          <Skeleton className="h-6 w-2/3 rounded-sm" />
-        </div>
+    <SkeletonPage label={label} gap="gap-0">
+      <WorkspaceRevealShape />
+    </SkeletonPage>
+  );
+}
+
+/** Repli de chunk de l'atelier : en-tête et cinq modes ne sont pas encore montés. */
+export function MemorizationWorkspaceRouteSkeleton({ label }: { label: string }) {
+  return (
+    <SkeletonPage label={label} className="mem4-page" gap="gap-0">
+      <div className="mem4-shell">
+        <header className="mem4-hd">
+          <Skeleton className="h-10 w-10 rounded-full" />
+          <div className="min-w-0">
+            <Skeleton className="mx-auto h-7 w-40 rounded-md" />
+            <div className="mem4-sub">
+              <Skeleton className="h-4 w-24 rounded-full" />
+              <Skeleton className="h-4 w-16 rounded-full" />
+            </div>
+          </div>
+          <Skeleton className="h-10 w-10 rounded-full" />
+        </header>
+        <nav className="mem4-tabs-nav" aria-hidden="true">
+          <div className="mem4-tabs">
+            {['w-10', 'w-11', 'w-9', 'w-12', 'w-10'].map((width, index) => (
+              <div key={index} className="flex min-h-14 flex-col items-center justify-center gap-2">
+                <Skeleton className="h-4 w-4 rounded-md" />
+                <Skeleton className={cn('h-2.5 rounded-full', width)} />
+              </div>
+            ))}
+            <i aria-hidden="true" className="mem4-tab-bar" />
+          </div>
+        </nav>
+        <WorkspaceRevealShape />
       </div>
     </SkeletonPage>
   );
@@ -953,20 +1010,22 @@ export function BibleReaderSkeleton({
   showBookTitle?: boolean;
 }) {
   return (
-    <section
-      className="reading-chapter mx-auto w-full max-w-prose py-8 md:py-12"
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-    >
-      <BibleChapterHeading
-        bookName={bookName}
-        chapter={chapter}
-        translation={translation}
-        showBookTitle={showBookTitle}
-      />
-      <p className="mb-6 text-sm text-text-secondary">{label}</p>
-      <VerseTextSkeleton paragraphs={layout === 'flow' ? 3 : 4} />
+    <section className="reading-chapter mx-auto w-full max-w-prose py-8 md:py-12">
+      <span className="sr-only" role="status" aria-live="polite">
+        {label}
+      </span>
+      <div aria-busy="true">
+        <BibleChapterHeading
+          bookName={bookName}
+          chapter={chapter}
+          translation={translation}
+          showBookTitle={showBookTitle}
+        />
+        <p aria-hidden="true" className="mb-6 text-sm text-text-secondary">
+          {label}
+        </p>
+        <VerseTextSkeleton paragraphs={layout === 'flow' ? 3 : 4} />
+      </div>
     </section>
   );
 }
@@ -1190,12 +1249,9 @@ export function ProgressSkeleton({ label }: { label: string }) {
 /** Une traduction en cours de chargement : deux lignes de texte biblique. */
 export function TranslationTextSkeleton({ label }: { label: string }) {
   return (
-    <div role="status" aria-live="polite" aria-busy="true">
-      <span className="sr-only">{label}</span>
-      <div aria-hidden="true" className="flex flex-col gap-2">
-        <Skeleton className="h-4 w-full rounded-md" />
-        <Skeleton className="h-4 w-3/4 rounded-md" />
-      </div>
-    </div>
+    <SkeletonRegion label={label} contentClassName="flex flex-col gap-2">
+      <Skeleton className="h-4 w-full rounded-md" />
+      <Skeleton className="h-4 w-3/4 rounded-md" />
+    </SkeletonRegion>
   );
 }

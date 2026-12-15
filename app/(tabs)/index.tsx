@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton, SkeletonLines } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonLines, SkeletonRegion } from '@/components/ui/Skeleton';
 import { WeekCalendar, localDayKey } from '@/components/home/WeekCalendar';
 import { useHomeOverview } from '@/hooks/useHomeOverview';
 export {
@@ -68,11 +68,10 @@ export default function HomeScreen() {
           </button>
         </header>
         {status === 'loading' ? (
-          <div role="status" aria-busy="true" className="space-y-6">
-            <span className="sr-only">{t('common.loading')}</span>
+          <SkeletonRegion label={t('common.loading')} contentClassName="space-y-6">
             <Skeleton className="h-36 w-full rounded-2xl" />
             <SkeletonLines lines={5} />
-          </div>
+          </SkeletonRegion>
         ) : status === 'error' ? (
           <EmptyState
             tone="inline"

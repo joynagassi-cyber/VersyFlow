@@ -121,10 +121,22 @@ describe('titres de carte — un seul rôle pour la même fonction', () => {
     }
   });
 
-  it('la galerie qui déplie une catégorie annonce son état', () => {
+  it('la galerie de thèmes expose le filtre, la recherche et le thème sélectionné', () => {
     const text = read('app/settings/theme-picker.tsx');
-    expect(text).toContain('aria-expanded={open}');
-    expect(text).toContain('aria-controls=');
+    expect(text).toContain('type="search"');
+    expect(text).toContain('aria-pressed={category === item.id}');
+    expect(text).toContain('aria-pressed={active}');
+    expect(text).toContain('theme-gallery-current');
+  });
+
+  it('garde les libellés courts de la galerie sur un jeton de texte contrasté', () => {
+    const css = read('src/styles/globals.css');
+    expect(css).toMatch(/\.theme-gallery-eyebrow\s*\{[^}]*color:\s*var\(--tx\)/);
+    expect(css).toMatch(/\.theme-gallery-hero-copy p\s*\{[^}]*color:\s*var\(--tx\)/);
+    expect(css).toMatch(
+      /\.theme-gallery-hero-media figcaption span:last-child:not\(:first-child\)\s*\{[^}]*color:\s*var\(--tx\)/,
+    );
+    expect(css).toMatch(/\.theme-gallery-category-count\s*\{[^}]*color:\s*var\(--tx\)/);
   });
 });
 

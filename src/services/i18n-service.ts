@@ -36,7 +36,7 @@ export class I18nService {
           return normalizeLocaleCode(i18next.language ?? DEFAULT_LANGUAGE);
         },
         t: (key: string, params?: Record<string, unknown>) => {
-          return i18next.t(key, params);
+          return params ? i18next.t(key, params) : i18next.t(key);
         },
         isRTL: () => {
           const lng = normalizeLocaleCode(i18next.language ?? DEFAULT_LANGUAGE);

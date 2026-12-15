@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { SkeletonLines } from '@/components/ui/Skeleton';
+import { SkeletonLines, SkeletonRegion } from '@/components/ui/Skeleton';
 import { FamilyHubPage, MemberAvatar } from '@/components/family/FamilyKit';
 import { WeekCalendar } from '@/components/home/WeekCalendar';
 import { useFamilyRoom } from '@/hooks/useFamilyRoom';
@@ -57,10 +57,9 @@ export default function FamilyHomeScreen() {
           })}
         </p>
         {loading ? (
-          <div role="status" aria-busy="true">
-            <span className="sr-only">{t('common.loading')}</span>
+          <SkeletonRegion label={t('common.loading')}>
             <SkeletonLines lines={5} />
-          </div>
+          </SkeletonRegion>
         ) : error ? (
           <EmptyState
             tone="inline"

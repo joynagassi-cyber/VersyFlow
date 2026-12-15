@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { Skeleton } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonRegion } from '@/components/ui/Skeleton';
 import {
   BookOpen01Icon as BookOpen,
   CheckIcon as Check,
@@ -390,9 +390,9 @@ export default function AvailableTranslationsScreen() {
                 className="mt-2 border-t border-border py-3 text-sm text-text-secondary"
               >
                 {!Object.prototype.hasOwnProperty.call(stats, entry.id) ? (
-                  <div role="status" aria-label={t('common.loading')}>
+                  <SkeletonRegion label={t('common.loading')}>
                     <Skeleton className="h-4 w-40" />
-                  </div>
+                  </SkeletonRegion>
                 ) : stats[entry.id] ? (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span>
@@ -543,17 +543,20 @@ export default function AvailableTranslationsScreen() {
       </p>
 
       {probing ? (
-        <div role="status" aria-busy="true" className="space-y-3">
-          <span className="sr-only">
-            {t('settings.probingTranslations', 'Verification des versions deja sur cet appareil…')}
-          </span>
+        <SkeletonRegion
+          label={t(
+            'settings.probingTranslations',
+            'Verification des versions deja sur cet appareil…',
+          )}
+          contentClassName="space-y-3"
+        >
           {[0, 1, 2].map((i) => (
             <div key={i} className="g2 flex items-center gap-3 px-4 py-3">
               <Skeleton className="h-9 w-9 shrink-0 rounded-xl" />
               <Skeleton className="h-4 w-4/5 rounded-full" />
             </div>
           ))}
-        </div>
+        </SkeletonRegion>
       ) : (
         <>
           {probeFailed && (

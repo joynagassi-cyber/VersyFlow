@@ -1,152 +1,308 @@
 /**
- * ThemePicker — select an image-based color theme from the 100-theme catalog.
- *
- * Grid of landscape thumbnails grouped by category (10 categories × 10
- * themes). Each thumbnail shows the motif + name + a color swatch. Selecting
- * one applies the portrait as the app background (via ThemeManager) and sets
- * the accent color to the theme's core hex. The current selection is
- * persisted in the appearance store.
+ * ThemePicker — a calm, image-led gallery for the reading-space background.
+ * The active choice stays visible, categories are easy to scan, and the
+ * neutral light/dark/system options remain one step away.
  */
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { CheckIcon as Check } from '@/components/ui/solar-icons';
+import {
+  CheckIcon as Check,
+  ComputerIcon,
+  Moon01Icon,
+  Sun01Icon,
+} from '@/components/ui/solar-icons';
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { useAppearanceStore } from '@/store/appearance-store';
 import {
+  ALL_THEMES,
   THEME_CATEGORIES,
   categoryDisplayName,
+  findThemeById,
   themeDisplayName,
   themeLandscapeUrl,
   themeThumbUrl,
   type ThemeCatalogEntry,
 } from '@/theme/theme-catalog';
+import { hapticSelection } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
+
+type ThemeMode = 'light' | 'dark' | 'system';
+
+function foldSearch(value: string, language: string) {
+  return value
+    .trim()
+    .toLocaleLowerCase(language)
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '');
+}
 
 export default function ThemePickerScreen() {
   const { t, i18n } = useTranslation();
   const colorThemeId = useAppearanceStore((s) => s.colorThemeId);
   const backgroundType = useAppearanceStore((s) => s.backgroundType);
+  const themeMode = useAppearanceStore((s) => s.themeMode);
   const setBackgroundType = useAppearanceStore((s) => s.setBackgroundType);
   const setThemeMode = useAppearanceStore((s) => s.setThemeMode);
   const setColorTheme = useAppearanceStore((s) => s.setColorTheme);
-  const [expanded, setExpanded] = useState<string | null>(THEME_CATEGORIES[0].id);
+  const [category, setCategory] = useState('all');
+  const [query, setQuery] = useState('');
 
-  const select = (entry: Omit<ThemeCatalogEntry, 'category'>) => {
-    setColorTheme(entry.id);
+  const activeTheme = backgroundType === 'image' ? findThemeById(colorThemeId) : null;
+  const curatedCategory = THEME_CATEGORIES.find((item) => item.id === 'architecture-sacree');
+  const curatedTheme = curatedCategory?.themes[0]
+    ? { ...curatedCategory.themes[0], category: curatedCategory.id }
+    : ALL_THEMES[0];
+  const heroTheme = activeTheme ?? curatedTheme;
+  const heroCategory = heroTheme
+    ? THEME_CATEGORIES.find((item) => item.id === heroTheme.category)
+    : undefined;
+  const search = foldSearch(query, i18n.language);
+  const visibleThemes = THEME_CATEGORIES.filter(
+    (item) => category === 'all' || item.id === category,
+  )
+    .flatMap((item) =>
+      item.themes
+        .filter((theme) => {
+          if (!search) return true;
+          const categoryName = categoryDisplayName(item, i18n.language);
+          return [
+            themeDisplayName(theme, i18n.language),
+            theme.name,
+            theme.motif,
+            categoryName,
+          ].some((value) => foldSearch(value, i18n.language).includes(search));
+        })
+        .map((theme) => ({ ...theme, category: item.id })),
+    )
+    .sort((a, b) => Number(b.id === activeTheme?.id) - Number(a.id === activeTheme?.id));
+
+  const themeModes: {
+    value: ThemeMode;
+    label: string;
+    Icon: typeof Sun01Icon;
+  }[] = [
+    { value: 'light', label: t('settings.themeLight', 'Clair'), Icon: Sun01Icon },
+    { value: 'dark', label: t('settings.themeDark', 'Sombre'), Icon: Moon01Icon },
+    { value: 'system', label: t('settings.themeSystem', 'Système'), Icon: ComputerIcon },
+  ];
+
+  const choosePlainMode = (mode: ThemeMode) => {
+    setBackgroundType('none');
+    setColorTheme(null);
+    setThemeMode(mode);
+  };
+
+  const selectTheme = (theme: ThemeCatalogEntry) => {
+    hapticSelection();
+    setColorTheme(theme.id);
   };
 
   return (
     <FullScreenPage
       backPath="/settings/appearance"
-      title={t('settings.themeImage', "Thème d'image")}
+      title={t('settings.themeImage', "Thèmes d'image")}
+      subtitle={t('settingsPolish.galleryHint')}
+      column="wide"
+      headerClassName="theme-gallery-header"
+      className="theme-gallery-canvas"
     >
-      <div className="screen-column">
-        <p className="mb-6 text-base leading-relaxed text-text-secondary">
-          {t('settingsPolish.galleryHint')}
-        </p>
-        <section className="mb-6 border-y border-border py-5">
-          <h2 className="mb-3 font-serif text-xl">{t('settingsPolish.plainBackground')}</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {(['light', 'dark'] as const).map((mode) => (
+      <div className="theme-gallery">
+        {heroTheme && (
+          <section className="theme-gallery-hero" aria-labelledby="theme-gallery-hero-title">
+            <div className="theme-gallery-hero-copy">
+              <span className="theme-gallery-eyebrow">
+                {activeTheme
+                  ? t('settings.themeApplied', 'Thème appliqué')
+                  : t('appearanceEditor.preview', 'Aperçu')}
+              </span>
+              <h2 id="theme-gallery-hero-title">
+                {activeTheme
+                  ? themeDisplayName(activeTheme, i18n.language)
+                  : t('practicePolish.appearanceTitle', 'Votre espace de lecture')}
+              </h2>
+              <p>{t('settingsPolish.appearanceIntro')}</p>
+              {activeTheme && heroCategory && (
+                <p className="theme-gallery-current" role="status">
+                  <span className="theme-gallery-current-dot" aria-hidden="true" />
+                  {categoryDisplayName(heroCategory, i18n.language)}
+                </p>
+              )}
+            </div>
+            <figure className="theme-gallery-hero-media">
+              <img
+                src={themeLandscapeUrl(heroTheme.id)}
+                alt=""
+                width="1248"
+                height="832"
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption>
+                <span>{themeDisplayName(heroTheme, i18n.language)}</span>
+                {!activeTheme && <span>{t('appearanceEditor.preview', 'Aperçu')}</span>}
+              </figcaption>
+            </figure>
+          </section>
+        )}
+
+        <section className="theme-gallery-browser" aria-labelledby="theme-gallery-title">
+          <div className="theme-gallery-browser-heading">
+            <div>
+              <h2 id="theme-gallery-title">{t('settings.themePick', 'Choisir un thème')}</h2>
+              <p role="status">
+                {t('settings.themeImagesCount', {
+                  count: visibleThemes.length,
+                  defaultValue: '{{count}} thèmes',
+                })}
+              </p>
+            </div>
+            <label className="theme-gallery-search">
+              <span>{t('practicePolish.searchThemes', 'Rechercher un thème')}</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
+          </div>
+
+          <nav
+            className="theme-gallery-categories"
+            aria-label={t('appearanceEditor.categories', 'Catégories')}
+          >
+            <button
+              type="button"
+              className="touch-target"
+              aria-pressed={category === 'all'}
+              onClick={() => setCategory('all')}
+            >
+              <span>{t('appearanceEditor.all', 'Tous')}</span>
+              <span className="theme-gallery-category-count">{ALL_THEMES.length}</span>
+            </button>
+            {THEME_CATEGORIES.map((item) => (
               <button
-                key={mode}
+                key={item.id}
                 type="button"
-                onClick={() => {
-                  setBackgroundType('none');
-                  setColorTheme(null);
-                  setThemeMode(mode);
-                }}
-                className="touch-target min-h-12 rounded-sm border border-border px-4 py-3 text-start text-sm font-medium"
+                className="touch-target"
+                aria-pressed={category === item.id}
+                onClick={() => setCategory(item.id)}
               >
-                {t(mode === 'light' ? 'settings.themeLight' : 'settings.themeDark')}
+                <span>
+                  {t(`appearanceEditor.cat_${item.id}`, categoryDisplayName(item, i18n.language))}
+                </span>
+                <span className="theme-gallery-category-count">{item.themes.length}</span>
               </button>
             ))}
+          </nav>
+
+          {visibleThemes.length ? (
+            <div className="theme-gallery-grid">
+              {visibleThemes.map((theme) => {
+                const active = backgroundType === 'image' && colorThemeId === theme.id;
+                const available = theme.id !== 'obj-miroir';
+                const title = t(
+                  `appearanceEditor.theme_${theme.id}`,
+                  themeDisplayName(theme, i18n.language),
+                );
+                const categoryName = categoryDisplayName(
+                  THEME_CATEGORIES.find((item) => item.id === theme.category) ?? {
+                    id: theme.category,
+                    name: theme.category,
+                  },
+                  i18n.language,
+                );
+
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    disabled={!available}
+                    aria-pressed={active}
+                    onClick={() => selectTheme(theme)}
+                    className={cn('theme-gallery-card', active && 'is-active')}
+                  >
+                    {available ? (
+                      <picture className="theme-gallery-card-media">
+                        <source type="image/webp" srcSet={themeThumbUrl(theme.id)} />
+                        <img
+                          src={themeLandscapeUrl(theme.id)}
+                          alt=""
+                          width="1248"
+                          height="832"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
+                    ) : (
+                      <span className="theme-gallery-card-unavailable">
+                        {t('appearanceEditor.imageUnavailable', 'Image indisponible')}
+                      </span>
+                    )}
+                    <span className="theme-gallery-card-content">
+                      <span className="theme-gallery-card-copy">
+                        <span className="theme-gallery-card-title">{title}</span>
+                        <span className="theme-gallery-card-category">{categoryName}</span>
+                      </span>
+                      <span
+                        className="theme-gallery-swatch"
+                        style={{ backgroundColor: theme.color }}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    {active && (
+                      <span className="theme-gallery-selected">
+                        <DuoIcon icon={Check} size={16} />
+                        {t('settings.themeApplied', 'Thème appliqué')}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="theme-gallery-empty" role="status">
+              {t('practicePolish.noThemes', 'Aucun thème ne correspond à cette recherche.')}
+            </p>
+          )}
+        </section>
+
+        <section className="theme-gallery-plain" aria-labelledby="theme-gallery-plain-title">
+          <div className="theme-gallery-plain-heading">
+            <h2 id="theme-gallery-plain-title">
+              {t('settingsPolish.plainBackground', 'Sans image de fond')}
+            </h2>
+            <p>{t('settingsPolish.appearanceIntro')}</p>
+          </div>
+          <div className="theme-gallery-modes">
+            {themeModes.map(({ value, label, Icon }) => {
+              const active = backgroundType === 'none' && themeMode === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => choosePlainMode(value)}
+                  className={cn('theme-gallery-mode', active && 'is-active')}
+                >
+                  <span className="theme-gallery-mode-preview" data-mode={value} aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className="theme-gallery-mode-label">
+                    <DuoIcon icon={Icon} size={20} />
+                    {label}
+                  </span>
+                  {active && (
+                    <DuoIcon icon={Check} size={20} className="theme-gallery-mode-check" />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </section>
-        {/* Category accordion */}
-        {THEME_CATEGORIES.map((cat) => {
-          const open = expanded === cat.id;
-          return (
-            <section key={cat.id} className="mb-3 border-b border-border pb-3">
-              <button
-                type="button"
-                onClick={() => setExpanded(open ? null : cat.id)}
-                aria-expanded={open}
-                aria-controls={`theme-category-${cat.id}`}
-                className="touch-target flex min-h-12 w-full items-center justify-between gap-3 py-3 text-start"
-              >
-                <span className="text-sm font-bold text-text-primary">
-                  {t(`appearanceEditor.cat_${cat.id}`, categoryDisplayName(cat, i18n.language))}
-                </span>
-                <span className="text-xs text-text-muted">
-                  {cat.themes.length} · {open ? '▲' : '▼'}
-                </span>
-              </button>
-              {open && (
-                <div
-                  id={`theme-category-${cat.id}`}
-                  className="grid grid-cols-2 gap-4 py-3 md:grid-cols-3"
-                >
-                  {cat.themes.map((entry) => {
-                    const active = backgroundType === 'image' && colorThemeId === entry.id;
-                    const available = entry.id !== 'obj-miroir';
-                    const title = t(
-                      `appearanceEditor.theme_${entry.id}`,
-                      themeDisplayName(entry, i18n.language),
-                    );
-                    return (
-                      <button
-                        key={entry.id}
-                        type="button"
-                        disabled={!available}
-                        aria-pressed={active}
-                        onClick={() => select(entry)}
-                        className={cn(
-                          'relative overflow-hidden rounded-xl border-2 p-2 text-start transition',
-                          active ? 'border-primary' : 'border-border',
-                          !available && 'opacity-50',
-                        )}
-                      >
-                        {available ? (
-                          <picture>
-                            <source type="image/webp" srcSet={themeThumbUrl(entry.id)} />
-                            <img
-                              src={themeLandscapeUrl(entry.id)}
-                              alt={title}
-                              loading="lazy"
-                              decoding="async"
-                              className="aspect-[3/2] w-full rounded-lg bg-surface-2 object-cover"
-                            />
-                          </picture>
-                        ) : (
-                          <div className="flex aspect-[3/2] w-full items-center justify-center rounded-lg bg-surface-2 text-xs text-text-muted">
-                            {t('appearanceEditor.imageUnavailable', 'Image indisponible')}
-                          </div>
-                        )}
-                        <div className="mt-1.5 flex items-center gap-1.5">
-                          <span
-                            className="h-3 w-3 shrink-0 rounded-full"
-                            style={{ background: entry.color }}
-                          />
-                          <span className="break-words text-sm font-medium text-text-primary">
-                            {title}
-                          </span>
-                          {active && (
-                            <span className="ms-auto flex h-5 w-5 items-center justify-center rounded-full bg-primary text-on-primary">
-                              <DuoIcon icon={Check} size={16} />
-                            </span>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          );
-        })}
       </div>
     </FullScreenPage>
   );

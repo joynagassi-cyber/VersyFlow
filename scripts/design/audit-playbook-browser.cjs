@@ -6,6 +6,7 @@
  *   - H01: Keyboard-only Tab focus visibility + Escape dialog dismissal without focus trap
  *   - I02: Cumulative Layout Shift (CLS <= 0.10) measured via PerformanceObserver
  *   - J15: Responsive width sweep from 320 px to 1920 px with zero horizontal overflow
+ *   - B01/B02: rendered theme-gallery text/surface contrast in light and dark modes
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -24,6 +25,7 @@ const PRIMARY_ROUTES = [
   '/tabs/memorization',
   '/tabs/progress',
   '/tabs/settings',
+  '/settings/theme-picker',
 ];
 
 const VIEWPORT_WIDTHS = [320, 390, 768, 1024, 1440, 1920];
@@ -81,6 +83,164 @@ async function signInMockIfNeeded(page) {
   }
 }
 
+async function auditThemeGalleryContrast(browser, mode) {
+  const ctx = await createSeededContext(browser, {
+    width: 390,
+    height: 844,
+    locale: 'fr',
+    mode,
+  });
+  try {
+    const page = await ctx.newPage();
+    await signInMockIfNeeded(page);
+    await page.goto(`${BASE_URL}/settings/theme-picker`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.theme-gallery-card', { timeout: 12000 });
+    await page.waitForTimeout(250);
+
+    return await page.evaluate((themeMode) => {
+      const parseColor = (value) => {
+        const hex = value.match(/^#([\da-f]{3,8})$/i)?.[1];
+        if (hex) {
+          const expanded = hex.length === 3 ? [...hex].map((part) => part + part).join('') : hex;
+          return [
+            Number.parseInt(expanded.slice(0, 2), 16),
+            Number.parseInt(expanded.slice(2, 4), 16),
+            Number.parseInt(expanded.slice(4, 6), 16),
+            expanded.length === 8 ? Number.parseInt(expanded.slice(6, 8), 16) / 255 : 1,
+          ];
+        }
+        const rgb = value.match(
+          /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)/i,
+        );
+        if (rgb) return [+rgb[1], +rgb[2], +rgb[3], rgb[4] === undefined ? 1 : +rgb[4]];
+        const srgb = value.match(
+          /color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\)/i,
+        );
+        if (srgb) {
+          return [
+            +srgb[1] * 255,
+            +srgb[2] * 255,
+            +srgb[3] * 255,
+            srgb[4] === undefined ? 1 : +srgb[4],
+          ];
+        }
+        return null;
+      };
+      const luminance = (color) => {
+        const channel = (value) => {
+          const normalized = value / 255;
+          return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel(color[0]) + 0.7152 * channel(color[1]) + 0.0722 * channel(color[2]);
+      };
+      const contrast = (foreground, background) => {
+        const fg = parseColor(foreground);
+        const bg = parseColor(background);
+        if (!fg || !bg) return null;
+        const light = luminance(fg);
+        const dark = luminance(bg);
+        return Number(((Math.max(light, dark) + 0.05) / (Math.min(light, dark) + 0.05)).toFixed(2));
+      };
+      const composite = (foreground, background) => {
+        const fg = parseColor(foreground);
+        const bg = parseColor(background);
+        if (!fg || !bg) return null;
+        const alpha = fg[3];
+        return `rgb(${fg
+          .slice(0, 3)
+          .map((value, index) => Math.round(value * alpha + bg[index] * (1 - alpha)))
+          .join(' ')})`;
+      };
+      const probeBackground = (expression) => {
+        const probe = document.createElement('span');
+        probe.style.cssText = `position: fixed; left: -9999px; background-color: ${expression};`;
+        document.body.append(probe);
+        const value = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return value;
+      };
+      const checks = [];
+      const add = (label, foreground, backgrounds) => {
+        const ratios = backgrounds.map((background) => contrast(foreground, background));
+        checks.push({
+          label,
+          ratios,
+          pass: ratios.length > 0 && ratios.every((ratio) => ratio !== null && ratio >= 4.5),
+        });
+      };
+      const requireElement = (selector) => {
+        const element = document.querySelector(selector);
+        if (!element) throw new Error(`Missing gallery contrast target: ${selector}`);
+        return element;
+      };
+      const surface = probeBackground('var(--gc)');
+      const heroSurfaces = [
+        surface,
+        probeBackground('color-mix(in srgb, var(--gc) 92%, var(--acc))'),
+        probeBackground(
+          'color-mix(in srgb, var(--acc) 14%, color-mix(in srgb, var(--gc) 92%, var(--acc)))',
+        ),
+      ];
+
+      const eyebrow = requireElement('.theme-gallery-eyebrow');
+      add('hero eyebrow', getComputedStyle(eyebrow).color, heroSurfaces);
+      const heroCopy = requireElement('.theme-gallery-hero-copy p');
+      add('hero explanatory copy', getComputedStyle(heroCopy).color, heroSurfaces);
+
+      const caption = requireElement('.theme-gallery-hero-media figcaption span:last-child');
+      const captionBackground = getComputedStyle(caption.parentElement).backgroundColor;
+      const captionOnBlack = composite(captionBackground, 'rgb(0 0 0)');
+      const captionOnWhite = composite(captionBackground, 'rgb(255 255 255)');
+      add('hero caption on worst-case image pixels', getComputedStyle(caption).color, [
+        captionOnBlack,
+        captionOnWhite,
+      ]);
+
+      const selectedCategory = document.querySelector(
+        '.theme-gallery-categories button[aria-pressed="true"]',
+      );
+      const unselectedCategory = document.querySelector(
+        '.theme-gallery-categories button[aria-pressed="false"]',
+      );
+      for (const [label, button] of [
+        ['selected category count', selectedCategory],
+        ['unselected category count', unselectedCategory],
+      ]) {
+        if (!button) throw new Error(`Missing ${label} contrast target`);
+        const count = requireElement('.theme-gallery-category-count');
+        add(label, getComputedStyle(count).color, [getComputedStyle(button).backgroundColor]);
+      }
+
+      const card = requireElement('.theme-gallery-card');
+      add('theme card title', getComputedStyle(requireElement('.theme-gallery-card-title')).color, [
+        getComputedStyle(card).backgroundColor,
+      ]);
+      add(
+        'theme card category',
+        getComputedStyle(requireElement('.theme-gallery-card-category')).color,
+        [getComputedStyle(card).backgroundColor],
+      );
+      for (const selector of [
+        '.theme-gallery-search',
+        '.theme-gallery-browser-heading p[role="status"]',
+        '.theme-gallery-plain-heading p',
+      ]) {
+        add(selector, getComputedStyle(requireElement(selector)).color, [surface]);
+      }
+
+      const ratios = checks.flatMap((check) => check.ratios).filter(Number.isFinite);
+      return {
+        mode: themeMode,
+        minimumRatio: ratios.length ? Math.min(...ratios) : null,
+        pass: checks.length === 10 && checks.every((check) => check.pass),
+        checks,
+      };
+    }, mode);
+  } finally {
+    await ctx.close();
+  }
+}
+
 async function main() {
   const executablePath = await chromium.executablePath();
   const browser = await pw.launch({
@@ -97,6 +257,7 @@ async function main() {
   const c02Zoom200 = [];
   const i02Cls = [];
   const j15Viewports = [];
+  const galleryContrast = [];
   let h01Keyboard = null;
 
   try {
@@ -251,14 +412,25 @@ async function main() {
       }
       await ctx.close();
     }
+
+    // B01/B02: measure actual gallery text/surface pairs in both appearance modes.
+    for (const mode of ['light', 'dark']) {
+      const result = await auditThemeGalleryContrast(browser, mode);
+      galleryContrast.push(result);
+      if (!result.pass) {
+        failures.push(
+          `Theme gallery contrast below 4.5:1 in ${mode} mode (minimum ${result.minimumRatio})`,
+        );
+      }
+    }
   } finally {
     await browser.close();
   }
 
   const report = {
-    date: '2026-11-29',
+    date: process.env.AUDIT_DATE || new Date().toISOString().slice(0, 10),
     scope:
-      'Emulated Chromium verification for C02 (200% font zoom), H01 (keyboard focus & Escape dismissal), I02 (CLS <= 0.10), and J15 (320..1920px responsive sweep). Physical iOS/Android hardware (D02, D03, J01, J05) and legal review (K01) remain external.',
+      'Emulated Chromium verification for B01/B02 (theme-gallery text contrast), C02 (200% font zoom), H01 (keyboard focus & Escape dismissal), I02 (CLS <= 0.10), and J15 (320..1920px responsive sweep) across the primary routes. Physical iOS/Android hardware (D02, D03, J01, J05) and legal review (K01) remain external.',
     failureCount: failures.length,
     failures,
     checks: {
@@ -278,6 +450,14 @@ async function main() {
         passed: j15Viewports.filter((x) => x.pass).length,
         widths: VIEWPORT_WIDTHS,
       },
+      theme_gallery_contrast: {
+        modes: galleryContrast.length,
+        passed: galleryContrast.filter((x) => x.pass).length,
+        minimumRatio: galleryContrast.length
+          ? Math.min(...galleryContrast.map((x) => x.minimumRatio))
+          : null,
+        results: galleryContrast,
+      },
     },
   };
 
@@ -291,6 +471,8 @@ async function main() {
         H01: report.checks.H01_keyboard?.pass ?? false,
         I02: `${report.checks.I02_cls.passed}/${report.checks.I02_cls.cases}`,
         J15: `${report.checks.J15_viewports.passed}/${report.checks.J15_viewports.cases}`,
+        galleryContrast: `${report.checks.theme_gallery_contrast.passed}/${report.checks.theme_gallery_contrast.modes}`,
+        minimumContrast: report.checks.theme_gallery_contrast.minimumRatio,
       },
       null,
       2,

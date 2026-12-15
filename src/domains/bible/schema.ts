@@ -35,7 +35,7 @@ export const BibleChapterSchema = z.object({
 
 export const BibleBookSchema = z.object({
   id: z.string().min(2).max(8),
-  name: z.record(z.string()),
+  name: z.record(z.string(), z.string()),
   testament: z.enum(['old', 'new']),
   chapterCount: z.number().int().positive(),
   chapters: z.array(BibleChapterSchema).nonempty(),

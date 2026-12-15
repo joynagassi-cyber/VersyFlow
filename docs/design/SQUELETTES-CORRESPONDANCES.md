@@ -1,15 +1,15 @@
 # Squelettes : correspondances mesurées
 
-Généré depuis `src/design/route-layouts.json`. Une capture n'est rejouée que si la page mesurée était remplie (densité d'au moins 30 éléments par 1 000 px, `isMeasuredLayoutComplete`) : les 28 états vides, dont `/memorization/session` (5 lignes) et `/semantic/concept` (7), laissent la place à la forme dessinée à la main de `ScreenSkeletons.tsx`. Les nombres ci-dessous restent ceux de la capture. 78 URL/états, chacun à 320, 390, 768 et 1440 px (hauteur navigateur 1000 px). Ce décompte ne signifie pas 78 écrans source distincts : les alias peuvent partager un écran. État local mock, interface française et typographie par défaut.
+Généré depuis `src/design/route-layouts.json`. Une capture complète (densité d'au moins 30 éléments par 1 000 px, `isMeasuredLayoutComplete`) est préférée aux formes dessinées à la main. Les 28 états vides, dont `/memorization/session` (5 lignes) et `/semantic/concept` (7), laissent ainsi la place aux formes de `ScreenSkeletons.tsx`. Si aucune forme dédiée n'existe, une capture incomplète reste un dernier repli mesuré ; la galerie `/settings/theme-picker` sur mobile en est un exemple. Les nombres ci-dessous restent ceux des captures. 78 URL/états, chacun à 320, 390, 768 et 1440 px (hauteur navigateur 1000 px). Ce décompte ne signifie pas 78 écrans source distincts : les alias peuvent partager un écran. État local mock, interface française et typographie par défaut.
 
 | URL / état                         | Lignes et éléments (390) | Surfaces (390) | Hauteur réservée (390) | Largeurs mesurées   |
 | ---------------------------------- | -----------------------: | -------------: | ---------------------: | ------------------- |
-| `/tabs/home`                       |                       47 |             12 |                1420 px | 320, 390, 768, 1440 |
+| `/tabs/home`                       |                       47 |             12 |                1396 px | 320, 390, 768, 1440 |
 | `/tabs/memorization`               |                       23 |              8 |                1084 px | 320, 390, 768, 1440 |
 | `/tabs/progress`                   |                       87 |              7 |                2700 px | 320, 390, 768, 1440 |
 | `/tabs/settings`                   |                       29 |             10 |                 814 px | 320, 390, 768, 1440 |
 | `/tabs/settings?tab=params`        |                       35 |             14 |                 865 px | 320, 390, 768, 1440 |
-| `/tabs/settings?tab=profile`       |                       45 |             22 |                1460 px | 320, 390, 768, 1440 |
+| `/tabs/settings?tab=profile`       |                       45 |             21 |                1154 px | 320, 390, 768, 1440 |
 | `/bible/explorer/joh`              |                       26 |             23 |                 814 px | 320, 390, 768, 1440 |
 | `/bible/explorer/joh/3`            |                      555 |              3 |               11965 px | 320, 390, 768, 1440 |
 | `/bible/explorer`                  |                      211 |             68 |                5586 px | 320, 390, 768, 1440 |
@@ -42,14 +42,14 @@ Généré depuis `src/design/route-layouts.json`. Une capture n'est rejouée que
 | `/family/sync`                     |                       31 |              9 |                 814 px | 320, 390, 768, 1440 |
 | `/settings`                        |                       82 |             30 |                1428 px | 320, 390, 768, 1440 |
 | `/settings/languages`              |                       17 |              2 |                 814 px | 320, 390, 768, 1440 |
-| `/settings/appearance`             |                       53 |             27 |                1590 px | 320, 390, 768, 1440 |
+| `/settings/appearance`             |                       47 |             27 |                1557 px | 320, 390, 768, 1440 |
 | `/settings/backup`                 |                       16 |              3 |                 814 px | 320, 390, 768, 1440 |
 | `/settings/about`                  |                       20 |              3 |                 814 px | 320, 390, 768, 1440 |
 | `/settings/privacy`                |                       18 |              3 |                 814 px | 320, 390, 768, 1440 |
 | `/settings/session`                |                       18 |              9 |                 814 px | 320, 390, 768, 1440 |
 | `/settings/reminders`              |                       56 |             30 |                1434 px | 320, 390, 768, 1440 |
 | `/settings/available-translations` |                      893 |            160 |               14099 px | 320, 390, 768, 1440 |
-| `/settings/theme-picker`           |                       76 |             22 |                1843 px | 320, 390, 768, 1440 |
+| `/settings/theme-picker`           |                      181 |             12 |               16282 px | 320, 390, 768, 1440 |
 | `/settings/navigation`             |                      254 |             63 |                4623 px | 320, 390, 768, 1440 |
 | `/settings/data`                   |                       49 |             13 |                1040 px | 320, 390, 768, 1440 |
 | `/search`                          |                       10 |              6 |                 814 px | 320, 390, 768, 1440 |

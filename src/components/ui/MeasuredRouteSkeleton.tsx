@@ -85,20 +85,21 @@ export function MeasuredRouteSkeleton({ path, label }: { path: string; label: st
     <div
       ref={host}
       className="measured-route-skeleton"
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
       data-skeleton-route={path}
       data-skeleton-viewport={sampled}
     >
-      <span className="sr-only">{label}</span>
-      <div
-        aria-hidden="true"
-        className="measured-skeleton-canvas"
-        style={{ height: layout.height, minHeight: '100%' }}
-      >
-        {layout.surfaces.map((r, i) => draw(r, i, true))}
-        {layout.shapes.map((r, i) => draw(r, i, false))}
+      <span className="sr-only" role="status" aria-live="polite">
+        {label}
+      </span>
+      <div aria-busy="true">
+        <div
+          aria-hidden="true"
+          className="measured-skeleton-canvas"
+          style={{ height: layout.height, minHeight: '100%' }}
+        >
+          {layout.surfaces.map((r, i) => draw(r, i, true))}
+          {layout.shapes.map((r, i) => draw(r, i, false))}
+        </div>
       </div>
     </div>
   );

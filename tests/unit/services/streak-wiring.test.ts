@@ -8,10 +8,10 @@ import { eventBus, DomainEventTypes } from '@/domains/events';
 import { ProgressService } from '@/services/progress-service';
 
 describe('streak-wiring', () => {
-  let mockIncrementStreak: ReturnType<typeof vi.fn>;
+  let mockIncrementStreak: ReturnType<typeof vi.fn<() => Promise<boolean>>>;
 
   beforeEach(() => {
-    mockIncrementStreak = vi.fn().mockResolvedValue(true);
+    mockIncrementStreak = vi.fn<() => Promise<boolean>>().mockResolvedValue(true);
 
     // Mock ProgressService constructor
     vi.spyOn(ProgressService.prototype, 'incrementStreak').mockImplementation(mockIncrementStreak);

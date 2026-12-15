@@ -4,7 +4,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 
-describe('Jest Configuration', () => {
+describe('Vitest Configuration', () => {
   it('should pass basic test', () => {
     expect(1 + 1).toBe(2);
   });

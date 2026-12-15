@@ -40,7 +40,7 @@ export default defineConfig({
       input: resolve(__dirname, 'index.html'),
       output: {
         manualChunks: {
-          'vendor-ionic': ['@ionic/react', '@ionic/react-router'],
+          'vendor-ionic': ['@ionic/react'],
           'vendor-capacitor': [
             '@capacitor/core',
             '@capacitor/app',

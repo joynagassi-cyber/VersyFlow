@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-29",
-  "scope": "Emulated Chromium verification for C02 (200% font zoom), H01 (keyboard focus & Escape dismissal), I02 (CLS <= 0.10), and J15 (320..1920px responsive sweep). Physical iOS/Android hardware (D02, D03, J01, J05) and legal review (K01) remain external.",
+  "date": "2026-12-10",
+  "scope": "Emulated Chromium verification for B01/B02 (theme-gallery text contrast), C02 (200% font zoom), H01 (keyboard focus & Escape dismissal), I02 (CLS <= 0.10), and J15 (320..1920px responsive sweep) across the primary routes. Physical iOS/Android hardware (D02, D03, J01, J05) and legal review (K01) remain external.",
   "failureCount": 0,
   "failures": [],
   "checks": {
     "C02_zoom200": {
-      "cases": 10,
-      "passed": 10,
+      "cases": 12,
+      "passed": 12,
       "results": [
         {
           "route": "/tabs/home",
@@ -49,6 +49,14 @@
           "pass": true
         },
         {
+          "route": "/settings/theme-picker",
+          "width": 390,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
           "route": "/tabs/home",
           "width": 1280,
           "scrollWidth": 1280,
@@ -82,6 +90,14 @@
         },
         {
           "route": "/tabs/settings",
+          "width": 1280,
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowPx": 0,
+          "pass": true
+        },
+        {
+          "route": "/settings/theme-picker",
           "width": 1280,
           "scrollWidth": 1280,
           "innerWidth": 1280,
@@ -125,40 +141,166 @@
       "pass": true
     },
     "I02_cls": {
-      "cases": 5,
-      "passed": 5,
+      "cases": 6,
+      "passed": 6,
       "results": [
         {
           "route": "/tabs/home",
-          "cls": 0.0002,
+          "cls": 0.0001,
           "pass": true
         },
         {
           "route": "/bible/explorer/joh/3",
-          "cls": 0,
+          "cls": 0.0001,
           "pass": true
         },
         {
           "route": "/tabs/memorization",
-          "cls": 0.0008,
+          "cls": 0.0006,
           "pass": true
         },
         {
           "route": "/tabs/progress",
-          "cls": 0.0002,
+          "cls": 0.0001,
           "pass": true
         },
         {
           "route": "/tabs/settings",
-          "cls": 0.0003,
+          "cls": 0.0002,
+          "pass": true
+        },
+        {
+          "route": "/settings/theme-picker",
+          "cls": 0.0099,
           "pass": true
         }
       ]
     },
     "J15_viewports": {
-      "cases": 30,
-      "passed": 30,
+      "cases": 36,
+      "passed": 36,
       "widths": [320, 390, 768, 1024, 1440, 1920]
+    },
+    "theme_gallery_contrast": {
+      "modes": 2,
+      "passed": 2,
+      "minimumRatio": 4.68,
+      "results": [
+        {
+          "mode": "light",
+          "minimumRatio": 4.68,
+          "pass": true,
+          "checks": [
+            {
+              "label": "hero eyebrow",
+              "ratios": [19.46, 17.37, 14.39],
+              "pass": true
+            },
+            {
+              "label": "hero explanatory copy",
+              "ratios": [19.46, 17.37, 14.39],
+              "pass": true
+            },
+            {
+              "label": "hero caption on worst-case image pixels",
+              "ratios": [15.57, 19.46],
+              "pass": true
+            },
+            {
+              "label": "selected category count",
+              "ratios": [16.39],
+              "pass": true
+            },
+            {
+              "label": "unselected category count",
+              "ratios": [18.27],
+              "pass": true
+            },
+            {
+              "label": "theme card title",
+              "ratios": [19.46],
+              "pass": true
+            },
+            {
+              "label": "theme card category",
+              "ratios": [4.68],
+              "pass": true
+            },
+            {
+              "label": ".theme-gallery-search",
+              "ratios": [4.68],
+              "pass": true
+            },
+            {
+              "label": ".theme-gallery-browser-heading p[role=\"status\"]",
+              "ratios": [4.68],
+              "pass": true
+            },
+            {
+              "label": ".theme-gallery-plain-heading p",
+              "ratios": [4.68],
+              "pass": true
+            }
+          ]
+        },
+        {
+          "mode": "dark",
+          "minimumRatio": 12.79,
+          "pass": true,
+          "checks": [
+            {
+              "label": "hero eyebrow",
+              "ratios": [16.97, 16.01, 13.86],
+              "pass": true
+            },
+            {
+              "label": "hero explanatory copy",
+              "ratios": [16.97, 16.01, 13.86],
+              "pass": true
+            },
+            {
+              "label": "hero caption on worst-case image pixels",
+              "ratios": [17.31, 12.79],
+              "pass": true
+            },
+            {
+              "label": "selected category count",
+              "ratios": [15.4],
+              "pass": true
+            },
+            {
+              "label": "unselected category count",
+              "ratios": [15.79],
+              "pass": true
+            },
+            {
+              "label": "theme card title",
+              "ratios": [16.97],
+              "pass": true
+            },
+            {
+              "label": "theme card category",
+              "ratios": [14.11],
+              "pass": true
+            },
+            {
+              "label": ".theme-gallery-search",
+              "ratios": [14.11],
+              "pass": true
+            },
+            {
+              "label": ".theme-gallery-browser-heading p[role=\"status\"]",
+              "ratios": [14.11],
+              "pass": true
+            },
+            {
+              "label": ".theme-gallery-plain-heading p",
+              "ratios": [14.11],
+              "pass": true
+            }
+          ]
+        }
+      ]
     }
   }
 }

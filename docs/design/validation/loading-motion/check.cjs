@@ -1,8 +1,24 @@
 const { chromium: pw } = require('playwright');
 const chromium = require('@sparticuz/chromium').default;
-const fs = require('fs'),
-  assert = require('node:assert/strict');
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
 const out = 'docs/design/validation/loading-motion';
+
+async function launchBrowser() {
+  const executablePath = await chromium.executablePath();
+  const libraryPath = path.join(path.dirname(executablePath), 'al2023', 'lib');
+  if (fs.existsSync(libraryPath)) {
+    process.env.LD_LIBRARY_PATH = [
+      libraryPath,
+      ...(process.env.LD_LIBRARY_PATH || '')
+        .split(':')
+        .filter((entry) => entry && entry !== libraryPath),
+    ].join(':');
+  }
+  return pw.launch({ headless: true, executablePath, args: chromium.args });
+}
+
 (async () => {
   const results = [];
   for (const [width, reduced] of [
@@ -10,11 +26,7 @@ const out = 'docs/design/validation/loading-motion';
     [1440, false],
     [390, true],
   ]) {
-    const b = await pw.launch({
-      headless: true,
-      executablePath: await chromium.executablePath(),
-      args: chromium.args,
-    });
+    const b = await launchBrowser();
     const p = await b.newPage({
       viewport: { width, height: 1000 },
       reducedMotion: reduced ? 'reduce' : 'no-preference',
@@ -63,10 +75,13 @@ const out = 'docs/design/validation/loading-motion';
     const gate = new Promise((resolve) => {
       release = resolve;
     });
-    await p.route(/\/assets\/notes-[^/]+\.js$/, async (route) => {
-      await gate;
-      await route.continue();
-    });
+    await p.route(
+      /(?:\/assets\/notes-[^/]+\.js(?:\?|$)|\/app\/notes\.tsx(?:\?|$))/,
+      async (route) => {
+        await gate;
+        await route.continue();
+      },
+    );
     await p.goto('http://127.0.0.1:3000/notes', { waitUntil: 'domcontentloaded' });
     const loading = p.locator('.route-loading-layer');
     await loading.waitFor();
@@ -85,6 +100,8 @@ const out = 'docs/design/validation/loading-motion';
     }));
     await p.screenshot({
       path: `${out}/notes-skeleton-${width}-${reduced ? 'reduced' : 'motion'}.png`,
+      animations: 'disabled',
+      timeout: 15000,
     });
     release();
     await loading.waitFor({ state: 'hidden', timeout: 10000 });
@@ -111,6 +128,8 @@ const out = 'docs/design/validation/loading-motion';
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await p.screenshot({
       path: `${out}/notes-ready-${width}-${reduced ? 'reduced' : 'motion'}.png`,
+      animations: 'disabled',
+      timeout: 15000,
     });
     if (width < 768) {
       await p.getByRole('button', { name: 'Plus', exact: true }).click();
@@ -124,7 +143,7 @@ const out = 'docs/design/validation/loading-motion';
     results.push({ width, reduced, skeleton, measured, errors });
     await b.close();
   }
-  fs.writeFileSync(out + '/results.json', JSON.stringify(results, null, 2));
+  fs.writeFileSync(out + '/results.json', JSON.stringify(results, null, 2) + '\n');
   console.log('PASS measured loader/page transitions', JSON.stringify(results));
 })().catch((e) => {
   console.error(e);

@@ -10,7 +10,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { TelemetryService } from '@/services/telemetry-service';
 import type { IStorage } from '@/infrastructure/storage/storage-types';
-import type { TelemetryEvent, StreakIncrementedTelemetry } from '@/domains/telemetry/entities';
+import type { ITelemetryUploadPort } from '@/infrastructure/telemetry/upload-adapter';
+import type { StreakIncrementedTelemetry } from '@/domains/telemetry/entities';
 
 const sampleEvent: StreakIncrementedTelemetry = {
   eventType: 'streak.incremented',
@@ -21,11 +22,11 @@ const sampleEvent: StreakIncrementedTelemetry = {
 
 describe('TelemetryService.flush() with upload port', () => {
   let mockStorage: IStorage;
-  let uploadPortUploadSpy: ReturnType<typeof vi.fn>;
+  let uploadPortUploadSpy: ReturnType<typeof vi.fn<ITelemetryUploadPort['upload']>>;
   let service: TelemetryService;
 
   beforeEach(() => {
-    uploadPortUploadSpy = vi.fn().mockResolvedValue(undefined);
+    uploadPortUploadSpy = vi.fn<ITelemetryUploadPort['upload']>().mockResolvedValue(undefined);
     mockStorage = {
       get: vi.fn().mockResolvedValue(null),
       set: vi.fn().mockResolvedValue(undefined),
@@ -46,7 +47,7 @@ describe('TelemetryService.flush() with upload port', () => {
     await service.flush();
 
     expect(uploadPortUploadSpy).toHaveBeenCalledTimes(1);
-    const uploadedEvents = uploadPortUploadSpy.mock.calls[0][0] as TelemetryEvent[];
+    const uploadedEvents = uploadPortUploadSpy.mock.calls[0][0];
     expect(uploadedEvents).toHaveLength(2);
     // Both items should now be marked sent and pruned.
     expect(service.getQueue()).toHaveLength(0);
@@ -82,7 +83,7 @@ describe('TelemetryService.flush() with upload port', () => {
     await service.flush();
 
     expect(uploadPortUploadSpy).toHaveBeenCalledTimes(1);
-    const uploadedEvents = uploadPortUploadSpy.mock.calls[0][0] as TelemetryEvent[];
+    const uploadedEvents = uploadPortUploadSpy.mock.calls[0][0];
     expect(uploadedEvents).toHaveLength(1);
     // The sent item should still be in the queue (not re-uploaded, not pruned).
     expect(service.getQueue()).toHaveLength(1);
@@ -99,7 +100,7 @@ describe('TelemetryService.flush() with upload port', () => {
     await service.flush();
 
     expect(uploadPortUploadSpy).toHaveBeenCalledTimes(1);
-    const uploadedEvents = uploadPortUploadSpy.mock.calls[0][0] as TelemetryEvent[];
+    const uploadedEvents = uploadPortUploadSpy.mock.calls[0][0];
     expect(uploadedEvents).toHaveLength(1);
     expect(uploadedEvents[0].sessionId).toBeDefined();
   });
@@ -136,8 +137,8 @@ describe('TelemetryService.flush() with upload port', () => {
     // uploadPort called exactly twice (once per flush, no overlap).
     expect(uploadPortUploadSpy).toHaveBeenCalledTimes(2);
     // No duplicate events: each batch has distinct eventTypes.
-    const batch1 = uploadPortUploadSpy.mock.calls[0][0] as TelemetryEvent[];
-    const batch2 = uploadPortUploadSpy.mock.calls[1][0] as TelemetryEvent[];
+    const batch1 = uploadPortUploadSpy.mock.calls[0][0];
+    const batch2 = uploadPortUploadSpy.mock.calls[1][0];
     expect(batch1.map((e) => e.eventType)).toEqual(['streak.incremented', 'review.completed']);
     expect(batch2.map((e) => e.eventType)).toEqual(['milestone.reached']);
   });

@@ -703,6 +703,7 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
     expect(staleComputed).not.toBeNull();
 
     const origGetById = memRepo.getById.bind(memRepo);
+    const origUpsert = memRepo.upsert.bind(memRepo);
     const upsertSpy = vi.spyOn(memRepo, 'upsert');
     let saveReadCall = 0;
     const getByIdSpy = vi.spyOn(memRepo, 'getById').mockImplementation(async (uid, recordId) => {
@@ -737,7 +738,6 @@ describe('useMemorizationWorkspace — concurrence CAS, échec et reprise idempo
 
     // Simulation inter-onglets hors verrou module : juste avant que l'onglet A n'exécute upsert,
     // un second onglet persiste une révision plus récente directement dans localStorage !
-    const origUpsert = memRepo.upsert.bind(memRepo);
     let injectedCrossTabWrite = false;
     vi.spyOn(memRepo, 'upsert').mockImplementation(async (uid, record, options) => {
       if (!injectedCrossTabWrite) {

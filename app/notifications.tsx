@@ -16,7 +16,7 @@ import {
 import { FullScreenPage } from '@/components/layout/FullScreenPage';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonRegion } from '@/components/ui/Skeleton';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { getMemorizationService } from '@/services/memorization-service-factory';
 import { notificationService } from '@/services/notification-service';
@@ -364,20 +364,22 @@ export default function NotificationsScreen() {
         </div>
 
         {loading ? (
-          <ul className="space-y-2" aria-busy="true">
-            <span className="sr-only">
-              {t('notifications.loading', 'Chargement des notifications…')}
-            </span>
-            {[0, 1, 2].map((i) => (
-              <li key={i} className="g2 flex items-start gap-3 p-4">
-                <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
-                <div className="flex-1 space-y-2">
-                  <Skeleton className="h-4 w-2/3 rounded-full" />
-                  <Skeleton className="h-3 w-1/2 rounded-full" />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <SkeletonRegion
+            label={t('notifications.loading', 'Chargement des notifications…')}
+            contentClassName="space-y-2"
+          >
+            <ul className="space-y-2">
+              {[0, 1, 2].map((i) => (
+                <li key={i} className="g2 flex items-start gap-3 p-4">
+                  <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+                  <div className="flex-1 space-y-2">
+                    <Skeleton className="h-4 w-2/3 rounded-full" />
+                    <Skeleton className="h-3 w-1/2 rounded-full" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </SkeletonRegion>
         ) : failed ? (
           <p className="rounded-2xl bg-surface p-4 text-sm text-text-secondary" role="alert">
             {t(
