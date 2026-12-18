@@ -191,6 +191,7 @@ npm run verify
 | [docs/SOURCES.md](docs/SOURCES.md)                                 | Provenance et licences des textes bibliques, polices et visuels              |
 | [BUILD-GUIDE.md](BUILD-GUIDE.md)                                   | Guide détaillé de compilation Web, Android et iOS                            |
 | [docs/37-finition-premium.md](docs/37-finition-premium.md)         | Spécification de finition éditoriale, typographique et visuelle              |
+| [docs/38-verse-moments.md](docs/38-verse-moments.md)               | Spécification Verse Moments : moments de prédication YouTube liés aux versets |
 | [docs/09-architecture.md](docs/09-architecture.md)                 | Principes Clean Architecture et séparation des couches                       |
 | [docs/12-internationalization.md](docs/12-internationalization.md) | Architecture i18n, écritures non latines et prise en charge RTL              |
 | [docs/13-fsrs-domain.md](docs/13-fsrs-domain.md)                   | Modélisation du domaine de répétition espacée FSRS                           |
