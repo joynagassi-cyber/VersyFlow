@@ -41,15 +41,19 @@ Pour chaque écran, prévois les états : vide, chargement (bloc `aria-hidden` a
 - Pas de framework, pas de CDN, pas de dépendance externe. Les polices sont référencées par leur nom système avec des replis. Pas d'images distantes.
 - HTML sémantique : `header`, `nav`, `main`, `section` avec titre, boutons en `<button>`, liens en `<a>`. Une seule `h1` par page.
 - Accessibilité : contrastes d'au moins 4,5:1 (vérifie les paires texte/surface), focus visible, libellés sur les icônes, navigation au clavier.
-- Icônes : SVG inline uniquement, pas d'emoji, pas de caractère Unicode pictographique.
+- Couleur non seule à porter le sens (WCAG 1.4.1) : « à revoir / difficile / bon / facile » et le retour de comparaison (mots justes / manquants) ont un libellé textuel, et une icône SVG si utile, en plus de la couleur.
+- Valeurs littérales : dans les écrans, aucune valeur en dur pour couleurs, rayons, espacements (px, rem) et tailles de police. Tout passe par `tokens.css`. Seule exception : les points de rupture des media queries.
+- Icônes : SVG inline uniquement. Pas d'emoji, ni de caractère pictographique, ni de symbole en texte (✓, ✗, ⇄, ✎).
+- `oklch()` dans `tokens.css` : chaque couleur oklch est suivie d'un repli hexadécimal calculé à partir de la même couleur, pour les navigateurs anciens.
 - Mode sombre : un bouton ou une classe sur `<html>` qui bascule les variables. Aucun script ne doit dépendre d'un réseau.
 - Fichier `docs/ui-prototypes/README.md` qui liste les écrans, les breakpoints et la manière d'ouvrir les pages (double-clic ou serveur statique).
 
 ### 4. Vérifications avant de rendre la main
 
 - Ouvre chaque page dans un navigateur headless si possible, ou valide au moins la structure HTML.
-- Vérifie qu'aucun emoji n'apparaît : `grep -P '[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' docs/ui-prototypes -r` doit ne rien retourner.
-- Vérifie les contrastes des paires principales avec un calcul WCAG.
+- Aucun emoji ni symbole : `grep -P '[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{2190}-\x{21FF}\x{FE0F}]' -r docs/ui-prototypes` ne doit rien retourner.
+- Calcule le ratio WCAG de chaque paire texte/fond principale et liste-les dans le README des prototypes (paire, ratio, verdict). Une affirmation de conformité sans chiffres ne suffit pas.
+- Si `npx -y modern-web-guidance@latest` est indisponible, indique « skill non consulté » dans ta réponse et continue : la validation HTML et ces vérifications suffisent. Ne bloque pas.
 - Vérifie qu'aucun fichier hors de `docs/ui-prototypes/` n'a été modifié (`git status`).
 
 ### 5. Livrable
