@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VersyFlow · Verse Moments — maquette du flux</title>
+<style>
+  :root {
+    --bg: #14110f;
+    --surface: #1f1a17;
+    --ink: #f6efe8;
+    --mut: #b9aca0;
+    --accent: #9d4e6d;
+    --accent-2: #d9a86c;
+    --ok: #7fb58a;
+    --radius: 18px;
+    --serif: "Literata", "Georgia", "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #0b0908; color: var(--ink); font-family: var(--sans); }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
+
+  .device {
+    position: relative;
+    width: min(390px, 100vw - 32px);
+    height: min(844px, 100vh - 32px);
+    background: var(--bg);
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow: 0 0 0 10px #252020, 0 30px 80px rgba(0,0,0,.6);
+  }
+
+  /* ---- Top bar ---- */
+  .topbar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    padding: 18px 16px 10px;
+    background: linear-gradient(to bottom, rgba(20,17,15,.95), rgba(20,17,15,0));
+  }
+  .topbar h1 { margin: 0 0 8px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); font-weight: 600; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04);
+    color: var(--ink); padding: 6px 12px; border-radius: 999px; font: 500 13px var(--sans); cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+  .chip:focus-visible, .act:focus-visible, .nav button:focus-visible, .play:focus-visible {
+    outline: 3px solid var(--accent-2); outline-offset: 2px;
+  }
+
+  /* ---- Feed ---- */
+  .feed {
+    position: absolute; inset: 0;
+    overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .feed::-webkit-scrollbar { display: none; }
+  .card {
+    position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 96px 20px 110px;
+    background:
+      radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--cover) 55%, transparent), transparent 70%),
+      linear-gradient(180deg, #1b1613 0%, var(--bg) 60%);
+  }
+
+  /* Simulated official-player zone (no real video in this mock) */
+  .player {
+    position: absolute; top: 96px; left: 20px; right: 84px; height: 200px;
+    border-radius: var(--radius); overflow: hidden;
+    background: #000; border: 1px solid rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: center;
+    min-width: 200px; min-height: 200px;
+  }
+  .player .poster { position: absolute; inset: 0; background: var(--cover); opacity: .55; filter: saturate(.8); }
+  .player .label {
+    position: relative; font-size: 11px; color: #fff; background: rgba(0,0,0,.55);
+    padding: 4px 8px; border-radius: 6px; letter-spacing: .04em;
+  }
+  .play {
+    position: relative; width: 56px; height: 56px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.92); color: #111; font-size: 20px; cursor: pointer;
+  }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.2); }
+  .progress > span { display: block; height: 100%; width: 0; background: var(--accent-2); transition: width .3s linear; }
+
+  .meta { font-size: 12px; color: var(--mut); margin-bottom: 6px; }
+  .timecode {
+    display: inline-block; font: 600 12px var(--sans); color: var(--accent-2);
+    border: 1px solid color-mix(in srgb, var(--accent-2) 50%, transparent);
+    padding: 3px 8px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .purpose {
+    background: var(--surface); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,.06);
+  }
+  .purpose .k { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--mut); margin-bottom: 4px; }
+  .purpose p { margin: 0; font-size: 14px; line-height: 1.5; }
+
+  .verse {
+    font-family: var(--serif); font-size: 21px; line-height: 1.45; margin: 0 0 8px;
+  }
+  .ref { font: 600 13px var(--sans); color: var(--accent-2); margin-bottom: 14px; }
+  .ctx { font-size: 12.5px; color: var(--mut); line-height: 1.5; margin: 0; }
+  .ctx b { color: var(--ink); font-weight: 600; }
+
+  /* ---- Right rail ---- */
+  .rail {
+    position: absolute; right: 12px; bottom: 150px; z-index: 10;
+    display: flex; flex-direction: column; gap: 16px; align-items: center;
+  }
+  .act {
+    width: 52px; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; font: 500 11px var(--sans);
+  }
+  .act .ico {
+    width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.08);
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+  }
+  .act[aria-pressed="true"] .ico { background: var(--accent); }
+
+  /* ---- Bottom nav ---- */
+  .nav {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; height: 78px;
+    background: rgba(20,17,15,.96); border-top: 1px solid rgba(255,255,255,.08);
+    display: flex; justify-content: space-around; align-items: center; padding-bottom: 10px;
+  }
+  .nav button {
+    background: none; border: 0; color: var(--mut); font: 500 11px var(--sans); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; min-height: 44px;
+  }
+  .nav button[aria-current="page"] { color: var(--ink); }
+  .nav .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(10px);
+    background: #f6efe8; color: #14110f; padding: 8px 14px; border-radius: 999px; font-size: 13px;
+    opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 30; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .banner {
+    position: absolute; left: 12px; right: 12px; top: 0; z-index: 40; text-align: center;
+    font-size: 10.5px; color: #1a1412; background: var(--accent-2); padding: 3px 6px; border-radius: 0 0 8px 8px;
+    letter-spacing: .03em; pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feed { scroll-behavior: auto; }
+    .progress > span { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="device" role="application" aria-label="Maquette du flux Verse Moments">
+  <div class="banner">MAQUETTE · données fictives · aucune vidéo YouTube chargée</div>
+
+  <header class="topbar">
+    <h1>Verse Moments</h1>
+    <div class="chips" role="group" aria-label="Filtrer par thème">
+      <button class="chip" aria-pressed="true" data-filter="all">Tous</button>
+      <button class="chip" aria-pressed="false" data-filter="grace">Grâce</button>
+      <button class="chip" aria-pressed="false" data-filter="esperance">Espérance</button>
+      <button class="chip" aria-pressed="false" data-filter="priere">Prière</button>
+      <button class="chip" aria-pressed="false" data-filter="paix">Paix</button>
+    </div>
+  </header>
+
+  <main class="feed" id="feed" tabindex="0" aria-label="Flux de moments">
+    <!-- cartes générées par le script -->
+  </main>
+
+  <div class="rail" id="rail"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <button aria-current="page">Flux</button>
+    <button>Recherche</button>
+    <button>Mémoriser <span class="dot" id="memDot" hidden></span></button>
+    <button>Progrès</button>
+  </nav>
+</div>
+
+<script>
+  // Données fictives. Textes bibliques : Louis Segond 1910, extraits de data/bible/lsg.json.
+  // Les prédications et les timecodes sont fictifs (aucune vidéo réelle référencée).
+  const MOMENTS = [
+    {
+      theme: "grace", cover: "#6b3a52",
+      preacher: "Prédication fictive · Pasteur A.",
+      title: "Quand Dieu transforme les détours",
+      time: "12:40 – 13:18",
+      purpose: "Le prédicateur utilise ce verset pour répondre à la question : pourquoi les épreuves ont-elles un sens ? Il affirme que Dieu oriente toutes choses, sans dire que tout est bon en soi.",
+      verse: "Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein.",
+      ref: "Romains 8:28 · LSG 1910",
+      ctx: "<b>Contexte :</b> Paul conclut le chapitre 8 sur la certitude de l'amour de Dieu. Le verset parle de l'action de Dieu envers ceux qui l'aiment ; il ne dit pas que chaque événement est bon en lui-même."
+    },
+    {
+      theme: "esperance", cover: "#2f4a5a",
+      preacher: "Prédication fictive · Pasteur B.",
+      title: "Un avenir qui n'est pas une promesse vague",
+      time: "04:05 – 04:52",
+      purpose: "Ce verset sert à distinguer l'espérance chrétienne d'un optimisme général : le prédicateur y voit un projet personnel de Dieu.",
+      verse: "Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance.",
+      ref: "Jérémie 29:11 · LSG 1910",
+      ctx: "<b>Contexte :</b> Lettre adressée aux exilés de Babylone. La promesse s'inscrit dans un temps long (70 ans), non dans une délivrance immédiate."
+    },
+    {
+      theme: "priere", cover: "#3d4a2c",
+      preacher: "Prédication fictive · Pasteur C.",
+      title: "La paix qui ne dépend pas des circonstances",
+      time: "18:20 – 19:02",
+      purpose: "Le prédicateur lit ce verset comme une affirmation de force intérieure, en lien avec l'anxiété de l'auditoire.",
+      verse: "Je puis tout par celui qui me fortifie.",
+      ref: "Philippiens 4:13 · LSG 1910",
+      ctx: "<b>Contexte :</b> Paul écrit depuis la prison, à propos du contentement dans toutes les situations (v. 11-12). Le « tout » renvoie à l'endurance, pas à la réussite."
+    },
+    {
+      theme: "paix", cover: "#4a3d2f",
+      preacher: "Prédication fictive · Pasteur D.",
+      title: "Venir sans être déjà reposé",
+      time: "07:31 – 08:10",
+      purpose: "L'invitation de Jésus sert d'ouverture : le prédicateur demande de venir tel qu'on est, avant toute transformation.",
+      verse: "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.",
+      ref: "Matthieu 11:28 · LSG 1910",
+      ctx: "<b>Contexte :</b> Fin d'un passage sur le refus de la génération de Jésus (v. 16-27). L'invitation est adressée à ceux qui ont été écartés."
+    },
+    {
+      theme: "grace", cover: "#5a2f2f",
+      preacher: "Prédication fictive · Pasteur E.",
+      title: "Le berger qui ne laisse manquer de rien",
+      time: "22:14 – 23:00",
+      purpose: "Le prédicateur part de ce verset pour parler du besoin et de la confiance, en plaçant le « je » personnel au centre.",
+      verse: "Cantique de David. L'Éternel est mon berger: je ne manquerai de rien.",
+      ref: "Psaume 23:1 · LSG 1910",
+      ctx: "<b>Contexte :</b> Psaume de confiance. « Manquer de rien » est une affirmation de relation, non une liste de biens matériels."
+    }
+  ];
+
+  const feed = document.getElementById("feed");
+  const rail = document.getElementById("rail");
+  const toastEl = document.getElementById("toast");
+  const memDot = document.getElementById("memDot");
+  const state = { filter: "all", saved: new Set(), compared: new Set(), playing: null };
+  let visible = [];
+
+  function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toastEl.classList.remove("show"), 1600);
+  }
+
+  function renderFeed() {
+    visible = MOMENTS.filter(m => state.filter === "all" || m.theme === state.filter);
+    feed.innerHTML = visible.map((m, i) => `
+      <article class="card" data-i="${i}" style="--cover:${m.cover}" aria-label="${esc(m.title)}">
+        <div class="player">
+          <div class="poster"></div>
+          <button class="play" aria-label="Simuler la lecture au moment ${esc(m.time)}" data-play="${i}">▶</button>
+          <div class="progress"><span></span></div>
+        </div>
+        <div class="meta">${esc(m.preacher)} · ${esc(m.title)}</div>
+        <div class="timecode">▶ ${esc(m.time)}</div>
+        <section class="purpose">
+          <div class="k">Pourquoi ce passage</div>
+          <p>${esc(m.purpose)}</p>
+        </section>
+        <p class="verse">« ${esc(m.verse)} »</p>
+        <div class="ref">${esc(m.ref)}</div>
+        <p class="ctx">${m.ctx}</p>
+      </article>`).join("") || `<article class="card"><p class="ctx">Aucun moment pour ce thème.</p></article>`;
+    feed.scrollTop = 0;
+    renderRail();
+  }
+
+  function currentIndex() {
+    const h = feed.clientHeight || 1;
+    return Math.min(visible.length - 1, Math.max(0, Math.round(feed.scrollTop / h)));
+  }
+
+  function renderRail() {
+    const m = visible[currentIndex()];
+    if (!m) { rail.innerHTML = ""; return; }
+    const id = MOMENTS.indexOf(m);
+    const saved = state.saved.has(id), compared = state.compared.has(id);
+    rail.innerHTML = `
+      <button class="act" data-act="save" aria-pressed="${saved}" aria-label="Ajouter à la mémorisation">
+        <span class="ico">${saved ? "✓" : "＋"}</span>Mémoriser</button>
+      <button class="act" data-act="compare" aria-pressed="${compared}" aria-label="Comparer ma récitation">
+        <span class="ico">⇄</span>Comparer</button>
+      <button class="act" data-act="context" aria-label="Voir le contexte biblique">
+        <span class="ico">📖</span>Contexte</button>
+      <button class="act" data-act="note" aria-label="Ajouter une note">
+        <span class="ico">✎</span>Note</button>`;
+  }
+
+  rail.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const m = visible[currentIndex()]; const id = MOMENTS.indexOf(m);
+    const act = b.dataset.act;
+    if (act === "save") {
+      state.saved.has(id) ? state.saved.delete(id) : state.saved.add(id);
+      memDot.hidden = state.saved.size === 0;
+      toast(state.saved.has(id) ? "Ajouté à la mémorisation (FSRS)" : "Retiré de la mémorisation");
+    } else if (act === "compare") {
+      state.compared.has(id) ? state.compared.delete(id) : state.compared.add(id);
+      toast(state.compared.has(id) ? "Prêt pour la comparaison de rappel" : "Comparaison désactivée");
+    } else if (act === "context") {
+      toast("Ouvrir le texte biblique complet (domaine Bible)");
+    } else {
+      toast("Note ajoutée en brouillon");
+    }
+    renderRail();
+  });
+
+  // Simulation de lecture : barre de progression seulement, aucun flux vidéo.
+  feed.addEventListener("click", e => {
+    const b = e.target.closest("[data-play]"); if (!b) return;
+    const card = b.closest(".card");
+    const bar = card.querySelector(".progress > span");
+    const btn = b;
+    if (state.playing) { clearInterval(state.playing.t); const prev = state.playing; prev.btn.textContent = "▶"; }
+    if (state.playing && state.playing.btn === btn) { state.playing = null; return; }
+    btn.textContent = "❚❚";
+    let p = 0;
+    const t = setInterval(() => {
+      p += 4;
+      bar.style.width = p + "%";
+      if (p >= 100) { clearInterval(t); btn.textContent = "▶"; state.playing = null; }
+    }, 300);
+    state.playing = { t, btn };
+    toast("Simulation : le lecteur officiel s'ouvrirait ici");
+  });
+
+  feed.addEventListener("scroll", () => {
+    window.clearTimeout(feed._s);
+    feed._s = window.setTimeout(renderRail, 80);
+  });
+
+  // Clavier : flèches haut/bas pour naviguer entre les moments.
+  feed.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); feed.scrollBy({ top: feed.clientHeight }); }
+    if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); feed.scrollBy({ top: -feed.clientHeight }); }
+  });
+
+  document.querySelector(".chips").addEventListener("click", e => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    state.filter = c.dataset.filter;
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    renderFeed();
+  });
+
+  renderFeed();
+</script>
+</body>
+</html>
