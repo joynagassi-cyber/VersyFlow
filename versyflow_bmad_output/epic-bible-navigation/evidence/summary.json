@@ -1,0 +1,173 @@
+{
+  "generatedAt": "2026-12-19T23:46:21.354Z",
+  "base": "http://127.0.0.1:12003",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "observed": [
+        {
+          "q": "Gn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Mt",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "JHN",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "genese",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jean",
+          "count": 4,
+          "announcement": "4 livres"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-bible/validation/bible-audit/screenshots/390-light-bible-search.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "observed": [
+        {
+          "q": "Gn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Mt",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "JHN",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "genese",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jean",
+          "count": 4,
+          "announcement": "4 livres"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "observed": [
+        {
+          "q": "Gn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Mt",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "JHN",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "genese",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jean",
+          "count": 4,
+          "announcement": "4 livres"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "observed": [
+        {
+          "q": "Gn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Mt",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jn",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "JHN",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "genese",
+          "count": 1,
+          "announcement": "1 livre"
+        },
+        {
+          "q": "Jean",
+          "count": 4,
+          "announcement": "4 livres"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-bible/validation/bible-audit/screenshots/1440-dark-bible-search.png"
+    }
+  ]
+}

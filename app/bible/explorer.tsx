@@ -39,6 +39,7 @@ import { resolveVerseLayout } from '@/theme/theme-fonts';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useBibleBooks, type BookMeta } from '@/hooks/useBibleBooks';
 import { useBibleData } from '@/hooks/useBibleData';
+import { filterBibleBooks } from '@/domains/bible/book-search';
 import { bibleTranslationDisplayName } from '@/services/bible-translation-names';
 import BibleVersePicker from '@/components/bible/BibleVersePicker';
 import ContinuousBibleReader from '@/components/bible/ContinuousBibleReader';
@@ -105,12 +106,7 @@ export default function BibleExplorerScreen() {
     setSelection(null);
   }, [translationId, selectedBookId, selectedChapter]);
 
-  const filteredBooks = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const all = [...byId.values()];
-    if (!q) return all;
-    return all.filter((b) => [b.displayName, b.id].some((n) => n?.toLowerCase().includes(q)));
-  }, [query, byId]);
+  const filteredBooks = useMemo(() => filterBibleBooks([...byId.values()], query), [query, byId]);
 
   const oldTestamentFiltered = filteredBooks.filter((b) => b.testament === 'old');
   const newTestamentFiltered = filteredBooks.filter((b) => b.testament === 'new');
@@ -221,6 +217,18 @@ export default function BibleExplorerScreen() {
           </div>
         </div>
       )}
+      {viewMode === 'books' &&
+        status === 'ready' &&
+        query.trim().length > 0 &&
+        filteredBooks.length > 0 && (
+          <span className="sr-only" role="status" aria-live="polite">
+            {formatChapterCount(
+              t('bible.bookCount', { count: filteredBooks.length }),
+              filteredBooks.length,
+              i18n.resolvedLanguage || i18n.language,
+            )}
+          </span>
+        )}
       {viewMode === 'books' && status === 'ready' && filteredBooks.length === 0 && (
         <EmptyState
           tone="inline"
