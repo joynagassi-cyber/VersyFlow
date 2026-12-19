@@ -25,13 +25,13 @@ Mise à jour du skill : `npx -y modern-web-guidance@latest update --agent univer
 Le point d'entrée est `.agents/skills/versyflow-method/SKILL.md`. Il combine
 les méthodes adoptées et adaptées au dépôt :
 
-| Skill | Usage |
-|---|---|
-| `bmad` + `bmad-agent-*` + `bmad-build` | cadrage produit, PRD, architecture, UX, tickets, build (voir bloc BMad) |
-| `how` | expliquer un sous-système avant de le modifier ; critique en 4 angles |
-| `verify-versyflow` | carte de fonctionnalités + preuve navigateur réelle (Playwright) |
-| `noodle` + `orchestrate` + `schedule` + `execute` | boucle Noodle : un plan à la fois, `schedule → execute → verify → reflect` |
-| `brain` + `reflect` + `plan` + `review` + `meditate` + `ruminate` | mémoire persistante dans `brain/`, plans, revue et entretien des skills |
+| Skill                                                             | Usage                                                                      |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `bmad` + `bmad-agent-*` + `bmad-build`                            | cadrage produit, PRD, architecture, UX, tickets, build (voir bloc BMad)    |
+| `how`                                                             | expliquer un sous-système avant de le modifier ; critique en 4 angles      |
+| `verify-versyflow`                                                | carte de fonctionnalités + preuve navigateur réelle (Playwright)           |
+| `noodle` + `orchestrate` + `schedule` + `execute`                 | boucle Noodle : un plan à la fois, `schedule → execute → verify → reflect` |
+| `brain` + `reflect` + `plan` + `review` + `meditate` + `ruminate` | mémoire persistante dans `brain/`, plans, revue et entretien des skills    |
 
 Pour toute tâche non triviale :
 

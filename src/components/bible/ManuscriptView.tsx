@@ -139,15 +139,12 @@ export function ManuscriptView({
         >
           {sections.map((section) => {
             const sectionVerses = verses.filter(
-              (verse) =>
-                verse.number >= section.startVerse && verse.number <= section.endVerse,
+              (verse) => verse.number >= section.startVerse && verse.number <= section.endVerse,
             );
             if (sectionVerses.length === 0) return null;
 
             const starts = new Set(
-              section.paragraphStarts?.length
-                ? section.paragraphStarts
-                : [sectionVerses[0].number],
+              section.paragraphStarts?.length ? section.paragraphStarts : [sectionVerses[0].number],
             );
             const paragraphs: BibleVerseData[][] = [];
             for (const verse of sectionVerses) {
@@ -179,9 +176,7 @@ export function ManuscriptView({
                       const isSelected = selectedSet.has(verse.number);
                       const markColor = marks[`${bookId}:${chapter}:${verse.number}`];
                       const prevMarkColor =
-                        i > 0
-                          ? marks[`${bookId}:${chapter}:${verses[i - 1].number}`]
-                          : undefined;
+                        i > 0 ? marks[`${bookId}:${chapter}:${verses[i - 1].number}`] : undefined;
                       const nextMarkColor =
                         i < verses.length - 1
                           ? marks[`${bookId}:${chapter}:${verses[i + 1].number}`]
@@ -238,9 +233,7 @@ export function ManuscriptView({
                               )}
                               <span className="verse-highlight-text">
                                 {verse.text}
-                                {sameAsNext &&
-                                verseLayout === 'flow' &&
-                                !showVerseNumbers
+                                {sameAsNext && verseLayout === 'flow' && !showVerseNumbers
                                   ? ' '
                                   : ''}
                               </span>

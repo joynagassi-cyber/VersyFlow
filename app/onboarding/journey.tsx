@@ -83,11 +83,7 @@ export default function JourneyScreen() {
       step={success ? 5 : 3}
       title={success ? t('setup.readyTitle') : t('setup.profileTitle')}
       subtitle={success ? t('setup.readyDescription') : t('setup.profileDescription')}
-      onBack={
-        busy || success
-          ? undefined
-          : () => navigate('/onboarding/translation-select')
-      }
+      onBack={busy || success ? undefined : () => navigate('/onboarding/translation-select')}
       footer={
         <Button
           type={success ? 'button' : 'submit'}

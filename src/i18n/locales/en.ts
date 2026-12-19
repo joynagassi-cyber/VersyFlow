@@ -1156,8 +1156,7 @@ export const en = {
     consecutive: 'Consecutive streak',
     days: 'days',
     empty: 'Your progress starts here',
-    emptyHint:
-      'Memorize a first verse: your streak, mastery and rhythm will appear here.',
+    emptyHint: 'Memorize a first verse: your streak, mastery and rhythm will appear here.',
     loading: 'Loading statistics...',
     sessionMetrics: 'Session metrics',
     startNow: 'Start now',

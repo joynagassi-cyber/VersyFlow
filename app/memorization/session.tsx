@@ -570,17 +570,13 @@ export default function MemorizationSession() {
             <h2 className="font-serif text-2xl text-text-primary">{t('practice.noSession')}</h2>
           )}
           <p role="alert" className="mt-3 max-w-prose text-base text-text-secondary">
-            {t(
-              missingSelection ? 'practice.noSessionHint' : 'practice.passageUnavailableHint',
-            )}
+            {t(missingSelection ? 'practice.noSessionHint' : 'practice.passageUnavailableHint')}
           </p>
           <Button
             className="mt-6 min-h-12"
             variant="secondary"
             onClick={() =>
-              missingSelection
-                ? navigate('/bible/explorer')
-                : setAttempt((value) => value + 1)
+              missingSelection ? navigate('/bible/explorer') : setAttempt((value) => value + 1)
             }
           >
             {t(missingSelection ? 'editorial.choosePassage' : 'common.retry')}

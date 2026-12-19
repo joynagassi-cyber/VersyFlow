@@ -79,17 +79,18 @@ export function BibleCompanion({
     [selectedVerse, tags],
   );
 
-  const selectedText =
-    selectedVerse == null ? '' : (tags?.verseTexts[selectedVerse] ?? '');
+  const selectedText = selectedVerse == null ? '' : (tags?.verseTexts[selectedVerse] ?? '');
 
   const chapterEntries = useMemo(() => (tags?.entries ?? []).slice(0, 6), [tags]);
   const crossRefs = useMemo(() => {
     const seen = new Set<string>();
-    return (tags?.crossRefs ?? []).filter((ref) => {
-      if (seen.has(ref.targetKey)) return false;
-      seen.add(ref.targetKey);
-      return true;
-    }).slice(0, 4);
+    return (tags?.crossRefs ?? [])
+      .filter((ref) => {
+        if (seen.has(ref.targetKey)) return false;
+        seen.add(ref.targetKey);
+        return true;
+      })
+      .slice(0, 4);
   }, [tags]);
 
   const memorizeSelection = () => {
@@ -138,11 +139,16 @@ export function BibleCompanion({
               <p className="bible-companion-reference">
                 {bookName} {chapter}:{selectedVerse}
               </p>
-              {selectedText && <blockquote className="bible-companion-verse">{selectedText}</blockquote>}
+              {selectedText && (
+                <blockquote className="bible-companion-verse">{selectedText}</blockquote>
+              )}
             </>
           ) : (
             <p className="bible-companion-empty">
-              {t('bible.noVerseSelected', 'Touchez un verset dans le texte pour voir son contexte.')}
+              {t(
+                'bible.noVerseSelected',
+                'Touchez un verset dans le texte pour voir son contexte.',
+              )}
             </p>
           )}
         </section>
@@ -178,13 +184,20 @@ export function BibleCompanion({
                   <span className="truncate">
                     {entry.concepts.map((concept) => conceptLabel(concept, lang)).join(' · ')}
                   </span>
-                  <DuoIcon icon={ArrowRight01Icon} size={16} className="directional" aria-hidden="true" />
+                  <DuoIcon
+                    icon={ArrowRight01Icon}
+                    size={16}
+                    className="directional"
+                    aria-hidden="true"
+                  />
                 </button>
               ))}
             </div>
           ) : (
             <div className="bible-companion-empty">
-              <p>{t('bible.noChapterConcepts', 'Aucun concept n’est encore associé à ce chapitre.')}</p>
+              <p>
+                {t('bible.noChapterConcepts', 'Aucun concept n’est encore associé à ce chapitre.')}
+              </p>
               <button
                 type="button"
                 className="bible-companion-link"
@@ -236,7 +249,12 @@ export function BibleCompanion({
                   title={ref.type}
                 >
                   <span className="truncate">{formatVerseKey(ref.targetKey, lang)}</span>
-                  <DuoIcon icon={ArrowRight01Icon} size={16} className="directional" aria-hidden="true" />
+                  <DuoIcon
+                    icon={ArrowRight01Icon}
+                    size={16}
+                    className="directional"
+                    aria-hidden="true"
+                  />
                 </button>
               ))}
             </div>

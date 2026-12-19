@@ -21,9 +21,7 @@ export function BibleChapterHeading({
       {translation && (
         <p
           className={
-            compact
-              ? 'sr-only'
-              : 'mb-5 text-xs font-medium tracking-widest text-text-secondary'
+            compact ? 'sr-only' : 'mb-5 text-xs font-medium tracking-widest text-text-secondary'
           }
         >
           {translation.toUpperCase()}

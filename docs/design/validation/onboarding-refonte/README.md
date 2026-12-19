@@ -19,15 +19,15 @@ La finale propose « Revoir » et garde l'appareil de démonstration.
 
 ## Vues
 
-| Vue | Fichier |
-| --- | --- |
-| Mobile 390 × 844, avant | `before-mobile-cartes.png` |
-| Mobile 390 × 844, après | `after-mobile-cartes.png` |
-| Petit mobile 375 × 667, après | `after-small-cartes.png` |
-| Bureau 1440 × 900, avant | `before-desktop-cartes.png` |
-| Bureau 1440 × 900, après | `after-desktop-cartes.png` |
-| Mobile, finale | `after-mobile-finale.png` |
-| Bureau, finale | `after-desktop-finale.png` |
+| Vue                           | Fichier                     |
+| ----------------------------- | --------------------------- |
+| Mobile 390 × 844, avant       | `before-mobile-cartes.png`  |
+| Mobile 390 × 844, après       | `after-mobile-cartes.png`   |
+| Petit mobile 375 × 667, après | `after-small-cartes.png`    |
+| Bureau 1440 × 900, avant      | `before-desktop-cartes.png` |
+| Bureau 1440 × 900, après      | `after-desktop-cartes.png`  |
+| Mobile, finale                | `after-mobile-finale.png`   |
+| Bureau, finale                | `after-desktop-finale.png`  |
 
 ## Reproduire
 

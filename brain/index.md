@@ -1,9 +1,11 @@
 # Brain
 
 ## Project
+
 - [[versyflow]]
 
 ## Principles
+
 - [[principles]]
 - [[principles/boundary-discipline]]
 - [[principles/cost-aware-delegation]]
@@ -23,8 +25,10 @@
 - [[principles/prove-it-works]]
 
 ## Notes
+
 - [[notes/index]]
 - [[notes/2026-12-19-insecure-http]]
 
 ## Plans
+
 - [[plans/index]]

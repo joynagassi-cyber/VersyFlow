@@ -6,12 +6,12 @@ rapides et plus fiables, pas ajouter de la cérémonie.
 
 ## Sources adoptées
 
-| Dépôt | Ce qui est repris | Adaptation VersyFlow |
-|---|---|---|
-| `poteto/how` | explication d'architecture + critique | 4 angles : frontières, données/état, évolution/complexité, cohérence/preuve |
-| `poteto/verification-skill-example` | carte de fonctionnalités + preuve navigateur | 12 fiches VersyFlow + Playwright ; pas de contenu Atlas |
-| `poteto/noodle` | orchestration par skills, un plan à la fois | boucle `orchestrate` → `schedule` → `execute` → `verify` → `reflect` ; binaire Noodle optionnel |
-| `poteto/brainmaxxing` | mémoire persistante + amélioration des skills | vault `brain/` + `brain`, `reflect`, `plan`, `review`, `meditate`, `ruminate` ; hooks non installés |
+| Dépôt                               | Ce qui est repris                             | Adaptation VersyFlow                                                                                |
+| ----------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `poteto/how`                        | explication d'architecture + critique         | 4 angles : frontières, données/état, évolution/complexité, cohérence/preuve                         |
+| `poteto/verification-skill-example` | carte de fonctionnalités + preuve navigateur  | 12 fiches VersyFlow + Playwright ; pas de contenu Atlas                                             |
+| `poteto/noodle`                     | orchestration par skills, un plan à la fois   | boucle `orchestrate` → `schedule` → `execute` → `verify` → `reflect` ; binaire Noodle optionnel     |
+| `poteto/brainmaxxing`               | mémoire persistante + amélioration des skills | vault `brain/` + `brain`, `reflect`, `plan`, `review`, `meditate`, `ruminate` ; hooks non installés |
 
 Les commits, licences et limites sont dans `.agents/skills/ATTRIBUTION.md`.
 
@@ -70,19 +70,19 @@ réfléchir (reflect) : test, invariant, skill ou note brain/
 
 ## Choisir le bon skill
 
-| Situation | Skill |
-|---|---|
-| « Comment fonctionne X ? » | `how` |
-| « Critique l'architecture de X » | `how` (mode critique) |
-| Fonctionnalité multi-fichiers / scope flou | `plan` puis `schedule` |
-| Plusieurs tâches indépendantes | `orchestrate` |
-| Implémentation d'une tâche planifiée | `execute` |
-| Changement UI, route, persistance, i18n | `verify-versyflow` |
-| Bug corrigé, correction utilisateur, découverte | `reflect` |
-| Revue avant commit/PR | `review` |
-| Entretien périodique du brain/skills | `meditate` |
-| Recherche de motifs récurrents | `ruminate` |
-| Mécanique HTML/CSS/JS | `modern-web-guidance` (existant) |
+| Situation                                       | Skill                            |
+| ----------------------------------------------- | -------------------------------- |
+| « Comment fonctionne X ? »                      | `how`                            |
+| « Critique l'architecture de X »                | `how` (mode critique)            |
+| Fonctionnalité multi-fichiers / scope flou      | `plan` puis `schedule`           |
+| Plusieurs tâches indépendantes                  | `orchestrate`                    |
+| Implémentation d'une tâche planifiée            | `execute`                        |
+| Changement UI, route, persistance, i18n         | `verify-versyflow`               |
+| Bug corrigé, correction utilisateur, découverte | `reflect`                        |
+| Revue avant commit/PR                           | `review`                         |
+| Entretien périodique du brain/skills            | `meditate`                       |
+| Recherche de motifs récurrents                  | `ruminate`                       |
+| Mécanique HTML/CSS/JS                           | `modern-web-guidance` (existant) |
 
 ## Vérification navigateur
 

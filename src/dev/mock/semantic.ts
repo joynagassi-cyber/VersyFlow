@@ -475,8 +475,7 @@ class MockVerseRelationRepository implements IVerseRelationRepository {
 
   async getCrossRefs(limit = 100): Promise<VerseRelation[]> {
     const capped = Math.max(1, Math.min(500, limit));
-    return [...readState().verseRelations].sort((a, b) => b.score - a.score)
-      .slice(0, capped);
+    return [...readState().verseRelations].sort((a, b) => b.score - a.score).slice(0, capped);
   }
 }
 

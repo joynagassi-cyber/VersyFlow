@@ -13,16 +13,16 @@ Date des captures : 18–19 décembre 2026.
 
 ## Captures
 
-| Écran | Image |
-|---|---|
-| Desktop 1440, lecteur + rail + compagnon | ![Desktop 1440](desktop-1440.png) |
-| Détail du compagnon | ![Compagnon](desktop-companion.png) |
-| Mobile 390, lecteur propre | ![Mobile 390](mobile-390.png) |
-| Barre supérieure + barre contextuelle mobile | ![Barre mobile](mobile-toolbar.png) |
-| Feuille d’actions d’un verset (mobile) | ![Actions verset](mobile-verse-sheet.png) |
-| Fin de chapitre, versets populaires, footer | ![Footer mobile](mobile-footer.png) |
-| Tablette 820, navigation flottante | ![Tablette 820](tablet-820.jpg) |
-| Page mobile complète | ![Mobile complète](mobile-full.jpg) |
+| Écran                                        | Image                                     |
+| -------------------------------------------- | ----------------------------------------- |
+| Desktop 1440, lecteur + rail + compagnon     | ![Desktop 1440](desktop-1440.png)         |
+| Détail du compagnon                          | ![Compagnon](desktop-companion.png)       |
+| Mobile 390, lecteur propre                   | ![Mobile 390](mobile-390.png)             |
+| Barre supérieure + barre contextuelle mobile | ![Barre mobile](mobile-toolbar.png)       |
+| Feuille d’actions d’un verset (mobile)       | ![Actions verset](mobile-verse-sheet.png) |
+| Fin de chapitre, versets populaires, footer  | ![Footer mobile](mobile-footer.png)       |
+| Tablette 820, navigation flottante           | ![Tablette 820](tablet-820.jpg)           |
+| Page mobile complète                         | ![Mobile complète](mobile-full.jpg)       |
 
 ---
 
@@ -87,15 +87,15 @@ C’est ce qui permet à la feuille d’actions de s’aligner entre le rail et 
 
 ## 3. Typographie
 
-| Rôle | Police | Taille / interligne |
-|---|---|---|
-| Texte biblique | Source Serif 4, Georgia, Times | 20 px / 34 px (1,7) |
-| Titre de chapitre | Source Serif 4 Bold | 31 px mobile, 39 px desktop, interligne 1,15 |
-| Titres de section | Aktiv Grotesk Bold | ≈ 18 px |
-| UI, navigation | Aktiv Grotesk | 11–16 px |
-| Notes de bas de page | serif italique | ≈ 13 px |
-| Numéros de versets | serif | ≈ 12 px, gris, en exposant |
-| Puces « versets populaires » | Aktiv Grotesk | **10 px** |
+| Rôle                         | Police                         | Taille / interligne                          |
+| ---------------------------- | ------------------------------ | -------------------------------------------- |
+| Texte biblique               | Source Serif 4, Georgia, Times | 20 px / 34 px (1,7)                          |
+| Titre de chapitre            | Source Serif 4 Bold            | 31 px mobile, 39 px desktop, interligne 1,15 |
+| Titres de section            | Aktiv Grotesk Bold             | ≈ 18 px                                      |
+| UI, navigation               | Aktiv Grotesk                  | 11–16 px                                     |
+| Notes de bas de page         | serif italique                 | ≈ 13 px                                      |
+| Numéros de versets           | serif                          | ≈ 12 px, gris, en exposant                   |
+| Puces « versets populaires » | Aktiv Grotesk                  | **10 px**                                    |
 
 Le choix est cohérent : **serif pour le texte sacré, sans-serif pour l’outil**. Le contraste entre les deux crée une hiérarchie immédiate sans multiplier les couleurs.
 
@@ -111,14 +111,14 @@ YouVersion assume ce choix : gros texte, lisible, mais long. Pour VersyFlow, il 
 
 ## 4. Couleur et contraste
 
-| Usage | Valeur observée | Contraste sur blanc |
-|---|---|---|
-| Texte courant | `#121212` | 18,73:1 |
-| Texte secondaire | ≈ `#6B6B6B` | 5,33:1 |
-| Rouge des paroles de Jésus | `#FF3D4D` | **3,48:1** |
-| Fond du rail | `#F6F4F4` | — |
-| Bord du compagnon | `#EDEBEB` | — |
-| Surlignages | `#FFFE00`, `#5DFF79`, `#00D6FF`, `#FFC66F`, `#FF95EF` | — |
+| Usage                      | Valeur observée                                       | Contraste sur blanc |
+| -------------------------- | ----------------------------------------------------- | ------------------- |
+| Texte courant              | `#121212`                                             | 18,73:1             |
+| Texte secondaire           | ≈ `#6B6B6B`                                           | 5,33:1              |
+| Rouge des paroles de Jésus | `#FF3D4D`                                             | **3,48:1**          |
+| Fond du rail               | `#F6F4F4`                                             | —                   |
+| Bord du compagnon          | `#EDEBEB`                                             | —                   |
+| Surlignages                | `#FFFE00`, `#5DFF79`, `#00D6FF`, `#FFC66F`, `#FF95EF` | —                   |
 
 Le rouge `#FF3D4D` est **le point faible** : à 20 px en graisse normale, il n’atteint pas le 4,5:1 exigé pour le texte courant. Il passe pour un composant non textuel ou un focus (3:1), pas pour un paragraphe. Il est aussi **porteur d’information par la couleur seule** : rien dans le DOM n’annonce « paroles de Jésus » ; un lecteur daltonien perd la distinction, et un lecteur d’écran ne l’entend pas.
 
@@ -216,19 +216,19 @@ Le point à surveiller est la densité : le panneau est riche, mais il reste opt
 
 ### Faiblesses
 
-| Sévérité | Constat | Preuve |
-|---|---|---|
+| Sévérité | Constat                                                                                                               | Preuve                                                        |
+| -------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Critique | Rouge `#FF3D4D` à 20 px : 3,48:1 sur blanc, sous 4,5:1 ; information « paroles de Jésus » portée par la couleur seule | mesure de contraste + DOM `cat7xG_wj` sans équivalent textuel |
-| Élevée | Titres de section en `<span>`, pas en `<h2>` | 7 `cat7xG_heading`, aucun heading correspondant |
-| Élevée | Versets non focusables : actions inaccessibles au clavier | 0 verset avec `tabindex`/`role` |
-| Élevée | Barre contextuelle mobile : chapitre, version, audio, parallèle, « AA » à 32 px | classes `size-8` / `h-8` |
-| Moyenne | Puces « versets populaires » à 10 px, `min-h-5` (≈ 20 px) | classes `text-10`, `min-h-5` |
-| Moyenne | Libellés de surlignage génériques (« Couleur 1…5 ») | `aria-label` observés |
-| Moyenne | Bandeau cookies avec un seul « OK », pas de refus/gestion | capture mobile/tablette |
-| Moyenne | Flèches chapitre et barre basse flottante recouvrent le texte | captures mobile/tablette |
-| Moyenne | 20 px sur 342 px de large : 25–30 caractères/ligne, 7,2 écrans de lecture | mesures |
-| Faible | « Note » absent de la feuille mobile | `hidden lg:flex` |
-| Faible | Libellés de 10–11 px (barre basse, puces) | classes `text-10`, `text-11` |
+| Élevée   | Titres de section en `<span>`, pas en `<h2>`                                                                          | 7 `cat7xG_heading`, aucun heading correspondant               |
+| Élevée   | Versets non focusables : actions inaccessibles au clavier                                                             | 0 verset avec `tabindex`/`role`                               |
+| Élevée   | Barre contextuelle mobile : chapitre, version, audio, parallèle, « AA » à 32 px                                       | classes `size-8` / `h-8`                                      |
+| Moyenne  | Puces « versets populaires » à 10 px, `min-h-5` (≈ 20 px)                                                             | classes `text-10`, `min-h-5`                                  |
+| Moyenne  | Libellés de surlignage génériques (« Couleur 1…5 »)                                                                   | `aria-label` observés                                         |
+| Moyenne  | Bandeau cookies avec un seul « OK », pas de refus/gestion                                                             | capture mobile/tablette                                       |
+| Moyenne  | Flèches chapitre et barre basse flottante recouvrent le texte                                                         | captures mobile/tablette                                      |
+| Moyenne  | 20 px sur 342 px de large : 25–30 caractères/ligne, 7,2 écrans de lecture                                             | mesures                                                       |
+| Faible   | « Note » absent de la feuille mobile                                                                                  | `hidden lg:flex`                                              |
+| Faible   | Libellés de 10–11 px (barre basse, puces)                                                                             | classes `text-10`, `text-11`                                  |
 
 ---
 
@@ -312,25 +312,25 @@ utiles de l’étude, sans copier les défauts relevés.
 
 ### 13.1 Ce qui a changé
 
-| Zone | Avant | Après |
-|---|---|---|
-| En-tête | Grand titre « Marc » + « Chapitre 7 » dans le texte | En-tête de page « Marc 7 » + retour ; pour un chapitre structuré, le texte ouvre directement sur son premier titre de section |
-| Barre contextuelle | Réglages éparpillés, pas de traduction visible | Barre collante : traduction (`LSG`), `Aa`, mode focus, compagnon ; cibles 44 px |
-| Compagnon | Absent | Panneau latéral ≥ 1100 px, feuille basse en dessous ; verset sélectionné, concepts, note, passages liés, mémoriser, comparer |
-| Sélection d’un verset | Barre flottante desktop uniquement | Même barre, transformée en **feuille d’actions mobile** : référence + « Mémoriser » + 8 actions sur deux rangées |
-| Colonne de lecture | Titre et texte mêlés, largeur variable | Coquille lecteur pleine largeur, mesure de lecture `62ch`, compagnon à droite, rail conservé |
-| Navigation mobile | Recherche/profil absents de l’en-tête | Recherche et profil ajoutés à l’en-tête mobile, sans retirer d’entrée de la barre basse |
+| Zone                  | Avant                                               | Après                                                                                                                         |
+| --------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| En-tête               | Grand titre « Marc » + « Chapitre 7 » dans le texte | En-tête de page « Marc 7 » + retour ; pour un chapitre structuré, le texte ouvre directement sur son premier titre de section |
+| Barre contextuelle    | Réglages éparpillés, pas de traduction visible      | Barre collante : traduction (`LSG`), `Aa`, mode focus, compagnon ; cibles 44 px                                               |
+| Compagnon             | Absent                                              | Panneau latéral ≥ 1100 px, feuille basse en dessous ; verset sélectionné, concepts, note, passages liés, mémoriser, comparer  |
+| Sélection d’un verset | Barre flottante desktop uniquement                  | Même barre, transformée en **feuille d’actions mobile** : référence + « Mémoriser » + 8 actions sur deux rangées              |
+| Colonne de lecture    | Titre et texte mêlés, largeur variable              | Coquille lecteur pleine largeur, mesure de lecture `62ch`, compagnon à droite, rail conservé                                  |
+| Navigation mobile     | Recherche/profil absents de l’en-tête               | Recherche et profil ajoutés à l’en-tête mobile, sans retirer d’entrée de la barre basse                                       |
 
 ### 13.2 Captures après modification
 
-| Écran | Image |
-|---|---|
-| Desktop 1440, lecteur + compagnon | ![Après desktop](after-desktop.png) |
-| Desktop 1440, verset sélectionné + compagnon | ![Après sélection](after-desktop-selection.png) |
-| Tablette 820, rail + lecture | ![Après tablette](after-tablet.png) |
-| Mobile 390, lecteur | ![Après mobile](after-mobile.png) |
-| Mobile 390, feuille d’actions d’un verset | ![Après feuille verset](after-mobile-sheet.png) |
-| Mobile 390, compagnon en feuille | ![Après compagnon mobile](after-mobile-companion.png) |
+| Écran                                        | Image                                                 |
+| -------------------------------------------- | ----------------------------------------------------- |
+| Desktop 1440, lecteur + compagnon            | ![Après desktop](after-desktop.png)                   |
+| Desktop 1440, verset sélectionné + compagnon | ![Après sélection](after-desktop-selection.png)       |
+| Tablette 820, rail + lecture                 | ![Après tablette](after-tablet.png)                   |
+| Mobile 390, lecteur                          | ![Après mobile](after-mobile.png)                     |
+| Mobile 390, feuille d’actions d’un verset    | ![Après feuille verset](after-mobile-sheet.png)       |
+| Mobile 390, compagnon en feuille             | ![Après compagnon mobile](after-mobile-companion.png) |
 
 ### 13.3 Décisions de design
 
@@ -352,12 +352,12 @@ utiles de l’étude, sans copier les défauts relevés.
 
 ### 13.4 Validation
 
-| Contrôle | Résultat |
-|---|---|
-| `npm run typecheck` | OK |
-| `npm test` | 301 fichiers, 2 528 tests, 0 échec |
+| Contrôle                 | Résultat                                  |
+| ------------------------ | ----------------------------------------- |
+| `npm run typecheck`      | OK                                        |
+| `npm test`               | 301 fichiers, 2 528 tests, 0 échec        |
 | `npm run playbook:audit` | 42 PASS, 10 PARTIAL, 0 FAIL ; système 6/6 |
-| `npm run build` | OK (Vite) |
+| `npm run build`          | OK (Vite)                                 |
 
 Le lecteur et la mémorisation n’utilisent plus `Array.prototype.toSorted`,
 indisponible avant Safari 16.4 : la copie triée passe par `[...tableau].sort()`.
@@ -389,11 +389,11 @@ découpage en paragraphes. Ces informations sont portées par
 - Le repli reste inchangé pour les chapitres sans structure vérifiée : un seul
   flux, sans titre inventé.
 
-| Écran | Image |
-|---|---|
-| Desktop 1440, rendu éditorial | ![Typographie claire](reader-typography-light.png) |
-| Desktop 1440, thème sombre | ![Typographie sombre](reader-typography-dark.png) |
-| Mobile 390 | ![Typographie mobile](reader-typography-mobile.png) |
+| Écran                         | Image                                               |
+| ----------------------------- | --------------------------------------------------- |
+| Desktop 1440, rendu éditorial | ![Typographie claire](reader-typography-light.png)  |
+| Desktop 1440, thème sombre    | ![Typographie sombre](reader-typography-dark.png)   |
+| Mobile 390                    | ![Typographie mobile](reader-typography-mobile.png) |
 
 La structure est renseignée pour **Marc 7** dans ce lot, à partir des titres
 et références visibles dans la capture YouVersion. Les autres chapitres

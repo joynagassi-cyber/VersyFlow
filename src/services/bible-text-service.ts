@@ -222,7 +222,7 @@ export async function loadTranslationData(
       id: translationId,
       language: 'fr',
       name: translationId,
-      books: books as unknown as BibleTranslationData['books'],
+      books: books,
     } satisfies BibleTranslationData;
     corpusCache.set(translationId, data);
     return data;

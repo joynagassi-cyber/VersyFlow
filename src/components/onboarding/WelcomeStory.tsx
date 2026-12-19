@@ -232,9 +232,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
         {DEMO_MODES.map((mode, index) => (
           <span key={mode.key} className={index === activeMode ? 'is-on' : ''}>
             <mode.icon aria-hidden="true" />
-            <em>
-              {wc(MODE_LABELS[index])}
-            </em>
+            <em>{wc(MODE_LABELS[index])}</em>
           </span>
         ))}
         <i aria-hidden="true" />
