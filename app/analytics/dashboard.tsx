@@ -99,7 +99,7 @@ export default function AnalyticsDashboardScreen() {
           </div>
           <div className="glass rounded-2xl p-4 text-center">
             <p className="stat-value text-2xl">{measured ? (stats?.masteredVerses ?? 0) : '—'}</p>
-            <p className="stat-label mt-1">{t('analytics.mastered', 'Maitrises')}</p>
+            <p className="stat-label mt-1">{t('analytics.mastered', 'Maîtrises')}</p>
           </div>
           <div className="glass rounded-2xl p-4 text-center">
             <p className="stat-value text-2xl">{measured ? (stats?.streakCount ?? 0) : '—'}</p>
@@ -136,6 +136,8 @@ export default function AnalyticsDashboardScreen() {
                 'analytics.noDataHint',
                 'Commencez à mémoriser pour voir vos courbes.',
               )}
+              actionLabel={t('bible.explorer', 'Explorer la Bible')}
+              onAction={() => navigate('/bible/explorer')}
             />
           )}
         </div>
@@ -153,34 +155,40 @@ export default function AnalyticsDashboardScreen() {
               </div>
               <div className="rounded-2xl bg-surface-tint p-4">
                 <p className="stat-value text-2xl">{stats.weeklyTrend.lastWeek}</p>
-                <p className="stat-label mt-1">{t('analytics.lastWeek', 'Semaine derniere')}</p>
+                <p className="stat-label mt-1">{t('analytics.lastWeek', 'Semaine dernière')}</p>
               </div>
             </div>
-            <div
-              className={
-                'mt-3 flex items-center justify-center gap-2 rounded-xl py-3 ' +
-                (stats.weeklyTrend.changePercentage >= 0
-                  ? 'bg-success/10 text-success'
-                  : 'bg-error/10 text-error')
-              }
-            >
-              {stats.weeklyTrend.changePercentage >= 0 ? (
-                <DuoIcon icon={TrendingUp} size={16} />
-              ) : (
-                <DuoIcon icon={TrendingDown} size={16} />
-              )}
-              <span className="font-bold">
-                {(stats.weeklyTrend.changePercentage >= 0 ? '+' : '') +
-                  stats.weeklyTrend.changePercentage +
-                  '%'}
-              </span>
-              <span className="text-xs">
-                {stats.weeklyTrend.changePercentage >= 0
-                  ? t('analytics.betterThan', 'Meilleure que')
-                  : t('analytics.worseThan', 'Moins bien que')}{' '}
-                {t('analytics.lastWeek', 'la semaine derniere')}
-              </span>
-            </div>
+            {stats.weeklyTrend.lastWeek > 0 ? (
+              <div
+                className={
+                  'mt-3 flex items-center justify-center gap-2 rounded-xl py-3 ' +
+                  (stats.weeklyTrend.changePercentage >= 0
+                    ? 'bg-success/10 text-success'
+                    : 'bg-error/10 text-error')
+                }
+              >
+                {stats.weeklyTrend.changePercentage >= 0 ? (
+                  <DuoIcon icon={TrendingUp} size={16} />
+                ) : (
+                  <DuoIcon icon={TrendingDown} size={16} />
+                )}
+                <span className="font-bold">
+                  {(stats.weeklyTrend.changePercentage >= 0 ? '+' : '') +
+                    stats.weeklyTrend.changePercentage +
+                    '%'}
+                </span>
+                <span className="text-xs">
+                  {stats.weeklyTrend.changePercentage >= 0
+                    ? t('analytics.betterThan', 'Meilleure que')
+                    : t('analytics.worseThan', 'Moins bien que')}{' '}
+                  {t('analytics.lastWeek', 'la semaine dernière')}
+                </span>
+              </div>
+            ) : (
+              <p className="mt-3 rounded-xl bg-surface-tint py-3 text-center text-xs text-text-secondary">
+                {t('progress.noComparison', 'Pas de comparaison disponible')}
+              </p>
+            )}
           </div>
         )}
 

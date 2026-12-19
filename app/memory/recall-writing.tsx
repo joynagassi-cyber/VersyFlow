@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
@@ -48,7 +49,7 @@ export default function RecallWritingScreen() {
   const [saved, setSaved] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const startedAtRef = useRef<number>(Date.now());
-  const attemptSeedRef = useRef<string>(crypto.randomUUID());
+  const attemptSeedRef = useRef<string>(createUuid());
 
   const expectedVerse = (params.verse as string) ?? sessionState?.verseText ?? '';
   const bookId = (params.bookId as string) ?? '';
@@ -76,7 +77,7 @@ export default function RecallWritingScreen() {
 
   const handleCompare = () => {
     if (!text.trim() || !expectedVerse) return;
-    attemptSeedRef.current = crypto.randomUUID();
+    attemptSeedRef.current = createUuid();
     setResult(compareWrittenRecall(text, expectedVerse));
     setOccDiag(getComparisonEngine().evaluateWordOccurrences(expectedVerse, text));
     setSaved(false);
@@ -84,7 +85,7 @@ export default function RecallWritingScreen() {
   };
 
   const handleReset = () => {
-    attemptSeedRef.current = crypto.randomUUID();
+    attemptSeedRef.current = createUuid();
     setText('');
     setResult(null);
     setOccDiag(null);

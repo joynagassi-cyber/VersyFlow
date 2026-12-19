@@ -19,6 +19,7 @@ import {
   TrendingUpIcon as TrendingUp,
   TrendingDownIcon as TrendingDown,
   ArrowRight01Icon as ArrowRight,
+  BookOpen01Icon as BookOpen,
 } from '@/components/ui/solar-icons';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { StatsDashboard } from '@/components/charts/StatsDashboard';
@@ -106,6 +107,7 @@ export default function ProgressScreen() {
     stats && stats.totalVerses > 0
       ? Math.round((stats.masteredVerses / stats.totalVerses) * 100)
       : null;
+  const isEmpty = !demo && stats?.totalVerses === 0;
 
   return (
     <div className="screen-column progress-premium h-full overflow-y-auto">
@@ -157,6 +159,31 @@ export default function ProgressScreen() {
             >
               {t('common.retry')}
             </button>
+          </section>
+        ) : isEmpty ? (
+          <section className="g2 progress-empty" aria-labelledby="progress-empty-title">
+            <span className="progress-empty-mark" aria-hidden="true">
+              <DuoIcon icon={BookOpen} size={32} />
+            </span>
+            <h2 id="progress-empty-title">
+              {t('progress.empty', 'Votre progression commence ici')}
+            </h2>
+            <p>
+              {t(
+                'progress.emptyHint',
+                'Mémorisez un premier verset : votre série, votre maîtrise et votre rythme apparaîtront ici.',
+              )}
+            </p>
+            <div className="progress-empty-actions">
+              <button
+                type="button"
+                className="progress-primary"
+                onClick={() => navigate('/bible/explorer')}
+              >
+                {t('progress.startNow', 'Commencer')}
+                <DuoIcon icon={ArrowRight} size={20} className="directional" />
+              </button>
+            </div>
           </section>
         ) : (
           <>

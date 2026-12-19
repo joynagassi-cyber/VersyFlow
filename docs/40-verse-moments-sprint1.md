@@ -7,27 +7,27 @@
 
 `src/domains/sermon-context/` — domaine pur, sans import React, Ionic, Capacitor ni SDK YouTube.
 
-| Fichier | Contenu |
-|---|---|
-| `entities.ts` | Types `VideoSource`, `SermonSegment`, `ContextAnalysis`, `BibleReference`, `ReviewStatus`, `PublicationReview`, `LearningLink` |
-| `errors.ts` | `DomainIssue` (code + message) et `SermonContextError` |
-| `time-range.ts` | Validation des plages temporelles (VM-105), détection de chevauchement |
-| `video-source.ts` | Création normalisée d'une source YouTube (VM-102), clé de déduplication, gate des droits |
-| `sermon-segment.ts` | Création d'un segment en `draft` (VM-103) et gate de publication `checkSegmentPublication` |
-| `review-transitions.ts` | Table des transitions de revue (VM-106) |
-| `repositories.ts` | Contrats de repositories, types seulement (VM-104) |
+| Fichier                 | Contenu                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `entities.ts`           | Types `VideoSource`, `SermonSegment`, `ContextAnalysis`, `BibleReference`, `ReviewStatus`, `PublicationReview`, `LearningLink` |
+| `errors.ts`             | `DomainIssue` (code + message) et `SermonContextError`                                                                         |
+| `time-range.ts`         | Validation des plages temporelles (VM-105), détection de chevauchement                                                         |
+| `video-source.ts`       | Création normalisée d'une source YouTube (VM-102), clé de déduplication, gate des droits                                       |
+| `sermon-segment.ts`     | Création d'un segment en `draft` (VM-103) et gate de publication `checkSegmentPublication`                                     |
+| `review-transitions.ts` | Table des transitions de revue (VM-106)                                                                                        |
+| `repositories.ts`       | Contrats de repositories, types seulement (VM-104)                                                                             |
 
 ## Tickets
 
-| ID | Tâche | État |
-|---|---|---|
-| VM-101 | Créer le domaine `sermon-context` | Fait (brouillon) |
-| VM-102 | `VideoSource` + tests | Fait — 7 cas |
-| VM-103 | `SermonSegment` + tests | Fait |
-| VM-104 | Repositories (contrats compilés) | Fait (types) |
-| VM-105 | Validateurs temporels, cas limites | Fait |
-| VM-106 | Transitions de revue | Fait — proposition à valider (ADR-VM-009) |
-| VM-107 | Suite verte | Fait — 25 tests passent, `tsc` et ESLint OK |
+| ID     | Tâche                              | État                                        |
+| ------ | ---------------------------------- | ------------------------------------------- |
+| VM-101 | Créer le domaine `sermon-context`  | Fait (brouillon)                            |
+| VM-102 | `VideoSource` + tests              | Fait — 7 cas                                |
+| VM-103 | `SermonSegment` + tests            | Fait                                        |
+| VM-104 | Repositories (contrats compilés)   | Fait (types)                                |
+| VM-105 | Validateurs temporels, cas limites | Fait                                        |
+| VM-106 | Transitions de revue               | Fait — proposition à valider (ADR-VM-009)   |
+| VM-107 | Suite verte                        | Fait — 25 tests passent, `tsc` et ESLint OK |
 
 ## Points à valider
 

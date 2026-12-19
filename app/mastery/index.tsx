@@ -56,7 +56,7 @@ const MASTERY_LEVELS: MasteryLevel[] = [
   {
     id: 'novice',
     name: 'Novice',
-    description: 'Premiers pas dans la memorisation',
+    description: 'Premiers pas dans la mémorisation',
     icon: 'leaf',
     color: 'var(--color-text-muted)',
     requiredStability: 0,
@@ -64,31 +64,31 @@ const MASTERY_LEVELS: MasteryLevel[] = [
   {
     id: 'learner',
     name: 'Apprenti',
-    description: 'Debutant avec des bases solides',
+    description: 'Débutant avec des bases solides',
     icon: 'book',
     color: 'var(--color-info)',
     requiredStability: 2,
   },
   {
     id: 'memorizer',
-    name: 'Memorisateur',
-    description: 'Maitrise reguliere des versets',
+    name: 'Mémorisateur',
+    description: 'Maîtrise régulière des versets',
     icon: 'leaf',
     color: 'var(--color-primary)',
     requiredStability: 5,
   },
   {
     id: 'scholar',
-    name: 'Erudit',
-    description: 'Profonde connaissance des Ecritures',
+    name: 'Érudit',
+    description: 'Profonde connaissance des Écritures',
     icon: 'school',
     color: 'var(--color-warning)',
     requiredStability: 10,
   },
   {
     id: 'master',
-    name: 'Maitre',
-    description: 'Maitrise exceptionnelle',
+    name: 'Maître',
+    description: 'Maîtrise exceptionnelle',
     icon: 'trophy',
     color: 'var(--color-success)',
     requiredStability: 20,
@@ -209,18 +209,18 @@ export default function MasteryScreen() {
       icon: CheckCircle2,
       color: 'var(--color-success)',
       value: String(stats.mastered),
-      label: t('mastery.mastered', 'Maitrises'),
+      label: t('mastery.mastered', 'Maîtrises'),
     },
   ];
 
   return (
-    <FullScreenPage title={t('nav.mastery', 'Maitrise')} showBack column="wide">
+    <FullScreenPage title={t('nav.mastery', 'Maîtrise')} showBack column="wide">
       <div className="screen-column space-y-6">
         {loading ? (
           <ProgressSkeleton label={t('mastery.loading', 'Chargement de votre maitrise…')} />
         ) : failed ? (
           <section className="g3 progress-message" role="alert">
-            <h2>{t('mastery.unavailable', 'Maitrise indisponible')}</h2>
+            <h2>{t('mastery.unavailable', 'Maîtrise indisponible')}</h2>
             <p>
               {t(
                 'mastery.unavailableHint',
@@ -263,7 +263,7 @@ export default function MasteryScreen() {
                 </div>
                 <p className="mt-2 text-xs text-text-muted tabular-nums">
                   {t('mastery.stabilityRequired', 'Stabilite moyenne requise')}:{' '}
-                  {nextLevel.requiredStability}j - {stats.averageStability.toFixed(1)}j
+                  {nextLevel.requiredStability}j · {stats.averageStability.toFixed(1)}j
                 </p>
               </div>
             )}
@@ -355,9 +355,9 @@ export default function MasteryScreen() {
               <h2 className="mb-2">{t('mastery.tips', 'Conseils pour progresser')}</h2>
               <div className="space-y-2">
                 {[
-                  t('mastery.tip1', 'Revisez regulierement pour maintenir votre streak'),
-                  t('mastery.tip2', 'Memorisez 1-2 versets par jour'),
-                  t('mastery.tip3', 'Utilisez diferentes strategies de memorisation'),
+                  t('mastery.tip1', 'Révisez régulièrement pour maintenir votre streak'),
+                  t('mastery.tip2', 'Mémorisez 1-2 versets par jour'),
+                  t('mastery.tip3', 'Utilisez différentes stratégies de mémorisation'),
                 ].map((tip, i) => (
                   <p key={i} className="flex items-center gap-2 text-sm text-text-secondary">
                     <DuoIcon icon={CheckCircle2} size={16} className="text-success" />
@@ -374,7 +374,7 @@ export default function MasteryScreen() {
                 title={t('mastery.noneYet', 'Votre parcours commence ici')}
                 description={t(
                   'mastery.noneYetHint',
-                  'Memorisez un premier verset : le niveau « Novice » s’ouvre des la premiere revision.',
+                  'Mémorisez un premier verset : le niveau « Novice » s’ouvre dès la première révision.',
                 )}
                 actionLabel={t('bible.explorer', 'Explorer la Bible')}
                 onAction={() => navigate('/bible/explorer')}

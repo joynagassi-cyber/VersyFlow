@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Session Engine — Deterministic workflow for memorization sessions
  * See MEMORY_ENGINE_SPEC.md §3
@@ -174,7 +175,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
 
     // Telemetry: a passage session has started (no PII in payload).
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.PASSAGE_STARTED,
       timestamp: Date.now(),
       payload: {
@@ -441,7 +442,7 @@ export class MemorizationSessionEngine implements IMemorizationSessionEngine {
 
     // Telemetry: this segment (single verse) of the passage is complete.
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.SEGMENT_COMPLETED,
       timestamp: nowMs,
       payload: {

@@ -166,22 +166,15 @@ function CollectionsSection() {
       ) : status === 'error' ? (
         <LocalReadError onRetry={refresh} />
       ) : collections.length === 0 ? (
-        <>
-          <EmptyState
-            tone="inline"
-            className="mt-3"
-            icon={Layers}
-            title={t('collections.empty', 'Aucune collection')}
-            description={t('collections.emptyHint', 'Créez votre première collection.')}
-          />
-          <Button
-            variant="outline"
-            className="mt-2 min-h-12"
-            onClick={() => navigate('/collections')}
-          >
-            {t('collections.create', 'Créer une collection')}
-          </Button>
-        </>
+        <EmptyState
+          tone="inline"
+          className="mt-3"
+          icon={Layers}
+          title={t('collections.empty', 'Aucune collection')}
+          description={t('collections.emptyHint', 'Créez votre première collection.')}
+          actionLabel={t('collections.create', 'Créer une collection')}
+          onAction={() => navigate('/collections')}
+        />
       ) : (
         <ul className="mt-3 flex flex-col gap-2">
           {collections.map((collection) => (
@@ -242,6 +235,8 @@ function TagsSection() {
           icon={Tag}
           title={t('semantic.noConcepts', 'Aucun concept actif')}
           description={t('semantic.myConceptsEmpty')}
+          actionLabel={t('bible.explorer', 'Explorer la Bible')}
+          onAction={() => navigate('/bible/explorer')}
         />
       ) : (
         <ul className="mt-3 flex flex-col gap-2">

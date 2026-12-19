@@ -336,7 +336,7 @@ function armWebSessionNotifications(planned: PlannedLocalNotification[]): void {
     return;
   }
 
-  pendingWebNotifications = planned.toSorted((a, b) => a.at.getTime() - b.at.getTime());
+  pendingWebNotifications = [...planned].sort((a, b) => a.at.getTime() - b.at.getTime());
   if (typeof document !== 'undefined' && !webVisibilityListenerAttached) {
     document.addEventListener('visibilitychange', onWebVisibilityChange);
     webVisibilityListenerAttached = true;
@@ -825,7 +825,7 @@ export class NotificationService {
       const reservedForWeeklyBudget = survivingNonWeeklyCount + keptAdaptive.length;
 
       const sortedUnmanagedSpecs = includeWeeklyBeforePlan
-        ? unmanagedDeferredSpecs.toSorted(
+        ? [...unmanagedDeferredSpecs].sort(
             (a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute),
           )
         : [];

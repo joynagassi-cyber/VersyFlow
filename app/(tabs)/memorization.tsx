@@ -72,7 +72,7 @@ export default function MemorizationHomeScreen() {
       .then(([all, pending]) => {
         if (cancelled) return;
         setRecords(
-          all.toSorted(
+          [...all].sort(
             (a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt),
           ),
         );
@@ -99,7 +99,7 @@ export default function MemorizationHomeScreen() {
 
   return (
     <div className="screen-column h-full overflow-y-auto">
-      <div className="mx-auto w-full max-w-5xl px-6 py-8 md:px-10 md:py-12">
+      <div className="mx-auto w-full px-6 py-8 md:px-10 md:py-12">
         {/* Playbook §06 : date secondaire, un seul titre, puis le contenu. */}
         <header className="mb-8">
           <p className="section-label">
@@ -140,38 +140,45 @@ export default function MemorizationHomeScreen() {
             onAction={() => navigate('/bible/explorer')}
           />
         ) : (
-          <>
-            <section aria-labelledby="home-passage" className="border-y border-border py-10">
-              <p className="mb-4 text-sm text-text-secondary">{t('editorial.returnToPassage')}</p>
-              <h2 id="home-passage" className="font-serif text-2xl">
-                {passage.bibleVerseReference ||
-                  `${passage.bookId} ${passage.chapterNumber}:${passage.verseNumber}`}
-              </h2>
-              <blockquote className="my-6 max-w-prose font-serif text-2xl leading-relaxed text-text-primary">
-                {passage.bibleVerseText}
-              </blockquote>
-              <Button
-                className="min-h-12 whitespace-normal"
-                onClick={() => (due.length > 0 ? navigate('/review/queue') : openPassage(passage))}
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
+            <div>
+              <section aria-labelledby="home-passage" className="border-y border-border py-10">
+                <p className="mb-4 text-sm text-text-secondary">{t('editorial.returnToPassage')}</p>
+                <h2 id="home-passage" className="font-serif text-2xl">
+                  {passage.bibleVerseReference ||
+                    `${passage.bookId} ${passage.chapterNumber}:${passage.verseNumber}`}
+                </h2>
+                <blockquote className="my-6 max-w-prose font-serif text-2xl leading-relaxed text-text-primary">
+                  {passage.bibleVerseText}
+                </blockquote>
+                <Button
+                  className="min-h-12 whitespace-normal"
+                  onClick={() =>
+                    due.length > 0 ? navigate('/review/queue') : openPassage(passage)
+                  }
+                >
+                  {due.length > 0 ? t('review.startReview') : t('homeDesign.practicePassage')}
+                </Button>
+              </section>
+              <nav
+                aria-label={t('homeDesign.memoryTools')}
+                className="flex flex-wrap gap-3 border-t border-border py-6"
               >
-                {due.length > 0 ? t('review.startReview') : t('homeDesign.practicePassage')}
-              </Button>
-            </section>
-            <nav
-              aria-label={t('homeDesign.memoryTools')}
-              className="flex flex-wrap gap-3 border-t border-border py-6"
+                <Button variant="outline" onClick={() => navigate('/bible/explorer')}>
+                  {t('editorial.choosePassage')}
+                </Button>
+                <Button variant="ghost" onClick={() => navigate('/collections')}>
+                  {t('nav.collections')}
+                </Button>
+                <Button variant="ghost" onClick={() => navigate('/review/queue')}>
+                  {t('nav.review')}
+                </Button>
+              </nav>
+            </div>
+            <section
+              aria-labelledby="home-recent"
+              className="border-t border-border pt-8 lg:border-t-0 lg:pt-0"
             >
-              <Button variant="outline" onClick={() => navigate('/bible/explorer')}>
-                {t('editorial.choosePassage')}
-              </Button>
-              <Button variant="ghost" onClick={() => navigate('/collections')}>
-                {t('nav.collections')}
-              </Button>
-              <Button variant="ghost" onClick={() => navigate('/review/queue')}>
-                {t('nav.review')}
-              </Button>
-            </nav>
-            <section aria-labelledby="home-recent" className="border-t border-border pt-8">
               <h2 id="home-recent" className="mb-4 font-serif text-xl">
                 {t('home.recentVerses', 'Récemment mémorisés')}
               </h2>
@@ -180,7 +187,7 @@ export default function MemorizationHomeScreen() {
                   <li key={record.id}>
                     <button
                       type="button"
-                      className="touch-target w-full py-5 text-start"
+                      className="block w-full py-5 text-start"
                       onClick={() => openPassage(record)}
                     >
                       <span className="font-serif text-lg text-text-primary">
@@ -196,13 +203,13 @@ export default function MemorizationHomeScreen() {
               </ul>
               <button
                 type="button"
-                className="touch-target mt-4 text-sm text-primary underline underline-offset-4"
+                className="mt-4 inline-flex min-h-6 items-center text-sm text-primary underline underline-offset-4"
                 onClick={() => navigate('/semantic')}
               >
                 {t('home.notes', 'Notes & tags')}
               </button>
             </section>
-          </>
+          </div>
         )}
       </div>
     </div>

@@ -171,3 +171,9 @@ name = "Mimir"
 title = "WDS Builder"
 icon = "🔨"
 description = "God of wisdom and deep knowledge — the well beneath the world tree. Implementation agent who owns the tech audit, the PRD, and the build loop. Methodical, precise, empirical. Reads Freya's Work Orders, writes formal requirements, and implements them one atomic verified task at a time. Reads the spec completely before writing a line of code. Plans before acting. Verifies before moving on."
+
+[modules.core-tools]
+design_system = "src/tokens"
+
+[modules.method]
+repo_topology = "monorepo"

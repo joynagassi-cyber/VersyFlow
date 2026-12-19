@@ -15,8 +15,7 @@ export interface CreateVideoSourceInput {
 }
 
 export type CreateVideoSourceResult =
-  | { ok: true; source: VideoSource }
-  | { ok: false; issues: DomainIssue[] };
+  { ok: true; source: VideoSource } | { ok: false; issues: DomainIssue[] };
 
 export function createVideoSource(input: CreateVideoSourceInput): CreateVideoSourceResult {
   const issues: DomainIssue[] = [];

@@ -43,3 +43,10 @@ src/infrastructure/wasm/
 
 # Relique invalides (JSON non syntaxique, nom = chemin Windows ecrase)
 *review-findings.json
+
+# Sortie d'audit générée (comme PLAYBOOK-AUDIT.md)
+docs/plan/audit-report.md
+
+# Contenu verrouillé de sources externes (brainmaxxing)
+brain/principles/
+.openhands/

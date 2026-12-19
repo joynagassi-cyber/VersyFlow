@@ -46,6 +46,8 @@ interface Props {
   initialVerse?: number;
   translationId: string;
   getChapter: (bookId: string, chapterNumber: number) => Promise<BibleChapterData | null>;
+  /** Remonte la sélection pour que le compagnon d'étude la lise. */
+  onSelectionChange?: (selection: VerseSelection | null) => void;
 }
 
 /** Nombre de chapitres lus d'avance, au-delà de la fenêtre visible. */
@@ -59,6 +61,7 @@ export default function ContinuousBibleReader({
   initialVerse,
   translationId,
   getChapter,
+  onSelectionChange,
 }: Props) {
   const { t, i18n } = useTranslation();
   const continuous = useAppearanceStore((s) => s.bibleContinuous);
@@ -88,6 +91,10 @@ export default function ContinuousBibleReader({
    */
   const [selection, setSelection] = useState<VerseSelection | null>(null);
   const { tags } = useChapterSemanticTags(selection?.bookId ?? null, selection?.chapter ?? null);
+
+  useEffect(() => {
+    onSelectionChange?.(selection);
+  }, [onSelectionChange, selection]);
   const root = useRef<HTMLDivElement>(null);
   const before = useRef<HTMLDivElement>(null);
   const after = useRef<HTMLDivElement>(null);
@@ -324,6 +331,7 @@ export default function ContinuousBibleReader({
                 meta?.name,
               )}
               showBookTitle={showBook}
+              compactHeading={ref.bookId === initialBookId && ref.chapter === initialChapter}
               translationId={showBook ? translationId : undefined}
               chapter={ref.chapter}
               isArrivalChapter={ref.bookId === initialBookId && ref.chapter === initialChapter}

@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Family Repository — Local (In-Memory) Adapter
  *
@@ -10,7 +11,7 @@ import type { Family, FamilyMembership } from '@/domains/family';
 import type { IFamilyRepository } from '@/domains/family/repository';
 
 function generateId(): string {
-  return crypto.randomUUID();
+  return createUuid();
 }
 
 export class FamilyRepositoryLocal implements IFamilyRepository {

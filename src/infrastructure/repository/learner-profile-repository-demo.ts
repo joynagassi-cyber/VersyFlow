@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import type { LearnerProfile, ILearnerProfileRepository } from '@/domains/learner-profile';
 
 /** Profiles persist only in the isolated demo storage. */
@@ -24,7 +25,7 @@ export class LearnerProfileRepositoryDemo implements ILearnerProfileRepository {
     const now = Date.now();
     const record = {
       ...profile,
-      id: `demo-${crypto.randomUUID()}`,
+      id: `demo-${createUuid()}`,
       createdAt: now,
       updatedAt: now,
     };

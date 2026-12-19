@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { RecallFlipCard } from '@/components/memorization/RecallFlipCard';
 import { bibleBookName } from '@/lib/bible-book-name';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -32,7 +33,7 @@ export default function FlashcardScreen() {
   const [ratedCurrent, setRatedCurrent] = useState(false);
   const [savingRating, setSavingRating] = useState(false);
   const [ratingFailed, setRatingFailed] = useState(false);
-  const attemptSeedRef = useRef<string>(crypto.randomUUID());
+  const attemptSeedRef = useRef<string>(createUuid());
 
   useEffect(() => {
     let cancelled = false;
@@ -224,7 +225,7 @@ export default function FlashcardScreen() {
               <Button
                 className="min-h-12"
                 onClick={() => {
-                  attemptSeedRef.current = crypto.randomUUID();
+                  attemptSeedRef.current = createUuid();
                   setPosition((value) => value + 1);
                   setRevealed(false);
                   setRatedCurrent(false);

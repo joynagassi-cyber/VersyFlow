@@ -23,8 +23,10 @@ import type {
   IConceptTagRepository,
   IVerseRelationRepository,
   TagWriteResult,
+  UserTagGroup,
 } from '@/domains/semantic-memory/repositories';
 import { recordMockMutation } from './repositories';
+import { isMockMode } from '@/dev/mode';
 
 export const MOCK_SEMANTIC_STORAGE_KEY = 'versyflow:semantic:mock:v1';
 
@@ -143,6 +145,10 @@ function buildDefaultState(): MockSemanticState {
     },
   ];
 
+  // Seeded bridges are demo fixtures; only the demo scope may present them
+  // as the user's own tags.
+  const demoUserSource = isMockMode() ? 'user' : 'nave';
+
   const verseConcepts: VerseConcept[] = [
     {
       verse_id: 'joh:3:16',
@@ -157,7 +163,7 @@ function buildDefaultState(): MockSemanticState {
       concept_id: 'cpt-demo-confiance',
       role: 'PRIMARY',
       confidence: 1,
-      source: 'user',
+      source: demoUserSource,
       created_at: iso,
     },
     {
@@ -173,7 +179,7 @@ function buildDefaultState(): MockSemanticState {
       concept_id: 'cpt-demo-confiance',
       role: 'PRIMARY',
       confidence: 1,
-      source: 'user',
+      source: demoUserSource,
       created_at: iso,
     },
     {
@@ -205,7 +211,7 @@ function buildDefaultState(): MockSemanticState {
       concept_id: 'cpt-demo-esperance',
       role: 'PRIMARY',
       confidence: 1,
-      source: 'user',
+      source: demoUserSource,
       created_at: iso,
     },
     {
@@ -221,7 +227,7 @@ function buildDefaultState(): MockSemanticState {
       concept_id: 'cpt-demo-esperance',
       role: 'PRIMARY',
       confidence: 1,
-      source: 'user',
+      source: demoUserSource,
       created_at: iso,
     },
     {
@@ -441,7 +447,7 @@ class MockConceptRepository implements IConceptRepository {
 
 class MockCommunityRepository implements ICommunityRepository {
   async getCommunities(): Promise<Community[]> {
-    return readState().communities.toSorted(
+    return [...readState().communities].sort(
       (a, b) =>
         (b.size ?? b.concept_ids.length) - (a.size ?? a.concept_ids.length) ||
         a.name.localeCompare(b.name),
@@ -469,9 +475,7 @@ class MockVerseRelationRepository implements IVerseRelationRepository {
 
   async getCrossRefs(limit = 100): Promise<VerseRelation[]> {
     const capped = Math.max(1, Math.min(500, limit));
-    return readState()
-      .verseRelations.toSorted((a, b) => b.score - a.score)
-      .slice(0, capped);
+    return [...readState().verseRelations].sort((a, b) => b.score - a.score).slice(0, capped);
   }
 }
 
@@ -535,6 +539,22 @@ class MockConceptTagRepository implements IConceptTagRepository {
       canonicalName: concept.canonical_name,
     });
     return { concept, created };
+  }
+
+  async listUserTags(): Promise<UserTagGroup[]> {
+    const state = readState();
+    const grouped = new Map<string, UserTagGroup>();
+    for (const bridge of state.verseConcepts) {
+      if (bridge.source !== 'user') continue;
+      const concept = state.concepts.find((item) => item.id === bridge.concept_id);
+      if (!concept) continue;
+      const entry = grouped.get(concept.id) ?? { concept, verseKeys: [] };
+      if (!entry.verseKeys.includes(bridge.verse_id)) entry.verseKeys.push(bridge.verse_id);
+      grouped.set(concept.id, entry);
+    }
+    return [...grouped.values()].sort((a, b) =>
+      a.concept.canonical_name.localeCompare(b.concept.canonical_name),
+    );
   }
 }
 

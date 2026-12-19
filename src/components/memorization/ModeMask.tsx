@@ -187,8 +187,7 @@ export function ModeMask({
   }, [level, record, lexicalIndices]);
 
   const masked = maskMode === 'auto' ? autoMasked : manualMasked;
-  // `masked` est un Set : le spread convertit en tableau — Set n'a pas de
-  // `.toSorted()` (appeler `.toSorted()` ici lèverait un TypeError).
+  // `masked` est un Set : le spread le convertit en tableau triable.
   const maskedIndices = useMemo(() => [...masked].sort((a, b) => a - b), [masked]);
 
   const locked = checks !== null;

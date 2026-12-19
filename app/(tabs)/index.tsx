@@ -10,6 +10,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton, SkeletonLines, SkeletonRegion } from '@/components/ui/Skeleton';
 import { WeekCalendar, localDayKey } from '@/components/home/WeekCalendar';
 import { useHomeOverview } from '@/hooks/useHomeOverview';
+import { useAuthStore } from '@/store/auth-store';
 export {
   resolveDailyCardVisual,
   formatStreakDaysLabel,
@@ -21,6 +22,9 @@ export default function HomeScreen() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const { status, records, due, logs, activeProfile, retry } = useHomeOverview();
+  const authUser = useAuthStore((state) => state.user);
+  const accountName =
+    activeProfile?.displayName ?? authUser?.display_name ?? authUser?.email?.split('@')[0] ?? '';
   const locale = normalizeLocaleCode(i18n.resolvedLanguage || i18n.language);
   const now = new Date();
   const recent = records.slice(0, 3);
@@ -58,8 +62,8 @@ export default function HomeScreen() {
             aria-label={t('nav.profile', 'Profil')}
             className="touch-target flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-sm font-semibold text-text-primary"
           >
-            {activeProfile?.displayName
-              ?.trim()
+            {accountName
+              .trim()
               .split(/\s+/)
               .map((name) => name[0])
               .slice(0, 2)

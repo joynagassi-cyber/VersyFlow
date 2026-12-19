@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 /**
  * Settings Tab — 3 sub-tabs: Données / Préférences / Profil.
@@ -297,7 +298,7 @@ function ParamsTab() {
         confirmLabel={t('settings.resetProgress', 'Réinitialiser la progression')}
         onConfirm={() => {
           eventBus.emit({
-            id: crypto.randomUUID(),
+            id: createUuid(),
             type: DomainEventTypes.PROGRESS_RESET,
             timestamp: Date.now(),
             payload: {

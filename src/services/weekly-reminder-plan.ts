@@ -1059,7 +1059,7 @@ export function planWeeklyNotifications(
   const scheduledSlots = Math.min(requestedSlots, availableCapacity);
   const omittedSlots = requestedSlots - scheduledSlots;
 
-  const prioritized = candidates.toSorted(
+  const prioritized = [...candidates].sort(
     (a, b) => a.nextFireMs - b.nextFireMs || a.canonicalIndex - b.canonicalIndex,
   );
   const selectedIds = new Set(prioritized.slice(0, scheduledSlots).map((c) => c.primaryId));

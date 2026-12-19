@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { goBackSafely } from '@/lib/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -46,7 +47,7 @@ export default function FlashcardScreen() {
   const [saved, setSaved] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const startedAtRef = useRef<number>(Date.now());
-  const attemptSeedRef = useRef<string>(crypto.randomUUID());
+  const attemptSeedRef = useRef<string>(createUuid());
 
   useEffect(() => {
     if (!sessionState && text) {
@@ -178,7 +179,7 @@ export default function FlashcardScreen() {
           </button>
           <button
             onClick={() => {
-              attemptSeedRef.current = crypto.randomUUID();
+              attemptSeedRef.current = createUuid();
               setRevealed(0);
               setSaved(false);
               setSaveFailed(false);

@@ -545,7 +545,13 @@ const record = (id, section, label, verdict, detail, proof) =>
 
 /* §11.1 — dette de lint gelée (exception documentée) ------------------------ */
 {
-  const eslintConfig = read('.eslintrc.js');
+  // Config plate (ESLint 9/10) ou historique : les deux portent la même
+  // exception documentée pour le shim React Native.
+  const eslintConfig = exists('eslint.config.mjs')
+    ? read('eslint.config.mjs')
+    : exists('.eslintrc.js')
+      ? read('.eslintrc.js')
+      : '';
   const documented = /SHIM DE COMPATIBILIT\u00c9 REACT NATIVE/.test(eslintConfig);
   const hasOverride = /files: \['src\/components\/ui\/Primitives\.tsx'\]/.test(eslintConfig);
   let frozen = 0;

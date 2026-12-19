@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * LocalMemorizationService — Repository-backed MemorizationService.
  *
@@ -1003,7 +1004,7 @@ export class LocalMemorizationService extends MemorizationService {
         await this.repo.upsert(userId, this.toRepoRecord(target));
         queueMicrotask(() => {
           eventBus.emit({
-            id: crypto.randomUUID(),
+            id: createUuid(),
             type: DomainEventTypes.FAVORITE_TOGGLED,
             timestamp: Date.now(),
             payload: { recordId: target.id, favorite },
@@ -1206,7 +1207,7 @@ export class LocalMemorizationService extends MemorizationService {
           : {}),
       };
 
-      const commitToken = crypto.randomUUID();
+      const commitToken = createUuid();
       const appliedAttempts = trimmedAttemptId
         ? appendAppliedAttempt(lockedRecord.appliedAttempts, {
             attemptId: trimmedAttemptId,
@@ -1452,7 +1453,7 @@ export class LocalMemorizationService extends MemorizationService {
         },
       };
 
-      const commitToken = crypto.randomUUID();
+      const commitToken = createUuid();
       const appliedAttempts = trimmedAttemptId
         ? appendAppliedAttempt(existing?.appliedAttempts, {
             attemptId: trimmedAttemptId,
@@ -1560,7 +1561,7 @@ export class LocalMemorizationService extends MemorizationService {
 async function getReviewLogBridge(userId: string, entry: ReviewLogWriteEntry): Promise<void> {
   const full: ReviewLogEntry = {
     ...entry,
-    id: entry.id || crypto.randomUUID(),
+    id: entry.id || createUuid(),
   };
   await getReviewLogRepository().append(userId, full);
 }
@@ -1583,13 +1584,13 @@ function emitReviewEvents(
       predictedInterval: logEntry.predictedInterval,
     };
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.RECORD_REVIEWED,
       timestamp: Date.now(),
       payload,
     });
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.REVIEW_COMPLETED,
       timestamp: Date.now(),
       payload: { ...payload, timeSpentMs },

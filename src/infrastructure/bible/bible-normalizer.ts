@@ -64,5 +64,5 @@ export function normalizeDocument(
         })),
       };
     }),
-  } as BibleTranslationData;
+  };
 }

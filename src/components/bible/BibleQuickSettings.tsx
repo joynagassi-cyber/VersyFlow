@@ -1,8 +1,16 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppearanceStore } from '@/store/appearance-store';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-export function BibleQuickSettings() {
+import { cn } from '@/lib/utils';
+
+interface BibleQuickSettingsProps {
+  /** Contenu visuel du déclencheur ; le libellé accessible reste identique. */
+  trigger?: ReactNode;
+  className?: string;
+}
+
+export function BibleQuickSettings({ trigger, className }: BibleQuickSettingsProps = {}) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const a = useAppearanceStore();
@@ -10,13 +18,13 @@ export function BibleQuickSettings() {
     <>
       <button
         type="button"
-        className="touch-target min-h-12 min-w-12 text-2xl"
+        className={cn('touch-target min-h-12 min-w-12 text-2xl', className)}
         aria-label={t('bible.quickSettings', 'Réglages de lecture')}
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        ⋯
+        {trigger ?? '⋯'}
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="reader-tool-dialog" aria-describedby={undefined}>

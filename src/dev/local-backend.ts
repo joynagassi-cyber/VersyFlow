@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Ancien collecteur de test : désactivé pendant le chantier de démo.
  * Aucun événement, instantané ou état ne doit être envoyé à un service,
@@ -45,7 +46,7 @@ function readEnv(): Record<string, string | undefined> {
 function randomId(): string {
   try {
     if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-      return crypto.randomUUID();
+      return createUuid();
     }
   } catch {
     /* ignore */

@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Semantic Service — Application Layer (composition root)
  *
@@ -29,7 +30,6 @@ import type {
 import {
   createMockSemanticMemoryRepositories,
   mockChapterVerseConcepts,
-  mockUserConcepts,
   mockVerseKeysForConcept,
 } from '@/dev/mock/semantic';
 
@@ -60,7 +60,7 @@ export interface ConceptViewData {
 /**
  * The minimal write payload accepted by `SemanticService.saveVerseTag`.
  * `verseKey` is the canonical `bookId:ch:verse`; `conceptId` is a
- * client-generated UUID (`crypto.randomUUID()`); `canonicalName` is the
+ * client-generated UUID (`createUuid()`); `canonicalName` is the
  * display name the user typed (the adapter reuses an existing concept
  * with the same name, or creates it).
  */
@@ -336,9 +336,10 @@ export class SemanticService {
    */
   async myConcepts(limit = 40, lang?: string): Promise<MyConceptEntry[]> {
     const base = lang?.split('-')?.[0];
-    return mockUserConcepts(limit).map((concept) => ({
+    const tags = await this.tagRepo.listUserTags();
+    return tags.slice(0, limit).map(({ concept, verseKeys }) => ({
       concept,
-      verseKeys: mockVerseKeysForConcept(concept.id, true),
+      verseKeys,
       label:
         concept.labels_by_language[lang ?? ''] ??
         (base ? concept.labels_by_language[base] : undefined) ??

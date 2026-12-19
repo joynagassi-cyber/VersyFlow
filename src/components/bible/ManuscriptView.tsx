@@ -8,6 +8,7 @@ import { DEFAULT_BIBLE_TRANSLATIONS } from '@/domains/bible/registry';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { BibleChapterHeading } from './BibleChapterHeading';
+import { readerSectionsFor } from '@/domains/bible/reader-sections';
 import type { BibleVerseData } from '@/domains/bible/repository-local';
 import type { ChapterSemanticTags } from '@/hooks/useSemanticTags';
 import { useHighlightStore, type HighlightState } from '@/store/highlight-store';
@@ -34,6 +35,8 @@ interface ManuscriptViewProps {
   showSemanticTags?: boolean;
   embedded?: boolean;
   showBookTitle?: boolean;
+  /** Compacte l'en-tête quand la page nomme déjà le livre. */
+  compactHeading?: boolean;
 }
 
 export function ManuscriptView({
@@ -51,6 +54,7 @@ export function ManuscriptView({
   showSemanticTags = true,
   embedded = false,
   showBookTitle = true,
+  compactHeading = false,
 }: ManuscriptViewProps) {
   const { t } = useTranslation();
   const verseLayoutPref = useAppearanceStore((s) => s.bibleVerseLayout);
@@ -78,6 +82,20 @@ export function ManuscriptView({
 
   const marks = useHighlightStore((s: HighlightState) => s.marks);
   const selectedSet = useMemo(() => new Set(selectedVerses), [selectedVerses]);
+  const sections = useMemo(
+    () =>
+      readerSectionsFor(
+        bookId,
+        chapter,
+        verses.map((verse) => verse.number),
+        translationId,
+      ),
+    [bookId, chapter, verses, translationId],
+  );
+  const verseIndex = useMemo(
+    () => new Map(verses.map((verse, index) => [verse.number, index])),
+    [verses],
+  );
 
   if (verses.length === 0) {
     return (
@@ -98,13 +116,20 @@ export function ManuscriptView({
           embedded && 'border-b border-border',
         )}
       >
-        <BibleChapterHeading
-          bookName={bookName}
-          chapter={chapter}
-          translation={translationId}
-          showBookTitle={showBookTitle}
-        />
-        <p
+        {compactHeading && sections.some((section) => section.title) ? (
+          <h2 className="reading-chapter-title">
+            {bookName ?? bookId} {chapter}
+          </h2>
+        ) : (
+          <BibleChapterHeading
+            bookName={bookName}
+            chapter={chapter}
+            translation={translationId}
+            showBookTitle={showBookTitle}
+            compact={compactHeading}
+          />
+        )}
+        <div
           dir="auto"
           style={textFontStyle}
           className={cn(
@@ -112,81 +137,122 @@ export function ManuscriptView({
             verseLayout === 'blocks' && 'verse-flow-blocks',
           )}
         >
-          {verses.map((verse, i) => {
-            const isSelected = selectedSet.has(verse.number);
-            const markColor = marks[`${bookId}:${chapter}:${verse.number}`];
-            const prevMarkColor =
-              i > 0 ? marks[`${bookId}:${chapter}:${verses[i - 1].number}`] : undefined;
-            const nextMarkColor =
-              i < verses.length - 1
-                ? marks[`${bookId}:${chapter}:${verses[i + 1].number}`]
-                : undefined;
-            const sameAsPrev = markColor != null && prevMarkColor === markColor;
-            const sameAsNext = markColor != null && nextMarkColor === markColor;
+          {sections.map((section) => {
+            const sectionVerses = verses.filter(
+              (verse) => verse.number >= section.startVerse && verse.number <= section.endVerse,
+            );
+            if (sectionVerses.length === 0) return null;
 
+            const starts = new Set(
+              section.paragraphStarts?.length ? section.paragraphStarts : [sectionVerses[0].number],
+            );
+            const paragraphs: BibleVerseData[][] = [];
+            for (const verse of sectionVerses) {
+              if (paragraphs.length === 0 || starts.has(verse.number)) {
+                paragraphs.push([]);
+              }
+              paragraphs[paragraphs.length - 1].push(verse);
+            }
+
+            const headingId = `reader-section-${bookId}-${chapter}-${section.startVerse}`;
             return (
-              <span
-                key={verse.number}
-                className={cn(
-                  'manuscript-verse',
-                  arrivalVerse === verse.number &&
-                    '!bg-primary/10 underline decoration-primary/40 decoration-2 underline-offset-4',
-                  isSelected && 'is-selected',
-                  markColor != null && 'is-highlighted',
-                  i > 0 && verseLayout === 'flow' && !sameAsPrev && 'ms-1',
-                )}
-                // La couleur du lavis est lue par le CSS via cet attribut :
-                // aucune teinte n'est écrite en JavaScript.
-                data-hl={markColor ?? undefined}
-                data-hl-continued={sameAsPrev ? 'true' : undefined}
-                data-hl-continues={sameAsNext ? 'true' : undefined}
-                data-verse={verse.number}
-                data-arrival={arrivalVerse === verse.number ? 'true' : undefined}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isSelected}
-                aria-label={`${t('bible.selectVerseAria', { n: verse.number })} : ${verse.text ?? ''}`}
-                onClick={() => onToggleVerse(verse.number)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onToggleVerse(verse.number);
-                  }
-                }}
+              <section
+                key={`${section.startVerse}-${section.endVerse}`}
+                className="reading-section"
+                aria-labelledby={section.title ? headingId : undefined}
               >
-                {verse.text ? (
-                  <>
-                    {showVerseNumbers && (
-                      <span
-                        className={cn(
-                          sameAsPrev && verseLayout === 'flow' && 'verse-highlight-bridge',
-                        )}
-                      >
-                        {sameAsPrev && verseLayout === 'flow' ? ' ' : null}
-                        <sup
-                          className="verse-flow-number !font-sans !font-normal !text-text-secondary"
-                          aria-hidden="true"
-                        >
-                          {verse.number}
-                        </sup>
-                        {'\u00A0'}
-                      </span>
-                    )}
-                    <span className="verse-highlight-text">
-                      {verse.text}
-                      {sameAsNext && verseLayout === 'flow' && !showVerseNumbers ? ' ' : ''}
-                    </span>
-                  </>
-                ) : (
-                  <em className="text-sm text-text-muted not-italic">
-                    {t('bible.emptyVerse', 'Verset vide dans cette traduction')}
-                  </em>
+                {section.title && (
+                  <h2 id={headingId} className="reading-section-title">
+                    {section.title}
+                  </h2>
                 )}
-                {sameAsNext && verseLayout === 'flow' ? null : ' '}
-              </span>
+                {section.reference && (
+                  <p className="reading-section-reference">{section.reference}</p>
+                )}
+                {paragraphs.map((paragraph) => (
+                  <p key={paragraph[0].number} className="reading-paragraph">
+                    {paragraph.map((verse) => {
+                      const i = verseIndex.get(verse.number) ?? 0;
+                      const isSelected = selectedSet.has(verse.number);
+                      const markColor = marks[`${bookId}:${chapter}:${verse.number}`];
+                      const prevMarkColor =
+                        i > 0 ? marks[`${bookId}:${chapter}:${verses[i - 1].number}`] : undefined;
+                      const nextMarkColor =
+                        i < verses.length - 1
+                          ? marks[`${bookId}:${chapter}:${verses[i + 1].number}`]
+                          : undefined;
+                      const sameAsPrev = markColor != null && prevMarkColor === markColor;
+                      const sameAsNext = markColor != null && nextMarkColor === markColor;
+
+                      return (
+                        <span
+                          key={verse.number}
+                          className={cn(
+                            'manuscript-verse',
+                            arrivalVerse === verse.number &&
+                              '!bg-primary/10 underline decoration-primary/40 decoration-2 underline-offset-4',
+                            isSelected && 'is-selected',
+                            markColor != null && 'is-highlighted',
+                            i > 0 && verseLayout === 'flow' && !sameAsPrev && 'ms-1',
+                          )}
+                          // La couleur du lavis est lue par le CSS via cet attribut :
+                          // aucune teinte n'est écrite en JavaScript.
+                          data-hl={markColor ?? undefined}
+                          data-hl-continued={sameAsPrev ? 'true' : undefined}
+                          data-hl-continues={sameAsNext ? 'true' : undefined}
+                          data-verse={verse.number}
+                          data-arrival={arrivalVerse === verse.number ? 'true' : undefined}
+                          role="button"
+                          tabIndex={0}
+                          aria-pressed={isSelected}
+                          aria-label={`${t('bible.selectVerseAria', { n: verse.number })} : ${verse.text ?? ''}`}
+                          onClick={() => onToggleVerse(verse.number)}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                              event.preventDefault();
+                              onToggleVerse(verse.number);
+                            }
+                          }}
+                        >
+                          {verse.text ? (
+                            <>
+                              {showVerseNumbers && (
+                                <span
+                                  className={cn(
+                                    sameAsPrev &&
+                                      verseLayout === 'flow' &&
+                                      'verse-highlight-bridge',
+                                  )}
+                                >
+                                  {sameAsPrev && verseLayout === 'flow' ? ' ' : null}
+                                  <sup className="verse-flow-number" aria-hidden="true">
+                                    {verse.number}
+                                  </sup>
+                                  {'\u00A0'}
+                                </span>
+                              )}
+                              <span className="verse-highlight-text">
+                                {verse.text}
+                                {sameAsNext && verseLayout === 'flow' && !showVerseNumbers
+                                  ? ' '
+                                  : ''}
+                              </span>
+                            </>
+                          ) : (
+                            <em className="text-sm text-text-muted not-italic">
+                              {t('bible.emptyVerse', 'Verset vide dans cette traduction')}
+                            </em>
+                          )}
+                          {sameAsNext && verseLayout === 'flow' ? null : ' '}
+                        </span>
+                      );
+                    })}
+                  </p>
+                ))}
+              </section>
             );
           })}
-        </p>
+        </div>
 
         {/* Semantic concepts for the selected verse, in-flow */}
         {showSemanticTags && focusVerse != null && selectedConcepts.length > 0 && (

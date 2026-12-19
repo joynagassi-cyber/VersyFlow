@@ -91,7 +91,7 @@ export function OnboardingShell({
         initial={reducedMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: reducedMotion ? 0 : PAGE_MOTION.duration }}
-        className="flex-1 pb-8"
+        className="flex-1 pb-28 md:pb-10"
       >
         <h1
           id="setup-title"

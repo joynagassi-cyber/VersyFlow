@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { goBackSafely } from '@/lib/navigation';
 import { localDateKey } from '@/lib/calendar-day';
 /**
@@ -229,7 +230,7 @@ export default function MemorizationSession() {
         setComplete(memorizationEngine.isComplete());
 
         eventBus.emit({
-          id: crypto.randomUUID(),
+          id: createUuid(),
           type: DomainEventTypes.MEMORIZATION_STARTED,
           timestamp: Date.now(),
           payload: {
@@ -557,6 +558,7 @@ export default function MemorizationSession() {
   }
 
   if (error) {
+    const missingSelection = !bookId || !chapter || !verseStart;
     return (
       <FullScreenPage
         title={t('session.memorizing', 'Mémorisation')}
@@ -564,19 +566,20 @@ export default function MemorizationSession() {
         column="narrow"
       >
         <div className="flex flex-col items-center py-16 text-center">
-          <p role="alert" className="text-base text-text-secondary">
-            {t('practice.passageUnavailableHint')}
+          {missingSelection && (
+            <h2 className="font-serif text-2xl text-text-primary">{t('practice.noSession')}</h2>
+          )}
+          <p role="alert" className="mt-3 max-w-prose text-base text-text-secondary">
+            {t(missingSelection ? 'practice.noSessionHint' : 'practice.passageUnavailableHint')}
           </p>
           <Button
             className="mt-6 min-h-12"
             variant="secondary"
             onClick={() =>
-              bookId && chapter && verseStart
-                ? setAttempt((value) => value + 1)
-                : navigate('/bible/explorer')
+              missingSelection ? navigate('/bible/explorer') : setAttempt((value) => value + 1)
             }
           >
-            {t(bookId && chapter && verseStart ? 'common.retry' : 'editorial.choosePassage')}
+            {t(missingSelection ? 'editorial.choosePassage' : 'common.retry')}
           </Button>
         </div>
       </FullScreenPage>
@@ -589,7 +592,7 @@ export default function MemorizationSession() {
 
   const closeSession = () => {
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.SESSION_ABANDONED,
       timestamp: Date.now(),
       payload: {

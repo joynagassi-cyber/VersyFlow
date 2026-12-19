@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * LearnerProfile Repository — Local (In-Memory) Adapter
  *
@@ -9,7 +10,7 @@ import type { LearnerProfile } from '@/domains/learner-profile';
 import type { ILearnerProfileRepository } from '@/domains/learner-profile/repository';
 
 function generateId(): string {
-  return crypto.randomUUID();
+  return createUuid();
 }
 
 export class LearnerProfileRepositoryLocal implements ILearnerProfileRepository {

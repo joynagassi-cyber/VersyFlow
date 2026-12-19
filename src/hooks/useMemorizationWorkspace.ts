@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LocalBibleRepository } from '@/domains/bible/repository-local';
@@ -193,7 +194,7 @@ export function useMemorizationWorkspace(coords: WorkspaceCoords): MemorizationW
     let cancelled = false;
     generation.current++;
     pending.current.clear();
-    sessionId.current = crypto.randomUUID();
+    sessionId.current = createUuid();
     setStatus('loading');
     setStatusMessage(null);
     setEntries([]);
@@ -314,8 +315,8 @@ export function useMemorizationWorkspace(coords: WorkspaceCoords): MemorizationW
         if (!pendingState || (!pendingState.recordSaved && pendingState.rating !== rating)) {
           const answeredAt = Date.now();
           pendingState = {
-            attemptId: crypto.randomUUID(),
-            commitToken: crypto.randomUUID(),
+            attemptId: createUuid(),
+            commitToken: createUuid(),
             sessionId: sessionId.current,
             rating,
             answeredAt,

@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /** Local demo identities, isolated by demo-storage. Not a security boundary. */
 const KEY = 'versyflow:demo:accounts';
 interface DemoAccount {
@@ -24,9 +25,9 @@ export async function createDemoAccount(email: string, password: string): Promis
   const normalized = email.trim().toLowerCase();
   if (accounts.some((account) => account.email === normalized))
     throw new Error('Ce compte de démonstration existe déjà. Connectez-vous.');
-  const salt = crypto.randomUUID();
+  const salt = createUuid();
   const account = {
-    id: `demo-${crypto.randomUUID()}`,
+    id: `demo-${createUuid()}`,
     email: normalized,
     salt,
     passwordHash: await hash(password, salt),
