@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Mock repositories — the mock-mode adapters for every domain port.
  *
@@ -69,7 +70,7 @@ export function recordMockMutation(
 function randomId(prefix: string): string {
   try {
     if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-      return crypto.randomUUID();
+      return createUuid();
     }
   } catch {
     /* ignore */
@@ -154,7 +155,7 @@ function mergeDuplicateBucket(
   canonicalId: string,
   canonicalEnd: number | undefined,
 ): StoredRecord {
-  const sorted = bucket.toSorted((a, b) => {
+  const sorted = [...bucket].sort((a, b) => {
     const revDiff = (b.lastReviewedAt ?? 0) - (a.lastReviewedAt ?? 0);
     if (revDiff !== 0) return revDiff;
     const countDiff = (b.reviewCount ?? 0) - (a.reviewCount ?? 0);

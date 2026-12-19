@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * MilestoneService — Check and emit progress milestones
  * Extracted from ProgressService (C8 deepening)
@@ -40,7 +41,7 @@ export class MilestoneService {
     const emit = (type: Milestone['type'], totalVerses: number, totalMastered: number) => {
       milestones.push({ type, totalVerses, totalMastered, reachedAt: Date.now() });
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.PROGRESS_MILESTONE_REACHED,
         timestamp: Date.now(),
         payload: { milestoneType: type, totalVerses, totalMastered },

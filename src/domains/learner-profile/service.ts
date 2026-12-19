@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * LearnerProfile Domain Service — Fixed
  *
@@ -34,7 +35,7 @@ export class LearnerProfileDomainService {
     this.activeProfileId = created.id;
 
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.PROFILE_CREATED,
       timestamp: created.createdAt,
       payload: { profileId: created.id, accountId },
@@ -67,7 +68,7 @@ export class LearnerProfileDomainService {
 
     if (updated) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.PROFILE_UPDATED,
         timestamp: Date.now(),
         payload: { profileId: id },
@@ -89,7 +90,7 @@ export class LearnerProfileDomainService {
 
     if (deleted) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.PROFILE_DELETED,
         timestamp: Date.now(),
         payload: { profileId: id },
@@ -102,7 +103,7 @@ export class LearnerProfileDomainService {
   setActiveProfileId(id: string): void {
     this.activeProfileId = id;
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.PROFILE_SELECTED,
       timestamp: Date.now(),
       payload: { profileId: id },

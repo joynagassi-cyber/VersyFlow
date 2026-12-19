@@ -134,11 +134,11 @@ export default function OnboardingReminderConfig() {
         <legend className="mb-4 font-serif text-xl text-text-primary">
           {t('onboarding.reminderFrequency', 'Fréquence par jour')}
         </legend>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
           {FREQUENCIES.map((frequency) => (
             <label
               key={frequency}
-              className="flex min-h-12 items-center justify-center gap-3 border-b border-border px-3 py-4 text-base text-text-primary"
+              className="flex min-h-16 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border px-2 py-4 text-base text-text-primary has-[:checked]:border-primary has-[:checked]:bg-surface-tint has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50"
             >
               <input
                 type="radio"
@@ -164,7 +164,7 @@ export default function OnboardingReminderConfig() {
           type="time"
           value={reminderTime}
           onChange={(event) => setReminderTime(event.target.value)}
-          className="min-h-12 rounded-lg border border-border bg-surface px-4 text-base text-text-primary"
+          className="block min-h-12 w-full max-w-xs rounded-lg border border-border bg-surface px-4 text-base text-text-primary"
         />
       </fieldset>
       {!isNativePlatform() && (

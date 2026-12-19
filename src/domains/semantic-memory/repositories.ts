@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Semantic-Memory Domain — Repository Ports (read-only)
  *
@@ -96,7 +97,7 @@ export interface ICommunityRepository {
  * concept-verse bridge row.
  */
 export interface ConceptTagInput {
-  /** UUID (client-generated via crypto.randomUUID()). */
+  /** UUID (client-generated via createUuid()). */
   id: string;
   /** Canonical verse key `bookId:ch:verse`. */
   verse_id: string;
@@ -136,6 +137,20 @@ export interface IConceptTagRepository {
    * @returns the linked concept + whether it was newly created.
    */
   insertTag(tag: ConceptTagInput): Promise<TagWriteResult>;
+
+  /**
+   * The user's own tags, grouped by concept. Only bridge rows whose
+   * `source` is `user` are returned; pipeline and seeded concepts are
+   * not presented as personal data.
+   */
+  listUserTags(): Promise<UserTagGroup[]>;
+}
+
+/** A concept the user tagged, with the verses they attached it to. */
+export interface UserTagGroup {
+  concept: Concept;
+  /** Canonical verse keys (`bookId:ch:verse`), deduplicated. */
+  verseKeys: string[];
 }
 
 // ====================

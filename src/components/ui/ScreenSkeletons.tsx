@@ -1071,13 +1071,12 @@ export function BibleExplorerSkeleton({
                 <Skeleton as="span" className="block h-4 w-12 rounded-full" />
               </span>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="grid gap-2 md:grid-cols-2 md:gap-x-8">
               {Array.from({ length: section === 0 ? 4 : 3 }, (_, index) => (
-                <button
+                <div
                   key={index}
-                  type="button"
-                  disabled
-                  className="touch-target flex items-center justify-between gap-4 border-b border-border py-4 text-start !opacity-100"
+                  aria-hidden="true"
+                  className="touch-target flex items-center justify-between gap-4 border-b border-border py-4 text-start"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="text-base font-semibold text-text-primary">
@@ -1088,7 +1087,7 @@ export function BibleExplorerSkeleton({
                     </p>
                   </div>
                   <Skeleton as="span" className="block h-5 w-5 shrink-0 rounded-[4px]" />
-                </button>
+                </div>
               ))}
             </div>
           </section>

@@ -668,7 +668,7 @@ export function buildGentleBacklogPlan<T extends BacklogRecordLike>(
     return { record, stability: s.stability, recall, saveabilityDistance };
   });
 
-  const sortedByConfidence = enriched.toSorted(
+  const sortedByConfidence = [...enriched].sort(
     (a, b) => b.stability - a.stability || b.recall - a.recall,
   );
   const anchor = sortedByConfidence[0];

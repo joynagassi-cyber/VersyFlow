@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Family Service — Orchestrator Layer
  *
@@ -72,7 +73,7 @@ export class FamilyService {
     });
 
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FAMILY_CREATED,
       timestamp: now,
       payload: { familyId: family.id, ownerId },
@@ -129,14 +130,14 @@ export class FamilyService {
     // `now` is used below for eventBus timestamps.
     const now = Date.now();
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FAMILY_MEMBER_JOINED,
       timestamp: now,
       payload: { familyId: inv.familyId, accountId, profileId: membership.id },
     });
 
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FAMILY_INVITATION_ACCEPTED,
       timestamp: now,
       payload: { invitationId: inv.id, accountId },
@@ -207,7 +208,7 @@ export class FamilyService {
     const removed = await this.familyRepository.removeMember(familyId, accountId);
     if (removed) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAMILY_MEMBER_LEFT,
         timestamp: Date.now(),
         payload: { familyId, accountId },
@@ -243,7 +244,7 @@ export class FamilyService {
     const removed = await this.familyRepository.removeMember(familyId, targetAccountId);
     if (removed) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAMILY_MEMBER_REMOVED,
         timestamp: Date.now(),
         payload: { familyId, accountId: targetAccountId, removedBy: requesterAccountId },
@@ -278,7 +279,7 @@ export class FamilyService {
     });
 
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FAMILY_INVITATION_CREATED,
       timestamp: now,
       payload: { familyId, token: invitation.token, createdBy },
@@ -300,7 +301,7 @@ export class FamilyService {
     const revoked = await this.invitationRepository.revoke(invitationId);
     if (revoked) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAMILY_INVITATION_REVOKED,
         timestamp: Date.now(),
         payload: { invitationId, revokedBy: requesterAccountId },

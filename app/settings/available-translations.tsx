@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { goBackSafely } from '@/lib/navigation';
 /**
  * Fixed: Visual polish — "Détail" block now shows chapter + verse counts
@@ -257,7 +258,7 @@ export default function AvailableTranslationsScreen() {
         /* Offline / no session — the local value already applied. */
       });
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.TRANSLATION_CHANGED,
       timestamp: Date.now(),
       payload: {

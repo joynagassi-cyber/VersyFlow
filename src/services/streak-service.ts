@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * StreakService — Calculate and track learning streaks
  * Extracted from ProgressService (C8 deepening)
@@ -94,7 +95,7 @@ export class StreakService {
 
       const isMilestone = [7, 30, 100].includes(currentStreak);
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.STREAK_INCREMENTED,
         timestamp: Date.now(),
         payload: {

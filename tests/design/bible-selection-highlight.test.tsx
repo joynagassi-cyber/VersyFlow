@@ -290,12 +290,13 @@ describe('contrat visuel — ce que le CSS doit garantir', () => {
     expect(swatches).toContain('overscroll-behavior: contain');
   });
 
-  it('le numéro de verset est plus grand et prend la couleur de l’accent', () => {
+  it('le numéro de verset est un repère discret, pas un accent concurrent', () => {
     const body = rule('.verse-flow-number {');
     const size = Number(body.match(/font-size:\s*([\d.]+)em/)?.[1]);
-    // 0,62 em avant : trop petit pour être lu d'un coup d'œil.
-    expect(size).toBeGreaterThanOrEqual(0.74);
-    expect(body).toContain('color: var(--acc-text');
+    // Repère de lecture : lisible, mais soumis au texte et au surlignage.
+    expect(size).toBeGreaterThanOrEqual(0.6);
+    expect(size).toBeLessThanOrEqual(0.68);
+    expect(body).toContain('color: var(--color-text-secondary');
   });
 
   it('la barre d’actions flottante tient dans une capsule unique à rail horizontal masqué aux bords', () => {

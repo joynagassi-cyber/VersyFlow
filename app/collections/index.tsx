@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -86,7 +87,7 @@ export default function CollectionsScreen() {
       return;
     }
     const collection: Collection = {
-      id: crypto.randomUUID(),
+      id: createUuid(),
       name: clean,
       description: '',
       verses: [],
@@ -143,6 +144,8 @@ export default function CollectionsScreen() {
               tone="inline"
               title={t('collections.emptyFavorites')}
               description={t('collections.emptyFavoritesHint')}
+              actionLabel={t('bible.explorer', 'Explorer la Bible')}
+              onAction={() => navigate('/bible/explorer')}
             />
           ) : (
             <ul className="divide-y divide-border">

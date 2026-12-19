@@ -376,6 +376,8 @@ export default function SearchScreen() {
             <EmptyState
               title={t('search.noResults', 'Aucun resultat')}
               description={t('search.noResultsHint', 'Essayez une autre reference ou un mot-cle.')}
+              actionLabel={t('bible.clearSearch', 'Effacer la recherche')}
+              onAction={() => setQuery('')}
               showLogo={false}
             />
           </div>

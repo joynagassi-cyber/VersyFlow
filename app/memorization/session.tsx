@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { goBackSafely } from '@/lib/navigation';
 import { localDateKey } from '@/lib/calendar-day';
 /**
@@ -8,7 +9,7 @@ import { localDateKey } from '@/lib/calendar-day';
  */
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
@@ -35,6 +36,7 @@ import { getMemorizationService } from '@/services/memorization-service-factory'
 import { notifyPracticeCompleted } from '@/services/notification-service';
 import { streakService } from '@/services/streak-service';
 import { buildRatingPreviews } from '@/domains/fsrs';
+import { sessionStrategyRedirect } from '@/services/memorization-method-route';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useSettingsStore } from '@/store/settings-store';
 import {
@@ -150,6 +152,20 @@ export default function MemorizationSession() {
   const bookId = bookIdParam || initParsed?.bookId || '';
   const chapter = chapterParam || initParsed?.chapter || 0;
   const verseStart = verseStartParam || initParsed?.verseStart || 0;
+  const verseEnd = verseEndParam || initParsed?.verseEnd || verseStart;
+  const redirectHref = useMemo(
+    () =>
+      bookId && chapter && verseStart
+        ? sessionStrategyRedirect(strategyParam, {
+            bookId,
+            chapter,
+            verseStart,
+            verseEnd,
+            translationId,
+          })
+        : null,
+    [strategyParam, bookId, chapter, verseStart, verseEnd, translationId],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -159,6 +175,11 @@ export default function MemorizationSession() {
     setRevealed(false);
     setRated(false);
     setLastScheduledDays(null);
+
+    if (redirectHref) {
+      setLoading(false);
+      return;
+    }
 
     let resolvedBook = bookIdParam;
     let resolvedChapter = chapterParam;
@@ -229,7 +250,7 @@ export default function MemorizationSession() {
         setComplete(memorizationEngine.isComplete());
 
         eventBus.emit({
-          id: crypto.randomUUID(),
+          id: createUuid(),
           type: DomainEventTypes.MEMORIZATION_STARTED,
           timestamp: Date.now(),
           payload: {
@@ -262,6 +283,7 @@ export default function MemorizationSession() {
     learnerProfileId,
     attempt,
     lang,
+    redirectHref,
   ]);
 
   const refresh = useCallback(() => {
@@ -536,6 +558,10 @@ export default function MemorizationSession() {
     [activeExistingRecord?.fsrsState, lang],
   );
 
+  if (redirectHref) {
+    return <Navigate to={redirectHref} replace />;
+  }
+
   if (loading) {
     return (
       <FullScreenPage
@@ -557,6 +583,7 @@ export default function MemorizationSession() {
   }
 
   if (error) {
+    const missingSelection = !bookId || !chapter || !verseStart;
     return (
       <FullScreenPage
         title={t('session.memorizing', 'Mémorisation')}
@@ -564,19 +591,20 @@ export default function MemorizationSession() {
         column="narrow"
       >
         <div className="flex flex-col items-center py-16 text-center">
-          <p role="alert" className="text-base text-text-secondary">
-            {t('practice.passageUnavailableHint')}
+          {missingSelection && (
+            <h2 className="font-serif text-2xl text-text-primary">{t('practice.noSession')}</h2>
+          )}
+          <p role="alert" className="mt-3 max-w-prose text-base text-text-secondary">
+            {t(missingSelection ? 'practice.noSessionHint' : 'practice.passageUnavailableHint')}
           </p>
           <Button
             className="mt-6 min-h-12"
             variant="secondary"
             onClick={() =>
-              bookId && chapter && verseStart
-                ? setAttempt((value) => value + 1)
-                : navigate('/bible/explorer')
+              missingSelection ? navigate('/bible/explorer') : setAttempt((value) => value + 1)
             }
           >
-            {t(bookId && chapter && verseStart ? 'common.retry' : 'editorial.choosePassage')}
+            {t(missingSelection ? 'editorial.choosePassage' : 'common.retry')}
           </Button>
         </div>
       </FullScreenPage>
@@ -589,7 +617,7 @@ export default function MemorizationSession() {
 
   const closeSession = () => {
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.SESSION_ABANDONED,
       timestamp: Date.now(),
       payload: {

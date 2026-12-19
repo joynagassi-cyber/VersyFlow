@@ -20,7 +20,12 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { PLAYABLE_STRATEGIES, type PlayableStrategy } from '@/capabilities/memory/use-memory';
+import type { PlayableStrategy } from '@/capabilities/memory/use-memory';
+import { useSettingsStore } from '@/store/settings-store';
+import {
+  isMemorizationMethod,
+  memorizationMethodTarget,
+} from '@/services/memorization-method-route';
 import {
   EyeIcon as Eye,
   SparklesIcon as Sparkles,
@@ -66,15 +71,9 @@ const STRATEGIES: { id: PlayableStrategy; key: string; detail: string }[] = [
 /**
  * `ExerciseStrategy` énumère 16 valeurs, dont dix appartiennent à V1 ou au futur
  * (`cloze-deletion`, `typing-mode`, `interleaving`…). Proposer une méthode que
- * rien n'exécute serait une promesse vide : l'atelier ne liste que les six
- * stratégies que la session sait réellement jouer.
- *
- * La liste n'est plus tenue ici : elle vient de `PLAYABLE_STRATEGIES`, la table
- * qui décide aussi quelles actions existent (capacité mémoire). Une méthode
- * affichée sans bras d'exécution, ou l'inverse, ne peut donc plus arriver
- * silencieusement.
+ * rien n'exécute serait une promesse vide : l'écran ne liste que les six
+ * méthodes que `memorizationMethodTarget` sait router vers une surface réelle.
  */
-const PLAYABLE = new Set<ExerciseStrategy>(PLAYABLE_STRATEGIES);
 
 const ICONS: Partial<Record<ExerciseStrategy, typeof Eye>> = {
   'progressive-masking': Eye,
@@ -103,10 +102,12 @@ export default function MemorizationStartScreen() {
     Number.isInteger(verseEnd) &&
     verseEnd >= verseStart;
 
-  const requested = params.get('strategy') as ExerciseStrategy | null;
+  const requested = params.get('strategy');
   const [selected, setSelected] = useState<ExerciseStrategy>(
-    requested && PLAYABLE.has(requested) ? requested : 'progressive-masking',
+    isMemorizationMethod(requested) ? requested : 'progressive-masking',
   );
+  const bibleTranslation = useSettingsStore((state) => state.bibleTranslation);
+  const translationId = params.get('translationId') || bibleTranslation || 'lsg';
   const [verseText, setVerseText] = useState<string>('');
   const [loading, setLoading] = useState(hasCoordinates);
 
@@ -156,18 +157,19 @@ export default function MemorizationStartScreen() {
 
   const start = () => {
     if (!hasCoordinates) {
-      navigate('/bible/explorer');
+      void navigate('/bible/explorer');
       return;
     }
     if (loading || failed || !verseText) return;
-    const qs = new URLSearchParams({
-      strategy: selected,
+    if (!isMemorizationMethod(selected)) return;
+    const target = memorizationMethodTarget(selected, {
       bookId,
-      chapter: String(chapter),
-      verseStart: String(verseStart),
-      verseEnd: String(verseEnd),
+      chapter,
+      verseStart,
+      verseEnd,
+      translationId,
     });
-    navigate(`/memorization/session?${qs.toString()}`);
+    void navigate(target.href);
   };
 
   const backPath = hasCoordinates ? `/bible/explorer/${bookId}/${chapter}` : '/tabs/home';
