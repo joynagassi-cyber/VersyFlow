@@ -111,3 +111,25 @@ Une évaluation chiffrée demande des données que le dépôt ne contient pas :
 4. Dans tous les cas, **la mention de droits doit être affichée** avec chaque texte, et les versions sous licence ne doivent pas alimenter la recherche sémantique ni l'IA sans accord écrit.
 
 Décision à prendre par le responsable produit : accepter ou non une lecture en ligne de versions sous licence, séparée de la mémorisation hors ligne.
+
+---
+
+## 8. Mesure du stockage Supabase (18 décembre 2026)
+
+Lecture seule sur le projet `VersyFlow` (`dspqvyesfngxuwqhceog`), table `storage.objects` :
+
+| Élément | Mesure |
+|---|---|
+| Buckets | 1 : `bible-datasets` (**public = true**) |
+| Fichiers | **57**, un par entrée de `data/bible/dataset-catalog.json` |
+| Taille totale | 452 687 584 octets (environ 432 Mio) |
+| Dernière modification | entre le 20 septembre et le 4 octobre 2026 |
+
+**Ce que cela change :**
+
+- Le chiffre de 49 n'apparaît toujours pas : le stockage contient 57 fichiers, comme le catalogue.
+- `docs/SOURCES.md` indique que les 56 traductions supplémentaires ne sont **pas livrées** et n'ont aucun fichier versionné. Or 57 fichiers existent dans un bucket **public**. Il y a donc une incohérence entre la documentation et le stockage réel.
+- Aucune licence n'est documentée pour ces fichiers, alors que `docs/SOURCES.md` exige une licence vérifiable pour tout contenu embarqué.
+- Aucun code de `src/` n'appelle Supabase à ce jour (vérification par recherche dans le dépôt).
+
+**Action recommandée (non effectuée) :** vérifier si ce bucket doit être public, établir la licence de chacune des 56 traductions, et aligner `docs/SOURCES.md` avec le contenu réel. Cette décision relève du responsable produit.
