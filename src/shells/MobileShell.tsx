@@ -15,9 +15,10 @@ import { RouteContent } from './RouteContent';
  */
 
 import { IonPage } from '@ionic/react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
-import { Menu01Icon } from '@/components/ui/solar-icons';
+import { Menu01Icon, Search01Icon, UserCircleIcon } from '@/components/ui/solar-icons';
 import { BottomTabs } from '@/components/navigation/BottomTabs';
 import { HamburgerMenu } from '@/components/navigation/HamburgerMenu';
 import { AppIcon } from '@/components/brand/AppIcon';
@@ -27,6 +28,7 @@ import { SkipLink } from '@/components/layout/SkipLink';
 
 export function MobileShell() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const openMenu = useUiStore((s) => s.openMenu);
   const menuOpen = useUiStore((s) => s.menuOpen);
 
@@ -56,8 +58,24 @@ export function MobileShell() {
               </span>
               <span className="text-primary text-base font-extrabold">VersyFlow</span>
             </div>
-            <div className="flex items-center justify-end gap-1.5">
+            <div className="flex items-center justify-end gap-1">
               <DemoModeBadge />
+              <button
+                type="button"
+                onClick={() => void navigate('/search')}
+                className="touch-target rounded-full active:bg-surface-tint"
+                aria-label={t('shell.search', 'Rechercher')}
+              >
+                <DuoIcon icon={Search01Icon} size={24} color="var(--color-text-primary)" />
+              </button>
+              <button
+                type="button"
+                onClick={() => void navigate('/profile')}
+                className="touch-target rounded-full active:bg-surface-tint"
+                aria-label={t('shell.profile', 'Profil')}
+              >
+                <DuoIcon icon={UserCircleIcon} size={24} color="var(--color-text-primary)" />
+              </button>
             </div>
           </div>
 

@@ -438,6 +438,14 @@ export default function NotificationsScreen() {
                   : t('notifications.emptyAll', 'Vos notifications apparaitront ici')
               }
               icon={<DuoIcon icon={BellOff} size={32} className="text-text-muted" />}
+              actionLabel={
+                filter === 'unread'
+                  ? t('notifications.allTab', 'Toutes')
+                  : t('settings.reminders', 'Rappels')
+              }
+              onAction={() =>
+                filter === 'unread' ? setFilter('all') : navigate('/settings/reminders')
+              }
               showLogo={false}
             />
           </div>

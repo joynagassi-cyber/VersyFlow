@@ -32,6 +32,7 @@ import {
 } from './identity';
 import { reassignMockOwner, seedMockDatabase } from './seed';
 import { recordTestEvent } from '../local-backend';
+import { isMockMode } from '@/dev/mode';
 
 interface MockUserRow {
   id: string;
@@ -76,10 +77,10 @@ export class MockAuthService implements IAuthService {
     const row = ensureUserRow();
     this.adoptDataFor(row.id);
     mockDb.setActiveUserId(row.id);
-    // A brand-new tester should land on seeded content, not an empty app.
-    if (!seedMockDatabase({ userId: row.id }).seeded) {
-      /* already seeded for this user (or the store has data) */
-    }
+    // Seeded content belongs to the demo scope. A real local account must
+    // start empty, otherwise fictitious verses look like the user's own data
+    // and the empty states can never be reached.
+    if (isMockMode()) seedMockDatabase({ userId: row.id });
     return row;
   }
 

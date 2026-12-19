@@ -1,4 +1,9 @@
 import { BibleQuickSettings } from '@/components/bible/BibleQuickSettings';
+import { BibleReaderToolbar } from '@/components/bible/BibleReaderToolbar';
+import { BibleCompanion } from '@/components/bible/BibleCompanion';
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/Sheet';
+import { useShellContext } from '@/shells/shell-context';
+import type { VerseSelection } from '@/lib/verse-selection';
 /**
  * Bible Explorer — livres → chapitres → versets
  *
@@ -60,6 +65,10 @@ export default function BibleExplorerScreen() {
   const [query, setQuery] = useState('');
   const [loadingAnnouncement, setLoadingAnnouncement] = useState('');
   const lastLoadingAnnouncement = useRef('');
+  const { kind } = useShellContext();
+  const isDesktop = kind === 'desktop';
+  const [companionOpen, setCompanionOpen] = useState(() => kind === 'desktop');
+  const [selection, setSelection] = useState<VerseSelection | null>(null);
 
   const { byId, translationId } = useBibleBooks();
   const { index, status, getChapter, reload } = useBibleData();
@@ -91,6 +100,10 @@ export default function BibleExplorerScreen() {
 
   const selectedBook: BookMeta | null =
     selectedBookId != null ? (byId.get(selectedBookId) ?? null) : null;
+
+  useEffect(() => {
+    setSelection(null);
+  }, [translationId, selectedBookId, selectedChapter]);
 
   const filteredBooks = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -124,12 +137,12 @@ export default function BibleExplorerScreen() {
 
   return (
     <FullScreenPage
-      right={<BibleQuickSettings />}
+      right={viewMode === 'verses' ? undefined : <BibleQuickSettings />}
       title={title}
-      column={viewMode === 'verses' ? 'narrow' : 'wide'}
+      column={viewMode === 'verses' ? false : viewMode === 'chapters' ? 'narrow' : 'wide'}
       className={
         viewMode === 'verses'
-          ? 'reading-screen !h-auto min-h-0 flex-1 !bg-background !bg-none !px-6 !pb-16 md:!px-10'
+          ? 'reading-screen !h-auto min-h-0 flex-1 !bg-background !bg-none !px-6 !pb-28 md:!px-10'
           : '!h-auto min-h-0 flex-1 !pb-16'
       }
       headerClassName={
@@ -310,45 +323,87 @@ export default function BibleExplorerScreen() {
         </div>
       )}
 
-      {/* Verses — manuscript flow */}
+      {/* Verses — manuscript flow + contextual companion */}
       {viewMode === 'verses' && selectedBook && selectedChapter && (
-        <div className="flex flex-col gap-3">
-          {/* Manuscript flow: the chapter as one continuous serif text,
-              with tappable inline verse numbers. */}
-          {status === 'loading' ? (
-            <BibleReaderSkeleton
-              label={t('reader.loadingPassage', {
-                book: selectedBook.displayName,
-                chapter: selectedChapter,
-              })}
-              bookName={selectedBook.displayName}
-              chapter={selectedChapter}
-              translation={translationLabel}
-              layout={resolveVerseLayout(verseLayout, selectedBook.id)}
-            />
-          ) : index && !showUnavailable && choosingVerse ? (
-            <BibleVersePicker
-              key={`${translationId}:${selectedBook.id}:${selectedChapter}`}
-              bookId={selectedBook.id}
-              bookName={selectedBook.displayName}
-              chapter={selectedChapter}
-              translation={translationLabel}
-              getChapter={getChapter}
-              onChoose={(verse) =>
-                navigate(`/bible/explorer/${selectedBook.id}/${selectedChapter}?verse=${verse}`)
-              }
-            />
-          ) : index && !showUnavailable ? (
-            <ContinuousBibleReader
-              key={`${translationId}:${selectedBook.id}:${selectedChapter}`}
-              index={index}
-              initialBookId={selectedBook.id}
-              initialChapter={selectedChapter}
-              initialVerse={initialVerse}
-              translationId={translationId}
-              getChapter={getChapter}
-            />
-          ) : null}
+        <div className="bible-reader-shell">
+          <div
+            className="bible-reader-body"
+            data-companion={isDesktop && companionOpen ? 'true' : undefined}
+          >
+            <div className="bible-reader-main">
+              <BibleReaderToolbar
+                translationLabel={translationLabel}
+                companionOpen={companionOpen}
+                onToggleCompanion={() => setCompanionOpen((open) => !open)}
+              />
+              {/* Manuscript flow: the chapter as one continuous serif text,
+                  with tappable inline verse numbers. */}
+              {status === 'loading' ? (
+                <BibleReaderSkeleton
+                  label={t('reader.loadingPassage', {
+                    book: selectedBook.displayName,
+                    chapter: selectedChapter,
+                  })}
+                  bookName={selectedBook.displayName}
+                  chapter={selectedChapter}
+                  translation={translationLabel}
+                  layout={resolveVerseLayout(verseLayout, selectedBook.id)}
+                />
+              ) : index && !showUnavailable && choosingVerse ? (
+                <BibleVersePicker
+                  key={`${translationId}:${selectedBook.id}:${selectedChapter}`}
+                  bookId={selectedBook.id}
+                  bookName={selectedBook.displayName}
+                  chapter={selectedChapter}
+                  translation={translationLabel}
+                  getChapter={getChapter}
+                  onChoose={(verse) =>
+                    navigate(`/bible/explorer/${selectedBook.id}/${selectedChapter}?verse=${verse}`)
+                  }
+                />
+              ) : index && !showUnavailable ? (
+                <ContinuousBibleReader
+                  key={`${translationId}:${selectedBook.id}:${selectedChapter}`}
+                  index={index}
+                  initialBookId={selectedBook.id}
+                  initialChapter={selectedChapter}
+                  initialVerse={initialVerse}
+                  translationId={translationId}
+                  getChapter={getChapter}
+                  onSelectionChange={setSelection}
+                />
+              ) : null}
+            </div>
+
+            {isDesktop && companionOpen && (
+              <BibleCompanion
+                bookId={selectedBook.id}
+                bookName={selectedBook.displayName}
+                chapter={selectedChapter}
+                translationLabel={translationLabel}
+                selectedVerses={selection?.verses ?? []}
+                onClose={() => setCompanionOpen(false)}
+              />
+            )}
+          </div>
+
+          {!isDesktop && (
+            <Sheet open={companionOpen} onOpenChange={setCompanionOpen}>
+              <SheetContent className="bible-companion-sheet" showHandle>
+                <SheetTitle className="sr-only">
+                  {t('bible.companion', 'Compagnon d’étude')}
+                </SheetTitle>
+                <BibleCompanion
+                  bookId={selectedBook.id}
+                  bookName={selectedBook.displayName}
+                  chapter={selectedChapter}
+                  translationLabel={translationLabel}
+                  selectedVerses={selection?.verses ?? []}
+                  onClose={() => setCompanionOpen(false)}
+                />
+              </SheetContent>
+            </Sheet>
+          )}
         </div>
       )}
     </FullScreenPage>

@@ -136,7 +136,9 @@ export default function SemanticIndex() {
                         <p className="text-base font-semibold text-text-primary">
                           {displayLabel(item.concept, lang)}
                         </p>
-                        <p className="text-xs text-text-muted">{item.concept.canonical_name}</p>
+                        {displayLabel(item.concept, lang) !== item.concept.canonical_name ? (
+                          <p className="text-xs text-text-muted">{item.concept.canonical_name}</p>
+                        ) : null}
                       </div>
                       <DuoIcon icon={ChevronRight} size={20} className="directional text-primary" />
                     </button>

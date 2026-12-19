@@ -64,7 +64,7 @@ const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'first_verse',
     title: 'Premier pas',
-    description: 'Memorisez votre premier verset',
+    description: 'Mémorisez votre premier verset',
     icon: 'book',
     color: 'var(--color-primary)',
     unlocked: false,
@@ -75,7 +75,7 @@ const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'ten_verses',
     title: 'Collectionneur',
-    description: 'Memorisez 10 versets',
+    description: 'Mémorisez 10 versets',
     icon: 'bookmarks',
     color: 'var(--color-info)',
     unlocked: false,
@@ -85,8 +85,8 @@ const ACHIEVEMENTS: Achievement[] = [
   },
   {
     id: 'fifty_verses',
-    title: 'Erudit',
-    description: 'Memorisez 50 versets',
+    title: 'Érudit',
+    description: 'Mémorisez 50 versets',
     icon: 'school',
     color: 'var(--color-warning)',
     unlocked: false,
@@ -96,8 +96,8 @@ const ACHIEVEMENTS: Achievement[] = [
   },
   {
     id: 'hundred_verses',
-    title: 'Maitre bibliste',
-    description: 'Memorisez 100 versets',
+    title: 'Maître bibliste',
+    description: 'Mémorisez 100 versets',
     icon: 'trophy',
     color: 'var(--color-success)',
     unlocked: false,
@@ -196,7 +196,7 @@ const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'patriarch',
     title: 'Patriarche',
-    description: 'Maitrisez tous les Psaumes',
+    description: 'Maîtrisez tous les Psaumes',
     icon: 'medal',
     color: 'var(--color-warning)',
     unlocked: false,
@@ -207,7 +207,7 @@ const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'gospel',
     title: 'Evangéliste',
-    description: 'Maitrisez tous les Evangiles',
+    description: 'Maîtrisez tous les Évangiles',
     icon: 'globe',
     color: 'var(--color-primary)',
     unlocked: false,
@@ -374,7 +374,7 @@ export default function AchievementScreen() {
             title={t('achievements.noneYet', 'Aucun succes pour l’instant')}
             description={t(
               'achievements.noneYetHint',
-              'Memorisez un premier verset : le succes « Premier verset » se debloque aussitot.',
+              'Mémorisez un premier verset : le succès « Premier verset » se débloque aussitôt.',
             )}
             actionLabel={t('bible.explorer', 'Explorer la Bible')}
             onAction={() => navigate('/bible/explorer')}
@@ -506,7 +506,7 @@ export default function AchievementScreen() {
               <h2 className="mb-2">{t('achievements.howTo', 'Comment debloquer des succes')}</h2>
               <div className="space-y-2">
                 {[
-                  t('achievements.tip1', 'Memorisez des versets regulierement'),
+                  t('achievements.tip1', 'Mémorisez des versets régulièrement'),
                   t('achievements.tip2', 'Maintenez votre streak quotidien'),
                   t('achievements.tip3', 'Creez des collections thematiques'),
                 ].map((tip, i) => (

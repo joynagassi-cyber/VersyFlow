@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import {
   useCallback,
   useEffect,
@@ -190,7 +191,7 @@ export default function VerseActionBar({
   const lang = i18next.language?.split('-')[0] ?? 'fr';
   const bookName = book?.name?.[lang] ?? book?.name?.fr ?? bookId;
 
-  const sortedVerses = useMemo(() => verses.toSorted((a, b) => a - b), [verses]);
+  const sortedVerses = useMemo(() => [...verses].sort((a, b) => a - b), [verses]);
   const verse = sortedVerses[0];
   const isMulti = sortedVerses.length > 1;
   const reference = formatSelectionReference(bookName, chapter, sortedVerses);
@@ -377,7 +378,7 @@ export default function VerseActionBar({
 
   useEffect(() => {
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.VERSE_SELECTED,
       timestamp: Date.now(),
       payload: {
@@ -741,11 +742,11 @@ export default function VerseActionBar({
     try {
       await getSemanticService().saveVerseTag({
         verseKey,
-        conceptId: crypto.randomUUID(),
+        conceptId: createUuid(),
         canonicalName: tagName.trim(),
         role: 'PRIMARY',
         locale: i18next.language,
-        bridgeId: crypto.randomUUID(),
+        bridgeId: createUuid(),
       });
       setTagged(true);
       setTimeout(() => {
@@ -836,7 +837,7 @@ export default function VerseActionBar({
         }
       }
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAVORITE_TOGGLED,
         timestamp: Date.now(),
         payload: {

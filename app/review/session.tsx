@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Review Session Screen — immersive review with deterministic FSRS-5 rating,
  * realistic recall guidance, interval previews, and "Reprise douce" support.
@@ -69,7 +70,7 @@ export default function ReviewSessionScreen() {
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
   const sessionStartRef = useRef<number>(Date.now());
-  const cardAttemptSeedRef = useRef<string>(crypto.randomUUID());
+  const cardAttemptSeedRef = useRef<string>(createUuid());
   const lastAttemptedRatingRef = useRef<Rating | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [missingRecordFailed, setMissingRecordFailed] = useState(false);
@@ -180,7 +181,7 @@ export default function ReviewSessionScreen() {
           (i) => i.record.nextReviewAt && i.record.nextReviewAt <= Date.now(),
         ).length;
         eventBus.emit({
-          id: crypto.randomUUID(),
+          id: createUuid(),
           type: DomainEventTypes.REVIEW_SESSION_STARTED,
           timestamp: Date.now(),
           payload: {
@@ -206,7 +207,7 @@ export default function ReviewSessionScreen() {
   }, [profileId, params, attempt, lang]);
 
   const resetCard = () => {
-    cardAttemptSeedRef.current = crypto.randomUUID();
+    cardAttemptSeedRef.current = createUuid();
     lastAttemptedRatingRef.current = null;
     setRevealed(false);
     setShowRating(false);
@@ -223,7 +224,7 @@ export default function ReviewSessionScreen() {
       resetCard();
     } else {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.REVIEW_SESSION_FINISHED,
         timestamp: Date.now(),
         payload: {

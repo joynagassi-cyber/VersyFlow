@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 import { goBackSafely } from '@/lib/navigation';
 import { localDateKey } from '@/lib/calendar-day';
 /**
@@ -229,7 +230,7 @@ export default function MemorizationSession() {
         setComplete(memorizationEngine.isComplete());
 
         eventBus.emit({
-          id: crypto.randomUUID(),
+          id: createUuid(),
           type: DomainEventTypes.MEMORIZATION_STARTED,
           timestamp: Date.now(),
           payload: {
@@ -595,7 +596,7 @@ export default function MemorizationSession() {
 
   const closeSession = () => {
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.SESSION_ABANDONED,
       timestamp: Date.now(),
       payload: {

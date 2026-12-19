@@ -17,7 +17,7 @@ import i18next from 'i18next';
 import { getSemanticService } from '@/services/semantic-query-service';
 import type { Concept, Community } from '@/domains/semantic-memory';
 import { BIBLE_BOOKS } from '@/domains/bible/entities';
-import { loadTranslationBooks } from '@/services/bible-text-service';
+import { loadBibleChapter } from '@/services/bible-text-service';
 import { useSettingsStore } from '@/store/settings-store';
 
 export interface VerseTagEntry {
@@ -158,17 +158,15 @@ export function useChapterSemanticTags(
       // One range query for the whole chapter's concept bridges + texts in
       // parallel (replaces the old N×per-verse `recallCues` loop capped
       // at verse 30).
-      const [resolved, books, sources] = await Promise.all([
+      const [resolved, chapterData, sources] = await Promise.all([
         service.chapterConceptsResolved(bookId, chapter),
-        loadTranslationBooks(translationId),
+        loadBibleChapter(translationId, bookId, chapter),
         service.chapterConcepts(bookId, chapter).then((r) => r.sourcesByVerse),
       ]);
       if (cancelled) return;
 
       const texts: Record<number, string> = {};
-      const book = books?.find((b) => b.id === bookId);
-      const ch = book?.chapters.find((c) => c.number === chapter);
-      ch?.verses.forEach((v) => {
+      chapterData?.verses.forEach((v) => {
         texts[v.number] = v.text;
       });
 

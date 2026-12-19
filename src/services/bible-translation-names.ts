@@ -201,7 +201,7 @@ export const PREFERRED_TRANSLATION_ORDER: string[] = [
 
 export function sortTranslationsInLanguage(ids: string[]): string[] {
   const preferredIndex = new Map(PREFERRED_TRANSLATION_ORDER.map((id, i) => [id, i]));
-  return ids.toSorted((a, b) => {
+  return [...ids].sort((a, b) => {
     const pa = preferredIndex.get(a);
     const pb = preferredIndex.get(b);
     if (pa !== undefined && pb !== undefined) return pa - pb;

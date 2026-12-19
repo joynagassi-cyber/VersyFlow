@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Arbres sémantiques — Ajouter des tags (kit `t2_arbre_ajouter_des_tags`).
  *
@@ -62,7 +63,7 @@ export default function SemanticTagNewScreen() {
       for (const name of selected) {
         await service.saveVerseTag({
           verseKey: verseKey.trim(),
-          conceptId: crypto.randomUUID(),
+          conceptId: createUuid(),
           canonicalName: name,
           role: 'PRIMARY',
           locale: lang,

@@ -27,7 +27,7 @@ export function useHomeOverview() {
         if (!cancelled)
           setState({
             status: 'ready',
-            records: records.toSorted(
+            records: [...records].sort(
               (a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt),
             ),
             due,

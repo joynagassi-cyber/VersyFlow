@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Family Service
  * Business logic for family CRUD and member management
@@ -28,7 +29,7 @@ export class FamilyService {
     });
 
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FAMILY_CREATED,
       timestamp: Date.now(),
       payload: { familyId: family.id, ownerId },
@@ -57,7 +58,7 @@ export class FamilyService {
     });
 
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FAMILY_MEMBER_INVITED,
       timestamp: Date.now(),
       payload: { familyId, accountId, role },
@@ -77,7 +78,7 @@ export class FamilyService {
 
     if (removed) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAMILY_MEMBER_REMOVED,
         timestamp: Date.now(),
         payload: { familyId, accountId },
@@ -96,7 +97,7 @@ export class FamilyService {
 
     if (deleted) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAMILY_MEMBER_LEFT,
         timestamp: Date.now(),
         payload: { familyId },

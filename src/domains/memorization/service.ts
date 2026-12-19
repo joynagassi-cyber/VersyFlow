@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Service Layer — Memorization orchestration
  * See MEMORY_ENGINE_SPEC.md
@@ -183,7 +184,7 @@ export class MemorizationService {
     // itself carries no learnerProfileId. `profileId` is accepted for signature
     // stability and future per-profile adapter instances.
     void profileId;
-    const logId = crypto.randomUUID();
+    const logId = createUuid();
     const fullLog: ReviewLogEntry = {
       id: logId,
       ...logEntry,
@@ -317,7 +318,7 @@ export class MemorizationService {
           difficultyAfter: newFsrsState.difficulty,
           wordPerformance: (wordPerformance ?? []) as unknown as WordPerformanceSnapshot[],
         };
-        const commitToken = crypto.randomUUID();
+        const commitToken = createUuid();
         const nextAttempts: PersistedAttemptRecord[] | undefined = trimmedAttemptId
           ? [
               ...(previousSnapshot.appliedAttempts ?? []).filter(
@@ -365,7 +366,7 @@ export class MemorizationService {
         }
 
         eventBus.emit({
-          id: crypto.randomUUID(),
+          id: createUuid(),
           type: DomainEventTypes.RECORD_REVIEWED,
           timestamp: Date.now(),
           payload: {
@@ -380,7 +381,7 @@ export class MemorizationService {
         });
 
         eventBus.emit({
-          id: crypto.randomUUID(),
+          id: createUuid(),
           type: DomainEventTypes.REVIEW_COMPLETED,
           timestamp: Date.now(),
           payload: {
@@ -451,7 +452,7 @@ export class MemorizationService {
 
       const recordId = `${params.bookId}:${params.chapterNumber}:${params.verseNumber}:${params.translationId}`;
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.VERSE_MEMORIZED,
         timestamp: Date.now(),
         payload: {
@@ -519,7 +520,7 @@ export class MemorizationService {
       await this.saveMemorizedRecord(record, profileId);
 
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.TARGET_MEMORIZED,
         timestamp: Date.now(),
         payload: {

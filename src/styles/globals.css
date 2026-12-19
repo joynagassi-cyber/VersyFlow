@@ -265,6 +265,60 @@ ion-content::part(background) {
      par un trait. Deux états qui partageaient le même canal (un fond) ne se
      distinguaient pas quand un verset était à la fois sélectionné et
      surligné. */
+  /* Structure éditoriale : titre de section, référence de parallèles et
+     paragraphes. Le texte biblique reste le même flux sélectionnable ; seuls
+     les silences entre les sections changent. */
+  .reading-chapter-title {
+    margin: 0 0 1.15em;
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', Georgia, serif);
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--tx, var(--color-text-primary));
+    text-wrap: balance;
+  }
+
+  .reading-section + .reading-section {
+    margin-top: 2.2em;
+  }
+
+  .reading-section-title {
+    margin: 0.2em 0 0.45em;
+    font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--reading-font-family, 'Source Serif 4', Georgia, serif);
+    font-size: clamp(24px, 2.8vw, 30px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--tx, var(--color-text-primary));
+    text-wrap: balance;
+  }
+
+  .reading-section-reference {
+    margin: 0 0 1.1em;
+    font-family: var(--reading-font-family, 'Source Serif 4', Georgia, serif);
+    font-size: 13.5px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--mut, var(--color-text-secondary));
+    text-indent: 0;
+  }
+
+  .reading-paragraph {
+    margin: 0 0 0.85em;
+    text-indent: 0.9em;
+  }
+
+  .reading-paragraph:last-child {
+    margin-bottom: 0;
+  }
+
+  .verse-flow-blocks .reading-paragraph {
+    text-indent: 0;
+  }
+
   .manuscript-verse {
     cursor: pointer;
     transition: text-decoration-color 160ms ease;
@@ -325,11 +379,12 @@ ion-content::part(background) {
      lisible sur la surface du preset — c'est la même teinte, pas un gris. */
   .verse-flow-number {
     font-family: inherit;
-    font-size: 0.76em;
-    font-weight: 700;
+    font-size: 0.68em;
+    font-weight: 400;
     line-height: 1;
     font-variant-numeric: tabular-nums;
-    color: var(--acc-text, var(--color-primary));
+    letter-spacing: 0.02em;
+    color: var(--color-text-secondary);
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -1841,6 +1896,18 @@ html[data-bg='image']:is([data-transparency='reduced'],[data-contrast='high']) .
 .progress-card,.progress-message { display: grid; gap: 14px; align-content: start; padding: 24px; }
 .progress-card h2,.progress-message h2 { margin: 0; color: var(--tx); font: 400 22px/1.3 var(--font-serif, Georgia), serif; }
 .progress-message p { margin: 0; color: var(--mut); font-size: 15px; }
+.progress-empty { justify-items: center; align-content: center; gap: 14px; min-height: 380px; padding: 48px 24px; text-align: center; }
+.progress-empty-mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--acc-text); }
+.progress-empty h2 { max-width: 22ch; margin: 0; color: var(--tx); font: 400 30px/1.25 var(--font-serif, Georgia), serif; }
+.progress-empty p { max-width: 48ch; margin: 0 auto; color: var(--mut); font-size: 15px; line-height: 1.6; }
+.progress-empty-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 4px; }
+@media (max-width: 559px) {
+  .progress-empty { min-height: 0; padding: 30px 18px; }
+  .progress-empty h2 { font-size: 26px; }
+  .progress-empty-actions { flex-direction: column; width: 100%; }
+  .progress-empty-actions .progress-primary { flex: none; width: 100%; justify-content: center; }
+}
+
 .progress-week-value { display: flex; align-items: baseline; gap: 12px; margin: 2px 0 0; }
 .progress-week-value strong { color: var(--tx); font: 400 44px/1 var(--font-serif, Georgia), serif; font-variant-numeric: tabular-nums; }
 .progress-week-value span { color: var(--mut); font-size: 14px; }
@@ -2909,7 +2976,7 @@ html[data-platform='android'] { --tap-min: 48px; }
    texte courant. Les composants qui définissent déjà leur taille la gardent
    (`.page-title`, `.page-title-lg`, `.display-title`) — seule la famille
    change. */
-:is(h1, h2, h3):not(.section-label):not(.stat-label):not(.micro-label) {
+:is(h1, h2, h3):not(.section-label):not(.stat-label):not(.micro-label):not(.reading-section-title):not(.reading-chapter-title) {
   font-family: var(--locale-font, "VersyFlow Script Fallback"), var(--font-serif, Georgia), serif;
   font-weight: 400;
 }
@@ -4221,6 +4288,7 @@ html[data-app-bg='gradient']:is([data-transparency='reduced'],[data-contrast='hi
 /* Un seul manuscrit pour les chapitres successifs, sans cartes intercalées. */
 .continuous-reader { overflow-anchor: none; }
 .continuous-manuscript { padding-top: clamp(20px,4vw,36px); }
+.bible-reader-main .continuous-manuscript { padding-top: 20px; }
 .reading-chapter + .reading-chapter { margin-top: 34px; }
 /* Le grand numéral suffit à marquer une nouvelle prise de parole : un filet
    de plus par chapitre finissait par dessiner une grille de traits dans une
@@ -4284,7 +4352,7 @@ html:is([data-bg='image'],[data-app-bg='gradient']) .reading-chapter-heading p {
    (.76em) et perd seulement son décalage vertical — deux tailles différentes
    pour la même information donnaient l'impression d'une lecture instable
    quand on passait d'une disposition à l'autre. */
-.verse-flow-blocks .verse-flow-number { vertical-align: baseline; font-size: .76em; margin-inline: 0 .35em; }
+.verse-flow-blocks .verse-flow-number { vertical-align: baseline; font-size: .68em; margin-inline: 0 .35em; }
 .reading-preferences { display: grid; gap: 16px; margin-bottom: 24px; }
 .reading-preferences fieldset { min-width: 0; }
 .reading-preferences legend { margin-bottom: 8px; color: var(--tx); font-weight: 700; font-size: 14px; }
@@ -8820,3 +8888,475 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
     forced-color-adjust: none;
   }
 }
+
+/* ==========================================================================
+   Lecteur biblique — barre contextuelle, compagnon d'étude, feuille d'actions
+   ========================================================================== */
+
+.bible-reader-shell {
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.bible-reader-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding-block: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--bd);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.reader-toolbar-context,
+.reader-toolbar-version {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: var(--surface, var(--gc));
+  color: var(--tx);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.reader-toolbar-context {
+  max-width: 46%;
+}
+
+.reader-toolbar-context > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reader-toolbar-version {
+  flex: none;
+  color: var(--acc-text);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reader-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+.reader-toolbar-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  color: var(--tx);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.reader-toolbar-button:hover {
+  background: var(--hover);
+}
+
+.reader-toolbar-button.is-active {
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+  color: var(--acc-text);
+}
+
+.reader-toolbar-aa {
+  font-family: var(--font-sans, Inter, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bible-reader-body {
+  display: grid;
+  grid-template-columns: minmax(0, 640px);
+  gap: 32px;
+  justify-content: center;
+  align-items: start;
+}
+
+.bible-reader-body[data-companion='true'] {
+  grid-template-columns: minmax(0, 640px) minmax(260px, 300px);
+}
+
+.bible-reader-main {
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .bible-reader-body[data-companion='true'] {
+    grid-template-columns: minmax(0, 640px);
+  }
+}
+
+/* Compagnon : une colonne calme, collante, qui ne prend jamais la place du
+   texte quand la largeur ne le permet pas. */
+.bible-companion {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100dvh - 190px);
+  overflow: hidden;
+  border: 1px solid var(--bd);
+  border-radius: calc(20px * var(--radius-scale, 1));
+  background: var(--surface, var(--gc));
+  color: var(--tx);
+  position: sticky;
+  top: 0;
+}
+
+.bible-companion-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.bible-companion-kicker {
+  margin: 0;
+  color: var(--acc-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bible-companion-title {
+  margin: 2px 0 0;
+  color: var(--tx);
+  font-family: var(--font-sans, Inter, sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bible-companion-meta {
+  margin: 4px 0 0;
+  color: var(--mut);
+  font-size: 12px;
+}
+
+.bible-companion-close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  border-radius: 999px;
+  color: var(--mut);
+}
+
+.bible-companion-close:hover {
+  background: var(--hover);
+  color: var(--tx);
+}
+
+.bible-companion-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bible-companion-section {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--bd);
+}
+
+.bible-companion-section:first-child {
+  border-top: 0;
+}
+
+.bible-companion-heading {
+  margin: 0;
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bible-companion-reference {
+  margin: 0;
+  color: var(--acc-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bible-companion-verse {
+  margin: 0;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--acc);
+  background: color-mix(in srgb, var(--tx) 4%, transparent);
+  color: var(--tx);
+  font-family: var(--reading-font-family, Georgia), serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.bible-companion-empty {
+  margin: 0;
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.bible-companion-concepts {
+  display: grid;
+  gap: 2px;
+}
+
+.bible-companion-concept-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--tx);
+  font-size: 13px;
+  text-align: start;
+}
+
+.bible-companion-concept-row:hover {
+  color: var(--acc-text);
+}
+
+.bible-companion-concept-verse {
+  flex: none;
+  color: var(--acc-text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bible-companion-note {
+  margin: 0;
+  color: var(--tx);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.bible-companion-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--acc-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bible-companion-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.bible-companion-primary,
+.bible-companion-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bible-companion-primary {
+  background: var(--acc);
+  color: var(--on-accent);
+}
+
+.bible-companion-primary:disabled {
+  background: color-mix(in srgb, var(--tx) 8%, transparent);
+  color: var(--mut);
+}
+
+.bible-companion-secondary {
+  border: 1px solid var(--bd);
+  background: transparent;
+  color: var(--tx);
+}
+
+.bible-companion-sheet {
+  max-width: 560px;
+}
+
+.bible-companion-sheet .bible-companion {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  position: static;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .bible-reader-toolbar {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-toolbar-button {
+    transition: none;
+  }
+}
+
+/* Feuille d'actions du verset : sur téléphone et tablette, la capsule devient
+   une feuille lisible, avec des cibles de 64 px et un libellé sous chaque
+   icône. Le bureau garde la capsule compacte. */
+@media (max-width: 1099px) {
+  .verse-bar-dock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 60;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+  }
+
+  .verse-bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'ref close'
+      'cta cta'
+      'rail rail';
+    gap: 10px;
+    width: 100%;
+    max-width: 560px;
+    min-height: 0;
+    padding: 14px 12px 12px;
+    border-radius: calc(24px * var(--radius-scale, 1));
+  }
+
+  .verse-bar::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tx) 18%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .verse-bar-reference {
+    display: inline-flex;
+    grid-area: ref;
+    min-width: 0;
+    padding: 0 4px;
+  }
+
+  .verse-bar-reference-text {
+    max-width: none;
+  }
+
+  .verse-bar-divider {
+    display: none;
+  }
+
+  .verse-action-btn.verse-bar-cta {
+    grid-area: cta;
+    width: 100%;
+    height: 48px;
+  }
+
+  .verse-bar-rail {
+    grid-area: rail;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .verse-action-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    height: 64px;
+    border-radius: calc(14px * var(--radius-scale, 1));
+  }
+
+  .verse-action-btn::after {
+    content: attr(aria-label);
+    color: var(--mut);
+    font-family: var(--font-sans, Inter, sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .verse-action-btn.is-active::after,
+  .verse-action-btn.is-favorite::after {
+    color: var(--acc-text);
+  }
+
+  .verse-action-btn .verse-action-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .verse-action-btn .verse-action-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .verse-action-btn.verse-bar-cta::after,
+  .verse-action-btn.verse-bar-close::after {
+    content: none;
+  }
+
+  .verse-bar-close {
+    grid-area: close;
+    width: 44px;
+    height: 44px;
+  }
+
+  .verse-bar-sw {
+    width: min(320px, calc(100vw - 32px));
+    bottom: calc(100% + 8px);
+  }
+}
+

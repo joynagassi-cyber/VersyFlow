@@ -72,7 +72,7 @@ export default function MemorizationHomeScreen() {
       .then(([all, pending]) => {
         if (cancelled) return;
         setRecords(
-          all.toSorted(
+          [...all].sort(
             (a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt),
           ),
         );

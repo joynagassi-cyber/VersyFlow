@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * FSRS Engine Factory - Creates IFsrsEngine instances
  *
@@ -19,7 +20,7 @@ export function getFsrsEngine(): IFsrsEngine {
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FSRS_ENGINE_FAILURE,
       timestamp: Date.now(),
       payload: {

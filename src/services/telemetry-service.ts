@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * Telemetry Service — Collects anonymized learning data.
  * Implements CAP-007: Telemetry capability
@@ -51,7 +52,7 @@ export class TelemetryService implements ITelemetry {
     if (this.queue.length >= MAX_QUEUE_SIZE) return;
 
     this.queue.push({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       event: {
         eventType,
         timestamp: Date.now(),

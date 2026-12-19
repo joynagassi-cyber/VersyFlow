@@ -1,3 +1,4 @@
+import { createUuid } from '@/lib/uuid';
 /**
  * FamilyInvitation Service
  * Manages invitation token generation, validation, and lifecycle
@@ -39,7 +40,7 @@ export class FamilyInvitationService {
     });
 
     eventBus.emit({
-      id: crypto.randomUUID(),
+      id: createUuid(),
       type: DomainEventTypes.FAMILY_INVITATION_CREATED,
       timestamp: now,
       payload: { familyId, token: invitation.token, expiresAt: invitation.expiresAt },
@@ -77,7 +78,7 @@ export class FamilyInvitationService {
 
     if (used) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAMILY_INVITATION_USED,
         timestamp: Date.now(),
         payload: { invitationId },
@@ -95,7 +96,7 @@ export class FamilyInvitationService {
 
     if (revoked) {
       eventBus.emit({
-        id: crypto.randomUUID(),
+        id: createUuid(),
         type: DomainEventTypes.FAMILY_INVITATION_REVOKED,
         timestamp: Date.now(),
         payload: { invitationId },

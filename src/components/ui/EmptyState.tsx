@@ -59,12 +59,17 @@ export function EmptyState({
     <div
       role="status"
       className={cn(
-        'flex flex-col items-center justify-center gap-3 p-8 text-center',
-        tone === 'outline' && 'rounded-2xl border border-dashed border-border',
+        'flex flex-col items-center justify-center gap-3 text-center',
+        tone === 'outline' ? 'rounded-2xl border border-dashed border-border p-8' : 'py-6',
         className,
       )}
     >
-      <div className="icon-chip flex h-16 w-16 items-center justify-center rounded-full">
+      <div
+        className={cn(
+          'icon-chip flex items-center justify-center rounded-full',
+          tone === 'outline' ? 'h-16 w-16' : 'h-12 w-12',
+        )}
+      >
         {showLogo ? (
           <Logo size={40} />
         ) : React.isValidElement(icon) ? (
