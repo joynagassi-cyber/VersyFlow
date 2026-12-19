@@ -243,14 +243,20 @@ async function runCardsReload(page) {
   await selectMethod(page, 'Cartes');
   await page.getByRole('button', { name: /Commencer/i }).click();
   await page.waitForURL((url) => url.pathname === '/memorization/workspace', { timeout: 10000 });
-  await page.getByText(/Touchez pour retourner/i).first().click();
+  await page
+    .getByText(/Touchez pour retourner/i)
+    .first()
+    .click();
   await page.getByRole('button', { name: 'Bon' }).click();
   await page.waitForTimeout(1200);
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByText(/Carte du passage|Touchez pour retourner/i).first().waitFor({
-    state: 'visible',
-    timeout: 10000,
-  });
+  await page
+    .getByText(/Carte du passage|Touchez pour retourner/i)
+    .first()
+    .waitFor({
+      state: 'visible',
+      timeout: 10000,
+    });
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
@@ -316,10 +322,19 @@ async function runCardsCompletion(page) {
   await selectMethod(page, 'Cartes');
   await page.getByRole('button', { name: /Commencer/i }).click();
   await page.waitForURL((url) => url.pathname === '/memorization/workspace', { timeout: 10000 });
-  await page.getByText(/Touchez pour retourner/i).first().click();
+  await page
+    .getByText(/Touchez pour retourner/i)
+    .first()
+    .click();
   await page.getByRole('button', { name: 'Bon' }).click();
-  await page.getByText(/Passage terminé/i).first().waitFor({ state: 'visible', timeout: 10000 });
-  await page.getByRole('button', { name: /Continuer/i }).last().click();
+  await page
+    .getByText(/Passage terminé/i)
+    .first()
+    .waitFor({ state: 'visible', timeout: 10000 });
+  await page
+    .getByRole('button', { name: /Continuer/i })
+    .last()
+    .click();
   await page.waitForURL((url) => url.pathname === '/memorization/confirm', { timeout: 10000 });
   await page.getByText('Prochaine révision').waitFor({ state: 'visible', timeout: 10000 });
   const schedule = await page.locator('dd').first().innerText();

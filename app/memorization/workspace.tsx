@@ -383,9 +383,7 @@ export default function MemorizationWorkspace() {
                   <p role="status" className="text-base font-semibold text-text-primary">
                     {t('session.passageComplete', 'Passage terminé !')}
                   </p>
-                  <p className="mt-2 text-sm text-text-secondary">
-                    {t('practice.sessionEndHint')}
-                  </p>
+                  <p className="mt-2 text-sm text-text-secondary">{t('practice.sessionEndHint')}</p>
                   <Button
                     className="mt-4 min-h-12 w-full"
                     onClick={() =>

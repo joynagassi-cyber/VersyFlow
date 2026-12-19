@@ -107,12 +107,30 @@ describe('choix de méthode — passage complet et choix clavier', () => {
     expect(radios).toHaveLength(6);
     const startButton = screen.getByRole<HTMLButtonElement>('button', { name: 'memory.start' });
     const cases: Array<[number, string]> = [
-      [0, '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=mask&method=progressive-masking'],
-      [1, '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=reveal&method=incremental-reveal'],
-      [2, '/memorization/session?strategy=active-recall&bookId=JHN&chapter=3&verseStart=16&verseEnd=16'],
-      [3, '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=cards&method=flashcard'],
-      [4, '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=write&method=recall-writing'],
-      [5, '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=mask&method=smart-masking'],
+      [
+        0,
+        '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=mask&method=progressive-masking',
+      ],
+      [
+        1,
+        '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=reveal&method=incremental-reveal',
+      ],
+      [
+        2,
+        '/memorization/session?strategy=active-recall&bookId=JHN&chapter=3&verseStart=16&verseEnd=16',
+      ],
+      [
+        3,
+        '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=cards&method=flashcard',
+      ],
+      [
+        4,
+        '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=write&method=recall-writing',
+      ],
+      [
+        5,
+        '/memorization/workspace?bookId=JHN&chapter=3&verses=16&translationId=lsg&mode=mask&method=smart-masking',
+      ],
     ];
     for (const [index, href] of cases) {
       mocks.navigate.mockClear();
