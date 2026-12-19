@@ -9,7 +9,7 @@ import { localDateKey } from '@/lib/calendar-day';
  */
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DuoIcon } from '@/components/ui/DuoIcon';
 import {
@@ -36,6 +36,7 @@ import { getMemorizationService } from '@/services/memorization-service-factory'
 import { notifyPracticeCompleted } from '@/services/notification-service';
 import { streakService } from '@/services/streak-service';
 import { buildRatingPreviews } from '@/domains/fsrs';
+import { sessionStrategyRedirect } from '@/services/memorization-method-route';
 import { useActiveProfile } from '@/hooks/useActiveProfile';
 import { useSettingsStore } from '@/store/settings-store';
 import {
@@ -151,6 +152,20 @@ export default function MemorizationSession() {
   const bookId = bookIdParam || initParsed?.bookId || '';
   const chapter = chapterParam || initParsed?.chapter || 0;
   const verseStart = verseStartParam || initParsed?.verseStart || 0;
+  const verseEnd = verseEndParam || initParsed?.verseEnd || verseStart;
+  const redirectHref = useMemo(
+    () =>
+      bookId && chapter && verseStart
+        ? sessionStrategyRedirect(strategyParam, {
+            bookId,
+            chapter,
+            verseStart,
+            verseEnd,
+            translationId,
+          })
+        : null,
+    [strategyParam, bookId, chapter, verseStart, verseEnd, translationId],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -160,6 +175,11 @@ export default function MemorizationSession() {
     setRevealed(false);
     setRated(false);
     setLastScheduledDays(null);
+
+    if (redirectHref) {
+      setLoading(false);
+      return;
+    }
 
     let resolvedBook = bookIdParam;
     let resolvedChapter = chapterParam;
@@ -263,6 +283,7 @@ export default function MemorizationSession() {
     learnerProfileId,
     attempt,
     lang,
+    redirectHref,
   ]);
 
   const refresh = useCallback(() => {
@@ -536,6 +557,10 @@ export default function MemorizationSession() {
       }),
     [activeExistingRecord?.fsrsState, lang],
   );
+
+  if (redirectHref) {
+    return <Navigate to={redirectHref} replace />;
+  }
 
   if (loading) {
     return (

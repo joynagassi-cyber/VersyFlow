@@ -27,6 +27,10 @@ import { hapticSelection } from '@/lib/haptics';
 
 import { useSettingsStore } from '@/store/settings-store';
 import {
+  isMemorizationMethod,
+  MEMORIZATION_METHOD_LABEL_KEYS,
+} from '@/services/memorization-method-route';
+import {
   useMemorizationWorkspace,
   parseWorkspaceReference,
 } from '@/hooks/useMemorizationWorkspace';
@@ -78,6 +82,10 @@ export default function MemorizationWorkspace() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { t, i18n } = useTranslation();
+  const methodParam = params.get('method');
+  const methodLabel = isMemorizationMethod(methodParam)
+    ? t(MEMORIZATION_METHOD_LABEL_KEYS[methodParam])
+    : null;
   const setBibleTranslation = useSettingsStore((s) => s.setBibleTranslation);
 
   const coords = useMemo(() => {
@@ -117,10 +125,15 @@ export default function MemorizationWorkspace() {
 
   const [mode, setMode] = useState<ModeId>(initialMode);
   const [lastScore, setLastScore] = useState<number | null>(null);
+  const [ratedVerseNumbers, setRatedVerseNumbers] = useState<Set<number>>(new Set());
 
   useEffect(() => {
     setMode(initialMode);
   }, [initialMode]);
+
+  useEffect(() => {
+    setRatedVerseNumbers(new Set());
+  }, [workspace.passageReference, coords?.translationId]);
 
   const switchMode = useCallback((next: ModeId) => {
     runViewTransition(() => {
@@ -183,14 +196,26 @@ export default function MemorizationWorkspace() {
     setBibleTranslation(id);
     if (coords) {
       const next = { ...coords, translationId: id };
-      navigate(
+      void navigate(
         `/memorization/workspace?bookId=${next.bookId}&chapter=${next.chapter}&verses=${next.verseNumbers?.join(',') || next.verse}&translationId=${id}`,
         { replace: true },
       );
     }
   };
 
-  const { status, referenceLabel, verseText, record, nextReviewAt, rate } = workspace;
+  const handleRate = useCallback(
+    async (...args: Parameters<typeof workspace.rate>) => {
+      const [rating, context] = args;
+      const activeVerse = workspace.verses[workspace.activeVerseIndex]?.number;
+      await workspace.rate(rating, context);
+      if (activeVerse !== undefined && context?.modality !== 'discover') {
+        setRatedVerseNumbers((prev) => new Set(prev).add(activeVerse));
+      }
+    },
+    [workspace],
+  );
+
+  const { status, referenceLabel, verseText, record, nextReviewAt } = workspace;
 
   const tone = statusTone(record, nextReviewAt);
   const dueLabel = formatDue(nextReviewAt, t);
@@ -207,7 +232,7 @@ export default function MemorizationWorkspace() {
             {t('errors.verseNotFound', 'Verset non disponible')}
           </p>
           <button
-            onClick={() => navigate('/bible/explorer')}
+            onClick={() => void navigate('/bible/explorer')}
             className="mt-4 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary shadow-sm active:scale-95"
           >
             {t('workspace.openBible', 'Ouvrir la Bible')}
@@ -217,11 +242,15 @@ export default function MemorizationWorkspace() {
     );
   }
 
+  const allRated =
+    workspace.verses.length > 0 &&
+    workspace.verses.every((verse) => ratedVerseNumbers.has(verse.number));
+
   const modeProps = {
     text: verseText,
     referenceLabel,
     record,
-    onRate: rate,
+    onRate: handleRate,
     onRecommendNext: recommendNext,
     onNextMode: passToNext,
   };
@@ -241,13 +270,14 @@ export default function MemorizationWorkspace() {
                   : workspace.passageReference
             }
             subtitle={subtitleText}
+            methodLabel={methodLabel}
             onBack={() => goBackSafely(navigate)}
             right={
               mode !== 'write' ? (
                 <button
                   type="button"
                   onClick={() =>
-                    navigate(
+                    void navigate(
                       `/comparison/translation?bookId=${coords.bookId}&chapter=${coords.chapter}&verse=${workspace.verses[workspace.activeVerseIndex]?.number ?? coords.verse}`,
                     )
                   }
@@ -344,6 +374,33 @@ export default function MemorizationWorkspace() {
                   </div>
                 </nav>
               )}
+
+              {allRated && (
+                <section
+                  aria-label={t('practice.sessionEnd')}
+                  className="mt-6 rounded-xl border border-border p-4"
+                >
+                  <p role="status" className="text-base font-semibold text-text-primary">
+                    {t('session.passageComplete', 'Passage terminé !')}
+                  </p>
+                  <p className="mt-2 text-sm text-text-secondary">
+                    {t('practice.sessionEndHint')}
+                  </p>
+                  <Button
+                    className="mt-4 min-h-12 w-full"
+                    onClick={() =>
+                      void navigate('/memorization/confirm', {
+                        state: {
+                          reference: workspace.passageReference,
+                          interval: workspace.record?.fsrsState?.nextInterval ?? undefined,
+                        },
+                      })
+                    }
+                  >
+                    {t('session.proceed', 'Continuer')}
+                  </Button>
+                </section>
+              )}
             </div>
           )}
         </div>
@@ -356,12 +413,14 @@ function ShellHeader({
   title,
   subtitle,
   subtitleExtra,
+  methodLabel,
   right,
   onBack,
 }: {
   title: string;
   subtitle: string;
   subtitleExtra?: React.ReactNode;
+  methodLabel?: string | null;
   right?: React.ReactNode;
   onBack: () => void;
 }) {
@@ -374,6 +433,14 @@ function ShellHeader({
       <div className="min-w-0">
         <h1 className="page-title">{title}</h1>
         <div className="mem4-sub">
+          {methodLabel && (
+            <span
+              className="rounded-full border border-border px-2.5 py-1 text-sm font-semibold text-text-secondary"
+              data-method-label={methodLabel}
+            >
+              {methodLabel}
+            </span>
+          )}
           {subtitleExtra}
           {subtitle && <span className="truncate">{subtitle}</span>}
         </div>

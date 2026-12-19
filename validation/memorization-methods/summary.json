@@ -1,0 +1,337 @@
+{
+  "generatedAt": "2026-12-19T22:52:48.835Z",
+  "base": "http://127.0.0.1:12001",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "cardsCompletion": {
+    "ok": true,
+    "url": "http://127.0.0.1:12001/memorization/confirm",
+    "schedule": "Dans 0 jour",
+    "problems": [],
+    "errors": [],
+    "overflow": 0
+  },
+  "cardsReload": {
+    "ok": true,
+    "errors": [],
+    "overflow": 0,
+    "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=cards&method=flashcard"
+  },
+  "oldLinks": [
+    {
+      "method": "progressive-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=progressive-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "method": "incremental-reveal",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=reveal&method=incremental-reveal",
+      "problems": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "method": "active-recall",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/session?strategy=active-recall&bookId=mar&chapter=7&verseStart=1&verseEnd=1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "method": "flashcard",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=cards&method=flashcard",
+      "problems": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "method": "recall-writing",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=write&method=recall-writing",
+      "problems": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "method": "smart-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=smart-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0
+    }
+  ],
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "method": "progressive-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=progressive-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/390-light-progressive-masking.png"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "method": "incremental-reveal",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=reveal&method=incremental-reveal",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/390-light-incremental-reveal.png"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "method": "active-recall",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/session?strategy=active-recall&bookId=mar&chapter=7&verseStart=1&verseEnd=1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/390-light-active-recall.png"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "method": "flashcard",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=cards&method=flashcard",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/390-light-flashcard.png"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "method": "recall-writing",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=write&method=recall-writing",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/390-light-recall-writing.png"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "method": "smart-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=smart-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/390-light-smart-masking.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "method": "progressive-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=progressive-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "method": "incremental-reveal",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=reveal&method=incremental-reveal",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "method": "active-recall",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/session?strategy=active-recall&bookId=mar&chapter=7&verseStart=1&verseEnd=1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "method": "flashcard",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=cards&method=flashcard",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "method": "recall-writing",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=write&method=recall-writing",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "method": "smart-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=smart-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "progressive-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=progressive-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "incremental-reveal",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=reveal&method=incremental-reveal",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "active-recall",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/session?strategy=active-recall&bookId=mar&chapter=7&verseStart=1&verseEnd=1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "flashcard",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=cards&method=flashcard",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "recall-writing",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=write&method=recall-writing",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "method": "smart-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=smart-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "progressive-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=progressive-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/1440-dark-progressive-masking.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "incremental-reveal",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=reveal&method=incremental-reveal",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/1440-dark-incremental-reveal.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "active-recall",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/session?strategy=active-recall&bookId=mar&chapter=7&verseStart=1&verseEnd=1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/1440-dark-active-recall.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "flashcard",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=cards&method=flashcard",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/1440-dark-flashcard.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "recall-writing",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=write&method=recall-writing",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/1440-dark-recall-writing.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "method": "smart-masking",
+      "ok": true,
+      "url": "http://127.0.0.1:12001/memorization/workspace?bookId=mar&chapter=7&verses=1&translationId=lsg&mode=mask&method=smart-masking",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "validation/memorization-methods/screenshots/1440-dark-smart-masking.png"
+    }
+  ]
+}

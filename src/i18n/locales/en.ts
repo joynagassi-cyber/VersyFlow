@@ -1555,7 +1555,7 @@ export const en = {
   memory: {
     revealFromMemory: 'Recall the verse word by word, without reading it.',
     methodProgressive: 'Progressive masking',
-    methodProgressiveDesc: 'Words disappear one by one, from the last to the first.',
+    methodProgressiveDesc: 'Words are masked in stages; fill them back in the boxes.',
     methodIncremental: 'Incremental reveal',
     methodIncrementalDesc: 'The verse comes back in small groups of words.',
     methodRecall: 'Active recall',

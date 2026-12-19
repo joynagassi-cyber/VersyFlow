@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 interface ConfirmState {
   interval?: number;
+  scheduledDays?: number;
   reference?: string;
   rating?: number;
 }
@@ -20,7 +21,11 @@ export default function MemorizationConfirm() {
   const interval =
     typeof state?.interval === 'number' && Number.isFinite(state.interval) && state.interval >= 0
       ? state.interval
-      : null;
+      : typeof state?.scheduledDays === 'number' &&
+          Number.isFinite(state.scheduledDays) &&
+          state.scheduledDays >= 0
+        ? state.scheduledDays
+        : null;
   const intervalLabel =
     interval === null
       ? null
