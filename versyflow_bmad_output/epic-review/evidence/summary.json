@@ -1,0 +1,173 @@
+{
+  "generatedAt": "2026-12-19T23:04:52.588Z",
+  "base": "http://127.0.0.1:12001",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "queueCta": true,
+      "ratings": [
+        {
+          "label": "À revoir",
+          "found": true,
+          "text": "À revoir 10 min",
+          "hint": "10 min",
+          "ariaLabel": "À revoir — 10 min"
+        },
+        {
+          "label": "Difficile",
+          "found": true,
+          "text": "Difficile 17 j",
+          "hint": "17 j",
+          "ariaLabel": "Difficile — 17 j"
+        },
+        {
+          "label": "Bon",
+          "found": true,
+          "text": "Bon 22 j",
+          "hint": "22 j",
+          "ariaLabel": "Bon — 22 j"
+        },
+        {
+          "label": "Facile",
+          "found": true,
+          "text": "Facile 1 mois",
+          "hint": "1 mois",
+          "ariaLabel": "Facile — 1 mois"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "queueOverflow": 0,
+      "sessionOverflow": 0,
+      "screenshot": "/workspace/project/VersyFlow/validation/review-audit/screenshots/390-light-review-session.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "queueCta": true,
+      "ratings": [
+        {
+          "label": "À revoir",
+          "found": true,
+          "text": "À revoir 10 min",
+          "hint": "10 min",
+          "ariaLabel": "À revoir — 10 min"
+        },
+        {
+          "label": "Difficile",
+          "found": true,
+          "text": "Difficile 17 j",
+          "hint": "17 j",
+          "ariaLabel": "Difficile — 17 j"
+        },
+        {
+          "label": "Bon",
+          "found": true,
+          "text": "Bon 22 j",
+          "hint": "22 j",
+          "ariaLabel": "Bon — 22 j"
+        },
+        {
+          "label": "Facile",
+          "found": true,
+          "text": "Facile 1 mois",
+          "hint": "1 mois",
+          "ariaLabel": "Facile — 1 mois"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "queueOverflow": 0,
+      "sessionOverflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "queueCta": true,
+      "ratings": [
+        {
+          "label": "À revoir",
+          "found": true,
+          "text": "À revoir 10 min",
+          "hint": "10 min",
+          "ariaLabel": "À revoir — 10 min"
+        },
+        {
+          "label": "Difficile",
+          "found": true,
+          "text": "Difficile 17 j",
+          "hint": "17 j",
+          "ariaLabel": "Difficile — 17 j"
+        },
+        {
+          "label": "Bon",
+          "found": true,
+          "text": "Bon 22 j",
+          "hint": "22 j",
+          "ariaLabel": "Bon — 22 j"
+        },
+        {
+          "label": "Facile",
+          "found": true,
+          "text": "Facile 1 mois",
+          "hint": "1 mois",
+          "ariaLabel": "Facile — 1 mois"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "queueOverflow": 0,
+      "sessionOverflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "queueCta": true,
+      "ratings": [
+        {
+          "label": "À revoir",
+          "found": true,
+          "text": "À revoir 10 min",
+          "hint": "10 min",
+          "ariaLabel": "À revoir — 10 min"
+        },
+        {
+          "label": "Difficile",
+          "found": true,
+          "text": "Difficile 17 j",
+          "hint": "17 j",
+          "ariaLabel": "Difficile — 17 j"
+        },
+        {
+          "label": "Bon",
+          "found": true,
+          "text": "Bon 22 j",
+          "hint": "22 j",
+          "ariaLabel": "Bon — 22 j"
+        },
+        {
+          "label": "Facile",
+          "found": true,
+          "text": "Facile 1 mois",
+          "hint": "1 mois",
+          "ariaLabel": "Facile — 1 mois"
+        }
+      ],
+      "problems": [],
+      "errors": [],
+      "queueOverflow": 0,
+      "sessionOverflow": 0,
+      "screenshot": "/workspace/project/VersyFlow/validation/review-audit/screenshots/1440-dark-review-session.png"
+    }
+  ]
+}

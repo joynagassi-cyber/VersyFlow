@@ -520,7 +520,7 @@ export default function ReviewSessionScreen() {
             return (
               <button
                 key={rating}
-                aria-label={label}
+                aria-label={`${label} — ${hint}`}
                 onClick={() => fireAndForget(rate(rating), 'review:rate')}
                 disabled={saving}
                 className={cn(

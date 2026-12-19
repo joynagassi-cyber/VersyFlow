@@ -163,6 +163,27 @@ describe('confirmation — aucun résultat fabriqué', () => {
   });
 });
 
+describe('séance de révision — accessibilité', () => {
+  it('annonce l’intervalle de chaque notation dans le nom accessible', async () => {
+    mocks.queue.mockResolvedValue([
+      {
+        id: 'v1',
+        bibleVerseReference: 'Jean 3:16',
+        bibleVerseText: 'Texte',
+        fsrsState: {},
+        nextReviewAt: null,
+      },
+    ]);
+    render(<Review />);
+    fireEvent.click(await screen.findByRole('button', { name: 'session.tapToReveal' }));
+    const good = screen.getByRole('button', { name: /session\.ratingGood/ });
+    const accessibleName = good.getAttribute('aria-label') ?? '';
+    expect(accessibleName).toMatch(/session\.ratingGood/);
+    expect(accessibleName).toMatch(/(min|j|mois|an)/);
+    expect(accessibleName).not.toBe('session.ratingGood');
+  });
+});
+
 describe('séance de révision — erreurs récupérables', () => {
   it('ne confond pas une panne et une file vide', async () => {
     mocks.queue.mockRejectedValue(new Error('lecture'));
@@ -187,12 +208,12 @@ describe('séance de révision — erreurs récupérables', () => {
     mocks.update.mockRejectedValueOnce(new Error('écriture')).mockResolvedValueOnce(undefined);
     render(<Review />);
     fireEvent.click(await screen.findByRole('button', { name: 'session.tapToReveal' }));
-    fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
+    fireEvent.click(screen.getByRole('button', { name: /session\.ratingGood/ }));
     await screen.findByRole('alert');
     expect(screen.queryByText('practice.reviewInDays')).toBeNull();
     expect(mocks.incrementStreak).not.toHaveBeenCalled();
     expect(mocks.notifyCompleted).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
+    fireEvent.click(screen.getByRole('button', { name: /session\.ratingGood/ }));
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
     expect(await screen.findByText('practice.reviewInDays')).toBeTruthy();
     expect(mocks.update).toHaveBeenCalledTimes(2);
@@ -224,7 +245,7 @@ describe('séance de révision — erreurs récupérables', () => {
 
     render(<Review />);
     fireEvent.click(await screen.findByRole('button', { name: 'session.tapToReveal' }));
-    fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
+    fireEvent.click(screen.getByRole('button', { name: /session\.ratingGood/ }));
 
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toContain('practice.ratingSaveError');
@@ -236,7 +257,7 @@ describe('séance de révision — erreurs récupérables', () => {
     fireEvent.click(screen.getByRole('button', { name: 'common.retry' }));
     await screen.findByText('Psaume 23:1');
     fireEvent.click(await screen.findByRole('button', { name: 'session.tapToReveal' }));
-    fireEvent.click(screen.getByRole('button', { name: 'session.ratingGood' }));
+    fireEvent.click(screen.getByRole('button', { name: /session\.ratingGood/ }));
 
     expect(await screen.findByText('practice.reviewInDays')).toBeTruthy();
     expect(mocks.incrementStreak).toHaveBeenCalledTimes(1);
