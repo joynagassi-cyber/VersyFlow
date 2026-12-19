@@ -6,12 +6,7 @@
  */
 
 export type ReviewStatus =
-  | 'draft'
-  | 'pending_review'
-  | 'approved'
-  | 'rejected'
-  | 'suspended'
-  | 'expired';
+  'draft' | 'pending_review' | 'approved' | 'rejected' | 'suspended' | 'expired';
 
 export type RightsStatus = 'unverified' | 'cleared' | 'restricted' | 'rejected';
 

@@ -10,11 +10,11 @@
 
 Propositions, à trancher :
 
-| Option | Slogan | Idée |
-|---|---|---|
-| A (recommandée) | **Retenir la Parole, la vivre chaque jour.** | Mémorisation et application, sans pression |
-| B | **Lire, comprendre, retenir : la Parole habite votre quotidien.** | Parcours complet |
-| C | **Moins de bruit, plus de sens.** | Positionnement sur la sobriété |
+| Option          | Slogan                                                            | Idée                                       |
+| --------------- | ----------------------------------------------------------------- | ------------------------------------------ |
+| A (recommandée) | **Retenir la Parole, la vivre chaque jour.**                      | Mémorisation et application, sans pression |
+| B               | **Lire, comprendre, retenir : la Parole habite votre quotidien.** | Parcours complet                           |
+| C               | **Moins de bruit, plus de sens.**                                 | Positionnement sur la sobriété             |
 
 ---
 
@@ -39,13 +39,13 @@ VersyFlow veut faire de la mémorisation biblique une habitude naturelle, joyeus
 
 ### 4.1 Plateformes et architecture
 
-| Élément | État |
-|---|---|
-| Plateformes | Web, Android et iOS, via Capacitor 8 et React 18 / Vite |
-| Fonctionnement | 100 % frontend, sans backend ; données locales sur l'appareil |
-| Compte | Non requis |
-| Répétition espacée | FSRS via `ts-fsrs` 5 |
-| Publication | Pipeline CI pour Web, APK Android et iOS. La signature iOS dépend de secrets Apple configurés, à confirmer avant toute publication en magasin |
+| Élément            | État                                                                                                                                          |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plateformes        | Web, Android et iOS, via Capacitor 8 et React 18 / Vite                                                                                       |
+| Fonctionnement     | 100 % frontend, sans backend ; données locales sur l'appareil                                                                                 |
+| Compte             | Non requis                                                                                                                                    |
+| Répétition espacée | FSRS via `ts-fsrs` 5                                                                                                                          |
+| Publication        | Pipeline CI pour Web, APK Android et iOS. La signature iOS dépend de secrets Apple configurés, à confirmer avant toute publication en magasin |
 
 ### 4.2 Langues
 

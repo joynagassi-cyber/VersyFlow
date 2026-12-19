@@ -25,7 +25,13 @@ function makeSource(overrides: Partial<VideoSource> = {}): VideoSource {
   return { ...r.source, rightsStatus: 'cleared', availability: 'available', ...overrides };
 }
 
-const REF: BibleReference = { translationId: 'lsg', bookId: 'rom', chapter: 8, verseStart: 28, verseEnd: 28 };
+const REF: BibleReference = {
+  translationId: 'lsg',
+  bookId: 'rom',
+  chapter: 8,
+  verseStart: 28,
+  verseEnd: 28,
+};
 
 const CTX: ContextAnalysis = {
   sermonPurpose: 'Répondre à la question des épreuves',
@@ -86,12 +92,18 @@ describe('Validateurs temporels (VM-105)', () => {
   });
 
   it('applique une durée maximale', () => {
-    expect(validateTimeRange({ startSeconds: 0, endSeconds: 120 }, 60).map((i) => i.code)).toEqual(['TIME_TOO_LONG']);
+    expect(validateTimeRange({ startSeconds: 0, endSeconds: 120 }, 60).map((i) => i.code)).toEqual([
+      'TIME_TOO_LONG',
+    ]);
   });
 
   it('détecte le chevauchement avec bornes ouvertes à droite', () => {
-    expect(rangesOverlap({ startSeconds: 0, endSeconds: 10 }, { startSeconds: 10, endSeconds: 20 })).toBe(false);
-    expect(rangesOverlap({ startSeconds: 0, endSeconds: 11 }, { startSeconds: 10, endSeconds: 20 })).toBe(true);
+    expect(
+      rangesOverlap({ startSeconds: 0, endSeconds: 10 }, { startSeconds: 10, endSeconds: 20 }),
+    ).toBe(false);
+    expect(
+      rangesOverlap({ startSeconds: 0, endSeconds: 11 }, { startSeconds: 10, endSeconds: 20 }),
+    ).toBe(true);
   });
 });
 
@@ -141,16 +153,24 @@ describe('SermonSegment (VM-103)', () => {
   it('refuse des versets incohérents et une référence sans chapitre valide', () => {
     const r = createSermonSegment({
       ...base,
-      bibleReferences: [{ ...REF, verseStart: 30, verseEnd: 28 }, { ...REF, chapter: 0 }],
+      bibleReferences: [
+        { ...REF, verseStart: 30, verseEnd: 28 },
+        { ...REF, chapter: 0 },
+      ],
     });
     expect(r.ok).toBe(false);
     expect(issueCodes(r)).toEqual(expect.arrayContaining(['REF_BAD_VERSES', 'REF_BAD_CHAPTER']));
   });
 
   it('refuse une explication sans contexte biblique ni provenance', () => {
-    const r = createSermonSegment({ ...base, context: { ...CTX, biblicalContext: ' ', provenanceRecordId: '' } });
+    const r = createSermonSegment({
+      ...base,
+      context: { ...CTX, biblicalContext: ' ', provenanceRecordId: '' },
+    });
     expect(r.ok).toBe(false);
-    expect(issueCodes(r)).toEqual(expect.arrayContaining(['CONTEXT_NO_BIBLICAL', 'CONTEXT_NO_PROVENANCE']));
+    expect(issueCodes(r)).toEqual(
+      expect.arrayContaining(['CONTEXT_NO_BIBLICAL', 'CONTEXT_NO_PROVENANCE']),
+    );
   });
 
   it('ne partage pas les tableaux avec l’entrée', () => {
@@ -164,8 +184,13 @@ describe('SermonSegment (VM-103)', () => {
 describe('Gate de publication (règles P3–P8)', () => {
   function approvedSegment() {
     const r = createSermonSegment({
-      id: 'seg-1', source: makeSource(), startSeconds: 100, endSeconds: 160,
-      bibleReferences: [REF], context: CTX, now: 'now',
+      id: 'seg-1',
+      source: makeSource(),
+      startSeconds: 100,
+      endSeconds: 160,
+      bibleReferences: [REF],
+      context: CTX,
+      now: 'now',
     });
     if (!r.ok) throw new Error('fixture invalide');
     return { ...r.segment, reviewStatus: 'approved' as const };
@@ -186,11 +211,16 @@ describe('Gate de publication (règles P3–P8)', () => {
 
   it('bloque un segment non approuvé', () => {
     const seg = { ...approvedSegment(), reviewStatus: 'pending_review' as const };
-    expect(checkSegmentPublication(seg, makeSource()).issues.map((i) => i.code)).toContain('PUB_NOT_APPROVED');
+    expect(checkSegmentPublication(seg, makeSource()).issues.map((i) => i.code)).toContain(
+      'PUB_NOT_APPROVED',
+    );
   });
 
   it('bloque une source indisponible', () => {
-    const check = checkSegmentPublication(approvedSegment(), makeSource({ availability: 'unavailable' }));
+    const check = checkSegmentPublication(
+      approvedSegment(),
+      makeSource({ availability: 'unavailable' }),
+    );
     expect(check.publishable).toBe(false);
   });
 
