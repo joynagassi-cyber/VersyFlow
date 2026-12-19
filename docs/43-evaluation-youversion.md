@@ -1,0 +1,113 @@
+# 43 — Évaluation : intégrer le SDK et l'API YouVersion Platform
+
+> Statut : **évaluation documentaire**. Aucune clé API n'a été obtenue et aucun appel réel n'a été fait : l'environnement de développement n'a pas accès à `api.youversion.com`. Les chiffres de nombre de versions et de licences doivent être mesurés avec une clé avant toute décision d'intégration.
+
+---
+
+## 1. Ce que l'on sait de YouVersion Platform
+
+Sources : `developers.youversion.com/api-usage` (consulté le 18 décembre 2026), dépôt `youversion/platform-sdk-react`, et les issues publiques d'autres projets qui intègrent l'API.
+
+| Point | Constat | Source |
+|---|---|---|
+| Accès | Compte développeur et enregistrement d'application sur `platform.youversion.com` ; une **App Key** est envoyée dans l'en-tête `X-YVP-App-Key` | Doc officielle |
+| Base | `https://api.youversion.com/v1` ; texte d'un passage via `/bibles/{id}/passages/{USFM}` | Doc officielle |
+| Formats de passage | un verset, une plage dans un chapitre, un chapitre entier, une introduction de livre. **Une plage ne peut pas traverser un chapitre** : il faut découper | Doc officielle |
+| SDK | JavaScript `@youversion/platform-core`, React (`platform-react-ui`, `platform-react-hooks`), Kotlin ; licence Apache 2.0 pour les SDK, l'API elle-même n'est pas open source | Dépôt GitHub, doc |
+| Licences des textes | « Accepter les accords de licence pour les versions que vous voulez utiliser » : chaque version a son propre accord éditeur | Doc officielle |
+| Accès refusé | sans licence acceptée pour une version, l'endpoint passage répond **403** | Issues de projets tiers |
+| Attribution | la mention de droits de la version doit être affichée avec le texte | Doc et SDK |
+| Cache et hors ligne | fixés par chaque accord éditeur : certains autorisent l'usage hors ligne, d'autres non | Doc et analyse tierce (voir §4) |
+| Limite de débit | non publiée. Une analyse tierce cite 200 requêtes par heure, sans source officielle vérifiée ; la réponse est 429 | À vérifier avec la clé |
+| Versions disponibles | dépendent de la clé et des licences acceptées ; le catalogue complet n'est pas une permission d'usage | Doc officielle |
+
+Le choix de conception est clair : l'API est pensée pour des applications qui appellent le serveur à chaque affichage, avec un cache borné par les licences.
+
+---
+
+## 2. État actuel de VersyFlow (vérifié dans le dépôt)
+
+| Élément | Constat |
+|---|---|
+| Traductions livrées | **une** : Louis Segond 1910, domaine public, embarquée, 66 livres, 31 170 versets, vérifiée à chaque build |
+| Catalogue annoncé | 57 entrées dans `data/bible/dataset-catalog.json` et `src/services/bible-translation-names.ts` ; les autres sont marquées indisponibles à l'écran |
+| Chiffre « 49 traductions » | **Non trouvé dans le dépôt.** Le chiffre le plus proche est 57 entrées de catalogue, dont une seule livrée. Il faut confirmer la source du chiffre de 49 avant toute comparaison |
+| Hors ligne | Principe d'architecture : apprentissage hors ligne d'abord (`docs/38` §2.3) |
+| Serveur | Aucun : l'application est 100 % frontend (`AGENTS.md`) |
+| Mémorisation | FSRS, comparaison de rappel, notes : toutes reposent sur un texte stable et disponible localement |
+
+---
+
+## 3. Intégrer YouVersion : gains et coûts
+
+### 3.1 Gains possibles
+
+- **Versions sous licence, en langues variées.** Les versions modernes comme NIV, ESV, NLT ou des traductions locales sont accessibles uniquement via ce type de service. C'est le gain principal : une couverture de traductions que le domaine public ne fournit pas.
+- **Un SDK officiel** (JavaScript, React) qui gère la mise en forme HTML, la cohérence des références USFM et l'attribution.
+- **Une marque reconnue** pour les utilisateurs qui connaissent déjà YouVersion. Ce n'est pas un gain fonctionnel, mais il peut faciliter l'adoption.
+
+### 3.2 Obstacles pour VersyFlow
+
+| # | Obstacle | Pourquoi c'est bloquant | Gravité |
+|---|---|---|---|
+| O1 | **Clé API dans le client** | Sans serveur, la clé est dans le bundle et peut être extraite. Un proxy serveur serait une rupture d'architecture (`AGENTS.md`, ADR-VM-010) | Élevée |
+| O2 | **Cache et hors ligne dépendent de chaque licence** | Une version « en ligne uniquement » casse la mémorisation hors ligne pour cette version. Il faut une licence écrite pour chaque version utilisée | Élevée |
+| O3 | **Licences par version** | Chaque version nécessite un accord distinct, avec ses conditions (plafond de versets affichés, mention de droits exacte, usage IA parfois interdit) | Élevée |
+| O4 | **Limite de débit non publiée** | Une lecture chapitre par chapitre, plus une réutilisation des données en cache, peut atteindre la limite sans préavis | Moyenne |
+| O5 | **Plages qui traversent un chapitre** | Il faut découper côté client et assembler les textes, ce qui complique le suivi de progression sur plusieurs chapitres | Faible |
+| O6 | **Recherche et sémantique** | La mémoire sémantique et la recherche indexent le texte ; les licences peuvent l'interdire sans accord explicite | Moyenne |
+| O7 | **Clé de développement vs production** | Il faut un enregistrement, une vérification de l'application et possiblement une revue ; délai inconnu | Moyenne |
+
+**Conclusion provisoire :** YouVersion n'est pas compatible, en l'état, avec le cœur de VersyFlow (mémorisation hors ligne, frontend seul). Il pourrait servir pour une **lecture en ligne** de versions sous licence, à condition de résoudre O1 et O2.
+
+---
+
+## 4. Alternative à évaluer : bible.helloao.org (AO Lab)
+
+Source : `bible.helloao.org/docs/` (consulté le 18 décembre 2026). **Les chiffres ci-dessous sont des affirmations de l'éditeur de l'API, non vérifiées.**
+
+- Présenté comme **1 530 traductions**, **sans clé API**, **sans limite d'usage publiée**, avec un droit de stocker et de télécharger pour le hors ligne.
+- Classement de l'éditeur : 131 traductions « idéales » (domaine public), 489 « viables » (licences ouvertes avec conditions), 910 « restreintes » (ND, NC, ou conditions personnalisées).
+- Le détail par traduction reste déterminant : il faut lire la licence de chacune avant usage.
+
+Ce service ne couvre pas les grandes versions sous copyright, car celles-ci ne peuvent venir que d'un éditeur licencié.
+
+**Intérêt pour VersyFlow :** il correspond à l'architecture (pas de clé, hors ligne possible) et élargit fortement le catalogue du domaine public et des licences ouvertes. C'est probablement un meilleur retour sur effort que YouVersion pour le hors ligne.
+
+---
+
+## 5. Comparaison
+
+| Critère | Aujourd'hui (LSG) | YouVersion Platform | bible.helloao.org |
+|---|---|---|---|
+| Traductions utilisables hors ligne | 1 | Variable selon licence ; inconnu sans clé | Nombreuses, selon licence de chacune |
+| Clé API | Aucune | Obligatoire, dans le client | Aucune |
+| Compatible frontend seul | Oui | Partiel (clé exposée) | Oui |
+| Versions sous copyright modernes | Non | Oui, sous licence | Non |
+| Attribution à afficher | Domaine public | Obligatoire par version | Par traduction |
+| Intégration technique | Faite | SDK officiel, mais licences à négocier | API JSON simple, à valider |
+| Risque juridique | Nul | Accords et conditions par version | Faible à modéré, selon traduction |
+
+---
+
+## 6. Mesures à faire avant toute décision
+
+Une évaluation chiffrée demande des données que le dépôt ne contient pas :
+
+1. **Obtenir une clé YouVersion** (compte développeur sur `platform.youversion.com`) et lister les versions en français et en anglais via `GET /v1/bibles?language_ranges[]=fr`.
+2. Pour chaque version utile, lire la licence (`GET /v1/licenses`) : usage hors ligne, plafond d'affichage, mention exacte, usage IA.
+3. Mesurer la limite réelle de débit avec un script de test contrôlé, et noter les réponses 429.
+4. Vérifier le volume de données par chapitre et par version, pour évaluer le cache hors ligne.
+5. Faire la même liste pour bible.helloao.org, en retenant uniquement les traductions à licence ouverte.
+6. Confirmer la source du chiffre « 49 traductions » pour que la comparaison repose sur un fait vérifié.
+
+---
+
+## 7. Recommandation
+
+1. **Ne pas intégrer YouVersion dans le cœur de VersyFlow** tant que O1 (clé dans le client) et O2 (cache hors ligne) ne sont pas résolus. Cela suppose une décision d'architecture explicite.
+2. **Lancer une spike courte** : obtenir une clé, lister les versions FR et EN et lire leurs licences. Cela ne demande aucun code de production.
+3. **Évaluer bible.helloao.org en parallèle**, car il répond mieux aux contraintes d'architecture pour le hors ligne. Il faut vérifier les licences traduction par traduction avant toute activation.
+4. Dans tous les cas, **la mention de droits doit être affichée** avec chaque texte, et les versions sous licence ne doivent pas alimenter la recherche sémantique ni l'IA sans accord écrit.
+
+Décision à prendre par le responsable produit : accepter ou non une lecture en ligne de versions sous licence, séparée de la mémorisation hors ligne.
