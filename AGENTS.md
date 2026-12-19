@@ -18,6 +18,68 @@ npx -y modern-web-guidance@latest retrieve "<id>"
 Mise à jour du skill : `npx -y modern-web-guidance@latest update --agent universal -y`.
 <!-- MODERN-WEB:END -->
 
+<!-- METHOD:START -->
+
+## Méthode de travail (obligatoire)
+
+Le point d'entrée est `.agents/skills/versyflow-method/SKILL.md`. Il combine
+les méthodes adoptées et adaptées au dépôt :
+
+| Skill | Usage |
+|---|---|
+| `bmad` + `bmad-agent-*` + `bmad-build` | cadrage produit, PRD, architecture, UX, tickets, build (voir bloc BMad) |
+| `how` | expliquer un sous-système avant de le modifier ; critique en 4 angles |
+| `verify-versyflow` | carte de fonctionnalités + preuve navigateur réelle (Playwright) |
+| `noodle` + `orchestrate` + `schedule` + `execute` | boucle Noodle : un plan à la fois, `schedule → execute → verify → reflect` |
+| `brain` + `reflect` + `plan` + `review` + `meditate` + `ruminate` | mémoire persistante dans `brain/`, plans, revue et entretien des skills |
+
+Pour toute tâche non triviale :
+
+1. Lire `AGENTS.md`, `brain/index.md`, le plan éventuel, puis le code réel.
+2. Expliquer (`how`) si le sous-système n'est pas familier.
+3. Planifier (`plan`) si le travail traverse plusieurs fichiers ; découper avec `schedule`.
+4. Exécuter (`execute`) par petits changements vérifiables.
+5. Vérifier (`verify-versyflow`) sur le chemin utilisateur réel, avec preuve datée.
+6. Réfléchir (`reflect`) : test, invariant `AGENTS.md`, skill ou note `brain/`.
+
+Une seule priorité à la fois. Une étape de vérification n'est jamais fusionnée
+avec l'implémentation. Si une étape échoue deux fois, la découper ou la
+diagnostiquer, ne pas réessayer à l'aveugle.
+
+Les sources, commits et licences sont dans `.agents/skills/ATTRIBUTION.md`.
+Les skills sont adaptés, pas synchronisés automatiquement. Le détail de la
+boucle, des commandes et des limites est dans `docs/design/WORKING-METHOD.md`.
+
+### Compatibilité navigateur
+
+Le dépôt doit fonctionner en HTTPS, sur `localhost` **et** sur une origine HTTP
+du réseau local (contexte non sécurisé), car c'est un cas réel de prévisualisation.
+
+- Identifiants : `createUuid()` de `src/lib/uuid.ts`, jamais `crypto.randomUUID()` directement.
+- Tableaux : `[...tableau].sort()`, jamais `toSorted()` avant Safari 16.4.
+- Toute API navigateur ajoutée à une route doit être testée sur une origine HTTP non sécurisée.
+
+<!-- METHOD:END -->
+
+<!-- bmad:context -->
+<!-- Verified 2026-12-19 against 30ee0a3. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep project-specific rules outside the markers. -->
+
+## BMad
+
+VersyFlow uses **BMad Method v7.2.1** (`core-tools` + `method`) as its product and delivery layer. The BMad Agent is the chief of staff; it routes to specialist agents and workflows.
+
+- Chief of staff: `.openhands/skills/bmad/SKILL.md` — setup, status, module help, next-step routing.
+- Product / architecture / UX / build: `bmad-agent-pm`, `bmad-agent-architect`, `bmad-agent-ux-designer`, `bmad-build`.
+- Review / tests / retro: `bmad-code-review`, `bmad-qa-generate-e2e-tests`, `bmad-retrospective`.
+- Planning output: `versyflow_bmad_output/`; install config: `_bmad/config.toml`; design system: `src/tokens`; topology: monorepo.
+- Status: `npx bmad-method status`; setup/refresh: use the `bmad` skill, not hand-edited config.
+
+BMad handles discovery, specs, architecture, and story delivery. The repository method in `.agents/skills/versyflow-method/SKILL.md` still governs execution and proof. `verify-versyflow` remains the browser proof bar; `brain/` remains the durable memory.
+
+Legacy v6 artifacts (`_bmad/bmm`, `cis`, `tea`, `wds`, `versyflow_bmad_output` history) are retained until the user explicitly approves migration or cleanup. Do not delete them as a side effect of a v7 task.
+
+<!-- /bmad:context -->
+
 <!-- BACKEND:START -->
 
 ## Backend — aucun

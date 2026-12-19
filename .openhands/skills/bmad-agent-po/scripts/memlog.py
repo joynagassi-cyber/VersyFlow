@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.8"
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml>=6.0.2,<7"]
 # ///
-"""memlog — an append-only memory log: LLM-optimal working memory for a skill.
+"""memlog — the append-only log Sofia keeps beside a ticket, `.memlog.md`.
 
 A memlog is the dense, chronological record of everything that mattered in a piece of
 work — every item the user generated or accepted — kept minimal like human memory: only
@@ -20,8 +21,9 @@ Three invariants make it trustworthy:
   1. Append-only, chronological. Entries land at the end, in the order they happen.
      Nothing is ever inserted backward, reordered, edited, or removed. There is no
      edit or delete subcommand by design; history is never rewritten.
-  2. Write-only / blind. Every command is an atomic, context-free write and echoes the
-     new state as one line of JSON, so the caller never re-reads the file mid-session.
+  2. Write-only / blind. Every command is a context-free write and echoes the new state
+     as one line of JSON, so the caller never re-reads the file mid-session. `append` adds
+     its line with one OS append write, so concurrent appenders never drop each other.
      The one time the file is read is on resume — and the caller reads it itself, not
      via this script.
   3. No lifecycle status. A memory log has no "complete" flag. Whether the work is done,
@@ -31,8 +33,12 @@ Three invariants make it trustworthy:
      resume learns the state by reading the last entries — the same way it learns
      everything else.
 
-Atomicity: every write goes to a temp file, is flushed and fsync'd, then atomically
-renamed over the target, so a crash never leaves a half-written entry.
+The frontmatter is YAML whose values all read as text, one line per field.
+
+Atomicity: `init` and `set` write a temp file, flush and fsync it, then atomically rename
+it over the target. `append` never rewrites the file: it adds the entry at the end of file
+in a single append write (O_APPEND on POSIX, a FILE_APPEND_DATA handle on Windows), which the
+OS places after whatever other processes appended, so parallel appends all land.
 
 The file shape (.memlog.md):
 
@@ -65,15 +71,23 @@ Commands:
 
 Addressing: `--workspace` is the run folder, and the memlog is always {workspace}/.memlog.md.
 `--path` points straight at the memlog file instead, for callers that already hold the path.
+`--project-root` names the project with BMad set up and goes before the command.
 """
-from __future__ import annotations  # keep type-hint syntax lazy so the script runs on 3.8+
+
+from __future__ import annotations
 
 import argparse
+import codecs
 import json
 import os
 import sys
 from datetime import datetime
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # Keep cache files out of the installed scripts tree.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import frontmatter  # noqa: E402
 
 MEMLOG = ".memlog.md"
 
@@ -87,30 +101,19 @@ def resolve(args) -> Path:
     return Path(args.path) if args.path else Path(args.workspace) / MEMLOG
 
 
-def split(text: str) -> tuple[dict, str]:
-    """Return (frontmatter dict in source order, body str). Frontmatter is plain key: value.
-
-    The closing fence is the first line that is *exactly* `---`, so a `---` inside a
-    field value (topic/goal are free user text) never truncates the frontmatter.
-    """
-    lines = text.splitlines()
-    if not lines or lines[0] != "---":
-        raise ValueError(".memlog.md has no frontmatter")
-    end = next((i for i in range(1, len(lines)) if lines[i] == "---"), None)
-    if end is None:
-        raise ValueError(".memlog.md frontmatter is not terminated")
-    meta: dict[str, str] = {}
-    for line in lines[1:end]:
-        if ":" in line:
-            k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
-    return meta, "\n".join(lines[end + 1:]).lstrip("\n")
+def detect_eol(raw: bytes) -> str:
+    if b"\r\n" in raw:
+        return "\r\n"
+    if b"\r" in raw and b"\n" not in raw:
+        return "\r"
+    return "\n"
 
 
-def render(meta: dict, body: str) -> str:
-    # Neutralize newlines in values so a multi-line field can't break the fence on re-read.
-    fm = "\n".join(f"{k}: {' '.join(str(v).splitlines())}" for k, v in meta.items())
-    return "---\n" + fm + "\n---\n\n" + body.rstrip("\n") + "\n"
+def write_log(path: Path, meta: dict, body: str, *, eol: str = "\n", bom: bool = False) -> None:
+    # Fold newlines so each field stays on one line.
+    meta = {" ".join(k.splitlines()): " ".join(str(v).splitlines()) for k, v in meta.items()}
+    body = "\n".join(body.splitlines()).strip("\n")
+    write_atomic(path, frontmatter.dump(meta) + "\n" + body + "\n", eol=eol, bom=bom)
 
 
 def touch(meta: dict) -> None:
@@ -119,14 +122,76 @@ def touch(meta: dict) -> None:
     meta["updated"] = now()
 
 
-def write_atomic(path: Path, text: str) -> None:
+def write_atomic(path: Path, text: str, *, eol: str = "\n", bom: bool = False) -> None:
     """Temp + flush + fsync + atomic rename, so a crash never half-writes an entry."""
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write(text)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(tmp, path)
+    encoded = text.replace("\n", eol).encode("utf-8")
+    if bom:
+        encoded = codecs.BOM_UTF8 + encoded
+    tmp = path.with_name(f".{path.name}.{os.urandom(6).hex()}.tmp")
+    try:
+        with open(tmp, "wb") as f:
+            f.write(encoded)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
+def append_line(path: Path, text: str, *, eol: str = "\n") -> None:
+    """Add text at end of file in one OS append write, then sync it to disk. Never creates the file."""
+    data = text.replace("\n", eol).encode("utf-8")
+    if sys.platform != "win32":
+        fd = os.open(path, os.O_WRONLY | os.O_APPEND)
+        try:
+            if os.write(fd, data) != len(data):
+                raise OSError(f"short write appending to {path}")
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        return
+    # The CRT's append mode seeks then writes in two steps; a handle with only
+    # FILE_APPEND_DATA access makes Windows itself place every write at end of file.
+    import ctypes
+    from ctypes import wintypes
+
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateFileW.argtypes = [
+        wintypes.LPCWSTR,
+        wintypes.DWORD,
+        wintypes.DWORD,
+        ctypes.c_void_p,
+        wintypes.DWORD,
+        wintypes.DWORD,
+        wintypes.HANDLE,
+    ]
+    k32.CreateFileW.restype = wintypes.HANDLE
+    k32.WriteFile.argtypes = [
+        wintypes.HANDLE,
+        ctypes.c_char_p,
+        wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD),
+        ctypes.c_void_p,
+    ]
+    k32.WriteFile.restype = wintypes.BOOL
+    k32.FlushFileBuffers.argtypes = [wintypes.HANDLE]
+    k32.FlushFileBuffers.restype = wintypes.BOOL
+    k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    file_append_data, share_all, open_existing, normal = 0x4, 0x7, 3, 0x80
+    handle = k32.CreateFileW(str(path), file_append_data, share_all, None, open_existing, normal, None)
+    if handle is None or handle == wintypes.HANDLE(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        written = wintypes.DWORD()
+        if not k32.WriteFile(handle, data, len(data), ctypes.byref(written), None):
+            raise ctypes.WinError(ctypes.get_last_error())
+        if written.value != len(data):
+            raise OSError(f"short write appending to {path}")
+        if not k32.FlushFileBuffers(handle):
+            raise ctypes.WinError(ctypes.get_last_error())
+    finally:
+        k32.CloseHandle(handle)
 
 
 def entry_count(body: str) -> int:
@@ -135,11 +200,15 @@ def entry_count(body: str) -> int:
 
 def ack(path: Path, body: str) -> None:
     """Echo new state so the caller never re-reads the file to know where it stands."""
-    print(json.dumps({
-        "ok": True,
-        "memlog": str(path),
-        "entries": entry_count(body),
-    }))
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "memlog": str(path),
+                "entries": entry_count(body),
+            }
+        )
+    )
 
 
 def cmd_init(args) -> int:
@@ -156,33 +225,40 @@ def cmd_init(args) -> int:
         k, v = pair.split("=", 1)
         meta[k.strip()] = v.strip()
     touch(meta)
-    write_atomic(path, render(meta, ""))
+    write_log(path, meta, "")
     ack(path, "")
     return 0
 
 
 def cmd_append(args) -> int:
     path = resolve(args)
-    meta, body = split(path.read_text(encoding="utf-8"))
+    raw_bytes = path.read_bytes()
+    eol = detect_eol(raw_bytes)
+    raw = raw_bytes.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    frontmatter.split(raw)  # a log without frontmatter fails here, before anything is written
     text = " ".join(args.text.split())  # collapse newlines/runs → one-line entry, no prose bloat
     label = args.type or ""
     if args.by:
         label = f"{label} by {args.by}".strip()  # attribution: "(idea by user)" / "(by coach)"
     tag = f"({label}) " if label else ""
     entry = f"- {tag}{text}"
-    body = (body.rstrip("\n") + "\n" + entry) if body.strip() else entry  # always at the end
-    touch(meta)
-    write_atomic(path, render(meta, body))
+    append_line(path, ("" if raw.endswith("\n") else "\n") + entry + "\n", eol=eol)
+    _, body = frontmatter.split(path.read_text(encoding="utf-8-sig"))
     ack(path, body)
     return 0
 
 
 def cmd_set(args) -> int:
     path = resolve(args)
-    meta, body = split(path.read_text(encoding="utf-8"))
+    raw_bytes = path.read_bytes()
+    eol = detect_eol(raw_bytes)
+    bom = raw_bytes.startswith(codecs.BOM_UTF8)
+    raw = raw_bytes.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    fields, body = frontmatter.split(raw)
+    meta = frontmatter.load(fields)
     meta[args.key] = args.value
     touch(meta)
-    write_atomic(path, render(meta, body))
+    write_log(path, meta, body, eol=eol, bom=bom)
     ack(path, body)
     return 0
 
@@ -196,6 +272,7 @@ def add_target(sp) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--project-root", type=Path, default=None, help="optional project folder; kept for compatibility")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     pi = sub.add_parser("init", help="create the memlog")
@@ -217,8 +294,17 @@ def main(argv: list[str] | None = None) -> int:
     pset.set_defaults(func=cmd_set)
 
     args = p.parse_args(argv)
-    return args.func(args)
+
+    try:
+        return args.func(args)
+    except ValueError as exc:
+        print("error:", " ".join(str(exc).split()), file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
+    if sys.platform == "win32":
+        # Piped output on Windows defaults to a legacy code page, not UTF-8.
+        sys.stdout.reconfigure(encoding="utf-8", errors=getattr(sys.stdout, "errors", None) or "strict")
+        sys.stderr.reconfigure(encoding="utf-8", errors=getattr(sys.stderr, "errors", None) or "strict")
     sys.exit(main())
