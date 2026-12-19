@@ -23,7 +23,10 @@ export default function JourneyScreen() {
   const { activeProfile: selectedProfile, createProfile, selectProfile } = useActiveProfile();
   const user = useAuthStore((state) => state.user);
   const activeProfile = user && selectedProfile?.accountId === user.userId ? selectedProfile : null;
-  const [name, setName] = useState(activeProfile?.displayName || user?.display_name || '');
+  // Le compte ne demande qu'un e-mail : `display_name` peut donc être le début
+  // de l'adresse. On ne pré-remplit que ce qui ressemble à un nom.
+  const suggestedName = activeProfile?.displayName || user?.display_name || '';
+  const [name, setName] = useState(/[0-9+@]/.test(suggestedName) ? '' : suggestedName);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const locked = useRef(false);
@@ -81,18 +84,18 @@ export default function JourneyScreen() {
       title={success ? t('setup.readyTitle') : t('setup.profileTitle')}
       subtitle={success ? t('setup.readyDescription') : t('setup.profileDescription')}
       onBack={
-        busy
+        busy || success
           ? undefined
-          : () =>
-              navigate(success ? '/onboarding/reminder-config' : '/onboarding/translation-select')
+          : () => navigate('/onboarding/translation-select')
       }
       footer={
         <Button
           type={success ? 'button' : 'submit'}
           form={success ? undefined : 'setup-profile-form'}
           className="w-full"
-          disabled={busy}
+          disabled={busy || (!success && !activeProfile && name.trim().length < 2)}
           aria-busy={busy}
+          aria-describedby={!success && !activeProfile ? 'setup-profile-hint' : undefined}
           onClick={success ? () => void finish() : undefined}
         >
           {busy
@@ -110,12 +113,14 @@ export default function JourneyScreen() {
           if (!success) void saveProfile();
         }}
       >
-        <div className="flex items-center gap-4 border-b border-border pb-6">
-          <ProfileAvatar name={activeProfile?.displayName || name || 'u'} size={64} />
-          <p className="font-serif text-xl text-text-primary">
-            {activeProfile?.displayName || name}
-          </p>
-        </div>
+        {(activeProfile?.displayName || name) && (
+          <div className="flex items-center gap-4 border-b border-border pb-6">
+            <ProfileAvatar name={activeProfile?.displayName || name} size={64} />
+            <p className="font-serif text-xl text-text-primary">
+              {activeProfile?.displayName || name}
+            </p>
+          </div>
+        )}
         {!success && !activeProfile && (
           <div className="mt-6">
             <label htmlFor="setup-profile-name" className="mb-2 block text-sm text-text-secondary">

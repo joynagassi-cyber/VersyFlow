@@ -32,7 +32,7 @@ describe('L2 — colonne de lecture des parcours', () => {
   it('les quatre écrans de lecture demandent explicitement la colonne', () => {
     for (const file of journeys) {
       expect(existsSync(resolve(root, file))).toBe(true);
-      expect(read(file)).toMatch(/<FullScreenPage[\s\S]{0,400}?column="narrow"/);
+      expect(read(file)).toMatch(/<FullScreenPage[\s\S]{0,400}?column=(?:"narrow"|\{[^}]*'narrow')/);
     }
   });
 

@@ -33,11 +33,11 @@ export default function OnboardingSessionConfig() {
         <legend className="mb-4 font-serif text-xl">
           {t('onboarding.sessionGoal', 'Versets par session')}
         </legend>
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+        <div className="grid grid-cols-5 gap-2 sm:gap-3">
           {GOALS.map((goal) => (
             <label
               key={goal}
-              className="flex min-h-16 cursor-pointer items-center justify-center gap-3 rounded-lg border border-border px-3 py-4 text-text-primary has-[:checked]:border-primary has-[:checked]:bg-surface-tint"
+              className="flex min-h-16 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border px-1 py-4 text-text-primary has-[:checked]:border-primary has-[:checked]:bg-surface-tint sm:gap-3 sm:px-3"
             >
               <input
                 type="radio"

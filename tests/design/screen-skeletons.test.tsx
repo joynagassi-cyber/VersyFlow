@@ -183,9 +183,10 @@ describe('squelettes — géométrie', () => {
     );
     expect(sections[0]?.querySelector('h2')).not.toBeNull();
     expect(sections[0]?.querySelector('.h-4.w-4')?.className).toContain('rounded-[4px]');
-    expect(rows[0]?.tagName).toBe('BUTTON');
-    expect((rows[0] as HTMLButtonElement)?.disabled).toBe(true);
-    expect(rows[0]?.className).toContain('!opacity-100');
+    // Une rangée de squelette est décorative : ce n'est jamais une commande
+    // réelle, donc pas un <button> annoncé « bouton » sans nom.
+    expect(rows[0]?.tagName).toBe('DIV');
+    expect(rows[0]?.getAttribute('aria-hidden')).toBe('true');
     expect(rows[0]?.closest('[inert]')).not.toBeNull();
     expect(rows[0]?.querySelectorAll('.skeleton')).toHaveLength(3);
     expect(rows[0]?.querySelector('.h-5.w-5')?.className).toContain('rounded-[4px]');

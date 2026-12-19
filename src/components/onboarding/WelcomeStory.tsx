@@ -55,6 +55,15 @@ const DEMO_MODES = [
   { key: 'write', icon: PenLineIcon },
 ] as const;
 
+/** Libellés courts des cinq modes, dans l'ordre de `DEMO_MODES`. */
+const MODE_LABELS = [
+  'welcomeStory.demo.modeReveal',
+  'welcomeStory.demo.modeMask',
+  'welcomeStory.demo.modeCards',
+  'welcomeStory.demo.modeInitials',
+  'welcomeStory.demo.modeWrite',
+] as const;
+
 function useWideStage() {
   const [wide, setWide] = useState(false);
   useEffect(() => {
@@ -224,15 +233,7 @@ function WorkspaceScreen({ stage }: { stage: number }) {
           <span key={mode.key} className={index === activeMode ? 'is-on' : ''}>
             <mode.icon aria-hidden="true" />
             <em>
-              {
-                [
-                  wc('welcomeStory.demo.modeReveal'),
-                  wc('welcomeStory.demo.modeMask'),
-                  wc('welcomeStory.demo.modeCards'),
-                  wc('welcomeStory.demo.modeInitials'),
-                  wc('welcomeStory.demo.modeWrite'),
-                ][index]
-              }
+              {wc(MODE_LABELS[index])}
             </em>
           </span>
         ))}
@@ -283,7 +284,11 @@ function WorkspaceScreen({ stage }: { stage: number }) {
               <span>{VERSE}</span>
             </div>
             <div className="wfs-rating">
-              <span>{wc('welcomeStory.demo.gradeGood')}</span>
+              {(['gradeAgain', 'gradeHard', 'gradeGood', 'gradeEasy'] as const).map((grade) => (
+                <span key={grade} className={grade === 'gradeGood' ? 'is-on' : ''}>
+                  {wc(`welcomeStory.demo.${grade}`)}
+                </span>
+              ))}
             </div>
           </>
         )}
@@ -485,40 +490,57 @@ export function WelcomeStory() {
   const wide = useWideStage();
   const [scene, setScene] = useState(0);
   const [demoStage, setDemoStage] = useState(0);
+  const [autoDemo, setAutoDemo] = useState(true);
+  const [hold, setHold] = useState(false);
   const [run, setRun] = useState(0);
 
   const reachedFinale = scene >= 4;
   useEffect(() => {
-    if (reachedFinale) return;
+    if (reachedFinale || hold) return;
     let elapsed = 0;
     const chained = SCENE_DURATIONS.map((ms, index) => {
       elapsed += ms;
       return window.setTimeout(() => setScene(index + 1), elapsed);
     });
     return () => chained.forEach((timer) => window.clearTimeout(timer));
-    // `run` rejoue exactement la même séquence.
-  }, [run, reachedFinale]);
+    // `run` rejoue exactement la même séquence ; `hold` la laisse à la personne.
+  }, [run, reachedFinale, hold]);
 
-  // Les modes de la démonstration s'enchaînent dans la scène 3.
+  // Les modes de la démonstration s'enchaînent dans la scène 3, jusqu'au
+  // cinquième. Un clic sur un mode arrête l'enchaînement : c'est la personne
+  // qui explore, plus une animation qui défile.
   useEffect(() => {
     if (scene !== 3) {
       setDemoStage(0);
+      setAutoDemo(true);
       return;
     }
+    if (!autoDemo) return;
     const id = window.setInterval(
-      () => setDemoStage((value) => (value < 4 ? value + 1 : value)),
+      () => setDemoStage((value) => (value < 5 ? value + 1 : value)),
       DEMO_STEP,
     );
     return () => window.clearInterval(id);
-  }, [scene]);
+  }, [scene, autoDemo]);
+
+  const pickMode = (index: number) => {
+    setHold(true);
+    setAutoDemo(false);
+    setDemoStage(index + 1);
+  };
 
   const replay = () => {
     setScene(0);
     setDemoStage(0);
+    setAutoDemo(true);
+    setHold(false);
     setRun((value) => value + 1);
   };
 
-  const skip = () => setScene(4);
+  const skip = () => {
+    setHold(true);
+    setScene(4);
+  };
 
   const caption: { title: string; sub: string } =
     scene === 0
@@ -623,7 +645,12 @@ export function WelcomeStory() {
                 <i
                   className={index < scene || finale ? 'is-done' : index === scene ? 'is-live' : ''}
                   style={
-                    index === scene && !finale ? { animationDuration: `${duration}ms` } : undefined
+                    index === scene && !finale
+                      ? {
+                          animationDuration: `${duration}ms`,
+                          animationPlayState: hold ? 'paused' : 'running',
+                        }
+                      : undefined
                   }
                 />
               </b>
@@ -632,6 +659,21 @@ export function WelcomeStory() {
         </div>
 
         <div className="wfs-actions">
+          {scene === 3 && (
+            <div className="wfs-modes" role="group" aria-label={wc('welcomeStory.demoTitle')}>
+              {DEMO_MODES.map((mode, index) => (
+                <button
+                  key={mode.key}
+                  type="button"
+                  className={demoStage === index + 1 ? 'is-on' : ''}
+                  aria-pressed={demoStage === index + 1}
+                  onClick={() => pickMode(index)}
+                >
+                  <span>{wc(MODE_LABELS[index])}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <Link className="wfs-cta" to="/auth/signup">
             {t('setup.begin')}
           </Link>

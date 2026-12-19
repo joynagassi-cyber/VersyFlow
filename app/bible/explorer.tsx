@@ -126,7 +126,7 @@ export default function BibleExplorerScreen() {
     <FullScreenPage
       right={<BibleQuickSettings />}
       title={title}
-      column="narrow"
+      column={viewMode === 'verses' ? 'narrow' : 'wide'}
       className={
         viewMode === 'verses'
           ? 'reading-screen !h-auto min-h-0 flex-1 !bg-background !bg-none !px-6 !pb-16 md:!px-10'
@@ -254,7 +254,7 @@ export default function BibleExplorerScreen() {
                     )}
                   </span>
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="grid gap-2 md:grid-cols-2 md:gap-x-8">
                   {section.list.map((book) => (
                     <button
                       key={book.id}

@@ -422,6 +422,7 @@ export default function ReviewSessionScreen() {
     <FullScreenPage
       title={t('review.startReview', 'Révision')}
       showBack={false}
+      className="md:flex md:flex-col md:justify-center"
       right={
         <button
           disabled={saving}

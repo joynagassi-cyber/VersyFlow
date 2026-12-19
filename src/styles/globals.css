@@ -7490,6 +7490,45 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
 .wfs-prog i.is-live { animation: wfs-fill 4s linear forwards; }
 
 .wfs-actions { display: grid; gap: 2px; }
+/* Cinq modes cliquables : la démonstration cesse d'être un diaporama. */
+.wfs-modes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.wfs-modes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--wfs-line);
+  border-radius: var(--wfs-r-pill);
+  background: transparent;
+  color: var(--wfs-mut);
+  font: 500 12px var(--wfs-ui);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.wfs-modes button:hover { color: var(--wfs-text); }
+.wfs-modes button.is-on {
+  border-color: var(--wfs-ac);
+  color: var(--wfs-text);
+  background: var(--wfs-soft);
+}
+.wfs-modes svg { width: 14px; height: 14px; }
+@media (pointer: coarse) {
+  .wfs-modes button { min-height: 44px; }
+}
+/* Cinq modes tiennent sur une seule ligne : le curseur reste à portée, et
+   l'appareil de démonstration garde la hauteur que les pastilles lui prenaient. */
+@media (max-width: 899px) {
+  .wfs-modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .wfs-modes button {
+    justify-content: center;
+    min-width: 0;
+    padding: 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
 .wfs-cta {
   display: grid;
   place-items: center;
@@ -7537,7 +7576,7 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.wfs-c-old { stroke: var(--wfs-faint); }
+.wfs-c-old { stroke: var(--wfs-mut); }
 .wfs-c-new { stroke: var(--wfs-text); opacity: 0; }
 .wfs[data-scene='0'] .wfs-c-old,
 .wfs[data-scene='1'] .wfs-c-old {
@@ -7762,6 +7801,21 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
 
 /* ── L'atelier de mémorisation dans l'appareil ────────────────────────── */
 .wfs-mw { padding: 6px 16px 0; }
+/* Sur le téléphone dessiné, la démonstration occupe tout l'écran : une carte
+   qui s'arrête au tiers laisse croire que l'app est vide. */
+.wfs-ph .wfs-mw {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.wfs-ph .wfs-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .wfs-ws-head {
   display: flex;
   align-items: center;
@@ -7850,9 +7904,13 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
 }
 .wfs-mode-verse .is-hidden { color: transparent; background: var(--wfs-soft); border-radius: var(--wfs-r-4); }
 .wfs-blank {
-  background: var(--wfs-text);
+  display: inline-block;
+  min-width: 2.2em;
+  padding: 0 4px;
+  border-bottom: 1.5px solid var(--wfs-line);
+  border-radius: var(--wfs-r-4) var(--wfs-r-4) 0 0;
+  background: color-mix(in srgb, var(--wfs-text) 8%, transparent);
   color: transparent;
-  border-radius: var(--wfs-r-4);
 }
 .wfs-mode-btn {
   display: grid;
@@ -7882,6 +7940,11 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
   border: 1px solid var(--wfs-line);
   font: 600 12px var(--wfs-ui);
   color: var(--wfs-mut);
+}
+.wfs-rating span.is-on {
+  border-color: var(--wfs-ac);
+  background: var(--wfs-soft);
+  color: var(--wfs-text);
 }
 .wfs-initials {
   display: flex;
@@ -8033,7 +8096,15 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
   background: color-mix(in srgb, var(--wfs-text) 28%, transparent);
 }
 .wfs-desk-body { flex: 1; display: flex; min-height: 0; }
-.wfs-desk-main { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+.wfs-desk-main {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .wfs-desk-panel {
   width: 280px;
   flex: none;
@@ -8067,12 +8138,12 @@ html .dialog-box .verse-unsplash-thumb[aria-pressed='true'] {
 .wfs-base { width: 320px; height: 8px; border-radius: 0 0 10px 10px; background: #232327; }
 
 /* Le contenu de l'appareil de bureau reprend les mesures du vrai atelier. */
-.wfs-desk-main .wfs-bible { padding: 30px 24px; }
+.wfs-desk-main .wfs-bible { width: 100%; padding: 30px 24px; }
 .wfs-desk-main .wfs-bible-flow { font: 400 22px/1.75 var(--font-serif, Georgia), serif; }
 .wfs-desk-main .wfs-bible-book { font-size: 44px; }
 .wfs-desk-main .wfs-vbar { left: 50%; right: auto; width: 560px; margin-left: -280px; bottom: 28px; }
-.wfs-desk-main .wfs-mw { max-width: 560px; margin: 14px auto 0; padding: 14px 22px 20px; border: 1px solid var(--wfs-line); border-radius: var(--wfs-r-24); }
-.wfs-desk-main .wfs-view { min-height: 340px; }
+.wfs-desk-main .wfs-mw { width: 100%; max-width: 560px; margin: 0; padding: 14px 22px 20px; border: 1px solid var(--wfs-line); border-radius: var(--wfs-r-24); }
+.wfs-desk-main .wfs-view { min-height: 340px; display: flex; flex-direction: column; justify-content: center; }
 
 /* ── Bureau : deux colonnes de légende, appareil au centre ────────────── */
 @media (min-width: 900px) {
