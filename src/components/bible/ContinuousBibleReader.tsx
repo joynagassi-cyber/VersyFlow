@@ -101,6 +101,10 @@ export default function ContinuousBibleReader({
   const pendingScroll = useRef<{ element: HTMLElement; height: number; top: number } | null>(null);
 
   const initialData = loaded[`${translationId}:${initialBookId}:${initialChapter}`];
+  const initialVerseMissing =
+    initialVerse != null &&
+    initialData != null &&
+    !initialData.verses.some((verse) => verse.number === initialVerse);
   const arrivalVerse = useVerseArrival(
     root,
     `${translationId}:${initialBookId}:${initialChapter}`,
@@ -205,7 +209,11 @@ export default function ContinuousBibleReader({
   };
 
   if (initial < 0) {
-    return <p>{t('errors.verseNotFound', 'Verset non disponible dans cette traduction')}</p>;
+    return (
+      <p role="status" aria-live="polite">
+        {t('errors.verseNotFound', 'Verset non disponible dans cette traduction')}
+      </p>
+    );
   }
 
   const visible = chapters
@@ -223,6 +231,11 @@ export default function ContinuousBibleReader({
 
   return (
     <div className="continuous-reader" data-continuous={continuous ? 'true' : 'false'} ref={root}>
+      {initialVerseMissing && (
+        <p role="status" aria-live="polite" className="mx-6 mb-4 text-sm text-text-muted">
+          {t('errors.verseNotFound', 'Verset non disponible dans cette traduction')}
+        </p>
+      )}
       {!continuous && chapters.length > 1 && (
         <div
           aria-hidden="true"

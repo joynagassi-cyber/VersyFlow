@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-20T17:19:15.954Z",
+  "base": "http://127.0.0.1:12008",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "noticeText": "Verset non disponible dans cette traduction",
+      "hasBack": true,
+      "hasChapter": true,
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-verse-not-found/validation/errors-verse-audit/screenshots/390-light-verse-not-found.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "noticeText": "Verset non disponible dans cette traduction",
+      "hasBack": true,
+      "hasChapter": true,
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "noticeText": "Verset non disponible dans cette traduction",
+      "hasBack": true,
+      "hasChapter": true,
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "noticeText": "Verset non disponible dans cette traduction",
+      "hasBack": true,
+      "hasChapter": true,
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-verse-not-found/validation/errors-verse-audit/screenshots/1440-dark-verse-not-found.png"
+    }
+  ]
+}
