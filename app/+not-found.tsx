@@ -1,4 +1,5 @@
 // Fixed: Structure — 404 catch-all screen now wrapped in FullScreenPage shell (showBack=false)
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Logo } from '@/components/brand/Logo';
@@ -8,6 +9,14 @@ import { FullScreenPage } from '@/components/layout/FullScreenPage';
 /** 404 — calm brand fallback (logo + wordmark + home CTA). */
 export default function NotFoundScreen() {
   const { t } = useTranslation();
+
+  useEffect(() => {
+    const previous = document.title;
+    document.title = `${t('notFound.title', "Cette page n'existe pas")} — VersyFlow`;
+    return () => {
+      document.title = previous;
+    };
+  }, [t]);
 
   return (
     <FullScreenPage showBack={false} className="p-0">
