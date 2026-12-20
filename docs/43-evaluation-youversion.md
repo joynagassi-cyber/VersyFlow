@@ -133,3 +133,50 @@ Lecture seule sur le projet `VersyFlow` (`dspqvyesfngxuwqhceog`), table `storage
 - Aucun code de `src/` n'appelle Supabase à ce jour (vérification par recherche dans le dépôt).
 
 **Action recommandée (non effectuée) :** vérifier si ce bucket doit être public, établir la licence de chacune des 56 traductions, et aligner `docs/SOURCES.md` avec le contenu réel. Cette décision relève du responsable produit.
+
+---
+
+## 9. Comparaison détaillée : bible.helloao.org contre YouVersion Platform
+
+Sources consultées le 18 décembre 2026 :
+- `bible.helloao.org/docs/guide/downloads.html` : archives complètes (api.zip 1,5 Go, bible.db 11 Go, bible.eng.db 1,5 Go).
+- `bible.helloao.org/docs/reference/translations/` : champs `license`, `licenseUrl`, `licenseNotice`, `sha256`.
+- `bible.helloao.org/docs/guide/getting-started.html` : endpoints, CORS, absence de clé et de limite.
+- `bible.helloao.org/api/available_translations.json` : premier extrait lu (159 segments au total ; le catalogue complet n'a pas été lu en entier).
+
+| Critère | bible.helloao.org | YouVersion Platform |
+|---|---|---|
+| Clé API | Aucune | Obligatoire, envoyée depuis le client |
+| Limite de débit | Aucune publiée (CDN statique) | Non publiée ; réponse 429 |
+| Fonctionne sans serveur | Oui : CORS `*`, fichiers statiques | Partiel : la clé est exposée |
+| Hors ligne | Autorisé selon la licence de chaque traduction ; cache sans expiration | Fixé par l'accord de chaque éditeur |
+| Granularité de téléchargement | Par traduction (JSON complet ou chapitre) | Par passage, à la demande |
+| Archive complète | api.zip 1,5 Go, bible.db 11 Go : trop lourd pour mobile | Non proposée |
+| Métadonnées de licence | Structurées par traduction (`license.commercialUse`, `derivatives`, `publicDomain`…) et `licenseUrl` | Par accord, via l'endpoint licences |
+| Traductions modernes sous copyright (NIV, ESV…) | Non : seulement des licences ouvertes ou du domaine public | Oui, sous accord éditeur |
+| Format | JSON structuré, version simplifiée par verset, Strong, audio | HTML ou texte par passage |
+| SDK | TypeScript (`free-use-bible-api`), React, Kotlin, Swift | JavaScript, React, Kotlin |
+| Nombre de traductions | 1 500+ selon l'éditeur (non vérifié en entier) | 1 000+ selon des sources tierces ; dépend de la clé |
+
+**Points à vérifier avant adoption :**
+
+- Une partie du catalogue n'a pas de champ `license` détecté automatiquement. Il faut alors lire la page `licenseUrl` de chaque traduction. Le premier extrait en comporte déjà (par exemple GHT, sans champ `license`).
+- Les chiffres de nombre et de « traductions idéales » viennent de l'éditeur. Je n'ai pas pu appeler l'API depuis l'environnement : le domaine n'est pas autorisé pour `curl`.
+- Les traductions de ce catalogue sont souvent issues d'eBible.org. Certaines figurent déjà dans notre catalogue local (identifiants en minuscules comme `web`, `darby`, `bsb`) : le recoupement reste à faire.
+
+## 10. Verdict
+
+**Pour VersyFlow, bible.helloao.org est nettement meilleur comme source principale**, pour quatre raisons :
+
+1. Il respecte l'architecture : frontend seul, sans clé ni proxy.
+2. Il permet le hors ligne par traduction, condition indispensable à la mémorisation.
+3. Son catalogue est très large, avec des licences machine-lisibles.
+4. Son modèle de téléchargement par chapitre ou par traduction convient aux téléphones.
+
+YouVersion reste **utile comme complément**, pour accéder à des versions sous copyright modernes. Il ne doit cependant être intégré qu'après avoir résolu deux problèmes : la clé exposée côté client, et les restrictions hors ligne de chaque accord. Dans ce cas, il servirait à une lecture en ligne, séparée de la mémorisation hors ligne.
+
+**Plan proposé :**
+
+1. Spike sur bible.helloao.org : récupérer le catalogue complet, filtrer les traductions en français et en anglais dont `license.commercialUse` et `derivatives` sont autorisés, et télécharger un chapitre hors ligne.
+2. Comparer ces traductions avec le catalogue local de 57 entrées pour éviter les doublons et les incohérences de licence.
+3. Décider ensuite de l'opportunité d'un accord YouVersion pour les versions sous copyright.
