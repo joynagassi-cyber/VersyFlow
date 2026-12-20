@@ -496,13 +496,14 @@ export function WelcomeStory() {
   useEffect(() => {
     if (reachedFinale || hold) return;
     let elapsed = 0;
-    const chained = SCENE_DURATIONS.map((ms, index) => {
+    const remaining = SCENE_DURATIONS.slice(scene);
+    const chained = remaining.map((ms, index) => {
       elapsed += ms;
-      return window.setTimeout(() => setScene(index + 1), elapsed);
+      return window.setTimeout(() => setScene(scene + index + 1), elapsed);
     });
     return () => chained.forEach((timer) => window.clearTimeout(timer));
-    // `run` rejoue exactement la même séquence ; `hold` la laisse à la personne.
-  }, [run, reachedFinale, hold]);
+    // `run` rejoue ; `hold` met en pause ; `scene` fait repartir de la scène courante.
+  }, [run, reachedFinale, hold, scene]);
 
   // Les modes de la démonstration s'enchaînent dans la scène 3, jusqu'au
   // cinquième. Un clic sur un mode arrête l'enchaînement : c'est la personne
@@ -593,6 +594,16 @@ export function WelcomeStory() {
           <AppIcon size={22} rounded alt="" />
           <span className="wfs-logo">VersyFlow</span>
         </span>
+        {!finale && (
+          <button
+            type="button"
+            className="wfs-ghost touch-target"
+            aria-pressed={hold}
+            onClick={() => setHold((value) => !value)}
+          >
+            {hold ? wc('welcomeStory.resume') : wc('welcomeStory.pause')}
+          </button>
+        )}
       </header>
 
       <section className="wfs-stage" aria-hidden="true">
