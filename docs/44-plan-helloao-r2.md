@@ -126,3 +126,33 @@ Pour cette correspondance, je n'ai pas réussi à trouver d'identifiant helloao 
 - Aucune suppression locale, aucune suppression Supabase.
 - Aucun téléversement R2 : il n'y a pas de connecteur Cloudflare dans cette session.
 - Pas de vérification du contenu des textes (sandbox sans accès à `bible.helloao.org`).
+
+## 9. Mise à jour : utiliser l'API JSON de helloao directement (19 décembre 2026)
+
+Décision de l'utilisateur : lire les textes via l'API JSON de bible.helloao.org, sans serveur propre, et ne garder localement que les versions que helloao n'a pas.
+
+### 9.1 Ce que cela change
+- **Pas de serveur ni d'hébergement** pour les textes : helloao les héberge.
+- **Pas de bulk R2 obligatoire.** R2 ne sert plus qu'à conserver les « surplus » et, si la licence le permet, une copie de secours.
+- **Compatible avec le frontend seul** : `fetch` vers helloao, sans clé. La page `docs/` indique que l'API est lisible par navigateur (CORS `*`, à confirmer sur la réponse réelle).
+- **Références croisées et commentaires** disponibles par la même API (`/api/d/{dataset}/…`, `/api/c/{commentary}/…`).
+
+### 9.2 Ce qui ne change pas : les licences
+- helloao **signale** la licence de chaque traduction (`license.commercialUse`, `publicDomain`, `attribution`). Il ne **filtre** rien pour nous.
+- Sur 1 530 traductions, 806 ont `commercialUse` = `not-allowed`. Si VersyFlow est commercial, ces traductions doivent être exclues côté application.
+- Les obligations d'attribution (par exemple CC BY 4.0 pour OpenBible, CC BY-SA pour Tyndale) restent à afficher dans l'application.
+- La licence de consommation de l'API elle-même (conditions d'utilisation, quotas, disponibilité) n'a pas été trouvée publiée. À vérifier avant mise en production.
+
+### 9.3 Risque : dépendance à un tiers
+- Si helloao est indisponible ou change son API, l'application perd les textes.
+- Mitigation proposée : cache local des traductions dont la licence l'autorise, et les surplus (voir 9.4).
+
+### 9.4 Surplus à garder (localement ou sur R2)
+- `schlatter1951` : absente de helloao (aucune correspondance dans le catalogue de 1 530).
+- `st-hone` (sotho) : absente de helloao (aucune traduction en sotho dans le catalogue).
+- Les 11 « à confirmer » : à garder jusqu'à comparaison de contenu.
+
+### 9.5 Points restants
+- Comparaison de contenu des 11 cas incertains (non faite ; nécessite d'interroger les chapitres helloao un par un).
+- Vérifier les conditions d'utilisation de l'API helloao pour une application.
+- Décider de la politique de cache local selon la licence de chaque traduction.
