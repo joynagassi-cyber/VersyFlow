@@ -180,3 +180,61 @@ YouVersion reste **utile comme complément**, pour accéder à des versions sous
 1. Spike sur bible.helloao.org : récupérer le catalogue complet, filtrer les traductions en français et en anglais dont `license.commercialUse` et `derivatives` sont autorisés, et télécharger un chapitre hors ligne.
 2. Comparer ces traductions avec le catalogue local de 57 entrées pour éviter les doublons et les incohérences de licence.
 3. Décider ensuite de l'opportunité d'un accord YouVersion pour les versions sous copyright.
+
+---
+
+## 11. Langues : interface VersyFlow contre bible.helloao.org
+
+### 11.1 Les 45 langues d'interface de VersyFlow (vérifié dans `src/i18n/locales/`)
+
+| # | Code | Langue | # | Code | Langue |
+|---|---|---|---|---|---|
+| 1 | am | Amharique | 24 | ms | Malais |
+| 2 | ar | Arabe | 25 | my | Birman |
+| 3 | bn | Bengali | 26 | ne | Népalais |
+| 4 | de | Allemand | 27 | nl | Néerlandais |
+| 5 | dz | Dzongkha | 28 | pl | Polonais |
+| 6 | en | Anglais | 29 | ps | Pachto |
+| 7 | es | Espagnol | 30 | pt | Portugais |
+| 8 | fa | Persan | 31 | ru | Russe |
+| 9 | fil | Filipino | 32 | sd | Sindhi |
+| 10 | fr | Français | 33 | si | Singhalais |
+| 11 | ha | Haoussa | 34 | so | Somali |
+| 12 | he | Hébreu | 35 | st | Sotho du Sud |
+| 13 | hi | Hindi | 36 | sw | Swahili |
+| 14 | id | Indonésien | 37 | ta | Tamoul |
+| 15 | ig | Igbo | 38 | te | Télougou |
+| 16 | it | Italien | 39 | th | Thaï |
+| 17 | ja | Japonais | 40 | tr | Turc |
+| 18 | km | Khmer | 41 | tw | Twi |
+| 19 | ko | Coréen | 42 | ur | Ourdou |
+| 20 | ku | Kurde | 43 | vi | Vietnamien |
+| 21 | lo | Lao | 44 | yo | Yoruba |
+| 22 | ml | Malayalam | 45 | zh | Chinois simplifié |
+| 23 | — | — | — | zh-Hant | Chinois traditionnel |
+
+(Le tableau compte 45 entrées ; `zh-Hant` est la 45e, la ligne 23 est une numérotation de mise en page.)
+
+### 11.2 Ce que bible.helloao.org annonce (non vérifié)
+
+- Page d'accueil : **1 530 traductions dans 1 170 langues**.
+- Page « Getting started » : « 1 500+ traductions dans 1 100+ langues ».
+
+### 11.3 Ce que je n'ai pas pu vérifier
+
+- Le comptage exact : l'environnement ne peut pas joindre `bible.helloao.org` avec `curl`. Le catalogue complet (`/api/available_translations.json`) fait 159 segments à lire un par un, ce qui n'est pas raisonnable dans cet outil.
+- Le dépôt GitHub `HelloAOLab/bible-translations` ne contient que la traduction AAB : il ne sert pas de catalogue complet.
+
+### 11.4 Commande pour le comptage exact (à exécuter hors sandbox)
+
+```bash
+# Nombre de traductions et de langues distinctes
+curl -s https://bible.helloao.org/api/available_translations.json \
+  | jq '{translations: (.translations|length), languages: ([.translations[].language]|unique|length)}'
+
+# Couverture des 45 langues d'interface (codes ISO 639-3 à valider)
+curl -s https://bible.helloao.org/api/available_translations.json \
+  | jq -r '[.translations[].language] | unique | .[]' > /tmp/hao_langs.txt
+```
+
+Pour la couverture, il faut convertir les 45 codes ISO 639-1 de VersyFlow en codes ISO 639-3 (par exemple `fr` → `fra`, `en` → `eng`, `zh` → `cmn`), puis compter ceux qui figurent dans `/tmp/hao_langs.txt`. Cette conversion est à valider avant d'interpréter le résultat, notamment pour `ku`, `ps`, `ms` et `zh`.
