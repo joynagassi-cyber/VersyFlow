@@ -2468,6 +2468,8 @@ export const fr = {
     initialsTitle: 'Rappel par initiales',
     initialsSub: 'Récitez à voix haute, puis affichez le texte pour vous comparer.',
     replay: 'Revoir',
+    pause: 'Mettre en pause',
+    resume: 'Reprendre',
     demo: {
       psalms: 'Psaumes',
       chapter: 'Chapitre 119',

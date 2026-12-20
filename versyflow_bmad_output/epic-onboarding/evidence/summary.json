@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-20T02:55:28.281Z",
+  "base": "http://127.0.0.1:12005",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "sceneBefore": "0",
+      "scenePaused": "0",
+      "sceneResumed": "1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-onboarding/validation/onboarding-audit/screenshots/390-light-welcome-pause.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "sceneBefore": "0",
+      "scenePaused": "0",
+      "sceneResumed": "1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "sceneBefore": "0",
+      "scenePaused": "0",
+      "sceneResumed": "1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "sceneBefore": "0",
+      "scenePaused": "0",
+      "sceneResumed": "1",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-onboarding/validation/onboarding-audit/screenshots/1440-dark-welcome-pause.png"
+    }
+  ]
+}

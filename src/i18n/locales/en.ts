@@ -2403,6 +2403,8 @@ export const en = {
     initialsTitle: 'Recall by initials',
     initialsSub: 'Recite it aloud, then show the text to compare.',
     replay: 'Watch again',
+    pause: 'Pause',
+    resume: 'Resume',
     demo: {
       psalms: 'Psalms',
       chapter: 'Chapter 119',
