@@ -82,7 +82,7 @@ Légende : **probable** = même texte et même édition ; **à confirmer** = éd
 | ta-irv | tam_irv | probable |
 | te-irv | tel_irv | probable |
 | bn-irv | ben_irv | probable |
-| yo-ulb | yor_bib | à confirmer (pas de ULB yorouba chez helloao) |
+| yo-ulb | yor_bib | à confirmer (pas de ULB yoruba chez helloao) |
 | ig-ulb | ibo_bib | à confirmer |
 | ha-ulb | hau_ulb | probable |
 | st-hone | — | **absente** (helloao n'a aucune traduction en sotho) |
