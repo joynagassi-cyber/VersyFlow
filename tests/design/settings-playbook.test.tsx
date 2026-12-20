@@ -162,4 +162,17 @@ describe('réglages — application du playbook', () => {
     );
     expect(screen.getByRole('link').getAttribute('rel')).toContain('noopener');
   });
+
+  it('annonce la valeur et l’unité des curseurs de confort', () => {
+    show(<Appearance />);
+    fireEvent.click(screen.getByRole('button', { name: 'Texte' }));
+    const sliders = screen.getAllByRole('slider');
+    const values = Array.from(document.querySelectorAll('.appearance-slider-value')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(sliders).toHaveLength(values.length);
+    sliders.forEach((slider, index) => {
+      expect(slider).toHaveAttribute('aria-valuetext', values[index]);
+    });
+  });
 });

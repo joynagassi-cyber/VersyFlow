@@ -133,6 +133,7 @@ function SliderRow({
           } as CSSProperties
         }
         aria-label={label}
+        aria-valuetext={display}
       />
     </div>
   );
