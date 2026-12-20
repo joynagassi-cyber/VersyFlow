@@ -156,3 +156,14 @@ Décision de l'utilisateur : lire les textes via l'API JSON de bible.helloao.org
 - Comparaison de contenu des 11 cas incertains (non faite ; nécessite d'interroger les chapitres helloao un par un).
 - Vérifier les conditions d'utilisation de l'API helloao pour une application.
 - Décider de la politique de cache local selon la licence de chaque traduction.
+
+## 10. Objectif produit et licences (19 décembre 2026)
+
+VersyFlow est une application gratuite, sans publicité. Son objectif : permettre à chaque chrétien d'ancrer la Bible dans son cœur, au quotidien.
+
+**Conséquence sur les licences.** Gratuit et sans publicité ne suffit pas à dire que l'usage est « non commercial » au sens des licences. Il faut :
+- Vérifier, pour chaque traduction retenue, le texte de `licenseUrl` et non seulement le champ `commercialUse`.
+- Confirmer qu'aucune monétisation n'est prévue (achats intégrés, dons liés à l'app, partenariats) : elle pourrait changer la lecture de « non commercial ».
+- Respecter les attributions et la restriction de redistribution, même pour les traductions à usage non commercial.
+
+Les 806 traductions marquées `not-allowed` ne sont donc pas exclues par principe : elles relèvent d'une revue cas par cas. Le périmètre sera décidé après lecture de chaque licence.
