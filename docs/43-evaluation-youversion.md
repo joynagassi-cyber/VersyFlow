@@ -260,3 +260,50 @@ curl -s https://bible.helloao.org/api/available_translations.json \
 ```
 
 Pour la couverture, il faut convertir les 45 codes ISO 639-1 de VersyFlow en codes ISO 639-3 (par exemple `fr` → `fra`, `en` → `eng`, `zh` → `cmn`), puis compter ceux qui figurent dans `/tmp/hao_langs.txt`. Cette conversion est à valider avant d'interpréter le résultat, notamment pour `ku`, `ps`, `ms` et `zh`.
+
+## 12. Décision : YouVersion valide-t-il notre besoin ? (19 décembre 2026)
+
+Critère de l'utilisateur : intégrer YouVersion s'il couvre ce qu'on veut et s'il est compatible avec ce qu'on a déjà ; sinon proposer une alternative.
+
+### 12.1 Ce que la documentation YouVersion impose (vérifié sur developers.youversion.com)
+
+| Exigence | Source | Conséquence pour VersyFlow |
+|---|---|---|
+| Clé `X-YVP-App-Key` dans chaque requête | api-usage | La clé part du navigateur en architecture 100 % frontend, donc elle est extractible. Elle apparaît aussi dans l'URL de la feuille de style des polices (`fonts/1/stylesheet?app_key=`). |
+| Licence acceptée version par version sur platform.youversion.com | api-usage, error-codes (403) | Il faut vérifier chaque version une à une. Un 403 signifie que la Bible n'est pas licenciée pour l'application. |
+| Cache selon `Cache-Control` uniquement | guides/caching | Pas de copie permanente, pas de téléchargement en masse. Le mode hors ligne n'est donc pas possible sauf pendant `max-age`. |
+| Attribution obligatoire (`copyright` ou `promotional_content`) affichée avec le texte | display-bible-html | À prévoir dans l'interface, pour chaque version. |
+| Feuille `bible.css` et police Untitled Serif chargées depuis YouVersion | display-bible-html | Pas d'auto-hébergement de la police ; dépendance réseau. |
+| Limite de débit non publiée, réponse 429 en `text/plain` | error-codes | Impossible de dimensionner sans clé. |
+
+### 12.2 Verdict sur les trois critères
+
+1. **Couverture des 45 langues** : non vérifiée. Le blog annonce environ 1 500 Bibles et 1 283 langues pour la plateforme, mais l'API ne renvoie que les versions activées pour la clé. Sans clé, aucun comptage possible depuis le sandbox (`api.youversion.com` n'est pas dans les hôtes autorisés).
+2. **Compatibilité avec le modèle actuel** (100 % frontend, lecture hors ligne, 57 traductions locales) : non. Le cache ne permet pas de conserver le texte, et la clé ne peut pas être cachée côté client.
+3. **Gain réel** : partiel. Affichage en ligne avec attribution, oui. Hors ligne et couverture vérifiée, non.
+
+**Conclusion : YouVersion ne valide pas le besoin aujourd'hui. Pas d'intégration dans le code.** Elle demande d'abord une décision d'architecture (un proxy serveur pour la clé, ce qui contredit `docs/09` et `AGENTS.md`) et une clé.
+
+### 12.3 Alternative proposée
+
+**bible.helloao.org (AO Lab) comme source complémentaire en ligne, sous condition de licence par traduction.**
+
+Mesures sur le fichier `available_translations.json` fourni (19 décembre 2026) :
+- 1 530 traductions, 1 170 langues, format JSON, sans clé.
+- 39 locales VersyFlow sur 45 ont au moins une traduction (6 n'en ont aucune : dz, km, ms, ps, sd, st).
+- 131 traductions ont `commercialUse` autorisé et domaine public.
+- 806 ont `commercialUse` non autorisé : à exclure d'une diffusion commerciale.
+
+Plan proposé (non implémenté, à valider) :
+1. Ne retenir que les traductions dont `license.commercialUse` = `allowed` et l'attribution est affichée.
+2. Ne pas stocker plus que le cache autorisé ; ne pas télécharger en masse sans vérifier la licence de chaque traduction.
+3. Garder les 57 traductions locales pour le hors ligne, là où la licence le permet (`docs/SOURCES.md`).
+4. Revue juridique avant toute mise en production.
+
+YouVersion reste une option si l'équipe accepte un proxy serveur (décision d'architecture à prendre), obtient une clé et valide les licences version par version.
+
+### 12.4 Ce qui reste à faire
+
+- Décision d'architecture : frontend seul (helloao) ou proxy serveur (YouVersion).
+- Pour YouVersion : créer la clé sur platform.youversion.com et lancer le comptage `total_size` avec §11.4 adapté.
+- Pour helloao : revue juridique des 806 traductions non autorisées et des 17 sans information de licence.
