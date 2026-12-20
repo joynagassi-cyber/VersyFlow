@@ -9,4 +9,12 @@ describe('démonstration isolée', () => {
     expect(screen).toContain('aria-pressed={demo}');
     expect(screen).not.toMatch(/save\(DEMO_STATS|setStats\(DEMO_STATS/);
   });
+
+  it('affiche l’unité de la série dans la tuile', () => {
+    const screen = readFileSync('app/(tabs)/progress.tsx', 'utf8');
+    expect(screen).toMatch(
+      /label: t\('progress\.streak', 'Série'\),[\s\S]*?unit: t\('progress\.days', 'jours'\)/,
+    );
+    expect(screen).toMatch(/\{value\}[\s\S]{0,160}\{unit &&/);
+  });
 });

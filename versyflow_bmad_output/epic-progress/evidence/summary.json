@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-20T00:12:08.890Z",
+  "base": "http://127.0.0.1:12004",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "cardText": "Série 7 jours",
+      "valueText": "7 jours",
+      "notice": "Données fictives pour cet écran uniquement. Vos données réelles ne sont pas modifiées.",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-progress/validation/progress-audit/screenshots/390-light-progress-streak.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "cardText": "Série 7 jours",
+      "valueText": "7 jours",
+      "notice": "Données fictives pour cet écran uniquement. Vos données réelles ne sont pas modifiées.",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "cardText": "Série 7 jours",
+      "valueText": "7 jours",
+      "notice": "Données fictives pour cet écran uniquement. Vos données réelles ne sont pas modifiées.",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "cardText": "Série 7 jours",
+      "valueText": "7 jours",
+      "notice": "Données fictives pour cet écran uniquement. Vos données réelles ne sont pas modifiées.",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-progress/validation/progress-audit/screenshots/1440-dark-progress-streak.png"
+    }
+  ]
+}
