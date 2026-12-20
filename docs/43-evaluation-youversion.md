@@ -187,33 +187,55 @@ YouVersion reste **utile comme complément**, pour accéder à des versions sous
 
 ### 11.1 Les 45 langues d'interface de VersyFlow (vérifié dans `src/i18n/locales/`)
 
-| # | Code | Langue | # | Code | Langue |
-|---|---|---|---|---|---|
-| 1 | am | Amharique | 24 | ms | Malais |
-| 2 | ar | Arabe | 25 | my | Birman |
-| 3 | bn | Bengali | 26 | ne | Népalais |
-| 4 | de | Allemand | 27 | nl | Néerlandais |
-| 5 | dz | Dzongkha | 28 | pl | Polonais |
-| 6 | en | Anglais | 29 | ps | Pachto |
-| 7 | es | Espagnol | 30 | pt | Portugais |
-| 8 | fa | Persan | 31 | ru | Russe |
-| 9 | fil | Filipino | 32 | sd | Sindhi |
-| 10 | fr | Français | 33 | si | Singhalais |
-| 11 | ha | Haoussa | 34 | so | Somali |
-| 12 | he | Hébreu | 35 | st | Sotho du Sud |
-| 13 | hi | Hindi | 36 | sw | Swahili |
-| 14 | id | Indonésien | 37 | ta | Tamoul |
-| 15 | ig | Igbo | 38 | te | Télougou |
-| 16 | it | Italien | 39 | th | Thaï |
-| 17 | ja | Japonais | 40 | tr | Turc |
-| 18 | km | Khmer | 41 | tw | Twi |
-| 19 | ko | Coréen | 42 | ur | Ourdou |
-| 20 | ku | Kurde | 43 | vi | Vietnamien |
-| 21 | lo | Lao | 44 | yo | Yoruba |
-| 22 | ml | Malayalam | 45 | zh | Chinois simplifié |
-| 23 | — | — | — | zh-Hant | Chinois traditionnel |
+| # | Code | Langue |
+|---|---|---|
+| 1 | am | Amharique |
+| 2 | ar | Arabe |
+| 3 | bn | Bengali |
+| 4 | de | Allemand |
+| 5 | dz | Dzongkha |
+| 6 | en | Anglais |
+| 7 | es | Espagnol |
+| 8 | fa | Persan |
+| 9 | fil | Filipino |
+| 10 | fr | Français |
+| 11 | ha | Haoussa |
+| 12 | he | Hébreu |
+| 13 | hi | Hindi |
+| 14 | id | Indonésien |
+| 15 | ig | Igbo |
+| 16 | it | Italien |
+| 17 | ja | Japonais |
+| 18 | km | Khmer |
+| 19 | ko | Coréen |
+| 20 | ku | Kurde |
+| 21 | lo | Lao |
+| 22 | ml | Malayalam |
+| 23 | ms | Malais |
+| 24 | my | Birman |
+| 25 | ne | Népalais |
+| 26 | nl | Néerlandais |
+| 27 | pl | Polonais |
+| 28 | ps | Pachto |
+| 29 | pt | Portugais |
+| 30 | ru | Russe |
+| 31 | sd | Sindhi |
+| 32 | si | Singhalais |
+| 33 | so | Somali |
+| 34 | st | Sotho du Sud |
+| 35 | sw | Swahili |
+| 36 | ta | Tamoul |
+| 37 | te | Télougou |
+| 38 | th | Thaï |
+| 39 | tr | Turc |
+| 40 | tw | Twi |
+| 41 | ur | Ourdou |
+| 42 | vi | Vietnamien |
+| 43 | yo | Yoruba |
+| 44 | zh | Chinois simplifié |
+| 45 | zh-Hant | Chinois traditionnel |
 
-(Le tableau compte 45 entrées ; `zh-Hant` est la 45e, la ligne 23 est une numérotation de mise en page.)
+Total : 45 catalogues, confirmés par `ls src/i18n/locales/`.
 
 ### 11.2 Ce que bible.helloao.org annonce (non vérifié)
 
