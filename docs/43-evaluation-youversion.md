@@ -307,3 +307,23 @@ YouVersion reste une option si l'équipe accepte un proxy serveur (décision d'a
 - Décision d'architecture : frontend seul (helloao) ou proxy serveur (YouVersion).
 - Pour YouVersion : créer la clé sur platform.youversion.com et lancer le comptage `total_size` avec §11.4 adapté.
 - Pour helloao : revue juridique des 806 traductions non autorisées et des 17 sans information de licence.
+
+## 13. Correction : le backend est retiré temporairement (19 décembre 2026)
+
+La §12 supposait que l'application resterait 100 % frontend. Ce n'est pas le cas prévu : le backend a été retiré **temporairement**, pour concevoir l'interface à 100 %. Un backend reviendra.
+
+Conséquences sur la §12 :
+
+| Point | Avec backend | Effet |
+|---|---|---|
+| Clé `X-YVP-App-Key` | Gardée côté serveur via un proxy | Le blocage « clé exposée » tombe, sous réserve d'une décision d'architecture. |
+| Conservation du texte | Interdite par les conditions YouVersion, quel que soit le backend | Pas de mode hors ligne avec YouVersion. Ce point ne change pas. |
+| Couverture des 45 langues | Toujours à vérifier : elle dépend de la clé et des licences acceptées | Inchangé. |
+| Attribution et `bible.css` | Possible depuis le frontend | Inchangé. |
+
+**Verdict révisé.** YouVersion devient une option réaliste pour l'affichage en ligne, à condition d'un proxy serveur et d'une clé. Pour le hors ligne, helloao reste la seule source compatible avec la conservation locale, dans les limites de licence de chaque traduction. Les deux ne s'excluent pas : YouVersion pourrait compléter helloao pour l'affichage en ligne, si la couverture est vérifiée.
+
+**À décider avant toute intégration :**
+1. Quand le backend revient, et quel est-il (Supabase + PowerSync comme avant, ou un autre) ?
+2. La décision D1 de `docs/DECISIONS.md` (« supprimé, pas mis en veille ») doit être remplacée par une nouvelle entrée, puisque le retrait est temporaire.
+3. La règle « 100 % frontend » de `AGENTS.md` et `docs/09` doit être levée ou marquée comme provisoire.
