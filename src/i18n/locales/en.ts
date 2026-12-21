@@ -1555,7 +1555,7 @@ export const en = {
   memory: {
     revealFromMemory: 'Recall the verse word by word, without reading it.',
     methodProgressive: 'Progressive masking',
-    methodProgressiveDesc: 'Words disappear one by one, from the last to the first.',
+    methodProgressiveDesc: 'Words are masked in stages; fill them back in the boxes.',
     methodIncremental: 'Incremental reveal',
     methodIncrementalDesc: 'The verse comes back in small groups of words.',
     methodRecall: 'Active recall',
@@ -2403,6 +2403,8 @@ export const en = {
     initialsTitle: 'Recall by initials',
     initialsSub: 'Recite it aloud, then show the text to compare.',
     replay: 'Watch again',
+    pause: 'Pause',
+    resume: 'Resume',
     demo: {
       psalms: 'Psalms',
       chapter: 'Chapter 119',

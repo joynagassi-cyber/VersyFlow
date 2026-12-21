@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-20T03:23:59.200Z",
+  "base": "http://127.0.0.1:12007",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "title": "Cette page n'existe pas — VersyFlow",
+      "href": "/tabs/home",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-errors/validation/errors-audit/screenshots/390-light-not-found.png"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "title": "Cette page n'existe pas — VersyFlow",
+      "href": "/tabs/home",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "title": "Cette page n'existe pas — VersyFlow",
+      "href": "/tabs/home",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "title": "Cette page n'existe pas — VersyFlow",
+      "href": "/tabs/home",
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "screenshot": "/workspace/project/VersyFlow-errors/validation/errors-audit/screenshots/1440-dark-not-found.png"
+    }
+  ]
+}

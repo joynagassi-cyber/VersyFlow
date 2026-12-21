@@ -71,18 +71,19 @@ Les décisions sur le périmètre juridique appartiennent à l'utilisateur, pas 
 
 Ces commandes ne demandent aucun identifiant ni service externe. Le dépôt est testé en installation sans scripts natifs.
 
-| Étape | Commande | Remarque |
-|---|---|---|
-| Installer | `npm ci --ignore-scripts` | `npm ci` seul échoue sur `better-sqlite3` dans le sandbox. |
-| Types | `npm run typecheck` | Vérifié : sortie 0 sur la base de départ. |
-| Tests | `npx vitest run` ou `npm test` | Vérifié : 297 fichiers de test passent sur la base de départ. |
-| Lint | `npm run lint` | Peut être lent : `--max-old-space-size=4096` est déjà dans le script. |
-| Audits | `npm run plan:audit`, `npm run playbook:audit` | Règles UI et plan. |
-| Build web | `npm run build` | Appelle `copy-bible-bundled.mjs`, `split-lsg.mjs --check`, `tsc -b`, `vite build`. Non vérifié dans le sandbox. |
-| Vérification complète | `npm run verify` | Types, lint UI, corpus LSG, tests design, audits. Non relancé après les dernières modifications. |
-| Aperçu | `npm run dev` (port 3000) | Serveur de développement, pour l'aperçu utilisateur. |
+| Étape                 | Commande                                       | Remarque                                                                                                        |
+| --------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Installer             | `npm ci --ignore-scripts`                      | `npm ci` seul échoue sur `better-sqlite3` dans le sandbox.                                                      |
+| Types                 | `npm run typecheck`                            | Vérifié : sortie 0 sur la base de départ.                                                                       |
+| Tests                 | `npx vitest run` ou `npm test`                 | Vérifié : 297 fichiers de test passent sur la base de départ.                                                   |
+| Lint                  | `npm run lint`                                 | Peut être lent : `--max-old-space-size=4096` est déjà dans le script.                                           |
+| Audits                | `npm run plan:audit`, `npm run playbook:audit` | Règles UI et plan.                                                                                              |
+| Build web             | `npm run build`                                | Appelle `copy-bible-bundled.mjs`, `split-lsg.mjs --check`, `tsc -b`, `vite build`. Non vérifié dans le sandbox. |
+| Vérification complète | `npm run verify`                               | Types, lint UI, corpus LSG, tests design, audits. Non relancé après les dernières modifications.                |
+| Aperçu                | `npm run dev` (port 3000)                      | Serveur de développement, pour l'aperçu utilisateur.                                                            |
 
 Remarques :
+
 - Le mode par défaut est `mock` (`AGENTS.md`). Aucun secret n'est requis.
 - Ne pas ajouter de dépendance npm sans validation (`docs/32`).
 - Ne pas modifier `data/bible/*.json` ni `public/data/bible/` sans décision explicite.

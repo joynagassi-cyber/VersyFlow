@@ -43,17 +43,26 @@ const TEXT_EXT =
 const EXTRA_FILES = new Set(['.env.example', '.env.mock', '.mcp.json', '.gitignore']);
 
 /**
- * Deux fichiers nomment les services par nécessité, et deux seulement :
+ * Quelques fichiers nomment les services par nécessité :
  *
  *   - ce garde-fou, qui doit bien lister ce qu'il interdit ;
  *   - `docs/DECISIONS.md`, qui consigne la décision de retrait : un journal de
  *     décision qui ne peut pas nommer ce qu'il a retiré n'est pas un journal,
- *     c'est un blanc. Les fichiers de `archive/` sont exclus séparément
- *     (documents historiques, non importables).
+ *     c'est un blanc ;
+ *   - `docs/43-evaluation-youversion.md` et `docs/44-plan-helloao-r2.md`,
+ *     évaluations du dépôt principal : elles comparent des alternatives, elles
+ *     ne réintroduisent pas un backend.
  *
- * Tout le reste — code, config, CI, autres docs — doit rester muet.
+ * Les fichiers de `archive/` sont exclus séparément (documents historiques,
+ * non importables). Tout le reste — code, config, CI, autres docs — doit
+ * rester muet.
  */
-const ALLOWED = new Set(['tests/design/no-cloud-backend.test.ts', 'docs/DECISIONS.md']);
+const ALLOWED = new Set([
+  'tests/design/no-cloud-backend.test.ts',
+  'docs/DECISIONS.md',
+  'docs/43-evaluation-youversion.md',
+  'docs/44-plan-helloao-r2.md',
+]);
 
 function isSelf(path: string): boolean {
   return ALLOWED.has(path);

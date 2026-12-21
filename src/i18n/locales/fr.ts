@@ -1595,7 +1595,7 @@ export const fr = {
   memory: {
     revealFromMemory: 'Retrouvez le verset mot après mot, sans le lire.',
     methodProgressive: 'Masquage progressif',
-    methodProgressiveDesc: 'Les mots disparaissent un à un, du dernier au premier.',
+    methodProgressiveDesc: 'Les mots se masquent par paliers ; retrouvez-les dans les cases.',
     methodIncremental: 'Révélation par blocs',
     methodIncrementalDesc: 'Le verset revient par groupes de mots.',
     methodRecall: 'Rappel actif',
@@ -2468,6 +2468,8 @@ export const fr = {
     initialsTitle: 'Rappel par initiales',
     initialsSub: 'Récitez à voix haute, puis affichez le texte pour vous comparer.',
     replay: 'Revoir',
+    pause: 'Mettre en pause',
+    resume: 'Reprendre',
     demo: {
       psalms: 'Psaumes',
       chapter: 'Chapitre 119',

@@ -100,6 +100,7 @@ export default function ProgressScreen() {
         {
           label: t('progress.streak', 'Série'),
           value: stats.streakCount,
+          unit: t('progress.days', 'jours'),
         },
       ]
     : [];
@@ -192,10 +193,15 @@ export default function ProgressScreen() {
               className="progress-stat-grid"
               aria-label={t('progress.yourProgress', 'Votre progression')}
             >
-              {statCards.map(({ label, value }) => (
+              {statCards.map(({ label, value, unit }) => (
                 <article className="g2 progress-stat" key={label}>
                   <span className="progress-stat-label section-label">{label}</span>
-                  <strong>{value}</strong>
+                  <strong>
+                    {value}
+                    {unit && (
+                      <span className="text-base font-semibold text-text-muted"> {unit}</span>
+                    )}
+                  </strong>
                 </article>
               ))}
             </section>

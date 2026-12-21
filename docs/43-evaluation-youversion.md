@@ -8,18 +8,18 @@
 
 Sources : `developers.youversion.com/api-usage` (consulté le 18 décembre 2026), dépôt `youversion/platform-sdk-react`, et les issues publiques d'autres projets qui intègrent l'API.
 
-| Point | Constat | Source |
-|---|---|---|
-| Accès | Compte développeur et enregistrement d'application sur `platform.youversion.com` ; une **App Key** est envoyée dans l'en-tête `X-YVP-App-Key` | Doc officielle |
-| Base | `https://api.youversion.com/v1` ; texte d'un passage via `/bibles/{id}/passages/{USFM}` | Doc officielle |
-| Formats de passage | un verset, une plage dans un chapitre, un chapitre entier, une introduction de livre. **Une plage ne peut pas traverser un chapitre** : il faut découper | Doc officielle |
-| SDK | JavaScript `@youversion/platform-core`, React (`platform-react-ui`, `platform-react-hooks`), Kotlin ; licence Apache 2.0 pour les SDK, l'API elle-même n'est pas open source | Dépôt GitHub, doc |
-| Licences des textes | « Accepter les accords de licence pour les versions que vous voulez utiliser » : chaque version a son propre accord éditeur | Doc officielle |
-| Accès refusé | sans licence acceptée pour une version, l'endpoint passage répond **403** | Issues de projets tiers |
-| Attribution | la mention de droits de la version doit être affichée avec le texte | Doc et SDK |
-| Cache et hors ligne | fixés par chaque accord éditeur : certains autorisent l'usage hors ligne, d'autres non | Doc et analyse tierce (voir §4) |
-| Limite de débit | non publiée. Une analyse tierce cite 200 requêtes par heure, sans source officielle vérifiée ; la réponse est 429 | À vérifier avec la clé |
-| Versions disponibles | dépendent de la clé et des licences acceptées ; le catalogue complet n'est pas une permission d'usage | Doc officielle |
+| Point                | Constat                                                                                                                                                                      | Source                          |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Accès                | Compte développeur et enregistrement d'application sur `platform.youversion.com` ; une **App Key** est envoyée dans l'en-tête `X-YVP-App-Key`                                | Doc officielle                  |
+| Base                 | `https://api.youversion.com/v1` ; texte d'un passage via `/bibles/{id}/passages/{USFM}`                                                                                      | Doc officielle                  |
+| Formats de passage   | un verset, une plage dans un chapitre, un chapitre entier, une introduction de livre. **Une plage ne peut pas traverser un chapitre** : il faut découper                     | Doc officielle                  |
+| SDK                  | JavaScript `@youversion/platform-core`, React (`platform-react-ui`, `platform-react-hooks`), Kotlin ; licence Apache 2.0 pour les SDK, l'API elle-même n'est pas open source | Dépôt GitHub, doc               |
+| Licences des textes  | « Accepter les accords de licence pour les versions que vous voulez utiliser » : chaque version a son propre accord éditeur                                                  | Doc officielle                  |
+| Accès refusé         | sans licence acceptée pour une version, l'endpoint passage répond **403**                                                                                                    | Issues de projets tiers         |
+| Attribution          | la mention de droits de la version doit être affichée avec le texte                                                                                                          | Doc et SDK                      |
+| Cache et hors ligne  | fixés par chaque accord éditeur : certains autorisent l'usage hors ligne, d'autres non                                                                                       | Doc et analyse tierce (voir §4) |
+| Limite de débit      | non publiée. Une analyse tierce cite 200 requêtes par heure, sans source officielle vérifiée ; la réponse est 429                                                            | À vérifier avec la clé          |
+| Versions disponibles | dépendent de la clé et des licences acceptées ; le catalogue complet n'est pas une permission d'usage                                                                        | Doc officielle                  |
 
 Le choix de conception est clair : l'API est pensée pour des applications qui appellent le serveur à chaque affichage, avec un cache borné par les licences.
 
@@ -27,14 +27,14 @@ Le choix de conception est clair : l'API est pensée pour des applications qui a
 
 ## 2. État actuel de VersyFlow (vérifié dans le dépôt)
 
-| Élément | Constat |
-|---|---|
-| Traductions livrées | **une** : Louis Segond 1910, domaine public, embarquée, 66 livres, 31 170 versets, vérifiée à chaque build |
-| Catalogue annoncé | 57 entrées dans `data/bible/dataset-catalog.json` et `src/services/bible-translation-names.ts` ; les autres sont marquées indisponibles à l'écran |
+| Élément                    | Constat                                                                                                                                                                          |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Traductions livrées        | **une** : Louis Segond 1910, domaine public, embarquée, 66 livres, 31 170 versets, vérifiée à chaque build                                                                       |
+| Catalogue annoncé          | 57 entrées dans `data/bible/dataset-catalog.json` et `src/services/bible-translation-names.ts` ; les autres sont marquées indisponibles à l'écran                                |
 | Chiffre « 49 traductions » | **Non trouvé dans le dépôt.** Le chiffre le plus proche est 57 entrées de catalogue, dont une seule livrée. Il faut confirmer la source du chiffre de 49 avant toute comparaison |
-| Hors ligne | Principe d'architecture : apprentissage hors ligne d'abord (`docs/38` §2.3) |
-| Serveur | Aucun : l'application est 100 % frontend (`AGENTS.md`) |
-| Mémorisation | FSRS, comparaison de rappel, notes : toutes reposent sur un texte stable et disponible localement |
+| Hors ligne                 | Principe d'architecture : apprentissage hors ligne d'abord (`docs/38` §2.3)                                                                                                      |
+| Serveur                    | Aucun : l'application est 100 % frontend (`AGENTS.md`)                                                                                                                           |
+| Mémorisation               | FSRS, comparaison de rappel, notes : toutes reposent sur un texte stable et disponible localement                                                                                |
 
 ---
 
@@ -48,15 +48,15 @@ Le choix de conception est clair : l'API est pensée pour des applications qui a
 
 ### 3.2 Obstacles pour VersyFlow
 
-| # | Obstacle | Pourquoi c'est bloquant | Gravité |
-|---|---|---|---|
-| O1 | **Clé API dans le client** | Sans serveur, la clé est dans le bundle et peut être extraite. Un proxy serveur serait une rupture d'architecture (`AGENTS.md`, ADR-VM-010) | Élevée |
-| O2 | **Cache et hors ligne dépendent de chaque licence** | Une version « en ligne uniquement » casse la mémorisation hors ligne pour cette version. Il faut une licence écrite pour chaque version utilisée | Élevée |
-| O3 | **Licences par version** | Chaque version nécessite un accord distinct, avec ses conditions (plafond de versets affichés, mention de droits exacte, usage IA parfois interdit) | Élevée |
-| O4 | **Limite de débit non publiée** | Une lecture chapitre par chapitre, plus une réutilisation des données en cache, peut atteindre la limite sans préavis | Moyenne |
-| O5 | **Plages qui traversent un chapitre** | Il faut découper côté client et assembler les textes, ce qui complique le suivi de progression sur plusieurs chapitres | Faible |
-| O6 | **Recherche et sémantique** | La mémoire sémantique et la recherche indexent le texte ; les licences peuvent l'interdire sans accord explicite | Moyenne |
-| O7 | **Clé de développement vs production** | Il faut un enregistrement, une vérification de l'application et possiblement une revue ; délai inconnu | Moyenne |
+| #   | Obstacle                                            | Pourquoi c'est bloquant                                                                                                                             | Gravité |
+| --- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| O1  | **Clé API dans le client**                          | Sans serveur, la clé est dans le bundle et peut être extraite. Un proxy serveur serait une rupture d'architecture (`AGENTS.md`, ADR-VM-010)         | Élevée  |
+| O2  | **Cache et hors ligne dépendent de chaque licence** | Une version « en ligne uniquement » casse la mémorisation hors ligne pour cette version. Il faut une licence écrite pour chaque version utilisée    | Élevée  |
+| O3  | **Licences par version**                            | Chaque version nécessite un accord distinct, avec ses conditions (plafond de versets affichés, mention de droits exacte, usage IA parfois interdit) | Élevée  |
+| O4  | **Limite de débit non publiée**                     | Une lecture chapitre par chapitre, plus une réutilisation des données en cache, peut atteindre la limite sans préavis                               | Moyenne |
+| O5  | **Plages qui traversent un chapitre**               | Il faut découper côté client et assembler les textes, ce qui complique le suivi de progression sur plusieurs chapitres                              | Faible  |
+| O6  | **Recherche et sémantique**                         | La mémoire sémantique et la recherche indexent le texte ; les licences peuvent l'interdire sans accord explicite                                    | Moyenne |
+| O7  | **Clé de développement vs production**              | Il faut un enregistrement, une vérification de l'application et possiblement une revue ; délai inconnu                                              | Moyenne |
 
 **Conclusion provisoire :** YouVersion n'est pas compatible, en l'état, avec le cœur de VersyFlow (mémorisation hors ligne, frontend seul). Il pourrait servir pour une **lecture en ligne** de versions sous licence, à condition de résoudre O1 et O2.
 
@@ -78,15 +78,15 @@ Ce service ne couvre pas les grandes versions sous copyright, car celles-ci ne p
 
 ## 5. Comparaison
 
-| Critère | Aujourd'hui (LSG) | YouVersion Platform | bible.helloao.org |
-|---|---|---|---|
-| Traductions utilisables hors ligne | 1 | Variable selon licence ; inconnu sans clé | Nombreuses, selon licence de chacune |
-| Clé API | Aucune | Obligatoire, dans le client | Aucune |
-| Compatible frontend seul | Oui | Partiel (clé exposée) | Oui |
-| Versions sous copyright modernes | Non | Oui, sous licence | Non |
-| Attribution à afficher | Domaine public | Obligatoire par version | Par traduction |
-| Intégration technique | Faite | SDK officiel, mais licences à négocier | API JSON simple, à valider |
-| Risque juridique | Nul | Accords et conditions par version | Faible à modéré, selon traduction |
+| Critère                            | Aujourd'hui (LSG) | YouVersion Platform                       | bible.helloao.org                    |
+| ---------------------------------- | ----------------- | ----------------------------------------- | ------------------------------------ |
+| Traductions utilisables hors ligne | 1                 | Variable selon licence ; inconnu sans clé | Nombreuses, selon licence de chacune |
+| Clé API                            | Aucune            | Obligatoire, dans le client               | Aucune                               |
+| Compatible frontend seul           | Oui               | Partiel (clé exposée)                     | Oui                                  |
+| Versions sous copyright modernes   | Non               | Oui, sous licence                         | Non                                  |
+| Attribution à afficher             | Domaine public    | Obligatoire par version                   | Par traduction                       |
+| Intégration technique              | Faite             | SDK officiel, mais licences à négocier    | API JSON simple, à valider           |
+| Risque juridique                   | Nul               | Accords et conditions par version         | Faible à modéré, selon traduction    |
 
 ---
 
@@ -118,12 +118,12 @@ Décision à prendre par le responsable produit : accepter ou non une lecture en
 
 Lecture seule sur le projet `VersyFlow` (`dspqvyesfngxuwqhceog`), table `storage.objects` :
 
-| Élément | Mesure |
-|---|---|
-| Buckets | 1 : `bible-datasets` (**public = true**) |
-| Fichiers | **57**, un par entrée de `data/bible/dataset-catalog.json` |
-| Taille totale | 452 687 584 octets (environ 432 Mio) |
-| Dernière modification | entre le 20 septembre et le 4 octobre 2026 |
+| Élément               | Mesure                                                     |
+| --------------------- | ---------------------------------------------------------- |
+| Buckets               | 1 : `bible-datasets` (**public = true**)                   |
+| Fichiers              | **57**, un par entrée de `data/bible/dataset-catalog.json` |
+| Taille totale         | 452 687 584 octets (environ 432 Mio)                       |
+| Dernière modification | entre le 20 septembre et le 4 octobre 2026                 |
 
 **Ce que cela change :**
 
@@ -139,24 +139,25 @@ Lecture seule sur le projet `VersyFlow` (`dspqvyesfngxuwqhceog`), table `storage
 ## 9. Comparaison détaillée : bible.helloao.org contre YouVersion Platform
 
 Sources consultées le 18 décembre 2026 :
+
 - `bible.helloao.org/docs/guide/downloads.html` : archives complètes (api.zip 1,5 Go, bible.db 11 Go, bible.eng.db 1,5 Go).
 - `bible.helloao.org/docs/reference/translations/` : champs `license`, `licenseUrl`, `licenseNotice`, `sha256`.
 - `bible.helloao.org/docs/guide/getting-started.html` : endpoints, CORS, absence de clé et de limite.
 - `bible.helloao.org/api/available_translations.json` : premier extrait lu (159 segments au total ; le catalogue complet n'a pas été lu en entier).
 
-| Critère | bible.helloao.org | YouVersion Platform |
-|---|---|---|
-| Clé API | Aucune | Obligatoire, envoyée depuis le client |
-| Limite de débit | Aucune publiée (CDN statique) | Non publiée ; réponse 429 |
-| Fonctionne sans serveur | Oui : CORS `*`, fichiers statiques | Partiel : la clé est exposée |
-| Hors ligne | Autorisé selon la licence de chaque traduction ; cache sans expiration | Fixé par l'accord de chaque éditeur |
-| Granularité de téléchargement | Par traduction (JSON complet ou chapitre) | Par passage, à la demande |
-| Archive complète | api.zip 1,5 Go, bible.db 11 Go : trop lourd pour mobile | Non proposée |
-| Métadonnées de licence | Structurées par traduction (`license.commercialUse`, `derivatives`, `publicDomain`…) et `licenseUrl` | Par accord, via l'endpoint licences |
-| Traductions modernes sous copyright (NIV, ESV…) | Non : seulement des licences ouvertes ou du domaine public | Oui, sous accord éditeur |
-| Format | JSON structuré, version simplifiée par verset, Strong, audio | HTML ou texte par passage |
-| SDK | TypeScript (`free-use-bible-api`), React, Kotlin, Swift | JavaScript, React, Kotlin |
-| Nombre de traductions | 1 500+ selon l'éditeur (non vérifié en entier) | 1 000+ selon des sources tierces ; dépend de la clé |
+| Critère                                         | bible.helloao.org                                                                                    | YouVersion Platform                                 |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Clé API                                         | Aucune                                                                                               | Obligatoire, envoyée depuis le client               |
+| Limite de débit                                 | Aucune publiée (CDN statique)                                                                        | Non publiée ; réponse 429                           |
+| Fonctionne sans serveur                         | Oui : CORS `*`, fichiers statiques                                                                   | Partiel : la clé est exposée                        |
+| Hors ligne                                      | Autorisé selon la licence de chaque traduction ; cache sans expiration                               | Fixé par l'accord de chaque éditeur                 |
+| Granularité de téléchargement                   | Par traduction (JSON complet ou chapitre)                                                            | Par passage, à la demande                           |
+| Archive complète                                | api.zip 1,5 Go, bible.db 11 Go : trop lourd pour mobile                                              | Non proposée                                        |
+| Métadonnées de licence                          | Structurées par traduction (`license.commercialUse`, `derivatives`, `publicDomain`…) et `licenseUrl` | Par accord, via l'endpoint licences                 |
+| Traductions modernes sous copyright (NIV, ESV…) | Non : seulement des licences ouvertes ou du domaine public                                           | Oui, sous accord éditeur                            |
+| Format                                          | JSON structuré, version simplifiée par verset, Strong, audio                                         | HTML ou texte par passage                           |
+| SDK                                             | TypeScript (`free-use-bible-api`), React, Kotlin, Swift                                              | JavaScript, React, Kotlin                           |
+| Nombre de traductions                           | 1 500+ selon l'éditeur (non vérifié en entier)                                                       | 1 000+ selon des sources tierces ; dépend de la clé |
 
 **Points à vérifier avant adoption :**
 
@@ -187,53 +188,53 @@ YouVersion reste **utile comme complément**, pour accéder à des versions sous
 
 ### 11.1 Les 45 langues d'interface de VersyFlow (vérifié dans `src/i18n/locales/`)
 
-| # | Code | Langue |
-|---|---|---|
-| 1 | am | Amharique |
-| 2 | ar | Arabe |
-| 3 | bn | Bengali |
-| 4 | de | Allemand |
-| 5 | dz | Dzongkha |
-| 6 | en | Anglais |
-| 7 | es | Espagnol |
-| 8 | fa | Persan |
-| 9 | fil | Filipino |
-| 10 | fr | Français |
-| 11 | ha | Haoussa |
-| 12 | he | Hébreu |
-| 13 | hi | Hindi |
-| 14 | id | Indonésien |
-| 15 | ig | Igbo |
-| 16 | it | Italien |
-| 17 | ja | Japonais |
-| 18 | km | Khmer |
-| 19 | ko | Coréen |
-| 20 | ku | Kurde |
-| 21 | lo | Lao |
-| 22 | ml | Malayalam |
-| 23 | ms | Malais |
-| 24 | my | Birman |
-| 25 | ne | Népalais |
-| 26 | nl | Néerlandais |
-| 27 | pl | Polonais |
-| 28 | ps | Pachto |
-| 29 | pt | Portugais |
-| 30 | ru | Russe |
-| 31 | sd | Sindhi |
-| 32 | si | Singhalais |
-| 33 | so | Somali |
-| 34 | st | Sotho du Sud |
-| 35 | sw | Swahili |
-| 36 | ta | Tamoul |
-| 37 | te | Télougou |
-| 38 | th | Thaï |
-| 39 | tr | Turc |
-| 40 | tw | Twi |
-| 41 | ur | Ourdou |
-| 42 | vi | Vietnamien |
-| 43 | yo | Yoruba |
-| 44 | zh | Chinois simplifié |
-| 45 | zh-Hant | Chinois traditionnel |
+| #   | Code    | Langue               |
+| --- | ------- | -------------------- |
+| 1   | am      | Amharique            |
+| 2   | ar      | Arabe                |
+| 3   | bn      | Bengali              |
+| 4   | de      | Allemand             |
+| 5   | dz      | Dzongkha             |
+| 6   | en      | Anglais              |
+| 7   | es      | Espagnol             |
+| 8   | fa      | Persan               |
+| 9   | fil     | Filipino             |
+| 10  | fr      | Français             |
+| 11  | ha      | Haoussa              |
+| 12  | he      | Hébreu               |
+| 13  | hi      | Hindi                |
+| 14  | id      | Indonésien           |
+| 15  | ig      | Igbo                 |
+| 16  | it      | Italien              |
+| 17  | ja      | Japonais             |
+| 18  | km      | Khmer                |
+| 19  | ko      | Coréen               |
+| 20  | ku      | Kurde                |
+| 21  | lo      | Lao                  |
+| 22  | ml      | Malayalam            |
+| 23  | ms      | Malais               |
+| 24  | my      | Birman               |
+| 25  | ne      | Népalais             |
+| 26  | nl      | Néerlandais          |
+| 27  | pl      | Polonais             |
+| 28  | ps      | Pachto               |
+| 29  | pt      | Portugais            |
+| 30  | ru      | Russe                |
+| 31  | sd      | Sindhi               |
+| 32  | si      | Singhalais           |
+| 33  | so      | Somali               |
+| 34  | st      | Sotho du Sud         |
+| 35  | sw      | Swahili              |
+| 36  | ta      | Tamoul               |
+| 37  | te      | Télougou             |
+| 38  | th      | Thaï                 |
+| 39  | tr      | Turc                 |
+| 40  | tw      | Twi                  |
+| 41  | ur      | Ourdou               |
+| 42  | vi      | Vietnamien           |
+| 43  | yo      | Yoruba               |
+| 44  | zh      | Chinois simplifié    |
+| 45  | zh-Hant | Chinois traditionnel |
 
 Total : 45 catalogues, confirmés par `ls src/i18n/locales/`.
 
@@ -267,14 +268,14 @@ Critère de l'utilisateur : intégrer YouVersion s'il couvre ce qu'on veut et s'
 
 ### 12.1 Ce que la documentation YouVersion impose (vérifié sur developers.youversion.com)
 
-| Exigence | Source | Conséquence pour VersyFlow |
-|---|---|---|
-| Clé `X-YVP-App-Key` dans chaque requête | api-usage | La clé part du navigateur en architecture 100 % frontend, donc elle est extractible. Elle apparaît aussi dans l'URL de la feuille de style des polices (`fonts/1/stylesheet?app_key=`). |
-| Licence acceptée version par version sur platform.youversion.com | api-usage, error-codes (403) | Il faut vérifier chaque version une à une. Un 403 signifie que la Bible n'est pas licenciée pour l'application. |
-| Cache selon `Cache-Control` uniquement | guides/caching | Pas de copie permanente, pas de téléchargement en masse. Le mode hors ligne n'est donc pas possible sauf pendant `max-age`. |
-| Attribution obligatoire (`copyright` ou `promotional_content`) affichée avec le texte | display-bible-html | À prévoir dans l'interface, pour chaque version. |
-| Feuille `bible.css` et police Untitled Serif chargées depuis YouVersion | display-bible-html | Pas d'auto-hébergement de la police ; dépendance réseau. |
-| Limite de débit non publiée, réponse 429 en `text/plain` | error-codes | Impossible de dimensionner sans clé. |
+| Exigence                                                                              | Source                       | Conséquence pour VersyFlow                                                                                                                                                              |
+| ------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clé `X-YVP-App-Key` dans chaque requête                                               | api-usage                    | La clé part du navigateur en architecture 100 % frontend, donc elle est extractible. Elle apparaît aussi dans l'URL de la feuille de style des polices (`fonts/1/stylesheet?app_key=`). |
+| Licence acceptée version par version sur platform.youversion.com                      | api-usage, error-codes (403) | Il faut vérifier chaque version une à une. Un 403 signifie que la Bible n'est pas licenciée pour l'application.                                                                         |
+| Cache selon `Cache-Control` uniquement                                                | guides/caching               | Pas de copie permanente, pas de téléchargement en masse. Le mode hors ligne n'est donc pas possible sauf pendant `max-age`.                                                             |
+| Attribution obligatoire (`copyright` ou `promotional_content`) affichée avec le texte | display-bible-html           | À prévoir dans l'interface, pour chaque version.                                                                                                                                        |
+| Feuille `bible.css` et police Untitled Serif chargées depuis YouVersion               | display-bible-html           | Pas d'auto-hébergement de la police ; dépendance réseau.                                                                                                                                |
+| Limite de débit non publiée, réponse 429 en `text/plain`                              | error-codes                  | Impossible de dimensionner sans clé.                                                                                                                                                    |
 
 ### 12.2 Verdict sur les trois critères
 
@@ -289,12 +290,14 @@ Critère de l'utilisateur : intégrer YouVersion s'il couvre ce qu'on veut et s'
 **bible.helloao.org (AO Lab) comme source complémentaire en ligne, sous condition de licence par traduction.**
 
 Mesures sur le fichier `available_translations.json` fourni (19 décembre 2026) :
+
 - 1 530 traductions, 1 170 langues, format JSON, sans clé.
 - 39 locales VersyFlow sur 45 ont au moins une traduction (6 n'en ont aucune : dz, km, ms, ps, sd, st).
 - 131 traductions ont `commercialUse` autorisé et domaine public.
 - 806 ont `commercialUse` non autorisé : à exclure d'une diffusion commerciale.
 
 Plan proposé (non implémenté, à valider) :
+
 1. Ne retenir que les traductions dont `license.commercialUse` = `allowed` et l'attribution est affichée.
 2. Ne pas stocker plus que le cache autorisé ; ne pas télécharger en masse sans vérifier la licence de chaque traduction.
 3. Garder les 57 traductions locales pour le hors ligne, là où la licence le permet (`docs/SOURCES.md`).
