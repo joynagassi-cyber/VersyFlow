@@ -11,14 +11,14 @@ Date : 19 décembre 2026. Statut : **plan, rien n'a été supprimé ni téléver
 
 ## 2. Ce que helloao offre (documentation consultée)
 
-| Donnée | bible.helloao.org | YouVersion (docs consultées) |
-|---|---|---|
-| Traductions | 1 530 traductions, 1 170 langues, JSON, sans clé | Accès par clé, versions activées une à une |
-| Références croisées | Oui : jeu de données `cross_references` (OpenBible.info, environ 345 000 références, CC BY 4.0) | Non vu dans les endpoints consultés |
-| Commentaires | 26 commentaires : Matthew Henry, Jamieson-Fausset-Brown, John Gill, Adam Clarke, Keil-Delitzsch (AT), John Calvin, Tyndale Open Study Notes (CC BY-SA) | Non vu dans les endpoints consultés |
-| Jeux de données annexes | 6 jeux : personnes, lieux, événements, groupes de peuples, mots interlinéaires, lexique de Strong, candidats « verset du jour » | Non vu |
-| Notes de traducteur | Présentes dans les réponses `passage` (à confirmer dans le JSON) | Non vérifié |
-| Téléchargement en masse | Autorisé selon la licence de chaque texte : `api.zip` (1,5 Go), `bible.db` (11 Go), `bible.eng.db` (1,5 Go) | Interdit : pas de copie permanente, pas de téléchargement en masse (guide caching) |
+| Donnée                  | bible.helloao.org                                                                                                                                      | YouVersion (docs consultées)                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Traductions             | 1 530 traductions, 1 170 langues, JSON, sans clé                                                                                                       | Accès par clé, versions activées une à une                                         |
+| Références croisées     | Oui : jeu de données `cross_references` (OpenBible.info, environ 345 000 références, CC BY 4.0)                                                        | Non vu dans les endpoints consultés                                                |
+| Commentaires            | 26 commentaires : Matthew Henry, Jamieson-Fausset-Brown, John Gill, Adam Clarke, Keil-Delitzsch (AT), John Calvin, Tyndale Open Study Notes (CC BY-SA) | Non vu dans les endpoints consultés                                                |
+| Jeux de données annexes | 6 jeux : personnes, lieux, événements, groupes de peuples, mots interlinéaires, lexique de Strong, candidats « verset du jour »                        | Non vu                                                                             |
+| Notes de traducteur     | Présentes dans les réponses `passage` (à confirmer dans le JSON)                                                                                       | Non vérifié                                                                        |
+| Téléchargement en masse | Autorisé selon la licence de chaque texte : `api.zip` (1,5 Go), `bible.db` (11 Go), `bible.eng.db` (1,5 Go)                                            | Interdit : pas de copie permanente, pas de téléchargement en masse (guide caching) |
 
 **Conséquence** : helloao couvre les références croisées et les commentaires, que YouVersion ne fournit pas dans les documents consultés. YouVersion n'apporte donc pas de gain sur ces points.
 
@@ -28,65 +28,65 @@ Méthode : correspondance par nom, langue et édition, à partir de `available_t
 
 Légende : **probable** = même texte et même édition ; **à confirmer** = édition ou périmètre incertain ; **absente** = helloao n'a pas de correspondance.
 
-| Id local | Traduction helloao proposée | Statut |
-|---|---|---|
-| lsg | fra_lsg | probable (voir §5 : version réparée localement) |
-| frlsg-eb | fra_lsg | à confirmer (édition eBible) |
-| ostervald | fra_ost | probable |
-| darby | fra_jnd | probable |
-| francrampon | fra_ncl | probable |
-| kujv | eng_kja | probable |
-| web | eng_web | probable |
-| webu | eng_webu | probable |
-| asv | eng_asv | probable |
-| bsb | BSB | probable |
-| en-ylt | eng_ylt | probable |
-| en-beb | eng_bbe | probable |
-| en-webster | eng_wbs | probable |
-| luther1912 | deu_l12 | probable |
-| schlatter1951 | — | **absente** (helloao a Schlachter 1951 `deu_sch`, autre traduction) |
-| de-tkw | deu_tkw | probable |
-| rv1909 | spa_r09 | probable |
-| es-onbv | spa_onbv | probable |
-| es-godword | spa_pdt | à confirmer |
-| ru-synodal | rus_syn | probable |
-| uk-kulish1871 | ukr_pan | à confirmer |
-| uk-bju1996 | ukr_1996 | probable (licence non renseignée) |
-| uk-freedom | ukr_ufb | probable |
-| la-vulgate | lat_clv | probable (Clementine Vulgate 1598) |
-| it-diodati1885 | ita_dio | probable |
-| it-riveduta1927 | ita_riv | à confirmer (année) |
-| pt-onbv | por_onbv | probable |
-| pt-brbsl | por_bsl | à confirmer |
-| nl-1917 | nld_ | probable |
-| nl-nbg1951 | nld_nbg | probable (licence non renseignée) |
-| da-1931 | dan_det | probable (licence non renseignée) |
-| sv-ntplus | swe_svk | à confirmer (licence `not-allowed`) |
-| sv-folk | swe_fol | probable (licence non renseignée) |
-| ar-nav | ARBNAV | probable |
-| fa-opcb | pes_opcb | probable |
-| cmn-uvs | — | à confirmer (cmn_cuv ou cmn_cu1 ?) |
-| cmnswcb | cmn_swcb | probable |
-| cmn-cu89t | cmn_cuv | à confirmer |
-| jp-freedom | jpn_meb | probable |
-| ko-1910 | kor_old | probable |
-| vie1934 | vie_1934 | probable |
-| myajvb | mya_jvb | probable |
-| heb | heb_wlc | à confirmer (périmètre AT/NT) |
-| hi-irv | HINIRV | probable |
-| ml-irv | mal_irv | probable |
-| so-bible | som_sim | probable (licence `not-allowed`) |
-| sw-ulb | swh_ulb | probable |
-| tl-ulb | tgl_ulb | probable |
-| urd-irv | urd_irv | probable |
-| ta-irv | tam_irv | probable |
-| te-irv | tel_irv | probable |
-| bn-irv | ben_irv | probable |
-| yo-ulb | yor_bib | à confirmer (pas de ULB yoruba chez helloao) |
-| ig-ulb | ibo_bib | à confirmer |
-| ha-ulb | hau_ulb | probable |
-| st-hone | — | **absente** (helloao n'a aucune traduction en sotho) |
-| ku-sorani | ckb_bib | probable |
+| Id local        | Traduction helloao proposée | Statut                                                              |
+| --------------- | --------------------------- | ------------------------------------------------------------------- |
+| lsg             | fra_lsg                     | probable (voir §5 : version réparée localement)                     |
+| frlsg-eb        | fra_lsg                     | à confirmer (édition eBible)                                        |
+| ostervald       | fra_ost                     | probable                                                            |
+| darby           | fra_jnd                     | probable                                                            |
+| francrampon     | fra_ncl                     | probable                                                            |
+| kujv            | eng_kja                     | probable                                                            |
+| web             | eng_web                     | probable                                                            |
+| webu            | eng_webu                    | probable                                                            |
+| asv             | eng_asv                     | probable                                                            |
+| bsb             | BSB                         | probable                                                            |
+| en-ylt          | eng_ylt                     | probable                                                            |
+| en-beb          | eng_bbe                     | probable                                                            |
+| en-webster      | eng_wbs                     | probable                                                            |
+| luther1912      | deu_l12                     | probable                                                            |
+| schlatter1951   | —                           | **absente** (helloao a Schlachter 1951 `deu_sch`, autre traduction) |
+| de-tkw          | deu_tkw                     | probable                                                            |
+| rv1909          | spa_r09                     | probable                                                            |
+| es-onbv         | spa_onbv                    | probable                                                            |
+| es-godword      | spa_pdt                     | à confirmer                                                         |
+| ru-synodal      | rus_syn                     | probable                                                            |
+| uk-kulish1871   | ukr_pan                     | à confirmer                                                         |
+| uk-bju1996      | ukr_1996                    | probable (licence non renseignée)                                   |
+| uk-freedom      | ukr_ufb                     | probable                                                            |
+| la-vulgate      | lat_clv                     | probable (Clementine Vulgate 1598)                                  |
+| it-diodati1885  | ita_dio                     | probable                                                            |
+| it-riveduta1927 | ita_riv                     | à confirmer (année)                                                 |
+| pt-onbv         | por_onbv                    | probable                                                            |
+| pt-brbsl        | por_bsl                     | à confirmer                                                         |
+| nl-1917         | nld_                        | probable                                                            |
+| nl-nbg1951      | nld_nbg                     | probable (licence non renseignée)                                   |
+| da-1931         | dan_det                     | probable (licence non renseignée)                                   |
+| sv-ntplus       | swe_svk                     | à confirmer (licence `not-allowed`)                                 |
+| sv-folk         | swe_fol                     | probable (licence non renseignée)                                   |
+| ar-nav          | ARBNAV                      | probable                                                            |
+| fa-opcb         | pes_opcb                    | probable                                                            |
+| cmn-uvs         | —                           | à confirmer (cmn_cuv ou cmn_cu1 ?)                                  |
+| cmnswcb         | cmn_swcb                    | probable                                                            |
+| cmn-cu89t       | cmn_cuv                     | à confirmer                                                         |
+| jp-freedom      | jpn_meb                     | probable                                                            |
+| ko-1910         | kor_old                     | probable                                                            |
+| vie1934         | vie_1934                    | probable                                                            |
+| myajvb          | mya_jvb                     | probable                                                            |
+| heb             | heb_wlc                     | à confirmer (périmètre AT/NT)                                       |
+| hi-irv          | HINIRV                      | probable                                                            |
+| ml-irv          | mal_irv                     | probable                                                            |
+| so-bible        | som_sim                     | probable (licence `not-allowed`)                                    |
+| sw-ulb          | swh_ulb                     | probable                                                            |
+| tl-ulb          | tgl_ulb                     | probable                                                            |
+| urd-irv         | urd_irv                     | probable                                                            |
+| ta-irv          | tam_irv                     | probable                                                            |
+| te-irv          | tel_irv                     | probable                                                            |
+| bn-irv          | ben_irv                     | probable                                                            |
+| yo-ulb          | yor_bib                     | à confirmer (pas de ULB yoruba chez helloao)                        |
+| ig-ulb          | ibo_bib                     | à confirmer                                                         |
+| ha-ulb          | hau_ulb                     | probable                                                            |
+| st-hone         | —                           | **absente** (helloao n'a aucune traduction en sotho)                |
+| ku-sorani       | ckb_bib                     | probable                                                            |
 
 Total : **44 probables, 11 à confirmer, 2 absentes** (schlatter1951, st-hone).
 
@@ -132,27 +132,32 @@ Pour cette correspondance, je n'ai pas réussi à trouver d'identifiant helloao 
 Décision de l'utilisateur : lire les textes via l'API JSON de bible.helloao.org, sans serveur propre, et ne garder localement que les versions que helloao n'a pas.
 
 ### 9.1 Ce que cela change
+
 - **Pas de serveur ni d'hébergement** pour les textes : helloao les héberge.
 - **Pas de bulk R2 obligatoire.** R2 ne sert plus qu'à conserver les « surplus » et, si la licence le permet, une copie de secours.
 - **Compatible avec le frontend seul** : `fetch` vers helloao, sans clé. La page `docs/` indique que l'API est lisible par navigateur (CORS `*`, à confirmer sur la réponse réelle).
 - **Références croisées et commentaires** disponibles par la même API (`/api/d/{dataset}/…`, `/api/c/{commentary}/…`).
 
 ### 9.2 Ce qui ne change pas : les licences
+
 - helloao **signale** la licence de chaque traduction (`license.commercialUse`, `publicDomain`, `attribution`). Il ne **filtre** rien pour nous.
 - Sur 1 530 traductions, 806 ont `commercialUse` = `not-allowed`. Si VersyFlow est commercial, ces traductions doivent être exclues côté application.
 - Les obligations d'attribution (par exemple CC BY 4.0 pour OpenBible, CC BY-SA pour Tyndale) restent à afficher dans l'application.
 - La licence de consommation de l'API elle-même (conditions d'utilisation, quotas, disponibilité) n'a pas été trouvée publiée. À vérifier avant mise en production.
 
 ### 9.3 Risque : dépendance à un tiers
+
 - Si helloao est indisponible ou change son API, l'application perd les textes.
 - Mitigation proposée : cache local des traductions dont la licence l'autorise, et les surplus (voir 9.4).
 
 ### 9.4 Surplus à garder (localement ou sur R2)
+
 - `schlatter1951` : absente de helloao (aucune correspondance dans le catalogue de 1 530).
 - `st-hone` (sotho) : absente de helloao (aucune traduction en sotho dans le catalogue).
 - Les 11 « à confirmer » : à garder jusqu'à comparaison de contenu.
 
 ### 9.5 Points restants
+
 - Comparaison de contenu des 11 cas incertains (non faite ; nécessite d'interroger les chapitres helloao un par un).
 - Vérifier les conditions d'utilisation de l'API helloao pour une application.
 - Décider de la politique de cache local selon la licence de chaque traduction.
@@ -162,6 +167,7 @@ Décision de l'utilisateur : lire les textes via l'API JSON de bible.helloao.org
 VersyFlow est une application gratuite, sans publicité. Son objectif : permettre à chaque chrétien d'ancrer la Bible dans son cœur, au quotidien.
 
 **Conséquence sur les licences.** Gratuit et sans publicité ne suffit pas à dire que l'usage est « non commercial » au sens des licences. Il faut :
+
 - Vérifier, pour chaque traduction retenue, le texte de `licenseUrl` et non seulement le champ `commercialUse`.
 - Confirmer qu'aucune monétisation n'est prévue (achats intégrés, dons liés à l'app, partenariats) : elle pourrait changer la lecture de « non commercial ».
 - Respecter les attributions et la restriction de redistribution, même pour les traductions à usage non commercial.
